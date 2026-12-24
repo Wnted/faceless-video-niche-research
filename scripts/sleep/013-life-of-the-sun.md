@@ -3,7 +3,7 @@ title: The Life of the Sun, From First Light to Last | {length} Space Documentar
 alt_title: The Sun at Forty-Six, One Whole Life in One Slow Story | {length} Space Documentary for Sleep
 thumb_text: IT WILL FADE
 thumb_subject: sun
-order: 13
+order: 14
 not_before: 2027-01-15
 intro: The Sun is forty-six years old tonight. That is if you take its whole working life, which is about ten billion years, and fold it down to the length of one human life. We are going to turn the pages of that life slowly, from the first day to well past the hundredth birthday, with a long stop in this evening, which falls somewhere in the middle.
 intro_visual: Sun at sunrise from International Space Station

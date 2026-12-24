@@ -204,7 +204,7 @@ def test_a_bank_with_three_themes_uses_those(monkeypatch, tmp_path):
     keep = [q for q in BANK if q["theme"] in ("World Geography", "The Human Body", "Animals")]
     (tmp_path / "original_trivia.json").write_text(json.dumps(keep + [dict(keep[0], theme="Food", id="food-01", q="New?")]), encoding="utf-8")
     monkeypatch.setattr(Q, "DATA", tmp_path)
-    assert QT.next_themes() == ["Animals", "The Human Body", "World Geography"]  # Food has one question: not yet
+    assert QT.next_themes() == ["Animals", "World Geography", "The Human Body"]  # Food has one question: not yet
 
 
 def _main(monkeypatch, tmp_path, *args):
@@ -226,13 +226,13 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     monkeypatch.setattr(Q, "pick", lambda *a: pytest.fail("asked OpenTDB"))
     monkeypatch.setattr(L.learn if hasattr(L, "learn") else titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
     meta, = _main(monkeypatch, tmp_path)
-    assert meta["title"] == "Animal Quiz: 50 Questions, Easy to Hard" and "#" not in meta["alt_title"]
-    assert meta["tiktok_caption"].startswith("Animal quiz: can you score 48 of 60 points?")  # 48 = where "Genius" starts
+    assert meta["title"] == "Bible Quiz: 50 Questions and Answers, Easy to Hard" and "#" not in meta["alt_title"]
+    assert meta["tiktok_caption"].startswith("Bible quiz: can you score 48 of 60 points?")  # 48 = where "Genius" starts
     assert QT.score_bands(60)[3] == ("48-55", "Genius") and all(h.format(n=50, p=60, g=48, adj="animal") for h in QT.HOOKS)
     assert "Open Trivia" not in meta["description"] and "General Knowledge" not in json.dumps(meta) and "0:00 Round 1" in meta["description"]
-    assert meta["arms"]["quiz_theme"] == "animals" and meta["arms"]["thumb_style"] == style
+    assert meta["arms"]["quiz_theme"] == "bible" and meta["arms"]["thumb_style"] == style
     assert Image.open(tmp_path / meta["thumbnail"]).size == (1280, 720)
-    assert len(Q.used_original()) == 50 and Q.load_used() == set() and QT.next_themes()[0] == "Space" and len(built) == 1
+    assert len(Q.used_original()) == 50 and Q.load_used() == set() and QT.next_themes()[0] == "Animals" and len(built) == 1
 
 
 def test_asking_for_a_theme_wins_over_the_picture_turn(monkeypatch, tmp_path):

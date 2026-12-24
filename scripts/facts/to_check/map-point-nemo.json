@@ -1,0 +1,344 @@
+{
+ "id": "map-point-nemo",
+ "topic": "maps and places",
+ "title": "Where Is the Loneliest Spot on Earth?",
+ "hook": "No spot on Earth is farther from land.",
+ "hook_text": "THE LONELIEST SPOT ON EARTH",
+ "pattern": "map_story",
+ "hook_visual": "empty ocean from above",
+ "hook_clips": [
+  "map:nemo-hook"
+ ],
+ "claim": "Point Nemo in the South Pacific is the place in the ocean farthest from land, about 2,688 kilometers",
+ "lines": [
+  {
+   "text": "It is called Point Nemo, and it lies in the far south of the Pacific Ocean.",
+   "visual": "empty ocean from above",
+   "clips": [
+    "map:nemo-zoom",
+    "map:nemo-zoom@2",
+    "map:nemo-zoom@3"
+   ]
+  },
+  {
+   "text": "Draw a line north. The first land is tiny Ducie Island, 1,670 miles away.",
+   "visual": "empty ocean from above",
+   "clips": [
+    "map:nemo-ducie",
+    "map:nemo-ducie@2",
+    "map:nemo-ducie@3"
+   ]
+  },
+  {
+   "text": "Go northeast, and you reach a rock off Easter Island. Go south, and you hit an island off Antarctica.",
+   "visual": "empty ocean from above",
+   "clips": [
+    "map:nemo-others",
+    "map:nemo-others@2",
+    "map:nemo-others@3"
+   ]
+  },
+  {
+   "text": "All three are almost exactly as far. So around the point lies a circle of open sea, about 8.6 million square miles.",
+   "visual": "empty ocean from above",
+   "clips": [
+    "map:nemo-circle",
+    "map:nemo-circle@2",
+    "map:nemo-circle@3"
+   ]
+  },
+  {
+   "text": "The name comes from Captain Nemo, the submarine sailor in a Jules Verne novel.",
+   "visual": "empty ocean from above",
+   "clips": [
+    "map:nemo-name",
+    "map:nemo-name@2",
+    "map:nemo-name@3"
+   ]
+  }
+ ],
+ "maps": {
+  "nemo-hook": {
+   "scene": "zoom",
+   "to": [
+    -48.877,
+    -123.393
+   ],
+   "from": [
+    -15,
+    -85
+   ],
+   "km": 9000,
+   "items": [
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ]
+    }
+   ]
+  },
+  "nemo-zoom": {
+   "scene": "zoom",
+   "to": [
+    -48.877,
+    -123.393
+   ],
+   "from": [
+    10,
+    -75
+   ],
+   "km": 9500,
+   "items": [
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "name": "POINT NEMO",
+     "side": "b"
+    }
+   ],
+   "label": {
+    "text": "POINT NEMO",
+    "sub": "South Pacific"
+   }
+  },
+  "nemo-ducie": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    -36.5,
+    -123
+   ],
+   "km": 9800,
+   "paths": [
+    {
+     "from": [
+      -48.877,
+      -123.393
+     ],
+     "to": [
+      -24.67,
+      -124.79
+     ],
+     "color": "yellow",
+     "when": 0,
+     "until": 0.95
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "name": "POINT NEMO",
+     "side": "l"
+    },
+    {
+     "at": [
+      -24.67,
+      -124.79
+     ],
+     "name": "DUCIE ISLAND",
+     "side": "r",
+     "when": 0.6
+    }
+   ],
+   "label": {
+    "num": 1670,
+    "unit": "MILES",
+    "sub": "to the nearest land"
+   }
+  },
+  "nemo-others": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    -57,
+    -119
+   ],
+   "km": 10000,
+   "paths": [
+    {
+     "from": [
+      -48.877,
+      -123.393
+     ],
+     "to": [
+      -24.67,
+      -124.79
+     ],
+     "color": "yellow",
+     "when": -1,
+     "until": -0.5
+    },
+    {
+     "from": [
+      -48.877,
+      -123.393
+     ],
+     "to": [
+      -27.2,
+      -109.45
+     ],
+     "color": "orange",
+     "when": 0.0,
+     "until": 0.45
+    },
+    {
+     "from": [
+      -48.877,
+      -123.393
+     ],
+     "to": [
+      -72.97,
+      -126.35
+     ],
+     "color": "cyan",
+     "when": 0.45,
+     "until": 0.95
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      -27.2,
+      -109.45
+     ],
+     "name": "MOTU NUI",
+     "side": "t",
+     "when": 0.3
+    },
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "name": "POINT NEMO",
+     "side": "l"
+    },
+    {
+     "at": [
+      -24.67,
+      -124.79
+     ],
+     "name": "DUCIE",
+     "side": "l"
+    },
+    {
+     "at": [
+      -72.97,
+      -126.35
+     ],
+     "name": "MAHER ISLAND",
+     "side": "r",
+     "when": 0.75
+    }
+   ]
+  },
+  "nemo-circle": {
+   "scene": "borders",
+   "at": [
+    -46,
+    -122
+   ],
+   "km": 8600,
+   "items": [
+    {
+     "t": "circle",
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "km": 2688,
+     "fill": 0.28,
+     "color": "yellow",
+     "when": 0.05
+    },
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ]
+    }
+   ],
+   "label": {
+    "num": 8.6,
+    "unit": "MILLION",
+    "sub": "square miles without land"
+   }
+  },
+  "nemo-name": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    -48.877,
+    -123.393
+   ],
+   "from": [
+    -38,
+    -132
+   ],
+   "km": 8600,
+   "items": [
+    {
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "name": "NEMO",
+     "side": "b"
+    },
+    {
+     "t": "circle",
+     "at": [
+      -48.877,
+      -123.393
+     ],
+     "km": 2688,
+     "fill": 0.2,
+     "color": "yellow"
+    }
+   ],
+   "label": {
+    "text": "CAPTAIN NEMO",
+    "sub": "20,000 leagues under the sea"
+   }
+  }
+ },
+ "insight": {
+  "line": 4,
+  "also": [
+   3
+  ],
+  "math": "2,688 km / 1.609 = 1,670 miles. Circle on the globe with that radius: 2 x pi x 6,371 km squared x (1 - cos(2,688 / 6,371)) = 22.4 million square km = 8.6 million square miles. Distances from the three islands' coordinates: 2,694, 2,692 and 2,683 km"
+ },
+ "sources": [
+  {
+   "name": "NOAA National Ocean Service, Where is Point Nemo?",
+   "url": "https://oceanservice.noaa.gov/facts/nemo.html",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "Coordinates of the three islands for the drawing come from general map data; the distances computed from them agree with NOAA's 2,688 km within 0.3%."
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "6ba4c0a8aff5"
+ }
+}

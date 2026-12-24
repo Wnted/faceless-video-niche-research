@@ -29,6 +29,8 @@ Item: id "<set>-01".."<set>-50" | theme (exact name in THEMES) | q | options [4]
   common_wrong (the option people wrongly pick; required if hard_to_guess) |
   source2 (optional: second page, when one page backs the answer and another the why line) |
   image_key (optional: "flag:jp", "emoji:X", or a src/clip_source.py spec such as "nasa:<id>"; never hints the answer)
+Every spoken word (q, answer, why, short line) must be known to the English voices: src/voice_check.py. An unchecked word is an error in
+set, merge, check and final; the message says how to look it up.
 Never add other keys. Option order in the set files does not matter: `merge` balances the answer positions.
 
 Commands (python src/check_original_trivia.py ...):
@@ -44,7 +46,8 @@ Commands (python src/check_original_trivia.py ...):
                                "url", "evidence": what the page says, "note"}}
   status                       what each set still needs
   merge                        every set that passes the full rule -> data/original_trivia.json (and the second six's short lines
-                               -> data/quiz_why_short.json), lists the ones held back
+                               -> data/quiz_why_short.json), lists the ones held back. Exits 1 and writes nothing when a published
+                               set would drop out; also exits 1 when a new set is held back with an unchecked word
   check                        the first six set files together + the shipped bank: schema, sizes, balance, duplicates, overlap
   final [--allow-excerpts]     check + every gate of all twelve sets + flag hints = the acceptance test
   flags                        check data/flag_hints.json; flags --todo prints a skeleton of the flags that need a line
@@ -604,12 +607,20 @@ def writer_errors(slug, items):
             + short_errors(items, load(WORK / "why_short" / f"{slug}.json", {})))
 
 
+def voice_errors(slug, items):
+    """Words of this set (short lines included) nobody has checked for the English voices, see voice_check.py."""
+    import voice_check
+    good = [it for it in items if isinstance(it, dict) and all(isinstance(it.get(k), str) for k in ("id", "q", "answer", "why"))]
+    short = load(WORK / "why_short" / f"{slug}.json", {}) if slug in SETS_2 else {}
+    return voice_check.question_errors(good, {i: t for i, t in short.items() if isinstance(t, str)})
+
+
 def set_blockers(slug, items):
     """Why this set may not be published yet ([] = ready). This is the gate used by `merge` and the tests."""
     e = set_errors(slug, items)[0]
     if slug in SETS_2 and e: return e  # not a full set yet: the rest of the gate says nothing useful
     log = load(WORK / "check" / f"{slug}.json")
-    e = e + solve_errors(items, load(WORK / "solve" / f"{slug}.json")) + check_log_errors(items, log, allow_excerpts=slug in WAIVED)
+    e = e + solve_errors(items, load(WORK / "solve" / f"{slug}.json")) + check_log_errors(items, log, allow_excerpts=slug in WAIVED) + voice_errors(slug, items)
     if slug in SETS_2:
         e += writer_errors(slug, items)
         e += [f"{it['id']}: the checker did not open the source" for it in items
@@ -704,7 +715,7 @@ def main(argv):
         slug, items = args[0], get_set(args[0]); e, w = set_errors(slug, items)
         if slug in SETS_2 and isinstance(items, list):
             good = _rows(items, slug)[2]; e += overlap_errors(good) + overlap_errors(good, other_new_sets(slug)) + writer_errors(slug, good)
-        return show(slug, e, w)
+        return show(slug, e + (voice_errors(slug, items) if isinstance(items, list) else []), w)
     if cmd == "page":
         t = plain(fetch(args[0])); ws = [x.lower() for x in args[1:]]
         ls = [l for l in t.split("\n") if len(l) > 30 and (not ws or any(x in l.lower() for x in ws))]
@@ -752,13 +763,16 @@ def main(argv):
         first = lambda s: [] if s in shipped or s in SETS_1 else overlap_errors(sets[s]) + fit_errors(s, sets[s])
         held = {s: b for s in THEMES if (b := set_blockers(s, sets[s]) or first(s))}
         for s, b in held.items(): print(f"HELD BACK {s}: {len(b)} open, first: {b[0]}")
+        if lost := sorted(shipped & set(held)):
+            print(f"nothing written: this would drop published questions ({' '.join(lost)}); fix the points above first"); return 1
         ready = [s for s in THEMES if s not in held]
         items = arrange([it for s in ready for it in sets[s]])
         if show("merge", *bank_errors(items, ready)): return 1
         if any(s in SETS_2 for s in ready):
             rows = merged_short(ready)
             SHORT.write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in rows.items()) + "\n}\n", encoding="utf-8")
-        save(BANK, items); print(f"wrote {BANK.relative_to(ROOT)}: {len(items)} questions, sets: {' '.join(ready) or 'none'}"); return 0
+        save(BANK, items); print(f"wrote {BANK.relative_to(ROOT)}: {len(items)} questions, sets: {' '.join(ready) or 'none'}")
+        return show("spoken words of the held back sets", [m for s in held for m in voice_errors(s, sets[s])])
     if cmd == "flags":
         if "--todo" in args:
             names, look = flag_names(), lookalikes(); have = load(HINTS, {}).get("flags", {})

@@ -43,11 +43,11 @@
    "text": "And the Sun itself looks smaller. Mars is about one and a half times farther out, so the Sun is only two thirds as wide.",
    "visual": "mars sunset curiosity rover",
    "clips": [
+    "card:258-sun",
+    "card:258-sun@2",
     "pb:223846",
-    "pb:149029",
-    "pb:184344"
-   ],
-   "label": "2/3 AS WIDE"
+    "pb:149029"
+   ]
   }
  ],
  "insight": {
@@ -98,5 +98,33 @@
    "generic desert visuals replaced by Mars visuals"
   ],
   "note": "NASA adds that with less dust in the air the blue is more muted."
+ },
+ "cards": {
+  "258-sun": {
+   "card": "size",
+   "shape": "disc",
+   "items": [
+    {
+     "name": "From Earth",
+     "num": 1.5,
+     "look": "sun"
+    },
+    {
+     "name": "From Mars",
+     "num": 1,
+     "look": "sun"
+    }
+   ],
+   "label": {
+    "text": "2/3 AS WIDE",
+    "sub": "the Sun in the sky of Mars"
+   }
+  }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "24488aaa84f2"
  }
 }

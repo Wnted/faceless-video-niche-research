@@ -1,0 +1,533 @@
+{
+ "id": "023",
+ "order": 28,
+ "title": "What Happens If an Astronaut Drifts Away From the Space Station?",
+ "topic": "space and earth science",
+ "pattern": "what_if",
+ "hook_text": "THE TETHER IS GONE",
+ "thumb_text": "93 MINUTES LATER",
+ "thumb_subject": "astronaut",
+ "alt_title": "An Astronaut Lets Go of the Space Station. Where Do They End Up?",
+ "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
+ "description": "What would happen if an astronaut came loose from the International Space Station? We go through it step by step: why the station cannot come after you, the small jetpack that NASA puts on spacewalkers, why you should not simply fly straight home later on, how the laws of orbits could carry you back after 93 minutes, and what happened to a real empty space suit that was pushed out in 2006.",
+ "tags": [
+  "astronaut lost in space",
+  "space station",
+  "spacewalk",
+  "nasa",
+  "jetpack",
+  "orbit",
+  "iss",
+  "space facts",
+  "what if"
+ ],
+ "chapters": [
+  {
+   "heading": "The first second",
+   "lines": [
+    {
+     "text": "Let us get one thing out of the way. This has never happened. No astronaut has ever floated off and been lost.",
+     "visual": "astronaut spacewalk",
+     "visual2": "space station"
+    },
+    {
+     "text": "They wear tethers, and they move along the outside of the station from one hold to the next.",
+     "visual": "astronaut handrail",
+     "visual2": "climbing carabiner"
+    },
+    {
+     "text": "But NASA has thought about it very seriously. So imagine that everything that should hold you has failed.",
+     "visual": "mission control",
+     "visual2": "broken rope"
+    },
+    {
+     "text": "Your hand slips. You push off by accident, no harder than you would push a door.",
+     "visual": "astronaut glove",
+     "visual2": "hand pushing door"
+    },
+    {
+     "text": "Say you are leaving at one foot per second. A toddler could keep up with you.",
+     "visual": "toddler walking",
+     "visual2": "astronaut floating"
+    },
+    {
+     "text": "Down on Earth, you would stop by yourself. Up here there is almost nothing to slow you down. After one minute, you are 60 feet away.",
+     "visual": "earth from orbit",
+     "visual2": "astronaut floating"
+    },
+    {
+     "text": "And you are not falling out of the sky. You and the station are both still racing around the Earth at 17,500 miles an hour, side by side.",
+     "visual": "earth from space station",
+     "visual2": "city lights from space"
+    }
+   ]
+  },
+  {
+   "heading": "Why nobody comes to get you",
+   "lines": [
+    {
+     "text": "Your first thought is that they will turn around and pick you up.",
+     "visual": "space station",
+     "visual2": "steering wheel"
+    },
+    {
+     "text": "In the days of the space shuttle, that really was the plan. The shuttle was a ship with a pilot. It could fly over to you until you could grab it.",
+     "visual": "space shuttle orbit",
+     "visual2": "space shuttle cockpit"
+    },
+    {
+     "text": "The space station cannot do that. It is about as big as a football field, and it was never built to chase anybody.",
+     "visual": "football field aerial",
+     "visual2": "space station solar panels"
+    },
+    {
+     "text": "So in the nineties, when NASA was getting ready for the station, its engineers saw the gap. If you come loose, there is no one to fetch you in time.",
+     "visual": "engineers drawing plans",
+     "visual2": "nasa engineers"
+    },
+    {
+     "text": "Which leaves one person who can save you. You.",
+     "visual": "astronaut helmet reflection",
+     "visual2": "astronaut portrait"
+    }
+   ]
+  },
+  {
+   "heading": "Twenty four tiny jets",
+   "lines": [
+    {
+     "text": "On the back of the suit sits a small jetpack. NASA calls it SAFER.",
+     "visual": "astronaut backpack",
+     "visual2": "astronaut spacewalk"
+    },
+    {
+     "text": "It weighs about 83 pounds on Earth, and it has 24 little jets that blow out cold gas. There is no fire in it at all.",
+     "visual": "gas cylinder",
+     "visual2": "air blowing dust"
+    },
+    {
+     "text": "It was made for one job only. To bring back an astronaut who has come loose.",
+     "visual": "astronaut floating",
+     "visual2": "life jacket"
+    },
+    {
+     "text": "Two astronauts tried it out in 1994, without a tether, beside the space shuttle. The test showed that it can stop a tumble and bring you back.",
+     "visual": "space shuttle orbit",
+     "visual2": "astronaut floating free"
+    },
+    {
+     "text": "And tumbling is your first problem. A push is almost never perfectly straight, so you start to turn.",
+     "visual": "spinning view",
+     "visual2": "earth spinning past"
+    },
+    {
+     "text": "Earth, black, station. Earth, black, station. You cannot steer home if you do not know where home is.",
+     "visual": "earth from orbit",
+     "visual2": "black sky stars"
+    },
+    {
+     "text": "So you switch on the automatic hold. It feels the turning, and it fires jets against it until you stand still.",
+     "visual": "spinning top",
+     "visual2": "astronaut helmet"
+    },
+    {
+     "text": "In 2006, a latch on one of these packs came open during a spacewalk, because it had been bumped by accident. A crewmate tied the pack to himself, to be safe, and they carried on working.",
+     "visual": "astronaut spacewalk",
+     "visual2": "duct tape"
+    },
+    {
+     "text": "But in a real emergency, nobody has ever had to use it.",
+     "visual": "fire extinguisher wall",
+     "visual2": "space station"
+    }
+   ]
+  },
+  {
+   "heading": "Three pushes, and no more waste",
+   "lines": [
+    {
+     "text": "Now you can go home. But the tank is small, and that makes this a math problem.",
+     "visual": "fuel gauge",
+     "visual2": "calculator"
+    },
+    {
+     "text": "All the gas together can change your speed by about ten feet per second. That is everything you have.",
+     "visual": "speedometer",
+     "visual2": "gas gauge empty"
+    },
+    {
+     "text": "You are leaving at one foot per second. So the first push only stops you. That costs one.",
+     "visual": "stop sign",
+     "visual2": "astronaut floating"
+    },
+    {
+     "text": "The second push sends you back at the same slow speed. That costs another one.",
+     "visual": "astronaut spacewalk",
+     "visual2": "snail"
+    },
+    {
+     "text": "And the third one brakes, so that you do not crash into the station. Three out of ten.",
+     "visual": "car brakes",
+     "visual2": "space station close up"
+    },
+    {
+     "text": "That looks like plenty. But what if you panic, and hold the stick down?",
+     "visual": "joystick hand",
+     "visual2": "hand shaking"
+    },
+    {
+     "text": "Every bit of speed that you add, you have to take away again. Rush home at five feet per second, and the trip costs you eleven. You do not have eleven.",
+     "visual": "speeding car blur",
+     "visual2": "empty tank"
+    },
+    {
+     "text": "That is why astronauts learn to fly it with short pulses. A little push. Then wait, and look.",
+     "visual": "flight simulator",
+     "visual2": "clock ticking"
+    }
+   ]
+  },
+  {
+   "heading": "Why space does not work like a pool",
+   "lines": [
+    {
+     "text": "There is another reason not to wait too long. And it is the part that the movies leave out.",
+     "visual": "movie theater",
+     "visual2": "swimming pool"
+    },
+    {
+     "text": "In the first minutes, you can think of space as a big empty pool. You push, and you glide in a straight line.",
+     "visual": "swimming pool",
+     "visual2": "swimmer gliding"
+    },
+    {
+     "text": "But you are not in a pool. You are in an orbit. The station is on one track around the Earth, and your little push has put you on another.",
+     "visual": "train tracks",
+     "visual2": "earth orbit animation"
+    },
+    {
+     "text": "Suppose you were pushed forward, in the direction of flight. You would think that you are getting ahead.",
+     "visual": "racing track",
+     "visual2": "runner ahead"
+    },
+    {
+     "text": "You are not. The extra speed lifts you a little higher, and the higher track is longer and slower.",
+     "visual": "mountain road curve",
+     "visual2": "running track aerial"
+    },
+    {
+     "text": "So you climb, the station slides away beneath you, and it starts to pull ahead. You pushed forward, and you fall behind.",
+     "visual": "space station",
+     "visual2": "car overtaking"
+    },
+    {
+     "text": "After one lap around the Earth, that small push of one foot per second has left you more than three miles behind.",
+     "visual": "empty road distance",
+     "visual2": "earth horizon"
+    },
+    {
+     "text": "Every lap adds three more. In orbit, the way to fall behind is to speed up.",
+     "visual": "road signs",
+     "visual2": "clock ticking"
+    }
+   ]
+  },
+  {
+   "heading": "The push that brings you back",
+   "lines": [
+    {
+     "text": "But not every push is like that. And here is the strange piece of luck.",
+     "visual": "lucky coin",
+     "visual2": "compass"
+    },
+    {
+     "text": "Suppose you were pushed straight up, away from the Earth. Or straight down. Or out to the side.",
+     "visual": "arrows sign",
+     "visual2": "earth from orbit"
+    },
+    {
+     "text": "Then you do not go faster or slower along the track. You only bend it a little. And a lap on this new track takes almost exactly the same time.",
+     "visual": "race track aerial",
+     "visual2": "stopwatch"
+    },
+    {
+     "text": "So we ran the numbers. One foot per second, straight up. First you rise, almost 900 feet. Then you drop back, and you drift behind.",
+     "visual": "calculator",
+     "visual2": "writing equations"
+    },
+    {
+     "text": "After 46 minutes, half a lap, you are two thirds of a mile away. The station still looks about ten times as wide as the full Moon.",
+     "visual": "full moon",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "Now do nothing at all. The station slowly begins to grow again.",
+     "visual": "space station approaching",
+     "visual2": "waiting room clock"
+    },
+    {
+     "text": "And after 93 minutes, one full trip around the world, the same math puts you right back where you let go.",
+     "visual": "earth sunrise from space",
+     "visual2": "space station close up"
+    },
+    {
+     "text": "You would drift into the station at the same slow crawl at which you left it. If you are quick, you grab a handle.",
+     "visual": "astronaut handrail",
+     "visual2": "hand grabbing"
+    },
+    {
+     "text": "Please do not count on it. This is the simple version, with a perfect circle and a perfectly straight push. A push that is a little bit forward ruins it.",
+     "visual": "warning sign",
+     "visual2": "crooked arrow"
+    },
+    {
+     "text": "And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.",
+     "visual": "crossing roads aerial",
+     "visual2": "earth orbit animation"
+    },
+    {
+     "text": "It is real physics, and it is what spacecraft use when they plan how to meet each other.",
+     "visual": "spacecraft docking",
+     "visual2": "mission control"
+    }
+   ]
+  },
+  {
+   "heading": "The long wait",
+   "lines": [
+    {
+     "text": "So say it went wrong. The jetpack is empty, and the station gets smaller with every lap. How long do you have?",
+     "visual": "empty gauge",
+     "visual2": "dark space stars"
+    },
+    {
+     "text": "A NASA space suit can keep you alive for about eight and a half hours. That includes half an hour of reserve.",
+     "visual": "space suit",
+     "visual2": "oxygen tank"
+    },
+    {
+     "text": "In that time, you go around the Earth five times. You see a sunrise, and then a sunset, every hour and a half.",
+     "visual": "earth sunrise from space",
+     "visual2": "sunset from space"
+    },
+    {
+     "text": "And it is not silent out there. You hear the fan of your suit, and your own breath.",
+     "visual": "astronaut helmet",
+     "visual2": "breathing fog glass"
+    },
+    {
+     "text": "What ends it is not hunger, and not the cold. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.",
+     "visual": "oxygen mask",
+     "visual2": "air filter"
+    },
+    {
+     "text": "And if you were on the forward track, you are now about 17 miles from the only door.",
+     "visual": "closed door",
+     "visual2": "earth horizon"
+    }
+   ]
+  },
+  {
+   "heading": "The suit that really did it",
+   "lines": [
+    {
+     "text": "It sounds like a story. But a space suit really has made this trip, all the way to the end.",
+     "visual": "space suit museum",
+     "visual2": "storybook"
+    },
+    {
+     "text": "In February 2006, two men on the space station pushed an old Russian suit out into space.",
+     "visual": "russian space suit",
+     "visual2": "astronaut spacewalk"
+    },
+    {
+     "text": "There was no one inside. They had put a radio in it, and it sent out messages for people on the ground. It was called SuitSat.",
+     "visual": "ham radio",
+     "visual2": "radio antenna"
+    },
+    {
+     "text": "For a while, it was a satellite of its own, in the shape of a person.",
+     "visual": "satellite orbit",
+     "visual2": "human silhouette"
+    },
+    {
+     "text": "And then the air began to win. Even at 250 miles up, there is still a trace of it.",
+     "visual": "earth atmosphere",
+     "visual2": "thin clouds from space"
+    },
+    {
+     "text": "It takes about a mile of height from the station every month, and the station has to use engines to climb back up. A suit has no engines.",
+     "visual": "rocket engine",
+     "visual2": "falling leaf"
+    },
+    {
+     "text": "So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south of Australia, and burned up like a shooting star.",
+     "visual": "shooting star",
+     "visual2": "southern ocean"
+    }
+   ]
+  },
+  {
+   "heading": "So how scared should you be?",
+   "lines": [
+    {
+     "text": "Let us put it all together. You let go, and you have three answers, one after the other.",
+     "visual": "three doors",
+     "visual2": "astronaut floating"
+    },
+    {
+     "text": "First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.",
+     "visual": "climbing rope",
+     "visual2": "calm water"
+    },
+    {
+     "text": "And after that, there is only the orbit itself. It may carry you back, or carry you off, and which one it is was decided by the direction of your very first push.",
+     "visual": "compass",
+     "visual2": "earth orbit animation"
+    },
+    {
+     "text": "There is a famous photo from 1984. An astronaut, alone in the black, with nothing holding him.",
+     "visual": "old photograph",
+     "visual2": "astronaut floating free"
+    },
+    {
+     "text": "His name was Bruce McCandless, and he was the first person ever to fly without a line. He went more than 300 feet away from the shuttle.",
+     "visual": "space shuttle orbit",
+     "visual2": "astronaut jetpack"
+    },
+    {
+     "text": "He looks lost in that picture. He was not. He had a big jetpack, full tanks, and a ship with a pilot waiting for him.",
+     "visual": "space shuttle orbit",
+     "visual2": "pilot cockpit"
+    },
+    {
+     "text": "That is the difference between floating and being lost. It is not the distance. It is having a way back.",
+     "visual": "astronaut spacewalk",
+     "visual2": "open door light"
+    }
+   ]
+  }
+ ],
+ "insight": {
+  "chapter": 6,
+  "line": 7,
+  "math": "Clohessy-Wiltshire, lap T = 93 min, n = 2 pi / 5,580 s = 0.001126 per s; push up v = 1 ft/s: height = v/n x sin(nt), at most 888 ft; along the track = 2v/n x (cos(nt) - 1), at most 4v/n = 3,552 ft = 0.67 mile after 46.5 min; at t = 93 min both = 0"
+ },
+ "sources": [
+  "NASA, First flight test results of the Simplified Aid For EVA Rescue (SAFER) propulsion unit (abstract), https://ntrs.nasa.gov/citations/19960020257",
+  "NASA, Hands-Free Control Interfaces for an Extra Vehicular Jetpack, 2013, https://ntrs.nasa.gov/api/citations/20130000757/downloads/20130000757.pdf",
+  "NASA, A SAFER Way, https://www.nasa.gov/image-article/a-safer-way/",
+  "NASA, astronauts inspect and configure a spacesuit jetpack, 2026, https://www.nasa.gov/image-detail/amf-iss074e0374822/",
+  "Wikipedia, Simplified Aid For EVA Rescue, https://en.wikipedia.org/wiki/Simplified_Aid_For_EVA_Rescue",
+  "Wikipedia, Clohessy-Wiltshire equations, https://en.wikipedia.org/wiki/Clohessy%E2%80%93Wiltshire_equations",
+  "Wikipedia, International Space Station, https://en.wikipedia.org/wiki/International_Space_Station",
+  "Wikipedia, Extravehicular Mobility Unit, https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
+  "Wikipedia, SuitSat-1, https://en.wikipedia.org/wiki/SuitSat-1",
+  "Wikipedia, STS-41-B, https://en.wikipedia.org/wiki/STS-41-B",
+  "Wikipedia, Primary life support system, https://en.wikipedia.org/wiki/Primary_life_support_system",
+  "Wikipedia, Orbital decay, https://en.wikipedia.org/wiki/Orbital_decay"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 3/2, 4/8",
+   "url": "https://ntrs.nasa.gov/api/citations/20130000757/downloads/20130000757.pdf",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 1/1, 3/2, 3/4, 3/7, 3/8, 3/9, 4/2",
+   "url": "https://en.wikipedia.org/wiki/Simplified_Aid_For_EVA_Rescue",
+   "access": "opened"
+  },
+  {
+   "at": "1/3, 3/1, 3/3",
+   "url": "https://www.nasa.gov/image-detail/amf-iss074e0374822/",
+   "access": "opened"
+  },
+  {
+   "at": "2/2, 2/3, 2/4, 2/5, 3/3, 3/4",
+   "url": "https://ntrs.nasa.gov/citations/19960020257",
+   "access": "opened"
+  },
+  {
+   "at": "3/4",
+   "url": "https://www.nasa.gov/image-article/a-safer-way/",
+   "access": "opened"
+  },
+  {
+   "at": "1/7, 2/3, 8/5, 8/6",
+   "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+   "access": "opened"
+  },
+  {
+   "at": "1/6",
+   "calc": "1 ft per second x 60 s = 60 ft"
+  },
+  {
+   "at": "4/3 to 4/5",
+   "calc": "stop 1 + go back 1 + brake 1 = 3 ft/s of 10"
+  },
+  {
+   "at": "4/7",
+   "calc": "stop 1 + go back at 5 + brake 5 = 11 ft/s, more than 10"
+  },
+  {
+   "at": "5/3, 5/5, 5/6, 6/3, 6/10, 6/11",
+   "url": "https://en.wikipedia.org/wiki/Clohessy%E2%80%93Wiltshire_equations",
+   "access": "opened"
+  },
+  {
+   "at": "5/7, 5/8",
+   "calc": "push forward v = 0.3048 m/s: after one lap 3 x v x 5,580 s = 5,102 m = 3.17 miles behind (matrix on the Clohessy-Wiltshire page)"
+  },
+  {
+   "at": "6/6",
+   "calc": "the station is 109 m wide: 109 / 1,083 = 5.8 degrees, the full Moon is 0.5 degrees"
+  },
+  {
+   "at": "6/4 to 6/10",
+   "calc": "v/n = 270.7 m = 888 ft up; 4v/n = 1,083 m = 0.67 mile behind at half a lap; back at 0 after 93 min with the speed of the start; straight down is the mirror image, to the side comes back every half lap"
+  },
+  {
+   "at": "7/2",
+   "url": "https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
+   "access": "opened"
+  },
+  {
+   "at": "7/3",
+   "calc": "8.5 h x 60 / 93 min = 5.5 laps"
+  },
+  {
+   "at": "7/4, 7/5",
+   "url": "https://en.wikipedia.org/wiki/Primary_life_support_system",
+   "access": "opened"
+  },
+  {
+   "at": "7/6",
+   "calc": "5.5 laps x 3.17 miles = 17.4 miles"
+  },
+  {
+   "at": "8/2 to 8/4, 8/7",
+   "url": "https://en.wikipedia.org/wiki/SuitSat-1",
+   "access": "opened"
+  },
+  {
+   "at": "8/6",
+   "url": "https://en.wikipedia.org/wiki/Orbital_decay",
+   "access": "opened"
+  },
+  {
+   "at": "8/7",
+   "calc": "3 February to 7 September 2006 = 216 days = 7 months"
+  },
+  {
+   "at": "9/4, 9/5, 9/6",
+   "url": "https://en.wikipedia.org/wiki/STS-41-B",
+   "access": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written 2026-12-24. Every URL in evidence was opened and the passage read (the 1994 flight test as an abstract). The orbit numbers are our own, from the matrix on the Clohessy-Wiltshire page: do them again. Look hardest at: 1/1 (\"has never happened\": the opened page says only that SAFER was never needed in an emergency), 1/2 (tethers and holds: common knowledge, only the use of tethers is in an opened page), 2/2, 2/4 (the abstract: the Orbiter would maneuver to the crew member), 7/4 (fans: PLSS page; \"the fan is in the PLSS page), 7/5 (what ends it), 9/6 (tanks and pilot)."
+ }
+}

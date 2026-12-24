@@ -48,11 +48,11 @@
    "text": "Then, about 11,000 miles out, Earth pulls so much harder on the near side that the Moon starts to break apart.",
    "visual": "moon surface craters close",
    "clips": [
+    "card:308-roche",
+    "card:308-roche@2",
     "pb:30960",
-    "pb:71663",
-    "pb:217245"
-   ],
-   "label": "11,000 MILES"
+    "pb:71663"
+   ]
   },
   {
    "text": "Some pieces could rain down. The rest could spread out into a ring around Earth, like Saturn's.",
@@ -158,5 +158,28 @@
    "line 3: 'MASSIVE FLOODS' -> '1,000X TIDES'",
    "line 5: 'Some pieces rain down. The rest spread out into a ring, a bright arch across the night sky.' -> 'Some pieces could rain down. The rest could spread out into a ring around Earth, like Saturn's.'"
   ]
+ },
+ "cards": {
+  "308-roche": {
+   "card": "approach",
+   "body": {
+    "name": "Earth",
+    "num": 7918,
+    "look": "earth"
+   },
+   "mover": {
+    "name": "Moon",
+    "num": 2159,
+    "look": "moon"
+   },
+   "start": 30000,
+   "limit": 11000,
+   "limit_name": "breaks apart here",
+   "label": {
+    "count": true,
+    "unit": "MILES",
+    "sub": "from Earth to the Moon"
+   }
+  }
  }
 }
