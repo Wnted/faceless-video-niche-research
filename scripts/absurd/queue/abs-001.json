@@ -104,7 +104,7 @@
     ]
    ],
    "hot": "gravity",
-   "cap": 1520,
+   "cap": 300,
    "say": "Grandma found the receipt for GRAVITY!!",
    "how": "Gasping, he cannot believe it, very fast, the pitch jumps up on the last word.",
    "voice": {
@@ -375,17 +375,17 @@
     [
      0,
      "creak",
-     0.2
+     0.1
     ],
     [
      0.15,
      "boing",
-     0.55
+     0.35
     ],
     [
      0.2,
      "zip_up",
-     0.4
+     0.22
     ],
     [
      0.72,
@@ -404,14 +404,15 @@
     ]
    ],
    "hot": "after",
-   "up": 2,
+   "up": 4,
    "say": "So Grandpa went AFTER it!!",
    "how": "Speaking faster and faster, louder and louder.",
    "voice": {
     "exaggeration": 1.0,
     "cfg": 0.4,
     "gain": 0
-   }
+   },
+   "wait": 0.1
   },
   {
    "who": "N",
@@ -552,12 +553,12 @@
     [
      0,
      "whip",
-     0.2
+     0.08
     ],
     [
      0.04,
      "thud",
-     0.25
+     0.12
     ],
     [
      0.3,
@@ -581,7 +582,7 @@
     ]
    ],
    "hot": "space",
-   "up": 3,
+   "up": 5,
    "wait": 0.12,
    "say": "Our match is in SPACE!!",
    "how": "Losing his mind, very fast.",
@@ -1047,11 +1048,6 @@
    ],
    "sfx": [
     [
-     0,
-     "tapestop",
-     0.5
-    ],
-    [
      0.72,
      "squeak",
      0.18
@@ -1241,7 +1237,11 @@
     "exaggeration": 0.9,
     "cfg": 0.4,
     "gain": 0
-   }
+   },
+   "cap": [
+    285,
+    null
+   ]
   },
   {
    "who": "G",
@@ -1260,7 +1260,7 @@
      0.25
     ],
     [
-     1.1,
+     0.55,
      "fall",
      0.2
     ]
@@ -1282,32 +1282,28 @@
    "shots": [
     [
      "en_dark",
-     0
+     0,
+     "pull"
     ]
    ],
    "sfx": [
     [
      0,
      "switch",
-     0.8
-    ],
-    [
-     0.02,
-     "powerdown",
-     0.55
+     0.6
     ],
     [
      0.12,
      "pop2",
-     0.3
+     0.12
     ],
     [
      0.24,
      "pop2",
-     0.3
+     0.12
     ]
    ],
-   "wait": 0.35,
+   "wait": 0.5,
    "up": 2,
    "say": "How much did you get?",
    "how": "Quiet, suddenly very interested.",
@@ -1315,7 +1311,8 @@
     "exaggeration": 0.5,
     "cfg": 0.5,
     "gain": -2
-   }
+   },
+   "cap": 1325
   },
   {
    "who": "P",
@@ -1324,7 +1321,8 @@
    "shots": [
     [
      "en_dark2",
-     0
+     0,
+     "push"
     ]
    ],
    "sfx": [
@@ -1347,7 +1345,8 @@
     "exaggeration": 0.5,
     "cfg": 0.5,
     "gain": -2
-   }
+   },
+   "cap": 1325
   }
  ]
 }

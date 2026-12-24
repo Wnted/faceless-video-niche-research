@@ -78,7 +78,7 @@ def overlay(im, caps, t, y=CAP_Y):
 
 def painter(s, pl):
     """draw(picture, frame) puts the captions (and the effects of the fast kind) on a frame."""
-    if s.get("bpm"): caps = B.captions(s, pl); return lambda im, k: B.caption(B.effects(im, pl, k), caps, k / FPS, cap_y(s, pl, k / FPS))
+    if s.get("bpm"): caps = B.captions(s, pl); return lambda im, k: B.caption(B.effects(im, pl, k), caps, k / FPS)
     caps = captions(s, pl); return lambda im, k: overlay(im, caps, k / FPS, cap_y(s, pl, k / FPS))
 
 

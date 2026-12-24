@@ -72,7 +72,7 @@ jobs:
         uses: actions/download-artifact@v4
         with: {name: absurd-plans, path: oldplans, run-id: "${{ inputs.frames_from }}", github-token: "${{ github.token }}"}
       - if: inputs.frames_from != ''
-        run: python src/absurd_beat.py same oldplans/${{ matrix.id }}/plan.json work/${{ matrix.id }}/plan.json
+        run: python src/absurd_beat.py same oldplans/${{ matrix.id }}/plan.json work/${{ matrix.id }}/plan.json work/${{ matrix.id }}/frames
       - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage finish --out out
       - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage listen --out out   # speech-to-text, no person listens
       - uses: actions/upload-artifact@v4

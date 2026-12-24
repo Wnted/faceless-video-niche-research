@@ -2,7 +2,8 @@
 depend on the voice; another voice needs no new frames as long as it fits its lines. Used by src/absurd_shorts.py, format in docs/absurd-shorts.md.
   line: who, text, beats, shots [[name, start as a share of the line, "whip" | "flash" | "lines" ...]], sfx [[seconds since the start of the line, name, volume]],
         hot = the word that is shown big and yellow, wait = seconds before the voice starts, spill = seconds the voice may run into the next line,
-        up = dB for a line that music and effects cover
+        up = dB for a line that music and effects cover, cap = height of its caption (a list gives one for every shot, null = the usual place)
+        shot effects: whip, flash, lines, pull (starts close and moves back), push (moves in, with a knock at the end)
   script: music [[beat, level 0 to 4]], voice = folder under scripts/absurd/voice/<id>/ with NN.ogg and takes.json"""
 import json, math, random, re, subprocess, tempfile
 from functools import lru_cache
@@ -13,6 +14,8 @@ import render as R
 import absurd_core as C
 
 FPS, FAST = 30, 1.38
+CAP_Y, CX, HALF = 1280, 495, 435   # captions stay left of TikTok's buttons and above its text (SAFE in src/tiktok_quiz.py), also at their biggest
+GROW, PEAK = (.03, .10), 1.105     # how much a caption grows while it stands (normal, hot); the biggest it ever gets, with the pop
 COLOR = {"N": (255, 255, 255), "G": (226, 170, 255), "C": (150, 236, 224), "P": (160, 240, 130), "K": (255, 140, 130), "W": (255, 176, 206)}
 
 
@@ -59,32 +62,37 @@ def groups(l):
     return out + ([(cur, False)] if cur else [])
 
 
+def height(l, pl, t):
+    c = l.get("cap"); shot = next((p["shot"] for p in reversed(pl["shots"]) if p["a"] <= t + .02), None); names = [x[0] for x in l["shots"]]
+    return (c[names.index(shot)] if isinstance(c, list) and shot in names else c if isinstance(c, int) else None) or CAP_Y
+
+
 def captions(s, pl):
-    """[(start, end, text, hot, who)]: by the heard words when their number fits, else by word length."""
+    """[(start, end, text, hot, who, y)]: by the heard words when their number fits, else by word length."""
     res = []
     for l, (a, b, e), ws in zip(s["lines"], pl["lines"], pl["words"]):
         if not l["text"]: continue
         g = groups(l); n = sum(len(c) for c, _ in g); exact = len(ws) == n; k, x, tot = 0, a, sum(sum(len(w) + 1.5 for w in c) for c, _ in g); st = []
         for c, _h in g: st.append(max(a, ws[k][1] - .03) if exact else x); k += len(c); x += (b - a) * sum(len(w) + 1.5 for w in c) / tot
         end = min(e, max(b, st[-1] + .25) + .30) if l.get("cut") else max(e, b)
-        for j, (c, h) in enumerate(g): res.append([st[j], st[j + 1] if j + 1 < len(st) else end, " ".join(c).rstrip(".,"), h, l.get("who", "N")])
+        for j, (c, h) in enumerate(g): res.append([st[j], st[j + 1] if j + 1 < len(st) else end, " ".join(c).rstrip(".,"), h, l.get("who", "N"), height(l, pl, st[j])])
     for p, q in zip(res, res[1:]): p[1] = min(p[1], q[0])
     return [tuple(x) for x in res if x[1] - x[0] > .02]
 
 
 @lru_cache(None)
 def word_image(text, hot, who):
-    size = 168 if hot else 112; f = R.font("Black", size)
-    while f.getlength(text) > 900: size -= 4; f = R.font("Black", size)
-    im = Image.new("RGBA", (1080, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); st = 15 if hot else 12; d.text((540, 138), text, font=f, fill=(0, 0, 0, 120), anchor="mm", stroke_width=st + 3, stroke_fill=(0, 0, 0, 120)); d.text((540, 128), text, font=f, fill=(255, 222, 30) if hot else COLOR.get(who, COLOR["N"]), anchor="mm", stroke_width=st, stroke_fill=(16, 12, 20)); return im
+    size = 168 if hot else 112; st = 15 if hot else 12; f = R.font("Black", size); room = 2 * HALF / PEAK - 2 * (st + 3) - 6   # the grown word with its outline
+    while f.getlength(text) > room: size -= 2; f = R.font("Black", size)
+    im = Image.new("RGBA", (1080, 260), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.text((540, 138), text, font=f, fill=(0, 0, 0, 120), anchor="mm", stroke_width=st + 3, stroke_fill=(0, 0, 0, 120)); d.text((540, 128), text, font=f, fill=(255, 222, 30) if hot else COLOR.get(who, COLOR["N"]), anchor="mm", stroke_width=st, stroke_fill=(16, 12, 20)); return im
 
 
-def caption(im, caps, t, y):
-    for a, b, text, hot, who in caps:
+def caption(im, caps, t):
+    for a, b, text, hot, who, y in caps:
         if a <= t < b:
-            x = min(1, (t - a) / (.16 if hot else .11)); k = 1 + 2.2 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2; k = max(.25, k) * (1 + (.10 if hot else .03) * min(1, (t - a) / .5)); c = word_image(text, hot, who).resize((int(1080 * k), int(260 * k)), Image.BILINEAR)
+            x = min(1, (t - a) / (.16 if hot else .11)); k = 1 + 2.2 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2; k = max(.25, k) * (1 + GROW[hot] * min(1, (t - a) / .5)); c = word_image(text, hot, who).resize((int(1080 * k), int(260 * k)), Image.BILINEAR)
             if hot: c = c.rotate(3.5 * math.exp(-5 * (t - a)) * math.sin(38 * (t - a)), Image.BILINEAR)
-            im.paste(c, (540 - c.width // 2, y - c.height // 2), c); break
+            im.paste(c, (CX - c.width // 2, y - c.height // 2), c); break
     return im
 
 
@@ -99,6 +107,8 @@ def rays(seed):
 def effects(im, pl, k):
     t = k / FPS + 1e-6; i = max(j for j, p in enumerate(pl["shots"]) if p["a"] <= t); p = pl["shots"][i]; n = k - math.ceil(p["a"] * FPS - 1e-6); left = math.ceil(p["b"] * FPS - 1e-6) - 1 - k; nxt = pl["shots"][i + 1]["fx"] if i + 1 < len(pl["shots"]) else []
     m = (34, 18, 9, 4)[n] if "whip" in p["fx"] and n < 4 else (20, 8)[left] if "whip" in nxt and left < 2 else 0
+    z = (t - p["a"]) / (p["b"] - p["a"]); g = 1 + .7 * (1 - z) ** 3 if "pull" in p["fx"] else 1 + .10 * z + .16 * math.exp(-7 * (z - .7)) * (z >= .7) if "push" in p["fx"] else 1
+    if g > 1.002: w, h = 1080 / g, 1920 / g; im = im.resize((1080, 1920), Image.BICUBIC, box=(540 - w / 2, 850 - 850 / g, 540 + w / 2, 850 - 850 / g + h))
     if m: im = im.resize((1080 // m, 1920), Image.BOX).resize((1080, 1920), Image.BICUBIC)
     if "lines" in p["fx"]: r = rays(k // 2 % 4); im.paste(r, (0, 0), r)
     if "flash" in p["fx"] and n < 3: im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), (.75, .4, .15)[n])
@@ -140,13 +150,19 @@ def mix(s, pl, parts, wav, sr):
         if p is not None: put(voice, p, a, 10 ** (l.get("up", 0) / 20))
     env = np.convolve(np.abs(voice[::480]), np.ones(12) / 12, "same"); duck = 1 - .58 * np.clip(np.interp(np.arange(len(out)) / 480, np.arange(len(env)), env) / .06, 0, 1); m = drive(s, pl["total"]); out[:len(m)] += m * .24 * duck[:len(m)]; t = 0.0; fx = np.zeros_like(out)
     for l in s["lines"]:
-        for at, name, vol in l.get("sfx") or []: put(fx, X.load(name), t + at, vol)
+        for at, name, vol in l.get("sfx") or []:
+            x = X.load(name); stop = min((q * 60 / s["bpm"] for q, v in s["music"] if v == 0 and q * 60 / s["bpm"] > t + at + 1e-6), default=1e9)   # a dead stop cuts the tails of the effects too
+            n_ = int((stop - t - at) * sr)
+            if n_ < len(x): x = x[:n_].copy(); f = min(400, n_); x[n_ - f:] *= np.linspace(1, 0, f)
+            put(fx, x, t + at, vol)
         t += l["beats"] * 60 / s["bpm"]
     out += fx * (1 - .45 * (1 - duck) / .58) + voice * 1.55; R.write_wav(wav, np.tanh(out[:n] * .9) / .95, sr); return F.master(wav)
 
 
-if __name__ == "__main__":   # python src/absurd_beat.py same old/plan.json new/plan.json: may the frames of the old run be used again?
+if __name__ == "__main__":   # python src/absurd_beat.py same old/plan.json new/plan.json frames: may the frames of the old run be used again?
     import sys
     a, b = (json.loads(Path(p).read_text()) for p in sys.argv[2:4])
     if not a.get("pic") or a["pic"] != b.get("pic"): sys.exit("the pictures changed since that run: render the frames again")
+    small = [f.name for f in sorted(Path(sys.argv[4]).glob("*.jpg")) if Image.open(f).size != (1080, 1920)]
+    if small: sys.exit(f"{len(small)} frames of that run are a draft size, first {small[0]}: render them in full")
     print("same pictures, the old frames fit")

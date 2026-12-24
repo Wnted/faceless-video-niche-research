@@ -110,7 +110,36 @@ def test_the_rule_stops_the_test(tmp_path):
 
 def test_captions_can_move_out_of_the_way():
     pl = A.rough(ONE); assert A.cap_y(ONE, pl, .5) == ONE["lines"][0]["cap"] and A.cap_y(ONE, pl, pl["lines"][3][0] + .1) == A.CAP_Y
-    assert all(700 <= l.get("cap", A.CAP_Y) <= 1560 for s in S.values() for l in s["lines"])
+    assert all(700 <= l.get("cap", A.CAP_Y) <= 1560 for s in S.values() if not s.get("bpm") for l in s["lines"])   # the fast kind: next test
+
+
+def test_fast_captions_stay_clear_of_the_app_buttons():
+    """Every caption at every frame, measured on the pixels, against the zone of src/tiktok_quiz.py. 200 = the tabs at the top."""
+    import tiktok_quiz as Q
+    from PIL import Image
+    parts, info = B.voices(ONE, X.SR)
+    for pl in (B.plan(ONE), B.plan(ONE, info)):
+        caps = B.captions(ONE, pl); assert len(caps) > 60 and caps[0][5] == 300 and {c[5] for c in caps if c[2] == "SUN!"} == {B.CAP_Y} and {c[5] for c in caps if c[2] == "A receipt for"} == {285}
+        for c in caps:
+            for k in range(int(c[0] * A.FPS) + 1, int(min(c[1], c[0] + .7) * A.FPS) + 1):
+                im = Image.new("L", (1080, 1920)); x = B.caption(im.convert("RGB"), [c[:4] + ("N",) + c[5:]], k / A.FPS).getbbox()
+                if x: assert x[0] >= 40 and x[2] <= Q.SAFE["right"] and x[1] >= 200 and x[3] <= Q.SAFE["bottom"], (c, k, x)
+
+
+def test_a_dead_stop_is_silent(tmp_path):
+    """Before the whisper and before the punchline the whole mix is silent for .2 s, not only the music."""
+    import soundfile as sf
+    parts, info = B.voices(ONE, X.SR); pl = B.plan(ONE, info); w = tmp_path / "a.wav"; B.mix(ONE, pl, parts, w, X.SR); m, r = sf.read(w); m = np.abs(m if m.ndim == 1 else m.max(1)); b = 60 / ONE["bpm"]
+    for q in [q for q, v in ONE["music"] if v == 0]:
+        x = m[int(q * b * r):int((q * b + .6) * r)]; quiet = [x[i:i + int(.2 * r)].max() for i in range(0, int(.35 * r), 480)]; assert min(quiet) < .02, (q, min(quiet))
+
+
+def test_draft_frames_are_not_used_again(tmp_path):
+    import subprocess, sys
+    from PIL import Image
+    (tmp_path / "p.json").write_text(json.dumps(B.plan(ONE))); (tmp_path / "f").mkdir(); go = lambda: subprocess.run([sys.executable, str(ROOT / "src/absurd_beat.py"), "same", *[str(tmp_path / "p.json")] * 2, str(tmp_path / "f")], capture_output=True, text=True)
+    Image.new("RGB", (1080, 1920)).save(tmp_path / "f/00000.jpg"); assert go().returncode == 0
+    Image.new("RGB", (432, 768)).save(tmp_path / "f/00001.jpg"); r = go(); assert r.returncode and "draft size" in r.stderr
 
 
 def test_written_rule():
