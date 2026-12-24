@@ -66,6 +66,21 @@ class PhoneCheck(unittest.TestCase):
         self.assertIn("covered", kinds([at(930), at(934), at(938), at(942)]))  # a slow drift is still standing there
         self.assertNotIn("covered", kinds([at(820), at(940), at(1090), at(1200)]))
 
+    def test_specks_are_confetti_but_small_words_are_not(self):
+        full = [(240, y, 840, y + 160) for y in range(240, 1500, 220)]
+        self.assertIn("off", kinds([page(*full, (100, 280, 230, 330))] * 4))        # a piece of text beside the block pulls it off the middle
+        self.assertEqual(kinds([page(*full, (110, 280, 140, 312), (120, 940, 150, 960))] * 4), set())  # two pieces of confetti do not
+        im = page(*full); ImageDraw.Draw(im).text((900, 1000), "small", font=R.font("Bold", 34), fill=(255, 255, 255))
+        self.assertIn("covered", kinds([im] * 4))                                    # letters are small, a word is not
+
+    def test_confetti_that_crosses_itself(self):
+        """Seen in rendered videos: two flying pieces overlap in three frames running, far left of the answers."""
+        q = dict(q="In medical parlance, what is an AKA?", options=["The removal of a limb", "Return of the King", "Leonardo da Vinci", "Lt. Barbara Duran"], answer="Return of the King", difficulty="hard")
+        sc = TS.Trivia(R.QTHEMES["midnight"], np.random.default_rng(1))
+        ps = [R.P(kind="reveal", i=1, n=4, q=q, lt=t, T=t, cd=3.0, hook="", hook_until=2, words=[], opts_at=0, lead=0, last=False, closing_text="", ask=None, think=4.0, qd=2.0)
+              for t in (4 / 30 + 0.4, 4 / 30 + 0.6, 4 / 30 + 0.8)]
+        self.assertEqual(C.check_frames([R.A.compose(sc.bg.frame(p.T), sc.frame(p)) for p in ps]), [])
+
     def test_boxes_for_3d(self):
         self.assertEqual(C.check_boxes({"main subject": (300, 500, 780, 1300), "title": (200, 240, 880, 400)}), [])
         self.assertEqual(len(C.check_boxes({"main subject": (300, 500, 900, 1300), "title": (200, 100, 880, 300)})), 3)
