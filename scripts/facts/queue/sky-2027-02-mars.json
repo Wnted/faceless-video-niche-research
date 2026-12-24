@@ -17,8 +17,8 @@
    "label": "FEB 19",
    "clips": [
     "nasa:PIA00407",
-    "pb:87888",
-    "pb:1099"
+    "pb:1099",
+    "pb:234080"
    ]
   },
   {
@@ -38,9 +38,9 @@
    "visual2": "deep space",
    "label": "63 MILLION MILES",
    "clips": [
-    "nasa:PIA00003",
     "pb:208206",
-    "pb:170153"
+    "nasa:PIA11181",
+    "nasa:PIA18244"
    ]
   },
   {
