@@ -20,6 +20,8 @@ OFF, EMPTY = 15, 250           # px in the video
 EDGE = 70                      # brightness step (0-255) between neighbours, in any colour
 SLACK = 4                      # px of blur a zone's border allows
 SPECK = 48                     # px: a piece of confetti is at most 43 from corner to corner
+LONG = 5                       # frames in a row (0.8 s) a piece that small has to pull a block off the middle: different flying pieces are sometimes
+                               # in one place three frames running, never five; what really stands there stays
 MIN_PX = 40                    # this many edge pixels (half size) make a thing
 MIN_BAND = (50, 480)           # height, width of a block that has to stand on the middle: half the phone (a narrow one may be the text of a faded answer)
 
@@ -78,8 +80,16 @@ def _split(m, w, y0, y1, x0, x1):
             if p[c:d, a:b].any(): _split(m, w, y0 + c, y0 + d, x0 + a, x0 + b)
 
 
+def _only_specks(m, x0, y0, x1, y1):
+    """Is it only confetti-sized pieces that reach further out than the other side of the block? Then the block itself may stand on the middle."""
+    o = np.zeros_like(m); ys = slice(y0 // 2, y1 // 2)
+    if x0 + x1 < 2 * Z.CX: xs = slice(x0 // 2, (2 * Z.CX - x1 - OFF) // 2)
+    else: xs = slice((2 * Z.CX - x0 + OFF) // 2, x1 // 2)
+    o[ys, xs] = m[ys, xs]; return not _no_specks(o).any()
+
+
 def look(ms):
-    """Problems [(kind, text)] of SPAN following edge masks."""
+    """Problems [(kind, text)] of SPAN following edge masks. "off?" = off the middle only by pieces as small as confetti."""
     out = _look(ms)
     return _look(ms, True) if any(k != "empty" for k, _ in out) else out
 
@@ -100,7 +110,7 @@ def _look(ms, clean=False):
     for x0, y0, x1, y1 in blocks(still):  # off in the parts that stay and in the first and the last frame: not just sliding or popping in
         c = (x0 + x1) / 2 - Z.CX
         if y1 - y0 >= MIN_BAND[0] and x1 - x0 >= MIN_BAND[1] and abs(c) > OFF and all(aside(e, y0, y1, 1 if c > 0 else -1) for e in ends):
-            out.append(("off", f"the block at y {y0} to {y1} (x {x0} to {x1}) stands {abs(c):.0f} px {'left' if c < 0 else 'right'} of the middle"))
+            out.append(("off?" if _only_specks(still, x0, y0, x1, y1) else "off", f"the block at y {y0} to {y1} (x {x0} to {x1}) stands {abs(c):.0f} px {'left' if c < 0 else 'right'} of the middle"))
     seen = np.logical_or.reduce(ms)[Z.Y0 // 2:Z.Y1 // 2, Z.CROP // 2:(Z.W - Z.CROP) // 2].sum(1) >= 2
     for a, b in _runs(~seen):
         if 2 * (b - a) > EMPTY: out.append(("empty", f"nothing between y {Z.Y0 + 2 * a} and {Z.Y0 + 2 * b} ({2 * (b - a)} px)"))
@@ -124,7 +134,8 @@ def check_frames(ims, fps=FPS):
         found = {}
         for kind, text in look(ms): found.setdefault(text.split(",")[0] if kind == "covered" else kind, (kind, text))
         runs = {key: runs.get(key, 0) + 1 for key in found}
-        out += [((k - SPAN + 1) / fps, *found[key]) for key, n in runs.items() if n == 1]
+        out += [((k - SPAN + 1) / fps, *found[key]) for key, n in runs.items() if n == 1 and key != "off?"]
+        if runs.get("off?") == LONG - SPAN + 1: out.append(((k - LONG + 1) / fps, "off", found["off?"][1]))
     if k + 1 < SPAN: raise ValueError("not enough frames to look at")
     return out
 
