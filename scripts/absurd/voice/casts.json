@@ -76,7 +76,7 @@
  },
  "design": {
   "engine": "qwen-design",
-  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person.",
+  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person. The narrator is a shrieking child: too much of the same height next to the grandmother.",
   "cast": {
    "N": {
     "voice": "A hyperactive twelve year old American boy with a bright, high, squeaky voice, telling the craziest story of his life. Extremely expressive, exaggerated cartoon acting, huge jumps in pitch, very fast."
@@ -97,5 +97,30 @@
     "voice": "A cheerful, dim, very friendly teenage boy with a goofy, nasal, drawling voice."
    }
   }
+ },
+ "comedian": {
+  "engine": "qwen-design",
+  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person.",
+  "cast": {
+   "N": {
+    "voice": "A young American comedian with a warm, mid pitched, slightly raspy male voice that cracks when he gets excited, telling his best friends the craziest thing that ever happened to him. Wildly expressive: huge jumps between a low growl, a whisper and a scream. Talks very fast."
+   },
+   "G": {
+    "voice": "A tiny, furious ninety year old British grandmother with a croaky, scratchy, bossy cartoon voice. Talks fast."
+   },
+   "C": {
+    "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
+   },
+   "P": {
+    "voice": "A jolly very old grandfather with a deep, rumbling, wheezy voice."
+   },
+   "W": {
+    "voice": "A very large, very lazy cartoon cow: an extremely low, deep, slow, mooing contralto."
+   },
+   "K": {
+    "voice": "A cheerful, dim, very friendly teenage boy with a goofy nasal voice. Talks fast."
+   }
+  },
+  "seed": 40
  }
 }
