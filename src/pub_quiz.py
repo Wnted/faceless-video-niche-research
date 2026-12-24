@@ -605,7 +605,7 @@ def description(rounds, chapters, ts):
             "Quick questions, emoji codes, odd one out, true or false, and a final where an answer before the choices show is worth three points. "
             f"Keep score (up to {total_points(rounds)} points) and tell us your total!\n\nChapters:\n" + "\n".join(f"{ts(s)} {l}" for s, l in chapters)
             + "\n\nPlay it with friends: pause after each round and compare."
-            + (f"\n\nWe wrote these questions ourselves and checked the answers against published pages, including {', '.join(src)}." if src else "")
+            + (f"\n\nWe wrote these questions ourselves. The facts in the quick questions, the claims and the final were checked against published pages, including {', '.join(src)}." if src else "")
             + "\nWhich question is easy or hard is our own estimate. Flag drawings: github.com/hampusborgos/country-flags (public domain)."
               " Emoji: Noto Color Emoji (Google, SIL Open Font License).\n\n#pubquiz #quiz #trivia #quizwithanswers #familygamenight")
 
