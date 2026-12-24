@@ -1,0 +1,493 @@
+{
+ "id": "029",
+ "order": 47,
+ "title": "What Scientists Found Inside the Wood of a Stradivarius",
+ "topic": "science history",
+ "pattern": "suspects",
+ "hook_text": "SIX SUSPECTS, ONE SECRET",
+ "thumb_text": "SALT AND BORAX",
+ "thumb_subject": "quiz/violin",
+ "alt_title": "Six Suspects for the Secret of the Stradivarius, and One Nasty Surprise",
+ "description": "One violin sold for 15.9 million dollars, and for two hundred years people have looked for its secret. We line up six suspects: the cold winters, the varnish, the holes, the wood itself, the years, and one that nobody had on the list. Chips of real Stradivari wood went into the laboratory, and there really was something in them. Then comes the test that nobody likes to talk about, in which the best players in the world were not allowed to see what they played.",
+ "tags": [
+  "stradivarius",
+  "stradivari violin",
+  "violin",
+  "cremona",
+  "antonio stradivari",
+  "secret of stradivarius",
+  "blind test",
+  "wood",
+  "music history",
+  "science history"
+ ],
+ "insight": {
+  "chapter": 6,
+  "line": 6,
+  "math": "0.5 mm / 0.2 mm = 2.5 times deeper than a brushed-on solution gets"
+ },
+ "hook": "This violin was sold for 15.9 million dollars. It is 300 years old, and nobody can say for sure why it sounds the way it does. So scientists took tiny chips of wood from inside violins like this one, and looked at what was in them. And there was something in there that does not belong in a tree.",
+ "chapters": [
+  {
+   "heading": "The case",
+   "lines": [
+    {
+     "text": "The maker was Antonio Stradivari. He worked in Cremona, a small city in Italy, and he built more than 1,100 instruments. About 650 of them are still here.",
+     "visual": "cremona italy",
+     "visual2": "violin workshop"
+    },
+    {
+     "text": "He never wrote down a secret, as far as anybody knows. And for more than 200 years, people have tried to copy him.",
+     "visual": "old handwriting",
+     "visual2": "violin maker"
+    },
+    {
+     "text": "There are thousands of violins with his name on the label. The label proves nothing. Many of them were built long after he had died.",
+     "visual": "violin label",
+     "visual2": "old violin"
+    },
+    {
+     "text": "So let us do this like a police case. We have six suspects. We go through them one by one, and we throw out everybody who has an alibi.",
+     "visual": "police lineup silhouettes",
+     "visual2": "detective board"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect one: the cold",
+   "lines": [
+    {
+     "text": "The first one is the weather. When Stradivari was alive, Europe had some very cold decades. People call them the Little Ice Age.",
+     "visual": "frozen river winter",
+     "visual2": "snow forest"
+    },
+    {
+     "text": "Trees grow slowly in the cold, and their rings get narrow. So the idea was simple. Cold winters gave him denser wood than anybody has today.",
+     "visual": "tree rings",
+     "visual2": "spruce forest snow"
+    },
+    {
+     "text": "It is a lovely story. So in the end, somebody put violins into a hospital scanner. All in all, there were 30 instruments, old and new.",
+     "visual": "ct scanner",
+     "visual2": "violin"
+    },
+    {
+     "text": "The scanner can weigh wood without a scratch. And on average, the old wood from Cremona was just as dense as the new wood.",
+     "visual": "ct scan",
+     "visual2": "wood plank texture"
+    },
+    {
+     "text": "There was one difference. In the old violins, the light and the dark parts of each ring were more alike. That is still interesting. But a better tree is not the answer.",
+     "visual": "tree rings macro",
+     "visual2": "wood grain"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect two: the varnish",
+   "lines": [
+    {
+     "text": "The second suspect has always been the favorite one. The varnish. That deep, red and golden shine.",
+     "visual": "violin close up",
+     "visual2": "varnish brush"
+    },
+    {
+     "text": "People have dreamed of everything in there. Amber, egg white, honey, and secret powders.",
+     "visual": "amber stone",
+     "visual2": "honey"
+    },
+    {
+     "text": "Then a chemist from France looked at the real thing. He found oil, resin from trees, and a bit of color. No amber, and no egg.",
+     "visual": "chemist laboratory",
+     "visual2": "tree resin"
+    },
+    {
+     "text": "It was the same kind of varnish that others in the city could use, too. And something very close to it is still used today.",
+     "visual": "painting wood brush",
+     "visual2": "violin workshop"
+    },
+    {
+     "text": "So we can let the varnish go. It is beautiful, but it is innocent.",
+     "visual": "violin shining",
+     "visual2": "open door light"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect three: the holes",
+   "lines": [
+    {
+     "text": "Number three is hiding in plain sight. Look at the two long holes in the front. They have the shape of the letter f.",
+     "visual": "violin f hole",
+     "visual2": "violin close up"
+    },
+    {
+     "text": "The ancestors of the violin had simple round holes. Over hundreds of years, they got longer and thinner.",
+     "visual": "old lute",
+     "visual2": "guitar sound hole"
+    },
+    {
+     "text": "In 2015, engineers found out why that matters. The air does not come out through the middle of the hole. Most of it moves along the edge.",
+     "visual": "air flow smoke",
+     "visual2": "engineer computer"
+    },
+    {
+     "text": "A long, thin hole has much more edge. So it makes the low notes stronger, with the same work.",
+     "visual": "violin playing",
+     "visual2": "sound waves"
+    },
+    {
+     "text": "In the workshops of Cremona, the holes grew by about 30 percent in 200 years. And the power of the air in there went up by about 60 percent.",
+     "visual": "violin workshop",
+     "visual2": "measuring wood"
+    },
+    {
+     "text": "And here is the best part. It may not even have been a plan. The changes are so small that they could have been little mistakes. The violins with the lucky mistakes sounded better, so people copied those.",
+     "visual": "carving wood",
+     "visual2": "violin maker hands"
+    },
+    {
+     "text": "So the holes did help. But anybody can measure them and saw them out today. That cannot be the whole secret.",
+     "visual": "saw wood",
+     "visual2": "ruler measuring"
+    }
+   ]
+  },
+  {
+   "heading": "A witness: the voice",
+   "lines": [
+    {
+     "text": "Before we go on, let us hear a witness. Does a Stradivari sound different at all?",
+     "visual": "courtroom",
+     "visual2": "violin playing"
+    },
+    {
+     "text": "In his century, a violin teacher wrote that the perfect tone should rival the most perfect human voice. So in 2018, scientists took him at his word.",
+     "visual": "opera singer",
+     "visual2": "old sheet music"
+    },
+    {
+     "text": "They recorded 15 old Italian violins, and then men and women who sang. And they compared them, the way that you study speech.",
+     "visual": "recording studio microphone",
+     "visual2": "singer"
+    },
+    {
+     "text": "The oldest violins sounded like a man with a low voice. A bass, or a baritone.",
+     "visual": "male opera singer",
+     "visual2": "old violin"
+    },
+    {
+     "text": "Stradivari had moved the voice up. His violins are closer to a tenor, or to a woman with a low voice. That may be the bright sound that players talk about.",
+     "visual": "female singer",
+     "visual2": "violin playing"
+    },
+    {
+     "text": "So yes, there is something to explain. You can measure it. Back to the suspects.",
+     "visual": "sound waves",
+     "visual2": "detective board"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect four: the wood itself",
+   "lines": [
+    {
+     "text": "Now to the chips. When an old violin is repaired, tiny bits of wood come off on the inside. Some restorers had kept them.",
+     "visual": "violin repair",
+     "visual2": "wood shavings"
+    },
+    {
+     "text": "Such a bit weighs less than a third of a gram. A team in Taiwan got some of them, and put them through a long list of tests.",
+     "visual": "small wood chips",
+     "visual2": "laboratory analysis"
+    },
+    {
+     "text": "The trees were normal. It was ordinary spruce on the front, the same kind that is used today.",
+     "visual": "spruce forest",
+     "visual2": "wood plank"
+    },
+    {
+     "text": "But inside the wood, there were things that no tree puts there. Borax. Table salt. Potash. Copper, iron and zinc.",
+     "visual": "salt crystals",
+     "visual2": "chemical powder"
+    },
+    {
+     "text": "Somebody had treated this wood before it became a violin. And it was not only paint on the surface.",
+     "visual": "soaking wood",
+     "visual2": "wooden barrels"
+    },
+    {
+     "text": "When you brush something onto dry spruce, it gets in about a fifth of a millimeter. These samples came from at least half a millimeter down. That is more than twice as deep.",
+     "visual": "brush on wood",
+     "visual2": "wood microscope"
+    },
+    {
+     "text": "And each workshop seems to have had its own recipe. The older master, Amati, kept it simple. The next ones, Stradivari and Guarneri, went much further.",
+     "visual": "old recipe book",
+     "visual2": "violin workshop"
+    }
+   ]
+  },
+  {
+   "heading": "What was it for?",
+   "lines": [
+    {
+     "text": "So what did he want with all that salt? The most boring answer may be the right one. Worms.",
+     "visual": "woodworm holes",
+     "visual2": "wood beetle"
+    },
+    {
+     "text": "Borax and metal salts keep insects and mold away from wood. Maybe he only wanted his violins to last.",
+     "visual": "old furniture",
+     "visual2": "mold"
+    },
+    {
+     "text": "But it did change the wood. In some of the pieces, its smallest building blocks had been moved around. The treatment had gone right into the fibers.",
+     "visual": "wood microscope",
+     "visual2": "fibers macro"
+    },
+    {
+     "text": "And that may be why the fronts of his violins could be so thin. Many are between 2 and 2.8 millimeters. A modern maker stays at about three, because he is afraid of cracks.",
+     "visual": "thin wood plate",
+     "visual2": "cracked wood"
+    },
+    {
+     "text": "After Stradivari, this habit was forgotten. No later maker seems to have known about it.",
+     "visual": "dusty workshop",
+     "visual2": "old tools"
+    },
+    {
+     "text": "But now read the small print. The team itself says that nobody has shown yet what these salts do to the sound. For that, somebody has to build new violins with them, and listen.",
+     "visual": "reading document",
+     "visual2": "violin workshop"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect five: time",
+   "lines": [
+    {
+     "text": "The fifth suspect is one that no maker can buy. Three hundred years.",
+     "visual": "hourglass",
+     "visual2": "old clock"
+    },
+    {
+     "text": "Wood changes, even when it just hangs on a wall. In his maple, about one third of one important part had simply fallen apart.",
+     "visual": "old wood texture",
+     "visual2": "maple wood"
+    },
+    {
+     "text": "So the wood takes up less water from the air than new wood does. And maybe hundreds of years of playing have shaken it, too.",
+     "visual": "water drops wood",
+     "visual2": "violin playing"
+    },
+    {
+     "text": "But time works on every old violin. The team also tested some cheap ones from the 18th and 19th century. They had aged, too, but their wood did not have the same mix in it.",
+     "visual": "old violins",
+     "visual2": "violin shop"
+    },
+    {
+     "text": "So time was in on it. But it did not act alone.",
+     "visual": "old clock ticking",
+     "visual2": "shadow silhouettes"
+    }
+   ]
+  },
+  {
+   "heading": "Suspect six: you",
+   "lines": [
+    {
+     "text": "And now the last suspect. It is the one that nobody had on the list.",
+     "visual": "detective",
+     "visual2": "spotlight dark stage"
+    },
+    {
+     "text": "In 1977, the BBC put a player behind a screen, with four violins. One was a Stradivari, and one was only a year old. Two world-famous violinists and a dealer had to guess.",
+     "visual": "old radio",
+     "visual2": "stage curtain"
+    },
+    {
+     "text": "Nobody got more than two of the four right. And two of them thought that the new one was the Stradivari.",
+     "visual": "confused man",
+     "visual2": "violinist"
+    },
+    {
+     "text": "In 2009, there was a violin made of new wood that had been treated with a fungus. It got 90 votes out of 180. The Stradivari came second, with 39.",
+     "visual": "mushroom wood",
+     "visual2": "audience voting"
+    },
+    {
+     "text": "In 2012, scientists did it properly. They gave old and new violins to 21 good players, and nobody in the room was told which one was which.",
+     "visual": "violinist playing dark",
+     "visual2": "violin"
+    },
+    {
+     "text": "The one that they liked best was new. And the one that they liked least was a Stradivari.",
+     "visual": "violinist",
+     "visual2": "violin"
+    },
+    {
+     "text": "People got angry. The test was too short, and the room was too small. So the team did it again, in a concert hall, with ten of the best soloists in the world and 12 violins.",
+     "visual": "concert hall",
+     "visual2": "violin soloist"
+    },
+    {
+     "text": "They had to pick one for a tour. Six of the ten picked a new violin. And when they had to say which ones were old, they could just as well have flipped a coin.",
+     "visual": "coin flip",
+     "visual2": "violinist"
+    },
+    {
+     "text": "In 2017, they asked the people in the seats. The new violins carried better through the hall, and the listeners liked them more.",
+     "visual": "audience concert hall",
+     "visual2": "applause"
+    },
+    {
+     "text": "To be fair, one of these scientists builds violins himself. And in 2022, in another blind test with 70 violin makers, it was a Stradivari that won.",
+     "visual": "violin maker",
+     "visual2": "judge scoring"
+    }
+   ]
+  },
+  {
+   "heading": "The verdict",
+   "lines": [
+    {
+     "text": "So who did it? Here is what we can really say. Stradivari had no magic trees, and he had no magic varnish.",
+     "visual": "magic smoke",
+     "visual2": "spruce forest"
+    },
+    {
+     "text": "He had normal wood, and he did something to it. Something with salt and borax that everybody after him forgot.",
+     "visual": "salt crystals",
+     "visual2": "old workshop"
+    },
+    {
+     "text": "He built with great care, on a shape that had been getting better for 200 years. And then time went on working for him.",
+     "visual": "carving wood",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "All of that is real. It is in the wood. But when nobody can see the violin, most of the magic is gone.",
+     "visual": "dark concert stage",
+     "visual2": "violin"
+    },
+    {
+     "text": "Maybe that is the real secret. A sound is not only in the air. It is also in what you believe about it. And 15.9 million dollars are very easy to hear.",
+     "visual": "audience listening",
+     "visual2": "money"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia, Stradivarius: https://en.wikipedia.org/wiki/Stradivarius",
+  "Su et al. 2021, Materials engineering of violin soundboards by Stradivari and Guarneri, Angewandte Chemie: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8457145/",
+  "Tai et al. 2017, Chemical distinctions between Stradivari's maple and modern tonewood, PNAS (abstract): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5224390/",
+  "Stoel et al. 2012, Wood densitometry in 17th and 18th century violins, PLOS ONE: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3468601/",
+  "Study of the traditional linseed oil and colophony varnish and its improvement, 2023: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10490378/",
+  "Nia et al. 2015, The evolution of air resonance power efficiency in the violin, Proceedings of the Royal Society A (abstract): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4353046/",
+  "Tai et al. 2018, Acoustic evolution of old Italian violins from Amati to Stradivari, PNAS: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6003308/",
+  "Fritz et al. 2012, Player preferences among new and old violins, PNAS (abstract): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3271912/",
+  "Fritz et al. 2014, Soloist evaluations of six old Italian and six new violins, PNAS (abstract): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4034184/",
+  "Fritz et al. 2017, Listener evaluations of new and old Italian violins, PNAS (abstract): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5448217/",
+  "Double-blind listening experiment with 70 violin makers, Journal of the Acoustical Society of America 2022 (abstract): https://pubmed.ncbi.nlm.nih.gov/35105053/"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/1, 1/3, 2/1, 2/2, 3/1, 3/2, 3/3, 3/4, 7/1, 9/2, 9/3, 9/4, 10/1, 10/5",
+   "url": "https://en.wikipedia.org/wiki/Stradivarius",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 1/2, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 8/4, 10/1, 10/2, 10/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8457145/",
+   "access": "opened"
+  },
+  {
+   "at": "hook",
+   "calc": "2011 sale of a violin from 1721: 2026 - 1721 = 305 years"
+  },
+  {
+   "at": "1/2, 6/4, 6/5, 7/5, 8/1, 8/2, 8/3, 10/2, 10/3",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5224390/",
+   "access": "opened"
+  },
+  {
+   "at": "1/4, 5/1, 9/1",
+   "calc": "structure"
+  },
+  {
+   "at": "2/3, 2/4, 2/5, 10/1",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3468601/",
+   "access": "opened"
+  },
+  {
+   "at": "3/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10490378/",
+   "access": "opened"
+  },
+  {
+   "at": "3/5",
+   "calc": "conclusion from 3/3 and 3/4"
+  },
+  {
+   "at": "4/1, 4/2, 4/3, 4/4, 4/5, 4/6, 4/7, 10/3",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4353046/",
+   "access": "opened"
+  },
+  {
+   "at": "4/5",
+   "calc": "200 years = two centuries in the workshops of Amati, Stradivari and Guarneri"
+  },
+  {
+   "at": "4/7, 10/5",
+   "calc": "our own conclusion"
+  },
+  {
+   "at": "5/2, 5/3, 5/4, 5/5, 5/6",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6003308/",
+   "access": "opened"
+  },
+  {
+   "at": "6/2",
+   "calc": "the samples are given as 30 to 300 mg each"
+  },
+  {
+   "at": "6/6",
+   "calc": "0.5 / 0.2 = 2.5"
+  },
+  {
+   "at": "8/1",
+   "calc": "from about 1700 to today"
+  },
+  {
+   "at": "8/5",
+   "calc": "conclusion from 8/4"
+  },
+  {
+   "at": "9/5, 9/6, 9/7, 10/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3271912/",
+   "access": "opened"
+  },
+  {
+   "at": "9/7, 9/8, 10/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4034184/",
+   "access": "opened"
+  },
+  {
+   "at": "9/9, 9/10, 10/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5448217/",
+   "access": "opened"
+  },
+  {
+   "at": "9/10",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35105053/",
+   "access": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written and checked by the writer; every page in evidence was opened. For five papers only the abstract could be read (2012, 2014, 2015, 2017 and 2022), and the maple paper too: the script uses only what stands there. Open for the second check: 5/2 the quote is from Geminiani as given in the 2018 paper; 7/4 the thin plates may partly come from later scraping, which the paper says; 2/4 compares medians."
+ }
+}

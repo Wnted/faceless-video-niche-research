@@ -1,0 +1,500 @@
+{
+ "id": "027",
+ "order": 23,
+ "title": "Scientists Read the DNA of the Tasmanian Tiger and the Dodo. Both Had Fooled Us",
+ "topic": "science history",
+ "pattern": "double_story",
+ "hook_text": "BOTH HAD FOOLED US",
+ "thumb_text": "A GIANT PIGEON",
+ "thumb_subject": "quiz/dodo",
+ "alt_title": "The Dodo's Family Is Older Than Its Own Island",
+ "description": "One looked like a striped dog. The other became the word for being stupid. Then scientists read the DNA of the Tasmanian tiger and the dodo, and both turned out to be somebody else. We go back and forth between the two animals: who they really were, who killed them, what is left of them in museum drawers, and what would come out if somebody tried to bring them back.",
+ "tags": [
+  "tasmanian tiger",
+  "thylacine",
+  "dodo",
+  "dna",
+  "extinct animals",
+  "de extinction",
+  "colossal",
+  "nicobar pigeon",
+  "evolution",
+  "science history"
+ ],
+ "insight": {
+  "chapter": 7,
+  "line": 7,
+  "math": "thylacine 16,700 g / dunnart 15 g = 1,113; dodo 14,050 g / Nicobar pigeon 530 g = 26.5"
+ },
+ "hook": "One of them looked like a dog with tiger stripes. The other became our word for somebody who is a bit stupid. Both were wiped out before anyone really knew them. Then scientists took their DNA out of museum drawers and read it. And it turned out that we had been wrong about both.",
+ "chapters": [
+  {
+   "heading": "The dog that was not a dog",
+   "lines": [
+    {
+     "text": "Let us begin with the tiger. Its real name is the thylacine, and until the last century it lived in Tasmania, the big island south of Australia.",
+     "visual": "tasmania landscape",
+     "visual2": "tasmania forest"
+    },
+    {
+     "text": "It was as big as a dog. It had the head of a dog, the teeth of a dog, and about 15 to 20 dark stripes across its back.",
+     "visual": "dog walking forest",
+     "visual2": "tiger stripes"
+    },
+    {
+     "text": "There is a short film of the last ones. One of them walks around its cage, yawns, lies down, and later bites the cameraman in the backside.",
+     "visual": "old film projector",
+     "visual2": "empty zoo cage"
+    },
+    {
+     "text": "So what was it? A wild dog? A strange wolf? Scientists got the answer from a baby. It had been lying in a jar of alcohol for more than a hundred years.",
+     "visual": "specimen jar",
+     "visual2": "museum specimen"
+    },
+    {
+     "text": "They read its whole DNA. The last time that this animal and a dog had the same grandparents was about 160 million years ago.",
+     "visual": "dna helix",
+     "visual2": "jurassic landscape"
+    },
+    {
+     "text": "That was the time of the dinosaurs. You are much closer to a dog than the Tasmanian tiger ever was.",
+     "visual": "dinosaur",
+     "visual2": "person with dog"
+    },
+    {
+     "text": "It was a marsupial, like a kangaroo. It carried its young in a pouch. Even the males had one.",
+     "visual": "kangaroo pouch",
+     "visual2": "kangaroo"
+    }
+   ]
+  },
+  {
+   "heading": "How do you build a dog twice?",
+   "lines": [
+    {
+     "text": "But then why did it look so much like one? This is where the DNA got really interesting.",
+     "visual": "wolf portrait",
+     "visual2": "dna sequence screen"
+    },
+    {
+     "text": "Sometimes nature finds the same shape twice, in two families that have nothing to do with each other. Among mammals, this pair is the most famous case of all.",
+     "visual": "wolf running",
+     "visual2": "tasmania forest"
+    },
+    {
+     "text": "They both ran after smaller animals, and they both needed a long snout full of sharp teeth.",
+     "visual": "wolf teeth",
+     "visual2": "animal running forest"
+    },
+    {
+     "text": "So scientists looked for the same changes in the genes of the tiger and the wolf. They did find some. But they did not explain the skull.",
+     "visual": "wolf",
+     "visual2": "scientist computer dna"
+    },
+    {
+     "text": "The parts are not the same. What seems to be alike is how they are used. Think of two cooks with different kitchens, who serve you the same soup.",
+     "visual": "cooking soup",
+     "visual2": "chef kitchen"
+    },
+    {
+     "text": "In other words, evolution did not copy the wolf. It got to the same face on a different road.",
+     "visual": "forest road fork",
+     "visual2": "wolf face"
+    }
+   ]
+  },
+  {
+   "heading": "The bird that was not stupid",
+   "lines": [
+    {
+     "text": "Now the dodo. It lived in one place on Earth, the island of Mauritius in the Indian Ocean. Dutch sailors wrote about it in 1598. In 1662, somebody saw it for the last time that we can trust.",
+     "visual": "mauritius island",
+     "visual2": "old sailing ship"
+    },
+    {
+     "text": "That makes 64 years. A person could have seen the beginning and the end of it.",
+     "visual": "old book pages",
+     "visual2": "hourglass"
+    },
+    {
+     "text": "The dodo was a heavy bird, somewhere between 23 and 39 pounds, and it could not fly. People later drew it fat and clumsy, and made a joke of it.",
+     "visual": "weighing scale",
+     "visual2": "vintage drawing"
+    },
+    {
+     "text": "But when scientists measured its brain, it was just as large for its body as the brain of a pigeon. And its sense of smell seems to have been good.",
+     "visual": "brain scan",
+     "visual2": "pigeon"
+    },
+    {
+     "text": "It was not stupid. It only had no reason to be afraid. On its island, there had been almost nothing that wanted to eat it.",
+     "visual": "bird on beach",
+     "visual2": "tropical forest"
+    },
+    {
+     "text": "And a pigeon is the right animal to compare it to. In 2002, scientists read the first pieces of its DNA. The dodo was a pigeon. A giant one, that walked.",
+     "visual": "pigeon walking",
+     "visual2": "dna laboratory"
+    },
+    {
+     "text": "It had one cousin that was even closer, the solitaire, on the next island. That one is gone, too.",
+     "visual": "tropical island aerial",
+     "visual2": "old bird drawing"
+    },
+    {
+     "text": "Its closest living cousin lives on small islands, from India to the Pacific, and it can fly. It is called the Nicobar pigeon, it shines in green and copper, and it weighs about one pound.",
+     "visual": "nicobar pigeon",
+     "visual2": "colorful pigeon"
+    }
+   ]
+  },
+  {
+   "heading": "Older than its own island",
+   "lines": [
+    {
+     "text": "Here is the part that fooled everybody. In 2016, another team used the DNA as a clock.",
+     "visual": "clock mechanism",
+     "visual2": "dna helix"
+    },
+    {
+     "text": "They asked when the family of the dodo had split from its closest relative that could fly. Then they compared that date with the age of the island.",
+     "visual": "pigeon flying",
+     "visual2": "volcanic island"
+    },
+    {
+     "text": "The answer was strange. The dodo's family is at least 10 million years older than Mauritius itself.",
+     "visual": "volcanic island aerial",
+     "visual2": "ocean waves empty"
+    },
+    {
+     "text": "When these birds went their own way, there was no island there. There was only water.",
+     "visual": "ocean waves empty",
+     "visual2": "underwater volcano"
+    },
+    {
+     "text": "So they must have come from somewhere else. Maybe from older islands, which have sunk since then. That last part is only an idea.",
+     "visual": "sunken island underwater",
+     "visual2": "tropical island aerial"
+    },
+    {
+     "text": "But it means that the dodo's story did not begin on Mauritius. It only ended there.",
+     "visual": "mauritius beach",
+     "visual2": "footprints beach"
+    }
+   ]
+  },
+  {
+   "heading": "Who did it?",
+   "lines": [
+    {
+     "text": "Two islands, and two dead animals. So who did it? For the dodo, everybody says hungry sailors.",
+     "visual": "old sailing ship",
+     "visual2": "sailors ship"
+    },
+    {
+     "text": "But in the 17th century, there were never more than 50 people on the whole island. And diggers have found hardly any dodo bones in their trash.",
+     "visual": "archaeology digging",
+     "visual2": "animal bones"
+    },
+    {
+     "text": "The bigger killers came with the ships. Pigs and monkeys went for the nests on the ground. And the dodo seems to have laid only one egg at a time.",
+     "visual": "wild pig",
+     "visual2": "macaque monkey"
+    },
+    {
+     "text": "Its bones even show the rhythm of its year. The chicks probably hatched around August, and had to grow fast before the storms came.",
+     "visual": "bird chick",
+     "visual2": "tropical storm"
+    },
+    {
+     "text": "The tiger is a different case. There, people paid for it. The government gave one pound for every dead adult, and it paid more than 2,200 times.",
+     "visual": "old coins",
+     "visual2": "hunter forest"
+    },
+    {
+     "text": "The farmers said that it killed their sheep. But scientists later tested its jaw and its skull, and they think that it was made for smaller animals.",
+     "visual": "sheep flock",
+     "visual2": "animal skull"
+    },
+    {
+     "text": "Then came wild dogs, fewer forests, and a disease. And on the mainland of Australia, the tiger had already been gone for more than 3,000 years.",
+     "visual": "dingo",
+     "visual2": "australian outback"
+    },
+    {
+     "text": "And the DNA adds something sad. There was very little variety left in it. The tigers had become more and more alike, long before the first people came to Australia.",
+     "visual": "dna helix",
+     "visual2": "lonely animal silhouette"
+    },
+    {
+     "text": "The last one that we know of died in the zoo of Hobart, on the seventh of September 1936. A few may have lived on in the forest for decades after that. But nobody ever proved it, and in 1986 it was declared extinct.",
+     "visual": "empty zoo cage",
+     "visual2": "dark forest"
+    }
+   ]
+  },
+  {
+   "heading": "What is left in the drawer",
+   "lines": [
+    {
+     "text": "So what do we still have? Of the dodo, the only soft skin in the world is on one dried head in Oxford.",
+     "visual": "museum drawer",
+     "visual2": "oxford museum"
+    },
+    {
+     "text": "In 2018, that head went into a scanner. There were small lead balls in it. At some point, somebody had shot this dodo.",
+     "visual": "ct scan",
+     "visual2": "lead shot pellets"
+    },
+    {
+     "text": "Of the tiger, there is much more. One dried skin had been lying in Stockholm since 1891, at normal room temperature.",
+     "visual": "museum storage",
+     "visual2": "stockholm"
+    },
+    {
+     "text": "And in 2023, scientists found something in it that nobody had ever taken from an extinct animal. RNA.",
+     "visual": "laboratory pipette",
+     "visual2": "rna strand"
+    },
+    {
+     "text": "If DNA is the cookbook, RNA is the note on the kitchen table that says what is being cooked today. It falls apart much faster.",
+     "visual": "cookbook",
+     "visual2": "handwritten note"
+    },
+    {
+     "text": "They even found small traces of viruses that this animal had carried around.",
+     "visual": "virus microscope",
+     "visual2": "museum storage"
+    },
+    {
+     "text": "So for a moment, they could see which genes had been switched on in the muscle and in the skin of a tiger that died more than 130 years ago.",
+     "visual": "muscle fibers microscope",
+     "visual2": "light switch"
+    }
+   ]
+  },
+  {
+   "heading": "Can we get them back?",
+   "lines": [
+    {
+     "text": "One American company says that it wants to do it. It works on the tiger, on the dodo, and on the mammoth. In 2024, it said that it had 99.9 percent of the tiger's DNA.",
+     "visual": "modern laboratory",
+     "visual2": "mammoth"
+    },
+    {
+     "text": "That is what the company says about itself. But let us take it at its word. Then the book is there. You still need somebody who can read it out.",
+     "visual": "reading book",
+     "visual2": "microscope laboratory"
+    },
+    {
+     "text": "You cannot make a cell from nothing. You take a living relative, and you change its DNA, one letter after another.",
+     "visual": "cell division microscope",
+     "visual2": "dna editing"
+    },
+    {
+     "text": "For the dodo, that is the Nicobar pigeon. For the tiger, it is a little animal called the dunnart. It looks like a mouse, and it is a marsupial too.",
+     "visual": "nicobar pigeon",
+     "visual2": "small marsupial mouse"
+    },
+    {
+     "text": "Is that close enough? Close is a big word here. The two families of the tiger and the dunnart went apart around 40 million years ago.",
+     "visual": "family tree",
+     "visual2": "dunnart"
+    },
+    {
+     "text": "Now put them on a scale. We did it for both.",
+     "visual": "weighing scale",
+     "visual2": "kitchen scale"
+    },
+    {
+     "text": "One dodo weighed as much as 26 of its pigeons. One Tasmanian tiger weighed as much as 1,100 dunnarts.",
+     "visual": "pigeons flock",
+     "visual2": "mouse on scale"
+    },
+    {
+     "text": "And there is a hole in the book. With an extinct rat, scientists tested how much you can ever get back, even with a very close living cousin.",
+     "visual": "brown rat",
+     "visual2": "torn book page"
+    },
+    {
+     "text": "Five percent stayed blank. And the missing pages were not random. Many of them were about smell, and about fighting off disease.",
+     "visual": "blank book pages",
+     "visual2": "rat sniffing"
+    }
+   ]
+  },
+  {
+   "heading": "What would come out",
+   "lines": [
+    {
+     "text": "Even with a perfect book, you still need a mother. And this has been tried once. The last wild goat of a kind from the Pyrenees died in the year 2000. Three years later, a clone of it was born.",
+     "visual": "mountain goat",
+     "visual2": "pyrenees mountains"
+    },
+    {
+     "text": "It lived for a few minutes. That makes it the only animal that has ever died out twice.",
+     "visual": "candle blown out",
+     "visual2": "mountain goat"
+    },
+    {
+     "text": "So imagine that it all works one day. A striped animal walks out of a laboratory in Australia.",
+     "visual": "laboratory door",
+     "visual2": "forest path australia"
+    },
+    {
+     "text": "It would be a changed dunnart that looks like a tiger. Its mother would not be one. There would be nobody to show it how to hunt.",
+     "visual": "forest morning fog",
+     "visual2": "empty forest"
+    },
+    {
+     "text": "Remember how all of this started. An animal looked like a dog, and it was no dog at all.",
+     "visual": "dog silhouette",
+     "visual2": "tiger stripes"
+    },
+    {
+     "text": "We would have done the same trick as nature, once more. The right face, on somebody else.",
+     "visual": "mask",
+     "visual2": "mirror reflection"
+    },
+    {
+     "text": "That is what the DNA has really told us. Looks are easy to copy. Everything behind them took millions of years, and it is much harder to get back.",
+     "visual": "dna helix",
+     "visual2": "sunset forest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia, Thylacine: https://en.wikipedia.org/wiki/Thylacine",
+  "Wikipedia, Dodo: https://en.wikipedia.org/wiki/Dodo",
+  "Feigin et al. 2018, Genome of the Tasmanian tiger, Nature Ecology and Evolution (abstract): https://pubmed.ncbi.nlm.nih.gov/29230027/",
+  "Feigin et al. 2022, A chromosome-scale genome of the thylacine, Genome Biology and Evolution: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9007325/",
+  "Mármol-Sánchez et al. 2023, Historical RNA from the extinct Tasmanian tiger, Genome Research: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10552650/",
+  "Wroe et al. 2007, Computer simulation of feeding behaviour in the thylacine and dingo: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2288692/",
+  "Soares et al. 2016, Complete mitochondrial genomes of living and extinct pigeons: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5080718/",
+  "Angst et al. 2017, Bone histology and the life of the dodo, Scientific Reports: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5570941/",
+  "Lin et al. 2022, Probing the genomic limits of de-extinction in the Christmas Island rat, Current Biology: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9044923/",
+  "Wikipedia, Nicobar pigeon: https://en.wikipedia.org/wiki/Nicobar_pigeon",
+  "Wikipedia, Fat-tailed dunnart: https://en.wikipedia.org/wiki/Fat-tailed_dunnart",
+  "Wikipedia, Colossal Biosciences: https://en.wikipedia.org/wiki/Colossal_Biosciences",
+  "Wikipedia, Pyrenean ibex: https://en.wikipedia.org/wiki/Pyrenean_ibex",
+  "Brook et al. 2023, Resolving when and where the thylacine went extinct (abstract): https://pubmed.ncbi.nlm.nih.gov/36934937/"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/1, 1/2, 1/3, 1/7, 2/2, 2/3, 5/5, 5/6, 5/7, 5/9, 7/5, 7/7",
+   "url": "https://en.wikipedia.org/wiki/Thylacine",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 3/1, 3/2, 3/3, 3/4, 3/5, 3/6, 3/7, 4/5, 4/6, 5/1, 5/2, 5/3, 6/1, 6/2, 7/7",
+   "url": "https://en.wikipedia.org/wiki/Dodo",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 1/4, 1/5, 1/6, 2/1, 2/2, 2/4, 2/5, 2/6, 5/8, 8/5, 8/7",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29230027/",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 3/7, 3/8, 4/1, 4/2, 4/3, 4/4, 4/5, 4/6",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5080718/",
+   "access": "opened"
+  },
+  {
+   "at": "1/4, 5/8, 5/9",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9007325/",
+   "access": "opened"
+  },
+  {
+   "at": "1/5, 6/3, 6/4, 6/5, 6/6, 6/7",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10552650/",
+   "access": "opened"
+  },
+  {
+   "at": "1/6",
+   "calc": "humans and dogs are both placental mammals; the split with marsupials (160 million years) is older than any split among them"
+  },
+  {
+   "at": "3/2",
+   "calc": "1662 - 1598 = 64"
+  },
+  {
+   "at": "3/8, 7/7",
+   "url": "https://en.wikipedia.org/wiki/Nicobar_pigeon",
+   "access": "opened"
+  },
+  {
+   "at": "3/8",
+   "calc": "530 g / 454 = 1.2 pounds"
+  },
+  {
+   "at": "5/4",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5570941/",
+   "access": "opened"
+  },
+  {
+   "at": "5/6",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2288692/",
+   "access": "opened"
+  },
+  {
+   "at": "5/9",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36934937/",
+   "access": "opened"
+  },
+  {
+   "at": "6/7",
+   "calc": "2023 - 1891 = 132"
+  },
+  {
+   "at": "7/1, 7/2, 7/3, 7/4, 8/4",
+   "url": "https://en.wikipedia.org/wiki/Colossal_Biosciences",
+   "access": "opened"
+  },
+  {
+   "at": "7/3, 7/8, 7/9, 8/7",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9044923/",
+   "access": "opened"
+  },
+  {
+   "at": "7/4, 7/7, 8/4",
+   "url": "https://en.wikipedia.org/wiki/Fat-tailed_dunnart",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "calc": "the page gives 42 to 36 million years for the split from the Tasmanian devil's family, and the dunnart belongs to that family"
+  },
+  {
+   "at": "7/6",
+   "calc": "our own comparison, next line"
+  },
+  {
+   "at": "7/7",
+   "calc": "(10.6 + 17.5) / 2 = 14.05 kg; 14,050 g / 530 g = 26.5; 16,700 g / 15 g = 1,113"
+  },
+  {
+   "at": "8/1, 8/2",
+   "url": "https://en.wikipedia.org/wiki/Pyrenean_ibex",
+   "access": "opened"
+  },
+  {
+   "at": "8/3",
+   "calc": "a thought experiment"
+  },
+  {
+   "at": "8/4",
+   "calc": "conclusion from how the animal would be made (7/3, 7/4)"
+  },
+  {
+   "at": "8/6",
+   "calc": "our own conclusion"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written and checked by the writer; every page in evidence was opened (PubMed entries: the abstract). Open for the second check: do the weight comparison again (mean of the ranges on the pages); 1/6 is a conclusion from the tree of mammals; 7/1 is a claim of the company and the script says so; 4/5 older sunken islands is an idea and the script says so; 5/6 the skull study is one computer model, and the wording 'they think' covers it."
+ }
+}

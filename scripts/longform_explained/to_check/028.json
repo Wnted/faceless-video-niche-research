@@ -1,0 +1,587 @@
+{
+ "id": "028",
+ "order": 42,
+ "title": "What Happens to Every Planet Over the Next Trillion Years",
+ "topic": "space and earth science",
+ "pattern": "timeline",
+ "hook_text": "A TRILLION YEARS IN ONE YEAR",
+ "thumb_text": "SATURN FLIES OFF",
+ "thumb_subject": "saturn",
+ "alt_title": "Jupiter Leaves Last: How the Planets End, One After the Other",
+ "description": "We put the next trillion years on a calendar with twelve months. One day on it is 2.7 billion years. The oceans are gone before lunch on New Year's Day. The Sun swells up and dies on the third of January. And in the middle of the month, passing stars begin to throw the giant planets out, one after the other. Where does every planet end up, and what is still there on New Year's Eve?",
+ "tags": [
+  "solar system",
+  "planets",
+  "future of the solar system",
+  "trillion years",
+  "red giant",
+  "white dwarf",
+  "jupiter",
+  "saturn",
+  "end of the earth",
+  "space"
+ ],
+ "insight": {
+  "chapter": 1,
+  "line": 2,
+  "math": "1,000,000 million years / 365 days = 2,740 million years a day; / 24 = 114 million years an hour; / 60 = 1.9 million years a minute"
+ },
+ "hook": "The planets look as if they will be there forever. They will not. Some will be swallowed. Others will be thrown out into the dark, one by one. To see it happen, we squeezed the next trillion years into one calendar year. The Sun as we know it does not make it through the first week.",
+ "chapters": [
+  {
+   "heading": "The calendar",
+   "lines": [
+    {
+     "text": "Here is how it works. Now is midnight, at the start of January the first. A trillion years from now is midnight on New Year's Eve.",
+     "visual": "fireworks midnight",
+     "visual2": "calendar pages"
+    },
+    {
+     "text": "So one day is 2.7 billion years. One hour is 114 million years, and one minute is almost two million.",
+     "visual": "clock ticking",
+     "visual2": "calendar pages"
+    },
+    {
+     "text": "All of human history, every king and every war, would fit into less than one second.",
+     "visual": "ancient ruins",
+     "visual2": "crowd street"
+    },
+    {
+     "text": "One warning first. Nobody can say where a planet will stand in a billion years. These are computer runs and good estimates. The order is better known than the hour.",
+     "visual": "computer simulation",
+     "visual2": "weather forecast map"
+    },
+    {
+     "text": "With that in mind, let us start the clock.",
+     "visual": "starting stopwatch",
+     "visual2": "sunrise from space"
+    }
+   ]
+  },
+  {
+   "heading": "January 1",
+   "lines": [
+    {
+     "text": "Before half past midnight, Mars loses a moon. Phobos is slowly coming down. In 30 to 50 million years, it will be torn apart, or it will crash.",
+     "visual": "mars planet",
+     "visual2": "moon breaking"
+    },
+    {
+     "text": "Before one in the morning, the rings of Saturn may be gone. A hundred million years is the most that one estimate gives them.",
+     "visual": "saturn rings",
+     "visual2": "saturn"
+    },
+    {
+     "text": "Then it is our turn. The Sun gets a little brighter all the time, by about ten percent in a billion years.",
+     "visual": "bright sun",
+     "visual2": "sunrise desert"
+    },
+    {
+     "text": "Around five in the morning, the forests go. Around seven, the last animals and other complex life.",
+     "visual": "dead trees",
+     "visual2": "dry cracked earth"
+    },
+    {
+     "text": "And by about ten, there is no ocean left on Earth. It is not even lunchtime on New Year's Day.",
+     "visual": "ocean waves",
+     "visual2": "dry seabed"
+    },
+    {
+     "text": "Nothing has hit us. No planet has moved. It simply got too warm.",
+     "visual": "desert sun heat",
+     "visual2": "earth from space"
+    }
+   ]
+  },
+  {
+   "heading": "January 2",
+   "lines": [
+    {
+     "text": "The second day is quiet. But there is one planet that you should keep an eye on. Mercury.",
+     "visual": "mercury planet",
+     "visual2": "planets orbit"
+    },
+    {
+     "text": "Its path around the Sun is not quite steady. If Jupiter keeps pulling at the wrong moment, the path gets longer and thinner.",
+     "visual": "mercury planet",
+     "visual2": "jupiter planet"
+    },
+    {
+     "text": "In the worst case, Mercury falls into the Sun, or it runs into Venus. The chance is about one percent.",
+     "visual": "planet collision",
+     "visual2": "sun surface"
+    },
+    {
+     "text": "So in 99 of 100 futures, nothing happens, and all eight planets are still there on the evening of January the second.",
+     "visual": "planets solar system",
+     "visual2": "evening sky stars"
+    },
+    {
+     "text": "But the planets hang together like the parts of a mobile. If something moved Neptune's path by only a tenth of one percent, the risk of chaos would be ten times higher.",
+     "visual": "neptune planet",
+     "visual2": "baby mobile"
+    },
+    {
+     "text": "Just before midnight, the Sun has used up the fuel in its middle. And then it starts to grow.",
+     "visual": "sun surface",
+     "visual2": "red sun"
+    }
+   ]
+  },
+  {
+   "heading": "January 3",
+   "lines": [
+    {
+     "text": "On the third day, the Sun is a red giant. In the evening, it is about 256 times as wide as today.",
+     "visual": "red giant star",
+     "visual2": "red sun"
+    },
+    {
+     "text": "Mercury is swallowed. Then Venus. In the models, neither of them can get away in time.",
+     "visual": "sun surface",
+     "visual2": "venus planet"
+    },
+    {
+     "text": "And Earth? This is where scientists really do not agree. In 2008, a well-known study said that we go in, too.",
+     "visual": "earth from space",
+     "visual2": "red sun"
+    },
+    {
+     "text": "But the giant Sun also blows a lot of itself away into space. It gets lighter, so it holds its planets less tightly, and they drift outward.",
+     "visual": "solar wind",
+     "visual2": "planets orbit"
+    },
+    {
+     "text": "In June 2026, a new study did the numbers again, with better physics for the tides. In that one, Earth just gets away.",
+     "visual": "computer simulation",
+     "visual2": "earth from space"
+    },
+    {
+     "text": "But do not pack for it. What gets away is a burnt ball of rock.",
+     "visual": "lava",
+     "visual2": "dry cracked rock"
+    },
+    {
+     "text": "For a short time, it is spring somewhere else. The warm zone moves out past Neptune, and the ice on Pluto may melt.",
+     "visual": "pluto",
+     "visual2": "melting ice"
+    },
+    {
+     "text": "And before the day is over, the show has ended. What is left of the Sun is a white dwarf. It has half of its weight, and it is only as big as Earth.",
+     "visual": "white dwarf star",
+     "visual2": "planetary nebula"
+    }
+   ]
+  },
+  {
+   "heading": "The wide, dark system",
+   "lines": [
+    {
+     "text": "So now count what we have. Two planets are gone. Earth is a maybe. Mars is probably still there. And the four giants have not been harmed at all.",
+     "visual": "mars planet",
+     "visual2": "jupiter planet"
+    },
+    {
+     "text": "But everything has moved. A Sun with half the weight can only hold its planets at almost twice the distance.",
+     "visual": "planets orbit",
+     "visual2": "dark space stars"
+    },
+    {
+     "text": "Jupiter now needs about 40 years for one lap, instead of 12.",
+     "visual": "jupiter planet",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "Is that just a story? No. In 2021, astronomers described a dead star with a planet like Jupiter still going around it. That is what our own system may look like one day.",
+     "visual": "telescope night",
+     "visual2": "dead star"
+    },
+    {
+     "text": "It gets cold and quiet. This is the star that once warmed our oceans. Now it can only cool down.",
+     "visual": "dark frozen landscape",
+     "visual2": "dim star"
+    },
+    {
+     "text": "Around January the eleventh, Neptune does something pretty. Its big moon Triton comes too close, breaks apart, and may turn into a ring.",
+     "visual": "neptune planet",
+     "visual2": "planet rings"
+    }
+   ]
+  },
+  {
+   "heading": "January 4",
+   "lines": [
+    {
+     "text": "While all of this is going on, our whole galaxy may have an accident. The big Andromeda galaxy could run into it.",
+     "visual": "andromeda galaxy",
+     "visual2": "galaxies colliding"
+    },
+    {
+     "text": "For years, that was told as a sure thing. In 2024, astronomers did the numbers again. They say that it is about fifty-fifty for the next 10 billion years.",
+     "visual": "coin flip",
+     "visual2": "astronomer telescope"
+    },
+    {
+     "text": "It sounds like the end of everything. But galaxies are mostly empty. The stars are so far apart that the planets would hardly notice.",
+     "visual": "galaxies colliding",
+     "visual2": "star field"
+    },
+    {
+     "text": "Around the same time, the dead Sun begins to turn hard. The carbon and oxygen inside it freeze into a crystal. It becomes a glowing gem as big as our planet.",
+     "visual": "crystal glowing",
+     "visual2": "diamond dark"
+    },
+    {
+     "text": "Until it is completely dark, it takes about a quadrillion years. That is a thousand of these calendars.",
+     "visual": "dim star",
+     "visual2": "calendar pages"
+    }
+   ]
+  },
+  {
+   "heading": "The strangers",
+   "lines": [
+    {
+     "text": "From here on, the danger does not come from the Sun. It comes from other stars.",
+     "visual": "stars moving",
+     "visual2": "star field"
+    },
+    {
+     "text": "Now and then, one of them passes by. They are small, faint, and far away. But they do not have to hit anything. A little tug is enough.",
+     "visual": "red dwarf star",
+     "visual2": "passing light dark"
+    },
+    {
+     "text": "For our own time, that is no reason to worry. A really close visit happens about once in 100 billion years. And even then, there is a 92 percent chance that all eight planets stay.",
+     "visual": "starry night sky",
+     "visual2": "night landscape stars"
+    },
+    {
+     "text": "But by now, Jupiter and Saturn have fallen into step. Five laps of Jupiter take as long as two laps of Saturn.",
+     "visual": "jupiter planet",
+     "visual2": "saturn"
+    },
+    {
+     "text": "It is like two children on swings, who always give each other a push at the same moment. It can go well for a very long time. Until somebody bumps into them.",
+     "visual": "children on swings",
+     "visual2": "pendulum"
+    }
+   ]
+  },
+  {
+   "heading": "The middle of January",
+   "lines": [
+    {
+     "text": "In 2020, three scientists let this run ten times on a computer. And every time, the giants were lost in the end.",
+     "visual": "computer simulation",
+     "visual2": "server room"
+    },
+    {
+     "text": "After some 30 billion years, one star too many has passed. The two giants fall out of step, and the whole outer system loses its balance.",
+     "visual": "planets chaos",
+     "visual2": "billiard balls"
+    },
+    {
+     "text": "On our calendar, that is around the middle of January.",
+     "visual": "calendar pages",
+     "visual2": "winter january"
+    },
+    {
+     "text": "Uranus usually goes first. It gets pulled and pushed until it is too fast for the dead Sun to hold. And then it just leaves.",
+     "visual": "uranus planet",
+     "visual2": "dark space stars"
+    },
+    {
+     "text": "Neptune is next. Then Saturn, the most beautiful of them all, flies off into the dark, and never comes back.",
+     "visual": "neptune planet",
+     "visual2": "saturn"
+    },
+    {
+     "text": "The three of them are usually gone within two days on our calendar. That is five billion years, but after such a long peace, it feels sudden.",
+     "visual": "calendar pages",
+     "visual2": "empty dark space"
+    },
+    {
+     "text": "These planets are not destroyed. They go on through the galaxy, without a star, without a morning, for longer than anybody can count.",
+     "visual": "rogue planet",
+     "visual2": "milky way"
+    }
+   ]
+  },
+  {
+   "heading": "The last giant",
+   "lines": [
+    {
+     "text": "One planet stays behind. In most of the runs, it was Jupiter. Once it was Saturn, and once it was Neptune.",
+     "visual": "jupiter planet",
+     "visual2": "jupiter clouds"
+    },
+    {
+     "text": "Its path is no longer round. It swings in close, and then far out again, all alone.",
+     "visual": "comet orbit",
+     "visual2": "lonely light dark"
+    },
+    {
+     "text": "It goes on like that for another 50 billion years. That is most of the time that is left in January, and a bit of February.",
+     "visual": "snow february",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "Then one more star comes by, a little closer than all the others. And it takes the last giant away, too.",
+     "visual": "passing star",
+     "visual2": "dark space stars"
+    },
+    {
+     "text": "On average, that happens in the second week of February.",
+     "visual": "calendar pages",
+     "visual2": "winter fog"
+    }
+   ]
+  },
+  {
+   "heading": "The rest of the year",
+   "lines": [
+    {
+     "text": "And that is what we did not expect when we made this calendar. We are in February. There are still more than ten months to go.",
+     "visual": "calendar pages",
+     "visual2": "empty road"
+    },
+    {
+     "text": "By now, even the sky is getting empty. Space has grown so much that all the galaxies beyond our own group are out of sight, for good.",
+     "visual": "galaxies",
+     "visual2": "night sky"
+    },
+    {
+     "text": "Not every light is out. Proxima Centauri, the closest star to our Sun today, is a small red one, and it burns so slowly that it would last for four of these calendars.",
+     "visual": "red dwarf star",
+     "visual2": "candle burning"
+    },
+    {
+     "text": "But is there really nobody left with the Sun? There may be. The study followed only the four giants. If Mars got away from the red Sun, and maybe Earth, they are much closer in.",
+     "visual": "mars planet",
+     "visual2": "earth night"
+    },
+    {
+     "text": "A small circle is a small target. An older estimate says how long it takes until a star flies right through one. For a circle like that of Mars, it comes out at more than 100 trillion years.",
+     "visual": "dart board",
+     "visual2": "archery target"
+    },
+    {
+     "text": "If Earth is one of them, it may have lost its Moon. By the end of January, the Moon would have come so close that it breaks apart, and turns into a ring.",
+     "visual": "moon",
+     "visual2": "planet rings"
+    },
+    {
+     "text": "So the end of the story could be this. It is New Year's Eve, a trillion years from now. The giants have been gone since February.",
+     "visual": "fireworks midnight",
+     "visual2": "dark planet"
+    },
+    {
+     "text": "And next to a faint old Sun, no bigger than Earth, one or two burnt little worlds may still be going around. Nobody can say for sure. The computer runs have not gone there yet.",
+     "visual": "dark planet",
+     "visual2": "stars moving"
+    },
+    {
+     "text": "The biggest planets were not the safest ones. In the long run, it helps to be small, and to stay close.",
+     "visual": "jupiter planet",
+     "visual2": "mars planet"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "Wikipedia, Timeline of the far future: https://en.wikipedia.org/wiki/Timeline_of_the_far_future",
+  "Wikipedia, Formation and evolution of the Solar System: https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
+  "Wikipedia, Stability of the Solar System: https://en.wikipedia.org/wiki/Stability_of_the_Solar_System",
+  "Zink, Batygin and Adams 2020, The Great Inequality and the Dynamical Disintegration of the Outer Solar System: https://arxiv.org/abs/2009.07296",
+  "Esseldeurs, Mathis and Decin 2026, The fate of Earth during the Sun's giant phases: https://arxiv.org/abs/2606.19575",
+  "Schröder and Smith 2008, Distant future of the Sun and Earth revisited: https://arxiv.org/abs/0801.4031",
+  "Raymond et al. 2023, Future trajectories of the Solar System after a close stellar encounter: https://arxiv.org/abs/2311.12171",
+  "Blackman et al. 2021, A Jovian analogue orbiting a white dwarf star: https://arxiv.org/abs/2110.07934",
+  "Adams and Laughlin 1997, A dying universe: https://arxiv.org/abs/astro-ph/9701131",
+  "Sawala et al. 2024, No certainty of a Milky Way and Andromeda collision: https://arxiv.org/abs/2408.00064",
+  "Brown and Rein 2022, On the long-term stability of the Solar System in the presence of weak perturbations from stellar flybys: https://arxiv.org/abs/2206.14240"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/4, 3/3, 5/2, 5/3, 7/1, 7/2, 7/4, 7/5, 8/1, 8/2, 8/3, 8/4, 8/5, 8/6, 8/7, 9/1, 9/2, 9/3, 9/4, 9/5, 10/4, 10/7",
+   "url": "https://arxiv.org/abs/2009.07296",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 2/1, 2/3, 2/4, 2/5, 2/6, 3/6, 4/1, 4/2, 4/4, 4/6, 4/7, 4/8, 5/1, 5/2, 5/5, 5/6, 6/1, 6/3, 6/4, 6/5, 10/8",
+   "url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 4/2, 4/4, 4/5, 5/1, 10/4, 10/8",
+   "url": "https://arxiv.org/abs/2606.19575",
+   "access": "opened"
+  },
+  {
+   "at": "hook",
+   "calc": "7.5 billion years / 2.74 = day 3"
+  },
+  {
+   "at": "1/1",
+   "calc": "our own scale"
+  },
+  {
+   "at": "1/2",
+   "calc": "1,000 billion / 365 = 2.74 billion; 2.74 billion / 24 = 114 million; 114 million / 60 = 1.9 million"
+  },
+  {
+   "at": "1/3",
+   "calc": "5,000 years / 1.9 million years x 60 s = 0.16 s; even 30,000 years is under one second"
+  },
+  {
+   "at": "1/4, 3/1, 3/2, 3/3",
+   "url": "https://en.wikipedia.org/wiki/Stability_of_the_Solar_System",
+   "access": "opened"
+  },
+  {
+   "at": "1/5",
+   "calc": "opening"
+  },
+  {
+   "at": "2/1",
+   "calc": "30 / 1.9 = 16 min; 50 / 1.9 = 26 min past midnight"
+  },
+  {
+   "at": "2/2, 3/1, 3/3, 3/4, 4/7, 4/8, 5/6, 6/3, 10/2, 10/3, 10/6",
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_the_far_future",
+   "access": "opened"
+  },
+  {
+   "at": "2/2",
+   "calc": "100 / 114 x 60 = 53 min past midnight"
+  },
+  {
+   "at": "2/4",
+   "calc": "600 / 114 = 5.3 h; 800 / 114 = 7.0 h"
+  },
+  {
+   "at": "2/5",
+   "calc": "1,100 / 114 = 9.6 h = 9:38"
+  },
+  {
+   "at": "3/4",
+   "calc": "100 - 1 = 99; 5 billion / 2.74 = 1.8 days"
+  },
+  {
+   "at": "3/5",
+   "url": "https://arxiv.org/abs/2206.14240",
+   "access": "opened"
+  },
+  {
+   "at": "3/6",
+   "calc": "5.4 / 2.74 = 1.97 days = 23:18 on January 2"
+  },
+  {
+   "at": "4/1",
+   "calc": "7.5 / 2.74 = 2.74 days = 17:42 on January 3"
+  },
+  {
+   "at": "4/3",
+   "url": "https://arxiv.org/abs/0801.4031",
+   "access": "opened"
+  },
+  {
+   "at": "4/7",
+   "calc": "the zone is given as 49.4 to 71.4 AU, Neptune is at 30"
+  },
+  {
+   "at": "4/8",
+   "calc": "8 / 2.74 = 2.92 days = 22:05 on January 3"
+  },
+  {
+   "at": "5/2",
+   "calc": "1 / 0.54 = 1.85"
+  },
+  {
+   "at": "5/3",
+   "calc": "11.9 years x 1.85 squared = 40.7"
+  },
+  {
+   "at": "5/4",
+   "url": "https://arxiv.org/abs/2110.07934",
+   "access": "opened"
+  },
+  {
+   "at": "5/6",
+   "calc": "28 / 2.74 = 10.2 days"
+  },
+  {
+   "at": "6/1, 6/2",
+   "url": "https://arxiv.org/abs/2408.00064",
+   "access": "opened"
+  },
+  {
+   "at": "6/2",
+   "calc": "10 / 2.74 = 3.6 days = January 4"
+  },
+  {
+   "at": "6/5",
+   "calc": "1,000 trillion / 1 trillion = 1,000"
+  },
+  {
+   "at": "7/2, 7/3",
+   "url": "https://arxiv.org/abs/2311.12171",
+   "access": "opened"
+  },
+  {
+   "at": "7/3",
+   "calc": "1 percent per billion years = once in 100 billion years"
+  },
+  {
+   "at": "8/3",
+   "calc": "(8 + 30) / 2.74 = 13.9 days"
+  },
+  {
+   "at": "8/6",
+   "calc": "5 / 2.74 = 1.8 days"
+  },
+  {
+   "at": "9/3",
+   "calc": "50 / 2.74 = 18 days"
+  },
+  {
+   "at": "9/5",
+   "calc": "(7 + 100) / 2.74 = 39 days = February 9"
+  },
+  {
+   "at": "10/1",
+   "calc": "365 - 39 = 326 days = 10.7 months"
+  },
+  {
+   "at": "10/2",
+   "calc": "100 to 150 billion years = February 6 to 24"
+  },
+  {
+   "at": "10/3",
+   "calc": "4 trillion / 1 trillion = 4"
+  },
+  {
+   "at": "10/5, 10/7, 10/8",
+   "url": "https://arxiv.org/abs/astro-ph/9701131",
+   "access": "opened"
+  },
+  {
+   "at": "10/5",
+   "calc": "1.3 x 10^15 years / 2.8 squared = 1.7 x 10^14 years"
+  },
+  {
+   "at": "10/6",
+   "calc": "65 / 2.74 = 23.7 days = January 24"
+  },
+  {
+   "at": "10/9",
+   "calc": "our own conclusion from 9/4 and 10/4"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written and checked by the writer; every page in evidence was opened (the 2020 paper in full, for the other arXiv papers the abstract, for the 2026 paper also the results). Open for the second check: do every calendar date again; times in Zink 2020 count from the end of the mass loss, about 7 to 8 billion years from now; Earth's fate is open and the script says so; 10/4 uses equation 3.36 of Adams and Laughlin for a star crossing the orbit, it does not cover slow tugs or damage done when the giants left; Phobos and ring ages are estimates."
+ }
+}
