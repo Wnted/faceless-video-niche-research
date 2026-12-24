@@ -15,8 +15,9 @@
   },
   {
    "text": "So in 1950s Britain, Alastair Pilkington's team poured molten glass onto a bath of molten tin.",
-   "visual": "molten glass",
-   "label": "MOLTEN TIN"
+   "visual": "molten metal pouring",
+   "label": "MOLTEN TIN",
+   "visual2": "liquid metal"
   },
   {
    "text": "Tin is almost three times heavier, so the glass floats like a ship, about two thirds of it above the metal.",
@@ -25,12 +26,14 @@
   },
   {
    "text": "It spreads out by itself and cools with nothing solid touching either side. So both faces come out almost perfectly flat.",
-   "visual": "glass production line"
+   "visual": "window pane light",
+   "visual2": "clean window glass"
   },
   {
    "text": "It took them seven years and four million pounds to make any glass they could sell.",
-   "visual": "glass factory worker",
-   "label": "7 YEARS"
+   "visual": "pound coins money",
+   "label": "7 YEARS",
+   "visual2": "glass bottles production"
   },
   {
    "text": "And a 2021 study says nothing better for making flat glass has been found since.",

@@ -10,32 +10,38 @@
  "lines": [
   {
    "text": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
-   "visual": "old engineer portrait drawing",
-   "label": "1869"
+   "visual": "blueprint drawing",
+   "label": "1869",
+   "visual2": "old bridge construction"
   },
   {
    "text": "To dig under the river, his workers climbed into giant boxes full of compressed air.",
-   "visual": "underwater construction",
-   "label": "GIANT AIR BOXES"
+   "visual": "tunnel workers digging",
+   "label": "GIANT AIR BOXES",
+   "visual2": "air bubbles underwater"
   },
   {
    "text": "Seventy-eight feet down, the air was squeezed to more than three times normal pressure.",
-   "visual": "deep excavation",
-   "label": "3X PRESSURE"
+   "visual": "pressure gauge",
+   "label": "3X PRESSURE",
+   "visual2": "digging tunnel"
   },
   {
    "text": "Men who came back up too fast got crippling pain, and some died. Now we call it the bends.",
-   "visual": "worker in pain",
-   "label": "THE BENDS"
+   "visual": "knee pain",
+   "label": "THE BENDS",
+   "visual2": "deep sea diver"
   },
   {
    "text": "Roebling got it too, and stayed partly paralyzed. So he watched from his bedroom, through a telescope.",
-   "visual": "telescope window"
+   "visual": "man looking through telescope",
+   "visual2": "brass telescope"
   },
   {
    "text": "His wife Emily carried his orders to the builders, until the bridge opened in 1883.",
-   "visual": "Brooklyn Bridge",
-   "label": "EMILY"
+   "visual": "woman writing letter",
+   "label": "EMILY",
+   "visual2": "brooklyn bridge walk"
   },
   {
    "text": "And she got the first ride across it, with a rooster in her lap.",

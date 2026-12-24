@@ -5,33 +5,38 @@
  "hook": "A 660 tonne steel ball hangs inside Taipei 101.",
  "hook_text": "660 TONNE BALL",
  "pattern": "fix_chain",
- "hook_visual": "skyscraper in storm",
+ "hook_visual": "Taipei 101 tower",
  "claim": "Taipei 101 hangs a 660 tonne steel ball near its top to stop swaying",
  "lines": [
   {
    "text": "Taipei 101 in Taiwan is 1,667 feet tall, and strong wind makes a tower that tall sway.",
    "visual": "Taipei 101 tower",
-   "label": "1,667 FEET"
+   "label": "1,667 FEET",
+   "visual2": "trees strong wind"
   },
   {
    "text": "Its engineers could have made it stiffer. Instead, they hung a giant pendulum near the top.",
-   "visual": "pendulum swinging",
-   "label": "A GIANT PENDULUM"
+   "visual": "swinging ball",
+   "label": "A GIANT PENDULUM",
+   "visual2": "metal sphere"
   },
   {
    "text": "When the tower moves, the ball swings too, and calms it down. Eight giant dampers soak up the energy.",
-   "visual": "hydraulic piston",
-   "label": "8 DAMPERS"
+   "visual": "shock absorber",
+   "label": "8 DAMPERS",
+   "visual2": "skyscraper swaying"
   },
   {
    "text": "The ball is 18 feet wide. When the tower opened, no building had a bigger one.",
-   "visual": "Taipei 101 damper ball",
-   "label": "18 FEET WIDE"
+   "visual": "giant steel ball",
+   "label": "18 FEET WIDE",
+   "visual2": "measuring tape"
   },
   {
    "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
-   "visual": "steel ball bearing close up",
-   "label": "SOLID STEEL"
+   "visual": "shiny metal ball",
+   "label": "SOLID STEEL",
+   "visual2": "steel ball"
   }
  ],
  "insight": {
