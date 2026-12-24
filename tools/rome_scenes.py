@@ -47,11 +47,14 @@ for _t in ("dawn", "morning", "noon", "gold", "dusk", "night"):
     S["city_" + _t] = (lambda t: lambda: city(t, 4, .10 if t in ("dusk", "night") else .05 if t == "dawn" else 0))(_t)
 
 
+def leaf(x, y, w, h): return rect(x, y, w, h, C["brown"]) + "".join(rect(x + w * k / 3, y, 4, h, C["brown2"]) for k in (1, 2)) + "".join(rect(x, y + h * k, w, 16, C["brown2"]) for k in (.14, .8))
+
+
 def room(window, night=True, wallf="#6d4636"):
-    """A plain upstairs room with one window that shows the sky."""
+    """A plain upstairs room with one open window (a hole in the wall with wooden shutters, no glass) that shows the sky."""
     y = 800; o = rect(0, 0, W, H, wallf) + "".join(ell(random.Random(i).uniform(0, W), random.Random(i + 50).uniform(0, y), 160, 60, "#fff", opacity=.03) for i in range(16))
     x0, y0, w, h = 1240, 150, 330, 380
-    o += rect(x0 - 26, y0 - 26, w + 52, h + 52, C["brown2"]) + el("svg", el("g", window, transform=f"scale({h / H})"), x=x0, y=y0, width=w, height=h, overflow="hidden") + rect(x0 + w / 2 - 5, y0, 10, h, C["brown2"]) + rect(x0 - 40, y0 + h + 26, w + 80, 18, C["brown"])
+    o += rect(x0 - 26, y0 - 26, w + 52, h + 52, C["brown2"]) + el("svg", el("g", window, transform=f"scale({h / H})"), x=x0, y=y0, width=w, height=h, overflow="hidden") + leaf(x0 - 191, y0 - 14, 163, h + 28) + leaf(x0 + w + 28, y0 - 14, 163, h + 28) + rect(x0 - 40, y0 + h + 26, w + 80, 18, C["brown"])
     return o + rect(0, y, W, H - y, "#5a3a2c") + rect(0, y, W, 8, "#000", opacity=.25)
 
 
@@ -235,7 +238,7 @@ def bakery():
 @scene
 def donkey_mill():
     o = rect(0, 0, W, H, "#8d6a4c") + rect(0, 0, W, 90, C["brown2"]) + rect(1450, 170, 260, 260, "#cfd9cf") + poly([(1450, 170), (1710, 170), (1100, 1080), (500, 1080)], "#fff3cf", opacity=.12) + floor(720, "#a08762") + ell(900, 940, 720, 110, "#7a6244", opacity=.5) + mill(900, 960, 1.5)
-    o += line(960, 620, 1330, 700, C["brown2"], 16) + ox(1400, 960, 1.25, "#9b8a78", ears=True) + person(420, 980, 400, C["terra"], carry="sack")
+    o += line(960, 620, 1546, 712, C["brown2"], 16) + ox(1400, 960, 1.25, "#9b8a78", ears=True) + path("M1546 712 C1512 740 1510 830 1530 858 M1546 712 C1572 740 1574 826 1556 846", stroke=C["brown2"], stroke_width=11) + person(420, 980, 400, C["terra"], carry="sack")
     return o
 
 
@@ -302,9 +305,21 @@ def numerals():
 
 @scene
 def abacus():
-    o = frame("", "#a4452f", False) + rect(0, 700, W, 380, C["brown"]) + g(rect(-620, -330, 1240, 660, C["bronze"]) + rect(-590, -300, 1180, 600, "#96804a"), 960, 560)
-    for i in range(8):
-        x = 460 + i * 143; o += rect(x - 9, 310, 18, 130, C["brown2"]) + rect(x - 9, 500, 18, 330, C["brown2"]) + circ(x, 340 if i % 3 else 420, 26, C["ochre"]) + "".join(circ(x, 540 + k * 56 + (90 if k >= (i * 7) % 5 else 0), 26, C["ochre"]) for k in range(4)) + text(x, 486, ("M", "C", "X", "I", "C", "X", "I", "S")[i] if i > 2 else ("X", "C", "M")[i], 38, C["cream"])
+    """The pocket abacus with nine columns: a million (barred X), 100,000, 10,000 and 1,000 in the old signs with arcs, C, X, I, then twelfths and smaller parts."""
+    o = frame("", "#a4452f", False) + rect(0, 760, W, 320, C["brown"]) + ell(960, 910, 700, 40, "#000", opacity=.25) + g(rect(-680, -350, 1360, 700, C["bronze"]) + rect(-650, -320, 1300, 640, "#96804a"), 960, 550)
+    ink = dict(stroke="#33261c", stroke_width=5, stroke_linecap="round")
+    def arcs(x, n): return line(x, 458, x, 492, "#33261c", 5) + "".join(path(f"M{x - 5 - 9 * k} {475 - 8 - 5 * k} A{8 + 5 * k} {8 + 5 * k} 0 0 0 {x - 5 - 9 * k} {475 + 8 + 5 * k} M{x + 5 + 9 * k} {475 - 8 - 5 * k} A{8 + 5 * k} {8 + 5 * k} 0 0 1 {x + 5 + 9 * k} {475 + 8 + 5 * k}", **ink) for k in range(n))
+    def slot(x, y, h, at): return rect(x - 8, y, 16, h, C["brown2"], rx=8) + "".join(circ(x, y + a, 23, C["ochre"]) + circ(x - 7, y + a - 7, 6, "#fff", opacity=.35) for a in at)
+    for i in range(9):
+        x = 392 + i * 142
+        if i < 8:  # upper groove one bead, lower groove four (five in the column of twelfths); pushed towards the signs = counted
+            n, up = (5 if i == 7 else 4), (0, 0, 2, 1, 3, 0, 4, 2)[i]; o += slot(x, 262, 160, (134 if i in (3, 5) else 26,)) + slot(x, 530, 300, [26 + 47 * k if k < up else 274 - 47 * (n - 1 - k) for k in range(n)])
+        else: o += slot(x, 262, 160, (26,)) + slot(x, 530, 110, (84,)) + slot(x, 690, 140, (67, 114))
+        if i == 0: o += text(x, 491, "X", 46, "#33261c", letter_spacing=0) + path(f"M{x - 24} 494 V450 H{x + 24} V494", **ink)
+        elif i < 4: o += arcs(x, 4 - i)
+        elif i < 7: o += text(x, 491, "CXI"[i - 4], 46, "#33261c", letter_spacing=0)
+        elif i == 7: o += circ(x, 475, 17, "none", stroke="#33261c", stroke_width=5) + line(x - 17, 475, x + 17, 475, "#33261c", 5)
+        else: o += text(x, 491, "S", 46, "#33261c", letter_spacing=0) + path(f"M{x + 26} 562 A15 15 0 0 1 {x + 26} 598", **ink)
     return o
 
 
@@ -313,7 +328,7 @@ def toys():
     o = room(sky("morning"), wallf="#c9a56a") + rect(0, 800, W, 300, "#a5886a")
     o += g(circ(0, -150, 34, C["cream"]) + rect(-30, -116, 60, 96, C["cream"]) + path("M-34 -108 L-60 -30 M34 -108 L60 -30", stroke=C["cream"], stroke_width=16, stroke_linecap="round") + path("M-16 -20 L-20 70 M16 -20 L20 70", stroke=C["cream"], stroke_width=18, stroke_linecap="round") + "".join(circ(a, b, 5, C["brown2"]) for a, b in ((-34, -106), (34, -106), (-16, -18), (16, -18))) + path("M-34 -160 C-30 -200 30 -200 34 -160Z", C["brown2"]), 330, 900, 1.5)
     o += circ(760, 760, 190, "none", stroke=C["brown"], stroke_width=20) + circ(760, 760, 190, "none", stroke=C["ochre"], stroke_width=4) + path("M1090 930 L1040 850 C1040 810 1160 810 1160 850 L1110 930 Z", C["terra"]) + rect(1092, 800, 16, 30, C["brown"]) + rect(1040, 838, 120, 10, C["cream"])
-    o += circ(1330, 890, 62, C["olive"]) + path("M1276 870 C1310 900 1350 900 1386 868 M1330 828 L1330 952", stroke=C["cream"], stroke_width=7) + "".join(g(path("M-34 -10 C-40 -26 -18 -30 -10 -18 L10 -18 C18 -30 40 -26 34 -10 C44 0 38 18 22 14 L-22 14 C-38 18 -44 0 -34 -10Z", C["cream"]) + path("M-14 -4 L14 -4", stroke=C["stone2"], stroke_width=5), x, y, 1.2) for x, y in ((1530, 930), (1640, 890), (1590, 990), (1730, 960), (1480, 1010)))
+    o += circ(1330, 890, 62, C["olive"]) + path("M1276 870 C1310 900 1350 900 1386 868 M1330 828 L1330 952", stroke=C["cream"], stroke_width=7) + "".join(g(BONE, x, y, .5) for x, y in ((1530, 930), (1640, 890), (1590, 990), (1730, 960), (1480, 1010)))
     return o + tint("morning")
 
 
@@ -464,7 +479,7 @@ def loom():
 
 @scene
 def smith():
-    o = rect(0, 0, W, H, "#5b3a2e") + floor(820, "#83694f") + path("M80 860 L80 640 L520 640 L520 860Z", C["terra2"]) + path("M140 640 C180 480 420 480 460 640Z", "#ffb24d") + glow(300, 600, 480, 0) + flame(260, 630, 1.6) + flame(330, 632, 1.9) + rect(860, 850, 180, 130, C["brown"]) + path("M820 780 L1080 780 L1060 812 L1000 822 L990 850 L910 850 L900 822 L850 812Z", "#4a4644") + rect(920, 766, 110, 14, "#ff9a4a") + person(720, 980, 470, C["ochre"], arm=0) + line(790, 750, 900, 700, C["brown2"], 12) + rect(890, 676, 56, 40, "#6d6764", transform="rotate(20 918 696)")
+    o = rect(0, 0, W, H, "#5b3a2e") + floor(820, "#83694f") + path("M80 860 L80 640 L520 640 L520 860Z", C["terra2"]) + path("M140 640 C180 480 420 480 460 640Z", "#ffb24d") + glow(300, 600, 480, 0) + flame(260, 630, 1.6) + flame(330, 632, 1.9) + rect(860, 850, 180, 130, C["brown"]) + path("M820 780 L1080 780 L1060 812 L1000 822 L990 850 L910 850 L900 822 L850 812Z", "#4a4644") + path("M892 742 C896 782 924 780 950 780 C976 780 1004 782 1008 742Z", C["bronze"]) + ell(950, 742, 58, 10, "#b59a55") + person(720, 980, 470, C["ochre"], arm=0) + line(790, 750, 900, 700, C["brown2"], 12) + rect(890, 676, 56, 40, "#6d6764", transform="rotate(20 918 696)")
     o += rect(1230, 330, 600, 16, C["brown2"]) + "".join(line(1300 + i * 120, 346, 1300 + i * 120, 390, C["bronze"], 4) + g(ell(0, 60, 48, 40, C["bronze"]) + ell(0, 30, 40, 9, "#5c4d28") + path("M-40 30 C-40 -20 40 -20 40 30", stroke=C["bronze"], stroke_width=6), 1300 + i * 120, 400) for i in range(5)) + circ(1360, 720, 90, "#c9b27a") + circ(1360, 720, 74, "#e6dcb6") + rect(1352, 806, 16, 120, C["bronze"]) + lamp(1640, 900, .8, False, C["bronze"])
     return o + glow(300, 600, 900, 3)
 
@@ -581,7 +596,7 @@ def daily_acts():
 def trajan_column():
     o = sky("noon") + basilica(-60, 860, 620, 380) + basilica(1360, 860, 640, 380) + rect(0, 860, W, 220, "#cfc0a0") + rect(820, 700, 280, 180, C["cream"]) + rect(800, 680, 320, 26, C["stone"]) + rect(800, 876, 320, 26, C["stone"]) + rect(930, 780, 60, 100, C["brown2"]) + rect(860, 150, 200, 534, C["cream"]) + rect(1010, 150, 50, 534, "#000", opacity=.12)
     for i in range(12):
-        y = 664 - i * 43; o += path(f"M860 {y} L1060 {y - 30}", stroke=C["stone2"], stroke_width=5) + "".join(rect(868 + k * 20, y - 34 - k * 3, 8, 22, C["stone2"], opacity=.7) + circ(872 + k * 20, y - 38 - k * 3, 4.5, C["stone2"], opacity=.7) for k in range(10))
+        y = 676 - i * 43; o += path(f"M860 {y - 8} Q960 {y + 16} 1060 {y - 14}", stroke=C["stone2"], stroke_width=5) + "".join(rect(872 + k * 20, y - 36 + 8 * (1 - ((k - 4.5) / 4.5) ** 2) - k * .6, 7, 20, C["stone2"], opacity=.6) + circ(875.5 + k * 20, y - 40 + 8 * (1 - ((k - 4.5) / 4.5) ** 2) - k * .6, 4.2, C["stone2"], opacity=.6) for k in range(10) if (i * 7 + k * 3) % 5)
     return o + rect(836, 124, 248, 30, C["stone"]) + person(960, 126, 110, C["bronze"], skin=C["bronze"], hair=C["bronze"]) + person(640, 990, 190, C["white"], "toga") + person(1250, 1000, 190, C["cream"], "toga", flip=True) + person(1330, 1004, 180, C["terra"], flip=True) + tint("noon")
 
 
@@ -822,7 +837,7 @@ def writing_table():
 
 @scene
 def vesuvius():
-    o = sky("morning") + path("M200 700 C520 640 640 420 760 330 L880 330 C1010 420 1160 640 1560 700Z", "#6f7f7c") + water(690, 200, seed=5) + rect(0, 880, W, 200, "#b9a67e") + "".join(insula(x, 712, 120, 2, c, x, 0, 34, False) for x, c in ((1240, C["cream"]), (1380, C["sand"]), (560, "#cf9a72"))) + "".join(column(x, 900, 700, 70) for x in (130, 1790)) + rect(0, 170, W, 34, C["cream"]) + tiles(0, 170, W, 110) + rect(0, 860, W, 44, C["cream"]) + person(1500, 1040, 420, C["white"], "sit", flip=True) + person(420, 1030, 380, C["ochre"], arm=0) + barge(980, 800, .4, False)
+    o = sky("morning") + path("M200 700 C520 640 640 420 760 330 L880 330 C1010 420 1160 640 1560 700Z", "#6f7f7c") + water(690, 200, seed=5) + rect(0, 880, W, 200, "#b9a67e") + path("M0 676 C300 664 620 690 960 684 C1300 676 1600 664 1920 672 L1920 716 C1500 734 1100 722 760 730 C460 736 200 724 0 730Z", C["olive"]) + path("M0 724 C200 718 460 730 760 724 C1100 716 1500 728 1920 710 L1920 720 C1500 738 1100 726 760 734 C460 740 200 728 0 734Z", C["sand"]) + "".join(bush(x, 700, .5, C["olive2"], x) for x in (330, 700, 1130, 1560)) + "".join(insula(x, 712, 120, 2, c, x, 0, 34, False) for x, c in ((1240, C["cream"]), (1380, C["sand"]), (560, "#cf9a72"))) + "".join(column(x, 900, 700, 70) for x in (130, 1790)) + rect(0, 170, W, 34, C["cream"]) + tiles(0, 170, W, 110) + rect(0, 860, W, 44, C["cream"]) + person(1500, 1040, 420, C["white"], "sit", flip=True) + person(420, 1030, 380, C["ochre"], arm=0) + barge(980, 800, .4, False)
     return o + path("M820 330 C790 250 850 220 820 150", stroke="#e6ddd0", stroke_width=24, opacity=.4, filter="url(#soft)") + tint("morning")
 
 
@@ -848,10 +863,22 @@ def not_yet():
 
 @scene
 def pepper_route():
-    """How pepper came: India, the Arabian Sea, the Red Sea, the Nile, Alexandria, Rome. A sketch map drawn by eye, not to scale."""
-    o = rect(0, 0, W, H, C["water"]) + path("M0 0 H1920 V230 C1700 250 1640 330 1560 420 L1500 560 C1420 420 1380 420 1300 400 C1200 400 1120 330 1040 340 L1010 300 L960 250 L930 180 C820 170 760 220 700 190 C640 120 560 160 540 200 L600 300 L560 310 L480 200 C430 150 380 160 350 190 C250 220 160 180 0 210Z", "#e0cda2") + path("M0 330 C200 300 330 350 420 370 C560 400 700 400 820 390 L870 400 L900 470 C960 600 1000 700 1100 800 L1240 780 C1200 940 1080 1000 1040 1080 L0 1080Z", "#e0cda2") + path("M900 390 L980 400 C1010 480 1060 620 1140 740 C1240 700 1350 620 1380 560 C1300 520 1250 460 1200 430 C1100 390 960 330 900 390Z", "#e0cda2") + path("M1560 420 C1640 520 1700 700 1740 820 C1800 700 1850 560 1920 500 L1920 230 L1640 240Z", "#d9c08c") + path("M700 1080 C760 900 780 700 820 560 C840 480 830 430 840 396", stroke=C["water"], stroke_width=14)
-    o += path("M1700 760 C1540 860 1360 840 1180 790 C1100 740 1010 620 960 520 L850 500 L842 396 C740 350 620 380 560 330 C480 300 450 260 470 230", stroke=C["red"], stroke_width=9, stroke_dasharray="4 22", stroke_linecap="round")
-    return o + "".join(circ(x, y, 15, C["red"]) + text(x + a, y + b, t, 50, anchor=k) for x, y, t, a, b, k in ((470, 226, "Rome", -26, -26, "end"), (842, 396, "Alexandria", -30, 60, "end"), (1700, 760, "India", 40, -60, "middle"))) + text(1440, 940, "Arabian Sea", 46, C["teal2"], font_style="italic") + text(1140, 620, "Red Sea", 40, C["teal2"], font_style="italic") + text(660, 760, "Nile", 44, C["teal2"], font_style="italic")
+    """How pepper came: India, the Arabian Sea, the Red Sea, over land to the Nile, Alexandria, Rome. The coasts are points of longitude and latitude, joined by straight lines."""
+    P = lambda s: [((float(a) - 3) * 24, (46.5 - float(b)) * 26) for a, b in (q.split(",") for q in s.split())]
+    D = lambda s, z="Z": "M" + " L".join(f"{x:.0f} {y:.0f}" for x, y in P(s)) + z
+    land = dict(stroke="#c9ae7a", stroke_width=5, stroke_linejoin="round")
+    main = ("2,48 2,42.4 3.2,42.5 4,43.5 5.4,43.3 7.5,43.8 8.9,44.4 10,43.9 10.6,42.9 12.2,41.8 13.6,41.2 14.4,40.7 15.6,40 16.1,38.9 15.7,38 16.5,38.4 17.1,39 16.6,39.7 17,40.5 18.4,39.8 18,40.7 16.2,41.4 16,41.9 14.2,42.5 13.5,43.6 12.3,44.4 12.4,45.4 13.7,45.6 14.3,45 "
+            "16.4,43.5 18.3,42.4 19.5,41.6 19.4,40.4 20.8,38.8 21.3,37.6 21.8,36.8 22.6,36.5 23.2,36.6 23.1,37.6 24,37.8 23,38.9 22.7,40.3 24,40.2 25.5,40.9 26.4,40.2 26.8,38.8 27.3,37.2 28.4,36.6 30.6,36.8 32.5,36.1 34.3,36.6 36,36.8 35.8,35.4 35.5,33.9 34.9,32.4 34.2,31.4 32.4,31.2 31,31.6 29.9,31.2 "
+            "27.2,31.2 25,31.7 23.2,32.6 21.5,32.9 20,32.1 20,30.9 19,30.3 17,31.1 15.2,32.3 13.2,32.9 11,33.3 10.1,34.2 10.9,35.6 11,37 9.8,37.3 7,36.9 2,36.8 2,3 46.5,3 48.6,5 50.2,8 51.2,11.9 49,11.2 46,10.7 43.6,11.2 43.1,12.4 41.5,14.4 39.6,15.4 38.5,18 37.3,19.6 37.1,21.2 35.7,23.6 34.3,26.1 33.6,27.6 32.5,29.9 "
+            "33.3,28.5 34.3,27.8 34.9,29.4 34.8,28 36.4,26 37.3,24.4 39,21.7 41,18.8 42.6,16.5 43.2,13.9 43.6,12.8 45,12.9 48.7,14.1 52.2,15.6 55,17.2 57.7,19 59.8,22.5 58.6,23.7 56.6,24.8 56.3,26.2 54.4,24.4 51.8,24.2 51.4,25.9 50.6,25.6 50,26.7 48.6,28.4 48,29.8 49.6,30.2 50.8,28.9 52.6,27.5 54.8,26.6 56.3,27.1 57.2,26.4 57.4,25.7 "
+            "61.6,25.2 66.6,25 68.2,23.7 69,22.3 70.4,20.8 72.1,21.2 72.7,20.6 72.9,18.6 73.8,15.4 74.8,12.8 76.2,9.9 77.5,8.1 78.3,8.9 79.2,9.4 79.9,10.4 80.3,13.1 80.1,15.4 82.3,16.7 85,19 85,48")
+    o = rect(0, 0, W, H, C["water"]) + path(D(main), "#e0cda2", **land)
+    for s in ("12.5,38 15.6,38.2 15.1,36.7 12.6,37.6", "8.4,39 9.6,39.2 9.7,41 8.3,40.9", "8.6,41.7 9.4,41.5 9.5,42.9 8.7,42.5", "23.6,35.5 26.2,35.3 26.1,35 23.7,35", "32.4,35 34.4,35.6 33.6,34.7", "79.9,9.6 81.8,7.5 81,6 80,6.2 79.8,8"): o += path(D(s), "#e0cda2", **land)
+    for s in ("27.8,42.6 29,41.3 31.3,41.2 35,42 38,41 41.5,41.6 41.3,43 38,44.5 36.5,45.3 34,44.5 32.8,45.6 33,47 30.5,47 28.6,44", "49.3,37.3 53.9,37 53.6,39.8 53,42 51,44.6 52,46.8 48,46.8 47,44.5 48.6,41.8 49.5,40.2 48.9,38.6"): o += path(D(s), C["water"], **land)
+    o += path(D("31,31.4 31.2,30 30.8,28 31.8,26.4 32.8,26 32.9,24 31.3,21.8 30.5,19.6 32,18.9 33.7,19.4 33.9,17.6 32.5,15.6 32.3,12 31.6,9 31.6,3", ""), stroke=C["water"], stroke_width=13, stroke_linejoin="round")
+    o += path(D("76,10.1 70,9.8 62,10.6 54,12.9 48,12.7 43.4,12.4 41.6,15.6 39.4,19 37.6,21.9 35.6,23.9 32.8,26 31.8,26.4 30.8,28 31.2,30 29.9,31.3 26,33.6 20.5,35.5 16.2,37.3 15.6,38.3 13.6,40 12.2,41.8", ""), stroke=C["red"], stroke_width=9, stroke_dasharray="3 20", stroke_linecap="round", stroke_linejoin="round")
+    for n, a, b, dx, dy, k in (("Rome", 12.2, 41.8, -22, -18, "end"), ("Alexandria", 29.9, 31.2, -24, 46, "end"), ("India", 76, 10.1, 6, -130, "middle")): x, y = P(f"{a},{b}")[0]; o += circ(x, y, 15, C["red"]) + text(x + dx, y + dy, n, 50, anchor=k)
+    return o + "".join(text(*P(f"{a},{b}")[0], n, z, C["teal2"], font_style="italic") for n, a, b, z in (("Arabian Sea", 63, 14.5, 46), ("Nile", 27.6, 21.5, 44), ("Mediterranean", 17.2, 33.7, 30))) + text(0, 0, "Red Sea", 40, C["teal2"], font_style="italic", transform="translate(905 655) rotate(58)")
 
 
 @scene
@@ -923,11 +950,14 @@ def die(x, y, a, n):
     return el("g", rect(-42, -42, 84, 84, "#efe2c6", rx=8) + "".join(circ(u, v, 8, C["ink"]) for u, v in p), transform=f"translate({x} {y}) rotate({a})")
 
 
+BONE = path("M-84 -44 C-72 -66 -44 -64 -30 -50 C-12 -40 14 -40 32 -52 C48 -64 78 -60 84 -38 C90 -18 74 -8 74 6 C74 22 88 34 78 50 C66 66 40 60 26 48 C10 38 -14 38 -28 50 C-44 62 -74 60 -82 44 C-90 28 -72 16 -72 2 C-72 -12 -92 -24 -84 -44Z", C["cream"]) + path("M-34 -24 C-10 -10 8 -12 34 -24 C24 -4 24 6 36 24 C10 12 -12 12 -36 26 C-24 6 -24 -4 -34 -24Z", C["sand"]) + path("M-72 -30 C-62 -18 -62 20 -70 32 M68 -28 C58 -14 58 18 66 34", stroke=C["stone2"], stroke_width=6)  # a sheep's ankle bone
+
+
 @scene
 def knucklebones():
     o = frame("", "#8b5a42", False) + "".join(line(0, 80 + i * 170, W, 88 + i * 170, C["brown2"], 6, opacity=.5) for i in range(6)); r = random.Random(7)
     for i in range(8):
-        x, y = 330 + (i % 4) * 380 + r.uniform(-60, 60), 360 + (i // 4) * 380 + r.uniform(-50, 50); o += el("g", ell(8, 52, 110, 22, "#000", opacity=.25) + path("M-100 -30 C-118 -84 -52 -96 -30 -54 L30 -54 C52 -96 118 -84 100 -30 C130 10 110 58 66 46 L-66 46 C-110 58 -130 10 -100 -30Z", C["cream"]) + path("M-46 -10 C-20 8 20 8 46 -10 M-70 20 C-30 34 30 34 70 20", stroke=C["stone2"], stroke_width=9), transform=f"translate({x:.0f} {y:.0f}) rotate({r.uniform(-60, 60):.0f})")
+        x, y = 330 + (i % 4) * 380 + r.uniform(-60, 60), 360 + (i // 4) * 380 + r.uniform(-50, 50); o += el("g", ell(8, 52, 110, 22, "#000", opacity=.25) + BONE, transform=f"translate({x:.0f} {y:.0f}) rotate({r.uniform(-60, 60):.0f})")
     return o + glow(1500, 300, 900, 3)
 
 
@@ -948,7 +978,7 @@ def bedroom():
 
 @scene
 def moon_window():
-    o = rect(0, 0, W, H, "#241d2c") + el("svg", el("g", city("night"), transform="scale(.62)"), x=520, y=140, width=880, height=640) + el("rect", x=490, y=110, width=940, height=700, fill="none", stroke="#4a3a3a", stroke_width=60) + rect(946, 140, 22, 640, "#4a3a3a") + rect(450, 830, 1020, 40, "#5a4646") + poly([(550, 870), (1370, 870), (1700, 1080), (330, 1080)], "#5f6c94", opacity=.25)
+    o = rect(0, 0, W, H, "#241d2c") + el("svg", el("g", city("night"), transform="scale(.62)"), x=520, y=140, width=880, height=640) + el("rect", x=490, y=110, width=940, height=700, fill="none", stroke="#4a3a3a", stroke_width=60) + leaf(262, 96, 196, 724) + leaf(1462, 96, 196, 724) + rect(450, 830, 1020, 40, "#5a4646") + poly([(550, 870), (1370, 870), (1700, 1080), (330, 1080)], "#5f6c94", opacity=.25)
     return o + g(lamp(0, 0, .55, False), 1250, 832)
 
 
@@ -1040,6 +1070,53 @@ def brazier():
     o = room(sky("dusk"), wallf="#7a4a36") + rect(860, 800, 200, 26, "#4a4644") + "".join(rect(x, 826, 12, 120, "#4a4644") for x in (874, 954, 1034)) + "".join(ell(890 + i * 34, 796, 22, 12, ("#e0622c", "#8e2f28")[i % 2]) for i in range(5)) + bowl(960, 776, 170, C["terra2"], C["ochre"])
     for x, h, c, f in ((560, 470, C["ochre"], False), (720, 330, C["teal"], False), (1210, 330, C["cream"], True), (1390, 460, C["wine"], True)): o += person(x, 1010, h, c, "sit", flip=f)
     return o + path("M960 690 C920 610 1000 560 960 470", stroke="#e6ddd0", stroke_width=20, opacity=.3, filter="url(#soft)") + loaf(330, 850, .5) + glow(960, 780, 900, 3)
+
+
+@scene
+def doorway_dog():
+    """A dog on the doorstep, head up, inside an open front door."""
+    o = rect(0, 0, W, H, C["terra2"]) + rect(0, 760, W, 320, C["wine"]) + rect(430, 60, 1060, 820, C["cream"]) + rect(500, 130, 920, 750, "#3a2620") + poly([(760, 240), (1160, 240), (1180, 700), (740, 700)], "#c79a5c") + poly([(740, 700), (1180, 700), (1420, 880), (500, 880)], "#8d6a4c") + rect(820, 330, 60, 370, C["cream"]) + rect(1040, 330, 60, 370, C["cream"]) + rect(760, 240, 400, 90, C["olive2"]) + rect(380, 880, 1160, 60, C["stone"]) + rect(0, 940, W, 140, "#8d857b")
+    f, d = "#7a5236", "#5a3a28"
+    o += ell(960, 884, 360, 22, "#000", opacity=.3) + path("M1240 850 C1330 850 1370 810 1350 760 C1345 740 1325 744 1326 762 C1332 800 1290 810 1230 806Z", f) + path("M760 880 C730 760 800 700 930 716 C1060 690 1230 700 1256 800 C1270 850 1250 884 1210 884Z", f) + ell(1160, 822, 98, 66, d) + path("M1070 884 C1080 850 1180 846 1230 868 L1240 884Z", f)
+    o += path("M740 790 C700 700 700 640 740 590 L850 620 C880 690 880 760 860 820Z", f) + path("M640 600 C650 560 700 530 760 536 C830 540 866 580 856 640 C840 680 780 690 730 670 C690 676 630 670 612 646 C606 624 620 610 640 600Z", f) + path("M770 540 C800 500 850 520 870 580 C880 630 860 660 842 650 C820 620 800 590 770 540Z", d) + ell(618, 628, 15, 12, C["ink"]) + circ(716, 588, 8, C["ink"]) + path("M626 652 C660 664 690 662 716 650", stroke=C["ink"], stroke_width=4) + path("M742 716 C790 736 830 726 868 700 L870 722 C830 750 780 754 744 738Z", C["red"])
+    return o + path("M690 884 C680 856 700 846 740 850 L850 840 L860 884Z", f) + path("M600 884 C592 862 616 852 650 856 L770 850 L770 884Z", f) + tint("dawn")
+
+
+@scene
+def reeds():
+    """Still water between reeds, and a heron."""
+    r = random.Random(12); o = sky("morning") + ridge(600, 50, "#93a08c", 6) + ridge(660, 30, C["olive"], 3) + water(690, 390, seed=8)
+    for k in range(230):
+        x = r.choice([r.uniform(-20, 620), r.uniform(1330, 1950)]); y = 1000 + r.uniform(-60, 100); h = r.uniform(240, 460); b = r.uniform(-50, 50); o += path(f"M{x:.0f} {y:.0f} Q{x:.0f} {y - h * .6:.0f} {x + b:.0f} {y - h:.0f}", stroke=r.choice([C["olive"], C["olive2"], "#8f8f55"]), stroke_width=round(r.uniform(5, 10), 1), stroke_linecap="round") + (ell(x + b, y - h, 8, 34, C["brown"]) if k % 5 == 0 else "")
+    return o + line(1010, 900, 1010, 760, "#5f6468", 7) + line(1040, 900, 1034, 760, "#5f6468", 7) + path("M930 700 C980 650 1080 660 1130 770 C1080 780 980 790 940 750Z", "#8b979b") + path("M948 740 C910 690 990 640 950 580 C940 550 960 540 975 552 C1010 600 960 660 990 710Z", C["cream"]) + path("M966 548 C940 540 930 552 860 572 C920 576 950 578 966 574Z", C["ochre"]) + path("M960 546 C990 540 1010 548 1030 560", stroke="#4d5a66", stroke_width=6) + circ(958, 557, 4, C["ink"]) + ell(1024, 904, 70, 8, "#fff", opacity=.35) + tint("morning")
+
+
+@scene
+def isis_temple():
+    """A temple of Isis: a Roman front with two small obelisks and palms."""
+    o = sky("noon") + ridge(700, 40, C["olive"], 5) + rect(0, 800, W, 280, "#d3bd8c") + temple(580, 810, 760, 6)
+    for x in (400, 1520): o += rect(x - 60, 770, 120, 50, C["stone"]) + poly([(x - 38, 770), (x + 38, 770), (x + 24, 330), (x - 24, 330)], "#b98668") + poly([(x - 24, 330), (x + 24, 330), (x, 290)], "#d8a888") + poly([(x + 6, 770), (x + 38, 770), (x + 24, 330), (x + 4, 330)], "#000", opacity=.1)
+    for x in (190, 1740): o += path(f"M{x} 830 C{x - 14} 700 {x + 10} 600 {x} 470", stroke=C["brown"], stroke_width=26) + "".join(path(f"M{x} 470 Q{x + a * .6} {400 + abs(a) * .1} {x + a} {500 + b}", stroke=C["olive2"], stroke_width=22, stroke_linecap="round") for a, b in ((-190, 60), (-150, -20), (-80, -60), (80, -60), (150, -20), (190, 60)))
+    return o + person(700, 1000, 210, C["white"]) + person(1180, 1010, 210, C["white"], flip=True) + person(1290, 1014, 200, C["teal"], flip=True) + tint("noon")
+
+
+@scene
+def sailing_ship():
+    """A ship of the legend: one square sail, oars, open sea."""
+    o = sky("gold") + ridge(640, 40, "#a98f78", 11) + water(650, 430, seed=4)
+    o += rect(944, 190, 16, 560, C["brown2"]) + rect(690, 236, 524, 14, C["brown2"]) + path("M700 250 L1204 250 C1250 400 1240 500 1200 590 C1040 550 860 550 704 590 C670 500 664 400 700 250Z", C["cream"]) + "".join(path(f"M{x} 250 C{x + (x - 950) * .12:.0f} 400 {x + (x - 950) * .1:.0f} 500 {x} 562", stroke=C["sand"], stroke_width=5) for x in (820, 950, 1080))
+    o += path("M520 690 C470 640 470 590 510 560 C520 620 560 680 640 700 L1260 700 C1340 690 1390 640 1420 580 C1440 650 1420 760 1330 820 L620 820 C560 800 530 750 520 690Z", C["brown"]) + path("M560 742 L1390 736", stroke=C["ochre"], stroke_width=9) + "".join(line(700 + i * 90, 770, 660 + i * 90, 900, C["brown2"], 9) for i in range(7)) + "".join(circ(730 + i * 110, 690, 20, C["skin"]) + rect(712 + i * 110, 706, 36, 20, C["terra"]) for i in range(5))
+    return o + ell(960, 838, 520, 16, "#fff", opacity=.35) + tint("gold")
+
+
+@scene
+def dice_and_nuts():
+    """Three dice, some coins and nuts on a table by lamplight."""
+    r = random.Random(3); o = frame("", "#7a4a36", False) + "".join(line(0, 90 + i * 180, W, 98 + i * 180, C["brown2"], 6, opacity=.5) for i in range(6))
+    for x, y, a, n in ((620, 420, -14, 5), (860, 620, 20, 3), (1080, 400, 8, 6)): o += el("g", ell(6, 52, 60, 14, "#000", opacity=.3) + die(0, 0, a, n), transform=f"translate({x} {y}) scale(1.9)")
+    for i in range(7): x, y = 1330 + r.uniform(-120, 220), 640 + r.uniform(-90, 170); o += ell(x + 5, y + 10, 46, 42, "#000", opacity=.25) + circ(x, y, 42, C["bronze"]) + circ(x, y, 33, "#a08a4c")
+    for i in range(9): x, y = 470 + r.uniform(-230, 190), 830 + r.uniform(-80, 110); o += ell(x + 5, y + 18, 38, 20, "#000", opacity=.25) + ell(x, y, 36, 30, "#9a6b41") + path(f"M{x - 34:.0f} {y:.0f} Q{x:.0f} {y - 14:.0f} {x + 34:.0f} {y:.0f}", stroke=C["brown2"], stroke_width=4)
+    return o + glow(1500, 250, 1000, 3)
 
 
 # ---------------------------------------------------------------- from code to picture

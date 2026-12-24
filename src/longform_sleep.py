@@ -278,7 +278,7 @@ class Clips:
         stock = [n for k, n in (("px:", "Pexels"), ("pb:", "Pixabay")) if any(i.startswith(k) for i in ids)]
         by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
         return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
-                         (["The drawn scenes were made for this video. They are pictures of ours, not photographs or ancient paintings." + (" " + self.note if self.note and not by else "")]
+                         (["The drawn scenes were made for this video. We drew them; they are not photographs or ancient paintings." + (" " + self.note if self.note and not by else "")]
                           if any(i.startswith("art:") for i in ids) else []) +
                          (["Space images from NASA's image library. Some are artist's concepts, not photographs. " + (self.note + " " if self.note else "") + "No endorsement implied. "
                            "Credits: " + "; ".join(by) + "."] if by else []))

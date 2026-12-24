@@ -43,7 +43,7 @@ One noise has been going on all night, and it is the sound of wheels. Carts carr
 A word about how we know any of this. The day you are going to hear is put together from many small pieces. Some are letters and laws, and some are jokes. Others are things that people dropped, or painted on a wall, or left in the oven. A good number of them come from Pompeii, a smaller town further south, where the ashes of a volcano kept everything in its place. So it did not all happen to one person, on one single day. But it did all belong to the same world.
 
 ## The Quiet After the Rooster
-visuals: roman city dawn 2-1, roman lamp night 2-2, roman insula cut 2-3, roman stairs 2-4, roman builders 2-5, roman insula cut 2-6, roman watchmen 2-7, roman watchmen 2-8, roman atrium 2-9, roman atrium 2-10, roman dining room 2-11, roman dog mosaic 2-12, roman cat mosaic 2-13, roman pb127622 2-14
+visuals: roman city dawn 2-1, roman lamp night 2-2, roman insula cut 2-3, roman stairs 2-4, roman builders 2-5, roman insula cut 2-6, roman watchmen 2-7, roman watchmen 2-8, roman atrium 2-9, roman atrium 2-10, roman dining room 2-11, roman dog mosaic 2-12, roman cat mosaic 2-13, roman doorway dog 2-14
 
 Now the rooster has stopped. The last carts are leaving by the gates, and for a little while there is nothing at all to listen to. It is a good moment to look at the house around the lamp.
 
@@ -108,7 +108,7 @@ Numbers were letters as well. A single stroke was one. Then came V for five, X f
 
 Try to multiply with those letters and you will see the difficulty. So for real sums the Romans had the abacus, with beads that slide up and down in grooves, and they even made one small enough to carry around.
 
-A lot of the lesson was simply saying things aloud together until they stayed. The older boys, if their parents could pay, went on to a teacher called a grammaticus, who taught them literature, both Greek and Latin. He had them read the Aeneid, the long poem by Virgil, in which the hero Aeneas sailed from Troy to Italy and became the ancestor of the Romans. It takes him twelve books to get there. Some of the boys must have looked out of the window.
+A lot of the lesson was simply saying things aloud together until they stayed. The older boys, if their parents could pay, went on to a teacher called a grammaticus, who taught them literature, both Greek and Latin. He had them read the Aeneid, the long poem by Virgil, in which the hero Aeneas sailed from Troy to Italy and became the ancestor of the Romans. It takes him six books to get there, and there are six more after that. Some of the boys must have looked out of the window.
 
 Many children never saw a classroom at all. Working parents passed their own skills on to their children, at the bench or in the shop. Girls were taught to run a house, and spinning and weaving were thought to be good work for women of every class.
 
@@ -117,7 +117,7 @@ All of them played. There were dolls made of clay, wood and ivory, and softer on
 A small child did not have a name straight away. A girl was given hers on the eighth day and a boy on the ninth, with family and friends standing around and holding presents. With the name, a boy got a bulla, a little charm that he wore on a string around his neck. He kept it on until he was grown up. Then he took it off, gave it to the Lares, the small gods in the cupboard at home, and put on the toga of a man. Many children had a dog to play with as well. The dog did not have to learn its letters, and it was asleep under the bench by the second hour.
 
 ## The Third Hour: Down to the Forum
-visuals: roman forum 6-1, roman forum 6-2, roman pb168742 6-3, roman pb33241 6-4, roman rostra 6-5, roman rostra 6-6, roman arch titus 6-7, roman arch titus 6-8, roman arch titus 6-9, roman rostra 6-10, roman golden stone 6-11, roman daily acts 6-12, roman daily acts 6-13, roman trajan column 6-14, roman column band 6-15, roman column band 6-16
+visuals: roman forum 6-1, roman forum 6-2, roman reeds 6-3, roman forum 6-4, roman rostra 6-5, roman rostra 6-6, roman arch titus 6-7, roman arch titus 6-8, roman arch titus 6-9, roman rostra 6-10, roman golden stone 6-11, roman daily acts 6-12, roman daily acts 6-13, roman trajan column 6-14, roman column band 6-15, roman column band 6-16
 
 By the middle of the morning the sun has reached the low ground between the hills, and so have the people with something to arrange. Romans who could choose liked to finish their business in the morning. This is the place for it.
 
@@ -170,7 +170,7 @@ There is a story about that. The emperor Vespasian put a tax on the urine, and h
 At the end of the lane they are putting up a wall. Romans built with brick and stone, and with a concrete of their own, made from lime and volcanic ash. The bricks are thin and flat, and many carry a stamp. From the year one hundred and ten, some of the stamps also named the consuls, and the consuls changed every year. So a person with a brick in one hand and a list in the other can tell you when that wall was built. The bricklayer did not know that he was writing down the date. He was only putting one brick on top of another.
 
 ## The Slow Brown River
-visuals: roman quay 9-1, roman quay 9-2, roman portus 9-3, roman barge tow 9-4, roman barge tow 9-5, roman barge tow 9-6, roman pb168742 9-7, roman quay 9-8, roman warehouse 9-9, roman warehouse 9-10, roman testaccio 9-11, roman testaccio 9-12, roman testaccio 9-13, roman testaccio 9-14, roman testaccio 9-15, roman tiber island 9-16, roman tiber island 9-17, roman tiber island 9-18
+visuals: roman quay 9-1, roman quay 9-2, roman portus 9-3, roman barge tow 9-4, roman barge tow 9-5, roman barge tow 9-6, roman reeds 9-7, roman quay 9-8, roman warehouse 9-9, roman warehouse 9-10, roman testaccio 9-11, roman testaccio 9-12, roman testaccio 9-13, roman testaccio 9-14, roman testaccio 9-15, roman tiber island 9-16, roman tiber island 9-17, roman tiber island 9-18
 
 Follow the porters downhill and you come to the water. The Tiber is brown and not in a hurry. Rome was founded on its eastern bank, and the sea is about twenty-five kilometers away.
 
@@ -189,7 +189,7 @@ It is still there, with grass on it, and it is called Monte Testaccio. It is thi
 A little way upstream there is an island in the river. A temple to Aesculapius, the god of healing, stood there, and at some point somebody noticed that the island was long and pointed at both ends. So they faced the banks with stone to look like the prow and stern of a ship, with a tall stone in the middle for a mast. A hospital, founded in the sixteenth century, is on the island now. The ship has not moved, and people still go there to get better.
 
 ## How the Water Came In
-visuals: roman pb218961 10-1, roman pb237808 10-2, roman aqueduct section 10-3, roman clear channel 10-4, roman clear channel 10-5, roman aqueduct section 10-6, roman aqueduct land 10-7, roman water shares 10-8, roman street fountain 10-9, roman lead pipe 10-10, roman lead pipe 10-11, roman writing table 10-12, roman pb8026 10-13, roman pb25301 10-14, roman street fountain 10-15, roman pb81995 10-16, roman pb104572 10-17
+visuals: roman pb218961 10-1, roman pb237808 10-2, roman aqueduct section 10-3, roman clear channel 10-4, roman clear channel 10-5, roman aqueduct section 10-6, roman aqueduct land 10-7, roman water shares 10-8, roman street fountain 10-9, roman lead pipe 10-10, roman lead pipe 10-11, roman writing table 10-12, roman clear channel 10-13, roman pb25301 10-14, roman street fountain 10-15, roman pb81995 10-16, roman pb104572 10-17
 
 Not a drop of that brown river was meant for the cup. The good water came from the hills, and it came on foot, so to speak, walking all the way.
 
@@ -208,7 +208,7 @@ It did not prevent them. In the year ninety-seven, a senator named Frontinus was
 One of his aqueducts never entirely gave up. The Aqua Virgo was finished in the year nineteen before our era. The story goes that it was named after a young girl who led thirsty soldiers to the spring. It has been broken and mended many times, but its water still feeds the Trevi Fountain. And what nobody used ran on into the drains. One of them was the Cloaca Maxima, the great drain. It began as an open channel in the early days of the city and was later covered over. Some parts of it are still used today.
 
 ## A Circle of Daylight
-visuals: roman pantheon front 11-1, roman altar 11-2, roman altar 11-3, roman lararium 11-4, roman altar 11-5, roman vesta 11-6, roman vesta 11-7, roman vesta 11-8, roman pantheon front 11-9, roman pantheon morning 11-10, roman pantheon noon 11-11, roman pantheon noon 11-12, roman pantheon morning 11-13, roman pantheon late 11-14, roman painted statue 11-15, roman painted statue 11-16, roman pb172455 11-17, roman mithraeum 11-18
+visuals: roman pantheon front 11-1, roman altar 11-2, roman altar 11-3, roman lararium 11-4, roman altar 11-5, roman vesta 11-6, roman vesta 11-7, roman vesta 11-8, roman pantheon front 11-9, roman pantheon morning 11-10, roman pantheon noon 11-11, roman pantheon noon 11-12, roman pantheon morning 11-13, roman pantheon late 11-14, roman painted statue 11-15, roman painted statue 11-16, roman isis temple 11-17, roman mithraeum 11-18
 
 It is getting warm, so let us go in somewhere cool.
 
@@ -246,7 +246,7 @@ So the city lies down. The shutters are pulled to, and thin stripes of light fal
 Upstairs, our lamp is standing in a patch of sun. It could not be less needed.
 
 ## A Sound Like Distant Waves
-visuals: roman city noon 13-1, roman colosseum 13-2, roman pb144680 13-3, roman colosseum 13-4, roman awning 13-5, roman colosseum 13-6, roman colosseum 13-7, roman awning 13-8, roman awning 13-9, roman awning 13-10, roman circus 13-11, roman circus 13-12, roman circus 13-13, roman colosseum 13-14, roman pb344672 13-15
+visuals: roman city noon 13-1, roman colosseum 13-2, roman lamp day 13-3, roman colosseum 13-4, roman awning 13-5, roman colosseum 13-6, roman colosseum 13-7, roman awning 13-8, roman awning 13-9, roman awning 13-10, roman circus 13-11, roman circus 13-12, roman circus 13-13, roman colosseum 13-14, roman pb344672 13-15
 
 On most days the afternoon would simply go on from there. On some days, though, there is a sound. It comes over the roofs and swells and sinks again, and if you had grown up by the sea you might think it was the sea.
 
@@ -286,7 +286,7 @@ What you would remember, I think, is the echo. Every splash goes up to the ceili
 Outside in the yard the ball has been put away. People are sitting on the steps with wet hair, talking about nothing much, and they smell of oil and warm stone. Nobody is quite ready to go home. The whole body has gone loose and heavy, and it thinks well of everyone.
 
 ## A Scroll Before the Light Goes
-visuals: roman writing table 15-1, roman open scroll 15-2, roman papyrus 15-3, roman papyrus strips 15-4, roman writing table 15-5, roman open scroll 15-6, roman library 15-7, roman library 15-8, roman codex 15-9, roman codex 15-10, roman codex 15-11, roman writing table 15-12, roman peristyle 15-13, roman pb206910 15-14, roman clothes 15-15, roman library 15-16, roman pb178049 15-17, roman codex 15-18
+visuals: roman writing table 15-1, roman open scroll 15-2, roman papyrus 15-3, roman papyrus strips 15-4, roman writing table 15-5, roman open scroll 15-6, roman library 15-7, roman library 15-8, roman codex 15-9, roman codex 15-10, roman codex 15-11, roman writing table 15-12, roman peristyle 15-13, roman pb206910 15-14, roman clothes 15-15, roman library 15-16, roman library 15-17, roman codex 15-18
 
 There is a good hour left for reading, if you sit by the window.
 
@@ -341,7 +341,7 @@ The people who carry the dishes in and out are slaves, and they have been on the
 In the other Rome, the one up the stairs, dinner was shorter. There was bread, and something warm in a bowl, and on a good day a little pork or a sausage. One old poem describes a flatbread made on a griddle, with cheese on top and a green paste of herbs. We would look at it and say that it was very nearly a pizza. The family sat close together, because the room was small. Through the window they could hear the party in the big house, and somebody laughing at a joke that they would never get to hear.
 
 ## When the Lamps Are Lit
-visuals: roman lamp evening 18-1, roman lamp evening 18-2, roman soldiers game 18-3, roman soldiers game 18-4, roman soldiers game 18-5, roman twelve points 18-6, roman knucklebones 18-7, roman pb50365 18-8, roman knucklebones 18-9, roman saturnalia 18-10, roman saturnalia 18-11, roman saturnalia 18-12, roman saturnalia 18-13, roman story 18-14, roman river night 18-15, roman story 18-16
+visuals: roman lamp evening 18-1, roman lamp evening 18-2, roman soldiers game 18-3, roman soldiers game 18-4, roman soldiers game 18-5, roman twelve points 18-6, roman knucklebones 18-7, roman dice 18-8, roman knucklebones 18-9, roman saturnalia 18-10, roman saturnalia 18-11, roman saturnalia 18-12, roman saturnalia 18-13, roman story 18-14, roman river night 18-15, roman story 18-16
 
 And here is our lamp again. The Romans had a name for this moment as well. They called it the time of the first torch, when the lights are lit. Somebody pours in a little oil and pulls up the wick. The flame is blue for a second and then yellow, and the room comes closer around it.
 
@@ -375,7 +375,7 @@ The sandals are standing beside the bed with their straps undone. The cloak is o
 Just this lamp is left now. It has been burning since the evening, and the oil is nearly gone. The flame leans over, and stands up, and leans over again. In a moment somebody will reach out a hand to it. But let it burn a little longer, while we take one last look outside.
 
 ## The Four Watches
-visuals: roman night cart 20-1, roman moon window 20-2, roman watchmen 20-3, roman river night 20-4, roman vesta night 20-5, roman bakery 20-6, roman bakery 20-7, roman aqueduct evening 20-8, roman aqueduct evening 20-9, roman pb183279 20-10, roman milky road 20-11, roman moon month 20-12, roman pb7093 20-13, roman moon month 20-14, roman quiet ruins 20-15, roman quiet ruins 20-16, roman lamp out night 20-17, roman city night 20-18, roman milky road 20-19
+visuals: roman night cart 20-1, roman moon window 20-2, roman watchmen 20-3, roman river night 20-4, roman vesta night 20-5, roman bakery 20-6, roman bakery 20-7, roman aqueduct evening 20-8, roman aqueduct evening 20-9, roman pb183279 20-10, roman milky road 20-11, roman moon month 20-12, roman pb7215 20-13, roman moon month 20-14, roman quiet ruins 20-15, roman quiet ruins 20-16, roman lamp out night 20-17, roman city night 20-18, roman milky road 20-19
 
 The gates are open and the carts are coming in again. You can hear the first of them a long way off, iron wheels on stone, and an ox that would rather not. Up in his room, somebody turns over and puts the pillow on his head.
 

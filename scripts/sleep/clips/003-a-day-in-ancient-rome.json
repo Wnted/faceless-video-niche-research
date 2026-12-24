@@ -116,9 +116,9 @@
   "roman cat mosaic 2-13": [
    "art:cat_mosaic"
   ],
-  "roman pb127622 2-14": [
-   "pb:127622",
-   "pb:236714"
+  "roman doorway dog 2-14": [
+   "art:doorway_dog",
+   "art:doorway_dog.20-35-60"
   ],
   "roman lamp out 3-1": [
    "art:lamp_out.45-5-55",
@@ -126,7 +126,7 @@
   ],
   "roman lamp out 3-2": [
    "art:lamp_out.0-30-60",
-   "pb:38137"
+   "art:lamp_out.10-45-45"
   ],
   "roman city dawn 3-3": [
    "art:city_dawn.35-30-60"
@@ -294,7 +294,7 @@
   ],
   "roman pb184069 5-11": [
    "pb:184069",
-   "pb:159778"
+   "art:sailing_ship"
   ],
   "roman school 5-12": [
    "art:school.55-20-45",
@@ -336,13 +336,13 @@
    "art:forum.50-30-50",
    "art:forum.0-20-60"
   ],
-  "roman pb168742 6-3": [
-   "pb:168742",
-   "pb:172472"
+  "roman reeds 6-3": [
+   "art:reeds",
+   "art:reeds.35-35-50"
   ],
-  "roman pb33241 6-4": [
-   "pb:33241",
-   "art:forum.15-45-50"
+  "roman forum 6-4": [
+   "art:forum.15-45-50",
+   "art:forum.40-20-55"
   ],
   "roman rostra 6-5": [
    "art:rostra.55-20-45"
@@ -353,7 +353,7 @@
   ],
   "roman arch titus 6-7": [
    "art:arch_titus.25-40-60",
-   "pb:33239"
+   "art:arch_titus.0-0-55"
   ],
   "roman arch titus 6-8": [
    "art:arch_titus",
@@ -534,8 +534,8 @@
    "art:barge_tow.35-30-55",
    "art:barge_tow.0-30-60"
   ],
-  "roman pb168742 9-7": [
-   "pb:168742",
+  "roman reeds 9-7": [
+   "art:reeds.30-25-60",
    "art:barge_tow.45-25-45"
   ],
   "roman quay 9-8": [
@@ -548,7 +548,7 @@
   ],
   "roman warehouse 9-10": [
    "art:warehouse.40-40-45",
-   "pb:125254"
+   "art:warehouse.0-30-55"
   ],
   "roman testaccio 9-11": [
    "art:testaccio.0-45-50",
@@ -626,9 +626,9 @@
    "art:writing_table.10-35-50",
    "art:writing_table.25-25-65"
   ],
-  "roman pb8026 10-13": [
-   "pb:8026",
-   "art:clear_channel.15-20-70"
+  "roman clear channel 10-13": [
+   "art:clear_channel.15-20-70",
+   "art:aqueduct_section.20-20-55"
   ],
   "roman pb25301 10-14": [
    "pb:25301",
@@ -645,7 +645,7 @@
    "pb:104572"
   ],
   "roman pantheon front 11-1": [
-   "art:pantheon_front.0-15-60",
+   "art:pantheon_front.40-5-60",
    "art:altar.25-0-55"
   ],
   "roman altar 11-2": [
@@ -703,8 +703,8 @@
    "art:painted_statue.50-20-40",
    "art:painted_statue.10-5-70"
   ],
-  "roman pb172455 11-17": [
-   "pb:172455",
+  "roman isis temple 11-17": [
+   "art:isis_temple",
    "art:mithraeum"
   ],
   "roman mithraeum 11-18": [
@@ -784,8 +784,8 @@
    "art:colosseum.0-40-60",
    "art:awning.20-20-55"
   ],
-  "roman pb144680 13-3": [
-   "pb:144680",
+  "roman lamp day 13-3": [
+   "art:lamp_day.40-0-60",
    "art:colosseum.40-30-60"
   ],
   "roman colosseum 13-4": [
@@ -957,9 +957,9 @@
   "roman library 15-16": [
    "art:library.25-50-50"
   ],
-  "roman pb178049 15-17": [
-   "pb:178049",
-   "art:library.48-50-40"
+  "roman library 15-17": [
+   "art:library.48-50-40",
+   "art:open_scroll.10-25-60"
   ],
   "roman codex 15-18": [
    "art:codex.50-5-50"
@@ -979,14 +979,14 @@
    "pb:273476"
   ],
   "roman pepper route 16-5": [
-   "art:pepper_route.35-15-65",
+   "art:pepper_route.35-35-65",
    "pb:187355"
   ],
   "roman pepper route 16-6": [
    "art:pepper_route"
   ],
   "roman pepper route 16-7": [
-   "art:pepper_route.10-5-50"
+   "art:pepper_route.0-0-50"
   ],
   "roman writing table 16-8": [
    "art:writing_table.15-50-40"
@@ -1110,8 +1110,9 @@
   "roman knucklebones 18-7": [
    "art:knucklebones"
   ],
-  "roman pb50365 18-8": [
-   "pb:50365"
+  "roman dice 18-8": [
+   "art:dice_and_nuts",
+   "art:dice_and_nuts.20-15-55"
   ],
   "roman knucklebones 18-9": [
    "art:knucklebones.10-10-60"
@@ -1241,8 +1242,8 @@
    "art:moon_month.0-10-60",
    "art:moon_month"
   ],
-  "roman pb7093 20-13": [
-   "pb:7093"
+  "roman pb7215 20-13": [
+   "pb:7215"
   ],
   "roman moon month 20-14": [
    "art:moon_month.35-10-60",
@@ -1269,6 +1270,25 @@
  },
  "avoid": [],
  "clips": {
+  "art:city_dawn": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lamp_night": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
   "art:rooster": {
    "file": "assets/rome/rooster.webp",
    "sec": 20,
@@ -1307,16 +1327,6 @@
      0.6,
      0.9
     ],
-    "lift": 1.35
-   }
-  },
-  "art:lamp_night": {
-   "file": "assets/rome/lamp_night.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "lamp night",
-   "frame": {
-    "fit": "cover",
     "lift": 1.35
    }
   },
@@ -1382,15 +1392,6 @@
      0.9,
      0.8
     ]
-   }
-  },
-  "art:city_dawn": {
-   "file": "assets/rome/city_dawn.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "city dawn",
-   "frame": {
-    "fit": "cover"
    }
   },
   "art:trajan_column.0-20-65": {
@@ -1962,17 +1963,29 @@
     "fit": "cover"
    }
   },
-  "pb:127622": {
-   "url": "https://cdn.pixabay.com/video/2022/08/11/127622-739144662_medium.mp4",
-   "sec": 10,
-   "by": "Bernard_Townsend",
-   "page": "https://pixabay.com/videos/id-127622/"
+  "art:doorway_dog": {
+   "file": "assets/rome/doorway_dog.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "doorway dog",
+   "frame": {
+    "fit": "cover"
+   }
   },
-  "pb:236714": {
-   "url": "https://cdn.pixabay.com/video/2024/10/17/236714_medium.mp4",
-   "sec": 17,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-236714/"
+  "art:doorway_dog.20-35-60": {
+   "file": "assets/rome/doorway_dog.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "doorway dog",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
+    ]
+   }
   },
   "art:lamp_out.45-5-55": {
    "file": "assets/rome/lamp_out.webp",
@@ -2013,11 +2026,20 @@
     ]
    }
   },
-  "pb:38137": {
-   "url": "https://cdn.pixabay.com/video/2020/05/05/38137-415263669_medium.mp4",
-   "sec": 30,
-   "by": "padrinan",
-   "page": "https://pixabay.com/videos/id-38137/"
+  "art:lamp_out.10-45-45": {
+   "file": "assets/rome/lamp_out.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.45,
+     0.55,
+     0.9
+    ]
+   }
   },
   "art:city_dawn.35-30-60": {
    "file": "assets/rome/city_dawn.webp",
@@ -3030,11 +3052,14 @@
    "by": "Radds",
    "page": "https://pixabay.com/videos/id-184069/"
   },
-  "pb:159778": {
-   "url": "https://cdn.pixabay.com/video/2023/04/20/159778-819589708_medium.mp4",
-   "sec": 22,
-   "by": "AttilaPergel",
-   "page": "https://pixabay.com/videos/id-159778/"
+  "art:sailing_ship": {
+   "file": "assets/rome/sailing_ship.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sailing ship",
+   "frame": {
+    "fit": "cover"
+   }
   },
   "art:school.55-20-45": {
    "file": "assets/rome/school.webp",
@@ -3300,23 +3325,29 @@
     ]
    }
   },
-  "pb:168742": {
-   "url": "https://cdn.pixabay.com/video/2023/06/25/168742-839542549_medium.mp4",
-   "sec": 37,
-   "by": "KIMDAEJEUNG",
-   "page": "https://pixabay.com/videos/id-168742/"
+  "art:reeds": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover"
+   }
   },
-  "pb:172472": {
-   "url": "https://cdn.pixabay.com/video/2023/07/20/172472-847505247_medium.mp4",
-   "sec": 11,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-172472/"
-  },
-  "pb:33241": {
-   "url": "https://cdn.pixabay.com/video/2020/03/04/33241-395657683_medium.mp4",
-   "sec": 16,
-   "by": "caelan",
-   "page": "https://pixabay.com/videos/id-33241/"
+  "art:reeds.35-35-50": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     0.85,
+     0.85
+    ]
+   }
   },
   "art:forum.15-45-50": {
    "file": "assets/rome/forum.webp",
@@ -3330,6 +3361,21 @@
      0.45,
      0.65,
      0.95
+    ]
+   }
+  },
+  "art:forum.40-20-55": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.95,
+     0.75
     ]
    }
   },
@@ -3393,11 +3439,20 @@
     ]
    }
   },
-  "pb:33239": {
-   "url": "https://cdn.pixabay.com/video/2020/03/04/33239-395657688_medium.mp4",
+  "art:arch_titus.0-0-55": {
+   "file": "assets/rome/arch_titus.webp",
    "sec": 20,
-   "by": "caelan",
-   "page": "https://pixabay.com/videos/id-33239/"
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.55,
+     0.55
+    ]
+   }
   },
   "art:arch_titus": {
    "file": "assets/rome/arch_titus.webp",
@@ -4491,6 +4546,21 @@
     ]
    }
   },
+  "art:reeds.30-25-60": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.25,
+     0.9,
+     0.85
+    ]
+   }
+  },
   "art:barge_tow.45-25-45": {
    "file": "assets/rome/barge_tow.webp",
    "sec": 20,
@@ -4575,11 +4645,20 @@
     ]
    }
   },
-  "pb:125254": {
-   "url": "https://cdn.pixabay.com/video/2022/07/24/125254-733037590_medium.mp4",
-   "sec": 13,
-   "by": "Matthias_Groeneveld",
-   "page": "https://pixabay.com/videos/id-125254/"
+  "art:warehouse.0-30-55": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
   },
   "art:testaccio.0-45-50": {
    "file": "assets/rome/testaccio.webp",
@@ -5031,12 +5110,6 @@
     ]
    }
   },
-  "pb:8026": {
-   "url": "https://cdn.pixabay.com/video/2017/03/01/8026-206210294_medium.mp4",
-   "sec": 23,
-   "by": "glorydays2012pro",
-   "page": "https://pixabay.com/videos/id-8026/"
-  },
   "art:clear_channel.15-20-70": {
    "file": "assets/rome/clear_channel.webp",
    "sec": 20,
@@ -5049,6 +5122,21 @@
      0.2,
      0.85,
      0.9
+    ]
+   }
+  },
+  "art:aqueduct_section.20-20-55": {
+   "file": "assets/rome/aqueduct_section.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct section",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.75,
+     0.75
     ]
    }
   },
@@ -5109,7 +5197,7 @@
     ]
    }
   },
-  "art:pantheon_front.0-15-60": {
+  "art:pantheon_front.40-5-60": {
    "file": "assets/rome/pantheon_front.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -5117,10 +5205,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.0,
-     0.15,
-     0.6,
-     0.75
+     0.4,
+     0.05,
+     1.0,
+     0.65
     ]
    }
   },
@@ -5472,11 +5560,14 @@
     ]
    }
   },
-  "pb:172455": {
-   "url": "https://cdn.pixabay.com/video/2023/07/20/172455-847505218_medium.mp4",
-   "sec": 15,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-172455/"
+  "art:isis_temple": {
+   "file": "assets/rome/isis_temple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "isis temple",
+   "frame": {
+    "fit": "cover"
+   }
   },
   "art:mithraeum": {
    "file": "assets/rome/mithraeum.webp",
@@ -5946,11 +6037,20 @@
     ]
    }
   },
-  "pb:144680": {
-   "url": "https://cdn.pixabay.com/video/2022/12/29/144680-785139954_medium.mp4",
-   "sec": 22,
-   "by": "Dx21",
-   "page": "https://pixabay.com/videos/id-144680/"
+  "art:lamp_day.40-0-60": {
+   "file": "assets/rome/lamp_day.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp day",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     1.0,
+     0.6
+    ]
+   }
   },
   "art:colosseum.40-30-60": {
    "file": "assets/rome/colosseum.webp",
@@ -6990,12 +7090,6 @@
     ]
    }
   },
-  "pb:178049": {
-   "url": "https://cdn.pixabay.com/video/2023/08/28/178049-858827907_medium.mp4",
-   "sec": 20,
-   "by": "NickyPe",
-   "page": "https://pixabay.com/videos/id-178049/"
-  },
   "art:library.48-50-40": {
    "file": "assets/rome/library.webp",
    "sec": 20,
@@ -7008,6 +7102,21 @@
      0.5,
      0.88,
      0.9
+    ]
+   }
+  },
+  "art:open_scroll.10-25-60": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.25,
+     0.7,
+     0.85
     ]
    }
   },
@@ -7095,7 +7204,7 @@
    "by": "RaimundoMaciel",
    "page": "https://pixabay.com/videos/id-273476/"
   },
-  "art:pepper_route.35-15-65": {
+  "art:pepper_route.35-35-65": {
    "file": "assets/rome/pepper_route.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -7104,9 +7213,9 @@
     "fit": "cover",
     "crop": [
      0.35,
-     0.15,
+     0.35,
      1.0,
-     0.8
+     1.0
     ]
    }
   },
@@ -7119,7 +7228,7 @@
     "fit": "cover"
    }
   },
-  "art:pepper_route.10-5-50": {
+  "art:pepper_route.0-0-50": {
    "file": "assets/rome/pepper_route.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -7127,10 +7236,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.1,
-     0.05,
-     0.6,
-     0.55
+     0.0,
+     0.0,
+     0.5,
+     0.5
     ]
    }
   },
@@ -7824,11 +7933,29 @@
     "fit": "cover"
    }
   },
-  "pb:50365": {
-   "url": "https://cdn.pixabay.com/video/2020/09/19/50365-460279155_medium.mp4",
-   "sec": 8,
-   "by": "Hucklebarry",
-   "page": "https://pixabay.com/videos/id-50365/"
+  "art:dice_and_nuts": {
+   "file": "assets/rome/dice_and_nuts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dice and nuts",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dice_and_nuts.20-15-55": {
+   "file": "assets/rome/dice_and_nuts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dice and nuts",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.15,
+     0.75,
+     0.7
+    ]
+   }
   },
   "art:knucklebones.10-10-60": {
    "file": "assets/rome/knucklebones.webp",
@@ -8639,12 +8766,6 @@
     "fit": "cover",
     "lift": 1.35
    }
-  },
-  "pb:7093": {
-   "url": "https://cdn.pixabay.com/video/2017/01/07/7093-198553482_medium.mp4",
-   "sec": 30,
-   "by": "Hans",
-   "page": "https://pixabay.com/videos/id-7093/"
   },
   "art:moon_month.35-10-60": {
    "file": "assets/rome/moon_month.webp",
