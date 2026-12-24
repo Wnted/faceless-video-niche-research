@@ -270,9 +270,9 @@ FRONT = ("Before you start",
           "doing. The last retells famous experiments and says what became of them, because several of the best known have "
           "not aged well.",
           "The small numbers in the text point to the sources at the end of each story. Where researchers disagree, or a "
-          "study was small, the story says so. Every source was opened and read for this book in December 2026. For "
-          "older studies that is often a summary, a later paper or an encyclopedia article that describes them, and "
-          "then that is what is listed. Good tales about inventors tend to improve each time they are told. Many "
+          "study was small, the story says so. Every source was opened and checked against the text in "
+          "December 2026. For research papers that usually means the published summary, and for older studies often a later "
+          "paper or an encyclopedia article that describes them, which is then the one listed. Good tales about inventors tend to improve each time they are told. Many "
           "of the ones here go back to the inventors themselves, so enjoy the details with a pinch of salt.",
           "The parts about health describe what happens in most people. They are not medical advice, and nothing in "
           "them should be tried as an experiment. If something worries you, ask a doctor."])
