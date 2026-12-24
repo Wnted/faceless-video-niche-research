@@ -165,9 +165,9 @@ def scene_cow():
 
 # ---------------------------------------------------------------- stairs to the Moon
 def scene_stairs():
-    V, S = P["values"], Stage(); W = Sky(DAY[0], DAY[1], strength=.75, horizon=.42); sun((.80, -.45, .4), 4.0, reach=45); RISE, RUN = .17, .30
-    NIGHT = ((.004, .006, .03), (.03, .05, .16), 1.0, .9, .45); space = lambda amb=(.30, .33, .50), **k: W.set(*NIGHT, amb=amb, **k); at = lambda k: V3(0, k * RUN, (k + 1) * RISE)
-    stone, edge = mat((.80, .74, .64), .8), mat("yellow", .5, emit=.35); st = S.many(join([box((1.5, RUN * 1.02, .17), stone, None, (0, 0, -.085), .015), box((1.52, .05, .035), edge, None, (0, -RUN / 2 + .02, -.010))])); red = S.many(join([box((1.5, RUN, .15), mat("red", .4, emit=1.4, alpha=.55), None, (0, 0, -.085), .015)]))
+    V, W = P["values"], Sky(DAY[0], DAY[1], strength=.75, horizon=.42); S = Stage(sun((.80, -.45, .4), 4.0, reach=45)); RISE, RUN = .17, .30
+    NIGHT = ((.004, .006, .03), (.03, .05, .16), 1.0, .9, .45); ahead = lambda x=.45: setattr(S.lamp, "rotation_euler", (-.80, x, 0)); space = lambda amb=(.30, .33, .50), **k: W.set(*NIGHT, amb=amb, **k); at = lambda k: V3(0, k * RUN, (k + 1) * RISE)
+    stone, edge = mat((.52, .45, .38), .85), mat((.95, .55, .03), .5, emit=.15); st = S.many(join([box((1.5, RUN * 1.02, .17), stone, None, (0, 0, -.085), .015), box((1.52, .05, .035), edge, None, (0, -RUN / 2 + .02, -.010))])); red = S.many(join([box((1.5, RUN, .15), mat("red", .4, emit=1.4, alpha=.55), None, (0, 0, -.085), .015)]))
     steps = lambda a, b: S.put(st, [tuple(at(k)) for k in range(a, b)]); field = meadow(S, trees=12, spread=30, n=500); home = S.add(farmhouse()); hero = S.add(actor("orange")); old = S.add(actor("orange", hair=(.80, .80, .80), beard=(.88, .88, .90))); climber = S.add(actor("red", (.10, .10, .12), hair=(.05, .04, .04), skin=(.62, .36, .20)))
     astro = S.add(actor("white", "white", hair=(.12, .06, .03), helmet=True, skin=(.80, .50, .32))); bird = S.add(gull())
     def lunch(parent, loc, k=1.0):
@@ -209,9 +209,9 @@ def scene_stairs():
 
     def leap(t):
         """Between the last step and the Moon, in slow motion. t = 0 is the first frame of the video and the end of the last shot."""
-        space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .4 + .02 * t)); S.show(E1, (-95, 10, -78)); p = V3(0, .95 + .62 * t, .95 + .42 * t - .04 * t * t); S.show(old, p, (-.18 + .10 * osc(t, .4), 0, math.pi - .35 - .30 * smooth(t, 0, .8)))
-        pose(old, L=(.4 * osc(t, 1.7), 2.1 + .3 * osc(t, 1.3), 0), R=(.4 * osc(t, 1.7, .5), 2.1 - .3 * osc(t, 1.3), 0), legs=(1.0 + .35 * osc(t, 1.5), -.9 - .35 * osc(t, 1.5)), head=(-.10, 0, .55)); face(old, look=(.2, .6), wide=1.3, small=.75, brow=1, mouth=(1.2, 1.1))
-        c = chin(old); whisk(old, [c] + [c + V3(.10 * math.sin(k * .8 + t * 3), -.42 * k, -.10 * k - .16 * math.sin(k * .5 - t * 2.4)) for k in range(1, 9)], r=.95); return V3(4.0 - .25 * t, .55 + .45 * t, .55 + .1 * t), V3(0, 1.0 + .58 * t, 1.75 + .30 * t), 25., .06 * osc(t, .25) - .05
+        ahead(.5); space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .4 + .02 * t)); S.show(E1, (-95, 10, -78)); p = V3(0, .95 + .62 * t, .95 + .42 * t - .04 * t * t); S.show(old, p, (-.18 + .10 * osc(t, .4), 0, math.pi - .35 - .30 * smooth(t, 0, .8)))
+        pose(old, L=(.4 * osc(t, 1.7), 1.7 + .5 * osc(t, 1.3), 0), R=(.4 * osc(t, 1.7, .5), 1.7 - .5 * osc(t, 1.3), 0), legs=(1.0 + .35 * osc(t, 1.5), -.9 - .35 * osc(t, 1.5)), head=(-.10, 0, -.45)); face(old, look=(.1, .3), wide=1.3, small=.75, brow=1, mouth=(1.2, 1.1))
+        c = chin(old); whisk(old, [c] + [c + V3(.10 * math.sin(k * .8 + t * 3), -.42 * k, -.10 * k - .16 * math.sin(k * .5 - t * 2.4)) for k in range(1, 9)], r=.95); return V3(3.1 - .20 * t, .95 + .50 * t, .75 + .15 * t), V3(0, .85 + .60 * t, 1.66 + .34 * t), 33., .06 * osc(t, .25) - .05
 
     @S.view("leap")
     def _(s, u, d): return leap(s)
@@ -219,23 +219,23 @@ def scene_stairs():
     @S.view("jump")
     def _(s, u, d):  # three steps of run-up, then off the edge, into the first frame
         c, t, l, r = leap(s - d if s - d > -.34 else -.34); off = d - .34
-        if s < off: k = -4.2 * (1 - s / off); p = climb(old, k, .9); old["head"].rotation_euler = (-.1, 0, .4); face(old, look=(0, .4), wide=1.0, brow=-1, mouth=(1.1, .5)); pose_ = chin(old); whisk(old, [pose_] + [pose_ + V3(.06 * math.sin(j + s * 9), -.40 * j, -.24 * j + .05 * math.sin(j - s * 9)) for j in range(1, 9)], r=.95)
+        if s < off: k = -4.2 * (1 - s / off); p = climb(old, k, .9); old["head"].rotation_euler = (-.1, 0, -.6); face(old, look=(0, .4), wide=1.0, brow=-1, mouth=(1.1, .5)); pose_ = chin(old); whisk(old, [pose_] + [pose_ + V3(.06 * math.sin(j + s * 9), -.40 * j, -.24 * j + .05 * math.sin(j - s * 9)) for j in range(1, 9)], r=.95)
         q = 1 - smooth(u, .15, .95); return c.lerp(V3(2.6, -2.6, 1.0), q), t.lerp(V3(0, -.7, .7), q), l, r
 
     @S.view("feet")
     def _(s, u, d):  # shoes come at the lens, one step a second
-        W.set(*DAY); S.show(field); S.show(home, (-6, -6, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
-        return at(q) + V3(.42 - .2 * u, 1.05, .10), at(q) + V3(-.02, -.1, .26 + .10 * u), 24., .10 - .16 * u
+        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-6, -6, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
+        return at(q) + V3(1.25 - .25 * u, .80, .62), at(q) + V3(.02, -.05, .22 + .12 * u), 27., .10 - .16 * u
 
     @S.view("sandwich")
     def _(s, u, d):
-        W.set(*DAY); S.show(field); S.show(home, (-3.2, -9, 0), (0, 0, .3)); S.show(air_, (0, -60, 0)); steps(0, 60); p = climb(hero, 9 + s * 1.6, .55); a = hero["armR"]; a.rotation_euler = (-2.0 - .2 * osc(s, 1.5), .10, 0); food.scale = (1.7,) * 3; food.rotation_euler = (1.3, 0, s * 2.0); hero["armL"].rotation_euler = (-.3 * osc(s, .8), .6, 0); face(hero, look=(-.7, .1), wide=1.12, brow=.7, mouth=(1.45, .42), blink=blinks(s, 1.1)); hero["head"].rotation_euler = (0, .12 * osc(s, .9), .12); hero["body"].rotation_euler = (0, 0, 0)
-        return p + V3(-.25 + .3 * u, 2.05 - .55 * u, .95), p + V3(.02, 0, .66), 31., -.06 + .10 * u
+        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-3.2, -9, 0), (0, 0, .3)); S.show(air_, (0, -60, 0)); steps(0, 60); p = climb(hero, 9 + s * 1.6, .55); a = hero["armR"]; a.rotation_euler = (-2.0 - .2 * osc(s, 1.5), .10, 0); food.scale = (1.7,) * 3; food.rotation_euler = (1.3, 0, s * 2.0); hero["armL"].rotation_euler = (-.3 * osc(s, .8), .6, 0); face(hero, look=(-.7, .1), wide=1.12, brow=.7, mouth=(1.45, .42), blink=blinks(s, 1.1)); hero["head"].rotation_euler = (0, .12 * osc(s, .9), .12); hero["body"].rotation_euler = (0, 0, 0)
+        return p + V3(1.25 - .25 * u, 1.55 - .35 * u, 1.02), p + V3(-.02, 0, .68), 31., -.06 + .10 * u
 
     @S.view("gull")
     def _(s, u, d):  # it dives in from behind the camera, takes the bread and leaves over the lens
-        W.set(*DAY); S.show(field); S.show(home, (-3.0, 4.2, 0), (0, 0, .3)); S.show(air_, (0, -46, 6)); steps(0, 90); p = climb(hero, 56 + s * 1.2, .4); hit = .62; a = s > hit; food.scale = (1.7 if not a else .001,) * 3; food.rotation_euler = (1.3, 0, .6); hero["armR"].rotation_euler = (-2.0 + (.6 * osc(s, 3) if a else 0), .10, 0); hero["armL"].rotation_euler = (-1.6 if a else -.2, .3, 0)
-        look = (-.5, .3) if not a else (.3 * osc(s, 1.2), 1.0 - .4 * u); face(hero, look=look, wide=1.05 + .3 * a, small=1 - .25 * a, brow=.4 + .6 * a, mouth=(1.2, .3) if not a else (1.15, 1.25), tilt=.6 * a); hero["head"].rotation_euler = (-.25 * a, .1 * osc(s, 5) * a, 0); hand = p + V3(-.12, .34, .80); cam = p + V3(-.30, 2.25, .92)
+        W.set(*DAY, amb=(.62, .66, .70)); ahead(-0.45); S.show(field); S.show(home, (-3.0, 4.2, 0), (0, 0, .3)); S.show(air_, (0, -46, 6)); steps(0, 90); p = climb(hero, 56 + s * 1.2, .4); hit = .62; a = s > hit; food.scale = (1.7 if not a else .001,) * 3; food.rotation_euler = (1.3, 0, .6); hero["armR"].rotation_euler = (-2.0 + (.6 * osc(s, 3) if a else 0), .10, 0); hero["armL"].rotation_euler = (-1.6 if a else -.2, .3, 0)
+        look = (-.5, .3) if not a else (.3 * osc(s, 1.2), 1.0 - .4 * u); face(hero, look=look, wide=1.05 + .3 * a, small=1 - .25 * a, brow=.4 + .6 * a, mouth=(1.2, .3) if not a else (1.15, 1.25), tilt=.6 * a); hero["head"].rotation_euler = (-.25 * a, .1 * osc(s, 5) * a, 0); hand = p + V3(-.12, .34, .80); cam = p + V3(-1.35, 1.70, 1.10)
         x = s / hit if not a else (s - hit) / .55; g = cam.lerp(hand, smooth(x, 0, 1)) + V3(-.55 * (1 - x), .2, .55 * (1 - x)) if not a else hand + V3(.75 * x + .3 * x * x, 1.6 * x, .35 * x + 1.5 * x * x); S.show(bird, g, (0, .3 if not a else -.35, math.pi / 2 if not a else -math.pi / 2 + .3), 1.0); flap(bird, s, 5.5, .8); prey.scale = (1.35 if a else .001,) * 3; j = shake(s, hit, .03); return cam + V3(.15 * u, 0, 0) + j, p + V3(.02, 0, .72 + .16 * smooth(u, .4, .8)) + j, 27., .05 - .08 * u
 
     @S.view("everest")
@@ -243,7 +243,7 @@ def scene_stairs():
         W.set((.03, .16, .55), (.55, .78, .98), 0, .85, .42); S.show(low, (0, -20, 2)); S.show(peak, (0, 0, -.55))
         # the flight runs from left to right behind the summit: turned by a quarter, so it has its own copies
         S.put(side, [Matrix.Translation(V3(k * RUN, 1.55, (k + 1) * RISE - .15)) @ Matrix.Rotation(-math.pi / 2, 4, "Z") for k in range(-26, 26)]); k = -4.2 + 6.4 * u + 1.0; n = math.floor(k); f = smooth(k - n, .15, .9); S.show(hero, (( n + f) * RUN, 1.45, (n + 1 + min(1, f * 1.4)) * RISE - .15), (0, 0, math.pi / 2 - .5), 1.25); walk(hero, k, .7); food.scale = (.001,) * 3; hero["armR"].rotation_euler = (0, -2.2 - .4 * osc(s, 2.5), 0); hero["head"].rotation_euler = (0, 0, -.4); face(hero, look=(-.5, 0), brow=.5, mouth=(1.4, .3))
-        S.show(climber, (-.05, .05, -.50), (0, 0, .15 + 1.3 * smooth(u, .35, .6)), 1.25); see = smooth(u, .30, .45); pose(climber, L=(-.4, .5 + .3 * osc(s, 3), 0), R=(-1.2 * (1 - see), .4, 0), legs=(.25, -.2), head=(0, 0, .5 * see)); face(climber, look=(.6 * see, .1 * see), wide=1 + .4 * see, small=1 - .3 * see, brow=-.5 + 1.5 * see, mouth=(1.0, .25 + 1.0 * see)); S.show(flag, (-.62, -.05, -.60), (0, .10 + .05 * osc(s, 2), .2)); fl.rotation_euler = (0, 0, .25 * osc(s, 2.4))
+        S.show(climber, (-.05, .05, -.50), (0, 0, -.05 + .75 * smooth(u, .35, .6)), 1.25); see = smooth(u, .30, .45); pose(climber, L=(-.4, .5 + .3 * osc(s, 3), 0), R=(-1.2 * (1 - see), .4, 0), legs=(.25, -.2), head=(0, 0, .5 * see)); face(climber, look=(.6 * see, .1 * see), wide=1 + .4 * see, small=1 - .3 * see, brow=-.5 + 1.5 * see, mouth=(1.0, .25 + 1.0 * see)); S.show(flag, (-.62, -.05, -.60), (0, .10 + .05 * osc(s, 2), .2)); fl.rotation_euler = (0, 0, .25 * osc(s, 2.4))
         S.put(wind, [Matrix.Translation(V3((k_ * 1.37 + s * 7) % 7 - 3.5, -.9 + (k_ % 5) * .5, (k_ * .61) % 3.0 - .9 + .1 * osc(s, 1, k_ * .1))) @ Matrix.Scale(.028, 4) for k_ in range(60)]); return (-.35 + .35 * u, -3.6 + .25 * u, .45), (.10, .4, .52), 31., .05 - .08 * u
 
     side = S.many(st.src.data.copy(), True)
@@ -251,8 +251,8 @@ def scene_stairs():
     @S.view("iss")
     def _(s, u, d):  # solar panels rush over the lens, the astronaut looks up from the coffee
         space((.34, .38, .55)); S.show(E1, (0, 30, -72), (0, 0, .03 * s)); S.show(iss, (4.6 - 5.2 * u, 3.4, 1.9 - .4 * u), (.25, .10, .35)); steps(-60, 60); p = climb(hero, -1.5 + 3.0 * u, .7); hero["root"].rotation_euler = (0, 0, math.pi + .9); food.scale = (.001,) * 3; hero["armL"].rotation_euler = (0, 2.3 + .4 * osc(s, 2.5), 0); hero["head"].rotation_euler = (0, 0, .75); face(hero, look=(.4, .2), brow=.6, mouth=(1.4, .35), blink=blinks(s, 1.2))
-        see = smooth(u, .30, .45); S.show(astro, V3(-1.02 + .10 * osc(s, .4), .15, .78 + .08 * osc(s, .5)), (.12 * osc(s, .5), .22 + .1 * osc(s, .3), .35 - .1 * u), 1.05); pose(astro, L=(-.7, .8 + .3 * osc(s, 1.2), 0), R=(-.6, .5, 0), legs=(.4 + .2 * osc(s, .8), -.2), head=(0, 0, .55 * see)); face(astro, look=(.55 * see, .1), wide=1 + .45 * see, small=1 - .3 * see, brow=.2 + .8 * see, mouth=(1.0, .15 + 1.05 * see))
-        return V3(-1.0 + .6 * u, -3.5 + .5 * u, 1.35), V3(-.38, .35, .95), 27., -.10 + .16 * u
+        see = smooth(u, .30, .45); S.show(astro, V3(-.98 + .10 * osc(s, .4), -.95, .98 + .08 * osc(s, .5)), (.12 * osc(s, .5), .22 + .1 * osc(s, .3), .35 - .1 * u), 1.05); pose(astro, L=(-.7, .8 + .3 * osc(s, 1.2), 0), R=(-.6, .5, 0), legs=(.4 + .2 * osc(s, .8), -.2), head=(0, 0, .55 * see)); face(astro, look=(.55 * see, .1), wide=1 + .45 * see, small=1 - .3 * see, brow=.2 + .8 * see, mouth=(1.0, .15 + 1.05 * see))
+        return V3(-.9 + .5 * u, -3.3 + .3 * u, 1.55), V3(-.42, .2, 1.12), 27., -.10 + .16 * u
 
     @S.view("line")
     def _(s, u, d):  # from Earth back and back until the whole way is in the picture
@@ -262,38 +262,38 @@ def scene_stairs():
     @S.view("birthday")
     def _(s, u, d):
         space((.40, .42, .58)); steps(-50, 50); S.show(E1, (30, -110, -78)); p = at(1) + V3(0, .02, -.17); S.show(hero, p + V3(0, .02, 0), (0, 0, 0 + .12 * osc(s, .5))); pose(hero, L=(-.95, .05, 0), R=(-.95, .05, 0), legs=(-1.45, -1.45), head=(.22 * smooth(s, .2, .7), .10 * osc(s, .5), 0)); food.scale = (.001,) * 3; dr = smooth(s, .15, .6); face(hero, look=(.6 * osc(s, .5) * (1 - dr), -.3 * dr), blink=.42 * dr, brow=.2 - .3 * dr, tilt=1.0 * dr, mouth=(1.3 - .5 * dr, .35 - .22 * dr))
-        S.show(cake, p + V3(0, -.40, .30), (0, .04 * osc(s, 1), 0)); flame.scale = (1, 1, 1 + .3 * osc(s, 6)); bpy.context.view_layer.update(); S.show(hat, hero["head"].matrix_world @ V3(0, .02, .165), (.1, .12, 0)); [S.put(c, [m for m in burst(p + V3(0, -.3, .9), s * .55, 12, 1.8, .035, k, .7, 2.2, 1.4)]) for k, c in enumerate(conf)]
+        S.show(cake, p + V3(0, -.36, .17), (0, .04 * osc(s, 1), 0), .85); flame.scale = (1, 1, 1 + .3 * osc(s, 6)); bpy.context.view_layer.update(); S.show(hat, hero["head"].matrix_world @ V3(0, .02, .165), (.1, .12, 0)); [S.put(c, [m for m in burst(p + V3(0, -.3, .9), s * .55, 12, 1.8, .035, k, .7, 2.2, 1.4)]) for k, c in enumerate(conf)]
         return p + V3(.55 - .35 * u, -2.35 + .55 * u, .72), p + V3(0, 0, .52), 29., .05 - .08 * u
 
     @S.view("beard")
     def _(s, u, d):  # it shoots out of his chin, towards the lens
-        space((.42, .44, .60)); steps(-50, 50); S.show(E1, (20, -110, -84)); p = climb(hero, 2 + 2.2 * s, .5); hero["root"].rotation_euler = (0, 0, math.pi); food.scale = (.001,) * 3; hero["head"].rotation_euler = (-.05, .06 * osc(s, 3), 0); g = smooth(s, .10, d * .9); face(hero, look=(.1 * osc(s, 3), -.85), wide=1.15 + .25 * g, small=.8, brow=1, mouth=(1.0, .5 + .7 * g), tilt=.4); hero["armL"].rotation_euler = (0, .8 + .4 * osc(s, 2.5), 0); hero["armR"].rotation_euler = (0, -.8 - .4 * osc(s, 2.5), 0); c = hero["root"].matrix_world @ V3(0, 0, 0); c = chin(hero) + V3(0, -.02, .06)
-        L = 2.7 * g + .05; whisk(hero, [c + V3(.10 * math.sin(j * .9 + s * 5) * min(1, j / 3), min(1, j / 2.2) * .16 + L * j / 10 * .62, -L * j / 10 * .30 - .012 * j * j * g) for j in range(0, 11)], dark, 1.35); return p + V3(.42 - .2 * u, 1.95, .92), p + V3(0, .1, .64), 26., -.07 + .12 * u
+        ahead(0.45); space((.42, .44, .60)); steps(-50, 50); S.show(E1, (20, -110, -84)); p = climb(hero, 2 + 2.2 * s, .5); hero["root"].rotation_euler = (0, 0, math.pi); food.scale = (.001,) * 3; hero["head"].rotation_euler = (-.05, .06 * osc(s, 3), 0); g = smooth(s, .10, d * .9); face(hero, look=(.1 * osc(s, 3), -.85), wide=1.15 + .25 * g, small=.8, brow=1, mouth=(1.0, .5 + .7 * g), tilt=.4); hero["armL"].rotation_euler = (0, .8 + .4 * osc(s, 2.5), 0); hero["armR"].rotation_euler = (0, -.8 - .4 * osc(s, 2.5), 0); c = hero["root"].matrix_world @ V3(0, 0, 0); c = chin(hero) + V3(0, -.02, .05)
+        L = 2.7 * g + .05; whisk(hero, [c + V3(.10 * math.sin(j * .9 + s * 5) * min(1, j / 3) + L * j * .045, min(1, j / 2.2) * .16 + L * j / 10 * .62, -L * j / 10 * .30 - .012 * j * j * g) for j in range(0, 11)], dark, 1.35); return p + V3(1.30 - .2 * u, 1.75, 1.10), p + V3(.05, .15, .60), 25., -.07 + .12 * u
 
     @S.view("trip")
     def _(s, u, d):  # eight meters of beard over the steps, and a foot on it
-        space((.42, .44, .60)); steps(-40, 60); S.show(E1, (-20, 40, -110)); hit = .50; f = max(0, s - hit); k = 1 + 1.6 * min(s, hit); p = climb(old, k, .8); fall = smooth(f, 0, .5)
+        ahead(-0.45); space((.42, .44, .60)); steps(-40, 60); S.show(E1, (-20, 40, -110)); hit = .50; f = max(0, s - hit); k = 1 + 1.6 * min(s, hit); p = climb(old, k, .8); fall = smooth(f, 0, .5)
         if f > 0: S.show(old, p + V3(0, .42 * fall, .10 * math.sin(fall * math.pi) - .02), (-1.15 * fall, 0, math.pi)); pose(old, L=(-2.4 * fall, .4 + .4 * osc(s, 4), 0), R=(-2.4 * fall, .4 - .4 * osc(s, 4), 0), legs=(.7 * fall, .3 * fall), head=(-.75 * fall, 0, 0))
         face(old, look=(0, .3), wide=1 + .35 * (f > 0), small=1 - .3 * (f > 0), brow=1 if f > 0 else -.2, mouth=(1.1, 1.2 if f > 0 else .2)); c = chin(old); n = 24; whisk(old, [c, c + V3(.28, .05, -.25)] + [at(k - 2 - j) + V3(.34 * math.sin(j * .55), 0, .06 + .02 * math.sin(j * 3)) + V3(0, .12 * osc(s * 2, 1, j * .1) * (f > 0), 0) for j in range(0, n)], r=1.0)
-        j = shake(s, hit + .35, .06); return p + V3(-1.25 + .3 * u, 2.6 - .2 * u, 1.75) + j, p + V3(.10, -1.0 + .5 * u, .12) + j, 25., .10 - .16 * u
+        j = shake(s, hit + .35, .06); return p + V3(-1.35 + .3 * u, 1.9 - .2 * u, 1.75) + j, p + V3(.08, -.7 + .45 * u, .22) + j, 25., .10 - .16 * u
 
     @S.view("top")
     def _(s, u, d):  # seen from the Moon: he makes it, arms up, the stairs fall away to Earth
-        space((.46, .48, .64)); steps(-160, 1); S.show(E1, (-14, -150, -108)); k = min(0.0, -3.0 + 4.2 * s); p = climb(old, k, .7); up = smooth(s, .62, .85); old["armL"].rotation_euler = (-.1, .22 + 2.5 * up + .2 * osc(s, 3) * up, 0); old["armR"].rotation_euler = (-.1, -.22 - 2.5 * up + .2 * osc(s, 3) * up, 0); old["head"].rotation_euler = (-.12 * up, 0, 0); hop = .10 * abs(osc(s, 2)) * up; old["root"].location = p + V3(0, 0, hop)
+        ahead(0.3); space((.46, .48, .64)); steps(-160, 1); S.show(E1, (-14, -150, -108)); k = min(0.0, -3.0 + 4.2 * s); p = climb(old, k, .7); up = smooth(s, .62, .85); old["armL"].rotation_euler = (-.1, .22 + 2.5 * up + .2 * osc(s, 3) * up, 0); old["armR"].rotation_euler = (-.1, -.22 - 2.5 * up + .2 * osc(s, 3) * up, 0); old["head"].rotation_euler = (-.12 * up, 0, 0); hop = .10 * abs(osc(s, 2)) * up; old["root"].location = p + V3(0, 0, hop)
         face(old, look=(0, .5), wide=1.1, brow=.8, blink=0, mouth=(1.45, .3 + .75 * up)); c = chin(old); whisk(old, [c, c + V3(.12, .06, -.28), c + V3(.22, .02, -.62)] + [at(k - 1 - j) + V3(.30 * math.sin(j * .6) + .1, 0, .07) for j in range(0, 20)], r=.95)
         for q, cc in enumerate(conf): S.put(cc, burst(p + V3(0, .2, .9), s - .66, 16, 2.6, .05, q, 1.0, 2.5, 1.6))
         return V3(.75 - .3 * u, 2.55 - .3 * u, 1.25), V3(0, .05, .92), 27., .06 - .10 * u
 
     @S.view("gap")
     def _(s, u, d):  # the missing steps light up one by one, he wobbles on the last real one
-        space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .3)); n = int(round(count(now(s)))); S.put(red, [tuple(at(k + 1)) for k in range(max(0, min(14, n)))]); wob = smooth(s, .1, .4); S.show(old, at(0) + V3(0, .06, 0), (-.16 * wob + .13 * osc(s, 1.5) * wob, 0, math.pi - .55)); pose(old, L=(1.4 * osc(s, 2.4), 1.3, 0), R=(1.4 * osc(s, 2.4, .5), 1.3, 0), legs=(.25 * osc(s, 2.4), -.25 * osc(s, 2.4)), head=(-.1, 0, .5))
+        ahead(0.5); space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .3)); n = int(round(count(now(s)))); S.put(red, [tuple(at(k + 1)) for k in range(max(0, min(14, n)))]); wob = smooth(s, .1, .4); S.show(old, at(0) + V3(0, .06, 0), (-.16 * wob + .13 * osc(s, 1.5) * wob, 0, math.pi - .55)); pose(old, L=(1.4 * osc(s, 2.4), 1.3, 0), R=(1.4 * osc(s, 2.4, .5), 1.3, 0), legs=(.25 * osc(s, 2.4), -.25 * osc(s, 2.4)), head=(-.1, 0, -.35))
         face(old, look=(.3, -.3 + .8 * u), wide=1.35, small=.65, brow=1, mouth=(1.05, 1.0), tilt=.5); c = chin(old); whisk(old, [c, c + V3(.14, -.05, -.30), c + V3(.22, -.20, -.70)] + [at(-1 - j) + V3(.30 * math.sin(j * .6) + .1, 0, .07) for j in range(0, 18)], r=.95); S.put(gone, burst(at(0) + V3(0, .25, -.1), s, 14, 1.6, .07, 3, .3, 6))
-        q = smooth(u, .1, .9); return V3(3.2 + 2.0 * q, -1.4 - .6 * q, 1.35 + .25 * q), V3(0, .5 + 1.5 * q, .9 + .95 * q), 26., .06 - .10 * u
+        q = smooth(u, .1, .9); return V3(2.0 + 2.6 * q, .9 - 2.0 * q, 1.15 + .35 * q), V3(0, .15 + 1.6 * q, .85 + .85 * q), 26., .06 - .10 * u
 
     @S.view("gullmoon")
     def _(s, u, d):  # it was faster
-        space((.46, .48, .62)); S.show(ground, (0, 0, -16.0)); S.show(E1, (-55, 165, 38), (0, .3, 0)); pk = max(0, osc(s, 1.7)); S.show(bird, (0, 0, .235), (0, 0, math.pi / 2 + .45), 1.0); flap(bird, s, 1, 0, fold=True); bird["head"].rotation_euler = (0, -.35 * pk, .5 * smooth(s, .5, .7)); prey.scale = (1.35 * (1 - .25 * smooth(u, .3, .8)),) * 3; S.show(flag, (.75, .7, -.05), (0, .06, -.3), .75)
-        return V3(-.35 + .25 * u, -1.75 + .35 * u, .45), V3(.02, 0, .33), 28., -.05 + .08 * u
+        space((.46, .48, .62)); S.show(ground, (0, 0, -16.0)); S.show(E1, (-55, 165, 38), (0, .3, 0)); pk = max(0, osc(s, 1.7)); S.show(bird, (0, 0, .235), (0, 0, 2.45), 1.25); flap(bird, s, 1, 0, fold=True); bird["head"].rotation_euler = (0, -.35 * pk, -.1 + .75 * smooth(s, .5, .7)); prey.scale = (.85 * (1 - .25 * smooth(u, .3, .8)),) * 3; S.show(flag, (.75, .7, -.05), (0, .06, -.3), .75)
+        return V3(-.10 + .25 * u, -1.65 + .30 * u, .50), V3(.12, 0, .36), 28., -.05 + .08 * u
 
     def now(s): sh = [x for x in P["shots"] if x["view"] == "gap"][0]; return sh["start"] + s
     return S.start()
@@ -353,7 +353,7 @@ def scene_jump():
     def air(t):
         """Everybody hangs in the air over the small planet. t = 0 is the first frame of the video and the end of the last shot."""
         dusk(); planet(1.15 + .25 * t - .10 * t * t, 0, True)
-        for k, (a, x, y, z, sc) in enumerate(((five[0], -.95, -4.6, 8.95, 1.15), (five[1], .85, -5.2, 9.75, 1.15), (five[2], -.10, -4.2, 10.35, 1.05), (dave, 1.20, -4.3, 8.45, 1.10))): S.show(a, (x + .10 * t * (1 if x > 0 else -1), y, z + .22 * t - .05 * t * t + .05 * osc(t, .6, k * .3)), (.18 * osc(t, .5, k * .2), .30 * osc(t, .35, k * .31), .3 * osc(t, .3, k * .4)), sc); pose(a, L=(.5 * osc(t, 1.6, k * .3), 2.2 + .4 * osc(t, 1.5, k * .2), 0), R=(.5 * osc(t, 1.6, k * .3 + .5), 2.2 + .4 * osc(t, 1.4, k * .4), 0), legs=(.7 * osc(t, 1.3, k * .2), -.7 * osc(t, 1.3, k * .2)), head=(0, 0, .2 * osc(t, .7, k * .3))); face(a, look=(.4 * osc(t, .8, k * .2), -.2), wide=1.2, brow=1, mouth=(1.3, .9 + .3 * osc(t, 2, k * .3)), blink=blinks(t + k * .37, 1.6))
+        for k, (a, x, y, z, sc) in enumerate(((five[0], -.72, -5.0, 9.05, 1.15), (five[1], .58, -5.3, 9.75, 1.15), (five[2], -.25, -4.4, 10.35, 1.10), (dave, .34, -5.9, 8.72, 1.0))): S.show(a, (x + .03 * t * (1 if x > 0 else -1), y, z + .22 * t - .05 * t * t + .05 * osc(t, .6, k * .3)), (.18 * osc(t, .5, k * .2), .30 * osc(t, .35, k * .31), .3 * osc(t, .3, k * .4)), sc); pose(a, L=(.5 * osc(t, 1.6, k * .3), 2.2 + .4 * osc(t, 1.5, k * .2), 0), R=(.5 * osc(t, 1.6, k * .3 + .5), 2.2 + .4 * osc(t, 1.4, k * .4), 0), legs=(.7 * osc(t, 1.3, k * .2), -.7 * osc(t, 1.3, k * .2)), head=(0, 0, .2 * osc(t, .7, k * .3))); face(a, look=(.4 * osc(t, .8, k * .2), -.2), wide=1.2, brow=1, mouth=(1.3, .9 + .3 * osc(t, 2, k * .3)), blink=blinks(t + k * .37, 1.6))
         return V3(.55 - .35 * t, -8.6 + .25 * t, 9.55 + .10 * t), V3(.05, -1.0, 9.45), 25., .10 * osc(t, .22)
 
     @S.view("air")
@@ -362,7 +362,7 @@ def scene_jump():
     @S.view("again")
     def _(s, u, d):  # everybody ducks and goes up into the first frame
         x = s - d; c, t, l, r = air(max(x, -.40)); h = max(0, 1 - (max(0, -x) / .42) ** 2); crowdh = 1.15 * h; planet(crowdh, 1 - h, h > .25)
-        for a, z in zip((five[0], five[1], five[2], dave), (8.95, 9.75, 10.35, 8.45)): a["root"].location.z = lerp(8.0, a["root"].location.z, h)
+        for a, z in zip((five[0], five[1], five[2], dave), (9.05, 9.75, 10.35, 8.72)): a["root"].location.z = lerp(8.0, a["root"].location.z, h)
         q = 1 - smooth(u, .1, .95); return c.lerp(V3(2.6, -10.8, 10.2), q), t.lerp(V3(0, -1.5, 8.6), q), l, r
 
     def island(h=0.0, arms=False, sq=1.0, only=None, turn=None, jig=0.0, t=0.0):
@@ -386,12 +386,12 @@ def scene_jump():
 
     @S.view("edge")
     def _(s, u, d):  # one step back for the photo
-        W.set(*DAY); S.show(isle); S.show(sea); island(jig=.05, t=s); a = five[3]; f = max(0, s - .30); p = V3(-.6, -5.15, 0); S.show(a, p + V3(0, -.35 * min(1, s / .3) - 1.0 * f, .02 + 1.1 * f - 4.9 * f * f), (1.6 * f, 0, .25), 1.0); pose(a, L=(.3, 1.9 + .5 * osc(s, 5), 0), R=(.3, 1.9 - .5 * osc(s, 5), 0), legs=(.6 * osc(s, 4), -.6 * osc(s, 4))); face(a, wide=1.35, small=.65, brow=1, mouth=(1.1, 1.15)); S.put(drops, burst((-.6, -6.3, -.55), s - .66, 26, 3.4, .13, 5, 1.7)); return V3(1.5 - .4 * u, -8.6, 1.0), V3(-.45, -5.0, .35), 29., .08
+        W.set(*DAY); S.show(isle); S.show(sea); island(jig=.05, t=s); a = five[3]; f = max(0, s - .30); p = V3(-.6, -5.15, 0); S.show(a, p + V3(0, -.35 * min(1, s / .3) - 1.0 * f, .02 + 1.1 * f - 4.9 * f * f), (1.6 * f, 0, .25), 1.0); pose(a, L=(.3, 1.9 + .5 * osc(s, 5), 0), R=(.3, 1.9 - .5 * osc(s, 5), 0), legs=(.6 * osc(s, 4), -.6 * osc(s, 4))); face(a, wide=1.35, small=.65, brow=1, mouth=(1.1, 1.15)); S.put(drops, burst((-.6, -6.3, -.55), s - .66, 26, 3.4, .13, 5, 1.7)); return V3(.9 - .3 * u, -7.9, .95), V3(-.5, -5.0, .42), 31., .08
 
     @S.view("scale")
     def _(s, u, d):  # the whole state on a kitchen scale
         W.set((.95, .55, .30), (1.0, .82, .55), 0, .9, .45); hit = .22; q = math.exp(-5 * max(0, s - hit)); dz = 2.2 * (1 - s / hit) if s < hit else -.55 * (1 - q * math.cos(16 * (s - hit))); S.show(foot, (0, 0, -1.55)); S.show(pan, (0, 0, min(0, dz) - .72)); S.show(isle, (0, 0, dz + .15)); sq = 1 - .30 * q * (s > hit); n = V3(0, 0, 1); crowd([(V3(x, y, dz + .15), n, .4 * math.sin(k * 1.7), .56, s > hit and k % 3 == 0, sq) for k, (x, y) in enumerate(spots)])
-        a = -2.3 + 4.75 * min(1, max(0, s - hit) / .5) + .08 * osc(s, 14) * (s > .72); needle.rotation_euler = (0, a, 0); S.show(dial, (0, -2.75, -4.1), (0, 0, 0), 1.15); j = shake(s, hit, .22) + shake(s, .74, .10); S.put(dust, burst((0, -2.8, -2.2), s - .74, 18, 5, .16, 3)); return V3(3.0 - 2.4 * u, -14.0 + 1.3 * u, 2.4 - .4 * u) + j, V3(0, -.5, -1.55) + j, 27., .08 - .12 * u
+        a = -2.3 + 4.75 * min(1, max(0, s - hit) / .5) + .08 * osc(s, 14) * (s > .72); needle.rotation_euler = (0, a, 0); S.show(dial, (0, -2.75, -4.1), (0, 0, 0), 1.15); j = shake(s, hit, .22) + shake(s, .74, .10); S.put(dust, burst((0, -2.8, -2.2), s - .74, 18, 5, .16, 3)); return V3(3.0 - 2.4 * u, -12.6 + 1.3 * u, 2.6 - .5 * u) + j, V3(0, -.5, -1.65) + j, 26., .08 - .12 * u
 
     def rank(crouch, h=0.0, t=0.0, armsup=False):
         S.show(flat); crowd([(V3(-4.5 + .62 * (k % 15) + .1 * math.sin(k), 1.5 + .55 * (k // 15), h), V3(0, 0, 1), .15 * math.sin(k), .95, armsup, 1 - .3 * crouch) for k in range(105)])
@@ -399,7 +399,7 @@ def scene_jump():
 
     @S.view("squat")
     def _(s, u, d):  # down the line, everybody ducks
-        dusk(); rank(smooth(s, .05, .5) + .05 * osc(s, 9) * (s > .5)); return V3(-2.4 + 1.9 * u, -1.75, .52), V3(.1 + .8 * u, .2, .55), 27., .12 - .10 * u
+        dusk(); rank(smooth(s, .05, .5) + .05 * osc(s, 9) * (s > .5)); return V3(-2.3 + 2.0 * u, -1.35, .62), V3(-.3 + 1.0 * u, .2, .58), 26., .12 - .10 * u
 
     @S.view("lace")
     def _(s, u, d):  # and Dave
@@ -413,7 +413,7 @@ def scene_jump():
 
     @S.view("alone")
     def _(s, u, d):  # the whole state, one dog
-        W.set(*DAY); S.show(isle); S.show(sea); S.show(pet, (-.3, -1.2, 0), (0, 0, .9 + .25 * osc(s, .5)), 1.5); dog_do(pet, s, look=(0, .9), wide=1.2, mouth=.2, ears=.6 * smooth(s, .4, .6), head=(.42 * smooth(s, .5, .7) - .42 * smooth(s, 1.0, 1.15), -.25, 0)); island(7.4 + .6 * osc(s, .4), True); return V3(-2.6 + .8 * u, -7.0 + 2.0 * u, 3.2 - 1.1 * u), V3(-.2, -.8, .75 + .15 * u), 29., -.08 + .10 * u
+        W.set(*DAY); S.show(isle); S.show(sea); S.show(pet, (-.3, -1.2, 0), (0, 0, .9 + .25 * osc(s, .5)), 1.5); dog_do(pet, s, look=(0, .9), wide=1.2, mouth=.2, ears=.6 * smooth(s, .4, .6), head=(.42 * smooth(s, .5, .7) - .42 * smooth(s, 1.0, 1.15), -.25, 0)); island(lambda k: 3.6 + .5 * math.sin(k) + 1.2 * u, True); return V3(-1.6 + .5 * u, -4.4 + .5 * u, .95 - .1 * u), V3(-.2, -.6, 1.55 - .35 * u), 25., -.08 + .10 * u
 
     def faces(e, m, look, wide, small, blink, mouth):
         for x in e: set_eye(x, look, blink, wide, small)
@@ -432,11 +432,11 @@ def scene_jump():
 
     @S.view("molecule")
     def _(s, u, d):  # true scale: dive from one molecule to the red bar in front of it
-        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(); mol.rotation_euler = (0, .10 * osc(s, .5), 0); crowd_mol.location = (.6 * osc(s, .3), 0, .5 * osc(s, .4)); q = smooth(u, .30, 1.0); k = math.exp(lerp(math.log(13.5), math.log(mv * 420), q)); tiny(k); return BAR + V3(k * .30, -k, k * .12), BAR + V3(0, 0, k * .02), 32., .5 * q
+        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(); mol.rotation_euler = (0, .10 * osc(s, .5), 0); crowd_mol.location = (.6 * osc(s, .3), 0, .5 * osc(s, .4)); q = smooth(u, .30, 1.0); k = math.exp(lerp(math.log(13.5), math.log(mv * 60), q)); tiny(k); return BAR + V3(k * .30, -k, k * .12), BAR + V3(0, 0, k * .02), 32., .5 * q
 
     @S.view("bar")
     def _(s, u, d):
-        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(); bar.location = BAR + V3(0, 0, mv * .10 * osc(s, 9) * math.exp(-3 * s)); k = mv * lerp(17, 7.0, smooth(u, 0, .7)); tiny(k); return BAR + V3(-k * .35, -k, k * .28), BAR + V3(0, 0, mv * .25), 33., -.30 + .22 * smooth(u, 0, .7)
+        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(); bar.location = BAR + V3(0, 0, mv * .10 * osc(s, 9) * math.exp(-3 * s)); k = mv * lerp(12, 4.6, smooth(u, 0, .7)); tiny(k); return BAR + V3(-k * .35, -k, k * .28), BAR + V3(0, 0, mv * .25), 33., -.30 + .22 * smooth(u, 0, .7)
 
     @S.view("fall")
     def _(s, u, d):  # eight billion pairs of shoes, straight down on the lens
@@ -457,7 +457,7 @@ def scene_jump():
     def _(s, u, d):  # everybody stares, he is the only one in the air
         dusk(); S.show(flat); c = V3(0, 0, 0); f = (s - .05) / (d * .80); h = 1.15 * max(0, 1 - (2 * f - 1) ** 2) if 0 < f < 1 else 0; ring_ = [(1.9 + .55 * r, a) for r in range(6) for a in range(14 + 4 * r)]; crowd([(V3(q * math.cos(a_ := math.tau * a / (14 + 4 * round((q - 1.9) / .55)) + q), q * math.sin(a_), 0), V3(0, 0, 1), math.atan2(math.cos(a_), math.sin(a_)), .95, False, 1) for q, a in ring_ if math.sin(math.tau * a / (14 + 4 * round((q - 1.9) / .55)) + q) > -.55])
         for k, a in enumerate(five[:4]): x = (-1.05, 1.05, -.62, .66)[k]; S.show(a, (x, (.35, .35, 1.0, 1.0)[k], 0), (0, 0, (.75 if x < 0 else -.75)), 1.0); pose(a, L=(-.1, .1, 0), R=(-.1, .1, 0), head=(-.35 * h, 0, 0)); face(a, look=((.6 if x < 0 else -.6), .8 * h), blink=.45, brow=-.8, mouth=(.9, .10))
-        see = smooth(s, .40, .55); S.show(dave, (0, -.15, h), (.06 * osc(s, 2), 0, 0), 1.05); pose(dave, L=(0, 2.5 - 1.3 * see, 0), R=(0, 2.5 - 1.3 * see, 0), legs=(-.6 * (h > .1), .5 * (h > .1)), head=(0, 0, .45 * osc(s, 1.2) * see)); face(dave, look=(.9 * osc(s, 1.2) * see, 0), wide=1.1 + .3 * see, small=1 - .35 * see, brow=1, tilt=.9 * see, mouth=(1.45 - .75 * see, .9 - .65 * see)); return V3(.5 - .6 * u, -3.5 + .4 * u, .85 + .35 * h), V3(0, .1, .78 + .55 * h), 28., .06 - .10 * u
+        see = smooth(s, .40, .55); S.show(dave, (0, -.15, h), (.06 * osc(s, 2), 0, 0), 1.05); pose(dave, L=(0, 2.5 - 1.3 * see, 0), R=(0, 2.5 - 1.3 * see, 0), legs=(-.6 * (h > .1), .5 * (h > .1)), head=(0, 0, .45 * osc(s, 1.2) * see)); face(dave, look=(.9 * osc(s, 1.2) * see, 0), wide=1.1 + .3 * see, small=1 - .35 * see, brow=1, tilt=.9 * see, mouth=(1.45 - .75 * see, .9 - .65 * see)); return V3(.5 - .6 * u, -2.9 + .4 * u, .85 + .45 * h), V3(0, .1, .78 + .62 * h), 28., .06 - .10 * u
 
     return S.start()
 

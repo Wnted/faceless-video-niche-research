@@ -25,7 +25,9 @@ def V3(*a): return Vector(a[0] if len(a) == 1 else a)
 
 
 class Stage:
-    def __init__(self): self.actors, self.on, self.copies, self.views, self.kids = [], {}, [], {}, {}
+    def __init__(self, lamp=None):
+        """lamp = the sun: a view may turn it (S.lamp.rotation_euler) to light the side the camera sees."""
+        self.actors, self.on, self.copies, self.views, self.kids, self.lamp = [], {}, [], {}, {}, lamp; self.sunny = tuple(lamp.rotation_euler) if lamp else None
 
     def add(self, a):
         """a = an object, an empty with children, or the dict of a character."""
@@ -52,6 +54,7 @@ class Stage:
     def apply(self, t):
         sh = P["shots"]; k = max(i for i, x in enumerate(sh) if x["start"] <= t + 1e-6); x = sh[k]; s = max(0.0, t - x["start"]); d = x["end"] - x["start"]; self._seen = set(); self.used = set()
         cam = bpy.context.scene.camera.data; cam.clip_start = .05
+        if self.lamp: self.lamp.rotation_euler = self.sunny
         out = self.views[x["view"]](s, s / d, d)
         for r in self.actors: self._vis(r, r in self._seen)
         for c in self.copies:
@@ -84,12 +87,12 @@ def cap_mesh(r, m, parent, scale=(1, 1, 1), seg=20):
 def eye(parent, loc, r, lid, yaw=0.0):
     """A big cartoon eye that looks along -y of its own empty (yaw turns it). Move it with set_eye."""
     e = empty(parent, loc); e.rotation_euler = (0, 0, yaw); w = empty(e); ball(r, mat((.96, .96, .95), .15), w, seg=20); p = empty(w)
-    ball(r * .56, mat("black", .1), p, (0, -r * .60, 0), scale=(1, .80, 1), seg=16); ball(r * .16, mat((1, 1, 1), .2, emit=1.2), p, (r * .20, -r * 1.02, r * .24), seg=10)
-    return {"e": e, "w": w, "p": p, "lid": cap_mesh(r * 1.09, lid, e), "r": r}
+    dot = ball(r * .56, mat("black", .1), p, (0, -r * .60, 0), scale=(1, .80, 1), seg=16); ball(r * .16, mat((1, 1, 1), .2, emit=1.2), p, (r * .20, -r * 1.02, r * .24), seg=10)
+    return {"e": e, "w": w, "p": p, "dot": dot, "lid": cap_mesh(r * 1.09, lid, e), "r": r}
 
 
 def set_eye(e, look=(0, 0), blink=0.0, wide=1.0, small=1.0):
-    e["p"].rotation_euler = (-look[1] * .62, 0, look[0] * .62); e["p"].scale = (small,) * 3; e["w"].scale = (wide, wide, wide)
+    e["p"].rotation_euler = (-look[1] * .62, 0, look[0] * .62); e["dot"].scale = (small,) * 3; e["dot"].location = (0, -e["r"] * (1.05 - .45 * small), 0); e["w"].scale = (wide, wide, wide)
     e["lid"].rotation_euler = (lerp(-1.05 if wide < 1.1 else -1.5, 1.50, min(1, max(0, blink))), 0, 0); e["lid"].scale = (min(wide, 1.12),) * 3
 
 
@@ -169,7 +172,7 @@ def dog_do(d, t, look=(0, 0), wide=1.0, mouth=.5, legs=0.0, ears=0.0, head=(0, 0
 def gull(body=(.94, .94, .95)):
     root = empty(); w, g, y, k = mat(body, .6), mat((.45, .48, .55), .6), mat((1, .55, .05), .4), mat("black", .2); d = {"root": root}
     ball(.15, w, root, scale=(1.55, .85, .85), seg=20); h = empty(root, (-.23, 0, .13)); d["head"] = h; ball(.095, w, h, seg=18); cyl(.034, .14, y, h, (-.14, 0, -.015), seg=12, r2=.006).rotation_euler = (0, -math.pi / 2, 0)
-    d["eyes"] = [eye(h, (-.045, s * .062, .035), .032, w, -math.pi / 2 + s * .7) for s in (-1, 1)]; d["wings"] = []; ball(.09, g, root, (.24, 0, .02), scale=(1.5, .8, .25), seg=12)
+    d["eyes"] = [eye(h, (-.058, s * .060, .045), .046, w, -math.pi / 2 + s * .55) for s in (-1, 1)]; d["wings"] = []; ball(.09, g, root, (.24, 0, .02), scale=(1.5, .8, .25), seg=12)
     for s in (-1, 1):
         a = empty(root, (.0, s * .09, .07)); ball(.24, g, a, (0, s * .22, 0), scale=(.50, 1.05, .10), seg=16); b = empty(a, (0, s * .44, 0)); ball(.20, k, b, (.03, s * .15, 0), scale=(.42, 1.05, .10), seg=14); d["wings"].append((a, b))
         cyl(.010, .13, y, root, (.03, s * .05, -.17), seg=6)
