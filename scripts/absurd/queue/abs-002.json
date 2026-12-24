@@ -1,0 +1,497 @@
+{
+ "id": "abs-002",
+ "title": "Our Internet Is a Chicken",
+ "voice": "am_michael",
+ "seed": 3,
+ "tags": [
+  "absurd",
+  "3d animation",
+  "comedy",
+  "internet",
+  "chicken"
+ ],
+ "lines": [
+  {
+   "text": "Our internet is a chicken.",
+   "shots": [
+    [
+     "hen_internet",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "cluck",
+     0.32
+    ]
+   ],
+   "hold": 0.15
+  },
+  {
+   "text": "When she leaves the room, we leave the room.",
+   "shots": [
+    [
+     "leave_room",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "steps",
+     0.2
+    ],
+    [
+     0.55,
+     "steps",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "This is full signal.",
+   "shots": [
+    [
+     "full_signal",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.12,
+     "cluck",
+     0.26
+    ],
+    [
+     0.4,
+     "pop1",
+     0.2
+    ],
+    [
+     0.5,
+     "pop2",
+     0.2
+    ],
+    [
+     0.6,
+     "pop3",
+     0.2
+    ],
+    [
+     0.7,
+     "pop4",
+     0.2
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "This is loading.",
+   "shots": [
+    [
+     "loading",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "cluck",
+     0.2
+    ],
+    [
+     0.55,
+     "cluck",
+     0.2
+    ]
+   ],
+   "hold": 0.85
+  },
+  {
+   "text": "This is a finished download.",
+   "shots": [
+    [
+     "egg_done",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.32,
+     "squawk",
+     0.26
+    ],
+    [
+     0.38,
+     "pop3",
+     0.3
+    ],
+    [
+     0.52,
+     "correct",
+     0.16
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "And this was a very long film.",
+   "shots": [
+    [
+     "long_film",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "creak",
+     0.2
+    ],
+    [
+     0.6,
+     "cluck",
+     0.18
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "Dad wanted it faster, so he bought a skateboard.",
+   "shots": [
+    [
+     "skateboard",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.3
+    ],
+    [
+     0.1,
+     "squawk",
+     0.26
+    ],
+    [
+     0.4,
+     "steps",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Then he got five G.",
+   "shots": [
+    [
+     "dad_5g",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "pop2",
+     0.24
+    ],
+    [
+     0.5,
+     "correct",
+     0.12
+    ]
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "That's five chickens.",
+   "shots": [
+    [
+     "five_hens",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.14,
+     "cluck",
+     0.2
+    ],
+    [
+     0.24,
+     "squawk",
+     0.16
+    ],
+    [
+     0.34,
+     "cluck",
+     0.2
+    ],
+    [
+     0.46,
+     "squawk",
+     0.16
+    ],
+    [
+     0.56,
+     "cluck",
+     0.22
+    ]
+   ],
+   "hold": 0.75
+  },
+  {
+   "text": "Our neighbour guessed the password.",
+   "shots": [
+    [
+     "neighbour",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.0,
+     "creak",
+     0.14
+    ],
+    [
+     0.5,
+     "typing",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "The password is corn.",
+   "shots": [
+    [
+     "corn",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.15,
+     "steps",
+     0.2
+    ],
+    [
+     0.55,
+     "cluck",
+     0.26
+    ],
+    [
+     0.75,
+     "cluck",
+     0.22
+    ]
+   ],
+   "hold": 0.8
+  },
+  {
+   "text": "So we got antivirus. His name is Bruno.",
+   "shots": [
+    [
+     "antivirus",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "bark",
+     0.3
+    ],
+    [
+     0.55,
+     "pop1",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "On Friday, we were hacked. By a fox.",
+   "shots": [
+    [
+     "fox_hack",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "snore",
+     0.2
+    ],
+    [
+     0.2,
+     "typing",
+     0.26
+    ],
+    [
+     0.55,
+     "typing",
+     0.26
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "Now we have one G.",
+   "shots": [
+    [
+     "one_g",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.3,
+     "cluck",
+     0.2
+    ],
+    [
+     0.35,
+     "pop1",
+     0.2
+    ]
+   ],
+   "hold": 0.5
+  },
+  {
+   "text": "The technician asked if we had tried turning her off and on again.",
+   "shots": [
+    [
+     "technician",
+     0
+    ],
+    [
+     "off_on",
+     0.6
+    ]
+   ],
+   "sfx": [
+    [
+     0.05,
+     "cluck",
+     0.16
+    ],
+    [
+     0.67,
+     "whoosh",
+     0.2
+    ],
+    [
+     0.73,
+     "powerdown",
+     0.18
+    ],
+    [
+     0.87,
+     "rooster",
+     0.34
+    ]
+   ],
+   "hold": 1.1
+  },
+  {
+   "text": "It worked. Best internet in the whole street.",
+   "shots": [
+    [
+     "best_ever",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "correct",
+     0.2
+    ],
+    [
+     0.4,
+     "cluck",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "Then Grandma came to cook for us.",
+   "shots": [
+    [
+     "grandma_visits",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "creak",
+     0.26
+    ],
+    [
+     0.5,
+     "steps",
+     0.14
+    ],
+    [
+     0.7,
+     "squawk",
+     0.22
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "Dinner was lovely.",
+   "shots": [
+    [
+     "lovely_dinner",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "tick_hi",
+     0.14
+    ],
+    [
+     0.3,
+     "tick_hi",
+     0.14
+    ]
+   ],
+   "hold": 0.25
+  },
+  {
+   "text": "The whole street is offline.",
+   "shots": [
+    [
+     "offline",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.06,
+     "whoosh",
+     0.2
+    ],
+    [
+     0.35,
+     "powerdown",
+     0.24
+    ],
+    [
+     0.58,
+     "quack_horn",
+     0.24
+    ]
+   ],
+   "hold": 1.3
+  }
+ ]
+}
