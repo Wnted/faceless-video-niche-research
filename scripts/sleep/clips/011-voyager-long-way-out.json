@@ -649,7 +649,6 @@
    "nasa:PIA26275"
   ],
   "Crescent Earth and Moon Voyager 1": [
-   "nasa:PIA01967",
    "nasa:PIA00013"
   ]
  },
@@ -1215,14 +1214,10 @@
    "nasa:PIA21839"
   ],
   "It took a picture of the": [
-   "nasa:PIA01967",
-   "nasa:PIA00013",
-   "nasa:S92-52043"
+   "nasa:PIA00013"
   ],
   "The smaller one, above it, is": [
-   "nasa:PIA01967",
-   "nasa:PIA00013",
-   "nasa:S92-52043"
+   "nasa:PIA00013"
   ],
   "At that moment Voyager was standing": [
    "nasa:iss072e340644",
@@ -5919,17 +5914,14 @@
    "page": "https://science.nasa.gov/earth/earth-observatory/a-voyager-far-from-home-79091/",
    "title": "Crescent Earth and Moon",
    "frame": {
-    "lift": 1.35
-   }
-  },
-  "nasa:PIA01967": {
-   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79091/earth_voy_1977261_lrg.png",
-   "sec": 0,
-   "by": "NASA/JPL",
-   "page": "https://science.nasa.gov/earth/earth-observatory/a-voyager-far-from-home-79091/",
-   "title": "Crescent-shaped Earth and Moon",
-   "frame": {
-    "lift": 1.35
+    "crop": [
+     0.28,
+     0,
+     0.72,
+     1
+    ],
+    "fit": "pad",
+    "lift": 1.2
    }
   },
   "nasa:PIA06230": {
