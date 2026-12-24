@@ -201,6 +201,24 @@
     "phrase": "161 years",
     "value": "years",
     "is": 161
+   },
+   {
+    "line": "claim",
+    "phrase": "472 trillion",
+    "value": "pizzas",
+    "is": 472000000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "12 inch",
+    "value": "inches",
+    "is": 12
+   },
+   {
+    "line": "claim",
+    "phrase": "59,000",
+    "value": "each",
+    "is": 59000
    }
   ]
  },

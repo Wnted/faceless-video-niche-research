@@ -37,7 +37,7 @@
    }
   },
   {
-   "text": "At 56,000 balloons, before you even count the rubber, her feet leave the grass.",
+   "text": "At about 56,000 balloons, before you even count the rubber, her feet leave the grass.",
    "num": {
     "label": "BALLOONS",
     "from": 20000,
@@ -93,14 +93,14 @@
    {
     "name": "m_he",
     "value": "4.0026",
-    "unit": "kg per kmol",
+    "unit": "kg per kmol of helium",
     "source": 1,
     "quote": "Table 3, He 4.0026"
    },
    {
     "name": "m_air",
     "value": "28.9644",
-    "unit": "kg per kmol",
+    "unit": "kg per kmol of air",
     "source": 0,
     "quote": "the molecular weight M is taken as constant at 28.9644"
    },
@@ -192,6 +192,18 @@
     "phrase": "83 balloons",
     "value": "spare",
     "is": 83
+   },
+   {
+    "line": "claim",
+    "phrase": "56,000 helium party balloons",
+    "value": "balloons",
+    "is": 56000
+   },
+   {
+    "line": "claim",
+    "phrase": "681 kilo",
+    "value": "cow",
+    "is": 681
    }
   ]
  },

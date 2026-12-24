@@ -51,7 +51,7 @@
    }
   },
   {
-   "text": "Now drop that box in the ocean. The water rises by one thousandth of a millimeter.",
+   "text": "Now drop that box in the ocean. The water rises by about one thousandth of a millimeter.",
    "num": {
     "label": "MILLIMETERS HIGHER",
     "from": 0,
@@ -91,7 +91,8 @@
     "value": "62",
     "unit": "kg",
     "source": 1,
-    "quote": "World row: 4630 million adults, average body mass 62.0 kg. Children weigh less, so this is on the high side"
+    "quote": "World row: 4630 million adults, average body mass 62.0 kg. Children weigh less, so this is on the high side",
+    "assumed": "everyone is counted as a 62 kg adult, although children weigh less"
    },
    {
     "name": "density",
@@ -197,6 +198,24 @@
     "value": "rise_mm",
     "is": 0.001,
     "tol": 0.35
+   },
+   {
+    "line": "claim",
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "782 meters",
+    "value": "side",
+    "is": 782
+   },
+   {
+    "line": "note",
+    "phrase": "62 KG",
+    "value": "body",
+    "is": 62
    }
   ]
  },

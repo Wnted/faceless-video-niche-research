@@ -105,7 +105,8 @@
     "value": "62",
     "unit": "kg",
     "source": 1,
-    "quote": "World row: 4630 million adults, average body mass 62.0 kg. Children weigh less, so this is on the high side"
+    "quote": "World row: 4630 million adults, average body mass 62.0 kg. Children weigh less, so this is on the high side",
+    "assumed": "everyone is counted as a 62 kg adult, although children weigh less"
    },
    {
     "name": "gm",
@@ -187,7 +188,35 @@
     "value": "smaller",
     "is": 14000,
     "tol": 0.035
+   },
+   {
+    "line": "title",
+    "phrase": "8 Billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "14,000 times",
+    "value": "smaller",
+    "is": 14000,
+    "tol": 0.035
+   },
+   {
+    "line": "note",
+    "phrase": "62 KG",
+    "value": "body",
+    "is": 62
    }
+  ],
+  "not_numbers": [
+   "Three, two, one"
   ]
  },
  "sources": [

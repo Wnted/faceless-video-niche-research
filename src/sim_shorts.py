@@ -73,8 +73,11 @@ def mono(d, text, cx, y, f):
 
 
 def note_png(text):
-    im = Image.new("RGBA", (1080, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = fit(text, "Bold", 27, 760)
-    d.text((500, 30), text, font=f, fill=(255, 255, 255, 235), anchor="mm", stroke_width=3, stroke_fill=(8, 10, 20, 220)); return im
+    """The main assumption, up to two lines, left of the buttons of the app."""
+    im = Image.new("RGBA", (1080, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f, ls = R.wrap(d, text, "Bold", 38, 760, 2); ws = text.split()
+    if len(ls) == 2: ls = min(([" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))), key=lambda x: max(map(f.getlength, x)))  # no single word on line two
+    for i, ln in enumerate(ls): d.text((500, 28 + i * 48), ln, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(8, 10, 20))
+    return im
 
 
 def captions(script, beats):
@@ -104,7 +107,7 @@ def overlay(im, script, pl, caps, t, tmp):
         c = once(("plate", r[2] if r else None, r[0] if r else ""), lambda: plate(r[2] if r else None, r[0] if r else "", script["title"])); im.paste(c, (0, 180), c)
         if len(_cache) > 60:
             for k in [k for k in _cache if k[0] == "plate"][:30]: del _cache[k]
-        n = once("note", lambda: note_png(script["note"])); im.paste(n, (0, 1505), n)
+        n = once("note", lambda: note_png(script["note"])); im.paste(n, (0, 1490), n)
     for a, b, ws, hi in caps:
         if a <= t < b: c = once(("cap", ws, hi), lambda: cap_img(ws, hi, tmp)); im.paste(c, (40, 1230), c); break
     return im
@@ -186,14 +189,14 @@ def sheet(video, out, n=20, cols=5):
 
 
 def description(s, credit="3D pictures made in Blender for this video."):
-    v = C.values(s); seen, src = set(), []
-    for x in s["sources"]:
-        if x["url"] not in seen: seen.add(x["url"]); src.append(f"{x['name']}: {x['url']}")
-    ass = [x["quote"] for x in s["calc"]["inputs"] if x["source"] == "assumption"]
-    show = lambda x: f"{x:,.0f}" if 1000 <= abs(x) < 1e6 else f"{x:.4g}"
+    v = C.values(s); src = {}  # url -> number in the list
+    for x in s["sources"]: src.setdefault(x["url"], (len(src) + 1, x["name"]))
+    show = lambda x: f"{x:,.0f}" if x == int(x) and 1000 <= abs(x) < 1e12 or 1000 <= abs(x) < 1e6 else f"{x:.6g}"
+    said = lambda x: x["quote"] if x["source"] == "assumption" else f"source {src[s['sources'][x['source']]['url']][0]}" + (f"; {x['assumed']}" if x.get("assumed") else "")
+    inp = [f"{x['name'].replace('_', ' ')} = {show(v[x['name']])} {x['unit']} ({'our assumption: ' if x['source'] == 'assumption' else ''}{said(x)})" for x in s["calc"]["inputs"]]
     math_ = [f"{x['name'].replace('_', ' ')} = {x['expr'].replace('_', ' ').replace('**', '^')} = {show(v[x['name']])} {x['unit']}" for x in s["calc"]["steps"] if x["name"] not in ("million", "inches", "foot", "pat")]
-    return "\n\n".join([s["title"], s["claim"] + ".", "Our assumptions: " + "; ".join(ass) + ".", "The calculation:\n" + "\n".join(math_), "Sources:\n" + "\n".join(src), s.get("true_scale", "") or "The picture is a cartoon, not to scale.",
-                        f"The voice is AI narration. {credit}", "#facts #whatif #shorts"]).replace("<", "").replace(">", "")
+    return "\n\n".join([s["title"], s["claim"] + ".", "What goes in:\n" + "\n".join(inp), "The calculation:\n" + "\n".join(math_), "Sources:\n" + "\n".join(f"{n}. {name}: {u}" for u, (n, name) in src.items()),
+                        s.get("true_scale", "") or "The picture is a cartoon, not to scale.", f"The voice is AI narration. {credit}", "#facts #whatif #shorts"]).replace("<", "").replace(">", "")
 
 
 def main():

@@ -12,7 +12,7 @@ COW = SCRIPTS["sim-001"]
 
 
 def checked(s):
-    s = copy.deepcopy(s); s["fact_check"] = {"date": "2026-12-24", "pass": 2, "by": "tester"}; return s
+    s = copy.deepcopy(s); s["fact_check"] = {"date": "2026-12-24", "pass": 2, "by": "tester", "key": C.facts_key(s)}; return s
 
 
 @pytest.mark.parametrize("sid", sorted(SCRIPTS))
@@ -22,11 +22,11 @@ def test_script_is_complete(sid):
     assert C.check(checked(s)) == []
 
 
-def test_every_scene_has_code_and_one_script():
+def test_every_scene_has_code_and_a_script():
     src = (ROOT / "src/sim_scenes.py").read_text(encoding="utf-8")
     body = src[src.index("\nSCENES ="):].split("\n\n")[0]
     assert all(f'"{x}"' in body for x in C.SCENES)
-    assert sorted(s["scene"] for s in SCRIPTS.values()) == sorted(C.SCENES)
+    assert {s["scene"] for s in SCRIPTS.values()} == set(C.SCENES)
 
 
 def test_unchecked_script_never_final():
@@ -35,7 +35,7 @@ def test_unchecked_script_never_final():
 
 
 def _bad(change):
-    s = checked(COW); change(s); return " ".join(C.check(s))
+    s = checked(COW); change(s); return " ".join(C.check(s, final=False))
 
 
 def test_check_catches_wrong_numbers():
@@ -46,6 +46,21 @@ def test_check_catches_wrong_numbers():
     assert "was not opened" in _bad(lambda s: s["sources"][0].update(checked="search"))
     assert "dashes" in _bad(lambda s: s["lines"][4].update(text="Down in the field \u2014 the next cow is already asking."))
     assert "must be the question" in _bad(lambda s: s.update(hook="This is how many balloons lift a cow."))
+
+
+def test_claim_title_note_and_number_words_need_their_calculation():
+    assert "line claim: 90 has no calculation" in _bad(lambda s: s.update(claim=s["claim"] + ", and it flies for 90 years"))
+    assert "does not say" in _bad(lambda s: s.update(claim=s["claim"].replace("56,000", "66,000")))
+    assert "line title: Five has no" in _bad(lambda s: s.update(title="How Many Balloons Would Lift Five Cows?")) and "line note: 9 has" in _bad(lambda s: s.update(note="9 BALLOONS SHOWN"))
+    assert "ninety has no calculation" in _bad(lambda s: s["lines"][4].update(text="Down in the field, ninety million cows are already asking."))
+    for t, v in {"ninety million people": 9e7, "4.2 trillion years": 4.2e12, "one thousandth": .001, "two hundred five": 205, "ten minutes": 10, "a tenth": .1, "56,000 balloons": 56000, "the cow": None}.items(): assert C.number_in(t) == (v if v is None else pytest.approx(v)), t
+
+
+def test_an_edit_after_the_second_check_needs_a_new_check():
+    ok = checked(COW); assert C.check(ok) == []
+    for change in (lambda s: s["sources"][0].update(url="https://example.org/other"), lambda s: s.update(claim=s["claim"].replace("party ", "")), lambda s: s["calc"]["inputs"][0].update(quote="other words"), lambda s: s["lines"][4].update(text="Down in the field, another cow is already asking.")):
+        s = copy.deepcopy(ok); change(s); assert any("after the second fact check" in x for x in C.check(s))
+    s = copy.deepcopy(ok); del s["fact_check"]["key"]; assert any("after the second" in x for x in C.check(s))
 
 
 def test_calc_is_plain_arithmetic():
@@ -76,7 +91,7 @@ def test_tiny_numbers_are_written_out():
 def ready(s, folder):
     """s with a finished video in folder that somebody looked at."""
     folder.mkdir(parents=True, exist_ok=True); f = folder / f"{s['id']}.mp4"; f.write_bytes(s["id"].encode())
-    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester"}}
+    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester", "heard": "tester"}}
 
 
 @pytest.fixture(autouse=True)
@@ -90,7 +105,7 @@ def _queue(tmp_path, *scripts):
 
 def test_switch_file_names_its_rule():
     d = json.loads(C.SWITCH.read_text(encoding="utf-8"))
-    assert isinstance(d["on"], bool) and d["gap"] >= 3 and d["max"] <= 6 and (ROOT / d["rule"]).exists()
+    assert isinstance(d["on"], bool) and d["gap"] >= 3 and d["max"] in (6, 12) and (ROOT / d["rule"]).exists()
 
 
 def test_off_means_nothing_is_picked(tmp_path):
@@ -110,7 +125,7 @@ def test_gap_max_and_second_check(tmp_path):
 def test_only_the_video_somebody_looked_at_is_posted(tmp_path):
     q = _queue(tmp_path, checked(COW)); p = q / "sim-001.json"; s = json.loads(p.read_text()); on = {"on": True}
     assert C.ready_error(s) is None and C.pick([], on, q)
-    for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"sha256": "0"}}):
+    for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"heard": ""}}, {"render": s["render"] | {"sha256": "0"}}):
         p.write_text(json.dumps(s | bad)); assert C.ready_error(s | bad) and C.pick([], on, q) is None
     p.write_text(json.dumps(s)); (tmp_path / "ready/sim-001.mp4").write_bytes(b"other"); assert C.pick([], on, q) is None
 
@@ -175,6 +190,8 @@ def test_every_description_is_postable():
     for s in SCRIPTS.values():
         d = sim_shorts.description(s)
         assert len(d) < 4900 and not any(c in d for c in "<>\u2013\u2014") and all(x["url"] in d for x in s["sources"]) and "AI narration" in d
+        for x in s["calc"]["inputs"]: assert f"{x['name'].replace('_', ' ')} = " in d and x.get("assumed", "") in d   # a viewer can repeat the sum
+    assert "62 kg adult" in sim_shorts.description(SCRIPTS["sim-003"]) and "62 kg adult" in sim_shorts.description(SCRIPTS["sim-005"])
 
 
 def test_beats_leave_no_silence_at_the_loop():

@@ -3,11 +3,12 @@
 A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every spoken number comes from its "calc" block:
   inputs: [{"name", "value", "unit", "source": index in "sources" or "assumption", "quote": words on the page / why we assume it}]
   steps:  [{"name", "expr", "unit"}]          plain arithmetic over earlier names (+ - * / ** and sqrt, pi)
-  says:   [{"line": 0 = hook, "phrase", "value": name, "is": spoken number, "tol": allowed relative gap}]
+  says:   [{"line": 0 = hook, 1.. = spoken line, or "title" | "hook_text" | "claim" | "note", "phrase", "value": name, "is": spoken number, "tol": allowed relative gap}]
+Numbers written as words count too; words that count nothing ("Three, two, one") go in "not_numbers".
 check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
 "sig" rounds the number the counter ends on, the way the voice says it."""
-import ast, hashlib, json, math, operator, re
+import ast, datetime, hashlib, json, math, operator, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,6 +88,22 @@ def count_at(plan, beats, t):
 
 # ---------------------------------------------------------------- rules
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_BIG = {"hundred": 100, "thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12, "hundredth": .01, "thousandth": .001, "millionth": 1e-6, "billionth": 1e-9, "trillionth": 1e-12}
+_SMALL = {w: k for k, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_SMALL |= {w: 10 * k for k, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)} | {"half": .5, "third": 1 / 3, "quarter": .25, "tenth": .1, "dozen": 12, "double": 2, "twice": 2, "triple": 3}
+_WORD = re.compile(r"\b(" + "|".join(w for w in [*_SMALL, *_BIG] if w not in ("zero", "one")) + r")s?\b", re.I)  # "one" alone is mostly not a count
+
+
+def number_in(phrase):
+    """The number a phrase states: "8 billion", "4.2 trillion years", "ninety million", "one thousandth". None without one."""
+    total, cur = 0.0, None
+    for w in re.findall(r"\d[\d,]*(?:\.\d+)?|[a-z]+", phrase.lower()):
+        if w[0].isdigit(): v = float(w.replace(",", "")); cur = (cur or 0) + v; continue
+        w = w[:-1] if w.endswith("s") and w[:-1] in _BIG else w
+        if w in _SMALL: cur = (cur or 0) + _SMALL[w]
+        elif w == "hundred": cur = (1 if cur is None else cur) * 100
+        elif w in _BIG: total += (1 if cur is None else cur) * _BIG[w]; cur = None
+    return None if cur is None and not total else total + (cur or 0)
 
 
 def check(s, final=True):
@@ -113,26 +130,29 @@ def check(s, final=True):
         if s["sources"][src].get("checked") != "opened": e.append(f"input {x['name']}: its source was not opened")
     for x in s["sources"]:
         if not re.match(r"https://\S+$", str(x.get("url"))) or not x.get("name"): e.append("source needs a name and an https url")
-    covered = {}
+    covered, parts = {}, dict(enumerate(text)) | {k: s[k] for k in ("title", "hook_text", "claim", "note")}
     for y in s["calc"].get("says") or []:
         i = y["line"]; v = vals.get(y["value"])
         if v is None: e.append(f"says: unknown value {y['value']}"); continue
-        if not 0 <= i <= n or y["phrase"] not in text[i]: e.append(f"line {i} does not say {y['phrase']!r}"); continue
+        if y["phrase"] not in parts.get(i, ""): e.append(f"line {i} does not say {y['phrase']!r}"); continue
         if abs(y["is"] - v) > y.get("tol", 0.02) * abs(v): e.append(f"line {i} says {y['is']}, the calculation gives {v:.6g}")
-        covered.setdefault(i, []).append(y["phrase"])
-        m = _NUM.search(y["phrase"])  # digits in the phrase must be the number we compared (with its million / billion / trillion)
-        if m:
-            k = next((f for word, f in (("million", 1e6), ("billion", 1e9), ("trillion", 1e12)) if word in y["phrase"]), 1)
-            if abs(float(m[0].replace(",", "")) * k - y["is"]) > 1e-6 * abs(y["is"]): e.append(f"line {i}: {y['phrase']!r} is not {y['is']}")
-    for i, t in enumerate(text):  # every written number needs its calculation
-        for m in _NUM.finditer(t):
-            if not any(t.find(p) <= m.start() < t.find(p) + len(p) for p in covered.get(i, [])): e.append(f"line {i}: {m[0]} has no calculation (says)")
+        covered.setdefault(i, []).append(y["phrase"]); said = number_in(y["phrase"])  # the phrase must state the number we compared
+        if said is not None and abs(said - y["is"]) > 1e-6 * abs(y["is"]): e.append(f"line {i}: {y['phrase']!r} is not {y['is']}")
+    for i, t in parts.items():  # every number a viewer reads or hears needs its calculation, the claim in the description too
+        for m in [*_NUM.finditer(t), *_WORD.finditer(t)]:
+            if not any(t.find(p) <= m.start() < t.find(p) + len(p) for p in covered.get(i, []) + (s["calc"].get("not_numbers") or [])  if p in t): e.append(f"line {i}: {m[0]} has no calculation (says)")
     try: counter(s)
     except Exception as x: e.append(f"counter: {x!r}")
     if not any(c for c in ([s.get("hook_num")] + [l.get("num") for l in s["lines"]])): e.append("no running number")
     fc = s.get("fact_check") or {}
     if final and not (isinstance(fc.get("pass"), int) and fc["pass"] >= 2 and str(fc.get("by") or "").strip()): e.append("no second fact check (fact_check pass 2, by someone who did not write it)")
+    elif final and fc.get("key") != facts_key(s): e.append("the text, a source or the calculation changed after the second fact check")
     return e
+
+
+def facts_key(s):
+    """Changes with every fact a viewer can read or hear, sources and calculation included, so an edit after the second check needs a new check."""
+    return hashlib.sha1(json.dumps([s.get(k) for k in ("title", "hook", "hook_text", "claim", "note", "true_scale", "sources", "calc")] + [[l["text"] for l in s["lines"]]], sort_keys=True).encode()).hexdigest()[:16]
 
 
 def render_key(s):
@@ -142,12 +162,14 @@ def render_key(s):
 
 
 def ready_error(s, folder=None):
-    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when}."""
+    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when,
+    "heard": who listened to it and when}."""
     r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
     if not r.get("file") or not f.is_file(): return "no finished video"
     if r.get("key") != render_key(s): return "the script changed after the render"
     if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
     if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
+    if not str(r.get("heard") or "").strip(): return "nobody listened to the video"
     return None
 
 
@@ -201,6 +223,12 @@ def verdict(videos):
 if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation; --verdict: the continue / stop rule
     import sys
     if "--verdict" in sys.argv: print(*verdict(json.loads((ROOT / "state/videos_facts.json").read_text(encoding="utf-8"))), sep=": "); sys.exit()
+    if sys.argv[1:2] in (["--checked"], ["--heard"]):  # --checked sim-001 "name": second fact check done; --heard sim-001 "name": sound is fine
+        p = QUEUE / f"{sys.argv[2]}.json"; s = json.loads(p.read_text(encoding="utf-8")); who, day = sys.argv[3].strip(), datetime.date.today().isoformat(); er = check(s, final=False)
+        if er or not who: sys.exit("; ".join(er) or "a name is needed")
+        if sys.argv[1] == "--checked": s["fact_check"] = {"date": day, "pass": 2, "by": who, "key": facts_key(s)}
+        else: s["render"]["heard"] = f"{who}, {day}"
+        p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"); print(p.name, "saved"); sys.exit()
     bad = 0
     for p in sorted(QUEUE.glob("*.json")):
         s = json.loads(p.read_text(encoding="utf-8")); er = check(s, final="--final" in sys.argv); bad += bool(er); v = values(s)

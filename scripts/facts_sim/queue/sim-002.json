@@ -168,6 +168,11 @@
     "name": "drift_cm",
     "expr": "drift * 100",
     "unit": "cm per year"
+   },
+   {
+    "name": "inches",
+    "expr": "step / 0.0254",
+    "unit": "inches"
    }
   ],
   "says": [
@@ -203,6 +208,18 @@
     "value": "missing",
     "is": 14,
     "tol": 0.03
+   },
+   {
+    "line": "claim",
+    "phrase": "67 years",
+    "value": "years",
+    "is": 67
+   },
+   {
+    "line": "note",
+    "phrase": "7 INCH",
+    "value": "inches",
+    "is": 7
    }
   ]
  },
