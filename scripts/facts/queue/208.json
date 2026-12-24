@@ -15,7 +15,8 @@
    "visual2": "trees strong wind",
    "clips": [
     "pb:182237",
-    "pb:32659"
+    "pb:32659",
+    "pb:58766"
    ]
   },
   {
@@ -25,7 +26,8 @@
    "visual2": "metal sphere",
    "clips": [
     "pb:63040",
-    "pb:136345"
+    "pb:136345",
+    "pb:219774"
    ]
   },
   {
@@ -34,8 +36,9 @@
    "label": "8 DAMPERS",
    "visual2": "skyscraper swaying",
    "clips": [
-    "pb:55704",
-    "pb:231280"
+    "pb:231280",
+    "pb:157318",
+    "pb:55704"
    ]
   },
   {
@@ -44,8 +47,9 @@
    "label": "18 FEET WIDE",
    "visual2": "measuring tape",
    "clips": [
-    "pb:3262",
-    "pb:80724"
+    "pb:496",
+    "pb:80724",
+    "pb:100032"
    ]
   },
   {
@@ -55,7 +59,8 @@
    "visual2": "steel ball",
    "clips": [
     "pb:199816",
-    "pb:496"
+    "pb:63040",
+    "pb:126990"
    ]
   }
  ],

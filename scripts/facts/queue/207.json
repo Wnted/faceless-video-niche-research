@@ -14,7 +14,8 @@
    "label": "20% WASTED",
    "clips": [
     "pb:11750",
-    "pb:11749"
+    "pb:11749",
+    "pb:85087"
    ]
   },
   {
@@ -24,7 +25,8 @@
    "visual2": "liquid metal",
    "clips": [
     "pb:166027",
-    "pb:3612"
+    "pb:3612",
+    "pb:45"
    ]
   },
   {
@@ -33,6 +35,7 @@
    "label": "GLASS FLOATS",
    "clips": [
     "pb:208630",
+    "pb:237249",
     "pb:163871"
    ]
   },
@@ -41,8 +44,9 @@
    "visual": "window pane light",
    "visual2": "clean window glass",
    "clips": [
-    "pb:7954",
-    "pb:289966"
+    "pb:289966",
+    "pb:9375",
+    "pb:126920"
    ]
   },
   {
@@ -51,6 +55,7 @@
    "label": "7 YEARS",
    "visual2": "glass bottles production",
    "clips": [
+    "pb:13679",
     "pb:295524",
     "pb:238542"
    ]
@@ -60,7 +65,8 @@
    "visual": "glass skyscraper windows",
    "clips": [
     "pb:45986",
-    "pb:272519"
+    "pb:272519",
+    "pb:214888"
    ]
   }
  ],

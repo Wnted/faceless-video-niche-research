@@ -15,7 +15,8 @@
    "visual2": "old bridge construction",
    "clips": [
     "pb:145599",
-    "pb:42701"
+    "pb:42701",
+    "pb:131965"
    ]
   },
   {
@@ -25,7 +26,8 @@
    "visual2": "air bubbles underwater",
    "clips": [
     "pb:49883",
-    "pb:1635"
+    "pb:120729",
+    "pb:125805"
    ]
   },
   {
@@ -34,8 +36,9 @@
    "label": "3X PRESSURE",
    "visual2": "digging tunnel",
    "clips": [
-    "pb:37712",
-    "pb:383141"
+    "pb:383141",
+    "pb:219423",
+    "pb:121625"
    ]
   },
   {
@@ -45,7 +48,8 @@
    "visual2": "deep sea diver",
    "clips": [
     "pb:130239",
-    "pb:229071"
+    "pb:229071",
+    "pb:189735"
    ]
   },
   {
@@ -53,6 +57,7 @@
    "visual": "man looking through telescope",
    "visual2": "brass telescope",
    "clips": [
+    "pb:143990",
     "pb:19799",
     "pb:7260"
    ]
@@ -63,6 +68,7 @@
    "label": "EMILY",
    "visual2": "brooklyn bridge walk",
    "clips": [
+    "pb:43459",
     "pb:107240",
     "pb:64919"
    ]
