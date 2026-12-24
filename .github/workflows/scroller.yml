@@ -4,6 +4,7 @@ name: scroller
 # Its own workflow, so a failure turns only this run red and leaves the other jobs and the last good lists alone.
 on:
   schedule: [{cron: "40 4 * * *"}]   # after winners (04:10), in the same quota day
+  push: {branches: [tmp/scroller-run]}
   workflow_dispatch:
 concurrency: {group: scroller, cancel-in-progress: false}
 permissions: {contents: write}
