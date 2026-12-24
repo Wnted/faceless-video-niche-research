@@ -721,6 +721,7 @@
     ]
    ],
    "hot": "house",
+   "spill": 0.1,
    "say": "We tied the HOUSE down!",
    "how": "Out of breath, straining.",
    "voice": {
@@ -979,6 +980,7 @@
     ]
    ],
    "hot": "leave",
+   "spill": 0.14,
    "say": "Nobody can LEAVE my party!",
    "how": "Proud, laughing.",
    "voice": {
