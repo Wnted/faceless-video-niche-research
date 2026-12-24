@@ -14,7 +14,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: bash scripts/apt_install.sh ffmpeg espeak-ng poppler-utils
-      - run: pip install -q -r requirements.txt pytest pypdf pypdfium2 fpdf2 pillow
+      - run: pip install -q -r requirements.txt pytest pyyaml pypdf pypdfium2 fpdf2 pillow
       - run: python -m pytest -q $(ls tests/test_*.py | awk 'NR%3==${{ matrix.part }}') 2>&1 | tail -60; exit ${PIPESTATUS[0]}
-# rerun
-# rerun 2
