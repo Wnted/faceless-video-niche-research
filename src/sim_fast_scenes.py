@@ -49,6 +49,11 @@ def scene_cow():
     @S.view("fly")
     def _(s, u, d): return flight(s)
 
+    @S.view("panic")
+    def _(s, u, d):  # eye to eye, the bell swings through between her and us
+        flight(s + 1.0); p = V3(-2.6 * (s + 1.0), 0, 7.4 + .18 * osc(s + 1.0, .55)); cowdo(s, p, (.05 * osc(s, .8), .10, .12 * osc(s, .5)), .75, 1.9, look=(-.1, -.15 + .3 * u), wide=1.32, small=.72, jaw=.6 + .35 * osc(s, 2.6), ears=(.5 * osc(s, 3), .5), head=(0, -.05, .20 * osc(s, 1.1)))
+        return p + V3(-3.5 + .3 * u, -1.75 + .3 * u, 1.35), p + V3(-1.15, 0, 1.50), 30., -.10 + .16 * u
+
     @S.view("chase")
     def _(s, u, d):
         c, t, l, r = flight(s - d); q = 1 - smooth(u, 0, .92); p = V3(-2.6 * (s - d), 0, 7.4)   # from right behind her tail to the first frame
@@ -77,7 +82,7 @@ def scene_cow():
         sky(((.9, .7, .5), (.98, .85, .7), 0, .9, .5)); S.show(room); n = int(N_ROOM * min(1, .12 + .95 * smooth(u, 0, .85))); full = smooth(u, .25, .8); z = cells[:n]; low = z[-1][2] if z else 2.4
         S.show(farmer, (.45, -1.55, 0), (0, 0, .15 * osc(s, 1.3)), 1.72); sq = max(0, 1.95 - low); pose(farmer, L=(-.2, 2.3 + .2 * osc(s, 4), 0), R=(-.2, 2.3 - .2 * osc(s, 4), 0), legs=(.1 * osc(s, 5), -.1 * osc(s, 5)), head=(.12 * full, 0, .18 * osc(s, 2.2))); face(farmer, look=(.4 * osc(s, 1), .8 * (1 - full)), wide=1 + .28 * full, brow=.4 + .8 * full, mouth=(1 + .1 * full, .2 + .9 * full))
         S.show(pet, (-.45, -1.45, 0), (0, 0, .9), 1.15); dog_do(pet, s, look=(0, .8), wide=1.15, legs=.25, ears=.4 * full, mouth=.9); keep = [p for p in z if (abs(p[0] - .45) > .40 or p[1] > -1.0 or p[2] > 1.80)]; keep = [p for p in keep if abs(p[0] + .45) > .45 or p[1] > -.8 or p[2] > 1.05]
-        fly = [(lerp(-1.0, 1.2, k / 4), -2.5 - .35 * (k % 3), (k * .73 + s * 1.9) % 3.6 - .3) for k in range(5)]; B.put(loose=keep + fly); return (.22 - .15 * u, -5.1 + .75 * u, 1.35), (.16, 0, 1.22), 31., .03 - .06 * u
+        fly = [(lerp(-1.0, 1.2, k / 4), -2.5 - .35 * (k % 3), (k * .73 + s * 1.9) % 3.6 - .3) for k in range(5)]; B.put(loose=keep + fly); return (.22 - .15 * u, -4.85 + .55 * u, 1.42), (.16, 0, 1.36), 31., .03 - .06 * u
 
     @S.view("dog")
     def _(s, u, d):  # the whole lot leaves through the roof, with the dog
@@ -145,13 +150,13 @@ def scene_cow():
 
     @S.view("house")
     def _(s, u, d):  # past the chimney, where the dog ended up
-        farm(); sky(); top = V3(9.0, 16.8, 6.1); h = 1.5 + 11.5 * u; p = V3(6.1, 14.2, h); S.show(pet, top + V3(.1, .2, .02), (0, 0, 1.15), 1.45); dog_do(pet, s, look=(.3, .5), wide=1.2, mouth=.4 + .6 * (osc(s, 3) > 0), ears=.4 * osc(s, 3), head=(0, -.35 * (u > .4), 0)); cowdo(s, p, (.12 * osc(s, 1.5), .1, .25), .9, 2.8, look=(.9, -.1), wide=1.3, jaw=.7, ears=(-.6, .3), head=(0, 0, .5), neck=(0, 0, .3)); B.put(heap_over(p, V["balloons"], 1.8))
+        farm(); sky(); top = V3(9.0, 16.8, 6.1); h = 2.6 + 7.2 * u; p = V3(6.1, 14.2, h); S.show(pet, top + V3(.1, .2, .02), (0, 0, 1.15), 1.45); dog_do(pet, s, look=(.3, .5), wide=1.2, mouth=.4 + .6 * (osc(s, 3) > 0), ears=.4 * osc(s, 3), head=(0, -.35 * (u > .4), 0)); cowdo(s, p, (.12 * osc(s, 1.5), .1, .25), .9, 2.8, look=(.9, -.1), wide=1.3, jaw=.7, ears=(-.6, .3), head=(0, 0, .5), neck=(0, 0, .3)); B.put(heap_over(p, V["balloons"], 1.8))
         S.put(wind, streaks((6, 14, 6), s, 20, -30, 2.0, 6, 7)); return (4.0, 8.6, 7.0 + .5 * u), (7.35, 15.6, 6.2 + 1.3 * u), 25., -.10
 
     @S.view("bird")
     def _(s, u, d):  # it has landed on her nose
-        sky(); S.show(sky_clouds, (0, 6, -8 - 26 * u)); cowdo(s, (0, 0, 0), (0, .02, 0), .6, 2.2, look=(.0, .25), wide=1.25, small=.7, ears=(.8, 0), head=(0, .05, .05 * osc(s, 3))); hd = C1["head"]; bpy.context.view_layer.update(); at = hd.matrix_world @ V3(-.40, 0, .13); S.show(bird, at + V3(.0, -.02, .15), (0, 0, math.pi + .25), .80); flap(bird, s, 5, .55 * (1 - smooth(u, .2, .4)), fold=u > .35); B.put(heap_over((0, 0, 0), V["balloons"], 1.8))
-        S.put(wind, streaks((-1, 1, 1.5), s, 16, -26, 1.2, 3.2, 9)); return (-2.35, -1.75 + .2 * u, 1.75), (-1.38, 0, 1.66), 31., .06
+        sky(); S.show(sky_clouds, (0, 6, -8 - 26 * u)); cowdo(s, (0, 0, 0), (0, .02, 0), .6, 2.2, look=(.0, .25), wide=1.25, small=.7, ears=(.8, 0), head=(0, .05, .05 * osc(s, 3))); hd = C1["head"]; bpy.context.view_layer.update(); at = hd.matrix_world @ V3(-.40, 0, .13); S.show(bird, at + V3(.0, -.02, .15), (0, 0, 1.05 + .5 * osc(s, 1.2)), .85); flap(bird, s, 5, .55 * (1 - smooth(u, .2, .4)), fold=u > .35); B.put(heap_over((0, 0, 0), V["balloons"], 1.8))
+        S.put(wind, streaks((-1, 1, 1.5), s, 16, -26, 1.2, 3.2, 9)); return (-2.15 - .1 * u, -2.10 + .25 * u, 1.85), (-1.46, 0, 1.76), 30., .06
 
     @S.view("plane")
     def _(s, u, d):  # it cuts past the lens, the pilot turns his head
@@ -220,6 +225,11 @@ def scene_stairs():
 
     @S.view("leap")
     def _(s, u, d): return leap(s)
+
+    @S.view("reach")
+    def _(s, u, d):  # his face and his hands, coming at the lens, the beard and the whole Earth behind him
+        t = s + .9; leap(t); p = V3(0, .95 + .62 * t, .95 + .42 * t - .04 * t * t); pose(old, L=(.3 * osc(s, 3), 2.5 + .3 * osc(s, 2.3), 0), R=(.3 * osc(s, 3, .5), 2.5 - .3 * osc(s, 2.3), 0), legs=(1.0 + .4 * osc(s, 2), -.9 - .4 * osc(s, 2)), head=(-.05, 0, .10 * osc(s, 1.4))); face(old, look=(0, .2 - .5 * u), wide=1.38, small=.62, brow=1, mouth=(1.2, .9 + .3 * osc(s, 3)))
+        return p + V3(.85 - .35 * u, 2.1 - .45 * u, 1.35), p + V3(0, .1, .74), 34., .10 - .16 * u
 
     @S.view("jump")
     def _(s, u, d):  # three steps of run-up, then off the edge, into the first frame
@@ -363,6 +373,11 @@ def scene_jump():
 
     @S.view("air")
     def _(s, u, d): return air(s)
+
+    @S.view("dave")
+    def _(s, u, d):  # close on the one with the loose shoe, the planet under his feet
+        t = s + .8; air(t); p = V3(.34 + .03 * t, -5.9, 8.72 + .22 * t - .05 * t * t + .05 * osc(t, .6, .9)); face(dave, look=(.1, -.7 + 1.0 * u), wide=1.35, small=.7, brow=1, mouth=(1.2, .8 + .3 * osc(s, 3)))
+        return p + V3(.75 - .5 * u, -1.75 + .35 * u, 1.55), p + V3(0, 0, .66), 34., -.14 + .20 * u
 
     @S.view("again")
     def _(s, u, d):  # everybody ducks and goes up into the first frame

@@ -677,7 +677,7 @@
   "pass": 1,
   "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
  },
- "card_y": 1330,
+ "card_y": 1400,
  "bed": "focus",
  "speed": 0.94,
  "note_line": 3,
@@ -692,14 +692,25 @@
      0.4
     ],
     [
-     0.9,
+     0.6,
+     "slide_up",
+     0.16
+    ]
+   ]
+  },
+  {
+   "view": "dave",
+   "at": "us",
+   "sfx": [
+    [
+     0,
      "whoosh",
-     0.25
+     0.28
     ],
     [
-     1.8,
-     "riser",
-     0.2
+     0.4,
+     "cry",
+     0.12
     ]
    ]
   }

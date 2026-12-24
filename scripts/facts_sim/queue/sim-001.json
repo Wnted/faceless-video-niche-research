@@ -681,6 +681,46 @@
     "name": "twenty_kg",
     "expr": "twenty * lift",
     "unit": "kg lifted by 20,000 balloons, more than the fence"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
    }
   ],
   "says": [
@@ -765,7 +805,7 @@
   "pass": 1,
   "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
  },
- "card_y": 1330,
+ "card_y": 1400,
  "bed": "bounce",
  "speed": 1.03,
  "note_line": 1,
@@ -780,14 +820,25 @@
      0.34
     ],
     [
-     0.75,
+     0.6,
      "cowbell",
      0.16
+    ]
+   ]
+  },
+  {
+   "view": "panic",
+   "at": "would",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.28
     ],
     [
-     1.4,
-     "whoosh",
-     0.2
+     0.25,
+     "moo",
+     0.26
     ]
    ]
   }
