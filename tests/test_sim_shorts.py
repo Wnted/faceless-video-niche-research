@@ -19,12 +19,13 @@ def checked(s):
 def test_script_is_complete(sid):
     s = SCRIPTS[sid]
     assert s["id"] == sid and C.check(s, final=False) == []
-    assert C.check(checked(s)) == []
+    slow = [] if s.get("hook_shots") else ["no shot list: too slow for the pace rule, rebuild it first (docs/sim-shorts.md)"]
+    assert C.check(checked(s)) == slow and (not slow or not C.approved(s))   # an old slow one can never be posted
 
 
 def test_every_scene_has_code_and_a_script():
     src = (ROOT / "src/sim_scenes.py").read_text(encoding="utf-8")
-    body = src[src.index("\nSCENES ="):].split("\n\n")[0]
+    body = src[src.index("\nSCENES ="):].split("\n\n")[0] + (ROOT / "src/sim_fast_scenes.py").read_text(encoding="utf-8").split("\nSCENES =")[1]
     assert all(f'"{x}"' in body for x in C.SCENES)
     assert {s["scene"] for s in SCRIPTS.values()} == set(C.SCENES)
 
@@ -40,8 +41,8 @@ def _bad(change):
 
 def test_check_catches_wrong_numbers():
     assert "calculation gives" in _bad(lambda s: s["calc"]["inputs"][3].update(value="900"))          # another cow, same text
-    assert "does not say" in _bad(lambda s: s["lines"][2].update(text="At 80,000 balloons her feet leave the grass."))
-    assert "is not 56000" in _bad(lambda s: (s["lines"][2].update(text="At 80,000 balloons her feet leave the grass."), s["calc"]["says"][3].update(phrase="80,000 balloons")))
+    assert "does not say" in _bad(lambda s: s["lines"][6].update(text="So keep tying. At 80,000, her feet leave the grass."))
+    assert "is not 56000" in _bad(lambda s: (s["lines"][6].update(text="So keep tying. At 80,000, her feet leave the grass."), s["calc"]["says"][5].update(phrase="80,000")))
     assert "has no calculation" in _bad(lambda s: s["lines"][4].update(text="Down in the field, 7 more cows are already asking."))
     assert "was not opened" in _bad(lambda s: s["sources"][0].update(checked="search"))
     assert "dashes" in _bad(lambda s: s["lines"][4].update(text="Down in the field \u2014 the next cow is already asking."))
@@ -52,13 +53,13 @@ def test_claim_title_note_and_number_words_need_their_calculation():
     assert "line claim: 90 has no calculation" in _bad(lambda s: s.update(claim=s["claim"] + ", and it flies for 90 years"))
     assert "does not say" in _bad(lambda s: s.update(claim=s["claim"].replace("56,000", "66,000")))
     assert "line title: Five has no" in _bad(lambda s: s.update(title="How Many Balloons Would Lift Five Cows?")) and "line note: 9 has" in _bad(lambda s: s.update(note="9 BALLOONS SHOWN"))
-    assert "ninety has no calculation" in _bad(lambda s: s["lines"][4].update(text="Down in the field, ninety million cows are already asking."))
+    assert "ninety has no calculation" in _bad(lambda s: s["lines"][3].update(text="Goodbye, ninety million dogs."))
     for t, v in {"ninety million people": 9e7, "4.2 trillion years": 4.2e12, "one thousandth": .001, "two hundred five": 205, "ten minutes": 10, "a tenth": .1, "56,000 balloons": 56000, "the cow": None}.items(): assert C.number_in(t) == (v if v is None else pytest.approx(v)), t
 
 
 def test_an_edit_after_the_second_check_needs_a_new_check():
     ok = checked(COW); assert C.check(ok) == []
-    for change in (lambda s: s["sources"][0].update(url="https://example.org/other"), lambda s: s.update(claim=s["claim"].replace("party ", "")), lambda s: s["calc"]["inputs"][0].update(quote="other words"), lambda s: s["lines"][4].update(text="Down in the field, another cow is already asking.")):
+    for change in (lambda s: s["sources"][0].update(url="https://example.org/other"), lambda s: s.update(claim=s["claim"].replace("party ", "")), lambda s: s["calc"]["inputs"][0].update(quote="other words"), lambda s: s["lines"][3].update(text="So long, dog.")):
         s = copy.deepcopy(ok); change(s); assert any("after the second fact check" in x for x in C.check(s))
     s = copy.deepcopy(ok); del s["fact_check"]["key"]; assert any("after the second" in x for x in C.check(s))
 
@@ -91,7 +92,7 @@ def test_tiny_numbers_are_written_out():
 def ready(s, folder):
     """s with a finished video in folder that somebody looked at."""
     folder.mkdir(parents=True, exist_ok=True); f = folder / f"{s['id']}.mp4"; f.write_bytes(s["id"].encode())
-    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester",
+    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester", "pace": {"cuts_seen": 20},
                          "heard": {"how": "person", "by": "tester", "date": "2026-12-24", "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}}}
 
 
@@ -128,6 +129,7 @@ def test_only_the_video_somebody_looked_at_is_posted(tmp_path):
     assert C.ready_error(s) is None and C.pick([], on, q)
     for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"heard": ""}}, {"render": s["render"] | {"heard": "Jacob"}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"how": "speech-to-text", "by": ", no person listened"}}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"sha256": "0"}}}, {"card_y": 500}, {"render": s["render"] | {"sha256": "0"}}):
         p.write_text(json.dumps(s | bad)); assert C.ready_error(s | bad) and C.pick([], on, q) is None
+    bare = s | {"render": {k: v for k, v in s["render"].items() if k != "pace"}}; p.write_text(json.dumps(bare)); assert "pace" in C.ready_error(bare) and C.pick([], on, q) is None   # an animatic
     p.write_text(json.dumps(s)); (tmp_path / "ready/sim-001.mp4").write_bytes(b"other"); assert C.pick([], on, q) is None
 
 
@@ -155,9 +157,9 @@ def test_a_source_must_state_the_number_and_back_one():
 
 
 def test_labels_on_the_picture_say_only_what_the_voice_says():
-    tag = lambda t, at=(0, 1): _bad(lambda s: s["lines"][2].update(tags=[{"text": t, "at": list(at)}]))
+    tag = lambda t, at=(0, 1): _bad(lambda s: s["lines"][6].update(tags=[{"text": t, "at": list(at)}]))
     assert tag("56,000 BALLOONS") == "" and "not spoken there" in tag("57,000 BALLOONS") and "not spoken there" in tag("TEN COWS") and "a time inside" in tag("COW", (.5, 1.2))
-    a = copy.deepcopy(COW); a["lines"][2]["tags"] = [{"text": "COW", "at": [0, 1]}]; assert C.facts_key(a) != C.facts_key(COW) and C.render_key(a) != C.render_key(COW)
+    a = copy.deepcopy(COW); a["lines"][3]["tags"] = [{"text": "COW", "at": [0, 1]}]; assert C.facts_key(a) != C.facts_key(COW) and C.render_key(a) != C.render_key(COW)
 
 
 def test_a_waiting_counter_shows_no_zero():
@@ -219,7 +221,79 @@ def test_a_fault_while_picking_costs_no_slot(tmp_path, monkeypatch):
 
 def test_assumption_line_is_readable_on_a_phone():
     import sim_shorts
-    assert sim_shorts.NOTE_PX >= 50   # of 1080: 5% of the width
+    assert sim_shorts.NOTE_PX >= 50 and sim_shorts.NOTE_FAST_PX >= 65   # of 1080: 5 and 6% of the width
+
+
+# ---------------------------------------------------------------- pace: the owner found the first ones too slow
+FAST = sorted(k for k, s in SCRIPTS.items() if s.get("hook_shots"))
+def _shots(*lengths):
+    t, out = 0, []
+    for k, d in enumerate(lengths): out.append({"view": f"v{k}", "start": round(t, 3), "end": round(t + d, 3)}); t += d
+    return out, t
+
+
+def test_pace_rule_stops_slow_videos():
+    ok, t = _shots(*[2.0] * 12); beat = [2.0 * k for k in range(12)]; assert C.pace(ok, beat, t, 70) == [] and C.pace(ok, beat, t, 70, beat[1:]) == []
+    slow, t2 = _shots(*[2.0] * 10, 3.1, 1.0); assert "over 3" in " ".join(C.pace(slow, [k for k in range(24)], t2))
+    assert "11 needed" in " ".join(C.pace(*(lambda s: (s[0], beat, s[1]))(_shots(*[2.9] * 8)))) and "no shot list" in C.pace([], beat, 24)[0]
+    assert "under one per 3 s" in " ".join(C.pace(ok, beat[:7], t)) and "no sound from 0.0 to 4.0" in " ".join(C.pace(ok, beat[2:], t))
+    assert "no cut from 10.0 to 14.0" in " ".join(C.pace(ok, beat, t, 70, [x for x in beat[1:] if x != 12]))     # planned, but nobody can see it
+    assert "words a minute" in " ".join(C.pace(ok, beat, t, 90)) and "follows itself" in " ".join(C.pace([x | {"view": "a"} for x in ok], beat, t)) and "s long" in " ".join(C.pace(ok, beat, 31))
+
+
+@pytest.mark.parametrize("sid", FAST)
+def test_fast_scripts_keep_the_pace_and_know_their_pictures_and_sounds(sid):
+    import re, sim_shorts, sim_sounds
+    s = SCRIPTS[sid]; b = sim_shorts.rough_beats(s); shots = C.shots_of(s, b); fx = sorted(e[0] for x in shots for e in x["sfx"]); scenes = (ROOT / "src/sim_fast_scenes.py").read_text(encoding="utf-8")
+    assert not [e for e in C.pace(shots, fx, b[-1][1]) if "needed" in e or "sound" in e or "follows itself" in e]
+    body = scenes[scenes.index(f"def scene_{s['scene']}()"):].split("\ndef scene_")[0]; assert {x["view"] for x in shots} <= set(re.findall(r'@S\.view\("(\w+)"\)', body))
+    assert all(x["sfx"] and x["sfx"][0][0] - x["start"] < .2 for x in shots), "a cut without a sound"
+    assert {e[1] for x in shots for e in x["sfx"]} <= set(sim_sounds.SOUNDS) | set(__import__("sfx").SFX)
+    assert s["lines"][s["note_line"] - 1] and C.render_key(s) != C.render_key(s | {"note_line": 1 + s["note_line"] % len(s["lines"])})
+
+
+def test_a_step_that_stands_twice_is_an_error():
+    assert "twice" in _bad(lambda s: s["calc"]["steps"].append(dict(s["calc"]["steps"][-1])))
+
+
+def test_word_at_and_shots_follow_the_words():
+    assert C.word_at("One. Two three", "two") == pytest.approx(8 / 18) and C.word_at("x", .5) == .5
+    with pytest.raises(ValueError): C.word_at("One", "two")
+    assert "is not in the line" in _bad(lambda s: s["lines"][0]["shots"][1].update(at="nowhere")) and "has no shot" in _bad(lambda s: s["lines"][0].update(shots=[])) and "note_line" in _bad(lambda s: s.pop("note_line"))
+
+
+def test_words_are_timed_by_what_is_said(monkeypatch):
+    """"2,600" is short on paper and long in the voice; a word after a breath starts where the voice does; no caption runs over a full stop."""
+    import sim_shorts as M
+    w = C.word_times("Fill the living room: 2,600.", "Fill the living room. Twenty-six hundred."); assert len(w) == 5 and w[4][0] < .57 and w[4][1] == pytest.approx(1) and all(a[1] <= b[0] + 1e-9 for a, b in zip(w, w[1:]))
+    w = C.word_times("350 tonnes of TNT.", "Three hundred fifty tonnes of T N T."); assert .35 < w[1][0] < .55 and w[3][0] < .85
+    w = C.word_times("Then we land. 350 tonnes.", "Then we land. Three hundred fifty tonnes.", [[.28, .33], [.9, .95]]); assert w[2][1] == pytest.approx(.28) and w[3][0] == pytest.approx(.33)
+    for s in (SCRIPTS[k] for k in FAST):
+        b = M.rough_beats(s); caps = M.captions(s, b, M.words_of(s, b)); assert all(x[1] == pytest.approx(y[0]) for x, y in zip(caps, caps[1:])) and caps[-1][1] == b[-1][1]
+        assert [c[2][c[3]] for c in caps] == " ".join(l["text"] for l in s["lines"]).split() and not any(w[-1] in ".?!:" for c in caps for w in c[2][:-1])
+
+
+def test_the_cow_lifts_what_the_picture_shows():
+    v = C.values(COW); assert v["hundred_g"] >= v["bell_g"] and v["room_kg"] > v["dog_kg"] and v["twenty_kg"] > v["fence_and_farmer"]
+
+
+def test_long_pauses_are_cut_and_cuts_are_seen_in_the_pictures(tmp_path):
+    import numpy as np, sim_shorts as M
+    from PIL import Image
+    sr = M.R.SR; word = np.sin(np.arange(int(.4 * sr)) * .1).astype(np.float32) * .5; x = np.concatenate([np.zeros(sr // 2), word, np.zeros(sr // 2), word, np.zeros(sr // 2)]).astype(np.float32); y = M.squeeze(x)
+    assert max(d for _, d in M.silences(y)) <= C.PAUSE and .8 < len(y) / sr < 1.1
+    files = []
+    for k in range(30):
+        im = Image.new("RGB", (54, 96), (40, 90, 200) if k < 12 else (200, 80, 30)); im.paste((250, 250, 250), (k, 20, k + 12, 40)); files.append(tmp_path / f"{k:05d}.png"); im.save(files[-1])
+    assert M.find_cuts(files) == [.4]   # the moving block is no cut
+
+
+def test_finish_refuses_a_slow_video(tmp_path, monkeypatch):
+    import sim_shorts as M
+    from PIL import Image
+    s = SCRIPTS["sim-001"]; b = [[0, 1], [1, 2]]; (tmp_path / "frames").mkdir(); [Image.new("RGB", (54, 96)).save(tmp_path / f"frames/{k:05d}.jpg") for k in range(60)]
+    (tmp_path / "plan.json").write_text(json.dumps({"key": C.render_key(s), "total": 2.0, "beats": b, "shots": [{"view": "a", "start": 0, "end": 2.0}], "report": {"sounds": []}}))
+    with pytest.raises(ValueError, match="pace rule"): M.finish(s, tmp_path, tmp_path / "x.mp4")
 
 
 # ---------------------------------------------------------------- make_video

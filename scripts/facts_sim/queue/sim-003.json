@@ -7,103 +7,472 @@
  "hook": "What if all 8 billion of us jumped at once?",
  "hook_text": "WHAT IF WE ALL JUMPED AT ONCE?",
  "claim": "If all 8 billion people jumped one foot in the same spot, Earth would move about 14,000 times less than the width of an air molecule",
- "note": "EVERYONE COUNTED AS A 62 KG ADULT. NOT TO SCALE",
- "surprise": 4,
+ "note": "EVERYONE COUNTED AS A 62 KG ADULT",
+ "surprise": 8,
  "lines": [
   {
-   "text": "Everybody in one spot. One foot high. Three, two, one.",
+   "text": "First, squeeze everyone into Rhode Island.",
    "num": {
     "label": "PEOPLE",
-    "from": 0,
     "to": "people",
-    "sig": 2,
-    "at": [
-     0,
-     0.7
-    ],
-    "ease": "in"
-   }
-  },
-  {
-   "text": "That's 496 million tonnes of people pushing off one planet.",
-   "num": {
-    "label": "TONNES",
     "from": 0,
-    "to": "tonnes",
-    "sig": 3,
     "at": [
      0,
-     0.6
+     0.8
     ],
-    "ease": "out"
+    "ease": "in",
+    "sig": 2
    },
-   "sfx": [
-    [
-     0.0,
-     "whoosh"
-    ]
+   "shots": [
+    {
+     "view": "pour",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "slide_down",
+       0.25
+      ],
+      [
+       0.45,
+       "splash",
+       0.3
+      ],
+      [
+       0.9,
+       "splash",
+       0.3
+      ],
+      [
+       1.4,
+       "splash",
+       0.25
+      ]
+     ]
+    }
    ]
   },
   {
-   "text": "And Earth does move. 14,000 times less than the width of one air molecule.",
+   "text": "Three per square meter. And yes, we fit!",
+   "num": {
+    "hide": true
+   },
+   "shots": [
+    {
+     "view": "squash",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "squeak",
+       0.35
+      ],
+      [
+       0.6,
+       "squeak",
+       0.25
+      ]
+     ]
+    },
+    {
+     "view": "edge",
+     "at": "And yes",
+     "sfx": [
+      [
+       0,
+       "ding",
+       0.25
+      ],
+      [
+       0.3,
+       "yelp",
+       0.28
+      ],
+      [
+       0.66,
+       "splash",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That's 496 million tonnes.",
+   "say": "That's four hundred ninety-six million tonnes.",
+   "num": {
+    "label": "TONNES",
+    "to": "tonnes",
+    "from": 0,
+    "at": [
+     0,
+     0.45
+    ],
+    "ease": "out",
+    "sig": 3
+   },
+   "shots": [
+    {
+     "view": "scale",
+     "at": 0,
+     "sfx": [
+      [
+       0.12,
+       "boom",
+       0.35
+      ],
+      [
+       0.74,
+       "spring",
+       0.35
+      ]
+     ]
+    },
+    {
+     "view": "dial",
+     "at": "million",
+     "sfx": [
+      [
+       0,
+       "crack",
+       0.35
+      ],
+      [
+       0.3,
+       "boing",
+       0.3
+      ],
+      [
+       0.75,
+       "yelp",
+       0.2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Three. Two. Dave, your shoe!",
+   "num": {
+    "hide": true
+   },
+   "shots": [
+    {
+     "view": "squat",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "tick_hi",
+       0.4
+      ],
+      [
+       0.42,
+       "tick_hi",
+       0.4
+      ]
+     ]
+    },
+    {
+     "view": "lace",
+     "at": "Dave",
+     "sfx": [
+      [
+       0,
+       "tick_hi",
+       0.4
+      ],
+      [
+       0.25,
+       "gasp",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Jump! For half a second, nobody touches the ground.",
+   "shots": [
+    {
+     "view": "under",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "boing",
+       0.35
+      ],
+      [
+       0.05,
+       "crowd",
+       0.36
+      ]
+     ]
+    },
+    {
+     "view": "alone",
+     "at": "nobody",
+     "sfx": [
+      [
+       0,
+       "gust",
+       0.25
+      ],
+      [
+       0.5,
+       "bark",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Does Earth fly away?",
+   "shots": [
+    {
+     "view": "flyaway",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "rocket",
+       0.45
+      ],
+      [
+       0.5,
+       "gasp",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nope. Still here.",
+   "tags": [
+    {
+     "text": "NOPE",
+     "at": [
+      0.0,
+      0.9
+     ],
+     "stamp": true,
+     "y": 560
+    }
+   ],
+   "shots": [
+    {
+     "view": "nope",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "scratch",
+       0.42
+      ],
+      [
+       0.12,
+       "stamp",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "It moves 14,000 times less than one air molecule.",
+   "say": "It moves fourteen thousand times less than one air molecule.",
    "num": {
     "label": "METERS EARTH MOVES",
-    "from": 0,
     "to": "moved",
-    "fmt": "tiny",
+    "from": 0,
     "at": [
      0.05,
-     0.5
+     0.6
     ],
-    "ease": "out"
+    "ease": "out",
+    "fmt": "tiny"
    },
    "tags": [
     {
      "text": "ONE AIR MOLECULE",
      "at": [
       0,
-      0.36
+      0.42
+     ],
+     "y": 470
+    },
+    {
+     "text": "HOW FAR EARTH MOVES",
+     "at": [
+      0.45,
+      0.72
+     ],
+     "y": 470
+    }
+   ],
+   "shots": [
+    {
+     "view": "molecule",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "slide_down",
+       0.25
+      ],
+      [
+       0.7,
+       "whoosh",
+       0.25
+      ]
      ]
     },
     {
-     "text": "RED BAR: HOW FAR EARTH MOVES",
-     "at": [
-      0.74,
-      1
+     "view": "bar",
+     "at": "less",
+     "sfx": [
+      [
+       0,
+       "ding",
+       0.28
+      ],
+      [
+       0.5,
+       "gasp",
+       0.25
+      ]
+     ]
+    },
+    {
+     "view": "strain",
+     "at": "air",
+     "sfx": [
+      [
+       0,
+       "squeak",
+       0.25
+      ],
+      [
+       0.45,
+       "plop",
+       0.3
+      ]
      ]
     }
    ]
   },
   {
-   "text": "Then we land, and Earth moves right back. The total is zero.",
+   "text": "Then we land. 350 tonnes of TNT.",
+   "say": "Then we land. Three hundred fifty tonnes of T N T.",
    "num": {
-    "label": "METERS EARTH MOVES",
-    "from": "moved",
-    "to": 0,
-    "fmt": "tiny",
+    "label": "TONNES OF TNT",
+    "to": "tnt",
+    "from": 0,
     "at": [
-     0.15,
-     0.4
+     0.35,
+     0.75
     ],
-    "ease": "lin"
+    "ease": "out",
+    "sig": 2,
+    "wait": true
    },
-   "sfx": [
-    [
-     0.12,
-     "impact"
-    ]
+   "shots": [
+    {
+     "view": "fall",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "slide_down",
+       0.35
+      ]
+     ]
+    },
+    {
+     "view": "boom",
+     "at": "350 tonnes",
+     "sfx": [
+      [
+       0.08,
+       "boom",
+       0.6
+      ],
+      [
+       0.35,
+       "yelp",
+       0.32
+      ],
+      [
+       1.3,
+       "splash",
+       0.25
+      ]
+     ]
+    }
    ]
   },
   {
-   "text": "Except somebody always jumps late. So, everyone, again.",
+   "text": "And Earth moves right back.",
    "num": {
     "hide": true
    },
-   "sfx": [
-    [
-     0.42,
-     "pop2"
-    ]
+   "shots": [
+    {
+     "view": "back",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "spring",
+       0.3
+      ],
+      [
+       0.8,
+       "bark",
+       0.22
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But Dave jumped late. So, everyone, again!",
+   "shots": [
+    {
+     "view": "late",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "pop2",
+       0.35
+      ],
+      [
+       0.55,
+       "sad",
+       0.3
+      ]
+     ]
+    },
+    {
+     "view": "again",
+     "at": "So",
+     "sfx": [
+      [
+       0,
+       "gasp",
+       0.28
+      ],
+      [
+       0.45,
+       "crowd",
+       0.36
+      ]
+     ]
+    }
    ]
   }
  ],
@@ -151,6 +520,27 @@
     "unit": "m",
     "source": "assumption",
     "quote": "everyone rises one foot, our rule for the question"
+   },
+   {
+    "name": "rhode_island_land",
+    "value": "2678",
+    "unit": "square km",
+    "source": 5,
+    "quote": "Rhode Island covers an area of 1,034 square miles (2,678 km2)"
+   },
+   {
+    "name": "g0",
+    "value": "9.80665",
+    "unit": "m per second squared",
+    "source": 6,
+    "quote": "It is a constant defined by ISO standard 80000 as 9.80665 m/s2"
+   },
+   {
+    "name": "ton_tnt",
+    "value": "4.184",
+    "unit": "GJ per tonne of TNT",
+    "source": 7,
+    "quote": "A ton of TNT equivalent is a unit of energy defined by convention to be 4.184 gigajoules"
    }
   ],
   "steps": [
@@ -183,6 +573,26 @@
     "name": "foot",
     "expr": "height / 0.3048",
     "unit": "foot"
+   },
+   {
+    "name": "density",
+    "expr": "people / (rhode_island_land * 1000000)",
+    "unit": "people per square metre of land, the water of the state left out"
+   },
+   {
+    "name": "air_time",
+    "expr": "2 * sqrt(2 * height / g0)",
+    "unit": "s in the air"
+   },
+   {
+    "name": "joule",
+    "expr": "mass * g0 * height",
+    "unit": "J when everyone lands"
+   },
+   {
+    "name": "tnt",
+    "expr": "joule / (ton_tnt * 1000000000)",
+    "unit": "tonnes of TNT with the same energy"
    }
   ],
   "says": [
@@ -194,16 +604,34 @@
    },
    {
     "line": 2,
+    "phrase": "Three per square meter",
+    "value": "density",
+    "is": 3
+   },
+   {
+    "line": 3,
     "phrase": "496 million",
     "value": "tonnes",
     "is": 496000000.0
    },
    {
-    "line": 3,
+    "line": 5,
+    "phrase": "half a second",
+    "value": "air_time",
+    "is": 0.5
+   },
+   {
+    "line": 8,
     "phrase": "14,000",
     "value": "smaller",
     "is": 14000,
     "tol": 0.035
+   },
+   {
+    "line": 9,
+    "phrase": "350 tonnes",
+    "value": "tnt",
+    "is": 350
    },
    {
     "line": "title",
@@ -232,7 +660,7 @@
    }
   ],
   "not_numbers": [
-   "Three, two, one"
+   "Three. Two"
   ]
  },
  "sources": [
@@ -260,26 +688,96 @@
    "name": "U.S. Standard Atmosphere 1976, NOAA, NASA and US Air Force, pages 2 to 4",
    "url": "https://ntrs.nasa.gov/citations/19770009539",
    "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Rhode Island",
+   "url": "https://en.wikipedia.org/wiki/Rhode_Island",
+   "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Standard gravity",
+   "url": "https://en.wikipedia.org/wiki/Standard_gravity",
+   "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, TNT equivalent",
+   "url": "https://en.wikipedia.org/wiki/TNT_equivalent",
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
   "pass": 2,
-  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer); afterwards two labels were put on the picture and checked, text, sources and numbers are the same",
-  "key": "c333e7cbc24171ee"
+  "by": "review agent of sprint/sim-shorts-pace (sources and sums), last corrections and open sources checked by the fixer (Claude, not the writer)",
+  "key": "97c5ce081b564d6e"
  },
+ "card_y": 1400,
+ "note_y": 440,
+ "bed": "focus",
+ "speed": 0.94,
+ "note_line": 3,
+ "hook_shots": [
+  {
+   "view": "air",
+   "at": 0,
+   "sfx": [
+    [
+     0,
+     "crowd",
+     0.4
+    ],
+    [
+     0.6,
+     "slide_up",
+     0.16
+    ]
+   ]
+  },
+  {
+   "view": "dave",
+   "at": "us",
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.28
+    ],
+    [
+     0.4,
+     "cry",
+     0.12
+    ]
+   ]
+  }
+ ],
  "render": {
   "file": "sim-003.mp4",
-  "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
-  "key": "c455f9a7382cc817",
-  "seconds": 21.5,
-  "looked": "Claude (sprint/sim-shorts-go-live, after the review) looked at the frames of this file, 2026-12-24; the lead approved the look on an earlier render",
+  "sha256": "4b887e2d87a94de0ac7dee12bdd1d19ad9f5c0a498969c9eb78bb7d92128bfbd",
+  "key": "7a76325d1b31f28d",
+  "seconds": 27.1,
+  "looked": "Claude (fixer), three frames a second of the finished file, run 51598862016, 2026-12-24",
+  "pace": {
+   "shots": 21,
+   "cuts_seen": 21,
+   "longest_shot": 2.34,
+   "sounds": 46,
+   "words_a_minute": 188,
+   "longest_pause": 0.18,
+   "bed_db": -17.8
+  },
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
-   "misheard": []
+   "sha256": "4b887e2d87a94de0ac7dee12bdd1d19ad9f5c0a498969c9eb78bb7d92128bfbd",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 10.2,
+     "script": "your shoe!",
+     "heard": "you're sure."
+    }
+   ]
   }
  }
 }
