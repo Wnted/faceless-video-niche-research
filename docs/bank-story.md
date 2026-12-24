@@ -7,7 +7,7 @@ One finished 3D Short, 1080x1920, 70.6 s, for grown-ups. It has no slot, no queu
 `src/bank_people.py` poses the figures (own skinning), `bank_kit.py` materials, light, camera, `bank_props.py` things and rooms, `bank_shots.py` the 44 shots, `bank_voice.py` and `bank_align.py` the voice, `bank_finish.py` captions, sound, video. Licences: `assets/bank_story/LICENSE.md`.
 
 ## Render
-Change `scripts/bank/run.json` on the branch `sprint/bank-story` and push. Stages: `voice`; `look` (two frames of every shot); `full`. `frames_from: RUN` takes the frames of an earlier run, for a change of sound or captions. The results come as a private draft release; delete it after the review.
+Change `scripts/bank/run.json` on the branch `sprint/bank-story` and push. Never more than 16 `machines`: 20 blocks every other job in the repository. Stages: `voice`; `look` (two frames of every shot); `full`. `frames_from: RUN` takes the frames of an earlier run, for a change of sound or captions; with `only` (shot names) just those shots are drawn anew. The results come as a private draft release; delete it after the review.
 After a new voice: put words.json in scripts/bank/, voice.wav as `assets/bank_story/voice.flac`, then `python src/bank_shots.py --words scripts/bank/words.json --plan`.
 At home: `pip install bpy==5.3.1 numpy` (Python 3.13), `python src/bank_shots.py --words scripts/bank/words.json --look 2 --scale .25 --samples 6 --only hook,terms`.
 

@@ -72,6 +72,8 @@ class Person:
                     amt = c[k - 1] * (78 if k > 1 else (30 if j == 1 else 45)); axx = ax
                     if k == 1: axx = unit(palm0 * -.2 * sgn + ax * .9)
                     loc[IX[f"finger{k}-{j}.{sd}"]] = rot(axx, amt)
+            if a.get("thumb"):   # 0..1: the thumb closes over the palm, for a hand that holds something
+                t0 = unit(s.H[IX[f"finger1-2.{sd}"]] - s.H[IX[f"finger1-1.{sd}"]]); tg = unit(fd0 * .60 + palm0 * .62 + unit(across) * .10); ang = math.degrees(math.acos(np.clip(t0 @ tg, -1, 1))); loc[IX[f"finger1-1.{sd}"]] = rot(np.cross(t0, tg), ang * a["thumb"])
         for i in range(n): go(i)
         return R, P
 
@@ -92,3 +94,4 @@ class Person:
         s.R, s.P = R, P; return out
 
     def bone(s, name): i = IX[name]; return s.P[i], s.R[i]
+    def tip(s, name): i = IX[name]; return s.P[i] + s.R[i] @ (s.T[i] - s.H[i])

@@ -154,6 +154,6 @@ def table(x, y, w=1.7, d=.75): m = wood("#43230f", .33); box(w, d, .05, m, (x, y
 
 def snow(n, lo, hi, seed=1, r=.012):
     """Falling flakes as one mesh. update(t)."""
-    q = np.random.default_rng(seed); p = q.uniform(lo, hi, (n, 3)); s = q.uniform(.5, 1.2, n); oct_ = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float) * r; tri = [(0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5)]; o = mesh("snow", np.zeros((n * 6, 3)), [tuple(i * 6 + a for a in f) for i in range(n) for f in tri], mat("#dfe8f5", .7, emit=.25)); lo, hi = np.array(lo, float), np.array(hi, float)
+    q = np.random.default_rng(seed); p = q.uniform(lo, hi, (n, 3)); s = q.uniform(.5, 1.2, n); nu, nv = 10, 6; oct_ = np.array([(math.sin(PI * j / nv) * math.cos(2 * PI * i / nu), math.sin(PI * j / nv) * math.sin(2 * PI * i / nu), math.cos(PI * j / nv)) for j in range(nv + 1) for i in range(nu)]) * r; tri = [(j * nu + i, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu, j * nu + (i + 1) % nu) for j in range(nv) for i in range(nu)]; K = len(oct_); o = mesh("snow", np.zeros((n * K, 3)), [tuple(i * K + a for a in f) for i in range(n) for f in tri], mat("#dfe8f5", .7, emit=.25)); lo, hi = np.array(lo, float), np.array(hi, float)
     def up(t): x = p.copy(); x[:, 2] = lo[2] + (p[:, 2] - lo[2] - t * .8 * s) % (hi[2] - lo[2]); x[:, 0] += .08 * np.sin(t * 1.3 * s + p[:, 1] * 9); o.data.vertices.foreach_set("co", (x[:, None] + oct_[None] * s[:, None, None]).astype(np.float32).ravel()); o.data.update()
     return up

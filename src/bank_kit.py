@@ -124,12 +124,12 @@ def text(s, size, m, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, f="Inter-Bold.ot
 def sheet(w, h, m, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, curl=0.0, n=14, uv=True):
     """A sheet of paper in the plane x, y, with a soft curl."""
     v = [((i / n - .5) * w, (j / n - .5) * h, curl * ((i / n - .5) ** 2 * 1.2 + (j / n) ** 3 * .6 + .15 * math.sin(i * .9) * (j / n)) * w) for j in range(n + 1) for i in range(n + 1)]; f = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)]
-    o = mesh("sheet", v, f, m, uv=[[(a % (n + 1) / n, a // (n + 1) / n) for a in q] for q in f], parent=parent); o.location, o.rotation_euler = loc, rot; s = o.modifiers.new("s", "SOLIDIFY"); s.thickness = .0004; return o
+    o = mesh("sheet", v, f, m, uv=[[(a % (n + 1) / n, a // (n + 1) / n) for a in q] for q in f], parent=parent); o.location, o.rotation_euler = loc, rot; return o
 
 
 # ------------------------------------------------------------ people
 HAIR = {"man": "#2a1a10", "clerk": "#5b4334", "lawyer": "#6d6660", "junior": "#7a4a22", "judge": "#a9a6a2"}
-LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0)}, "lawyer": {"male_elegantsuit01": dict(tint="#a9b4d0", val=1.6)}, "junior": {"male_elegantsuit01": dict(tint="#c8c4bc", val=2.2)}, "judge": {"male_elegantsuit01": dict(val=.6)}}
+LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0), "shoes04": dict(val=.12)}, "lawyer": {"male_elegantsuit01": dict(tint="#a9b4d0", val=1.6)}, "junior": {"male_elegantsuit01": dict(tint="#c8c4bc", val=2.2)}, "judge": {"male_elegantsuit01": dict(val=.6)}}
 
 class Figure:
     """A person in the scene. pose(...) writes the points of this frame."""
