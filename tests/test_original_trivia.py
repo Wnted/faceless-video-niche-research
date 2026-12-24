@@ -12,11 +12,12 @@ ITEM = {"id": "space-01", "theme": "Space", "q": "Which planet spins on its side
 
 
 def fake_set(slug="space"):
-    out = []
+    out = []; key = slug if len(slug) < 6 or not slug.startswith("bible") else slug[5:]  # three letters that differ per set
+    easy, medium, _ = C.PLANS.get(slug, C.PLAN).values()
     for i in range(1, 51):
-        t = lambda k: "".join(chr(97 + (ord(c) * 7 + i * k) % 26) for c in slug[:3]) + "abcdefghij"[i % 10] * 2 + "klmno"[i // 10 % 5 if i < 50 else 0] + ("z" if i == 50 else "")
+        t = lambda k: "".join(chr(97 + (ord(c) * 7 + i * k) % 26) for c in key[:3]) + "abcdefghij"[i % 10] * 2 + "klmno"[i // 10 % 5 if i < 50 else 0] + ("z" if i == 50 else "")
         out.append({**ITEM, "id": f"{slug}-{i:02d}", "theme": C.THEMES[slug], "q": f"Where would {t(3)}q meet {t(5)}w beside {t(9)}v?",
-                    "options": [f"Ans{slug}{i}", "Bravo", "Charlie", "Delta"], "answer": f"Ans{slug}{i}", "difficulty": 1 if i <= 18 else 2 if i <= 38 else 3})
+                    "options": [f"Ans{slug}{i}", "Bravo", "Charlie", "Delta"], "answer": f"Ans{slug}{i}", "difficulty": 1 if i <= easy else 2 if i <= easy + medium else 3})
     return out
 
 
