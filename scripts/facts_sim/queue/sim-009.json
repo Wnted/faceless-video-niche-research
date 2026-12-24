@@ -222,15 +222,15 @@
  },
  "render": {
   "file": "sim-009.mp4",
-  "sha256": "d4db3edc6c1d327a9644bbfc1e76c360d33038d3bb5da6ca1c83532f18f1ece1",
+  "sha256": "65ba8227054c60427e714c2c8e0e9abd5b38b6b3b697c3c23721c2f54a2d8994",
   "key": "24478709dfc37f68",
   "seconds": 22.3,
-  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "d4db3edc6c1d327a9644bbfc1e76c360d33038d3bb5da6ca1c83532f18f1ece1",
+   "sha256": "65ba8227054c60427e714c2c8e0e9abd5b38b6b3b697c3c23721c2f54a2d8994",
    "misheard": []
   }
  }

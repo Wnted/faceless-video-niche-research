@@ -234,29 +234,16 @@
  },
  "render": {
   "file": "sim-008.mp4",
-  "sha256": "c26d18f674c159be4b782b082730960a61acfd08a9c37613c1bb39fdac040f03",
-  "key": "54b1077bffe957b8",
-  "seconds": 22.4,
-  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "sha256": "41449231b6df104e10a90b504457c06461d8edf2c1661a8f90a6ebaa73996032",
+  "key": "7638d646949f96bf",
+  "seconds": 22.6,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "c26d18f674c159be4b782b082730960a61acfd08a9c37613c1bb39fdac040f03",
-   "misheard": [
-    {
-     "model": "faster-whisper small.en",
-     "second": 9.7,
-     "script": "You'd",
-     "heard": "You"
-    },
-    {
-     "model": "faster-whisper medium.en",
-     "second": 9.8,
-     "script": "You'd",
-     "heard": "You"
-    }
-   ]
+   "sha256": "41449231b6df104e10a90b504457c06461d8edf2c1661a8f90a6ebaa73996032",
+   "misheard": []
   }
  }
 }

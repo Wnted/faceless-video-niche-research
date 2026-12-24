@@ -60,7 +60,7 @@ Honest verdict on the frames: a clean, consistent toy look, simple cartoon 3D, n
 ## The next six (sim-007 to 012), waiting
 How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written 2026-12-24, sim-012 rendered in run 51522867161, sim-007 to 011 again after the review in run 51538679578. They stand at `pass: 1`, so nothing can post them. The videos are only in the draft releases `sim-shorts-51522867161` (use only its sim-012) and `sim-shorts-51538679578` (sim-007 to 011): keep both until the later check, then put the approved files in ready/ and set `max` as written below.
 
-Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" (small.en only), sim-008 "You'd pop out" as "You pop out" (both models; say "You would" if it is rendered again), sim-011 "tonnes. 3,400" as "tons, 3 ,400" (both, only the way it is written). sim-011 uses 0.3 g of water per cubic meter, the same number as facts script 156.
+Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" (both models, so listen to that word or change it before it is approved), sim-011 "tonnes. 3,400" as "tons, 3 ,400" (both, only the way it is written). sim-011 uses 0.3 g of water per cubic meter, the same number as facts script 156.
 
 ## The switch
 `"on"` in data/sim_shorts.json. `gap` = other Shorts between two simulated ones, `max` = size of the test. A script is posted only when all of this holds, and it is checked again right before each post:

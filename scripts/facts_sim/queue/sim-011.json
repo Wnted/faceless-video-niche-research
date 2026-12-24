@@ -242,15 +242,15 @@
  },
  "render": {
   "file": "sim-011.mp4",
-  "sha256": "8b4bb69a4469efed9f4f87d9298c19efc76dec0ba660ff7a5205e3cb13e95fa5",
-  "key": "f3d34a00f9d2b54a",
-  "seconds": 25.3,
-  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "sha256": "954909d065054e89a15fd7159e774f281cdfdf8ee0ba59057137ce5736d3f5d3",
+  "key": "dbddd53d8de8a10b",
+  "seconds": 25.4,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "8b4bb69a4469efed9f4f87d9298c19efc76dec0ba660ff7a5205e3cb13e95fa5",
+   "sha256": "954909d065054e89a15fd7159e774f281cdfdf8ee0ba59057137ce5736d3f5d3",
    "misheard": [
     {
      "model": "faster-whisper small.en",

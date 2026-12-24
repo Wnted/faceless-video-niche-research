@@ -245,19 +245,25 @@
  },
  "render": {
   "file": "sim-007.mp4",
-  "sha256": "0865836edb3080a8c3a2138d3a9dabf53cb8dedb11a63f38b4c5a2876c6b88de",
-  "key": "ae66bc86157b15f9",
-  "seconds": 20.5,
-  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "sha256": "8d2afa6ced0ff42bcb9b7a1a31d0f435475b61efe16f10a8907533f4c7cd4357",
+  "key": "d3afd5fbd0ce9dea",
+  "seconds": 20.7,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "0865836edb3080a8c3a2138d3a9dabf53cb8dedb11a63f38b4c5a2876c6b88de",
+   "sha256": "8d2afa6ced0ff42bcb9b7a1a31d0f435475b61efe16f10a8907533f4c7cd4357",
    "misheard": [
     {
      "model": "faster-whisper small.en",
-     "second": 11.6,
+     "second": 11.8,
+     "script": "seesaw",
+     "heard": "seashore"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 11.9,
      "script": "seesaw",
      "heard": "seashore"
     }
