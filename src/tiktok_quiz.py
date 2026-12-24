@@ -142,7 +142,7 @@ def flag_pool():
     for kind in ("mirror", "vflip", "swap", "lookalike", "turn", "shade"):
         for c in F.NAMES:
             r = None if (c, kind) in NOT_ME else O.find(kind, [c], set(), rng)
-            if r: out.append({**r, "vis": 18.0} if c == "kr" and kind != "swap" else r)  # scores 40 to 42, but the eye needs long to see it
+            if r: out.append({**r, "vis": 18.0} if c == "kr" and kind in ("vflip", "turn") else r)  # scores 40 to 42, but the eye needs long to see it
     return sorted(out, key=lambda r: -r["vis"])
 
 
@@ -215,7 +215,7 @@ def background(level, T): a, b = _solid(level); return Image.composite(b, a, _ra
 def word_img(ans, shown, done, hot=()):
     """The answer as letter tiles; `shown` letters are open, `hot` ones just opened."""
     def make():
-        ls = lines_of(ans); n = max(map(len, ls)); tw = min(118, (SAFE["right"] - 60) // n); th = int(tw * 1.22); gap = 8
+        ls = lines_of(ans); n = max(map(len, ls)); tw = min(118 if len(ls) == 1 else 92, (SAFE["right"] - 60) // n); th = int(tw * 1.22); gap = 8
         im = Image.new("RGBA", (tw * n + 8, (th + 12) * len(ls) + 10), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = R.font("Black", int(tw * 0.86)); k = 0
         for j, l in enumerate(ls):
             x0 = (im.width - tw * len(l)) / 2
@@ -315,7 +315,7 @@ def sprites(q, L, lv, lt, think):
         im = txt(q["why"].upper() if done else q["head"].upper(), 108 if done else 92, YEL if done else (255, 255, 255), lines=1)
         out.append(A.Sprite(im, CX, y0, 1 + 0.2 * math.exp(-rev * 8) if done else pop)); low = y0 + im.height / 2 + 75
     if lv == 0: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1290, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
-    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2), CX, max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
+    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2 if low < 1250 else 1), CX, max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
     elif done and q.get("note"): out.append(A.Sprite(txt(q["note"].upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))
     else: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
     if done:

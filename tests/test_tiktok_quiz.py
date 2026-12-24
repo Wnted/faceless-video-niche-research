@@ -46,7 +46,7 @@ class TikTokQuiz(unittest.TestCase):
 
     def test_one_odd_flag(self):
         for seed in range(5):
-            rs = TQ.flag_rounds(random.Random(seed)); self.assertGreater(rs[1]["vis"], rs[-1]["vis"] + 10); self.assertFalse(any(r["tiles"][0] == "kr" for r in rs[:5] if "swapped" not in r["why"])); self.assertEqual(len({r["tiles"][0] for r in rs}), TQ.N)
+            rs = TQ.flag_rounds(random.Random(seed)); self.assertGreater(rs[1]["vis"], rs[-1]["vis"] + 10); self.assertFalse(any(r["tiles"][0] == "kr" for r in rs[:5] if r["why"] in ("Upside down!", "Turned around!"))); self.assertEqual(len({r["tiles"][0] for r in rs}), TQ.N)
             for r in rs:
                 self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
                 self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
@@ -74,6 +74,13 @@ class TikTokQuiz(unittest.TestCase):
                         if y0 >= TQ.SAFE["right_from"]: self.assertLessEqual(x1, TQ.SAFE["right"] + 35, (f, lv, lt))
             a, b = (np.asarray(TQ.frame(rs, Ls, k).resize((108, 192)), np.int16) for k in (0, 671))
             mid = (slice(20, 150), slice(10, 98)); self.assertLess(np.abs(a[mid] - b[mid]).mean(), 30, f)  # the last frame is mostly the first one again
+
+    def test_every_answer_fits(self):
+        for cat, em, ans, d in TQ.emoji_pool():
+            q = dict(kind="emoji", emoji=em, cat=cat, answer=ans, hints=[])
+            for lv in (4, 6):
+                for s in TQ.sprites(q, {"pics": []}, lv, TQ.THINK[lv] + 0.75, TQ.THINK[lv]):
+                    if max(s.img.size) > 40: self.assertLessEqual(s.cy + s.dy + s.img.height * s.scale / 2, TQ.SAFE["bottom"], (ans, lv))
 
     def test_something_moves_all_the_time(self):
         for f, rs in self.all_rounds().items():
