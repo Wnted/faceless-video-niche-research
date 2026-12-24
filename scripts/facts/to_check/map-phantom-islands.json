@@ -12,7 +12,7 @@
  "claim": "Sandy Island in the South Pacific stood on maps for more than a century, and scientists found no island there in 2012",
  "lines": [
   {
-   "text": "Sandy Island was drawn here, in the South Pacific. A whaling ship, the Velocity, reported it in 1876.",
+   "text": "Sandy Island was drawn here, in the South Pacific. In the late 1800s, a whaling ship, the Velocity, reported it.",
    "visual": "map of the pacific ocean",
    "clips": [
     "map:phantom-sandy",
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "text": "So one ship's report lasted 136 years. And it is not dead yet: the free map data behind this video still had it. We deleted it.",
+   "text": "So Sandy Island lasted on maps for more than a century. And it is not dead yet: the free map data behind this video still had it. We deleted it.",
    "visual": "map of the pacific ocean",
    "clips": [
     "map:phantom-years",
@@ -129,7 +129,7 @@
     }
    ],
    "label": {
-    "text": "1876",
+    "text": "LATE 1800s",
     "sub": "reported by a whaling ship"
    },
    "note": "DRAWN LARGER THAN ON THE MAPS"
@@ -338,15 +338,14 @@
     }
    ],
    "label": {
-    "num": 136,
-    "unit": "YEARS",
-    "sub": "from the report to the check"
+    "text": "100+ YEARS",
+    "sub": "on maps of the Pacific"
    }
   }
  },
  "insight": {
   "line": 6,
-  "math": "2012 - 1876 (the report of the whaling ship Velocity) = 136 years. Our own check: Natural Earth 5.1.2, the public domain data these maps are drawn from, has a 6-point shape at 19.2 S, 159.95 E, listed under New Caledonia; assets/geo/build.py leaves it out"
+  "math": "2012 - 1900 (the end of the late 1800s) = 112 years, more than a century (History.com says the same). Our own check: Natural Earth 5.1.2, the public domain data these maps are drawn from, has a 6-point shape at 19.2 S, 159.95 E, listed under New Caledonia; assets/geo/build.py leaves it out"
  },
  "sources": [
   {
@@ -354,20 +353,11 @@
    "url": "https://www.history.com/articles/phantom-islands-mythical-places",
    "lines": [
     0,
+    1,
     2,
     3,
     4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Wikipedia, Sandy Island, New Caledonia (Velocity 1876, Cook's own 'Sandy I.' four degrees further east, Google Maps until 26 November 2012)",
-   "url": "https://en.wikipedia.org/wiki/Sandy_Island,_New_Caledonia",
-   "lines": [
-    0,
-    1,
-    2,
+    5,
     6
    ],
    "checked": "opened"
@@ -377,11 +367,10 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "Cook's 'Sandy I.' of 1774 was a real reef off New Caledonia, about four degrees further east (Wikipedia), so the script credits the Velocity. France took the island off its own sea charts in 1974; maps elsewhere kept it. Whether Bermeja vanished or never existed is still open (History.com), so the script only says that ships looked in vain. Hy-Brasil: 14th to 19th century is History.com.",
+  "note": "One source for all lines (History.com). It mentions Cook's log of the 1770s only as a supposed discovery. Cross-read in Wikipedia (not a listed source): Cook's 'Sandy I.' was a real reef off New Caledonia about four degrees further east, the Velocity's report dates from 1876, and France took the island off its sea charts in 1974. Whether Bermeja vanished or never existed is still open (History.com), so the script only says that ships looked in vain. The second check should look for another reputable page about Sandy Island.",
   "changed": [
-   "Sandy Island no longer credited to Captain Cook; the Velocity's report of 1876 instead",
-   "'more than 230 years' -> 136 years, label and math too",
-   "second source for Sandy Island added",
+   "Sandy Island no longer credited to Captain Cook; the Velocity's report of the late 1800s instead",
+   "'more than 230 years' -> 'more than a century', label and math too",
    "Bermeja: the 2009 search comes first, so the picture and the voice agree"
   ]
  }
