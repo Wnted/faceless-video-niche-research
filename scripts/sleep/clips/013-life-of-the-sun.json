@@ -392,7 +392,7 @@
    "nasa:iss071e414023",
    "nasa:s77e5073",
    "pb:122355",
-   "pb:128321"
+   "pb:364926"
   ],
   "X-ray Sun NASA NuSTAR": [
    "nasa:PIA18906",
@@ -471,7 +471,7 @@
    "nasa:GSFC_20171208_Archive_e000923",
    "pb:107240",
    "pb:122355",
-   "pb:128321"
+   "pb:364926"
   ],
   "Dessau Germany pharmacist notebooks": [
    "pb:107189",
@@ -776,8 +776,7 @@
    "pb:215948",
    "pb:67589",
    "pb:44699",
-   "pb:61277",
-   "pb:29316"
+   "pb:61277"
   ],
   "Aging Sun NASA SDO": [
    "nasa:GSFC_20171208_Archive_e001058",
@@ -790,7 +789,6 @@
    "nasa:PIA22350",
    "pb:44699",
    "pb:61277",
-   "pb:29316",
    "nasa:GSFC_20171208_Archive_e001245"
   ],
   "Arcturus over the hedge": [
@@ -829,7 +827,7 @@
   ],
   "Red giant pulling NASA concept": [
    "nasa:PIA22352",
-   "nasa:PIA21207",
+   "nasa:PIA22123",
    "pb:191253"
   ],
   "Tides and coast from orbit": [
@@ -885,13 +883,12 @@
   "Red giant at its largest NASA concept": [
    "nasa:PIA22352",
    "nasa:PIA22350",
-   "nasa:PIA21783",
+   "nasa:PIA22661",
    "pb:191253"
   ],
   "Helium fire inside NASA": [
    "pb:44699",
    "pb:61277",
-   "pb:29316",
    "nasa:GSFC_20171208_Archive_e001137",
    "nasa:GSFC_20171208_Archive_e001132"
   ],
@@ -1008,7 +1005,6 @@
   "Warm stone from the hearth": [
    "pb:44699",
    "pb:61277",
-   "pb:29316",
    "nasa:PIA22084",
    "pb:129726",
    "pb:236711",
@@ -1099,7 +1095,7 @@
   ],
   "Morning at the window": [
    "pb:122355",
-   "pb:128321",
+   "pb:364926",
    "nasa:iss072e340644",
    "pb:260397",
    "pb:28975"
@@ -1220,7 +1216,7 @@
   ],
   "That warmth is not for you": [
    "pb:122355",
-   "pb:128321"
+   "pb:364926"
   ]
  },
  "clips": {
@@ -3116,13 +3112,6 @@
    "page": "https://pixabay.com/videos/id-122355/",
    "title": "curtain, sheer-curtain, breeze, wind, window, sunlight, daylight, interior, room, fabric, translucent, billowi"
   },
-  "pb:128321": {
-   "url": "https://cdn.pixabay.com/video/2022/08/18/128321-741195841_medium.mp4",
-   "sec": 11,
-   "by": "Leolo212",
-   "page": "https://pixabay.com/videos/id-128321/",
-   "title": "curtain, sheer-curtain, window, sunlight, breeze, movement, shadow, interior, home, patio-door, chair, housepl"
-  },
   "nasa:PIA18906": {
    "url": "https://images-assets.nasa.gov/image/PIA18906/PIA18906~large.jpg",
    "sec": 0,
@@ -4532,13 +4521,6 @@
    "by": "knownsensefilms",
    "page": "https://pixabay.com/videos/id-61277/",
    "title": "fire, bonfire, campfire, burn, flames, night, firewood"
-  },
-  "pb:29316": {
-   "url": "https://cdn.pixabay.com/video/2019/11/21/29316-374747498_medium.mp4",
-   "sec": 60,
-   "by": "hu_lexxi",
-   "page": "https://pixabay.com/videos/id-29316/",
-   "title": "fire, fireplace, warmth, burning, hot, flame, wood, cozy, firewood, glow, orange, energy, winter, flaming, emb"
   },
   "nasa:PIA22104": {
    "url": "https://images-assets.nasa.gov/image/PIA22104/PIA22104~large.jpg",
