@@ -314,10 +314,8 @@ class Scene:
             p = flag_card(x, 372, 270) if r["kind"] == "flag" else QF.emoji_img(x.replace("\ufe0f", ""), 290)
             if p is None: raise RuntimeError(f"no colour emoji for {x!r}: install fonts-noto-color-emoji")
             c.alpha_composite(p, ((c.width - p.width) // 2, 16 + 40 + (300 - p.height) // 2)); cy = 16 + 420
-            if hit: d.ellipse((c.width / 2 - 46, cy - 46, c.width / 2 + 46, cy + 46), fill=GREEN); tick(d, c.width // 2, cy, 24, (255, 255, 255), 12)
-            if r["kind"] == "flag" and end:
-                if hit: d.rectangle((24, cy - 60, c.width - 24, cy + 60), fill=(255, 255, 255))
-                text_box(c, (40, cy - 60, c.width - 40, cy + 60), flags()[x]["name"], "Black", 52, INK, 2, 28)
+            if hit: d.rounded_rectangle((36, cy - 62, c.width - 36, cy + 62), 28, fill=GREEN); text_box(c, (50, cy - 60, c.width - 50, cy + 60), r["answer"], "Black", 52, (255, 255, 255), 2, 28)
+            elif r["kind"] == "flag" and end: text_box(c, (40, cy - 60, c.width - 40, cy + 60), flags()[x]["name"], "Black", 52, INK, 2, 28)
             elif not end:
                 d.ellipse((c.width / 2 - 46, cy - 46, c.width / 2 + 46, cy + 46), fill=GOLD); d.text((c.width / 2, cy + 1), "ABCD"[k], font=font("Black", 54), fill=INK, anchor="mm")
             out.append(self.sp(c, 60 + 213 + k * 458, 330 + 250, "opt", i, k, end))
