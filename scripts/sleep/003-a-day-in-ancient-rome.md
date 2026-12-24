@@ -246,7 +246,7 @@ So the city lies down. The shutters are pulled to, and thin stripes of light fal
 Upstairs, our lamp is standing in a patch of sun. It could not be less needed.
 
 ## A Sound Like Distant Waves
-visuals: roman city noon 13-1, roman colosseum 13-2, roman pb144680 13-3, roman colosseum 13-4, roman awning 13-5, roman colosseum 13-6, roman colosseum 13-7, roman awning 13-8, roman awning 13-9, roman pb143178 13-10, roman circus 13-11, roman circus 13-12, roman circus 13-13, roman colosseum 13-14, roman pb344672 13-15
+visuals: roman city noon 13-1, roman colosseum 13-2, roman pb144680 13-3, roman colosseum 13-4, roman awning 13-5, roman colosseum 13-6, roman colosseum 13-7, roman awning 13-8, roman awning 13-9, roman awning 13-10, roman circus 13-11, roman circus 13-12, roman circus 13-13, roman colosseum 13-14, roman pb344672 13-15
 
 On most days the afternoon would simply go on from there. On some days, though, there is a sound. It comes over the roofs and swells and sinks again, and if you had grown up by the sea you might think it was the sea.
 

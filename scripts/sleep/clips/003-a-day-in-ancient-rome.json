@@ -204,7 +204,7 @@
   ],
   "roman vesuvius 4-4": [
    "art:vesuvius.15-15-70",
-   "pb:338736"
+   "art:vesuvius.0-30-60"
   ],
   "roman donkey mill 4-5": [
    "art:donkey_mill.15-30-60",
@@ -349,7 +349,7 @@
   ],
   "roman rostra 6-6": [
    "art:rostra.0-40-55",
-   "pb:172459"
+   "art:rostra.10-10-60"
   ],
   "roman arch titus 6-7": [
    "art:arch_titus.25-40-60",
@@ -600,11 +600,11 @@
   ],
   "roman aqueduct section 10-6": [
    "art:aqueduct_section.35-35-55",
-   "pb:281604"
+   "art:aqueduct_land.35-20-60"
   ],
   "roman aqueduct land 10-7": [
    "art:aqueduct_land",
-   "pb:256388"
+   "art:aqueduct_land.50-5-50"
   ],
   "roman water shares 10-8": [
    "art:water_shares",
@@ -624,7 +624,7 @@
   ],
   "roman writing table 10-12": [
    "art:writing_table.10-35-50",
-   "pb:256389"
+   "art:writing_table.35-10-55"
   ],
   "roman pb8026 10-13": [
    "pb:8026",
@@ -809,8 +809,8 @@
   "roman awning 13-9": [
    "art:awning.40-0-55"
   ],
-  "roman pb143178 13-10": [
-   "pb:143178",
+  "roman awning 13-10": [
+   "art:awning.25-35-60",
    "art:city_noon.20-25-45"
   ],
   "roman circus 13-11": [
@@ -2457,11 +2457,20 @@
     ]
    }
   },
-  "pb:338736": {
-   "url": "https://cdn.pixabay.com/video/2026/03/07/338736_medium.mp4",
-   "sec": 19,
-   "by": "spasspasov",
-   "page": "https://pixabay.com/videos/id-338736/"
+  "art:vesuvius.0-30-60": {
+   "file": "assets/rome/vesuvius.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesuvius",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
   },
   "art:donkey_mill.15-30-60": {
    "file": "assets/rome/donkey_mill.webp",
@@ -3354,11 +3363,20 @@
     ]
    }
   },
-  "pb:172459": {
-   "url": "https://cdn.pixabay.com/video/2023/07/20/172459-847505228_medium.mp4",
-   "sec": 28,
-   "by": "Engin_Akyurt",
-   "page": "https://pixabay.com/videos/id-172459/"
+  "art:rostra.10-10-60": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
   },
   "art:arch_titus.25-40-60": {
    "file": "assets/rome/arch_titus.webp",
@@ -4842,11 +4860,20 @@
     ]
    }
   },
-  "pb:281604": {
-   "url": "https://cdn.pixabay.com/video/2025/05/25/281604_medium.mp4",
-   "sec": 16,
-   "by": "xat-ch",
-   "page": "https://pixabay.com/videos/id-281604/"
+  "art:aqueduct_land.35-20-60": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ]
+   }
   },
   "art:aqueduct_land": {
    "file": "assets/rome/aqueduct_land.webp",
@@ -4857,11 +4884,20 @@
     "fit": "cover"
    }
   },
-  "pb:256388": {
-   "url": "https://cdn.pixabay.com/video/2025/02/04/256388_medium.mp4",
-   "sec": 27,
-   "by": "AudiovisuaisEU",
-   "page": "https://pixabay.com/videos/id-256388/"
+  "art:aqueduct_land.50-5-50": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.05,
+     1.0,
+     0.55
+    ]
+   }
   },
   "art:water_shares": {
    "file": "assets/rome/water_shares.webp",
@@ -4980,11 +5016,20 @@
     ]
    }
   },
-  "pb:256389": {
-   "url": "https://cdn.pixabay.com/video/2025/02/04/256389_medium.mp4",
-   "sec": 32,
-   "by": "AudiovisuaisEU",
-   "page": "https://pixabay.com/videos/id-256389/"
+  "art:writing_table.35-10-55": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.1,
+     0.9,
+     0.65
+    ]
+   }
   },
   "pb:8026": {
    "url": "https://cdn.pixabay.com/video/2017/03/01/8026-206210294_medium.mp4",
@@ -6045,11 +6090,20 @@
     ]
    }
   },
-  "pb:143178": {
-   "url": "https://cdn.pixabay.com/video/2022/12/16/143178-781991206_medium.mp4",
-   "sec": 16,
-   "by": "AttilaPergel",
-   "page": "https://pixabay.com/videos/id-143178/"
+  "art:awning.25-35-60": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.35,
+     0.85,
+     0.95
+    ]
+   }
   },
   "art:city_noon.20-25-45": {
    "file": "assets/rome/city_noon.webp",
