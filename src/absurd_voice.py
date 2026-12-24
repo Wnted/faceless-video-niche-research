@@ -16,6 +16,7 @@ import numpy as np
 
 SR = 24000
 ROOT = Path(__file__).resolve().parent.parent
+ANCHOR = "You will never believe what just happened to me today!"
 NUM = (("4 50", "four fifty"), ("450", "four fifty"), ("2 99", "two ninety nine"), ("299", "two ninety nine"), ("4 60", "four sixty"), ("460", "four sixty"), ("ok", "okay"), ("gimme", "give me"))
 
 
@@ -139,6 +140,8 @@ def speak(r, out, takes):
     for i, l in enumerate(r["lines"]):
         if not l["text"] or i % r.get("of", 1) != r.get("shard", 0): continue
         who = r["cast"][l["who"]]; rows = []
+        if r.get("of", 1) > 1 and r["engine"] == "qwen-design" and l["who"] not in ref:   # a described voice differs a little every time: every machine compares with the same first sentence
+            x, sr = eng(who.get("anchor", ANCHOR), who, {"text": ANCHOR}, 1); ref[l["who"]] = ear.print_of(trim(resample(np.asarray(x, np.float32).ravel(), sr)))
         for k in range(l.get("takes", takes)):
             try: x, sr = eng(l.get("say") or l["text"], who, l, 100 * i + 7 * k + r.get("seed", 1))
             except Exception as e: print(f"line {i} take {k} failed: {repr(e)[:200]}"); continue
