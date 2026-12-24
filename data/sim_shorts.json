@@ -1,5 +1,5 @@
 {
- "on": true,
+ "on": false,
  "gap": 4,
  "max": 6,
  "rule": "docs/sim-shorts.md"
