@@ -1,0 +1,306 @@
+{
+ "id": "map-greenland-africa",
+ "topic": "maps and places",
+ "title": "Is Greenland Really as Big as Africa?",
+ "hook": "Your wall map is lying about Greenland.",
+ "hook_text": "GREENLAND IS NOT THIS BIG",
+ "pattern": "map_story",
+ "hook_visual": "old world map",
+ "hook_clips": [
+  "map:greenland-hook"
+ ],
+ "claim": "Africa is about 14 times as large as Greenland, although many wall maps draw them about the same size",
+ "lines": [
+  {
+   "text": "On this map, Greenland looks just about as big as the whole of Africa.",
+   "visual": "old world map",
+   "clips": [
+    "map:greenland-wall",
+    "map:greenland-wall@2",
+    "map:greenland-wall@3"
+   ]
+  },
+  {
+   "text": "Now slide it over at the same scale. It shrinks, and Africa is about fourteen times larger. And this is still the largest island in the world.",
+   "visual": "old world map",
+   "clips": [
+    "map:greenland-slide",
+    "map:greenland-slide@2",
+    "map:greenland-slide@3"
+   ]
+  },
+  {
+   "text": "It is the map's fault. The farther a country is from the equator, the bigger it is drawn. This far north, areas come out about ten times too large.",
+   "visual": "old world map",
+   "clips": [
+    "map:greenland-why",
+    "map:greenland-why@2",
+    "map:greenland-why@3"
+   ]
+  },
+  {
+   "text": "Slide it over Australia instead. Even Australia turns out to be more than three times as big.",
+   "visual": "old world map",
+   "clips": [
+    "map:greenland-australia",
+    "map:greenland-australia@2",
+    "map:greenland-australia@3"
+   ]
+  },
+  {
+   "text": "So why draw it like this? For sailors. On this map, a straight line is a steady compass course.",
+   "visual": "old world map",
+   "clips": [
+    "map:greenland-ships",
+    "map:greenland-ships@2",
+    "map:greenland-ships@3"
+   ]
+  }
+ ],
+ "maps": {
+  "greenland-hook": {
+   "scene": "borders",
+   "proj": "flat",
+   "at": [
+    42,
+    0
+   ],
+   "km": 18500,
+   "items": [
+    {
+     "t": "area",
+     "id": "GRL",
+     "color": "yellow",
+     "when": 0.02
+    },
+    {
+     "t": "area",
+     "id": "AFRICA",
+     "color": "orange",
+     "when": 0.3
+    }
+   ],
+   "note": "AS A WALL MAP SHOWS IT",
+   "plain": true
+  },
+  "greenland-wall": {
+   "scene": "borders",
+   "proj": "flat",
+   "at": [
+    42,
+    0
+   ],
+   "km": 19500,
+   "glow": {
+    "GRL": "yellow"
+   },
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      73,
+      -41
+     ],
+     "name": "GREENLAND",
+     "size": 38
+    },
+    {
+     "t": "text",
+     "at": [
+      22,
+      14
+     ],
+     "name": "AFRICA",
+     "size": 38
+    }
+   ],
+   "note": "AS A WALL MAP SHOWS IT"
+  },
+  "greenland-slide": {
+   "scene": "size",
+   "move": "GRL",
+   "over": "AFRICA",
+   "at": [
+    12,
+    17
+   ],
+   "to": [
+    6,
+    21
+   ],
+   "km": 9800,
+   "start": {
+    "at": [
+     42,
+     0
+    ],
+    "km": 19500
+   },
+   "label": {
+    "text": "14x",
+    "sub": "Africa against Greenland"
+   }
+  },
+  "greenland-why": {
+   "scene": "borders",
+   "proj": "flat",
+   "at": [
+    73.4,
+    -25
+   ],
+   "km": 22000,
+   "glow": {
+    "GRL": "yellow"
+   },
+   "items": [
+    {
+     "t": "line",
+     "pts": [
+      [
+       0,
+       -120
+      ],
+      [
+       0,
+       -60
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       60
+      ],
+      [
+       0,
+       100
+      ]
+     ],
+     "color": "cyan",
+     "name": "EQUATOR",
+     "name_at": 0.35,
+     "side": "b"
+    },
+    {
+     "t": "text",
+     "at": [
+      73,
+      -41
+     ],
+     "name": "TOO BIG",
+     "when": 0.35,
+     "size": 46
+    }
+   ],
+   "label": {
+    "num": 10,
+    "unit": "x",
+    "sub": "area drawn at 72 degrees north"
+   }
+  },
+  "greenland-australia": {
+   "scene": "size",
+   "move": "GRL",
+   "over": [
+    "AUS"
+   ],
+   "at": [
+    -21,
+    134
+   ],
+   "to": [
+    -24.5,
+    133.5
+   ],
+   "km": 5600,
+   "start": {
+    "at": [
+     25,
+     45
+    ],
+    "km": 27000
+   },
+   "label": {
+    "text": "3.5x",
+    "sub": "Australia against Greenland"
+   }
+  },
+  "greenland-ships": {
+   "scene": "route",
+   "proj": "flat",
+   "at": [
+    25,
+    -40
+   ],
+   "km": 13500,
+   "paths": [
+    {
+     "from": [
+      50,
+      -5
+     ],
+     "to": [
+      10,
+      -62
+     ],
+     "how": "straight",
+     "color": "yellow",
+     "name": "ONE COMPASS COURSE",
+     "side": "b"
+    }
+   ],
+   "label": {
+    "text": "FOR SAILORS"
+   }
+  }
+ },
+ "insight": {
+  "line": 2,
+  "also": [
+   3,
+   4
+  ],
+  "math": "Africa 30.34 million square km / Greenland 2.17 million square km = 14.0. Areas of our own drawn shapes: 29.99 / 2.155 = 13.9. Australia 7.7 / 2.17 = 3.5. Mercator draws areas at 72 degrees north 1 / cos(72) squared = 10.5 times too large"
+ },
+ "sources": [
+  {
+   "name": "ESA, Earth from Space: Greenland's east coast (more than 2 million square km, the world's largest island)",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Earth_from_Space_Greenland_s_east_coast",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Laws of Population Growth (arXiv 0808.2202): Africa, 30.34 million square km",
+   "url": "https://arxiv.org/pdf/0808.2202",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Geometry in the Courtroom (arXiv 1709.05662): what the Mercator map does to areas and why ships use it",
+   "url": "https://arxiv.org/pdf/1709.05662",
+   "lines": [
+    1,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "Greenland's 2.17 million square km is the World Factbook figure (2,166,086) as listed by Wikipedia; ESA only says more than 2 million.",
+  "changed": [
+   "hook picture: the wall map with its oversized Greenland, no longer a globe that shows the true size"
+  ]
+ }
+}

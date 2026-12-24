@@ -505,5 +505,28 @@
    "first_clip": null
   },
   "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25"
+ },
+ {
+  "id": "sS20OLvo9Fg",
+  "published": "2026-12-24T02:56:26.977957+00:00",
+  "arms": {
+   "hook": "Spot the odd flag out!",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "flags spot the|L1",
+   "hook_layout": "Spot the odd flag out!|challenge",
+   "caption_look": "flags",
+   "voice": "af_bella",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "title": "Spot the odd flag out! \ud83d\udea9"
  }
 ]

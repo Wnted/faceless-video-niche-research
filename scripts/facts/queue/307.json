@@ -56,9 +56,10 @@
    "text": "So Earth is now one of Saturn's moons, under a planet that looks 35 times wider than our old Moon.",
    "visual": "saturn from space",
    "clips": [
+    "card:307-width",
+    "card:307-width@2",
     "pb:129938",
-    "pb:145231",
-    "pb:339357"
+    "pb:145231"
    ]
   }
  ],
@@ -145,5 +146,28 @@
    "line 3: 'The ground moves too. Jupiter's pull lifts the solid surface of its moon Io by up to 330 feet, and that keeps Io's volcanoes hot.' -> 'The ground moves too. The pull of Jupiter makes the solid surface of its moon Io bulge by up to 330 feet, and that keeps Io's volcanoes hot.'"
   ]
  },
- "order": 272.5
+ "order": 272.5,
+ "cards": {
+  "307-width": {
+   "card": "size",
+   "shape": "disc",
+   "items": [
+    {
+     "name": "Saturn",
+     "num": 35,
+     "look": "saturn"
+    },
+    {
+     "name": "Old Moon",
+     "num": 1,
+     "look": "moon"
+    }
+   ],
+   "label": {
+    "text": "35x WIDER",
+    "sub": "Saturn in your sky"
+   },
+   "fill": true
+  }
+ }
 }

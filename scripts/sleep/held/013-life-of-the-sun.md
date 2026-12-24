@@ -3,7 +3,7 @@ title: The Life of the Sun, From First Light to Last | {length} Space Documentar
 alt_title: From Cold Cloud to White Dwarf, One Star's Whole Life | {length} Space Documentary for Sleep
 thumb_text: IT WILL FADE
 thumb_subject: sun
-order: 13
+order: 90
 intro: This is the biography of a single star, told from its cradle to its last ember, and the star is the one that warmed your windowsill this morning. It is a long life and a mostly quiet one. We will start before it had a name, in the cold, and we will stay until the light has gone out. Then I will say good night.
 intro_visual: Sun at sunrise from International Space Station
 tags: the Sun, life of the Sun, space documentary, sleep documentary, space for sleep, red giant, white dwarf, solar system, astronomy, calm narration

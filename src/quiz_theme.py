@@ -24,17 +24,18 @@ LIMIT = 840         # 14 min: past it the easy questions lose their why, then qu
 MIN_Q = 45
 # How a theme is written: adj in titles and speech ("Animal Quiz", "50 animal questions"), thumb = the words on the thumbnail,
 # about = "questions about ...", low = adj inside a sentence when it is not simply lower case. ORDER is the publishing order (the theme with a full set left that comes first).
-INFO = {"Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about="animals"),
-        "Space": dict(slug="space", adj="Space", thumb="Space Quiz", about="space"),
-        "The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),
-        "The Human Body": dict(slug="body", adj="Human Body", thumb="Human Body Quiz", about="the human body"),
-        "Food and Drink": dict(slug="food", adj="Food and Drink", thumb="Food Quiz", about="food and drink"),
+# Order = publishing order, by measured demand: docs/longform-demand-2026-12-24.md
+INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),
+        "Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about="animals"),
         "World Geography": dict(slug="geography", adj="World Geography", thumb="World Quiz", about="world geography"),
-        "Movies and TV": dict(slug="screen", adj="Movie and TV", thumb="Movie & TV Quiz", about="movies and TV", low="movie and TV"),
-        "History's Strange Moments": dict(slug="history", adj="Strange History", thumb="Strange History Quiz", about="strange history"),
-        "Music": dict(slug="music", adj="Music", thumb="Music Quiz", about="music"),
-        "Everyday Inventions": dict(slug="inventions", adj="Invention", thumb="Invention Quiz", about="everyday inventions"),
+        "The Human Body": dict(slug="body", adj="Human Body", thumb="Human Body Quiz", about="the human body"),
+        "Space": dict(slug="space", adj="Space", thumb="Space Quiz", about="space"),
+        "Food and Drink": dict(slug="food", adj="Food and Drink", thumb="Food Quiz", about="food and drink"),
         "Sports": dict(slug="sports", adj="Sports", thumb="Sports Quiz", about="sports"),
+        "Movies and TV": dict(slug="screen", adj="Movie and TV", thumb="Movie & TV Quiz", about="movies and TV", low="movie and TV"),
+        "Music": dict(slug="music", adj="Music", thumb="Music Quiz", about="music"),
+        "History's Strange Moments": dict(slug="history", adj="Strange History", thumb="Strange History Quiz", about="strange history"),
+        "Everyday Inventions": dict(slug="inventions", adj="Invention", thumb="Invention Quiz", about="everyday inventions"),
         "Inventions and Everyday Things": dict(slug="everyday", adj="Everyday Things", thumb="Everyday Things Quiz", about="everyday things", low="everyday trivia")}
 ORDER = list(INFO)
 CURVE = [(7, 3, 0), (5, 5, 0), (4, 5, 1), (2, 4, 4), (0, 3, 7)]  # easy, medium, hard per round of 10 = the bank's 18 / 20 / 12
