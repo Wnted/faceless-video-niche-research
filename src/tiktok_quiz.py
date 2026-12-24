@@ -68,8 +68,9 @@ def lines_of(ans):
 def emoji_pool():
     lvl = lambda a: "hard" if a in B.EMOJI_HARD else "easy" if a in B.EMOJI_EASY else "medium"
     pool = [(c, e, a, lvl(a)) for c, e, a in B.EMOJI] + [x[:4] for x in QF.pack_puzzles()]
+    # out: the tower emoji is Tokyo Tower (the bank uses it for France)
     pool = [x[:3] + ("medium",) if x[2] in LITERAL else x for x in pool]
-    return [x for x in pool if lines_of(x[2]) and len(x[2]) >= 4 and 2 <= len(x[1]) <= 4 and QF.emoji_ok(x[1])]
+    return [x for x in pool if lines_of(x[2]) and len(x[2]) >= 4 and "🗼" not in x[1] and 2 <= len(x[1]) <= 4 and QF.emoji_ok(x[1])]
 
 
 # "Hard" in the bank, but the two emojis simply spell the answer (angel + fish): middle levels here
@@ -141,7 +142,7 @@ def flag_pool():
     for kind in ("mirror", "vflip", "swap", "lookalike", "turn", "shade"):
         for c in F.NAMES:
             r = None if (c, kind) in NOT_ME else O.find(kind, [c], set(), rng)
-            if r: out.append(r)
+            if r: out.append({**r, "vis": 18.0} if c == "kr" and kind != "swap" else r)  # scores 40 to 42, but the eye needs long to see it
     return sorted(out, key=lambda r: -r["vis"])
 
 
@@ -304,6 +305,7 @@ def sprites(q, L, lv, lt, think):
             d.rounded_rectangle((0, 0, 869, 33), 17, fill=(0, 0, 0, 140)); d.rounded_rectangle((5, 5, max(29, w - 6), 28), 12, fill=col); return im
         if w > 28: out.append(A.Sprite(R.cached(("ttclock", w, col), bar), CX, 925))
     pop = A.lerp(0.75, 1, A.ease_out_back(A.prog(lt, 0, 0.2), 2)); y0 = 1050
+    if done: out += R.confetti(rev, CX, 1000, seed=lv * 13, n=26 if lv < N - 1 else 60)  # behind the words
     if q["kind"] == "emoji":
         b = lt / BEAT; shown = {k for at, k in q["hints"] if b >= at}; hot = {k for at, k in q["hints"] if at <= b < at + 0.8 and at}
         im = word_img(q["answer"], () if done else shown, done, () if done else hot)
@@ -317,7 +319,6 @@ def sprites(q, L, lv, lt, think):
     elif done and q.get("note"): out.append(A.Sprite(txt(q["note"].upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))
     else: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
     if done:
-        out += R.confetti(rev, CX, 1000, seed=lv * 13, n=26 if lv < N - 1 else 60)
         k = 9 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]
     return out
 

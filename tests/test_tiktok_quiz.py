@@ -46,7 +46,7 @@ class TikTokQuiz(unittest.TestCase):
 
     def test_one_odd_flag(self):
         for seed in range(5):
-            rs = TQ.flag_rounds(random.Random(seed)); self.assertGreater(rs[0]["vis"], rs[-1]["vis"] + 10); self.assertEqual(len({r["tiles"][0] for r in rs}), TQ.N)
+            rs = TQ.flag_rounds(random.Random(seed)); self.assertGreater(rs[1]["vis"], rs[-1]["vis"] + 10); self.assertFalse(any(r["tiles"][0] == "kr" for r in rs[:5] if "swapped" not in r["why"])); self.assertEqual(len({r["tiles"][0] for r in rs}), TQ.N)
             for r in rs:
                 self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
                 self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
