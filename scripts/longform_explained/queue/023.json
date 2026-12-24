@@ -627,7 +627,8 @@
      "visual2": "space suit",
      "clips": [
       "pb:137085",
-      "pb:169017"
+      "pb:169017",
+      "pb:62777"
      ],
      "hook_clips": [
       "pb:170275"
@@ -756,6 +757,7 @@
      "visual2": "milky way",
      "clips": [
       "pb:234080",
+      "pb:37809",
       "pb:114820"
      ]
     }
@@ -803,7 +805,8 @@
      "visual2": "astronaut floating free",
      "clips": [
       "pb:5598",
-      "pb:126662"
+      "pb:126662",
+      "pb:73425"
      ]
     },
     {
