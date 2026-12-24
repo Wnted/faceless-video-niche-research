@@ -9,7 +9,7 @@
  "claim": "Window glass is made by floating molten glass on molten tin",
  "lines": [
   {
-   "text": "Really flat glass used to be ground and polished by the sheet. That wasted about 20 percent of the glass.",
+   "text": "Flat glass used to be ground and polished by the sheet, and about a fifth of it ended up as waste.",
    "visual": "glass polishing factory",
    "label": "20% WASTED"
   },
@@ -19,7 +19,7 @@
    "label": "MOLTEN TIN"
   },
   {
-   "text": "Tin is almost three times heavier than glass, so the glass floats like a ship, about two thirds of it above the metal.",
+   "text": "Tin is almost three times heavier, so the glass floats like a ship, about two thirds of it above the metal.",
    "visual": "ship floating on calm water",
    "label": "GLASS FLOATS"
   },
@@ -28,17 +28,12 @@
    "visual": "glass production line"
   },
   {
-   "text": "But simple was not easy. By Pilkington's own count, it took seven years and four million pounds to make any glass they could sell.",
+   "text": "It took them seven years and four million pounds to make any glass they could sell.",
    "visual": "glass factory worker",
    "label": "7 YEARS"
   },
   {
-   "text": "And seven million pounds before it could replace the old way.",
-   "visual": "british pound notes",
-   "label": "7 MILLION POUNDS"
-  },
-  {
-   "text": "It paid off. A 2021 study says nothing better for making flat glass has been found since.",
+   "text": "And a 2021 study says nothing better for making flat glass has been found since.",
    "visual": "glass skyscraper windows"
   }
  ],
@@ -60,8 +55,7 @@
     1,
     2,
     5,
-    6,
-    7
+    6
    ],
    "checked": "opened"
   },
@@ -106,6 +100,13 @@
    "ground plate glass, 'old pubs' and 'nearly every window' dropped, not confirmed",
    "7 million pounds added",
    "'seven million pounds' cut: a reviewer read 28 million on Pilkington's own page, so the amount is not settled"
-  ]
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "seven lines cut to six, second cost figure dropped, shorter sentences; no new fact"
+   ]
+  }
  }
 }

@@ -9,28 +9,24 @@
  "claim": "Taipei 101 hangs a 660 tonne steel ball near its top to stop swaying",
  "lines": [
   {
-   "text": "Taipei 101 is a tower in Taiwan. It has 101 floors and stands 508 meters tall.",
+   "text": "Taipei 101 in Taiwan is 1,667 feet tall, and strong wind makes a tower that tall sway.",
    "visual": "Taipei 101 tower",
-   "label": "508 M"
+   "label": "1,667 FEET"
   },
   {
-   "text": "Strong wind can make a tower that tall swing back and forth for minutes.",
-   "visual": "typhoon wind trees"
-  },
-  {
-   "text": "One fix is to make the whole building stiffer. The engineers did something stranger, and hung a giant pendulum near the top. When the tower moves, the ball swings and calms it down.",
+   "text": "Its engineers could have made it stiffer. Instead, they hung a giant pendulum near the top.",
    "visual": "pendulum swinging",
-   "label": "660 TONNES"
+   "label": "A GIANT PENDULUM"
   },
   {
-   "text": "Eight hydraulic dampers hold the ball and soak up the energy of the swing.",
+   "text": "When the tower moves, the ball swings too, and calms it down. Eight giant dampers soak up the energy.",
    "visual": "hydraulic piston",
    "label": "8 DAMPERS"
   },
   {
-   "text": "The ball is 5.5 meters wide. When the tower opened, it was the biggest pendulum damper ever built.",
+   "text": "The ball is 18 feet wide. When the tower opened, no building had a bigger one.",
    "visual": "Taipei 101 damper ball",
-   "label": "5.5 M WIDE"
+   "label": "18 FEET WIDE"
   },
   {
    "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
@@ -39,8 +35,8 @@
   }
  ],
  "insight": {
-  "line": 6,
-  "math": "4/3 x pi x 2.75^3 m = 87.1 m3. 87.1 x 7,850 kg = 684 tonnes, against the 660 listed."
+  "line": 5,
+  "math": "4/3 x pi x 2.75^3 m = 87.1 m3. 87.1 x 7,850 kg = 684 tonnes, against the 660 listed. 508 m x 3.281 = 1,667 ft, 5.5 m = 18.0 ft."
  },
  "question": {
   "text": "Which would you build?",
@@ -56,7 +52,7 @@
     1,
     2,
     3,
-    5
+    4
    ],
    "checked": "opened"
   },
@@ -65,8 +61,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351443/",
    "lines": [
     0,
-    4,
-    5
+    3,
+    4
    ],
    "checked": "opened"
   }
@@ -82,6 +78,14 @@
   ],
   "changed_pass_1": [
    "'swung a full meter in 2015', cost claims and mascots dropped, not confirmed"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "six lines cut to five, metres to feet, sentence about the stiffer building shortened; no new fact"
+   ]
+  }
+ },
+ "order": 206.3
 }
