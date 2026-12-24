@@ -19,7 +19,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q requests
       - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
-        run: python src/scroller.py --explain
+        run: python tools/tmp_record.py --explain
       - name: Save the lists
         run: |
           git config user.name "claude-scroller"; git config user.email "claude-scroller@users.noreply.github.com"
