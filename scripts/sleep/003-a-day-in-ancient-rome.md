@@ -250,7 +250,7 @@ It is a crowd. Those were the days of the games. In the time of Augustus there w
 
 If it comes from down in the valley between the hills, it is the big amphitheater. It was begun by the emperor Vespasian and finished under his son Titus in the year eighty, in the place where the emperor Nero had once had an artificial lake. It had room for an estimated fifty to eighty thousand spectators. The people of the time never said Colosseum. As far as we can tell, they simply called it the amphitheater. The other name came later, probably from a giant bronze statue, a colossus, that used to stand next to it.
 
-From the outside it is three levels of arches, with a tall upper story above them, all in pale stone. Getting in was better organised than you might expect. People were given numbered pieces of pottery as tickets, and the number told them where to go. In the heat of the day a vast awning could be stretched over the seats, and it was worked by sailors from the Roman fleet. They must have been the best looked after sailors in the empire, with nothing to do but pull a rope and keep the sun off.
+From the outside it is three levels of arches, with a tall upper story above them, all in pale stone. Getting in was better organized than you might expect. People were given numbered pieces of pottery as tickets, and the number told them where to go. In the heat of the day a vast awning could be stretched over the seats, and it was worked by sailors from the Roman fleet. They must have been the best looked after sailors in the empire, with nothing to do but pull a rope and keep the sun off.
 
 What happened down on the sand was often cruel, and we do not need to go and see it. The wall is thick, and we are a long way off.
 
