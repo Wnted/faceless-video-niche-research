@@ -40,6 +40,8 @@ SOURCE TABLE  scripts/sleep/sources/<nnn-slug>.tsv, tab separated, first line = 
     url           the exact page
     evidence      what the source says, in its own figures and units
     access        opened (page itself read) | excerpt (only a search excerpt was read) | unverified
+CAPTIONS  scripts/sleep/sources/<nnn-slug>.captions.json, NASA's own record of every pinned NASA picture (images-api.nasa.gov):
+    {"PIA00001": {"title", "caption", "creator", "photographer"}}. lint_rights reads who made each picture from it.
 CHECK LOG  scripts/sleep/sources/<nnn-slug>.checks.tsv, written only by the second checker, one line per check, newest last
     claim_id, checker, result (confirmed | fixed | removed | unresolved), quote (as it stands now), before (old wording
     if fixed), note (what the source said). If a quote changes later, its check no longer counts.
@@ -240,6 +242,61 @@ def lint_pins(ep, sleep_dir, err):
     return f"pictures {done:.0%} pinned" + (", held back from upload" if ep["path"].parent.name == "held" else "")
 
 
+# "Image by the rover's own camera" names no owner: a machine or an unnamed crew, right after the "by"
+MACHINE = re.compile(r"^(?:(?:an?|the|NASA'?s?|right-eye,?|[A-Z][\w-]+'?s?|space\w*|\d+)[ ,]+){0,6}(?:\([^)]*\) ?)?(?:\w+[ -]){0,3}(?:camera|imager|spacecraft|orbiter|lander|rover|helicopter|observatory|instrument|MastCam|MVIC|crew ?members?|crew|astronauts)\b")
+MADE_BY = re.compile(r"citizen scien\w+ ([^\n]{0,80})|\b(?:created|processed|processing|enhanced|compiled|painted|drawn) by\b:? ([^\n]{0,80})|\bartists?: ?([^\n]{0,60})", re.I)
+
+
+def owner_in(cap):
+    """The first name in NASA's record of a picture (caption, creator, photographer) that may be somebody else's, or None.
+    The rules are those of src/nasa_media.py. A web link and what follows it is no credit."""
+    sys.path.insert(0, str(ROOT / "src"))
+    import nasa_media as N
+    text, names = cap.get("caption", ""), [cap.get("creator") or "", cap.get("photographer") or ""]
+    for t in [text, *names]:
+        m = N.THIRD.search(t)
+        if m: return m[0].strip()
+    named = [m[1] for m in N.NAMED.finditer(text)] + [next(g for g in m.groups() if g is not None) for m in MADE_BY.finditer(text)]
+    for c in named + names:
+        c = re.split(r"\|| {2}|https?:|\. (?=[A-Z][a-z]+ )|\.$", c.strip())[0].strip()
+        if not c or MACHINE.match(c): continue
+        m = N.OTHERS.search(c)
+        if m: return m[0]
+        who = N.stranger(c.replace("Univ. of", "University of"))
+        if who: return who
+    return None
+
+
+def lint_rights(ep, sleep_dir, err):
+    """Every NASA picture that is pinned needs NASA's own caption in sources/<id>.captions.json, and a caption that names an outsider
+    needs "rights_ok_because" on its clip: who that is and why we may show it. A Creative Commons or copyright notice is never excused."""
+    p, q = sleep_dir / "clips" / f"{ep['id']}.json", sleep_dir / "sources" / f"{ep['id']}.captions.json"
+    clips = {k[5:]: v for k, v in (json.loads(p.read_text(encoding="utf-8")).get("clips", {}) if p.exists() else {}).items() if k.startswith("nasa:")}
+    if not clips or ep["path"].parent.name == "held": return
+    caps = json.loads(q.read_text(encoding="utf-8")) if q.exists() else {}
+    sys.path.insert(0, str(ROOT / "src"))
+    import nasa_media as N
+    for i, m in clips.items():
+        if i not in caps: err(f"picture {i}: NASA's caption is not in {q.name}"); continue
+        third = N.THIRD.search(" ".join(str(x) for x in caps[i].values()))
+        who = third[0].strip() if third else owner_in(caps[i])
+        if who and (third or len(str(m.get("rights_ok_because", "")).split()) < 4): err(f"picture {i}: NASA's caption names {who[:50]!r}: take another picture" + ("" if third else ", or say in rights_ok_because why we may show it"))
+
+
+def lint_lines(ep, sleep_dir, err):
+    """"lines" in the pin file: each key must be the start of exactly one spoken line, else the wrong picture comes back in silence."""
+    p = sleep_dir / "clips" / f"{ep['id']}.json"
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if not d.get("lines"): return
+    sys.path.insert(0, str(ROOT / "src"))
+    import longform_sleep as L
+    said = [l["text"] for c in L.load_episode(ep["path"])["chapters"] for l in c["lines"]]
+    for k, ids in d["lines"].items():
+        n = sum(t.startswith(k) for t in said)
+        if n != 1: err(f"lines: {n} spoken lines start with {k!r}, need exactly 1")
+        if not ids or any(i not in d["clips"] for i in ids): err(f"lines: {k!r} has a clip that is not in clips")
+
+
 def lint_opened(ep, rows, err):
     """The other half of the upload gate. No flag switches it off: outside held/ every sourced claim needs a page that was opened."""
     if ep["path"].parent.name == "held": return
@@ -434,7 +491,7 @@ def main(argv=None, root=ROOT):
             bad += bool(gaps) and a.missing
             continue
         info = [lint_script(ep, err, warn, soft), lint_pins(ep, home, err)]
-        lint_opened(ep, rows, err)
+        lint_opened(ep, rows, err); lint_rights(ep, home, err); lint_lines(ep, home, err)
         lint_repeats(ep, [o for q, o in eps.items() if q != p], old, err)
         info.append(lint_sources(ep, rows, err, soft, a.allow_excerpts, a.final))
         if gaps: soft(f"{len(gaps)} sentences hold a number, date or superlative without a row (list them with --missing)")

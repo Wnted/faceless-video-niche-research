@@ -74,7 +74,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - if: steps.pace.outputs.work
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
+          bash scripts/apt_install.sh ffmpeg libfribidi0 libraqm0
           pip install -q -r requirements.txt pytest
           git config user.name "claude-pacer"; git config user.email "claude-pacer@users.noreply.github.com"
       - if: steps.pace.outputs.work

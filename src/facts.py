@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import render as R
 import clip_source as CS
+import render_failures as RF
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
@@ -38,13 +39,14 @@ def hook_visual(script):
     return v
 
 
-def next_script(channel="facts", now=None):
+def next_script(channel="facts", now=None, skip=()):
     """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit
     (no follow-up, of a recent or an old hit, within FOLLOW_GAP uploads of the last one), 3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
     (or the script's "order" number, see queue_order). Expired or not-yet-due
-    scripts are never returned, nor (facts) a script without a second fact check."""
-    files = sorted((ROOT / "scripts" / channel / "queue").glob("*.json"))
+    scripts are never returned, nor (facts) a script without a second fact check, nor one of `skip` (failed in this run).
+    A script whose render failed in an earlier run rests (render_failures.py), unless nothing else is left."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    files = [f for f in sorted((ROOT / "scripts" / channel / "queue").glob("*.json")) if f not in skip]
     scripts = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in files]
     scripts.sort(key=queue_order)
     gates = {f: date_gate(sc, now) for f, sc in scripts}
@@ -56,6 +58,10 @@ def next_script(channel="facts", now=None):
     if not scripts:
         raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue"
                          + (f" ({len(files) - len(unchecked)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check)" if files else ""))
+    ends = {f.name: _utc(sc.get("post_until")) for f, sc in scripts}
+    rest = {k for k, v in RF.failed_renders(ROOT, channel).items() if RF.resting(v, now, ends.get(k))}
+    if rest: print(f"skipped, the render failed before: {', '.join(sorted(rest))}", file=sys.stderr)
+    scripts = [fs for fs in scripts if fs[0].name not in rest] or scripts
     due = [fs for fs in scripts if gates[fs[0]] == "due"]
     if due:  # the window that closes first wins
         return min(due, key=lambda fs: (_utc(fs[1].get("post_until")) or dt.datetime.max.replace(tzinfo=dt.timezone.utc), fs[0].name))
@@ -703,12 +709,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     global LAST_SOURCES, LAST_FRAME
     LAST_FRAME = None
     if first_clip:  # clean stock frame (no captions/hook card) of the hook clip, for long-form thumbnails
-        try:
-            fp = Path(tempfile.gettempdir()) / f"clean-{seed}.jpg"
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1", "-i", str(first_clip), "-frames:v", "1", str(fp)], check=True, timeout=60)
-            LAST_FRAME = fp if fp.exists() else None
-        except Exception as e:
-            print("clean frame skipped:", str(e)[:120])
+        LAST_FRAME = clean_frame(first_clip, Path(tempfile.gettempdir()) / f"clean-{seed}.jpg")
     shutil.rmtree(tmp, ignore_errors=True)
     CS.finish(out_path, script, LAST_CLIPS, sheet=not fast)  # log + contact sheet (sleep episodes make their own sheet)
     LAST_SOURCES = {c["spec"].split(":")[0] for c in LAST_CLIPS if c["spec"]}
@@ -754,6 +755,19 @@ def plan_3d(segs, max_shots=None):
         if len(picks) >= (max_shots or B3D_MAX): break
     return picks
 LAST_FRAME = None  # clean frame (jpg) of the last build()'s first stock clip, or None
+
+
+def clean_frame(clip, out):
+    """Still of a clip at 1 s, or its first frame when it is shorter; None when it has none. Never raises.
+    ffmpeg 6 ends without an error when there is no frame at 1 s, ffmpeg 8 with one: both must go on to 0 s."""
+    out.unlink(missing_ok=True); err = ""
+    for at in ("1", "0"):
+        try:
+            err = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", at, "-i", str(clip), "-frames:v", "1", str(out)],
+                                 capture_output=True, text=True, timeout=60).stderr
+            if out.exists() and out.stat().st_size: return out
+        except Exception as e: err = str(e)
+    print("clean frame skipped:", err.strip()[-120:]); return None
 
 
 def credit():
