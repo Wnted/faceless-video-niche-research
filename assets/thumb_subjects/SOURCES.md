@@ -10,12 +10,17 @@ They show the thing, they are not measured copies.
 - `lighthouse`, `clock` (three o'clock), `colosseum` (with the high wall standing on one side, as today), `loaf`
 - `tree` (winter, spring, summer and autumn in one crown), `voyager` (white dish, instrument arm, generators, antennas)
 - `zipper`, `anglerfish`, `sun`, `moons` (a grey, a yellow and a cracked white moon)
-- `eye` (bloodshot), `hourglass`, `microwave` (a modern one), `plate` (empty, with fork and knife), `snake`, `cold_hand` (red palm, blue fingers
+- `eye` (bloodshot), `hourglass`, `microwave` (a modern one), `adrift` (tumbling astronaut with a snapped tether), `plate` (empty, with fork and knife, hour marks and clock hands), `snake`, `cold_hand` (red palm, blue fingers
   with frost: the colours show the idea, not a real skin colour), `tap`, `helmet` (made up, no agency's helmet or badge), `prism`,
   `movie_camera`, `voyager_away` (the same model from another side)
 - `eclipse`: computed in the same file, not a photo; the streamers are random
 - `moon`, `moon_gone` (the same Moon breaking into squares), `earth_core` (cut open): models of `src/blender_scenes.py`
 - `saturn`, `black_hole`: frames of our own shots in `assets/space`
+
+## Cut out of a museum photo
+
+- `masquerader`: Masquerader (one of a pair), Meissen Manufactory, 1745, The Metropolitan Museum of Art, New York, accession 64.101.69, public
+  domain (CC0, Met Open Access), https://www.metmuseum.org/art/collection/search/203075. Background removed, cut at the waist. For sleep 014.
 
 ## Emoji art
 

@@ -132,3 +132,12 @@ def test_long_split_thumbnail_stays_inside_the_edges(tmp_path):
     im = np.asarray(Image.open(thumbs.make(tmp_path / "t.jpg", "YOUR BRAIN AT 3 AM", "split")).convert("L"), int)[:, 40:640]
     rows = np.flatnonzero((im > 245).sum(1) > 20)
     assert rows[0] > 30 and rows[-1] < 690
+
+
+def test_hook_cuts_give_each_sentence_of_the_hook_its_own_picture(run):
+    s = _script()
+    s["lines"][0]["clips"] = ["pb:0"]; s["lines"][0]["hook_clips"] = ["pb:8", "pb:9"]
+    s["hook"] = "One. Two. Three."
+    one = [n for _, n in run(s, sec=2.0)[0] if n < 3]
+    s["lines"][0]["hook_cuts"] = True
+    assert one == [0] and [n for _, n in run(s, sec=2.0)[0] if n < 3] == [0, 1]  # no picture for the third: the second stays

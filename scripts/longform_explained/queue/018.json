@@ -5,11 +5,11 @@
   "topic": "the human body",
   "title": "How Long Can You Survive Without Water, and What Happens First?",
   "alt_title": "What Your Body Does When You Don't Drink Water",
-  "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
+  "hook": "Without food, people can last for weeks. Without water, you have days. Three to five is a common estimate, and in great heat it can be far less. But long before you are in danger, small things start to go wrong. One of them is your mood. Here is every step, in order, starting with a dry mouth.",
   "hook_text": "NO WATER",
   "thumb_text": "DAYS, NOT WEEKS",
   "thumb_subject": "tap",
-  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, more concentrated blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
+  "description": "How long can you survive without water? A common estimate is three to five days, and far less in great heat. This is what happens on the way there, step by step: thirst, the hormone that tells your kidneys to save water, a heavy head, the drop in mood that comes surprisingly early, and what the first sip changes. This is general information, not medical advice.",
   "tags": [
     "dehydration",
     "water",
@@ -33,42 +33,83 @@
         {
           "text": "Your body is mostly water. Roughly half to two thirds of your weight, depending on your age, your build, and your sex.",
           "visual": "empty glass hot day",
-          "visual2": "human silhouette"
+          "visual2": "human silhouette",
+          "hook_clips": [
+            "pb:147074",
+            "pb:89771",
+            "pb:26085",
+            "pb:83870",
+            "pb:129427",
+            "pb:8281"
+          ],
+          "clips": [
+            "pb:286933",
+            "pb:32264"
+          ],
+          "hook_cuts": true
         },
         {
           "text": "It fills your cells, carries nutrients in your blood, and helps cool you down. You lose some of it all day, through breath, sweat, and urine.",
           "visual": "breath fog",
-          "visual2": "sweat skin"
+          "visual2": "sweat skin",
+          "clips": [
+            "pb:189681",
+            "pb:6583"
+          ]
         },
         {
-          "text": "Normally, you replace it without thinking. But when you stop drinking, your body notices very quickly.",
+          "text": "Normally you replace it without thinking. But when you stop drinking, your body notices very quickly.",
           "visual": "empty glass",
-          "visual2": "person at desk"
+          "visual2": "person at desk",
+          "clips": [
+            "pb:3697",
+            "pb:81172"
+          ]
         },
         {
           "text": "Special sensors in your brain measure how concentrated your blood is. When the water level falls, the blood gets a little saltier, and those sensors respond.",
           "visual": "brain scan",
-          "visual2": "blood cells"
+          "visual2": "blood cells",
+          "clips": [
+            "pb:16530",
+            "pb:94744"
+          ]
         },
         {
           "text": "Your brain also senses a drop in blood volume. Together, these signals create thirst, the dry mouth and the pull toward a glass of water.",
           "visual": "dry mouth",
-          "visual2": "glass of water"
+          "visual2": "glass of water",
+          "clips": [
+            "pb:209665",
+            "pb:118041"
+          ]
         },
         {
           "text": "Thirst is a smart, sensitive system. In daily life you may hardly notice it, because you also drink with meals and out of habit, before you run short.",
           "visual": "clock ticking",
-          "visual2": "thirsty person"
+          "visual2": "thirsty person",
+          "clips": [
+            "pb:21222",
+            "pb:178664"
+          ]
         },
         {
           "text": "At the same moment, your brain sends a second message that you cannot feel at all. It tells a gland at its base to release a hormone called vasopressin.",
           "visual": "pituitary gland",
-          "visual2": "hormone molecule"
+          "visual2": "hormone molecule",
+          "clips": [
+            "pb:234416",
+            "pb:47452"
+          ]
         },
         {
           "text": "Vasopressin travels in your blood to your kidneys, and gives them one order. Keep the water.",
           "visual": "kidney anatomy",
-          "visual2": "blood flow animation"
+          "visual2": "blood flow animation",
+          "clips": [
+            "pb:26799",
+            "pb:189681"
+          ]
         },
         {
           "text": "Your kidneys respond by pulling water back from the fluid they were about to turn into urine, and returning it to your blood.",
@@ -78,117 +119,209 @@
         {
           "text": "So while you are only starting to feel thirsty, your body is already working in the background to save water.",
           "visual": "water saving",
-          "visual2": "calm person"
+          "visual2": "calm person",
+          "clips": [
+            "pb:2805",
+            "pb:25310"
+          ]
         }
       ]
     },
     {
-      "heading": "What your kidneys do",
+      "heading": "Your kidneys close the tap",
       "lines": [
         {
           "text": "Think of your kidneys as two filters. Every day, they clean your blood, and they decide how much water goes out with the waste.",
           "visual": "water filter",
-          "visual2": "city water pipes"
+          "visual2": "city water pipes",
+          "hook_clips": [
+            "pb:25310",
+            "pb:147074"
+          ],
+          "clips": [
+            "pb:220217",
+            "pb:216230"
+          ]
         },
         {
           "text": "When you are well hydrated, they let a lot of water go, and your urine is pale and plentiful.",
           "visual": "clear water",
-          "visual2": "pale glass"
+          "visual2": "pale glass",
+          "clips": [
+            "pb:81173",
+            "pb:81172"
+          ]
         },
         {
           "text": "When you are short on water, vasopressin turns the dial the other way, and your urine becomes smaller in amount and more concentrated.",
           "visual": "tap dripping",
-          "visual2": "measuring cup"
+          "visual2": "measuring cup",
+          "clips": [
+            "pb:2805",
+            "pb:147074"
+          ]
         },
         {
           "text": "That is why your urine turns darker yellow, and may smell stronger. The waste is the same, but there is less water around it.",
           "visual": "yellow liquid",
-          "visual2": "bathroom"
+          "visual2": "bathroom",
+          "clips": [
+            "pb:27803",
+            "pb:6772"
+          ]
         },
         {
           "text": "Doctors often look at urine color as a rough clue, though it is not perfect.",
           "visual": "doctor clipboard",
-          "visual2": "vitamin pills"
+          "visual2": "vitamin pills",
+          "clips": [
+            "pb:94427",
+            "pb:40353"
+          ]
         },
         {
           "text": "Your kidneys can only concentrate urine so far. They need to get rid of a certain amount of waste every day, and that takes some water.",
           "visual": "kidney model",
-          "visual2": "scientific diagram"
+          "visual2": "scientific diagram",
+          "clips": [
+            "pb:216233",
+            "pb:216230"
+          ]
         },
         {
           "text": "If you keep losing water and keep drinking nothing, your kidneys are forced to hold on to more and more, until they have very little left to work with.",
           "visual": "empty desert",
-          "visual2": "dry soil"
+          "visual2": "dry soil",
+          "clips": [
+            "pb:153015",
+            "pb:70968"
+          ]
         },
         {
           "text": "At that point, waste can build up in the blood, and the kidneys themselves can be hurt. Severe dehydration can lead to acute kidney injury.",
           "visual": "hospital ward",
-          "visual2": "doctor patient"
+          "visual2": "doctor patient",
+          "clips": [
+            "pb:136458",
+            "pb:66598"
+          ]
         },
         {
           "text": "Your body is also losing water that you cannot control. You breathe it out, and you sweat it out, especially in heat or when you are active.",
           "visual": "jogging heat",
-          "visual2": "breath fog"
+          "visual2": "breath fog",
+          "clips": [
+            "pb:120450",
+            "pb:15741"
+          ]
         },
         {
           "text": "In hot weather, a person working hard outside can lose a liter or more of sweat in an hour, depending on the conditions.",
           "visual": "sweating runner",
-          "visual2": "hot sun"
+          "visual2": "hot sun",
+          "clips": [
+            "pb:168788",
+            "pb:26085"
+          ]
         }
       ]
     },
     {
-      "heading": "Concentrated blood and a heavy head",
+      "heading": "Thicker blood, heavy head",
       "lines": [
         {
           "text": "As the hours pass, the water leaving your body has to come from somewhere. It comes from your blood, from the spaces between your cells, and from the cells themselves.",
           "visual": "water bottle empty",
-          "visual2": "blood cells"
+          "visual2": "blood cells",
+          "hook_clips": [
+            "pb:6583",
+            "pb:189681"
+          ],
+          "clips": [
+            "pb:131701",
+            "pb:189681"
+          ]
         },
         {
           "text": "Your blood volume drops a little, and your blood becomes more concentrated. Your heart has to work a bit harder to push it around.",
           "visual": "heart beating",
-          "visual2": "blood flow"
+          "visual2": "blood flow",
+          "clips": [
+            "pb:385816",
+            "pb:84549"
+          ]
         },
         {
           "text": "You may notice your heart beating faster, especially when you stand up. Your blood pressure can dip, and you may feel dizzy or light headed.",
           "visual": "person standing dizzy",
-          "visual2": "heartbeat monitor"
+          "visual2": "heartbeat monitor",
+          "clips": [
+            "pb:49815",
+            "pb:1210"
+          ]
         },
         {
           "text": "Your skin loses some of its stretch, your lips and mouth feel dry, and you may make fewer tears or less spit.",
           "visual": "dry lips",
-          "visual2": "skin closeup"
+          "visual2": "skin closeup",
+          "clips": [
+            "pb:89771",
+            "pb:70968"
+          ]
         },
         {
           "text": "Then there is the headache. Many people get one when they are short on fluid, and researchers are still working out the exact reasons.",
           "visual": "headache person",
-          "visual2": "pain head"
+          "visual2": "pain head",
+          "clips": [
+            "pb:129427",
+            "pb:83870"
+          ]
         },
         {
           "text": "In one trial of about a hundred headache patients, those told to drink more water felt better overall. But they did not have clearly fewer days with a headache.",
           "visual": "glass of water",
-          "visual2": "medical study"
+          "visual2": "medical study",
+          "clips": [
+            "pb:118041",
+            "pb:209665"
+          ]
         },
         {
           "text": "Your muscles can suffer too, and hard work feels harder. Many people blame dehydration for muscle cramps, but studies of athletes have mostly not backed that up.",
           "visual": "muscle cramp",
-          "visual2": "athlete tired"
+          "visual2": "athlete tired",
+          "clips": [
+            "pb:66993",
+            "pb:45285"
+          ]
         },
         {
           "text": "Your body also has a harder time cooling itself. Sweat needs water, and when there is less to spare, your core temperature can climb more quickly.",
           "visual": "thermometer hot",
-          "visual2": "heat haze"
+          "visual2": "heat haze",
+          "clips": [
+            "pb:168788",
+            "pb:20107"
+          ]
         },
         {
           "text": "This is why dehydration and heat often arrive together, and why hot days feel so much worse when you have not had enough to drink.",
           "visual": "summer heat",
-          "visual2": "city heatwave"
+          "visual2": "city heatwave",
+          "clips": [
+            "pb:26085",
+            "pb:153015"
+          ]
         },
         {
           "text": "Heat exhaustion and heatstroke are serious. If someone is confused, faints, or has a very high body temperature, call emergency services right away.",
           "visual": "ambulance",
-          "visual2": "emergency call"
+          "visual2": "emergency call",
+          "clips": [
+            "pb:27385",
+            "pb:7013"
+          ]
         }
       ]
     },
@@ -196,39 +329,71 @@
       "heading": "Your brain on a little less water",
       "lines": [
         {
-          "text": "Here is something that surprises many people. You do not have to be badly dehydrated for your mood and focus to slip.",
+          "text": "You do not have to be badly dehydrated for your mood and your focus to slip.",
           "visual": "brain neurons",
-          "visual2": "office worker"
+          "visual2": "office worker",
+          "hook_clips": [
+            "pb:159049",
+            "pb:16530"
+          ],
+          "clips": [
+            "pb:119670",
+            "pb:143567"
+          ]
         },
         {
           "text": "In two studies, healthy young volunteers walked or exercised until they had lost between one and two percent of their body weight in water. Their mood got worse, although most of the women's thinking tests did not change.",
           "visual": "laboratory volunteers",
-          "visual2": "scale weight"
+          "visual2": "scale weight",
+          "clips": [
+            "pb:8025",
+            "pb:15741"
+          ]
         },
         {
           "text": "In one study, young women felt more tired, less energetic, and less able to concentrate. In another, young men felt more tired and more tense.",
           "visual": "tired worker",
-          "visual2": "frustrated person"
+          "visual2": "frustrated person",
+          "clips": [
+            "pb:83870",
+            "pb:215751"
+          ]
         },
         {
           "text": "The women also reported more headaches, and tasks felt harder to them. The men made more mistakes on an attention test, and their working memory slowed down.",
           "visual": "computer work",
-          "visual2": "blurry screen"
+          "visual2": "blurry screen",
+          "clips": [
+            "pb:215751",
+            "pb:43295"
+          ]
         },
         {
           "text": "These were small studies, with about twenty five people each. But they suggest that your brain is sensitive to the balance of water and salt around it.",
           "visual": "brain scan",
-          "visual2": "balance scale"
+          "visual2": "balance scale",
+          "clips": [
+            "pb:262188",
+            "pb:262187"
+          ]
         },
         {
           "text": "Your brain cells are very careful about their water. If they swell or shrink too much, they stop working normally.",
           "visual": "cells microscope",
-          "visual2": "abstract water"
+          "visual2": "abstract water",
+          "clips": [
+            "pb:362487",
+            "pb:143567"
+          ]
         },
         {
           "text": "So your body works to protect the brain. When men cycled in the heat without drinking, less blood flowed to the brain, but the brain made up for it by taking more oxygen and sugar out of that blood.",
           "visual": "protective shield",
-          "visual2": "blood flow"
+          "visual2": "blood flow",
+          "clips": [
+            "pb:94744",
+            "pb:16530"
+          ]
         },
         {
           "text": "But that protection has limits. With more severe dehydration, people can become very sleepy, confused, and unsteady.",
@@ -238,12 +403,20 @@
         {
           "text": "Older adults are especially at risk, because they may not feel thirst as strongly. Babies and small children cannot fetch a drink on their own.",
           "visual": "elderly person",
-          "visual2": "child drinking"
+          "visual2": "child drinking",
+          "clips": [
+            "pb:95606",
+            "pb:253998"
+          ]
         },
         {
           "text": "Illness matters too. Vomiting and diarrhea can drain fluids quickly, and severe dehydration is an emergency that needs medical care.",
           "visual": "hospital bed",
-          "visual2": "doctor nurse"
+          "visual2": "doctor nurse",
+          "clips": [
+            "pb:66598",
+            "pb:40353"
+          ]
         }
       ]
     },
@@ -251,109 +424,188 @@
       "heading": "How long can you go?",
       "lines": [
         {
-          "text": "So how long can a person go without water? You have probably heard three days.",
+          "text": "So how long can you go without water? You have probably heard three days.",
           "visual": "calendar days",
-          "visual2": "desert road"
+          "visual2": "desert road",
+          "hook_clips": [
+            "pb:197976",
+            "pb:21222"
+          ],
+          "clips": [
+            "pb:202770",
+            "pb:178664"
+          ]
         },
         {
           "text": "That number is a rough rule of thumb, not a law. The real answer depends on heat, activity, health, and how much water you had to begin with.",
           "visual": "hot sun",
-          "visual2": "hiker"
+          "visual2": "hiker",
+          "clips": [
+            "pb:153015",
+            "pb:70968"
+          ]
         },
         {
           "text": "A common estimate is three to five days on average. But a person working hard in great heat can sweat out two liters in an hour, so trouble can come much sooner.",
           "visual": "cool forest",
-          "visual2": "desert heat"
+          "visual2": "desert heat",
+          "clips": [
+            "pb:26085",
+            "pb:168788"
+          ]
         },
         {
           "text": "Food matters less than you might think. People can go weeks without eating, but only days without water.",
           "visual": "empty plate",
-          "visual2": "water glass"
+          "visual2": "water glass",
+          "clips": [
+            "pb:2339",
+            "pb:98036"
+          ]
         },
         {
           "text": "Over those days, the body does everything it can. It shrinks urine to a small, dark trickle, pulls water out of its own cells to top up the blood, and keeps the heart and brain going.",
           "visual": "body anatomy",
-          "visual2": "heart brain"
+          "visual2": "heart brain",
+          "clips": [
+            "pb:286933",
+            "pb:32264"
+          ]
         },
         {
           "text": "Eventually, though, the reserves run out. Blood pressure falls, organs begin to struggle, and without care, the body can fail.",
           "visual": "slow clock",
-          "visual2": "hospital monitor"
+          "visual2": "hospital monitor",
+          "clips": [
+            "pb:84549",
+            "pb:49815"
+          ]
         },
         {
           "text": "This is why rescue teams treat a missing person in the heat as a race against time, and why cars and hiking packs should always carry water.",
           "visual": "rescue helicopter",
-          "visual2": "hiking backpack"
+          "visual2": "hiking backpack",
+          "clips": [
+            "pb:313422",
+            "pb:70968"
+          ]
         },
         {
           "text": "Severe dehydration is an emergency. If someone is very confused, can barely drink, has a racing heart, or has not passed urine for many hours, get medical help immediately.",
           "visual": "emergency room",
-          "visual2": "phone call"
+          "visual2": "phone call",
+          "clips": [
+            "pb:27385",
+            "pb:7013"
+          ]
         },
         {
           "text": "In a real emergency, doctors use fluids through a vein, along with salts, to give the body back what it has lost.",
           "visual": "IV drip",
-          "visual2": "hospital bed"
-        },
-        {
-          "text": "None of this is meant to frighten you. It is meant to show that your thirst is a gift, a message you can answer.",
-          "visual": "calm water",
-          "visual2": "glass lake"
+          "visual2": "hospital bed",
+          "clips": [
+            "pb:66598",
+            "pb:40353"
+          ]
         }
       ]
     },
     {
-      "heading": "Getting back to normal",
+      "heading": "The first sip",
       "lines": [
         {
-          "text": "Now imagine you finally drink. The first sips go down, and your brain starts to relax, even before the water reaches your blood.",
+          "text": "Now you finally drink. The first sips go down, and your brain starts to relax, even before the water reaches your blood.",
           "visual": "drinking water",
-          "visual2": "relief face"
+          "visual2": "relief face",
+          "hook_clips": [
+            "pb:3697",
+            "pb:118041"
+          ],
+          "clips": [
+            "pb:8281",
+            "pb:19258"
+          ]
         },
         {
           "text": "Sensors in your mouth and throat tell your brain that water is coming, and thirst begins to fade within minutes.",
           "visual": "mouth water",
-          "visual2": "calm face"
+          "visual2": "calm face",
+          "clips": [
+            "pb:81172",
+            "pb:3697"
+          ]
         },
         {
           "text": "Then the water is absorbed, mostly in your small intestine. Your blood volume rises, and your blood thins out again.",
           "visual": "intestine animation",
-          "visual2": "blood flow"
+          "visual2": "blood flow",
+          "clips": [
+            "pb:26799",
+            "pb:189681"
+          ]
         },
         {
           "text": "The signal for vasopressin drops, and your kidneys loosen their grip. Your urine becomes paler, and it begins to flow normally again.",
           "visual": "clear urine glass",
-          "visual2": "kidney"
+          "visual2": "kidney",
+          "clips": [
+            "pb:81173",
+            "pb:2805"
+          ]
         },
         {
           "text": "Your heart rate settles, the dizziness fades, and the headache, if you had one, may ease too.",
           "visual": "calm heart",
-          "visual2": "resting person"
+          "visual2": "resting person",
+          "clips": [
+            "pb:32264",
+            "pb:385816"
+          ]
         },
         {
           "text": "For mild dehydration, plain water usually works. If you have lost a lot of salts through sweat or illness, an oral rehydration drink can help more.",
           "visual": "rehydration drink",
-          "visual2": "water pouring"
+          "visual2": "water pouring",
+          "clips": [
+            "pb:223122",
+            "pb:2290"
+          ]
         },
         {
           "text": "Small, steady sips are better than gulping a huge amount when you are very dry, especially if you feel sick.",
           "visual": "sipping water",
-          "visual2": "glass table"
+          "visual2": "glass table",
+          "clips": [
+            "pb:19258",
+            "pb:8281"
+          ]
         },
         {
           "text": "And there is no magic number of glasses. How much you need depends on your body, your food, the weather, and what you do.",
           "visual": "kitchen water",
-          "visual2": "weather forecast"
+          "visual2": "weather forecast",
+          "clips": [
+            "pb:118041",
+            "pb:133507"
+          ]
         },
         {
           "text": "For most healthy people, drinking when you are thirsty, and having drinks with meals, is enough. Older adults, and anyone working in the heat, should not wait for thirst.",
           "visual": "dinner table",
-          "visual2": "water carafe"
+          "visual2": "water carafe",
+          "clips": [
+            "pb:2290",
+            "pb:223122"
+          ]
         },
         {
-          "text": "So here is a calm thing to remember. Your body has a quiet system watching your water every second, and it asks you for help with one simple feeling. You can answer it with a glass of water.",
+          "text": "So the next time your mouth feels dry, you know what it means. Your blood has become a little saltier, and your kidneys are already saving water. How many glasses have you had today? Tell me in the comments.",
           "visual": "glass of water sunlight",
-          "visual2": "calm morning"
+          "visual2": "calm morning",
+          "clips": [
+            "pb:209665",
+            "pb:3697"
+          ]
         }
       ]
     }

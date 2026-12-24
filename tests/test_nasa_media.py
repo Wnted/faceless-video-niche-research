@@ -65,6 +65,15 @@ def test_artist_concept_always_carries_its_label(lib, tmp_path, land, aid):
     e["is_artist_concept"] = None; assert CS.resolve("nasa:" + aid, 1, str(tmp_path), land) is None   # unclear = refused
 
 
+def test_plate_says_what_a_real_picture_is(lib, tmp_path):
+    e = lib[0]["T2"]; e["is_artist_concept"] = False; (tmp_path / "a").mkdir(); (tmp_path / "b").mkdir()
+    plain = first(CS.resolve("nasa:T2", 1, str(tmp_path / "a"), True)).astype(int); e["plate"] = "A later test, 2017"
+    a = first(CS.resolve("nasa:T2", 1, str(tmp_path / "b"), True)).astype(int); box = np.asarray(N.label_layer(1920, 1080, e["plate"]))[:, :, 3] > 200
+    assert a[box].mean() > plain[box].mean() + 40 and "concept" not in CS.NOTES["nasa:T2"]["source"]
+    for bad in ("", "x" * 41, 3): e["plate"] = bad; assert N.problem("T2", e)
+    e["plate"] = "A later test"; e["is_artist_concept"] = True; assert N.problem("T2", e)   # the artist label must never be replaced
+
+
 LONG_TITLE = "Why This Distant World Has Diamond Rain Falling All Day"
 
 

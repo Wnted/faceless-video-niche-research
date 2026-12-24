@@ -4,6 +4,8 @@ One blurred still per 24-40 s (a frame of the line's stock clip; it only changes
 spoken sentence in a rounded dark box, the word being spoken in yellow (karaoke, timing estimated from word length), calm voice (tts at speed 0.8, 0.6 s between sentences, ~2.6 words/s), no whoosh, no cuts.
 A chapter with pinned "clips" is directed: the picture changes exactly at the lines that carry "clips" (whatever the voice's
 speed), so a writer who has looked at the clips decides which words each one is seen with; lines without clips keep the picture.
+"hook_cuts": true on the first line: the hook is directed too, its n-th sentence starts with the n-th of the "hook_clips" (without it
+one still stays for the whole hook, up to 20 s, and the other hook_clips are only the fallback).
 build(...) returns the chapter duration; output matches facts.build's encode (1920x1080, 30 fps, h264, aac 48 kHz) so
 longform_explained.py can concat scene and normal chapters with -c copy. Any failure -> caller falls back to facts.build.
 """
@@ -131,7 +133,8 @@ def build(script, voice, out_path, tts, seed, heading=None, part=None):
     rng = random.Random(seed); tmp = tempfile.mkdtemp(); used = CS.reserve(script)
     # (sentence, searches, pinned clips, first sentence of its line, kind)
     l0 = script["lines"][0]; hook = [script["hook"]] if heading else sentences(script["hook"])
-    segs = [(s, (l0["visual"],), CS.hook_clips(script), i == 0, "heading" if heading else "hook") for i, s in enumerate(hook)]
+    hc = CS.hook_clips(script); per = bool(l0.get("hook_cuts")) and not heading  # per = one picture per sentence of the hook
+    segs = [(s, (l0["visual"],), hc[i:i + 1] if per else hc, i == 0, "heading" if heading else "hook") for i, s in enumerate(hook)]
     segs += [(s, (l["visual"], l.get("visual2")), l.get("clips"), i == 0, "line") for l in script["lines"] for i, s in enumerate(sentences(l["text"]))]
     audio, frames, t, since, bg, first, shown, last = [], [], 0.0, 0.0, None, None, 0, None
     rows, CS.CONTEXT["script"], prev, budget = [], script, None, [CS.REPICK_BUDGET]
@@ -139,7 +142,7 @@ def build(script, voice, out_path, tts, seed, heading=None, part=None):
     def add(im, dur):
         p = Path(tmp) / f"f{len(frames):05d}.jpg"; im.save(p, quality=88); frames.append((p, dur))
     for n, (text, visuals, clips, starts_line, kind) in enumerate(segs):
-        if (not shown or (starts_line and bool(CS.specs(clips)) and kind == "line")) if directed else new_still(starts_line, since, shown, not heading):
+        if (not shown or (starts_line and bool(CS.specs(clips)) and kind == "line") or (per and kind == "hook" and clips)) if directed else new_still(starts_line, since, shown, not heading):
             visual = visuals[1] if visuals[0] == last and visuals[1:] and visuals[1] else visuals[0]  # line 1 after the hook: its 2nd search
             bg, fp = still(visual, tmp, used, rng, n, clips, prev, budget); since = 0.0; first = first or fp; shown += 1; last = visual
             prev = LAST_LOOK[0] or prev; rows.append(CS.row(*LAST_PICK, text, t, visual, LAST_LOOK[1]))

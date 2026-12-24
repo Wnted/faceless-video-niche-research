@@ -197,6 +197,11 @@ def test_one_hour_episodes_have_their_own_length_and_need_every_picture_pinned(t
     pins(6); code, out = run(tmp_path, capsys, "--final"); assert code == 0, out
 
 
+def test_014_is_a_one_hour_episode_and_the_other_new_ones_are_not():
+    long = lambda i: S.one_hour({"id": f"{i}-x"})
+    assert long("014") and long("006") and not any(map(long, ("010", "013", "015")))
+
+
 def test_picker_does_not_see_held_scripts():
     sys.path.insert(0, str(S.ROOT / "src"))
     import longform_sleep as L

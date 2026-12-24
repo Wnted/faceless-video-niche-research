@@ -31,7 +31,7 @@ WARNING = re.compile(r"account (?:has been |is |was )?(?:temporarily |permanentl
 CAPTCHA = "#captcha-verify-container-main-page, .captcha-verify-container, #captcha-verify-image, .captcha_verify_container"
 
 
-PAUSE_UNTIL = "2026-12-27T12:00"   # the account looks limited (0 views, follows do not stick): scheduled runs leave TikTok alone until then. "" = no pause
+PAUSE_UNTIL = "2099-01-01T00:00"   # off for good: 4 PC posts got 0 views, the first post by hand from the phone got views (24 Dec 2026)
 FAILKEY = "v3:"   # raise after a fix, so a video that failed on the old code gets new tries
 
 
