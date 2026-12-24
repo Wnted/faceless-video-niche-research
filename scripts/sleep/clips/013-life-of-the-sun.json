@@ -106,7 +106,6 @@
   ],
   "Hidden newborn star NASA Hubble": [
    "nasa:potw1853a",
-   "nasa:PIA17835",
    "nasa:GSFC_20171208_Archive_e000497",
    "nasa:GSFC_20171208_Archive_e001708"
   ],
@@ -1775,14 +1774,6 @@
    "page": "https://images.nasa.gov/details/potw1853a",
    "title": "Hubble Captures Smoking Gun of a Newborn Star",
    "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
-   "frame": {}
-  },
-  "nasa:PIA17835": {
-   "url": "https://images-assets.nasa.gov/image/PIA17835/PIA17835~large.jpg",
-   "sec": 0,
-   "by": "NASA/ESA/STScI",
-   "page": "https://images.nasa.gov/details/PIA17835",
-   "title": "Dark Disks Around Young Stars",
    "frame": {}
   },
   "nasa:GSFC_20171208_Archive_e000497": {
@@ -5415,9 +5406,9 @@
    "frame": {
     "crop": [
      0.12,
-     0.12,
-     0.6,
-     0.92
+     0.2,
+     0.5,
+     0.85
     ]
    }
   },
