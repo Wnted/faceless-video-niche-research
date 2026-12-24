@@ -17,6 +17,11 @@ They show the thing, they are not measured copies.
 - `moon`, `moon_gone` (the same Moon breaking into squares), `earth_core` (cut open): models of `src/blender_scenes.py`
 - `saturn`, `black_hole`: frames of our own shots in `assets/space`
 
+## Cut out of a museum photo
+
+- `masquerader`: Masquerader (one of a pair), Meissen Manufactory, 1745, The Metropolitan Museum of Art, New York, accession 64.101.69, public
+  domain (CC0, Met Open Access), https://www.metmuseum.org/art/collection/search/203075. Background removed, cut at the waist. For sleep 014.
+
 ## Emoji art
 
 Microsoft Fluent Emoji, 3D set, MIT License, https://github.com/microsoft/fluentui-emoji (licence text: `LICENSE-fluent-emoji.txt`)
