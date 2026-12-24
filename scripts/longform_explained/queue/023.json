@@ -69,7 +69,8 @@
      "visual2": "hand pushing door",
      "clips": [
       "pb:226200",
-      "pb:95518"
+      "pb:95518",
+      "pb:236653"
      ]
     },
     {
@@ -78,7 +79,8 @@
      "visual2": "astronaut floating",
      "clips": [
       "pb:218795",
-      "pb:136916"
+      "pb:136916",
+      "pb:65103"
      ]
     },
     {
@@ -168,7 +170,8 @@
      "visual2": "astronaut spacewalk",
      "clips": [
       "pb:46971",
-      "pb:189455"
+      "pb:189455",
+      "pb:236653"
      ],
      "hook_clips": [
       "pb:126663"
@@ -220,8 +223,8 @@
      "visual2": "black sky stars",
      "clips": [
       "pb:204738",
-      "pb:42665",
-      "pb:83628"
+      "pb:83628",
+      "pb:42665"
      ]
     },
     {
@@ -264,7 +267,8 @@
      "visual2": "calculator",
      "clips": [
       "pb:70400",
-      "pb:20122"
+      "pb:20122",
+      "pb:10822"
      ],
      "hook_clips": [
       "pb:5438"
@@ -276,7 +280,8 @@
      "visual2": "gas gauge empty",
      "clips": [
       "pb:54897",
-      "pb:286930"
+      "pb:286930",
+      "pb:70402"
      ]
     },
     {
@@ -285,7 +290,8 @@
      "visual2": "astronaut floating",
      "clips": [
       "pb:52430",
-      "pb:46971"
+      "pb:46971",
+      "pb:126663"
      ]
     },
     {
@@ -294,7 +300,8 @@
      "visual2": "snail",
      "clips": [
       "pb:169471",
-      "pb:213648"
+      "pb:213648",
+      "pb:124841"
      ]
     },
     {
@@ -303,7 +310,8 @@
      "visual2": "space station close up",
      "clips": [
       "pb:150406",
-      "pb:83628"
+      "pb:83628",
+      "pb:145367"
      ]
     },
     {
@@ -434,7 +442,8 @@
      "visual2": "compass",
      "clips": [
       "pb:119",
-      "pb:28446"
+      "pb:28446",
+      "pb:68224"
      ],
      "hook_clips": [
       "pb:744"
@@ -563,7 +572,8 @@
      "visual2": "oxygen tank",
      "clips": [
       "pb:169017",
-      "pb:170275"
+      "pb:170275",
+      "pb:43295"
      ]
     },
     {
@@ -582,7 +592,8 @@
      "visual2": "breathing fog glass",
      "clips": [
       "pb:132347",
-      "pb:224276"
+      "pb:224276",
+      "pb:126662"
      ]
     },
     {
@@ -649,7 +660,8 @@
      "visual2": "human silhouette",
      "clips": [
       "pb:37713",
-      "pb:97979"
+      "pb:97979",
+      "pb:126662"
      ]
     },
     {

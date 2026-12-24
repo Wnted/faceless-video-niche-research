@@ -102,7 +102,8 @@
      "visual2": "earth from space",
      "clips": [
       "pb:284566",
-      "pb:70610"
+      "pb:70610",
+      "pb:344326"
      ],
      "hook_clips": [
       "pb:37713"
@@ -114,7 +115,8 @@
      "visual2": "radar screen",
      "clips": [
       "pb:4511",
-      "pb:107991"
+      "pb:107991",
+      "pb:10854"
      ]
     },
     {
@@ -172,7 +174,8 @@
      "visual2": "satellite dish",
      "clips": [
       "pb:40041",
-      "pb:10822"
+      "pb:10822",
+      "pb:192281"
      ]
     }
    ]
@@ -186,7 +189,8 @@
      "visual2": "seismograph",
      "clips": [
       "pb:213025",
-      "pb:161623"
+      "pb:161623",
+      "pb:161510"
      ],
      "hook_clips": [
       "pb:5577"
@@ -347,7 +351,8 @@
      "visual2": "old rocks",
      "clips": [
       "pb:228275",
-      "pb:360545"
+      "pb:360545",
+      "pb:307130"
      ],
      "hook_clips": [
       "pb:197993"
@@ -359,7 +364,8 @@
      "visual2": "seismograph",
      "clips": [
       "pb:97289",
-      "pb:152174"
+      "pb:152174",
+      "pb:92312"
      ]
     },
     {
@@ -423,7 +429,8 @@
      "visual2": "stretching rubber band",
      "clips": [
       "pb:128114",
-      "pb:165042"
+      "pb:165042",
+      "pb:89835"
      ],
      "hook_clips": [
       "pb:26452"
@@ -688,7 +695,8 @@
      "visual2": "beach waves",
      "clips": [
       "pb:149980",
-      "pb:135360"
+      "pb:135360",
+      "pb:70796"
      ]
     },
     {
@@ -697,7 +705,8 @@
      "visual2": "ferry boat",
      "clips": [
       "pb:45300",
-      "pb:367035"
+      "pb:367035",
+      "pb:247"
      ]
     },
     {
@@ -741,7 +750,8 @@
      "visual2": "hand holding salt",
      "clips": [
       "pb:128192",
-      "pb:140469"
+      "pb:140469",
+      "pb:88222"
      ],
      "hook_clips": [
       "pb:128114"
