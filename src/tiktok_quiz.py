@@ -262,7 +262,7 @@ def txt(s, size, fill=(255, 255, 255), lines=1):
         z, ls = max(((fits(o), o) for o in [[s]] + ([[" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))] if lines > 1 else [])), key=lambda x: (x[0], -max(map(len, x[1]))))
         f = R.font("Black", z); lh = int(z * 1.04); im = Image.new("RGBA", (COL_W + 40, lh * len(ls) + z), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         for k, l in enumerate(ls): d.text((im.width / 2, 12 + k * lh), l, font=f, fill=fill, anchor="ma", stroke_width=8, stroke_fill=(10, 8, 24))
-        return im.crop(im.getbbox())
+        im = im.crop(im.getbbox()); im.info["lines"] = len(ls); return im
     return R.cached(("tttxt", s, size, fill, lines), make)
 
 
@@ -356,13 +356,14 @@ def sprites(q, L, lv, lt, think):
         s = A.lerp(0.8, 1, A.ease_out_back(A.prog(lt, 0.02 * (k % 7) if lv else 0, 0.22), 2.2))
         amp = 9 if q["kind"] == "emoji" else 5
         dy = amp * math.sin(2 * math.pi * lt / (2 * BEAT) + k * 1.7); hit = 1 + 0.05 * math.exp(-rev * 7) if done and q["kind"] == "emoji" else 1
-        if done and "pair" in L:  # the whole grid fades, also the place of the odd one: a hole there pulled the picture to one side
-            out.append(A.Sprite(im, x, y, 1.0, 0.15 if rev > 0.08 else 0.5)); continue
+        if done and "pair" in L:  # the whole grid goes, also the place of the odd one: a hole there pulled the picture to one side, pale leftovers looked like dirt
+            if rev <= 0.08: out.append(A.Sprite(im, x, y, 1.0, 0.5))
+            continue
         s *= (pulse if len(L["pics"]) < 17 else 1) * hit; y += dy
         if q["kind"] == "emoji": y = max(y, Z.Y0 - 12 + im.height * s / 2)  # a tall one never jumps under the search field
         out.append(A.Sprite(im, x, y, s))
     if done and "pair" in L:  # the odd tile jumps out of the grid, next to the right flag
-        im, x, y = L["pics"][q["pos"]]; k = A.prog(rev, 0, 0.12); mid = (PIC[0] + PIC[1]) / 2
+        im, x, y = L["pics"][q["pos"]]; k = A.prog(rev, 0, 0.12); mid = (PIC[0] + PIC[1]) / 2 + 45  # lower than the grid: no hole above the words
         if k < 1: out.append(A.Sprite(im, A.lerp(x, 304, k), A.lerp(y, mid, k), 1 + k * max(0, 440 / im.width - 1)))
         else: out.append(A.Sprite(L["pair"], W / 2, mid, A.lerp(1.04, 1, A.ease_out_cubic(A.prog(rev, 0.12, 0.15))) * pulse))
     out.append(A.Sprite(level_bar(lv, done), CX, BAR_Y, 1 + (0.015 * math.exp(-rev * 6) if done else 0)))
@@ -384,10 +385,12 @@ def sprites(q, L, lv, lt, think):
     else:
         def make(k):
             if not done: ims = [txt(q["head"].upper(), int(190 * k), lines=2)]
-            else: ims = [txt(q["why"].upper(), int(190 * k), YEL, lines=2)] + ([txt(q["note"].upper(), int(100 * k), lines=2 if not end else 1)] if q.get("note") else [])
+            else:
+                ims = [txt(q["why"].upper(), int(190 * k), YEL, lines=2)]  # a name on two lines leaves the note one
+                if q.get("note"): ims.append(txt(q["note"].upper(), int(100 * k), lines=1 if end or ims[0].info["lines"] == 2 else 2))
             grow.clear(); grow.update({id(i): punch for i in ims}); return [(i, i.height) for i in ims + (under(k) if not (done and q.get("note")) or end else [])]
         grow = {}
-    for im, y in stack(make, L["low"] + 62, WORDS_Y1):
+    for im, y in stack(make, L["low"] + (-50 if done and "pair" in L else 62), WORDS_Y1):  # no clock over the answer
         sp = fit(im, grow.get(id(im), pop)); out.append(A.Sprite(im, CX, y, sp.scale))
     if done:
         k = 5 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]

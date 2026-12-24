@@ -57,6 +57,27 @@ class TikTokQuiz(unittest.TestCase):
         for code, kind in TQ.EASY[0] + TQ.EASY[1]:
             r = TQ.easy_flag(code, kind); self.assertIsNone(F.real_match(r["odd"], code)); self.assertGreater(r["vis"], 38, r["key"])
 
+    def test_swiss_cross_is_even(self):
+        """The square flag is not pressed into 3:2 (it looked like the fake one): the cross is as wide as it is high, on the middle, in every size and when it is changed."""
+        for img, swapped in [(F.load("ch", s), False) for s in ((430, 287), (450, 300), (300, 200), (150, 100), (200, 300))] + [(F.alter("ch", "swap", random.Random(0))[0], True), (F.alter("ch", "shade", random.Random(0))[0], False)]:
+            a = np.asarray(img.convert("RGB"), np.int16)[..., 1]; m = a > 150 if not swapped else a < 150
+            if swapped: m = m if m.mean() < 0.5 else ~m
+            ys, xs = np.nonzero(m); w, h = np.ptp(xs) + 1, np.ptp(ys) + 1
+            self.assertLessEqual(abs(w - h), 2, img.size); self.assertGreater(h, min(img.size) * 0.5)
+            self.assertLessEqual(abs(xs.min() + xs.max() + 1 - img.width), 2); self.assertLessEqual(abs(ys.min() + ys.max() + 1 - img.height), 2)
+
+    def test_answer_has_no_hole(self):
+        """After the answer the two flags and the words stand close together, and the words stay apart: a long, a short and a two-line answer."""
+        img = F.load("us", (300, 200)); base = dict(tiles=["us"] * 4, pos=1, img=img, grid=2, head="X")
+        for kind, why, note in (("fakeflag", "United States!", "Colors swapped!"), ("fakeflag", "Greece!", "Mirrored!"), ("fakeflag", "South Africa!", "Upside down!"), ("flags", "Upside down!", None), ("flags", "Mirrored!", None)):
+            q = dict(base, kind=kind, why=why, note=note); L = TQ.layers(q)
+            for lv in (1, 6):
+                ss = TQ.sprites(q, L, lv, TQ.THINK[lv] + 0.75, TQ.THINK[lv]); pair = next(k for k, s in enumerate(ss) if s.img is L["pair"])
+                self.assertFalse([s for s in ss if any(s.img is p[0] for p in L["pics"])])  # no pale cards behind it
+                bs = [self.box(ss[pair])] + sorted((self.box(s) for s in ss if s.img.info.get("lines")), key=lambda b: b[1]); self.assertGreaterEqual(len(bs), 2)
+                self.assertTrue(0 < bs[1][1] - bs[0][3] < 170, (why, lv, bs))
+                for a, b in zip(bs, bs[1:]): self.assertGreaterEqual(b[1], a[3] + 8, (why, lv))
+
     def test_flags_get_harder(self):
         for seed in range(12):
             rs = TQ.flag_rounds(random.Random(seed)); self.assertLessEqual(sum(r["why"] == "Wrong shade!" for r in rs), 2, seed)  # the dullest trick
