@@ -76,6 +76,7 @@ class ListFill(Phone, QF.ListFillScene):
     CARD_W, CARD_TOP, ROW_W, ROW_CX = 896, CARD[0], BOX_W, CX
     ROW0, ROW_H, ROW_GAP = LIST[0], 92, 10
     CARD_VIS, CARD_LINES = 170, 2
+    ROW_PAD = 280  # the check mark stands beside the answer, not on it
 
 
 def build(fmt, a, voice, mp4, tts, seed, rng):
