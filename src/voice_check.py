@@ -4,7 +4,7 @@
 python src/voice_check.py                  -> one warning per unknown word in the English scripts and quiz banks (never fails a build)
 python src/voice_check.py --channel sleep  -> only that part: facts, facts_psych, motivation, explained, sleep, quiz
 check_scripts.py and check_explained.py print the same warnings. The quiz validators (check_quiz.py for every bank, check_original_trivia.py for
-new questions: set, merge, check) FAIL on an unchecked word instead: a question is written once, so there is time to look the word up. And every render prints them for the text it is about to
+new questions: set, merge, final) FAIL on an unchecked word instead: a question is written once, so there is time to look the word up. And every render prints them for the text it is about to
 speak (make_video.tts_factory), which also covers sleep episodes and live quiz questions.
 
 A word is KNOWN when it is one of
