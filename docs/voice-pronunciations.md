@@ -24,3 +24,9 @@ Quiz names without a source for the sound (read as espeak does): Gaedel, Bette (
 For a person to listen to first (the phonemes match the stated sound, the speech-to-text model does not write the word):
 - Written further from the word than before the respelling: Sisera ("Cicero", American voice; the old reading was SIGH-sra; no source with a sound was opened), McVie ("McPhee", American), Skynyrd ("skinner", "skinard"), Lynyrd ("leonard"), Cristofori ("christoffery"), Nesmith ("nezmyth"), calamari ("kolomari", British), Comaneci ("komenics").
 - An extra strong stress or pause: Y-M-C-A, therr-a-min (theremin), tem-poora (tempura), sin-iska (Cynisca).
+
+## The second Bible quizzes (2026-12-24, sprint/bible-quiz-2)
+- 19 names respelled. Sound from Wikipedia: Ananias, Barnabas, Boaz, Emmaus, Gabriel, Japheth, Obadiah, Philemon, Sapphira, Silas, Sodom. From a dictionary: Darius, Magdalene, Simeon. Own judgement, no source opened that gives this sound: Abram, Arimathea, Michal, Obed, Onesimus. Wikipedia says mih-KHAHL for Michal; the usual English MY-kul is used.
+- Listener run 51501272574 (words, two voices) and run 51501675701 (question, answer and short why line of all 150 new questions, two voices): 258 of 300 readings written down word for word by small.en. The rest are homophones (Rebekah "Rebecca", Orpah "Orpa", Michal "Michael", Simeon "simian"), numbers as digits, and small slips. Two real mistakes came out, Emmaus ("a mouse") and Philemon ("fileman"), and were respelled afterwards.
+- Read as espeak does, no source: Bartimaeus, Nabal, Uzzah.
+- The right-or-wrong round also reads one wrong option aloud. The voice check does not cover wrong options. In the three new sets `common_wrong` is always a checked name; the other sets are not guarded this way.
