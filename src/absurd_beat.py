@@ -137,11 +137,11 @@ def mix(s, pl, parts, wav, sr):
     def put(o, x, t, v): i = int(max(0, t) * sr); e = min(len(o), i + len(x)); o[i:e] += x[:e - i] * v
     for (a, _b, _e), p in zip(pl["lines"], parts):
         if p is not None: put(voice, p, a, 1.0)
-    env = np.convolve(np.abs(voice[::480]), np.ones(12) / 12, "same"); duck = 1 - .50 * np.clip(np.interp(np.arange(len(out)) / 480, np.arange(len(env)), env) / .06, 0, 1); m = drive(s, pl["total"]); out[:len(m)] += m * .24 * duck[:len(m)]; t = 0.0; fx = np.zeros_like(out)
+    env = np.convolve(np.abs(voice[::480]), np.ones(12) / 12, "same"); duck = 1 - .58 * np.clip(np.interp(np.arange(len(out)) / 480, np.arange(len(env)), env) / .06, 0, 1); m = drive(s, pl["total"]); out[:len(m)] += m * .24 * duck[:len(m)]; t = 0.0; fx = np.zeros_like(out)
     for l in s["lines"]:
         for at, name, vol in l.get("sfx") or []: put(fx, X.load(name), t + at, vol)
         t += l["beats"] * 60 / s["bpm"]
-    out += fx * (1 - .25 * (1 - duck) / .5) + voice * 1.25; R.write_wav(wav, np.tanh(out[:n] * .9) / .95, sr); return F.master(wav)
+    out += fx * (1 - .45 * (1 - duck) / .58) + voice * 1.55; R.write_wav(wav, np.tanh(out[:n] * .9) / .95, sr); return F.master(wav)
 
 
 if __name__ == "__main__":   # python src/absurd_beat.py same old/plan.json new/plan.json: may the frames of the old run be used again?

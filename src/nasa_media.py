@@ -33,7 +33,9 @@ https://www.nasa.gov/nasa-brand-center/images-and-media/
 
 ENTRY  {"title", "shows" (one line, what it really shows), "credit", "center", "caption" (NASA's full text), "file" (url on
 images-assets.nasa.gov), "media_type": image|video, "orientation": landscape|portrait|square, "w", "h", "is_artist_concept": true|false,
- optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow",
+ optional: "group", "focus": [x, y] 0-1 (what a crop keeps), "fit": pad|cover, "grow", "crop": [left, top, right, bottom] 0-1 (cuts off the
+ border of a scanned slide before anything else),
+ "plate" (stills only: a few words burned in like the artist label, for a real picture that a viewer could take for something else),
  "not_concept_because" (the caption has a word like "simulated", but this is a real picture: say why),
  "rights_ok_because" (an unknown name in the credit or caption, for example the astronomers of a Hubble picture: say what was checked),
  "people_ok_because" (the caption speaks of astronauts, a crew or a spacewalk: say what is really in the picture),
@@ -154,6 +156,9 @@ def _problem(aid, e):
     f = e.get("focus", [.5, .5])
     if not (isinstance(f, list) and len(f) == 2 and all(_number(v) and 0 <= v <= 1 for v in f)): return "focus is not [x, y] between 0 and 1"
     if e.get("fit", "pad") not in ("pad", "cover") or not (_number(e.get("grow", 1)) and 1 <= e.get("grow", 1) <= 4): return "odd fit or grow"
+    if "plate" in e and not (isinstance(e["plate"], str) and 1 <= len(e["plate"].strip()) <= 40 and e["media_type"] == "image" and not e["is_artist_concept"]): return "plate is not a short text on a real still"
+    c = e.get("crop", [0, 0, 1, 1])
+    if not (isinstance(c, list) and len(c) == 4 and all(_number(v) for v in c) and 0 <= c[0] < c[2] - .3 and 0 <= c[1] < c[3] - .3 and c[2] <= 1 and c[3] <= 1): return "crop is not [left, top, right, bottom] between 0 and 1"
     return None
 
 
@@ -252,15 +257,15 @@ def frame_picture(im, W, H, e, over=1.14):
     return im.crop((x, y, x + cw, y + ch))
 
 
-def label_layer(W, H):
-    """Transparent layer with the "Artist's concept" plate, inside the area that every player and later zoom keeps on screen.
+def label_layer(W, H, text=LABEL):
+    """Transparent layer with the "Artist's concept" plate (or the "plate" of an entry), inside the area that every player and later zoom keeps on screen.
     On a Short it sits in the one band facts.build() leaves free from start to end: title 150-310, badge 280-380, hook card 330-930,
     chips 506-964, captions 926-1512 with text down to 1420, and the player's own texts from about 1550. tests/ builds real Shorts to check it."""
     import render as R
     im = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(im); f = R.font("SemiBold", 34)
-    x0, y0, x1, y1 = d.textbbox((0, 0), LABEL, font=f); w, h = x1 - x0 + 36, y1 - y0 + 24
+    x0, y0, x1, y1 = d.textbbox((0, 0), text, font=f); w, h = x1 - x0 + 36, y1 - y0 + 24
     x, y = (round(W * .075), round(H * .885) - h) if W > H else ((W - w) // 2, round(H * .745))
-    d.rounded_rectangle([x, y, x + w, y + h], 12, fill=(0, 0, 0, 165)); d.text((x + 18 - x0, y + 12 - y0), LABEL, font=f, fill=(255, 255, 255, 235))
+    d.rounded_rectangle([x, y, x + w, y + h], 12, fill=(0, 0, 0, 165)); d.text((x + 18 - x0, y + 12 - y0), text, font=f, fill=(255, 255, 255, 235))
     return im
 
 
@@ -278,8 +283,10 @@ def path_at(t, W, H, over, seed):
 def still_clip(src, out, seconds, landscape, e, seed=""):
     """Slow move over one picture. Frames are cut at sub-pixel positions, because ffmpeg's zoompan shakes on slow moves."""
     W, H = (1920, 1080) if landscape else (1080, 1920); over = 1.14
-    canvas = frame_picture(Image.open(src), W, H, e, over)
-    lab = label_layer(W, H) if e["is_artist_concept"] else None
+    im = Image.open(src)
+    if e.get("crop"): im = im.crop([round(v * (im.height if i % 2 else im.width)) for i, v in enumerate(e["crop"])])  # here, not in frame_picture: longform_sleep crops its pictures itself
+    canvas = frame_picture(im, W, H, e, over)
+    lab = label_layer(W, H) if e["is_artist_concept"] else label_layer(W, H, e["plate"]) if e.get("plate") else None
     n = max(2, round(seconds * FPS))
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)

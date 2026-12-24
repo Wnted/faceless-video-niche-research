@@ -31,3 +31,10 @@ For a person to listen to first (the phonemes match the stated sound, the speech
 - Read as espeak does, no source: Bartimaeus, Nabal, Uzzah.
 - For a person to listen to first, before the Characters episode (about 6 March 2027): Boaz ("bowas", "bowers") and Silas (once "silence"). Both are answers there.
 - The right-or-wrong round also reads one wrong option aloud. The voice check does not cover wrong options. In the three new sets `common_wrong` is always a checked name; the other sets are not guarded this way.
+
+## Sleep 014, Venice (2026-12-24)
+
+- Venetian and Italian names were respelled to an English reading with the Italian sounds (own judgement, not looked up in a dictionary). A hyphen in "ba-oota", "peeay-ta" and "s-chow" costs a second stress.
+- Read as the voice does, no better spelling found: saor ("say-OR"), caveé ("cave-AY").
+- "degli" is respelled "del-yi" (it said "daily" at first).
+- For a person to listen to first: bauta, s'ciao, saor, Schiavoni, Pietro.

@@ -1004,14 +1004,15 @@ def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
         return memo[(text, v)]
     dur, chapters = WL.build(sheets, hook, voice, mp4, tts, seed)
-    thumb_style = thumbs.pick_style(rng, "quiz")
-    still = out / "ws-still.jpg"  # clean worksheet page (no sticky note) as the thumbnail frame
-    try: WL.page(sheets[0][0], sheets[0][1], 1, len(sheets)).save(still, quality=92)
-    except Exception as e: print("worksheet still failed:", str(e)[:200])
-    ok = thumbs.safe_make(jpg, hook, thumb_style, mp4, n, seed, frame=still)
-    still.unlink(missing_ok=True)
-    if not ok:
-        WL.thumbnail(jpg, hook, n, seed)
+    thumb_style = thumbs.try_subject(jpg, thumbs.grid_for(None, ep), thumbs.grid_line(None, ep), style="quiz_grid")  # as the other episodes
+    if not thumb_style:  # live run, pictures missing: a clean worksheet page (no sticky note) as the thumbnail frame
+        thumb_style, still = thumbs.pick_style(rng, "quiz"), out / "ws-still.jpg"
+        try: WL.page(sheets[0][0], sheets[0][1], 1, len(sheets)).save(still, quality=92)
+        except Exception as e: print("worksheet still failed:", str(e)[:200])
+        ok = thumbs.safe_make(jpg, hook, thumb_style, mp4, n, seed, frame=still)
+        still.unlink(missing_ok=True)
+        if not ok:
+            WL.thumbnail(jpg, hook, n, seed)
     if picture:
         title = rng.choice([f"{hook} | Guess the Flag & Emoji Quiz #{ep}",
                             f"Guess the Flag & Emoji Quiz - {n} Questions | Quiz #{ep}",

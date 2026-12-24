@@ -21,7 +21,7 @@ an episode without that file is never uploaded on its own (stock search put a so
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
 --test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
 """
-import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, time, zlib
+import argparse, collections, datetime as dt, json, random, re, subprocess, sys, tempfile, time, zlib
 from pathlib import Path
 import numpy as np
 
@@ -150,6 +150,8 @@ class Clips:
     cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
     planet on a black sky stays whole and visible; "concept": true (puts the
     "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video.
+    pd:<museum>-<object>-<crop> = a public domain picture from a museum's open access collection: laid out like a NASA still, with its
+    collection, accession number, licence and object page on the clip; the description says that the pictures are historical art.
     An id "art:<name>" is a drawing of our own: "file" is its path in this repository (nothing is downloaded), "frame" as above, so
     one drawing can be shown whole and in parts under different ids."""
     WAIT_MAX = 900  # seconds
@@ -189,23 +191,29 @@ class Clips:
             f = (ROOT / self.clips[cid]["file"]).resolve()
             if ROOT.resolve() / "assets" not in f.parents: raise RuntimeError(f"{f} is not under assets/")
             return self.still(cid, f.read_bytes(), out)
-        url = self.clips[cid]["url"]
+        content = self.download(cid)
+        m = self.clips[cid]
+        if m.get("video"):
+            import nasa_media as N
+            raw = out.with_suffix(".src.mp4"); raw.write_bytes(content)
+            N.video_clip(raw, out, m["sec"], True, {"start": m.get("start", 0), "length": m["sec"], "focus": m.get("frame", {}).get("focus"),
+                                                    "is_artist_concept": bool(m.get("concept"))})
+            raw.unlink(missing_ok=True)
+        elif cid.startswith(("nasa:", "pd:")): return self.still(cid, content, out)
+        else:
+            out.write_bytes(content)
+        if facts._probe_ok(out): return out
+        out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+
+    def download(self, cid):
+        url = self.clips[cid]["url"]; kept = self.dir / f"museum_{zlib.crc32(url.encode())}"  # several approved crops can come from one museum file
+        if kept.exists(): return kept.read_bytes()
         for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
             r = self.get(u)
             if r.ok: break
         r.raise_for_status()
-        m = self.clips[cid]
-        if m.get("video"):
-            import nasa_media as N
-            raw = out.with_suffix(".src.mp4"); raw.write_bytes(r.content)
-            N.video_clip(raw, out, m["sec"], True, {"start": m.get("start", 0), "length": m["sec"], "focus": m.get("frame", {}).get("focus"),
-                                                    "is_artist_concept": bool(m.get("concept"))})
-            raw.unlink(missing_ok=True)
-        elif cid.startswith("nasa:"): return self.still(cid, r.content, out)
-        else:
-            out.write_bytes(r.content)
-        if facts._probe_ok(out): return out
-        out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+        if cid.startswith("pd:"): kept.write_bytes(r.content)
+        return r.content
 
     def still(self, cid, data, out):
         """One picture as 20 s of video; build() adds the slow zoom."""
@@ -281,7 +289,16 @@ class Clips:
                          (["The drawn scenes were made for this video. We drew them; they are not photographs or ancient paintings." + (" " + self.note if self.note and not by else "")]
                           if any(i.startswith("art:") for i in ids) else []) +
                          (["Space images from NASA's image library. Some are artist's concepts, not photographs. " + (self.note + " " if self.note else "") + "No endorsement implied. "
-                           "Credits: " + "; ".join(by) + "."] if by else []))
+                           "Credits: " + "; ".join(by) + "."] if by else []) + self.credit_museums(ids))
+
+    def credit_museums(self, ids):
+        """pd: = a public domain picture from a museum's open access collection. The film must say that old art is old art."""
+        used = {self.clips[i]["page"]: self.clips[i] for i in ids if i.startswith("pd:")}
+        if not used: return []
+        by = [b for b, _ in collections.Counter(m["by"].split(" (")[0] for m in used.values() if m["by"] != "Unknown maker").most_common()]  # the full list is in the pin file
+        return ["The pictures are historical art, not images of the day described: old paintings, prints, drawings, photographs and objects. " + (self.note + " " if self.note else "") +
+                f"All are in the public domain, from the open access collections of {' and '.join(sorted({m['collection'] for m in used.values()}))}. By " + "; ".join(by[:14]) +
+                (" and others." if len(by) > 14 else ".")]
 
 
 def stamp_of(sec):
