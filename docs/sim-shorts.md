@@ -57,6 +57,11 @@ The dry run of 14 days puts sim-001 to 006 in slots 1, 6, 11, 16, 21 and 26 of 2
 
 Honest verdict on the frames: a clean, consistent toy look, simple cartoon 3D, not realistic 3D.
 
+## The next six (sim-007 to 012), waiting
+How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written and rendered 2026-12-24 (run 51522867161, 19.3 to 25.3 s). They stand at , so nothing can post them. The videos are only in the draft release : keep it until the later check, then put the approved files in ready/ and set  as written below.
+
+Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" (small.en only), sim-008 "You'd pop out" as "You pop out" (both models; say "You would" if it is rendered again), sim-011 "tonnes. 3,400" as "tons, 3 ,400" (both, only the way it is written). sim-011 uses 0.3 g of water per cubic meter, the same number as facts script 156.
+
 ## The switch
 `"on"` in data/sim_shorts.json. `gap` = other Shorts between two simulated ones, `max` = size of the test. A script is posted only when all of this holds, and it is checked again right before each post:
 1. A second fact check (`pass: 2`) by someone who did not write it: sources opened, calculations repeated, then `python src/sim_core.py --checked sim-007 "name"`. That stores a fingerprint of the text, claim, sources and calculation, so any later edit needs a new check. The body weight table opens through the NCBI service: efetch.fcgi?db=pmc&id=3408371.

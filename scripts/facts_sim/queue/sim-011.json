@@ -238,5 +238,32 @@
   "date": "2026-12-24",
   "pass": 1,
   "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-011.mp4",
+  "sha256": "8b4bb69a4469efed9f4f87d9298c19efc76dec0ba660ff7a5205e3cb13e95fa5",
+  "key": "f3d34a00f9d2b54a",
+  "seconds": 25.3,
+  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "8b4bb69a4469efed9f4f87d9298c19efc76dec0ba660ff7a5205e3cb13e95fa5",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 18.3,
+     "script": "tonnes. 3400",
+     "heard": "tons, 3 ,400"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 18.3,
+     "script": "tonnes. 3400",
+     "heard": "tons, 3 ,400"
+    }
+   ]
+  }
  }
 }

@@ -231,5 +231,32 @@
   "date": "2026-12-24",
   "pass": 1,
   "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-008.mp4",
+  "sha256": "c26d18f674c159be4b782b082730960a61acfd08a9c37613c1bb39fdac040f03",
+  "key": "54b1077bffe957b8",
+  "seconds": 22.4,
+  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "c26d18f674c159be4b782b082730960a61acfd08a9c37613c1bb39fdac040f03",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 9.7,
+     "script": "You'd",
+     "heard": "You"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 9.8,
+     "script": "You'd",
+     "heard": "You"
+    }
+   ]
+  }
  }
 }
