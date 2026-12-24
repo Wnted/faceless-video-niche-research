@@ -71,6 +71,17 @@ def test_refused_channel_is_remembered_and_not_paid_again(world):
     assert "BAD" in st["refused"]
 
 
+def test_a_followed_channel_stays_without_a_new_hit_but_not_in_another_style(world):
+    old = lambda title: channel("NEW", 300_000, title=title)
+    st, _, _ = world(channel("EX", 900_000) + old(GOOD), hits=["NEW0"])
+    late = NOW + dt.timedelta(days=40)
+    st, _, _ = world(channel("EX", 900_000) + old(GOOD), state=st, now=late)
+    assert "NEW" in st["seeds"] and sc.strength(st["seeds"]["NEW"], late) == 0
+    st, _, _ = world(channel("EX", 5, title="Roblox") + old("Roblox gameplay"), state=st, now=late + dt.timedelta(days=1))
+    st, _, _ = world(channel("EX", 5, title="Roblox") + old("Roblox gameplay"), state=st, now=late + dt.timedelta(days=2))
+    assert set(st["seeds"]) == {"EX"} and st["refused"]["NEW"]["why"] == "off topic"  # the hand-picked one stays
+
+
 def test_vet_reasons():
     def why(videos, **ch):
         c = {"videos": {}, "style": False, **ch}; sc.take(c, videos, NOW); return sc.vet(c, NOW)
@@ -82,7 +93,20 @@ def test_vet_reasons():
     assert why(channel("A", 300_000, title="3d animation")) == "no story or explanation words"
     assert why(channel("A", 300_000, sec=12)) == "length"
     assert why(channel("A", 300_000, title="यह क्यों animation")) == "not English"
-    assert why(channel("A", 300_000, n=2)) == "only 2 Shorts"
+    assert why(channel("A", 300_000, n=4)) == "only 4 Shorts"
+    assert why(channel("A", 300_000), name="AndroKidsTv").startswith("for children")
+
+
+def test_words_seen_in_the_first_real_runs():
+    """Good Shorts that the first rules threw out (tags, 'of course', Romanian defaultLanguage), and the clips they must keep out."""
+    f = lambda title, **sn: sc.fits({"title": title, **sn}, 60)
+    assert f("Why Road Signs Are Designed to Break", defaultLanguage="ro") == "" and f("The President Just Wanted a Burger", defaultLanguage="pt-PT") == ""
+    assert f("Why He Fries His Fries Twice", tags=["satisfying", "gaming", "meme"]) == ""
+    for t in ("He Stopped a Zombie Army With the Wrong Door", "Never Pour Curry Outside the Rice Hole!", "The Silent Killer in Your Car", "Why Footballs Have Dimples", "Of Course the Bridge Fell"):
+        assert f(t) == "", t
+    for t in ("The Dog Who Stole Colors #animation #roblox", "How to Make 3D Animated Films", "I Built Captain America's Shield", "Marble Race 3D animation", "3D Printing a Castle"):
+        assert f(t).startswith("off topic"), t
+    assert f("3d Animation video Life Inside the Jail", description="यह जेल") == "language" and f("Why trains hiss", defaultAudioLanguage="hi") == "language"
 
 
 def test_length_edges_and_not_a_short():
@@ -95,7 +119,7 @@ def test_length_edges_and_not_a_short():
 
 def test_at_most_60_seeds_the_weakest_leave(world):
     names = [f"C{i:02}x" for i in range(66)]
-    vs = [v for n, c in enumerate(names) for v in channel(c, 300_000 + n * 1000, n=3)]
+    vs = [v for n, c in enumerate(names) for v in channel(c, 300_000 + n * 1000, n=5)]
     st, api, _ = world(vs, hits=[c + "0" for c in names[17:]], examples=[c + "0" for c in names[:17]])
     st, api, _ = world(vs, hits=[c + "0" for c in names[17:]], examples=[c + "0" for c in names[:17]], state=st, now=NOW + dt.timedelta(days=1))
     assert len(st["seeds"]) == 60 and api.units <= sc.BUDGET
