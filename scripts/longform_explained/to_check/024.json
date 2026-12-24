@@ -1,0 +1,716 @@
+{
+ "id": "024",
+ "order": 27,
+ "title": "How Long Would You Last Near Every Kind of Black Hole?",
+ "topic": "space and earth science",
+ "pattern": "every_kind",
+ "hook_text": "HOW LONG WOULD YOU LAST?",
+ "thumb_text": "28 SECONDS INSIDE",
+ "thumb_subject": "black_hole",
+ "alt_title": "Why the Biggest Black Holes Would Let You In Alive",
+ "hook": "You are falling toward a black hole. If it is a small one, it tears you apart before you even arrive. If it is a giant, you fall right through its edge and feel nothing at all. So how long would you last? The answer goes from a split second to a whole working day.",
+ "description": "A small black hole tears you apart before you reach it. A giant one lets you fall through its edge without feeling a thing. We take a real space suit with eight and a half hours of air to every kind of black hole, from one smaller than an atom to TON 618, and work out how long you would last. Then we switch the light and the hot gas back on, and the order changes. Our own numbers are for black holes that do not spin.",
+ "tags": [
+  "black hole",
+  "black holes",
+  "what if you fell into a black hole",
+  "spaghettification",
+  "sagittarius a",
+  "ton 618",
+  "m87",
+  "event horizon",
+  "space",
+  "astronomy"
+ ],
+ "insight": {
+  "chapter": 4,
+  "line": 2,
+  "math": "stretch over L = 2 m reaches a = 98 m/s2 at r^3 = 2GML/a; time left t = (2/3) x sqrt(r^3/(2GM)) = (2/3) x sqrt(L/a) = (2/3) x sqrt(2/98) = 0.095 s, the mass drops out"
+ },
+ "chapters": [
+  {
+   "heading": "The rules",
+   "lines": [
+    {
+     "text": "Here are the rules. You wear a real space suit, with air for eight and a half hours.",
+     "visual": "astronaut floating",
+     "visual2": "astronaut helmet"
+    },
+    {
+     "text": "You have no engine. You just fall, straight in, as if you had started from very far away.",
+     "visual": "falling through space",
+     "visual2": "stars moving"
+    },
+    {
+     "text": "In round one, there is only the black hole. No hot gas and no light around it. In round two, we switch all of that on.",
+     "visual": "black hole",
+     "visual2": "light switch"
+    },
+    {
+     "text": "And we need one number for being torn apart. Gravity pulls harder on whatever is closer.",
+     "visual": "gravity",
+     "visual2": "rope pulling"
+    },
+    {
+     "text": "So if you fall feet first, your feet are pulled more than your head. That difference stretches you.",
+     "visual": "feet dangling",
+     "visual2": "stretching rubber band"
+    },
+    {
+     "text": "Scientists really call this spaghettification. We say that you are lost when the stretch reaches ten times your normal weight. That limit is our own choice, and you will soon see why it hardly matters.",
+     "visual": "spaghetti",
+     "visual2": "weight scale"
+    },
+    {
+     "text": "One more thing. Real black holes spin. Ours stand still, to keep the math honest and simple.",
+     "visual": "spinning galaxy",
+     "visual2": "writing equations"
+    }
+   ]
+  },
+  {
+   "heading": "The bullet",
+   "lines": [
+    {
+     "text": "The first kind may not exist at all. These black holes would have been made just after the Big Bang.",
+     "visual": "big bang",
+     "visual2": "deep space"
+    },
+    {
+     "text": "Take one that weighs 140 billion tons. That is as much as a rocky asteroid about three miles wide.",
+     "visual": "asteroid",
+     "visual2": "mountain peak"
+    },
+    {
+     "text": "And it would be smaller than a single atom.",
+     "visual": "atom model",
+     "visual2": "microscope"
+    },
+    {
+     "text": "In 2025, a scientist worked out what happens if one of these goes straight through a person.",
+     "visual": "scientist writing",
+     "visual2": "bullet slow motion"
+    },
+    {
+     "text": "Your body does not get sucked in. The black hole is much too small and much too fast for that. But it drags a shock wave behind it, like a bullet.",
+     "visual": "shock wave",
+     "visual2": "bullet slow motion"
+    },
+    {
+     "text": "Around that weight, it begins to be deadly. A much lighter one could pass through you without a serious wound.",
+     "visual": "x ray body",
+     "visual2": "human silhouette"
+    },
+    {
+     "text": "Do not lose sleep over it. By the same paper, there would be far too few of them for anybody to ever notice.",
+     "visual": "sleeping person",
+     "visual2": "starry sky"
+    }
+   ]
+  },
+  {
+   "heading": "The one with a star",
+   "lines": [
+    {
+     "text": "The next kind is real, and we know where some of them live. When a very big star dies, its core can fall in on itself.",
+     "visual": "supernova explosion",
+     "visual2": "dying star"
+    },
+    {
+     "text": "One of them has a star like our own going around it. It is about 1,560 light years away, and it weighs more than nine Suns.",
+     "visual": "star field",
+     "visual2": "black hole"
+    },
+    {
+     "text": "All of that sits inside a ball with an edge only 17 miles from its center. You could drive across it in half an hour, if there were a road.",
+     "visual": "city aerial night",
+     "visual2": "highway driving"
+    },
+    {
+     "text": "That edge is called the event horizon. Behind it, not even light gets out.",
+     "visual": "black hole",
+     "visual2": "light beam dark"
+    },
+    {
+     "text": "So you fall. You pass the mark of one million miles, and from there it takes only 14 minutes.",
+     "visual": "falling through space",
+     "visual2": "clock ticking"
+    },
+    {
+     "text": "For almost all of that time, you feel nothing. You are floating, like an astronaut in orbit.",
+     "visual": "astronaut floating",
+     "visual2": "calm water"
+    },
+    {
+     "text": "Then, about 2,300 miles from the center, the stretch reaches our limit. You are moving at 16,000 miles a second, and you are still far outside the edge.",
+     "visual": "stretching rubber band",
+     "visual2": "speed lights tunnel"
+    },
+    {
+     "text": "From that moment to the center, there is about one tenth of a second left. Remember that number.",
+     "visual": "stopwatch",
+     "visual2": "dark tunnel"
+    }
+   ]
+  },
+  {
+   "heading": "The strange number",
+   "lines": [
+    {
+     "text": "You would think that a bigger black hole does this faster. Or maybe slower. So we ran the numbers for all of them.",
+     "visual": "calculator",
+     "visual2": "writing equations"
+    },
+    {
+     "text": "And something odd came out. From our limit to the center, it is always the same. 0.095 seconds.",
+     "visual": "stopwatch",
+     "visual2": "numbers on screen"
+    },
+    {
+     "text": "For the one that weighs nine Suns. For one with nine million Suns. For one with nine billion.",
+     "visual": "sun surface",
+     "visual2": "galaxy"
+    },
+    {
+     "text": "A heavier hole starts to pull you apart from farther out. But you are also falling faster, and the two cancel out exactly.",
+     "visual": "scales balance",
+     "visual2": "falling through space"
+    },
+    {
+     "text": "And if you are tougher than we think? Say you can stand a hundred times your weight. Then you get even less. Only the last 0.03 seconds would hurt.",
+     "visual": "strong athlete",
+     "visual2": "stopwatch"
+    },
+    {
+     "text": "From the first gentle pull, as strong as hanging from a bar, to the very end, there are 0.3 seconds. That is one slow blink.",
+     "visual": "hanging from bar",
+     "visual2": "eye blinking close up"
+    },
+    {
+     "text": "So the size of the black hole does not change how you go. It changes where. And that changes everything.",
+     "visual": "road sign fork",
+     "visual2": "black hole"
+    }
+   ]
+  },
+  {
+   "heading": "The one in the middle",
+   "lines": [
+    {
+     "text": "Between the star size and the giants, there is a gap. Astronomers have only a few candidates for it.",
+     "visual": "star cluster",
+     "visual2": "telescope night"
+    },
+    {
+     "text": "One of them may sit in a huge ball of stars called Omega Centauri. Seven stars in its middle move so fast that something heavy seems to hold them.",
+     "visual": "star cluster",
+     "visual2": "stars moving"
+    },
+    {
+     "text": "If that is right, it weighs at least 8,200 Suns. Other astronomers still doubt it.",
+     "visual": "telescope night",
+     "visual2": "astronomer"
+    },
+    {
+     "text": "Its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.",
+     "visual": "earth from space",
+     "visual2": "closed door"
+    },
+    {
+     "text": "Now make it a little heavier. At around 15,000 Suns, the two lines meet.",
+     "visual": "crossing roads aerial",
+     "visual2": "writing equations"
+    },
+    {
+     "text": "And above that, the order changes. You cross the edge first, and only then does it begin to hurt.",
+     "visual": "door opening",
+     "visual2": "dark tunnel"
+    },
+    {
+     "text": "From here on, every black hole lets you in alive.",
+     "visual": "open door light",
+     "visual2": "black hole"
+    }
+   ]
+  },
+  {
+   "heading": "The one at the center of our galaxy",
+   "lines": [
+    {
+     "text": "In the middle of the Milky Way sits a black hole called Sagittarius A star. It weighs about 4.3 million Suns.",
+     "visual": "milky way",
+     "visual2": "galaxy"
+    },
+    {
+     "text": "Its edge is almost eight million miles from the center. That makes it about 18 times as wide as the Sun.",
+     "visual": "sun",
+     "visual2": "black hole"
+    },
+    {
+     "text": "You come in feet first, and you wait for the pull. Nothing. At the edge, the stretch is far weaker than what your body feels when you simply stand on Earth.",
+     "visual": "astronaut floating",
+     "visual2": "standing feet"
+    },
+    {
+     "text": "There is no wall, and no bump. You could cross the line while you are looking at your watch, and never know.",
+     "visual": "checking watch",
+     "visual2": "dark tunnel"
+    },
+    {
+     "text": "But now you cannot turn around. Every road leads to the center, and it takes 28 seconds.",
+     "visual": "dead end road",
+     "visual2": "stopwatch"
+    },
+    {
+     "text": "For almost all of those seconds you are fine. You could say goodbye. Nobody outside would ever hear it.",
+     "visual": "astronaut helmet",
+     "visual2": "empty room"
+    },
+    {
+     "text": "Then comes the same last tenth of a second.",
+     "visual": "stopwatch",
+     "visual2": "light fading"
+    }
+   ]
+  },
+  {
+   "heading": "The giants",
+   "lines": [
+    {
+     "text": "It gets stranger. In the galaxy M87, there is a black hole of six and a half billion Suns. It was the first one that we ever got a picture of.",
+     "visual": "galaxy",
+     "visual2": "telescope dish array"
+    },
+    {
+     "text": "Its edge is about three times as far from the center as Pluto is from the Sun.",
+     "visual": "pluto planet",
+     "visual2": "solar system"
+    },
+    {
+     "text": "Fall through that edge, and you have almost twelve hours until the center.",
+     "visual": "clock ticking",
+     "visual2": "falling through space"
+    },
+    {
+     "text": "But your suit has air for eight and a half. So inside this one, it is not the black hole that gets you. You run out of air on the way.",
+     "visual": "oxygen tank",
+     "visual2": "empty gauge"
+    },
+    {
+     "text": "And then there is TON 618, one of the heaviest that we know. By one estimate, it is 40 billion Suns.",
+     "visual": "black hole",
+     "visual2": "deep space"
+    },
+    {
+     "text": "From its edge to its center, you would fall for three whole days.",
+     "visual": "sunrise time lapse",
+     "visual2": "calendar pages"
+    },
+    {
+     "text": "So if you must fall into a black hole, take the biggest one you can find.",
+     "visual": "astronaut floating",
+     "visual2": "thumbs up"
+    }
+   ]
+  },
+  {
+   "heading": "Round two, with the lights on",
+   "lines": [
+    {
+     "text": "Now we switch everything back on. Because many black holes are not dark at all.",
+     "visual": "light switch",
+     "visual2": "black hole"
+    },
+    {
+     "text": "When gas falls in, it first goes around and around, like water above a drain. It rubs, and it gets hot.",
+     "visual": "water drain vortex",
+     "visual2": "hot glowing gas"
+    },
+    {
+     "text": "Around a black hole called Cygnus X-1, which pulls gas from a giant blue star, that gas reaches millions of degrees. It shines in X-rays.",
+     "visual": "blue star",
+     "visual2": "x ray"
+    },
+    {
+     "text": "And TON 618, the gentle giant? Its gas gives off more light than 100 trillion Suns.",
+     "visual": "quasar",
+     "visual2": "bright light"
+    },
+    {
+     "text": "So we did the math. Even from 160 light years away, it would look as bright as our Sun does in the sky.",
+     "visual": "sun in sky",
+     "visual2": "writing equations"
+    },
+    {
+     "text": "At ten light years, it is about 260 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.",
+     "visual": "sun surface",
+     "visual2": "fire close up"
+    },
+    {
+     "text": "So the black hole that is the kindest to fall into is the one that you would never reach.",
+     "visual": "closed gate",
+     "visual2": "bright light"
+    },
+    {
+     "text": "The one in our own galaxy is quiet, for now. Very little is falling in. It is still the best choice on the list.",
+     "visual": "milky way",
+     "visual2": "calm water"
+    }
+   ]
+  },
+  {
+   "heading": "How to come back",
+   "lines": [
+    {
+     "text": "There is one last way to do it. You do not fall in at all. You go around.",
+     "visual": "orbit animation",
+     "visual2": "spinning top"
+    },
+    {
+     "text": "A black hole does not suck things in like a vacuum cleaner. From far away, it pulls like anything else with the same weight.",
+     "visual": "vacuum cleaner",
+     "visual2": "planet orbit"
+    },
+    {
+     "text": "If the Sun turned into a black hole tonight, the Earth would just keep going around it, in the dark and in the cold.",
+     "visual": "earth from space",
+     "visual2": "frozen landscape"
+    },
+    {
+     "text": "But there is a closest safe circle. For a black hole that does not spin, it is at three times the size of the edge. Any closer, and you spiral in.",
+     "visual": "whirlpool",
+     "visual2": "warning sign"
+    },
+    {
+     "text": "Park there, above our own Sagittarius A star. You go around about once every half hour, and time itself runs slower for you.",
+     "visual": "clock ticking",
+     "visual2": "orbit animation"
+    },
+    {
+     "text": "You stay until your air is almost gone. Eight and a half hours. Then you come home, and for everybody else, twelve hours have passed.",
+     "visual": "checking watch",
+     "visual2": "opening front door"
+    },
+    {
+     "text": "That is real time travel. It only works in one direction, and there is no way to give the hours back.",
+     "visual": "hourglass",
+     "visual2": "road sign fork"
+    }
+   ]
+  },
+  {
+   "heading": "The scoreboard",
+   "lines": [
+    {
+     "text": "So, who lets you live the longest? The tiny one goes through you in an instant. The one made from a star needs a tenth of a second.",
+     "visual": "podium",
+     "visual2": "stopwatch"
+    },
+    {
+     "text": "Our own giant gives you 28 seconds behind the edge. And in M87, you last until your air runs out.",
+     "visual": "milky way",
+     "visual2": "oxygen tank"
+    },
+    {
+     "text": "But that was with the lights off. With the lights on, stay away from the bright ones, and take the quiet one at home. Then 28 seconds is the best that anybody can offer you.",
+     "visual": "light switch",
+     "visual2": "milky way"
+    },
+    {
+     "text": "And what would your friends see, if they watched from far away? Not that. For them, you get slower and slower as you come close to the edge. You fade, and they never see you cross.",
+     "visual": "telescope night",
+     "visual2": "light fading"
+    },
+    {
+     "text": "You feel yourself fall through. They see you stop. And as strange as it sounds, both of you are right.",
+     "visual": "two people looking",
+     "visual2": "black hole"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "NASA Science, Black Holes: https://science.nasa.gov/universe/black-holes/",
+  "NASA Science, Black Hole Types: https://science.nasa.gov/universe/black-holes/types/",
+  "NASA Science, Black Hole Anatomy: https://science.nasa.gov/universe/black-holes/anatomy/",
+  "Gravitational effects of a small primordial black hole passing through the human body (2025): https://arxiv.org/abs/2502.09734",
+  "A Sun-like star orbiting a black hole, Gaia BH1 (2022): https://arxiv.org/abs/2209.06833",
+  "Häberle et al., Fast-moving stars around an intermediate-mass black hole in Omega Centauri (2024): https://arxiv.org/abs/2405.06015",
+  "GRAVITY Collaboration, mass distribution in the Galactic Centre (2022): https://arxiv.org/abs/2112.07478",
+  "Event Horizon Telescope Collaboration, M87 shadow and mass (2019): https://arxiv.org/abs/1906.11243",
+  "Wikipedia, Spaghettification: https://en.wikipedia.org/wiki/Spaghettification",
+  "Wikipedia, Primordial black hole: https://en.wikipedia.org/wiki/Primordial_black_hole",
+  "Wikipedia, Gaia BH1: https://en.wikipedia.org/wiki/Gaia_BH1",
+  "Wikipedia, Omega Centauri: https://en.wikipedia.org/wiki/Omega_Centauri",
+  "Wikipedia, Supermassive black hole: https://en.wikipedia.org/wiki/Supermassive_black_hole",
+  "Wikipedia, Sagittarius A*: https://en.wikipedia.org/wiki/Sagittarius_A*",
+  "Wikipedia, Messier 87: https://en.wikipedia.org/wiki/Messier_87",
+  "Wikipedia, TON 618: https://en.wikipedia.org/wiki/TON_618",
+  "Wikipedia, Cygnus X-1: https://en.wikipedia.org/wiki/Cygnus_X-1",
+  "Wikipedia, Innermost stable circular orbit: https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit",
+  "Wikipedia, Black hole: https://en.wikipedia.org/wiki/Black_hole",
+  "Wikipedia, Extravehicular Mobility Unit: https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
+  "Wikipedia, Blinking: https://en.wikipedia.org/wiki/Blinking"
+ ],
+ "evidence": [
+  {
+   "at": "hook",
+   "calc": "range: 0.095 s from our limit to the centre (4/2) up to 8.5 h of suit air in M87 (7/4)"
+  },
+  {
+   "at": "1/1",
+   "url": "https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
+   "access": "opened"
+  },
+  {
+   "at": "1/4",
+   "url": "https://en.wikipedia.org/wiki/Spaghettification",
+   "access": "opened"
+  },
+  {
+   "at": "1/6",
+   "url": "https://en.wikipedia.org/wiki/Spaghettification",
+   "access": "opened"
+  },
+  {
+   "at": "1/6",
+   "url": "https://science.nasa.gov/universe/black-holes/",
+   "access": "opened"
+  },
+  {
+   "at": "1/7",
+   "url": "https://en.wikipedia.org/wiki/Black_hole",
+   "access": "opened"
+  },
+  {
+   "at": "2/1",
+   "url": "https://en.wikipedia.org/wiki/Primordial_black_hole",
+   "access": "opened"
+  },
+  {
+   "at": "2/2",
+   "calc": "1.4e17 g = 1.4e14 kg = 1.4e11 t; sphere at 2,500 kg/m3: V = 5.6e10 m3, diameter 4,750 m = 3.0 miles"
+  },
+  {
+   "at": "2/3",
+   "calc": "2GM/c2 = 1.485e-27 x 1.4e14 = 2.1e-13 m; an atom is about 1e-10 m"
+  },
+  {
+   "at": "2/4",
+   "url": "https://arxiv.org/abs/2502.09734",
+   "access": "opened"
+  },
+  {
+   "at": "2/5",
+   "url": "https://arxiv.org/abs/2502.09734",
+   "access": "opened"
+  },
+  {
+   "at": "2/6",
+   "url": "https://arxiv.org/abs/2502.09734",
+   "access": "opened"
+  },
+  {
+   "at": "2/7",
+   "url": "https://arxiv.org/abs/2502.09734",
+   "access": "opened"
+  },
+  {
+   "at": "3/1",
+   "url": "https://science.nasa.gov/universe/black-holes/types/",
+   "access": "opened"
+  },
+  {
+   "at": "3/2",
+   "url": "https://en.wikipedia.org/wiki/Gaia_BH1",
+   "access": "opened"
+  },
+  {
+   "at": "3/2",
+   "url": "https://arxiv.org/abs/2209.06833",
+   "access": "opened"
+  },
+  {
+   "at": "3/3",
+   "calc": "9.27 to 9.62 Suns x 2.954 km = 27.4 to 28.4 km = 17.0 to 17.7 miles; across = 34 to 35 miles, half an hour at 70 mph"
+  },
+  {
+   "at": "3/4",
+   "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+   "access": "opened"
+  },
+  {
+   "at": "3/5",
+   "calc": "radial fall from rest far away: time from r to the centre = (2/3) x sqrt(r^3 / (2GM)); r = 1.609e9 m, 9.27 to 9.62 Suns: 867 to 852 s = 14 min (own time of the falling person, exact also in Schwarzschild)"
+  },
+  {
+   "at": "3/7",
+   "calc": "stretch over 2 m = 2GM x 2 / r^3 = 98 m/s2: r = 3,690 to 3,733 km = 2,290 to 2,320 miles; speed there c x sqrt(Rs/r) = 0.086 c = 16,000 miles/s"
+  },
+  {
+   "at": "3/8",
+   "calc": "(2/3) x sqrt(L/a) with L = 2 m, a = 98 m/s2 = 0.095 s"
+  },
+  {
+   "at": "4/2",
+   "calc": "put r^3 = 2GML/a into t = (2/3) sqrt(r^3/(2GM)): GM drops out, t = (2/3) sqrt(L/a) = 0.095 s for every mass"
+  },
+  {
+   "at": "4/5",
+   "calc": "a = 980 m/s2: (2/3) x sqrt(2/980) = 0.030 s"
+  },
+  {
+   "at": "4/6",
+   "calc": "a = 9.8 m/s2: (2/3) x sqrt(2/9.8) = 0.30 s"
+  },
+  {
+   "at": "4/6",
+   "url": "https://en.wikipedia.org/wiki/Blinking",
+   "access": "opened"
+  },
+  {
+   "at": "5/1",
+   "url": "https://arxiv.org/abs/2405.06015",
+   "access": "opened"
+  },
+  {
+   "at": "5/2",
+   "url": "https://arxiv.org/abs/2405.06015",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://en.wikipedia.org/wiki/Omega_Centauri",
+   "access": "opened"
+  },
+  {
+   "at": "5/4",
+   "calc": "8,200 Suns: Rs = 24,220 km = 15,050 miles; limit at 35,420 km = 22,010 miles"
+  },
+  {
+   "at": "5/5",
+   "calc": "Rs = limit radius when (2GM/c2)^3 = 2GML/a, so M = 14,500 Suns"
+  },
+  {
+   "at": "6/1",
+   "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+   "access": "opened"
+  },
+  {
+   "at": "6/1",
+   "url": "https://arxiv.org/abs/2112.07478",
+   "access": "opened"
+  },
+  {
+   "at": "6/2",
+   "calc": "4.3e6 x 2.954 km = 12.7 million km = 7.9 million miles; Sun radius 432,000 miles: 18 times"
+  },
+  {
+   "at": "6/3",
+   "calc": "2GM x 2 m / Rs^3 = 0.0011 m/s2, about 9,000 times weaker than 9.8 m/s2"
+  },
+  {
+   "at": "6/3",
+   "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
+   "access": "opened"
+  },
+  {
+   "at": "6/4",
+   "url": "https://en.wikipedia.org/wiki/Spaghettification",
+   "access": "opened"
+  },
+  {
+   "at": "6/5",
+   "calc": "4GM/(3c3) = 6.57e-6 s x 4.3e6 = 28 s"
+  },
+  {
+   "at": "7/1",
+   "url": "https://arxiv.org/abs/1906.11243",
+   "access": "opened"
+  },
+  {
+   "at": "7/1",
+   "url": "https://en.wikipedia.org/wiki/Messier_87",
+   "access": "opened"
+  },
+  {
+   "at": "7/2",
+   "url": "https://en.wikipedia.org/wiki/Messier_87",
+   "access": "opened"
+  },
+  {
+   "at": "7/3",
+   "calc": "6.57e-6 s x 6.5e9 = 42,700 s = 11.9 h"
+  },
+  {
+   "at": "7/5",
+   "url": "https://en.wikipedia.org/wiki/TON_618",
+   "access": "opened"
+  },
+  {
+   "at": "7/6",
+   "calc": "6.57e-6 s x 40.7e9 = 267,000 s = 3.1 days (with the other estimate, 66 billion Suns: 5.0 days)"
+  },
+  {
+   "at": "8/2",
+   "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+   "access": "opened"
+  },
+  {
+   "at": "8/3",
+   "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
+   "access": "opened"
+  },
+  {
+   "at": "8/4",
+   "url": "https://en.wikipedia.org/wiki/TON_618",
+   "access": "opened"
+  },
+  {
+   "at": "8/5",
+   "calc": "4e40 W / (4 pi d2) = 1,361 W/m2: d = 1.53e18 m = 162 light years (equal in all directions, nothing in the way). 4e40 W is 104 trillion Suns of 3.83e26 W"
+  },
+  {
+   "at": "8/6",
+   "calc": "(162/10)^2 = 261; nearest star 4.24 light years"
+  },
+  {
+   "at": "8/6",
+   "url": "https://en.wikipedia.org/wiki/Gaia_BH27",
+   "access": "opened"
+  },
+  {
+   "at": "8/8",
+   "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+   "access": "opened"
+  },
+  {
+   "at": "9/2",
+   "url": "https://science.nasa.gov/universe/black-holes/",
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "url": "https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "calc": "r = 6GM/c2 = 3.81e10 m: 2 pi sqrt(r3/GM) = 1,960 s = 33 min (clock far away); own clock x sqrt(1 - 3/6) = 0.707: 23 min"
+  },
+  {
+   "at": "9/6",
+   "calc": "8.5 h / 0.707 = 12.0 h"
+  },
+  {
+   "at": "10/4",
+   "url": "https://en.wikipedia.org/wiki/Black_hole",
+   "access": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "note": "Written and checked by the writer. Open for the second check: do every calculation again; the limit of 10 g over 2 m is our own choice and the script says so; Omega Centauri is disputed (said in 5/3); the masses of TON 618 differ (40.7 or 66 billion Suns); 8/8 'very little is falling in' rests on the Wikipedia passages on its low luminosity; M87 7.2 billion in an older paper. TON 618's light: the Wikipedia page gives 4e40 W and also 140 trillion Suns, which do not agree (4e40 W is 104 trillion). 8/4 to 8/6 all use 4e40 W; with 140 trillion it would be 187 light years and 350 times."
+ }
+}
