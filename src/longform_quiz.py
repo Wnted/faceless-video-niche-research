@@ -5,6 +5,7 @@ after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (da
 Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
 then Easter (4 weeks before -> Easter Sunday, computed per year; data/easter_trivia.json);
 --special <season>|none forces / disables. --special flags = the one-off with all 195 flags (src/flag_longform.py).
+--special pub = the five-round pub quiz (src/pub_quiz.py), only by hand.
 
 Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min allows mid-roll ads.
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5] [--theme Space]
@@ -959,7 +960,8 @@ SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *
                  "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a),
                  "stpatricks": lambda *a: make_stpatricks(*a), "easter": lambda *a: make_easter(*a)}
 # Episodes that only ever start by hand (--special <name>): never by date, never as a bandit arm, no fallback episode.
-ONE_OFFS = ("flags",)  # src/flag_longform.py: all 195 flags; blocked for upload until flag_longform.publish_block() says None
+ONE_OFFS = ("flags",  # src/flag_longform.py: all 195 flags; blocked for upload until flag_longform.publish_block() says None
+            "pub")    # src/pub_quiz.py: five rounds, five games; can be made again until its banks are empty (capacity())
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -1077,7 +1079,8 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
         if not thumbs.safe_make(jpg, inf["thumb"], style, None, n, seed, thumb_text=inf["thumb"], frame=still):
             thumbnail(jpg, inf["thumb"], n, THEMES[theme_i], np.random.default_rng(seed))
         if own: own.unlink(missing_ok=True)
-    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "))
+    lt, title = titles.pick(titles.QUIZ, rng, "quiz_long", **goal(rounds), theme=inf["adj"], about=inf["about"].title().replace("The ", "the "),
+                             span=inf.get("span", titles.EASY_HARD))
     arms = {"hook": hook_t, "voice": voice, "theme": str(theme_i), "format": "longform_native", "thumb_style": style,
             "lq_len": "std", "lt_title": lt, "quiz_theme": slug}
     meta = {"file": mp4.name, "thumbnail": jpg.name, "title": title,
@@ -1085,7 +1088,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
             "description": QT.description(rounds, theme, chapters, ts), "category": "Trivia", "seed": seed, "arms": arms,
             "duration": round(dur, 1), "rounds": [r["name"] for r in rounds], "question_ids": [q["id"] for q in qs],
             "tags": [f"{inf['adj'].lower()} quiz", f"{inf['adj'].lower()} trivia", f"{inf['adj'].lower()} questions and answers",
-                     "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz"],
+                     "trivia quiz", f"{n} trivia questions", "quiz with answers", "quiz", "trivia", "easy to hard quiz" if "curve" not in inf else "50 question quiz"],
             "tiktok_caption": f"{inf['adj']} quiz: can you score {goal(rounds)['g']} of {goal(rounds)['p']} points? #quiz #trivia #fyp"}
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     Q.mark_used(qs)
@@ -1124,7 +1127,7 @@ def main():
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
                          "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
                          "(4 weeks before -> Easter Sunday); a season name = force it; none = never; "
-                         "flags = the one-off with all 195 flags (src/flag_longform.py)")
+                         "flags = the one-off with all 195 flags (src/flag_longform.py); pub = the five-round pub quiz (src/pub_quiz.py)")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -1136,9 +1139,9 @@ def main():
     ep = len(made) + 1
     now = dt.datetime.now(dt.timezone.utc)
     if a.special in ONE_OFFS:
-        import flag_longform
+        import flag_longform, pub_quiz
         (ROOT / a.out).mkdir(exist_ok=True)
-        return flag_longform.make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+        return {"flags": flag_longform, "pub": pub_quiz}[a.special].make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
     kind = season_due(now, made, a.special, lang)
     if kind:
         import os

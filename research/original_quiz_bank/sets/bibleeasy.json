@@ -1,0 +1,852 @@
+[
+ {
+  "id": "bibleeasy-01",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did God make on the first day of creation?",
+  "options": [
+   "Animals",
+   "Light",
+   "Stars",
+   "Trees"
+  ],
+  "answer": "Light",
+  "difficulty": 1,
+  "why": "The sun and the moon only appear later, on the fourth day.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-02",
+  "theme": "The Bible: Easy Mix",
+  "q": "How did God stop the building of the Tower of Babel?",
+  "options": [
+   "He burned it with fire",
+   "He confused their language",
+   "He sent a great flood",
+   "He shook the ground"
+  ],
+  "answer": "He confused their language",
+  "difficulty": 1,
+  "why": "The builders used bricks instead of stone, and tar in place of mortar.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-03",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Adam do for the animals God brought to him?",
+  "options": [
+   "He built them pens",
+   "He counted them",
+   "He fed them grain",
+   "He gave them names"
+  ],
+  "answer": "He gave them names",
+  "difficulty": 1,
+  "why": "None of them was the right helper for him, so God made Eve next.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-04",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Adam and Eve sew together to cover themselves?",
+  "options": [
+   "Bird feathers",
+   "Fig leaves",
+   "Palm branches",
+   "Sheepskins"
+  ],
+  "answer": "Fig leaves",
+  "difficulty": 1,
+  "why": "God made them coats of skin before he sent them out of Eden.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-05",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Joseph's brothers dip his coat in to fool their father?",
+  "options": [
+   "Berry juice",
+   "Goat's blood",
+   "Red wine",
+   "River mud"
+  ],
+  "answer": "Goat's blood",
+  "difficulty": 1,
+  "why": "Jacob believed that a wild animal had killed his son and mourned for many days.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-06",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Joseph explain to Pharaoh?",
+  "options": [
+   "His dreams",
+   "His maps",
+   "His wounds",
+   "The stars"
+  ],
+  "answer": "His dreams",
+  "difficulty": 1,
+  "why": "Seven fat cows stood for seven good years, and seven thin ones for famine.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-07",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Moses have to take off at the burning bush?",
+  "options": [
+   "His belt",
+   "His cloak",
+   "His ring",
+   "His sandals"
+  ],
+  "answer": "His sandals",
+  "difficulty": 1,
+  "why": "God told him that the place where he stood was holy ground.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-08",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Moses's staff become when he threw it down?",
+  "options": [
+   "A bird",
+   "A snake",
+   "A sword",
+   "A tree"
+  ],
+  "answer": "A snake",
+  "difficulty": 1,
+  "why": "He ran away from it first, but then God had him grab its tail.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-09",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which animals came up from the river in the second plague?",
+  "options": [
+   "Crocodiles",
+   "Frogs",
+   "Rats",
+   "Turtles"
+  ],
+  "answer": "Frogs",
+  "difficulty": 1,
+  "why": "They got into the beds and ovens, and later lay dead in stinking heaps.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-10",
+  "theme": "The Bible: Easy Mix",
+  "q": "What led the Israelites through the desert at night?",
+  "options": [
+   "A bright star",
+   "A pillar of fire",
+   "A trail of lamps",
+   "A white dove"
+  ],
+  "answer": "A pillar of fire",
+  "difficulty": 1,
+  "why": "During the day, a pillar of cloud went ahead of them.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-11",
+  "theme": "The Bible: Easy Mix",
+  "q": "The Promised Land was said to flow with milk and what?",
+  "options": [
+   "Honey",
+   "Oil",
+   "Water",
+   "Wine"
+  ],
+  "answer": "Honey",
+  "difficulty": 1,
+  "why": "Moses heard those words from God at the burning bush.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-12",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which instrument did David play for King Saul?",
+  "options": [
+   "A drum",
+   "A flute",
+   "A harp",
+   "A trumpet"
+  ],
+  "answer": "A harp",
+  "difficulty": 1,
+  "why": "Every time he played, the troubled king felt better again.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-13",
+  "theme": "The Bible: Easy Mix",
+  "q": "How many days did Jonah spend inside the great fish?",
+  "options": [
+   "1",
+   "3",
+   "40",
+   "7"
+  ],
+  "answer": "3",
+  "difficulty": 1,
+  "why": "He prayed in there, and then the fish threw him up on dry land.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-14",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Mary lay the newborn Jesus in?",
+  "options": [
+   "A basket",
+   "A boat",
+   "A manger",
+   "A royal cradle"
+  ],
+  "answer": "A manger",
+  "difficulty": 1,
+  "why": "There was no room for the family in the inn.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-15",
+  "theme": "The Bible: Easy Mix",
+  "q": "What led the wise men to the young Jesus?",
+  "options": [
+   "A cloud",
+   "A dove",
+   "A shepherd",
+   "A star"
+  ],
+  "answer": "A star",
+  "difficulty": 1,
+  "why": "They brought him three kinds of gifts, one of them gold.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-16",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus calm during a boat trip with his disciples?",
+  "options": [
+   "A fight",
+   "A fire",
+   "A storm",
+   "A whale"
+  ],
+  "answer": "A storm",
+  "difficulty": 1,
+  "why": "He had been asleep on a cushion until they woke him in fear.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-17",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus use with five loaves to feed a huge crowd?",
+  "options": [
+   "Two eggs",
+   "Two fish",
+   "Two lambs",
+   "Two pots of soup"
+  ],
+  "answer": "Two fish",
+  "difficulty": 1,
+  "why": "The leftovers filled twelve baskets after about five thousand men had eaten.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-18",
+  "theme": "The Bible: Easy Mix",
+  "q": "What was the trade of Jesus, according to Mark's Gospel?",
+  "options": [
+   "Carpenter",
+   "Fisherman",
+   "Potter",
+   "Shepherd"
+  ],
+  "answer": "Carpenter",
+  "difficulty": 1,
+  "why": "People in his hometown said so in surprise when they heard him teach.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-19",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus tell people to do with their enemies?",
+  "options": [
+   "Avoid them",
+   "Fight them",
+   "Judge them",
+   "Love them"
+  ],
+  "answer": "Love them",
+  "difficulty": 1,
+  "why": "He pointed out that the sun rises on good and evil people alike.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-20",
+  "theme": "The Bible: Easy Mix",
+  "q": "What does Psalm 23 call the Lord?",
+  "options": [
+   "My father",
+   "My judge",
+   "My shepherd",
+   "My shield"
+  ],
+  "answer": "My shepherd",
+  "difficulty": 1,
+  "why": "The same psalm walks through the valley of the shadow of death.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/psalms.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-21",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which bird was heard right after Peter denied Jesus?",
+  "options": [
+   "A dove",
+   "A raven",
+   "A rooster",
+   "An owl"
+  ],
+  "answer": "A rooster",
+  "difficulty": 1,
+  "why": "Peter remembered that Jesus had predicted it, and he went out and cried.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-22",
+  "theme": "The Bible: Easy Mix",
+  "q": "What closed the entrance of Jesus's tomb?",
+  "options": [
+   "A big stone",
+   "A thick curtain",
+   "A wooden door",
+   "An iron gate"
+  ],
+  "answer": "A big stone",
+  "difficulty": 1,
+  "why": "In Matthew, an angel rolls it away and then sits on it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-23",
+  "theme": "The Bible: Easy Mix",
+  "q": "How did Judas show the crowd which man was Jesus?",
+  "options": [
+   "With a bow",
+   "With a kiss",
+   "With a lamp",
+   "With a shout"
+  ],
+  "answer": "With a kiss",
+  "difficulty": 1,
+  "why": "He had agreed on that sign with them before they came to make the arrest.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-24",
+  "theme": "The Bible: Easy Mix",
+  "q": "On how many stone tablets were the Ten Commandments written?",
+  "options": [
+   "1",
+   "10",
+   "2",
+   "4"
+  ],
+  "answer": "2",
+  "difficulty": 1,
+  "why": "Moses smashed the first set in anger, so new ones had to be cut.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-25",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which day do the Ten Commandments say to keep holy?",
+  "options": [
+   "The Sabbath",
+   "The first harvest",
+   "The king's birthday",
+   "The new moon"
+  ],
+  "answer": "The Sabbath",
+  "difficulty": 1,
+  "why": "Even servants, visitors and farm animals were supposed to rest on it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-26",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which animal did Jesus picture going through a needle's eye?",
+  "options": [
+   "A camel",
+   "A horse",
+   "A sheep",
+   "An elephant"
+  ],
+  "answer": "A camel",
+  "difficulty": 1,
+  "why": "He said it was easier than a rich man entering the Kingdom of God.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-27",
+  "theme": "The Bible: Easy Mix",
+  "q": "In a parable, what did the wise man build his house on?",
+  "options": [
+   "Clay",
+   "Grass",
+   "Rock",
+   "Sand"
+  ],
+  "answer": "Rock",
+  "difficulty": 1,
+  "why": "The foolish man chose sand, and his house collapsed in the storm.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-28",
+  "theme": "The Bible: Easy Mix",
+  "q": "How many sheep did a shepherd leave to find a lost one?",
+  "options": [
+   "12",
+   "50",
+   "9",
+   "99"
+  ],
+  "answer": "99",
+  "difficulty": 1,
+  "why": "He carried it home on his shoulders and called his friends to celebrate.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-29",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus tell two fishermen they would catch instead of fish?",
+  "options": [
+   "Birds",
+   "Pearls",
+   "People",
+   "Whales"
+  ],
+  "answer": "People",
+  "difficulty": 1,
+  "why": "Peter and Andrew left their nets at once and went with him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-30",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did the Israelites put on their doorposts before leaving Egypt?",
+  "options": [
+   "Gold paint",
+   "Lamb's blood",
+   "Olive oil",
+   "Wet clay"
+  ],
+  "answer": "Lamb's blood",
+  "difficulty": 1,
+  "why": "It marked the houses that would be passed over in the last plague.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-31",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus overturn in the Temple?",
+  "options": [
+   "Carts",
+   "Lamps",
+   "Statues",
+   "Tables"
+  ],
+  "answer": "Tables",
+  "difficulty": 1,
+  "why": "He drove out the traders and said they had made it a den of robbers.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-32",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did God form the first man from in Genesis?",
+  "options": [
+   "Dust",
+   "Stone",
+   "Water",
+   "Wood"
+  ],
+  "answer": "Dust",
+  "difficulty": 1,
+  "why": "He then breathed the breath of life into the man's nostrils.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-33",
+  "theme": "The Bible: Easy Mix",
+  "q": "At his baptism, the Spirit came down on Jesus like what?",
+  "options": [
+   "A dove",
+   "A flame",
+   "A lamb",
+   "An eagle"
+  ],
+  "answer": "A dove",
+  "difficulty": 1,
+  "why": "A voice out of the heavens then called him a beloved Son.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-34",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did King Solomon build for God in Jerusalem?",
+  "options": [
+   "A bridge",
+   "A harbor",
+   "A lighthouse",
+   "A temple"
+  ],
+  "answer": "A temple",
+  "difficulty": 1,
+  "why": "The stones were finished at the quarry, so no hammer was heard on the site.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-35",
+  "theme": "The Bible: Easy Mix",
+  "q": "How many smooth stones did David pick up to fight Goliath?",
+  "options": [
+   "1",
+   "12",
+   "3",
+   "5"
+  ],
+  "answer": "5",
+  "difficulty": 2,
+  "why": "He took them from a brook, but the first one from his sling was enough.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-36",
+  "theme": "The Bible: Easy Mix",
+  "q": "Why was Daniel thrown to the lions?",
+  "options": [
+   "He fled from battle",
+   "He hit a guard",
+   "He prayed to God",
+   "He stole gold"
+  ],
+  "answer": "He prayed to God",
+  "difficulty": 2,
+  "why": "He did it three times a day at windows that were open toward Jerusalem.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-37",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Moses put on a pole to save people from venom?",
+  "options": [
+   "A bronze snake",
+   "A golden lion",
+   "A silver star",
+   "A white cloth"
+  ],
+  "answer": "A bronze snake",
+  "difficulty": 2,
+  "why": "Anyone who had been bitten looked at it and lived.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-38",
+  "theme": "The Bible: Easy Mix",
+  "q": "How many people were on Noah's ark?",
+  "options": [
+   "12",
+   "2",
+   "4",
+   "8"
+  ],
+  "answer": "8",
+  "difficulty": 2,
+  "why": "Noah and his wife took their three sons, who had one wife each.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-39",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which kind of tree did Zacchaeus climb to see Jesus?",
+  "options": [
+   "A cedar",
+   "A palm",
+   "A sycamore",
+   "An olive"
+  ],
+  "answer": "A sycamore",
+  "difficulty": 2,
+  "why": "He was too short to see over the crowd, so he ran ahead.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-40",
+  "theme": "The Bible: Easy Mix",
+  "q": "How old was Jesus when his parents lost him in Jerusalem?",
+  "options": [
+   "12",
+   "20",
+   "5",
+   "8"
+  ],
+  "answer": "12",
+  "difficulty": 2,
+  "why": "They found him in the Temple, listening to the teachers and asking them questions.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-41",
+  "theme": "The Bible: Easy Mix",
+  "q": "Where did Joseph and Mary flee with the baby Jesus?",
+  "options": [
+   "Egypt",
+   "Greece",
+   "Persia",
+   "Rome"
+  ],
+  "answer": "Egypt",
+  "difficulty": 2,
+  "why": "An angel in a dream had warned Joseph that Herod wanted to kill the child.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-42",
+  "theme": "The Bible: Easy Mix",
+  "q": "How did the soldiers decide who would get Jesus's tunic?",
+  "options": [
+   "They cast lots",
+   "They ran a race",
+   "They sold it",
+   "They wrestled"
+  ],
+  "answer": "They cast lots",
+  "difficulty": 2,
+  "why": "It was woven in one piece without a seam, so they didn't want to tear it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-43",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Joshua command to stand still during a battle?",
+  "options": [
+   "The river",
+   "The sea",
+   "The sun",
+   "The wind"
+  ],
+  "answer": "The sun",
+  "difficulty": 2,
+  "why": "It stayed in the middle of the sky for about a whole day.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-44",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Gideon leave out overnight to test a promise?",
+  "options": [
+   "A burning lamp",
+   "A clay jar",
+   "A loaf of bread",
+   "A wool fleece"
+  ],
+  "answer": "A wool fleece",
+  "difficulty": 2,
+  "why": "One morning only the wool was wet with dew, and the next only the ground.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-45",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did two of Moses's spies carry home on a pole?",
+  "options": [
+   "A cluster of grapes",
+   "A golden idol",
+   "A jar of honey",
+   "A sheaf of wheat"
+  ],
+  "answer": "A cluster of grapes",
+  "difficulty": 2,
+  "why": "They called the land rich, but warned of strong people and big walled cities.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-46",
+  "theme": "The Bible: Easy Mix",
+  "q": "Which river stopped flowing so Joshua's people could cross?",
+  "options": [
+   "The Euphrates",
+   "The Jordan",
+   "The Nile",
+   "The Tigris"
+  ],
+  "answer": "The Jordan",
+  "difficulty": 2,
+  "why": "It happened as soon as the priests with the ark stepped into the water.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-47",
+  "theme": "The Bible: Easy Mix",
+  "q": "What was Abel's work in Genesis?",
+  "options": [
+   "Baking bread",
+   "Building boats",
+   "Catching fish",
+   "Keeping sheep"
+  ],
+  "answer": "Keeping sheep",
+  "difficulty": 2,
+  "why": "His brother Cain worked the ground and brought fruit from it as an offering.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-48",
+  "theme": "The Bible: Easy Mix",
+  "q": "How many of ten healed lepers came back to thank Jesus?",
+  "options": [
+   "1",
+   "2",
+   "5",
+   "9"
+  ],
+  "answer": "1",
+  "difficulty": 2,
+  "why": "He was a Samaritan, and Jesus asked where the other nine were.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-49",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Jesus put on a blind man's eyes to heal him?",
+  "options": [
+   "Ashes",
+   "Honey",
+   "Mud",
+   "Olive oil"
+  ],
+  "answer": "Mud",
+  "difficulty": 2,
+  "why": "He made it with his own spit and sent the man to wash in a pool.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "bibleeasy-50",
+  "theme": "The Bible: Easy Mix",
+  "q": "What did Moses hit with his staff to get drinking water?",
+  "options": [
+   "A clay jar",
+   "A dry well",
+   "A palm tree",
+   "A rock"
+  ],
+  "answer": "A rock",
+  "difficulty": 2,
+  "why": "God told him to take the same staff he had used on the Nile.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ }
+]

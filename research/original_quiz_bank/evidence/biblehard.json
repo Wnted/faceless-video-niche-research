@@ -1,0 +1,502 @@
+{
+ "biblehard-01": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Midianites who were merchants passed by, and they drew and lifted up Joseph out of the pit, and sold Joseph to the Ishmaelites for twenty pieces of silver. The merchants brought Joseph into Egypt."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "They sat down to eat bread, and they lifted up their eyes and looked, and saw a caravan of Ishmaelites was coming from Gilead, with their camels bearing spices and balm and myrrh, going to carry it down to Egypt."
+  }
+ },
+ "biblehard-02": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "In the evening, quail came up and covered the camp; and in the morning the dew lay around the camp."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "quail came up and covered the camp; and in the morning the dew lay around the camp. ... small as the frost on the ground."
+  }
+ },
+ "biblehard-03": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Now therefore command that cedar trees be cut for me out of Lebanon. My servants will be with your servants; and I will give you wages for your servants according to all that you say. For you know that there is nobody among us who knows how to cut timber like the Sidonians.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "My servants will bring them down from Lebanon to the sea. ... So Hiram gave Solomon cedar timber and cypress timber according to all his desire. ... Solomon gave Hiram twenty thousand cors of wheat for food to his household, and twenty cors of pure oil."
+  }
+ },
+ "biblehard-04": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+   "quote": "Moses was one hundred twenty years old when he died. His eye was not dim, nor his strength gone."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+   "quote": "Moses was one hundred twenty years old when he died. His eye was not dim, nor his strength gone."
+  }
+ },
+ "biblehard-05": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Abraham lifted up his eyes, and looked, and saw that behind him was a ram caught in the thicket by his horns. Abraham went and took the ram, and offered him up for a burnt offering instead of his son."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Abraham lifted up his eyes, and looked, and saw that behind him was a ram caught in the thicket by his horns. Abraham went and took the ram, and offered him up for a burnt offering instead of his son."
+  }
+ },
+ "biblehard-06": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "You shall make two cherubim of hammered gold. You shall make them at the two ends of the mercy seat. ... Make one cherub at the one end, and one cherub at the other end. You shall make the cherubim on its two ends of one piece with the mercy seat."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "You shall make two cherubim of hammered gold. You shall make them at the two ends of the mercy seat. ... The cherubim shall spread out their wings upward, covering the mercy seat with their wings, with their faces toward one another. The faces of the cherubim shall be toward the mercy seat."
+  }
+ },
+ "biblehard-07": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+   "quote": "“Send men, that they may spy out the land of Canaan, which I give to the children of Israel. Of every tribe of their fathers, you shall send a man, every one a prince among them.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+   "quote": "We were in our own sight as grasshoppers,"
+  }
+ },
+ "biblehard-08": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "He found a fresh jawbone of a donkey, put out his hand, took it, and struck a thousand men with it."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "He was very thirsty, ... and now shall I die of thirst, ... But God split the hollow place that is in Lehi,"
+  }
+ },
+ "biblehard-09": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "He lifted up his face to the window, and said, “Who is on my side? Who?” ... Two or three eunuchs looked out at him. ... He said, “Throw her down!” ... So they threw her down; and some of her blood was sprinkled on the wall, and on the horses. Then he trampled her under foot."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "and she painted her eyes, ... and looked out at the window. ... He lifted up his face to the window, ... “Throw her down!”"
+  }
+ },
+ "biblehard-10": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "This was fulfilled the same hour on Nebuchadnezzar. He was driven from men, and ate grass as oxen, and his body was wet with the dew of the sky, until his hair had grown like eagles’ feathers, and his nails like birds’ claws."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "and ate grass as oxen, ... until his hair had grown like eagles’ feathers, and his nails like birds’ claws."
+  }
+ },
+ "biblehard-11": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "But Daniel purposed in his heart that he would not defile himself with the king’s dainties, nor with the wine which he drank. Therefore he requested of the prince of the eunuchs that he might not defile himself. ... “Test your servants, I beg you, ten days; and let them give us vegetables to eat, and water to drink."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "At the end of ten days, their faces appeared fairer, and they were fatter in flesh, than all the youths who ate of the king’s dainties."
+  }
+ },
+ "biblehard-12": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Jesus cried again with a loud voice, and yielded up his spirit. ... Behold, the veil of the temple was torn in two from the top to the bottom. The earth quaked and the rocks were split."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Behold, the veil of the temple was torn in two from the top to the bottom. The earth quaked and the rocks were split."
+  }
+ },
+ "biblehard-13": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "Behold, two of them were going that very day to a village named Emmaus, which was sixty stadia from Jerusalem. ... While they talked and questioned together, Jesus himself came near, and went with them."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "When he had sat down at the table with them, he took the bread and gave thanks. Breaking it, he gave it to them. ... Their eyes were opened and they recognized him, then he vanished out of their sight."
+  }
+ },
+ "biblehard-14": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Seeing a fig tree by the road, he came to it, and found nothing on it but leaves. He said to it, “Let there be no fruit from you forever!” ... Immediately the fig tree withered away."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Now in the morning, as he returned to the city, he was hungry. ... Seeing a fig tree by the road, he came to it, and found nothing on it but leaves. He said to it, “Let there be no fruit from you forever!” ... Immediately the fig tree withered away."
+  }
+ },
+ "biblehard-15": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "“My name is Legion, ... “Send us into the pigs, ... At once Jesus gave them permission. The unclean spirits came out and entered into the pigs."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "At once Jesus gave them permission. The unclean spirits came out and entered into the pigs. The herd of about two thousand rushed down the steep bank into the sea, and they were drowned in the sea."
+  }
+ },
+ "biblehard-16": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Now when the day of Pentecost had come, they were all with one accord in one place. ... Tongues like fire appeared and were distributed to them, and one sat on each of them."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "They were all filled with the Holy Spirit, and began to speak with other languages, as the Spirit gave them the ability to speak. ... When this sound was heard, the multitude came together and were bewildered, because everyone heard them speaking in his own language."
+  }
+ },
+ "biblehard-17": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Paul stood in the middle of the Areopagus, and said, “You men of Athens, I perceive that you are very religious in all things. ... For as I passed along and observed the objects of your worship, I also found an altar with this inscription: ‘TO AN UNKNOWN GOD.’ What therefore you worship in ignorance, I announce to you."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Paul stood in the middle of the Areopagus, and said, “You men of Athens, I perceive that you are very religious in all things. ... For as I passed along and observed the objects of your worship, I also found an altar with this inscription: ‘TO AN UNKNOWN GOD.’ What therefore you worship in ignorance, I announce to you."
+  }
+ },
+ "biblehard-18": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+   "quote": "John, to the seven assemblies that are in Asia: Grace to you and peace from God, who is and who was and who is to come; and from the seven Spirits who are before his throne;"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+   "quote": "“To the angel of the assembly in Laodicea write: ... “The Amen, the Faithful and True Witness, the Beginning of God’s creation, says these things: ... “I know your works, that you are neither cold nor hot. I wish you were cold or hot. ... So, because you are lukewarm, and neither hot nor cold, I will vomit you out of my mouth."
+  }
+ },
+ "biblehard-19": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "When she had finished giving him a drink, she said, “I will also draw for your camels, until they have finished drinking.” ... She hurried, and emptied her pitcher into the trough, and ran again to the well to draw, and drew for all his camels."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "the God of my master Abraham, ... and show kindness to my master Abraham. ... and I will also give your camels a drink,’—let her be the one you have appointed for your servant Isaac."
+  }
+ },
+ "biblehard-20": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "where there was a cave; and Saul went in to relieve himself. Now David and his men were staying in the innermost parts of the cave. ... David’s men said to him, ... Then David arose, and cut off the skirt of Saul’s robe secretly."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "David’s men said to him, ... Then David arose, and cut off the skirt of Saul’s robe secretly. ... David’s heart struck him,"
+  }
+ },
+ "biblehard-21": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Put my cup, the silver cup, in the sack’s mouth of the youngest, with his grain money.” He did according to the word that Joseph had spoken. ... He searched, beginning with the oldest, and ending at the youngest. The cup was found in Benjamin’s sack."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "He searched, beginning with the oldest, and ending at the youngest. The cup was found in Benjamin’s sack."
+  }
+ },
+ "biblehard-22": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Abraham was one hundred years old when his son, Isaac, was born to him."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "He said, “I will certainly return to you at about this time next year; and behold, Sarah your wife will have a son.” ... Sarah heard in the tent door, which was behind him. ... Sarah laughed within herself, saying, “After I have grown old will I have pleasure, my lord being old also?”"
+  }
+ },
+ "biblehard-23": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Noah began to be a farmer, and planted a vineyard."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "He drank of the wine and got drunk. He was uncovered within his tent. ... Noah awoke from his wine, and knew what his youngest son had done to him."
+  }
+ },
+ "biblehard-24": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "but their plot became known to Saul. They watched the gates both day and night that they might kill him, ... but his disciples took him by night and let him down through the wall, lowering him in a basket."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "but their plot became known to Saul. They watched the gates both day and night that they might kill him, ... but his disciples took him by night and let him down through the wall, lowering him in a basket."
+  }
+ },
+ "biblehard-25": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "Moses stretched out his hand over the sea, and Yahweh caused the sea to go back by a strong east wind all night, and made the sea dry land, and the waters were divided."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "The waters returned, and covered the chariots and the horsemen, even all Pharaoh’s army that went in after them into the sea."
+  }
+ },
+ "biblehard-26": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "In the eighteenth year of king Josiah, the king sent Shaphan, the son of Azaliah the son of Meshullam, the scribe, to Yahweh’s house, saying, ... Hilkiah the high priest said to Shaphan the scribe, “I have found the book of the law in Yahweh’s house.” Hilkiah delivered the book to Shaphan, and he read it."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "Josiah was eight years old when he began to reign, ... Shaphan the scribe told the king, ... Then Shaphan read it before the king. ... When the king had heard the words of the book of the law, he tore his clothes."
+  }
+ },
+ "biblehard-27": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Enoch walked with God, and he was not found, for God took him."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Enoch lived sixty-five years, then became the father of Methuselah. ... After Methuselah’s birth, Enoch walked with God for three hundred years, and became the father of more sons and daughters. ... All the days of Enoch were three hundred sixty-five years. ... All the days of Methuselah were nine hundred sixty-nine years, then he died."
+  }
+ },
+ "biblehard-28": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Cush became the father of Nimrod. He began to be a mighty one in the earth. ... He was a mighty hunter before Yahweh. Therefore it is said, “like Nimrod, a mighty hunter before Yahweh”."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "The beginning of his kingdom was Babel, Erech, Accad, and Calneh, in the land of Shinar."
+  }
+ },
+ "biblehard-29": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Nathanael said to him, “How do you know me?” ... Jesus answered him, “Before Philip called you, when you were under the fig tree, I saw you.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Nathanael said to him, “Can any good thing come out of Nazareth?” ... Philip said to him, “Come and see.”"
+  }
+ },
+ "biblehard-30": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+   "quote": "On the next day, Moses went into the Tent of the Testimony; and behold, Aaron’s rod for the house of Levi had sprouted, budded, produced blossoms, and bore ripe almonds."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+   "quote": "one for each fathers’ house, ... There shall be one rod for each head of their fathers’ houses. ... and bore ripe almonds."
+  }
+ },
+ "biblehard-31": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "He divided the three hundred men into three companies, and he put into the hands of all them trumpets and empty pitchers, with torches within the pitchers."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "The three companies blew the trumpets, broke the pitchers, and held the torches in their left hands and the trumpets in their right hands with which to blow; and they shouted, “The sword of Yahweh and of Gideon!” ... They each stood in his place around the camp, and all the army ran; and they shouted, and put them to flight."
+  }
+ },
+ "biblehard-32": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "When they came to the Jordan, ... the ax head fell into the water. ... and made the iron float."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "But as one was cutting down a tree, the ax head fell into the water. Then he cried, and said, “Alas, my master! For it was borrowed.”"
+  }
+ },
+ "biblehard-33": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "He looked behind him and saw them, and cursed them in Yahweh’s name. Then two female bears came out of the woods, and mauled forty-two of those youths."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "He went up from there to Bethel. As he was going up by the way, some youths came out of the city and mocked him, and said to him, “Go up, you baldy! Go up, you baldy!”"
+  }
+ },
+ "biblehard-34": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "“This will be the sign to you from Yahweh, ... should the shadow go forward ten steps, ... Hezekiah answered, “It is a light thing for the shadow to go forward ten steps. ... but let the shadow return backward ten steps.” ... and he brought the shadow ten steps backward,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "In those days Hezekiah was sick and dying. ... What will be the sign that Yahweh will heal me"
+  }
+ },
+ "biblehard-35": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "“You, O king, saw, and behold, a great image. This image, which was mighty, and whose brightness was excellent, stood before you; and its appearance was terrifying. ... its legs of iron, its feet part of iron, and part of clay."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "You saw until a stone was cut out without hands, which struck the image on its feet that were of iron and clay, and broke them in pieces. ... Then the iron, the clay, ... and the gold were broken in pieces together, ... The stone that struck the image became a great mountain, and filled the whole earth."
+  }
+ },
+ "biblehard-36": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+   "quote": "But God prepared a worm at dawn the next day, and it chewed on the vine, so that it withered."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+   "quote": "When the sun arose, God prepared a sultry east wind; and the sun beat on Jonah’s head, so that he fainted, and requested for himself that he might die, and said, “It is better for me to die than to live.”"
+  }
+ },
+ "biblehard-37": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Pilate wrote a title also, and put it on the cross. There was written, “JESUS OF NAZARETH, THE KING OF THE JEWS.” ... Therefore many of the Jews read this title, for the place where Jesus was crucified was near the city; and it was written in Hebrew, in Latin, and in Greek."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Therefore many of the Jews read this title, for the place where Jesus was crucified was near the city; and it was written in Hebrew, in Latin, and in Greek."
+  }
+ },
+ "biblehard-38": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Then those who gladly received his word were baptized. There were added that day about three thousand souls."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "For these aren’t drunken, ... seeing it is only the third hour of the day."
+  }
+ },
+ "biblehard-39": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "When he had found him, he brought him to Antioch. For a whole year they were gathered together with the assembly, and taught many people. The disciples were first called Christians in Antioch."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Barnabas went out to Tarsus to look for Saul. ... When he had found him, he brought him to Antioch. For a whole year they were gathered together with the assembly, and taught many people. The disciples were first called Christians in Antioch."
+  }
+ },
+ "biblehard-40": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "He arose and went; and behold, there was a man of Ethiopia, a eunuch of great authority under Candace, queen of the Ethiopians, who was over all her treasure, who had come to Jerusalem to worship. ... He was returning and sitting in his chariot, and was reading the prophet Isaiah."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Philip ran to him, and heard him reading Isaiah the prophet, ... Philip opened his mouth, ... What is keeping me from being baptized?” ... both Philip and the eunuch, and he baptized him."
+  }
+ },
+ "biblehard-41": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+   "quote": "The twelve gates were twelve pearls. Each one of the gates was made of one pearl. The street of the city was pure gold, like transparent glass."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+   "quote": "The twelve gates were twelve pearls. Each one of the gates was made of one pearl. The street of the city was pure gold, like transparent glass."
+  }
+ },
+ "biblehard-42": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Now, you want to be gone, because you greatly longed for your father’s house, but why have you stolen my gods?” ... Now Rachel had taken the teraphim, put them in the camel’s saddle, and sat on them. Laban felt around all the tent, but didn’t find them."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Now Rachel had taken the teraphim, put them in the camel’s saddle, and sat on them. Laban felt around all the tent, but didn’t find them. ... She said to her father, “Don’t let my lord be angry that I can’t rise up before you; for I’m having my period.” He searched, but didn’t find the teraphim."
+  }
+ },
+ "biblehard-43": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+   "quote": "(For only Og king of Bashan remained of the remnant of the Rephaim. Behold, his bedstead was a bedstead of iron. Isn’t it in Rabbah of the children of Ammon? Nine cubits was its length, and four cubits its width, after the cubit of a man.)"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+   "quote": "(For only Og king of Bashan remained of the remnant of the Rephaim. Behold, his bedstead was a bedstead of iron. Isn’t it in Rabbah of the children of Ammon? Nine cubits was its length, and four cubits its width, after the cubit of a man.)"
+  }
+ },
+ "biblehard-44": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2samuel.json",
+   "quote": "When they came to the threshing floor of Nacon, Uzzah reached for God’s ark, and took hold of it; for the cattle stumbled. ... Yahweh’s anger burned against Uzzah; and God struck him there for his error; and he died there by God’s ark."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2samuel.json",
+   "quote": "They set God’s ark on a new cart, and brought it out of Abinadab’s house that was on the hill; and Uzzah and Ahio, the sons of Abinadab, drove the new cart. ... When they came to the threshing floor of Nacon, Uzzah reached for God’s ark, and took hold of it; for the cattle stumbled."
+  }
+ },
+ "biblehard-45": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Now there were six water pots of stone set there after the Jews’ way of purifying, ... Jesus said to them, “Fill the water pots with water.” ... When the ruler of the feast tasted the water now become wine, and didn’t know where it came from (but the servants who had drawn the water knew),"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "When the ruler of the feast tasted the water now become wine, ... the ruler of the feast called the bridegroom ... You have kept the good wine until now!”"
+  }
+ },
+ "biblehard-46": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Simon Peter went up, and drew the net to land, full of one hundred fifty-three great fish. Even though there were so many, the net wasn’t torn."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Simon Peter went up, and drew the net to land, full of one hundred fifty-three great fish. Even though there were so many, the net wasn’t torn."
+  }
+ },
+ "biblehard-47": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "So he came to a city of Samaria, called Sychar, near the parcel of ground that Jacob gave to his son, Joseph. ... Jacob’s well was there. Jesus therefore, being tired from his journey, sat down by the well. It was about the sixth hour."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "The woman answered, “I have no husband.” ... Jesus said to her, “You said well, ‘I have no husband,’ ... for you have had five husbands; and he whom you now have is not your husband. This you have said truly.”"
+  }
+ },
+ "biblehard-48": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "He had seven hundred wives, princesses, and three hundred concubines. His wives turned his heart away."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "He had seven hundred wives, princesses, and three hundred concubines. His wives turned his heart away. ... When Solomon was old, his wives turned away his heart after other gods; and his heart was not perfect with Yahweh his God, as the heart of David his father was."
+  }
+ },
+ "biblehard-49": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Terah took Abram his son, Lot the son of Haran, his son’s son, and Sarai his daughter-in-law, his son Abram’s wife. They went from Ur of the Chaldees, to go into the land of Canaan. They came to Haran and lived there."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Terah took Abram his son, Lot the son of Haran, his son’s son, and Sarai his daughter-in-law, his son Abram’s wife. They went from Ur of the Chaldees, to go into the land of Canaan. They came to Haran and lived there. ... The days of Terah were two hundred five years. Terah died in Haran."
+  }
+ },
+ "biblehard-50": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+   "quote": "He made a proclamation and published through Nineveh by the decree of the king and his nobles, ... “Let neither man nor animal, ... but let them be covered with sackcloth, both man and animal,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+   "quote": "The news reached the king of Nineveh, and he arose from his throne, and took off his royal robe, covered himself with sackcloth, and sat in ashes."
+  }
+ }
+}

@@ -1,0 +1,256 @@
+{
+ "id": "sim-002",
+ "topic": "simulated what-if",
+ "scene": "stairs",
+ "voice": "bf_emma",
+ "title": "How Long Would It Take to Climb Stairs to the Moon?",
+ "hook": "How long would it take to climb stairs to the Moon?",
+ "hook_text": "HOW LONG TO CLIMB TO THE MOON?",
+ "claim": "At one step a second without a break, stairs to the Moon would take about 67 years",
+ "note": "NOT TO SCALE. 7 INCH STEPS, NO BREAKS",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "Normal steps, one every second. No sleep, no snacks.",
+   "num": {
+    "label": "STEPS",
+    "to": 60,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "lin"
+   }
+  },
+  {
+   "text": "After a full day you're only 15 kilometers up.",
+   "num": {
+    "label": "STEPS",
+    "from": 60,
+    "to": "day_steps",
+    "at": [
+     0,
+     0.7
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "The Moon is 2.1 billion steps away. That's 67 years of climbing.",
+   "num": {
+    "label": "STEPS",
+    "from": "day_steps",
+    "to": "steps",
+    "sig": 2,
+    "at": [
+     0,
+     0.5
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "But the Moon drifts away, almost 4 centimeters a year. So when you reach the top, 14 steps are missing.",
+   "num": {
+    "label": "STEPS MISSING",
+    "from": 0,
+    "to": "missing",
+    "sig": 2,
+    "at": [
+     0.62,
+     0.95
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.6,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "And someone down there already wants to know.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "distance",
+    "value": "384400000",
+    "unit": "m",
+    "source": 0,
+    "quote": "The Moon is an average of 238,855 miles (384,400 kilometers) away"
+   },
+   {
+    "name": "earth_wide",
+    "value": "12756000",
+    "unit": "m",
+    "source": 1,
+    "quote": "With an equatorial diameter of 7,926 miles (12,756 kilometers)"
+   },
+   {
+    "name": "moon_r",
+    "value": "1738000",
+    "unit": "m",
+    "source": 1,
+    "quote": "With a radius of 1,080 miles (1,738 kilometers), the Moon"
+   },
+   {
+    "name": "drift",
+    "value": "0.038",
+    "unit": "m per year",
+    "source": 2,
+    "quote": "the velocity of recession of the Moon have been found to be 3.8 cm/year"
+   },
+   {
+    "name": "year",
+    "value": "365.25 * 86400",
+    "unit": "s",
+    "source": 1,
+    "quote": "Length of Year 365.25 days"
+   },
+   {
+    "name": "step",
+    "value": "7 * 0.0254",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a 7 inch (17.8 cm) step, an ordinary house stair"
+   },
+   {
+    "name": "pace",
+    "value": "1",
+    "unit": "steps per second",
+    "source": "assumption",
+    "quote": "one step a second without a break, our rule for the question"
+   }
+  ],
+  "steps": [
+   {
+    "name": "climb",
+    "expr": "distance - earth_wide / 2 - moon_r",
+    "unit": "m from ground to ground (the distance runs between the centres)"
+   },
+   {
+    "name": "steps",
+    "expr": "climb / step",
+    "unit": "steps"
+   },
+   {
+    "name": "years",
+    "expr": "steps / pace / year",
+    "unit": "years"
+   },
+   {
+    "name": "day_steps",
+    "expr": "86400 * pace",
+    "unit": "steps in a day"
+   },
+   {
+    "name": "day_km",
+    "expr": "day_steps * step / 1000",
+    "unit": "km after a day"
+   },
+   {
+    "name": "moved",
+    "expr": "years * drift",
+    "unit": "m the Moon moved away"
+   },
+   {
+    "name": "missing",
+    "expr": "moved / step",
+    "unit": "steps"
+   },
+   {
+    "name": "drift_cm",
+    "expr": "drift * 100",
+    "unit": "cm per year"
+   },
+   {
+    "name": "inches",
+    "expr": "step / 0.0254",
+    "unit": "inches"
+   }
+  ],
+  "says": [
+   {
+    "line": 2,
+    "phrase": "15 kilometers",
+    "value": "day_km",
+    "is": 15,
+    "tol": 0.03
+   },
+   {
+    "line": 3,
+    "phrase": "2.1 billion",
+    "value": "steps",
+    "is": 2100000000.0
+   },
+   {
+    "line": 3,
+    "phrase": "67 years",
+    "value": "years",
+    "is": 67
+   },
+   {
+    "line": 4,
+    "phrase": "4 centimeters",
+    "value": "drift_cm",
+    "is": 4,
+    "tol": 0.06
+   },
+   {
+    "line": 4,
+    "phrase": "14 steps",
+    "value": "missing",
+    "is": 14,
+    "tol": 0.03
+   },
+   {
+    "line": "claim",
+    "phrase": "67 years",
+    "value": "years",
+    "is": 67
+   },
+   {
+    "line": "note",
+    "phrase": "7 INCH",
+    "value": "inches",
+    "is": 7
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Moon facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Earth facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "checked": "opened"
+  },
+  {
+   "name": "arXiv 1001.0097, on the recession of the Moon (abstract)",
+   "url": "https://arxiv.org/abs/1001.0097",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "simulated-whatif-shorts builder (writer)"
+ },
+ "render": {
+  "file": "sim-002.mp4",
+  "sha256": "1646fe5cb0d7b4e7a3c5b4adbe402d25b5bb353af8376980a7670f207a22b4a1",
+  "key": "6843c6cc518719b7",
+  "seconds": 21.3,
+  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
+  "heard": ""
+ }
+}

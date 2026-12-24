@@ -1,0 +1,958 @@
+{
+ "id": "022",
+ "order": 25,
+ "title": "What Scientists Found Under the 37-Mile Crack in Ethiopia",
+ "topic": "space and earth science",
+ "pattern": "hidden_story",
+ "hook_text": "37 MILES IN DAYS",
+ "thumb_text": "NOT THE EARTHQUAKES",
+ "thumb_subject": "volcano",
+ "alt_title": "Is Africa Splitting in Two? What Happened in Ethiopia in 2005",
+ "hook": "In September 2005, a strip of desert in Ethiopia was pulled apart along 37 miles. In places it opened by 26 feet. There were earthquakes, but they explain less than a tenth of it. Something else did the work, deep under the sand, and most of it was over in less than a week.",
+ "description": "In September 2005 a 37-mile strip of the Afar desert in Ethiopia, beside the volcano Dabbahu, opened by up to 26 feet in a matter of days. We follow how scientists used radar from space to work out what happened underground, why the earthquakes were not the main event, how much molten rock moved, what happened there again in 2025, and whether Africa is really about to split in two.",
+ "tags": [
+  "ethiopia crack",
+  "afar",
+  "africa splitting",
+  "east african rift",
+  "dabbahu",
+  "geology",
+  "volcano",
+  "plate tectonics",
+  "magma"
+ ],
+ "chapters": [
+  {
+   "heading": "The day the ground let go",
+   "lines": [
+    {
+     "text": "The place is called Afar. It is a low, burning hot desert in the north east of Ethiopia, close to the Red Sea.",
+     "visual": "desert aerial",
+     "visual2": "hot desert sun",
+     "clips": [
+      "pb:344326",
+      "pb:29722",
+      "pb:184734"
+     ],
+     "hook_clips": [
+      "pb:176671",
+      "pb:284566",
+      "pb:89835",
+      "pb:219833",
+      "pb:154976",
+      "pb:70610"
+     ]
+    },
+    {
+     "text": "On the fourteenth of September 2005, the earthquakes began. By the fourth of October, 163 of them had been stronger than magnitude 3.9.",
+     "visual": "seismograph",
+     "visual2": "cracked earth",
+     "clips": [
+      "pb:117694",
+      "pb:21585",
+      "pb:128689"
+     ]
+    },
+    {
+     "text": "On the twenty sixth of September, the ground beside a volcano burst open.",
+     "visual": "volcano eruption",
+     "visual2": "ash cloud",
+     "clips": [
+      "pb:144678",
+      "pb:97289",
+      "pb:262905"
+     ]
+    },
+    {
+     "text": "It threw out so much ash that the area stayed dark for almost three days. Ash fell in a town 25 miles away.",
+     "visual": "volcanic ash",
+     "visual2": "dark sky",
+     "clips": [
+      "pb:30142",
+      "pb:278750",
+      "pb:266433"
+     ]
+    },
+    {
+     "text": "When it was over, there was a fresh gash in the ground, about 1,600 feet long.",
+     "visual": "ground fissure",
+     "visual2": "desert canyon aerial",
+     "clips": [
+      "pb:25752",
+      "pb:214949",
+      "pb:186517"
+     ]
+    },
+    {
+     "text": "And that was only the part you could see.",
+     "visual": "desert landscape",
+     "visual2": "rock crack close up",
+     "clips": [
+      "pb:207184"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The picture from space",
+   "lines": [
+    {
+     "text": "Afar is remote, and most of the damage could not be seen from the ground. So the best look at it came from above.",
+     "visual": "satellite orbiting earth",
+     "visual2": "earth from space",
+     "clips": [
+      "pb:284566",
+      "pb:70610",
+      "pb:344326"
+     ],
+     "hook_clips": [
+      "pb:37713"
+     ]
+    },
+    {
+     "text": "A European satellite called Envisat had been passing over with a radar, before the event and after it.",
+     "visual": "satellite in space",
+     "visual2": "radar screen",
+     "clips": [
+      "pb:4511",
+      "pb:107991",
+      "pb:10854"
+     ]
+    },
+    {
+     "text": "Put two of those radar pictures on top of each other, and you can see how far the ground has moved. At best, down to a few millimeters.",
+     "visual": "satellite map",
+     "visual2": "computer screen data",
+     "clips": [
+      "pb:5361",
+      "pb:252825",
+      "pb:161510"
+     ]
+    },
+    {
+     "text": "Here, nobody needed millimeters. The land on the two sides had moved apart by up to eight meters. That is 26 feet, a little less than two cars parked in a row.",
+     "visual": "two parked cars",
+     "visual2": "desert road aerial",
+     "clips": [
+      "pb:184734",
+      "pb:155218",
+      "pb:128506"
+     ]
+    },
+    {
+     "text": "And it had happened along a strip 37 miles long.",
+     "visual": "long straight desert road",
+     "visual2": "rift valley aerial",
+     "clips": [
+      "pb:70966",
+      "pb:70969"
+     ]
+    },
+    {
+     "text": "Be careful with the word crack, though. This is not one open canyon that you could walk along from end to end.",
+     "visual": "canyon aerial",
+     "visual2": "walking in desert",
+     "clips": [
+      "pb:186517",
+      "pb:371424",
+      "pb:129251"
+     ]
+    },
+    {
+     "text": "It is a whole strip of land that was stretched, broken and split. The big hole by the volcano is only one piece of it.",
+     "visual": "cracked dry ground",
+     "visual2": "desert aerial",
+     "clips": [
+      "pb:154976",
+      "pb:21585",
+      "pb:331748"
+     ]
+    },
+    {
+     "text": "The lead scientist, Tim Wright, said that without the satellite they would have had no idea how big it was.",
+     "visual": "scientist at computer",
+     "visual2": "satellite dish",
+     "clips": [
+      "pb:40041",
+      "pb:10822",
+      "pb:192281"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The earthquakes were too small",
+   "lines": [
+    {
+     "text": "Now comes the puzzle. When land moves like this, you would expect the earthquakes to have done it.",
+     "visual": "earthquake damage",
+     "visual2": "seismograph",
+     "clips": [
+      "pb:213025",
+      "pb:161623",
+      "pb:161510"
+     ],
+     "hook_clips": [
+      "pb:5577"
+     ]
+    },
+    {
+     "text": "An earthquake is a sudden slip along a break in the rock. If you know how strong it was, you can work out how much ground it can have moved.",
+     "visual": "rock layers",
+     "visual2": "geologist working",
+     "clips": [
+      "pb:40064",
+      "pb:73144",
+      "pb:204199"
+     ]
+    },
+    {
+     "text": "So the team added them all up. And the sum did not even come close.",
+     "visual": "calculator",
+     "visual2": "writing equations",
+     "clips": [
+      "pb:20122",
+      "pb:5438",
+      "pb:107425"
+     ]
+    },
+    {
+     "text": "The earthquakes could account for only eight percent of the movement.",
+     "visual": "seismograph needle",
+     "visual2": "cracked earth",
+     "clips": [
+      "pb:286930",
+      "pb:10822"
+     ]
+    },
+    {
+     "text": "Think of a door that somebody has kicked open. You heard the wood creak, but the creaking is not what opened the door.",
+     "visual": "old wooden door",
+     "visual2": "door opening",
+     "clips": [
+      "pb:125778",
+      "pb:20459",
+      "pb:45470"
+     ]
+    },
+    {
+     "text": "So what gave the kick?",
+     "visual": "dark tunnel",
+     "visual2": "smoke in the dark",
+     "clips": [
+      "pb:6714"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "A wall of molten rock",
+   "lines": [
+    {
+     "text": "The answer was hiding in the way the ground had moved.",
+     "visual": "satellite map",
+     "visual2": "topographic map",
+     "clips": [
+      "pb:128689",
+      "pb:72300"
+     ],
+     "hook_clips": [
+      "pb:219833"
+     ]
+    },
+    {
+     "text": "The radar map fits a simple picture. Molten rock had pushed its way in from below, and forced the ground apart from the inside.",
+     "visual": "flowing lava",
+     "visual2": "lava close up",
+     "clips": [
+      "pb:252825",
+      "pb:111585",
+      "pb:65"
+     ]
+    },
+    {
+     "text": "It did not come up through a round pipe, the way we draw volcanoes in school. It came as a sheet.",
+     "visual": "child drawing",
+     "visual2": "lava flow",
+     "clips": [
+      "pb:49395",
+      "pb:86242",
+      "pb:262905"
+     ]
+    },
+    {
+     "text": "Geologists call that a dike. Magma finds a weak line, squeezes into it, and wedges it open.",
+     "visual": "geologist rock",
+     "visual2": "rock wall layers",
+     "clips": [
+      "pb:204199",
+      "pb:234084",
+      "pb:97289"
+     ]
+    },
+    {
+     "text": "Imagine sliding a sheet of paper upright into a block of butter. Now imagine that the paper is as thick as a small house is tall.",
+     "visual": "butter knife",
+     "visual2": "sheet of paper",
+     "clips": [
+      "pb:73144",
+      "pb:207994",
+      "pb:98238"
+     ]
+    },
+    {
+     "text": "The model says the sheet ran the whole 37 miles. Its top stopped a little more than a mile under the surface. Its bottom was more than five miles down.",
+     "visual": "underground cave",
+     "visual2": "deep canyon",
+     "clips": [
+      "pb:161623",
+      "pb:132397",
+      "pb:45341"
+     ]
+    },
+    {
+     "text": "You can work out how thick that makes it. The team puts the amount of magma at about two and a half cubic kilometers.",
+     "visual": "lava lake",
+     "visual2": "mountain aerial",
+     "clips": [
+      "pb:5438",
+      "pb:192281",
+      "pb:6739"
+     ]
+    },
+    {
+     "text": "Spread that over the whole sheet, and you get a wall of molten rock that is about 20 feet thick on average.",
+     "visual": "brick wall",
+     "visual2": "glowing lava",
+     "clips": [
+      "pb:206895",
+      "pb:86629",
+      "pb:92287"
+     ]
+    },
+    {
+     "text": "Almost all of it stayed down there. From above, you would never know that it was under your feet.",
+     "visual": "desert footprints",
+     "visual2": "empty desert",
+     "clips": [
+      "pb:70966",
+      "pb:129251",
+      "pb:284565"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Faster than you would believe",
+   "lines": [
+    {
+     "text": "Here is what makes this event so strange. We think of the ground as slow.",
+     "visual": "mountain time lapse",
+     "visual2": "old rocks",
+     "clips": [
+      "pb:228275",
+      "pb:360545",
+      "pb:307130"
+     ],
+     "hook_clips": [
+      "pb:197993"
+     ]
+    },
+    {
+     "text": "But the earthquake records suggest that most of the magma went in during less than one week.",
+     "visual": "calendar pages",
+     "visual2": "seismograph",
+     "clips": [
+      "pb:97289",
+      "pb:152174",
+      "pb:92312"
+     ]
+    },
+    {
+     "text": "So let us do the math. Say all of it went in during one full week. How fast was the rock moving?",
+     "visual": "clock ticking",
+     "visual2": "calculator",
+     "clips": [
+      "pb:43295",
+      "pb:178664",
+      "pb:73144"
+     ]
+    },
+    {
+     "text": "You would have to fill one and a half Olympic swimming pools with molten rock. Every second. Day and night, for seven days.",
+     "visual": "olympic swimming pool",
+     "visual2": "flowing lava",
+     "clips": [
+      "pb:1343",
+      "pb:78059",
+      "pb:152085"
+     ]
+    },
+    {
+     "text": "Much of it seems to have come from two shallow chambers, under that volcano and the one next to it.",
+     "visual": "volcano aerial",
+     "visual2": "volcano crater",
+     "clips": [
+      "pb:150622",
+      "pb:37080",
+      "pb:331748"
+     ]
+    },
+    {
+     "text": "They sat at the northern end, like two full tanks. If that is right, the magma ran out sideways, through the rock, for mile after mile.",
+     "visual": "water tank",
+     "visual2": "water flowing pipe",
+     "clips": [
+      "pb:4593",
+      "pb:64161",
+      "pb:190323"
+     ]
+    },
+    {
+     "text": "And at that same northern end, some of it reached the surface. That was the eruption that turned the sky dark.",
+     "visual": "volcano eruption",
+     "visual2": "ash cloud",
+     "clips": [
+      "pb:44737",
+      "pb:41159",
+      "pb:278750"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Four hundred years in a few days",
+   "lines": [
+    {
+     "text": "Why was the ground so ready to open? Because it had been pulled for a very long time.",
+     "visual": "rope under tension",
+     "visual2": "stretching rubber band",
+     "clips": [
+      "pb:128114",
+      "pb:165042",
+      "pb:89835"
+     ],
+     "hook_clips": [
+      "pb:26452"
+     ]
+    },
+    {
+     "text": "Three giant plates meet in Afar. Arabia is moving away to the north east, and it leaves Africa behind.",
+     "visual": "world map",
+     "visual2": "globe spinning",
+     "clips": [
+      "pb:12692",
+      "pb:72300",
+      "pb:29722"
+     ]
+    },
+    {
+     "text": "Scientists often compare the speed with your fingernails. In this area it is roughly 15 to 20 millimeters a year, less than an inch.",
+     "visual": "fingernails close up",
+     "visual2": "ruler",
+     "clips": [
+      "pb:34766",
+      "pb:121293",
+      "pb:12794"
+     ]
+    },
+    {
+     "text": "That sounds like nothing. But the rock does not slide along smoothly. It holds on, and it stretches.",
+     "visual": "stretching rubber band",
+     "visual2": "rock texture",
+     "clips": [
+      "pb:117694",
+      "pb:204199",
+      "pb:40064"
+     ]
+    },
+    {
+     "text": "Divide 26 feet by that speed, and you get at least 400 years.",
+     "visual": "old calendar",
+     "visual2": "calculator",
+     "clips": [
+      "pb:83436",
+      "pb:5438",
+      "pb:326934"
+     ]
+    },
+    {
+     "text": "So the land may have been saving up that movement since the days of Shakespeare. Then it spent it all in a few days.",
+     "visual": "old books candle",
+     "visual2": "hourglass",
+     "clips": [
+      "pb:106885",
+      "pb:107189",
+      "pb:113733"
+     ]
+    },
+    {
+     "text": "And that is a lesson about how our planet works. A continent does not tear like a slow zipper. It waits, and then it jumps.",
+     "visual": "zipper close up",
+     "visual2": "earth from space",
+     "clips": [
+      "pb:118047",
+      "pb:95949",
+      "pb:8947"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "It was not finished",
+   "lines": [
+    {
+     "text": "You might think that the pressure was gone after that. It was not.",
+     "visual": "desert sunset",
+     "visual2": "smoke rising",
+     "clips": [
+      "pb:26085",
+      "pb:222163"
+     ],
+     "hook_clips": [
+      "pb:92287"
+     ]
+    },
+    {
+     "text": "In the next four years, 12 more sheets of magma pushed into the same area.",
+     "visual": "flowing lava",
+     "visual2": "volcano night",
+     "clips": [
+      "pb:97291",
+      "pb:65",
+      "pb:219833"
+     ]
+    },
+    {
+     "text": "A team looked at where they went, and it was not random. Every new sheet changes the stress in the rock around it.",
+     "visual": "geologist map",
+     "visual2": "rock crack close up",
+     "clips": [
+      "pb:30087",
+      "pb:161510",
+      "pb:6739"
+     ]
+    },
+    {
+     "text": "Nine of the 12 opened, for a large part, exactly where the one before had already pried the rock apart.",
+     "visual": "splitting wood",
+     "visual2": "crowbar",
+     "clips": [
+      "pb:11001",
+      "pb:72830",
+      "pb:192743"
+     ]
+    },
+    {
+     "text": "It is like splitting a log. The second blow goes in where the first one loosened the wood.",
+     "visual": "axe splitting log",
+     "visual2": "firewood",
+     "clips": [
+      "pb:192778",
+      "pb:10127",
+      "pb:72829"
+     ]
+    },
+    {
+     "text": "That will not tell you when the next eruption comes. But it does tell you where to look first.",
+     "visual": "binoculars",
+     "visual2": "monitoring screens",
+     "clips": [
+      "pb:169137",
+      "pb:83234",
+      "pb:211700"
+     ]
+    },
+    {
+     "text": "Something similar had happened before, in the north of Iceland. There, a series like this went on from 1975 to 1984.",
+     "visual": "iceland volcano",
+     "visual2": "iceland landscape",
+     "clips": [
+      "pb:307130",
+      "pb:152085",
+      "pb:165041"
+     ]
+    },
+    {
+     "text": "In Afar, the first move alone was about as big as those ten years together.",
+     "visual": "iceland lava field",
+     "visual2": "desert aerial",
+     "clips": [
+      "pb:165042",
+      "pb:234084",
+      "pb:176671"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "And then came 2025",
+   "lines": [
+    {
+     "text": "Now jump ahead twenty years. The place is still Afar, but this time it is a different row of volcanoes, farther north.",
+     "visual": "volcano aerial",
+     "visual2": "desert volcano",
+     "clips": [
+      "pb:244134",
+      "pb:185266",
+      "pb:103550"
+     ],
+     "hook_clips": [
+      "pb:266433"
+     ]
+    },
+    {
+     "text": "In July 2025, a volcano called Erta Ale erupted. At the same time, magma began to move sideways through the rock again, toward the south.",
+     "visual": "lava lake",
+     "visual2": "lava eruption night",
+     "clips": [
+      "pb:92288",
+      "pb:97291",
+      "pb:111585"
+     ]
+    },
+    {
+     "text": "It passed beneath a quiet neighbor called Hayli Gubbi. Nobody had ever written down an eruption of that one.",
+     "visual": "quiet mountain",
+     "visual2": "old notebook",
+     "clips": [
+      "pb:331748",
+      "pb:41146",
+      "pb:37080"
+     ]
+    },
+    {
+     "text": "On the twenty third of November 2025, it exploded. The ash rose to about 45,000 feet, higher than most passenger planes fly.",
+     "visual": "ash cloud",
+     "visual2": "airplane above clouds",
+     "clips": [
+      "pb:30142",
+      "pb:44737",
+      "pb:9761"
+     ]
+    },
+    {
+     "text": "The cloud drifted over Yemen and Oman, and on to India, where it disturbed flights.",
+     "visual": "airport departure board",
+     "visual2": "airplane window",
+     "clips": [
+      "pb:134789",
+      "pb:995",
+      "pb:30869"
+     ]
+    },
+    {
+     "text": "Scientists have also looked deeper. In 2024, they reported four sheets of magma swelling under Afar at the same time, up to 17 miles down.",
+     "visual": "scientist at computer",
+     "visual2": "glowing magma",
+     "clips": [
+      "pb:192281",
+      "pb:6739",
+      "pb:234084"
+     ]
+    },
+    {
+     "text": "They lie many miles apart. And still they swelled together, so they may share one source below. The supply, it seems, comes in pulses.",
+     "visual": "heartbeat monitor",
+     "visual2": "flowing lava",
+     "clips": [
+      "pb:54825",
+      "pb:65",
+      "pb:211700"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "Is Africa splitting in two?",
+   "lines": [
+    {
+     "text": "So let us answer the question that everybody asks. Is Africa breaking apart, and will the sea come in?",
+     "visual": "africa map",
+     "visual2": "ocean waves",
+     "clips": [
+      "pb:29722",
+      "pb:12693",
+      "pb:344380"
+     ],
+     "hook_clips": [
+      "pb:12692"
+     ]
+    },
+    {
+     "text": "The first part is true. The land really is moving apart, and it is one of the few places where you can watch a continent do that.",
+     "visual": "rift valley aerial",
+     "visual2": "earth from space",
+     "clips": [
+      "pb:214949",
+      "pb:18491",
+      "pb:176671"
+     ]
+    },
+    {
+     "text": "But do not pack your swimsuit. Take the speed we just used, less than an inch a year.",
+     "visual": "suitcase packing",
+     "visual2": "beach waves",
+     "clips": [
+      "pb:149980",
+      "pb:135360",
+      "pb:70796"
+     ]
+    },
+    {
+     "text": "In a million years, that adds up to roughly ten miles. That is a narrow strip of water, not an ocean.",
+     "visual": "sea strait aerial",
+     "visual2": "ferry boat",
+     "clips": [
+      "pb:45300",
+      "pb:367035",
+      "pb:247"
+     ]
+    },
+    {
+     "text": "Farther south, along the great valley through Kenya and Tanzania, it is even slower. There, a real split could take tens of millions of years.",
+     "visual": "kenya landscape",
+     "visual2": "savanna aerial",
+     "clips": [
+      "pb:213835",
+      "pb:119883",
+      "pb:212359"
+     ]
+    },
+    {
+     "text": "And it may never look like the Atlantic. So much magma is being added in Afar that some researchers expect a high plateau of lava instead, something like Iceland.",
+     "visual": "iceland aerial",
+     "visual2": "atlantic ocean",
+     "clips": [
+      "pb:33194",
+      "pb:187688",
+      "pb:165041"
+     ]
+    },
+    {
+     "text": "Even Tim Wright, who led the work on the satellite pictures, was careful. He said that nobody knows if an ocean will form here, but that the prospects are good.",
+     "visual": "scientist field work",
+     "visual2": "horizon ocean",
+     "clips": [
+      "pb:37713",
+      "pb:74888",
+      "pb:22183"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The sea has been here before",
+   "lines": [
+    {
+     "text": "There is one last thing in this desert, and you can hold it in your hand. Salt.",
+     "visual": "salt flat",
+     "visual2": "hand holding salt",
+     "clips": [
+      "pb:128192",
+      "pb:140469",
+      "pb:88222"
+     ],
+     "hook_clips": [
+      "pb:128114"
+     ]
+    },
+    {
+     "text": "In the north of Afar, the ground lies more than 300 feet below the level of the sea. Only higher land keeps the Red Sea out.",
+     "visual": "salt desert",
+     "visual2": "red sea coast",
+     "clips": [
+      "pb:86847",
+      "pb:128689",
+      "pb:28374"
+     ]
+    },
+    {
+     "text": "And it has not always done so. The Red Sea has flooded this basin at least four times. The last time was about 130,000 years ago.",
+     "visual": "flood water",
+     "visual2": "coral reef",
+     "clips": [
+      "pb:302862",
+      "pb:51594",
+      "pb:155558"
+     ]
+    },
+    {
+     "text": "The water dried up. It left coral reefs standing in the desert, and it helped to build a layer of salt more than 1,600 feet thick.",
+     "visual": "coral fossil",
+     "visual2": "salt flat aerial",
+     "clips": [
+      "pb:265140",
+      "pb:90027",
+      "pb:88308"
+     ]
+    },
+    {
+     "text": "People still dig that salt for a living. They are working on the floor of an old sea, and maybe of a new one.",
+     "visual": "salt mining",
+     "visual2": "camel caravan",
+     "clips": [
+      "pb:112040",
+      "pb:88224",
+      "pb:240800"
+     ]
+    },
+    {
+     "text": "So what did scientists find under the crack? Not a hole, and not a monster. They found the thing that opens it.",
+     "visual": "deep crack",
+     "visual2": "glowing lava",
+     "clips": [
+      "pb:89835",
+      "pb:219833",
+      "pb:234084"
+     ]
+    },
+    {
+     "text": "We say solid ground when we mean something that we can trust. In Afar, it is only solid until the next jump.",
+     "visual": "cracked dry ground",
+     "visual2": "desert night sky",
+     "clips": [
+      "pb:25752",
+      "pb:234080",
+      "pb:21585"
+     ]
+    }
+   ]
+  }
+ ],
+ "insight": {
+  "chapter": 5,
+  "line": 4,
+  "math": "2.5 km3 = 2,500,000,000 m3; one week = 604,800 s; 2,500,000,000 / 604,800 = 4,134 m3 per second; an Olympic pool 50 x 25 x 2 m = 2,500 m3; 4,134 / 2,500 = 1.65 pools per second"
+ },
+ "sources": [
+  "Wright et al., Magma-maintained rift segmentation at continental rupture in the 2005 Afar dyking episode, Nature, 2006 (abstract), https://pubmed.ncbi.nlm.nih.gov/16855588/",
+  "ESA, Envisat satellite witnesses Earth's largest crack, https://www.esa.int/Applications/Observing_the_Earth/Envisat/ESA_s_Envisat_satellite_witnesses_Earth_s_largest_crack",
+  "ESA, Insight into volcanic eruptions, courtesy of space, https://www.esa.int/Applications/Observing_the_Earth/Envisat/Insight_into_volcanic_eruptions_courtesy_of_space",
+  "La Rosa et al., Simultaneous rift-scale inflation of a deep crustal sill network in Afar, Nature Communications, 2024 (abstract), https://pubmed.ncbi.nlm.nih.gov/38769109/",
+  "Keir et al., Mapping the evolving strain field during continental breakup from crustal anisotropy in the Afar Depression, Nature Communications, 2011, https://pmc.ncbi.nlm.nih.gov/articles/PMC3104516/",
+  "The first documented volcanic eruption of Hayli Gubbi, Afar, Bulletin of Volcanology, 2026, https://pmc.ncbi.nlm.nih.gov/articles/PMC13319164/",
+  "Wikipedia, Dabbahu Volcano, https://en.wikipedia.org/wiki/Dabbahu_Volcano",
+  "Wikipedia, Afar Triangle, https://en.wikipedia.org/wiki/Afar_Triangle",
+  "Wikipedia, Danakil Depression, https://en.wikipedia.org/wiki/Danakil_Depression",
+  "Wikipedia, Hayli Gubbi, https://en.wikipedia.org/wiki/Hayli_Gubbi",
+  "Wikipedia, East African Rift, https://en.wikipedia.org/wiki/East_African_Rift",
+  "Wikipedia, Dike (geology), https://en.wikipedia.org/wiki/Dike_(geology)"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/2, 2/4, 2/5, 3/4, 4/2, 4/6, 4/7, 5/2, 5/5, 5/7, 7/8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Afar+rift+magma&format=abstract&size=50 (abstract of PMID 16855588, Wright et al., Nature 2006)",
+   "access": "opened"
+  },
+  {
+   "at": "1/1, 6/2, 6/3, 6/5, 9/6",
+   "url": "https://en.wikipedia.org/wiki/Afar_Triangle",
+   "access": "opened"
+  },
+  {
+   "at": "1/3, 1/4, 1/5",
+   "url": "https://en.wikipedia.org/wiki/Dabbahu_Volcano",
+   "access": "opened"
+  },
+  {
+   "at": "2/2, 2/8, 6/3, 9/2, 9/7",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Envisat/ESA_s_Envisat_satellite_witnesses_Earth_s_largest_crack",
+   "access": "opened"
+  },
+  {
+   "at": "2/3, 7/2 to 7/7",
+   "url": "https://www.esa.int/Applications/Observing_the_Earth/Envisat/Insight_into_volcanic_eruptions_courtesy_of_space",
+   "access": "opened"
+  },
+  {
+   "at": "4/4",
+   "url": "https://en.wikipedia.org/wiki/Dike_(geology)",
+   "access": "opened"
+  },
+  {
+   "at": "4/8",
+   "calc": "2.5 km3 / (60 km x 7 km from 2 to 9 km deep) = 0.00595 km = 6 m = 20 ft"
+  },
+  {
+   "at": "4/9",
+   "calc": "2.5 km3 stayed as an intrusion between 2 and 9 km; the eruption was one explosive fissure at the north end"
+  },
+  {
+   "at": "5/4",
+   "calc": "2.5e9 m3 / 604,800 s / 2,500 m3 = 1.65 pools per second"
+  },
+  {
+   "at": "6/5",
+   "calc": "8 m / 20 mm a year = 400 years, 8 m / 15 mm a year = 533 years, so at least 400"
+  },
+  {
+   "at": "6/6",
+   "calc": "2005 - 400 = 1605, Shakespeare lived 1564 to 1616"
+  },
+  {
+   "at": "8/2, 8/3, 8/4, 8/5",
+   "url": "https://en.wikipedia.org/wiki/Hayli_Gubbi",
+   "access": "opened"
+  },
+  {
+   "at": "8/6, 8/7",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Afar+rift+magma&format=abstract&size=50 (abstract of PMID 38769109: four sills, 9 to 28 km deep, tens of km apart, linked to a common mantle source)",
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "calc": "15 to 20 mm a year x 1,000,000 years = 15 to 20 km = 9 to 12 miles"
+  },
+  {
+   "at": "9/5",
+   "url": "https://en.wikipedia.org/wiki/East_African_Rift",
+   "access": "opened"
+  },
+  {
+   "at": "10/2, 10/3, 10/4",
+   "url": "https://en.wikipedia.org/wiki/Danakil_Depression",
+   "access": "opened"
+  },
+  {
+   "at": "10/5",
+   "url": "https://en.wikipedia.org/wiki/Afar_Triangle",
+   "access": "opened"
+  },
+  {
+   "at": "6/3",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3104516/",
+   "access": "opened"
+  },
+  {
+   "at": "6/3, 8/3, 8/4",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13319164/",
+   "access": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "1/3: was \"On the twenty sixth of September, the ground beside a volcano called Dabbahu burst open.\"",
+   "2/1: was \"Afar is one of the hardest places on Earth to work in. So the first good look at the damage came from above.\"",
+   "2/3: was \"Put two of those radar pictures on top of each other, and you can see how far the ground has moved. In good conditions, down to a few millimeters.\"",
+   "4/1: was \"The answer was hiding in the shape of the bulge that the radar saw.\"",
+   "4/2: was \"Only one thing fits it well. Molten rock had pushed its way up from below, and forced the ground apart from the inside.\"",
+   "5/3: was \"So let us do the math. Say it took a full week. How fast was the rock moving?\"",
+   "5/5: was \"Much of it seems to have come from two shallow chambers, under Dabbahu and its neighbor Gabho.\"",
+   "5/6: was \"They sat at the northern end, like two full tanks. When the way opened, the magma ran out sideways, through the rock, for mile after mile.\"",
+   "5/7: was \"And above the emptying tanks came the only eruption of the whole event.\"",
+   "6/3: was \"Scientists often compare the speed with your fingernails. Here it is about 20 millimeters a year, less than an inch.\"",
+   "6/5: was \"Divide 26 feet by less than one inch a year, and you get about 400 years.\"",
+   "7/7: was \"Something similar had happened before, in Iceland. There, at a volcano called Krafla, a series like this went on from 1975 to 1984.\"",
+   "8/4: was \"On the twenty third of November 2025, it exploded. The ash rose to 45,000 feet, higher than most passenger planes fly.\"",
+   "8/6: was \"Scientists have also looked deeper. In 2024, they reported four layers of magma swelling under Afar at the same time, up to 17 miles down.\"",
+   "9/4: was \"In a million years, that adds up to about 12 miles. That is a narrow strip of water, not an ocean.\"",
+   "10/4: was \"The water dried up. It left coral reefs standing in the desert, and salt more than 1,600 feet thick.\"",
+   "10/5: was \"People still cut that salt by hand. They are working on the floor of an old sea, and maybe of a new one.\""
+  ],
+  "note": "Every page in evidence opened again on 2026-12-24 and every line held against it; the Nature 2006 and Nature Communications 2024 papers (the second one in full, PMC11893136). Names: no source gives an English pronunciation of Dabbahu, Gabho or Krafla, so the voice no longer says them; the description and the tags still do. Speed: 20 mm a year stands in the Afar Triangle article and in Keir et al. 2011 (Red Sea rift in Afar), 14 to 18 mm in the 2026 paper on Hayli Gubbi (Danakil part), so the script now says 15 to 20 and draws the sums from that range: 8 m / 20 mm = 400 years, 8 m / 15 mm = 533 years; 15 to 20 km in a million years = 9 to 12 miles. Sideways flow from the two chambers is an inference from the abstract and is now said as one. ESA says three weeks and Wikipedia two weeks for the whole crisis; \"less than a week\" is the paper's figure for most of the intrusion."
+ }
+}

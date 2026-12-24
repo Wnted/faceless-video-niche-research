@@ -1,0 +1,107 @@
+{
+ "id": "337",
+ "topic": "the human body and everyday science",
+ "title": "Why Do Your Fingers Wrinkle in Water?",
+ "hook": "Your nerves are what wrinkle your fingers in water.",
+ "hook_text": "NERVES DO THIS",
+ "pattern": "why_question",
+ "hook_visual": "wrinkled fingers water",
+ "claim": "Finger wrinkles in water are switched on by your nerves",
+ "lines": [
+  {
+   "text": "Water gets into your sweat pores, and your nerves tell the tiny blood vessels in your fingertips to tighten. The skin above them sinks into valleys.",
+   "visual": "hand under water",
+   "visual2": "fingertip close up",
+   "label": "SWEAT PORES",
+   "clips": [
+    "pb:38115",
+    "pb:162503",
+    "pb:34818"
+   ]
+  },
+  {
+   "text": "In the 1930s, doctors saw that fingers with a damaged nerve stayed smooth in water.",
+   "visual": "hospital hand examination",
+   "visual2": "doctor vintage",
+   "label": "SMOOTH FINGERS",
+   "clips": [
+    "pb:49815",
+    "pb:34730",
+    "pb:34211"
+   ],
+   "needs_visual": "No free clip shows it: a 1930s clinic, or a nerve test on a hand"
+  },
+  {
+   "text": "In a museum test with 516 people, wrinkled fingers held a wet object with less squeezing than smooth wet ones.",
+   "visual": "hand holding wet glass",
+   "visual2": "museum visitors",
+   "label": "516 PEOPLE",
+   "clips": [
+    "pb:170470",
+    "pb:57082",
+    "pb:170467"
+   ]
+  },
+  {
+   "text": "But do they make you faster? One lab said yes. Another lab found no difference. So it's one all.",
+   "visual": "hand picking up marbles",
+   "visual2": "scientist laboratory",
+   "label": "1 : 1",
+   "clips": [
+    "pb:197489",
+    "pb:262464"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Studies on moving wet objects faster with wrinkled fingers: 1 found yes (2013) + 1 found no difference (2014) = 2, so 1 to 1."
+ },
+ "question": {
+  "text": "Wrinkled fingers in water?",
+  "a": "Better grip",
+  "b": "No use at all"
+ },
+ "sources": [
+  {
+   "name": "Water-immersion finger-wrinkling improves grip efficiency in handling wet objects (PLoS One, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8294484/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Water-induced finger wrinkles do not affect touch acuity or dexterity in handling wet objects (PLoS One, 2014)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3885627/",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Water-induced finger wrinkles improve handling of wet objects (Biology Letters, 2013)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23302867/",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. No change needed."
+ },
+ "hook_clips": [
+  "pb:34091"
+ ],
+ "order": 247.5
+}

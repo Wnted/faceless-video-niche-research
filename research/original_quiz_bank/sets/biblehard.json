@@ -1,0 +1,883 @@
+[
+ {
+  "id": "biblehard-01",
+  "theme": "The Bible: Hard",
+  "q": "For how many pieces of silver was Joseph sold?",
+  "options": [
+   "10",
+   "20",
+   "30",
+   "50"
+  ],
+  "answer": "20",
+  "difficulty": 2,
+  "why": "The buyers were traders whose camels were carrying spices to Egypt.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "30"
+ },
+ {
+  "id": "biblehard-02",
+  "theme": "The Bible: Hard",
+  "q": "Which birds covered the camp in the desert one evening?",
+  "options": [
+   "Pigeons",
+   "Quail",
+   "Ravens",
+   "Storks"
+  ],
+  "answer": "Quail",
+  "difficulty": 2,
+  "why": "The next morning, the people found manna on the ground for the first time.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-03",
+  "theme": "The Bible: Hard",
+  "q": "Which wood from Lebanon did Solomon order for the Temple?",
+  "options": [
+   "Cedar",
+   "Ebony",
+   "Oak",
+   "Willow"
+  ],
+  "answer": "Cedar",
+  "difficulty": 2,
+  "why": "It was floated down the coast on rafts and paid for in wheat and oil.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-04",
+  "theme": "The Bible: Hard",
+  "q": "How old was Moses when he died?",
+  "options": [
+   "100",
+   "120",
+   "80",
+   "969"
+  ],
+  "answer": "120",
+  "difficulty": 2,
+  "why": "Deuteronomy says that his eyes and his strength had not faded.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-05",
+  "theme": "The Bible: Hard",
+  "q": "What did Abraham sacrifice in place of his son?",
+  "options": [
+   "A bull",
+   "A camel",
+   "A dove",
+   "A ram"
+  ],
+  "answer": "A ram",
+  "difficulty": 2,
+  "why": "He found it caught by its horns in the bushes behind him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-06",
+  "theme": "The Bible: Hard",
+  "q": "What stood on the lid of the Ark of the Covenant?",
+  "options": [
+   "Two candlesticks",
+   "Two cherubim",
+   "Two crowns",
+   "Two lions"
+  ],
+  "answer": "Two cherubim",
+  "difficulty": 2,
+  "why": "They were made of gold, faced each other and spread their wings over it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-07",
+  "theme": "The Bible: Hard",
+  "q": "How many men did Moses send to scout out Canaan?",
+  "options": [
+   "12",
+   "2",
+   "40",
+   "7"
+  ],
+  "answer": "12",
+  "difficulty": 2,
+  "why": "Most of them came back talking of giants who made them feel like grasshoppers.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "2"
+ },
+ {
+  "id": "biblehard-08",
+  "theme": "The Bible: Hard",
+  "q": "What did Samson use to strike down a thousand men?",
+  "options": [
+   "A bronze spear",
+   "A burning branch",
+   "A donkey's jawbone",
+   "A lion's tooth"
+  ],
+  "answer": "A donkey's jawbone",
+  "difficulty": 2,
+  "why": "He was so thirsty afterward that God opened a spring for him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-09",
+  "theme": "The Bible: Hard",
+  "q": "How did Queen Jezebel die?",
+  "options": [
+   "Burned in her palace",
+   "Drowned in a river",
+   "Poisoned at a feast",
+   "Thrown from a window"
+  ],
+  "answer": "Thrown from a window",
+  "difficulty": 2,
+  "why": "She had put on makeup and done her hair before the man who ordered it arrived.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-10",
+  "theme": "The Bible: Hard",
+  "q": "What did King Nebuchadnezzar eat after losing his mind?",
+  "options": [
+   "Grass",
+   "Locusts",
+   "Raw fish",
+   "Sand"
+  ],
+  "answer": "Grass",
+  "difficulty": 2,
+  "why": "His hair grew like eagles' feathers and his nails like the claws of birds.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-11",
+  "theme": "The Bible: Hard",
+  "q": "What did Daniel ask to eat instead of the king's food?",
+  "options": [
+   "Fresh fish",
+   "Honey cakes",
+   "Roast lamb",
+   "Vegetables"
+  ],
+  "answer": "Vegetables",
+  "difficulty": 2,
+  "why": "After ten days, he and his three friends looked healthier than the others.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-12",
+  "theme": "The Bible: Hard",
+  "q": "What tore in two when Jesus died?",
+  "options": [
+   "A Roman flag",
+   "A fishing net",
+   "A soldier's cloak",
+   "The Temple curtain"
+  ],
+  "answer": "The Temple curtain",
+  "difficulty": 2,
+  "why": "Matthew adds that the earth shook and that rocks split open.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-13",
+  "theme": "The Bible: Hard",
+  "q": "To which village were two disciples walking when Jesus joined them?",
+  "options": [
+   "Bethany",
+   "Cana",
+   "Capernaum",
+   "Emmaus"
+  ],
+  "answer": "Emmaus",
+  "difficulty": 2,
+  "why": "They only recognized him at supper, when he broke the bread.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Bethany"
+ },
+ {
+  "id": "biblehard-14",
+  "theme": "The Bible: Hard",
+  "q": "Which kind of tree withered after Jesus spoke to it?",
+  "options": [
+   "A cedar tree",
+   "A fig tree",
+   "A palm tree",
+   "An olive tree"
+  ],
+  "answer": "A fig tree",
+  "difficulty": 2,
+  "why": "He was hungry and had found nothing on it but leaves.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-15",
+  "theme": "The Bible: Hard",
+  "q": "Into which animals did Jesus send a legion of unclean spirits?",
+  "options": [
+   "Dogs",
+   "Donkeys",
+   "Goats",
+   "Pigs"
+  ],
+  "answer": "Pigs",
+  "difficulty": 2,
+  "why": "About two thousand of them rushed down a steep bank and drowned in the sea.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-16",
+  "theme": "The Bible: Hard",
+  "q": "What seemed to sit on each believer at Pentecost?",
+  "options": [
+   "Drops of rain",
+   "Golden crowns",
+   "Tongues of fire",
+   "White doves"
+  ],
+  "answer": "Tongues of fire",
+  "difficulty": 2,
+  "why": "They began to speak in other languages, and foreign visitors understood them.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-17",
+  "theme": "The Bible: Hard",
+  "q": "In which city did Paul find an altar to an unknown god?",
+  "options": [
+   "Athens",
+   "Corinth",
+   "Ephesus",
+   "Rome"
+  ],
+  "answer": "Athens",
+  "difficulty": 2,
+  "why": "He used its inscription to open his speech to the people there.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Rome"
+ },
+ {
+  "id": "biblehard-18",
+  "theme": "The Bible: Hard",
+  "q": "To how many churches in Asia is Revelation addressed?",
+  "options": [
+   "10",
+   "12",
+   "3",
+   "7"
+  ],
+  "answer": "7",
+  "difficulty": 2,
+  "why": "One of them is scolded for being lukewarm, neither hot nor cold.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-19",
+  "theme": "The Bible: Hard",
+  "q": "Which thirsty animals did Rebekah draw water for?",
+  "options": [
+   "Camels",
+   "Horses",
+   "Oxen",
+   "Sheep"
+  ],
+  "answer": "Camels",
+  "difficulty": 2,
+  "why": "The servant of Abraham had prayed for that very sign to find Isaac a wife.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-20",
+  "theme": "The Bible: Hard",
+  "q": "What did David secretly cut from King Saul in a cave?",
+  "options": [
+   "A lock of his hair",
+   "A piece of his robe",
+   "A strap of his sandal",
+   "The string of his bow"
+  ],
+  "answer": "A piece of his robe",
+  "difficulty": 2,
+  "why": "David could have killed him, but he felt guilty even about the cloth.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-21",
+  "theme": "The Bible: Hard",
+  "q": "In whose sack was Joseph's silver cup found?",
+  "options": [
+   "Benjamin's",
+   "Judah's",
+   "Reuben's",
+   "Simeon's"
+  ],
+  "answer": "Benjamin's",
+  "difficulty": 2,
+  "why": "The steward searched every bag, from the oldest brother down to the youngest.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Judah's"
+ },
+ {
+  "id": "biblehard-22",
+  "theme": "The Bible: Hard",
+  "q": "How old was Abraham when his son Isaac was born?",
+  "options": [
+   "100",
+   "120",
+   "75",
+   "90"
+  ],
+  "answer": "100",
+  "difficulty": 2,
+  "why": "Sarah had laughed to herself when she overheard that she would have a child.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "90"
+ },
+ {
+  "id": "biblehard-23",
+  "theme": "The Bible: Hard",
+  "q": "What did Noah plant after the flood?",
+  "options": [
+   "A fig tree",
+   "A vineyard",
+   "A wheat field",
+   "An olive grove"
+  ],
+  "answer": "A vineyard",
+  "difficulty": 2,
+  "why": "He drank too much of the wine and fell asleep in his tent.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-24",
+  "theme": "The Bible: Hard",
+  "q": "In what did Paul escape over the wall of Damascus?",
+  "options": [
+   "A basket",
+   "A fishing boat",
+   "A rolled carpet",
+   "A wine barrel"
+  ],
+  "answer": "A basket",
+  "difficulty": 2,
+  "why": "His enemies were watching the gates day and night, so he left in the dark.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-25",
+  "theme": "The Bible: Hard",
+  "q": "What pushed back the sea all night before Israel crossed?",
+  "options": [
+   "A great earthquake",
+   "A strong east wind",
+   "A swarm of locusts",
+   "A wall of ice"
+  ],
+  "answer": "A strong east wind",
+  "difficulty": 2,
+  "why": "When the water came back, it covered Pharaoh's chariots and his whole army.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblehard-26",
+  "theme": "The Bible: Hard",
+  "q": "Under which king was the lost Book of the Law found?",
+  "options": [
+   "Ahaz",
+   "Hezekiah",
+   "Josiah",
+   "Rehoboam"
+  ],
+  "answer": "Josiah",
+  "difficulty": 3,
+  "why": "He was eight when he became king, and he tore his clothes when he heard it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Hezekiah"
+ },
+ {
+  "id": "biblehard-27",
+  "theme": "The Bible: Hard",
+  "q": "Who walked with God until God took him, in Genesis?",
+  "options": [
+   "Enoch",
+   "Lamech",
+   "Noah",
+   "Seth"
+  ],
+  "answer": "Enoch",
+  "difficulty": 3,
+  "why": "He was 365 years old, and his son Methuselah lived far longer.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Noah"
+ },
+ {
+  "id": "biblehard-28",
+  "theme": "The Bible: Hard",
+  "q": "Whom does Genesis call a mighty hunter?",
+  "options": [
+   "Esau",
+   "Ishmael",
+   "Lamech",
+   "Nimrod"
+  ],
+  "answer": "Nimrod",
+  "difficulty": 3,
+  "why": "His kingdom began with Babel and other cities in the same land.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Esau"
+ },
+ {
+  "id": "biblehard-29",
+  "theme": "The Bible: Hard",
+  "q": "Which disciple had Jesus seen under a fig tree?",
+  "options": [
+   "Bartimaeus",
+   "Nathanael",
+   "Philip",
+   "Zacchaeus"
+  ],
+  "answer": "Nathanael",
+  "difficulty": 3,
+  "why": "He had just asked whether anything good could come out of Nazareth.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Zacchaeus"
+ },
+ {
+  "id": "biblehard-30",
+  "theme": "The Bible: Hard",
+  "q": "What grew on Aaron's staff overnight?",
+  "options": [
+   "Almonds",
+   "Figs",
+   "Grapes",
+   "Olives"
+  ],
+  "answer": "Almonds",
+  "difficulty": 3,
+  "why": "It was the only one of twelve staffs that came back to life.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Grapes"
+ },
+ {
+  "id": "biblehard-31",
+  "theme": "The Bible: Hard",
+  "q": "What did Gideon's men hide inside empty jars?",
+  "options": [
+   "Snakes",
+   "Stones",
+   "Swords",
+   "Torches"
+  ],
+  "answer": "Torches",
+  "difficulty": 3,
+  "why": "They smashed the jars, blew their trumpets and set the whole enemy camp running.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Swords"
+ },
+ {
+  "id": "biblehard-32",
+  "theme": "The Bible: Hard",
+  "q": "What did Elisha make float in the Jordan?",
+  "options": [
+   "A gold ring",
+   "A shield",
+   "A stone",
+   "An ax head"
+  ],
+  "answer": "An ax head",
+  "difficulty": 3,
+  "why": "A man had dropped it while cutting wood, and it was borrowed.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "A stone"
+ },
+ {
+  "id": "biblehard-33",
+  "theme": "The Bible: Hard",
+  "q": "Which animals attacked a group that made fun of Elisha?",
+  "options": [
+   "Bears",
+   "Lions",
+   "Snakes",
+   "Wolves"
+  ],
+  "answer": "Bears",
+  "difficulty": 3,
+  "why": "They had called him bald as he walked up the road to Bethel.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Lions"
+ },
+ {
+  "id": "biblehard-34",
+  "theme": "The Bible: Hard",
+  "q": "What moved backward as a sign for King Hezekiah?",
+  "options": [
+   "A cloud",
+   "A river",
+   "A shadow",
+   "A star"
+  ],
+  "answer": "A shadow",
+  "difficulty": 3,
+  "why": "He was seriously ill, and it promised that he would get well.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "A river"
+ },
+ {
+  "id": "biblehard-35",
+  "theme": "The Bible: Hard",
+  "q": "What were the feet of Nebuchadnezzar's dream statue made of?",
+  "options": [
+   "Bronze and gold",
+   "Iron and clay",
+   "Silver and wood",
+   "Stone and bone"
+  ],
+  "answer": "Iron and clay",
+  "difficulty": 3,
+  "why": "A stone struck them, and the whole figure broke into pieces.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Bronze and gold"
+ },
+ {
+  "id": "biblehard-36",
+  "theme": "The Bible: Hard",
+  "q": "What destroyed the plant that gave Jonah shade?",
+  "options": [
+   "A goat",
+   "A worm",
+   "Fire",
+   "Locusts"
+  ],
+  "answer": "A worm",
+  "difficulty": 3,
+  "why": "The hot sun then beat down on him until he wanted to die.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Locusts"
+ },
+ {
+  "id": "biblehard-37",
+  "theme": "The Bible: Hard",
+  "q": "In how many languages was the sign on Jesus's cross?",
+  "options": [
+   "1",
+   "2",
+   "3",
+   "7"
+  ],
+  "answer": "3",
+  "difficulty": 3,
+  "why": "According to John, they were Hebrew, Greek and Latin.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "1"
+ },
+ {
+  "id": "biblehard-38",
+  "theme": "The Bible: Hard",
+  "q": "About how many people were baptized on the day of Pentecost?",
+  "options": [
+   "120",
+   "3,000",
+   "5,000",
+   "700"
+  ],
+  "answer": "3,000",
+  "difficulty": 3,
+  "why": "Earlier that day, some in the crowd had said the believers were drunk.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "5,000"
+ },
+ {
+  "id": "biblehard-39",
+  "theme": "The Bible: Hard",
+  "q": "In which city were the disciples first called Christians?",
+  "options": [
+   "Antioch",
+   "Ephesus",
+   "Jerusalem",
+   "Rome"
+  ],
+  "answer": "Antioch",
+  "difficulty": 3,
+  "why": "Barnabas brought Saul there from Tarsus, and they taught together for a year.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Jerusalem"
+ },
+ {
+  "id": "biblehard-40",
+  "theme": "The Bible: Hard",
+  "q": "Which prophet was the Ethiopian official reading in his chariot?",
+  "options": [
+   "Daniel",
+   "Ezekiel",
+   "Isaiah",
+   "Jeremiah"
+  ],
+  "answer": "Isaiah",
+  "difficulty": 3,
+  "why": "Philip ran up, explained the passage and baptized him beside the road.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Jeremiah"
+ },
+ {
+  "id": "biblehard-41",
+  "theme": "The Bible: Hard",
+  "q": "What are the gates of the holy city made of in Revelation?",
+  "options": [
+   "Cedar wood",
+   "Gold",
+   "Pearls",
+   "Silver"
+  ],
+  "answer": "Pearls",
+  "difficulty": 3,
+  "why": "There are twelve of them, and the street is pure gold.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/revelation.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Gold"
+ },
+ {
+  "id": "biblehard-42",
+  "theme": "The Bible: Hard",
+  "q": "What did Rachel hide in her camel's saddle?",
+  "options": [
+   "Her father's idols",
+   "Her husband's money",
+   "Her sister's veil",
+   "Her wedding ring"
+  ],
+  "answer": "Her father's idols",
+  "difficulty": 3,
+  "why": "Her father searched the whole tent, but she said she could not get up.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Her wedding ring"
+ },
+ {
+  "id": "biblehard-43",
+  "theme": "The Bible: Hard",
+  "q": "What was the bed of the giant King Og made of?",
+  "options": [
+   "Gold",
+   "Iron",
+   "Ivory",
+   "Stone"
+  ],
+  "answer": "Iron",
+  "difficulty": 3,
+  "why": "Deuteronomy says that it was nine cubits long and four cubits wide.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/deuteronomy.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Gold"
+ },
+ {
+  "id": "biblehard-44",
+  "theme": "The Bible: Hard",
+  "q": "Who died after reaching out to steady the ark of God?",
+  "options": [
+   "Aaron",
+   "Eli",
+   "Korah",
+   "Uzzah"
+  ],
+  "answer": "Uzzah",
+  "difficulty": 3,
+  "why": "Two brothers were driving it along on a new cart pulled by oxen.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Aaron"
+ },
+ {
+  "id": "biblehard-45",
+  "theme": "The Bible: Hard",
+  "q": "How many stone jars of water did Jesus turn into wine?",
+  "options": [
+   "12",
+   "3",
+   "6",
+   "7"
+  ],
+  "answer": "6",
+  "difficulty": 3,
+  "why": "The man in charge of the feast said the best had been kept for last.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "12"
+ },
+ {
+  "id": "biblehard-46",
+  "theme": "The Bible: Hard",
+  "q": "How many fish were in Peter's net at the end of John?",
+  "options": [
+   "12",
+   "153",
+   "300",
+   "40"
+  ],
+  "answer": "153",
+  "difficulty": 3,
+  "why": "The net was full of large ones, and yet it did not tear.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "12"
+ },
+ {
+  "id": "biblehard-47",
+  "theme": "The Bible: Hard",
+  "q": "Whose well did Jesus rest beside in Samaria?",
+  "options": [
+   "Abraham's",
+   "David's",
+   "Jacob's",
+   "Moses's"
+  ],
+  "answer": "Jacob's",
+  "difficulty": 3,
+  "why": "There he told a woman that she had had five husbands.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Abraham's"
+ },
+ {
+  "id": "biblehard-48",
+  "theme": "The Bible: Hard",
+  "q": "How many wives did King Solomon have, according to First Kings?",
+  "options": [
+   "1,000",
+   "300",
+   "70",
+   "700"
+  ],
+  "answer": "700",
+  "difficulty": 3,
+  "why": "He also had three hundred concubines, and in his old age his wives turned his heart.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "300"
+ },
+ {
+  "id": "biblehard-49",
+  "theme": "The Bible: Hard",
+  "q": "Which city did Abraham's family leave to go to Canaan?",
+  "options": [
+   "Babylon",
+   "Damascus",
+   "Nineveh",
+   "Ur"
+  ],
+  "answer": "Ur",
+  "difficulty": 3,
+  "why": "They stopped on the way in Haran, and Abraham's father died there.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Babylon"
+ },
+ {
+  "id": "biblehard-50",
+  "theme": "The Bible: Hard",
+  "q": "What did the king of Nineveh order people and animals to wear?",
+  "options": [
+   "Iron chains",
+   "Red wool",
+   "Sackcloth",
+   "White linen"
+  ],
+  "answer": "Sackcloth",
+  "difficulty": 3,
+  "why": "He took off his own robe too, and sat down in ashes.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/jonah.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "White linen"
+ }
+]

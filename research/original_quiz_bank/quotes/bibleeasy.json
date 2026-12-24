@@ -1,0 +1,602 @@
+{
+ "bibleeasy-01": {
+  "answer": {
+   "result": "found",
+   "hash": "fc271bd0c298",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "59a6f1353e23",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-02": {
+  "answer": {
+   "result": "found",
+   "hash": "c6d86160ae09",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "26f41261b566",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-03": {
+  "answer": {
+   "result": "found",
+   "hash": "9ce3b8d3729b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4deb4ef1d8c2",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-04": {
+  "answer": {
+   "result": "found",
+   "hash": "2ed77a835001",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "afd6d262377b",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-05": {
+  "answer": {
+   "result": "found",
+   "hash": "8d7bb8bc0faf",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b37b26597e2f",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-06": {
+  "answer": {
+   "result": "found",
+   "hash": "e738db868fbe",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "db3b0f08058b",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-07": {
+  "answer": {
+   "result": "found",
+   "hash": "7077a57f0c36",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "32d95ff19a98",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-08": {
+  "answer": {
+   "result": "found",
+   "hash": "232e3fbbfc09",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dcc3b395c535",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-09": {
+  "answer": {
+   "result": "found",
+   "hash": "905f25706745",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0c1e177a140b",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-10": {
+  "answer": {
+   "result": "found",
+   "hash": "f0fcdcd21f49",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f0fcdcd21f49",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-11": {
+  "answer": {
+   "result": "found",
+   "hash": "4c7ae52e9b63",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0c6fe0d25d45",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-12": {
+  "answer": {
+   "result": "found",
+   "hash": "271341ec2355",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "271341ec2355",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-13": {
+  "answer": {
+   "result": "found",
+   "hash": "4fab14ad2cc0",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b3eafa64530e",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-14": {
+  "answer": {
+   "result": "found",
+   "hash": "8b793cfdd599",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8b793cfdd599",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-15": {
+  "answer": {
+   "result": "found",
+   "hash": "fbb57473f9ae",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "85e3af590608",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-16": {
+  "answer": {
+   "result": "found",
+   "hash": "ff403e555a1d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e976c65de6e1",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-17": {
+  "answer": {
+   "result": "found",
+   "hash": "d5b0b3d21d01",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f61a942a2339",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-18": {
+  "answer": {
+   "result": "found",
+   "hash": "c90a8aed5914",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "55bc30584837",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-19": {
+  "answer": {
+   "result": "found",
+   "hash": "dc14db9fd53a",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "06eaba45476e",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-20": {
+  "answer": {
+   "result": "found",
+   "hash": "fe6a4a6f4459",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2934ffb79e0f",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-21": {
+  "answer": {
+   "result": "found",
+   "hash": "43f8f61874f9",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1db7306dbb28",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-22": {
+  "answer": {
+   "result": "found",
+   "hash": "be485e2657cd",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4d1bc83e8aa2",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-23": {
+  "answer": {
+   "result": "found",
+   "hash": "7ae2fbdc1e63",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e9fa84adc44b",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-24": {
+  "answer": {
+   "result": "found",
+   "hash": "4a6c1d365c30",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cf4aa2c7212a",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-25": {
+  "answer": {
+   "result": "found",
+   "hash": "429126a9171a",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c6c4e1d35303",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-26": {
+  "answer": {
+   "result": "found",
+   "hash": "2e94949ba718",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2e94949ba718",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-27": {
+  "answer": {
+   "result": "found",
+   "hash": "33fcdc5e72ea",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f117316874fb",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-28": {
+  "answer": {
+   "result": "found",
+   "hash": "60485104e169",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "65d74549d7b9",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-29": {
+  "answer": {
+   "result": "found",
+   "hash": "d01a0095792b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a64e64a50203",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-30": {
+  "answer": {
+   "result": "found",
+   "hash": "cbb983f2ae1b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "828270f3d6c6",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-31": {
+  "answer": {
+   "result": "found",
+   "hash": "9bdfbd3c13ba",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "27ec8553c7d6",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-32": {
+  "answer": {
+   "result": "found",
+   "hash": "995f90a09c06",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "995f90a09c06",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-33": {
+  "answer": {
+   "result": "found",
+   "hash": "a5e40217a843",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cf72e766e637",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-34": {
+  "answer": {
+   "result": "found",
+   "hash": "47c764fed6ae",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fcd4c1df1ba2",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-35": {
+  "answer": {
+   "result": "found",
+   "hash": "97f9ea318f2a",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2ed3657af215",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-36": {
+  "answer": {
+   "result": "found",
+   "hash": "e34d8834f0ea",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a70d3c69ec67",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-37": {
+  "answer": {
+   "result": "found",
+   "hash": "ad4bd485d7d1",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e8f8a03433d5",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-38": {
+  "answer": {
+   "result": "found",
+   "hash": "f5327b57e35e",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f5327b57e35e",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-39": {
+  "answer": {
+   "result": "found",
+   "hash": "2e54c2bc24d4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "6d866679cdf8",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-40": {
+  "answer": {
+   "result": "found",
+   "hash": "d10159c48cb7",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b8c27b2cd72c",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-41": {
+  "answer": {
+   "result": "found",
+   "hash": "bc7c7fe75a54",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "409c0e8ba650",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-42": {
+  "answer": {
+   "result": "found",
+   "hash": "649b01dcc6c5",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8dc3d82a7ad9",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-43": {
+  "answer": {
+   "result": "found",
+   "hash": "b01ffaeb3e57",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cf09a5190ec4",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-44": {
+  "answer": {
+   "result": "found",
+   "hash": "eef6ae10c71d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f9350ba0dcb7",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-45": {
+  "answer": {
+   "result": "found",
+   "hash": "eaa1b83599f4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ff3901a30463",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-46": {
+  "answer": {
+   "result": "found",
+   "hash": "9185edb6f465",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1bd0e9d53cdb",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-47": {
+  "answer": {
+   "result": "found",
+   "hash": "5230cdf9c76e",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dcbb928a28d1",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-48": {
+  "answer": {
+   "result": "found",
+   "hash": "03d1b7ec2f57",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a716b81e2641",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-49": {
+  "answer": {
+   "result": "found",
+   "hash": "b45b1283039d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b45b1283039d",
+   "date": "2026-12-24"
+  }
+ },
+ "bibleeasy-50": {
+  "answer": {
+   "result": "found",
+   "hash": "198ccc827e68",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "63d13f04457f",
+   "date": "2026-12-24"
+  }
+ }
+}

@@ -1,0 +1,502 @@
+{
+ "bibleeasy-01": {
+  "pick": "Light",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "54805fb1a7e6",
+  "date": "2026-12-24",
+  "q": "What did God make on the first day of creation?"
+ },
+ "bibleeasy-02": {
+  "pick": "He confused their language",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "fadfa67bc02e",
+  "date": "2026-12-24",
+  "q": "How did God stop the building of the Tower of Babel?"
+ },
+ "bibleeasy-03": {
+  "pick": "He gave them names",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "399311035535",
+  "date": "2026-12-24",
+  "q": "What did Adam do for the animals God brought to him?"
+ },
+ "bibleeasy-04": {
+  "pick": "Fig leaves",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "dfee22cb307f",
+  "date": "2026-12-24",
+  "q": "What did Adam and Eve sew together to cover themselves?"
+ },
+ "bibleeasy-05": {
+  "pick": "Goat's blood",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "a19a58cd9ba6",
+  "date": "2026-12-24",
+  "q": "What did Joseph's brothers dip his coat in to fool their father?"
+ },
+ "bibleeasy-06": {
+  "pick": "His dreams",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "fbe27bb1d2e3",
+  "date": "2026-12-24",
+  "q": "What did Joseph explain to Pharaoh?"
+ },
+ "bibleeasy-07": {
+  "pick": "His sandals",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "9e2c76874942",
+  "date": "2026-12-24",
+  "q": "What did Moses have to take off at the burning bush?"
+ },
+ "bibleeasy-08": {
+  "pick": "A snake",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "01216389b6c4",
+  "date": "2026-12-24",
+  "q": "What did Moses's staff become when he threw it down?"
+ },
+ "bibleeasy-09": {
+  "pick": "Frogs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b3914d2d68e5",
+  "date": "2026-12-24",
+  "q": "Which animals came up from the river in the second plague?"
+ },
+ "bibleeasy-10": {
+  "pick": "A pillar of fire",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4596b124f0c2",
+  "date": "2026-12-24",
+  "q": "What led the Israelites through the desert at night?"
+ },
+ "bibleeasy-11": {
+  "pick": "Honey",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "de1452651b14",
+  "date": "2026-12-24",
+  "q": "The Promised Land was said to flow with milk and what?"
+ },
+ "bibleeasy-12": {
+  "pick": "A harp",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "651ef60d8c66",
+  "date": "2026-12-24",
+  "q": "Which instrument did David play for King Saul?"
+ },
+ "bibleeasy-13": {
+  "pick": "3",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "0a651a9f200f",
+  "date": "2026-12-24",
+  "q": "How many days did Jonah spend inside the great fish?"
+ },
+ "bibleeasy-14": {
+  "pick": "A manger",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "a4a6e7e3a5af",
+  "date": "2026-12-24",
+  "q": "What did Mary lay the newborn Jesus in?"
+ },
+ "bibleeasy-15": {
+  "pick": "A star",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d274793efa08",
+  "date": "2026-12-24",
+  "q": "What led the wise men to the young Jesus?"
+ },
+ "bibleeasy-16": {
+  "pick": "A storm",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e601b7f4278f",
+  "date": "2026-12-24",
+  "q": "What did Jesus calm during a boat trip with his disciples?"
+ },
+ "bibleeasy-17": {
+  "pick": "Two fish",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5ca377219bf7",
+  "date": "2026-12-24",
+  "q": "What did Jesus use with five loaves to feed a huge crowd?"
+ },
+ "bibleeasy-18": {
+  "pick": "Carpenter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b756295e71ac",
+  "date": "2026-12-24",
+  "q": "What was the trade of Jesus, according to Mark's Gospel?"
+ },
+ "bibleeasy-19": {
+  "pick": "Love them",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "8e55590156ed",
+  "date": "2026-12-24",
+  "q": "What did Jesus tell people to do with their enemies?"
+ },
+ "bibleeasy-20": {
+  "pick": "My shepherd",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "8718707f1555",
+  "date": "2026-12-24",
+  "q": "What does Psalm 23 call the Lord?"
+ },
+ "bibleeasy-21": {
+  "pick": "A rooster",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "808505a3f5cb",
+  "date": "2026-12-24",
+  "q": "Which bird was heard right after Peter denied Jesus?"
+ },
+ "bibleeasy-22": {
+  "pick": "A big stone",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d4ddaca6161f",
+  "date": "2026-12-24",
+  "q": "What closed the entrance of Jesus's tomb?"
+ },
+ "bibleeasy-23": {
+  "pick": "With a kiss",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c5ed6ed8ff4a",
+  "date": "2026-12-24",
+  "q": "How did Judas show the crowd which man was Jesus?"
+ },
+ "bibleeasy-24": {
+  "pick": "2",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "80b0f64a17af",
+  "date": "2026-12-24",
+  "q": "On how many stone tablets were the Ten Commandments written?"
+ },
+ "bibleeasy-25": {
+  "pick": "The Sabbath",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2ea949de7e66",
+  "date": "2026-12-24",
+  "q": "Which day do the Ten Commandments say to keep holy?"
+ },
+ "bibleeasy-26": {
+  "pick": "A camel",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "68c090286ee9",
+  "date": "2026-12-24",
+  "q": "Which animal did Jesus picture going through a needle's eye?"
+ },
+ "bibleeasy-27": {
+  "pick": "Rock",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c6cb86c045fa",
+  "date": "2026-12-24",
+  "q": "In a parable, what did the wise man build his house on?"
+ },
+ "bibleeasy-28": {
+  "pick": "99",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2bfc0985aad1",
+  "date": "2026-12-24",
+  "q": "How many sheep did a shepherd leave to find a lost one?"
+ },
+ "bibleeasy-29": {
+  "pick": "People",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "1d27dc724642",
+  "date": "2026-12-24",
+  "q": "What did Jesus tell two fishermen they would catch instead of fish?"
+ },
+ "bibleeasy-30": {
+  "pick": "Lamb's blood",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "41921486b90b",
+  "date": "2026-12-24",
+  "q": "What did the Israelites put on their doorposts before leaving Egypt?"
+ },
+ "bibleeasy-31": {
+  "pick": "Tables",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "3d9db457bb4c",
+  "date": "2026-12-24",
+  "q": "What did Jesus overturn in the Temple?"
+ },
+ "bibleeasy-32": {
+  "pick": "Dust",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "efe99db2565c",
+  "date": "2026-12-24",
+  "q": "What did God form the first man from in Genesis?"
+ },
+ "bibleeasy-33": {
+  "pick": "A dove",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f050113eefdc",
+  "date": "2026-12-24",
+  "q": "At his baptism, the Spirit came down on Jesus like what?"
+ },
+ "bibleeasy-34": {
+  "pick": "A temple",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f452820ccc11",
+  "date": "2026-12-24",
+  "q": "What did King Solomon build for God in Jerusalem?"
+ },
+ "bibleeasy-35": {
+  "pick": "5",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e9cb5142b12f",
+  "date": "2026-12-24",
+  "q": "How many smooth stones did David pick up to fight Goliath?"
+ },
+ "bibleeasy-36": {
+  "pick": "He prayed to God",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "92a8b5e8c5e3",
+  "date": "2026-12-24",
+  "q": "Why was Daniel thrown to the lions?"
+ },
+ "bibleeasy-37": {
+  "pick": "A bronze snake",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2163e23d6314",
+  "date": "2026-12-24",
+  "q": "What did Moses put on a pole to save people from venom?"
+ },
+ "bibleeasy-38": {
+  "pick": "8",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "80e87435ae7a",
+  "date": "2026-12-24",
+  "q": "How many people were on Noah's ark?"
+ },
+ "bibleeasy-39": {
+  "pick": "A sycamore",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "61f74da56650",
+  "date": "2026-12-24",
+  "q": "Which kind of tree did Zacchaeus climb to see Jesus?"
+ },
+ "bibleeasy-40": {
+  "pick": "12",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "8607b493548b",
+  "date": "2026-12-24",
+  "q": "How old was Jesus when his parents lost him in Jerusalem?"
+ },
+ "bibleeasy-41": {
+  "pick": "Egypt",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ab6df1493acf",
+  "date": "2026-12-24",
+  "q": "Where did Joseph and Mary flee with the baby Jesus?"
+ },
+ "bibleeasy-42": {
+  "pick": "They cast lots",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4dacb19e0a2d",
+  "date": "2026-12-24",
+  "q": "How did the soldiers decide who would get Jesus's tunic?"
+ },
+ "bibleeasy-43": {
+  "pick": "The sun",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "3f56c457d5d8",
+  "date": "2026-12-24",
+  "q": "What did Joshua command to stand still during a battle?"
+ },
+ "bibleeasy-44": {
+  "pick": "A wool fleece",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "365946b865b4",
+  "date": "2026-12-24",
+  "q": "What did Gideon leave out overnight to test a promise?"
+ },
+ "bibleeasy-45": {
+  "pick": "A cluster of grapes",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ee23979dcd1a",
+  "date": "2026-12-24",
+  "q": "What did two of Moses's spies carry home on a pole?"
+ },
+ "bibleeasy-46": {
+  "pick": "The Jordan",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "6edaf7d18052",
+  "date": "2026-12-24",
+  "q": "Which river stopped flowing so Joshua's people could cross?"
+ },
+ "bibleeasy-47": {
+  "pick": "Keeping sheep",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "121186e71fb5",
+  "date": "2026-12-24",
+  "q": "What was Abel's work in Genesis?"
+ },
+ "bibleeasy-48": {
+  "pick": "1",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5b4e6567808e",
+  "date": "2026-12-24",
+  "q": "How many of ten healed lepers came back to thank Jesus?"
+ },
+ "bibleeasy-49": {
+  "pick": "Mud",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "0366a1c225eb",
+  "date": "2026-12-24",
+  "q": "What did Jesus put on a blind man's eyes to heal him?"
+ },
+ "bibleeasy-50": {
+  "pick": "A rock",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "cf7b09802f9a",
+  "date": "2026-12-24",
+  "q": "What did Moses hit with his staff to get drinking water?"
+ }
+}

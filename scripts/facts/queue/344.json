@@ -1,0 +1,87 @@
+{
+ "id": "344",
+ "topic": "the human body and everyday science",
+ "title": "Why Do You Get Goosebumps?",
+ "hook": "Every goosebump is a tiny muscle pulling on a hair.",
+ "hook_text": "TINY MUSCLES",
+ "pattern": "why_question",
+ "hook_visual": "cat fur close up",
+ "claim": "Goosebumps are made by tiny muscles that pull your hairs upright",
+ "lines": [
+  {
+   "text": "When you're cold, nerves make these muscles tighten, and the hair stands up.",
+   "visual": "person shivering cold",
+   "visual2": "hair on arm close up",
+   "clips": [
+    "pb:103361",
+    "pb:138499",
+    "pb:188778"
+   ],
+   "needs_visual": "No free clip shows it: a hair rising on goosebumped skin (cold and dark places shown instead)"
+  },
+  {
+   "text": "In a furry animal that's useful. The raised hair traps a layer of warm air, like a thicker coat. You no longer have the coat.",
+   "visual": "cat fur standing up",
+   "visual2": "fluffy dog snow",
+   "label": "A THICKER COAT",
+   "clips": [
+    "pb:63210",
+    "pb:132355",
+    "pb:79386"
+   ]
+  },
+  {
+   "text": "But the muscle may have a second job. In mice, it holds the nerve in place that wakes up the hair's stem cells.",
+   "visual": "mouse laboratory",
+   "visual2": "microscope cells",
+   "label": "SECOND JOB",
+   "clips": [
+    "pb:65809",
+    "pb:197486",
+    "pb:262187"
+   ]
+  },
+  {
+   "text": "Mice kept 25 degrees Celsius colder than others got goosebumps, and then grew new hair in under two weeks. First they raise the coat. Then they grow a better one.",
+   "visual": "mouse fur close up",
+   "visual2": "winter snow forest",
+   "label": "UNDER 2 WEEKS",
+   "clips": [
+    "pb:128031",
+    "pb:142579",
+    "pb:25477"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Warm control mice at 30 degrees C - cold mice at 5 degrees C = 25 degrees colder."
+ },
+ "sources": [
+  {
+   "name": "Cell types promoting goosebumps form a niche to regulate hair follicle stem cells (Cell, 2020)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7540726/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "1: was \"When you're cold or scared, nerves make these muscles tighten, and the hair stands up.\""
+  ],
+  "note": "Every page in sources opened again and every line held against it. The paper says cold; nothing in it is about fear, so \"or scared\" was cut."
+ },
+ "hook_clips": [
+  "pb:51890"
+ ],
+ "order": 255.5
+}
