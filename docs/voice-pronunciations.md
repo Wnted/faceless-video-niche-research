@@ -11,3 +11,11 @@ Nobody has listened to the respellings yet. They were checked by phonemes (both 
 "own judgement" in the table marks sounds without a dictionary or Wikipedia entry behind them.
 Read the speech-to-text table with care: the model writes the spelling it knows, so "Maki Maki" for Makemake or "Karen" for Charon is the right sound under another spelling, and "heard only BEFORE" is often that.
 Known limits: names without a source stand in the list `no_source_found_reading_unverified` in data/voice_checked.json (Ystävänpäivä is far off, no respelling gets close). The rules for "live", "lead", "read" and "use" look only at the words around them, so an unusual sentence can still be read with the wrong sound.
+
+## Mystery videos, heard by two Whisper models (2026-12-23, dry run 51465166052, listener run 51468834364)
+Three Shorts (owney, moth, bulb) and the intro plus first case of the long-form (coffee), 768 script words, small.en and medium.en.
+- medium.en: no wrong word. small.en: one, "A culprit" for "The culprit" (coffee, 0:38).
+- Written another way with the same sound: Owney as "Oni", Fire Hall as "fire haul", Glasshouse and Cloakroom as two words, numbers as digits. "OH-nee" for Owney has no source that was opened.
+- The other five long-form cases were not listened to.
+
+Quiz names without a source for the sound (read as espeak does): Gaedel, Bette (Nesmith Graham).
