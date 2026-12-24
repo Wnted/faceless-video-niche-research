@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts" / "facts_sim" / "queue"
 SWITCH = ROOT / "data" / "sim_shorts.json"
 READY = ROOT / "scripts" / "facts_sim" / "ready"  # finished videos, looked at by a person; the posting job never renders
-SCENES = ("cow", "stairs", "jump", "ocean", "box", "pizza")
+SCENES = ("cow", "stairs", "jump", "ocean", "box", "pizza", "mice", "spoon", "noodle", "popcorn", "cloud", "ants")
 _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
 
 
@@ -83,7 +83,8 @@ def count_at(plan, beats, t):
     v = p["from"] + (p["to"] - p["from"]) * x
     if x >= 1: v = p["to"]
     elif p["fmt"] == "tiny" and v < p["to"] * 1e-3: v = 0
-    return p["label"], v, fmt(v, p["fmt"])
+    text = fmt(v, p["fmt"])
+    return p["label"], v, text.rstrip("0") if x >= 1 and p["fmt"] == "tiny" and "." in text else text  # ends on 0.001, the way it is said
 
 
 # ---------------------------------------------------------------- rules
@@ -157,7 +158,7 @@ def facts_key(s):
 
 def render_key(s):
     """Changes with everything a viewer sees or hears of the script, so an edited script needs a new render."""
-    seen = [s.get(k) for k in ("scene", "voice", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines")] + [values(s)]
+    seen = [s.get(k) for k in ("scene", "voice", "card_y", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines")] + [values(s)]
     return hashlib.sha1(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
 
 

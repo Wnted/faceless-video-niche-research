@@ -1,0 +1,242 @@
+{
+ "id": "sim-011",
+ "topic": "simulated what-if",
+ "scene": "cloud",
+ "voice": "am_michael",
+ "title": "What If You Put a Cloud on a Scale?",
+ "hook": "What if you put a cloud on a scale?",
+ "hook_text": "HOW HEAVY IS A CLOUD?",
+ "claim": "The water in a cloud one kilometer wide, long and high weighs about 250 tonnes, as much as 367 cows",
+ "note": "ONLY THE WATER IS WEIGHED. NOT TO SCALE",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One cubic meter of cloud holds just a quarter of a gram of water.",
+   "num": {
+    "label": "GRAMS OF WATER",
+    "from": 0,
+    "to": "lwc",
+    "fmt": "tiny",
+    "at": [
+     0.3,
+     0.8
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.3,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "But this cloud is one kilometer wide, long and high.",
+   "num": {
+    "label": "CUBIC METERS",
+    "from": 1,
+    "to": "cube",
+    "at": [
+     0,
+     0.85
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "So its water weighs 250 tonnes. That's 367 cows.",
+   "num": {
+    "label": "COWS",
+    "from": 0,
+    "to": "cows",
+    "at": [
+     0.35,
+     0.9
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.4,
+     "pop2"
+    ],
+    [
+     0.6,
+     "pop3"
+    ],
+    [
+     0.8,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "And the air inside that same cloud? 1 million tonnes. 4,000 times more than the water.",
+   "num": {
+    "label": "TONNES OF AIR",
+    "from": 0,
+    "to": "air_t",
+    "sig": 1,
+    "at": [
+     0.3,
+     0.6
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.6,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "So the scale gives up. Next cloud, please.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "lwc",
+    "value": "0.25",
+    "unit": "g per cubic metre",
+    "source": 0,
+    "quote": "cumulus .25-.30 g per cubic metre; we use the low end, .25"
+   },
+   {
+    "name": "cow",
+    "value": "681",
+    "unit": "kg",
+    "source": 1,
+    "quote": "Mature BW of the HOL, H x G, and JER cattle was 681, 607, and 440 kg (HOL = Holstein)"
+   },
+   {
+    "name": "air",
+    "value": "1.0066",
+    "unit": "kg per cubic metre",
+    "source": 2,
+    "quote": "density at 2000 m: 1.0066 + 0 kg m-3"
+   },
+   {
+    "name": "side",
+    "value": "1000",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a cloud one kilometer wide, long and high, two kilometers up"
+   }
+  ],
+  "steps": [
+   {
+    "name": "cube",
+    "expr": "side ** 3",
+    "unit": "cubic metres"
+   },
+   {
+    "name": "km",
+    "expr": "side / 1000",
+    "unit": "km"
+   },
+   {
+    "name": "water_t",
+    "expr": "cube * lwc / 1000000",
+    "unit": "tonnes of water"
+   },
+   {
+    "name": "cows",
+    "expr": "water_t * 1000 / cow",
+    "unit": "cows"
+   },
+   {
+    "name": "air_t",
+    "expr": "cube * air / 1000",
+    "unit": "tonnes of air"
+   },
+   {
+    "name": "more",
+    "expr": "air_t / water_t",
+    "unit": "times more air than water"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "a quarter",
+    "value": "lwc",
+    "is": 0.25
+   },
+   {
+    "line": 2,
+    "phrase": "one kilometer",
+    "value": "km",
+    "is": 1
+   },
+   {
+    "line": 3,
+    "phrase": "250 tonnes",
+    "value": "water_t",
+    "is": 250
+   },
+   {
+    "line": 3,
+    "phrase": "367 cows",
+    "value": "cows",
+    "is": 367
+   },
+   {
+    "line": 4,
+    "phrase": "1 million tonnes",
+    "value": "air_t",
+    "is": 1000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "4,000 times",
+    "value": "more",
+    "is": 4000
+   },
+   {
+    "line": "claim",
+    "phrase": "one kilometer",
+    "value": "km",
+    "is": 1
+   },
+   {
+    "line": "claim",
+    "phrase": "250 tonnes",
+    "value": "water_t",
+    "is": 250
+   },
+   {
+    "line": "claim",
+    "phrase": "367 cows",
+    "value": "cows",
+    "is": 367
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Wikipedia, Liquid water content (table by cloud type)",
+   "url": "https://en.wikipedia.org/wiki/Liquid_water_content",
+   "checked": "opened"
+  },
+  {
+   "name": "Journal of Dairy Science 2022, Body growth of replacement dairy heifers (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35151478/",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1962, NASA, US Air Force and Weather Bureau",
+   "url": "https://ntrs.nasa.gov/citations/19630003300",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ }
+}

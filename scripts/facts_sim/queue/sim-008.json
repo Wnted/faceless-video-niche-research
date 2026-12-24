@@ -1,0 +1,235 @@
+{
+ "id": "sim-008",
+ "topic": "simulated what-if",
+ "scene": "spoon",
+ "voice": "am_michael",
+ "title": "How Long to Dig Through the Earth With a Spoon?",
+ "hook": "How long to dig through the Earth with a spoon?",
+ "hook_text": "DIG THROUGH EARTH WITH A SPOON?",
+ "claim": "One spoonful a second digs a hole one meter wide through the whole Earth in about 21,000 years, and a spoon dropped into it falls through in 42 minutes",
+ "note": "A 15 ML SPOON. HEAT, WATER AND ROCK IGNORED",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One spoonful every second, for a hole just one meter wide.",
+   "num": {
+    "label": "SPOONFULS",
+    "from": 0,
+    "to": 4,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.15,
+     "pop1"
+    ],
+    [
+     0.4,
+     "pop2"
+    ],
+    [
+     0.65,
+     "pop3"
+    ]
+   ]
+  },
+  {
+   "text": "After a whole year, you're 600 meters down.",
+   "num": {
+    "label": "METERS DOWN",
+    "from": 0,
+    "to": "year_m",
+    "sig": 1,
+    "at": [
+     0,
+     0.75
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "You'd pop out on the other side after 21,000 years.",
+   "num": {
+    "label": "YEARS",
+    "from": 1,
+    "to": "years",
+    "sig": 2,
+    "at": [
+     0,
+     0.8
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.85,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "Now drop the spoon. With no air in the hole, it falls all the way through Earth in just 42 minutes.",
+   "num": {
+    "label": "MINUTES",
+    "from": 0,
+    "to": "fall",
+    "sig": 2,
+    "at": [
+     0.45,
+     0.92
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.15,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "Great. Now somebody has to go and get it.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "earth_wide",
+    "value": "12756000",
+    "unit": "m",
+    "source": 0,
+    "quote": "With an equatorial diameter of 7,926 miles (12,756 kilometers)"
+   },
+   {
+    "name": "year",
+    "value": "365.25 * 86400",
+    "unit": "s",
+    "source": 0,
+    "quote": "Length of Year 365.25 days"
+   },
+   {
+    "name": "gm",
+    "value": "3.9862216e14",
+    "unit": "cubic metres per second squared",
+    "source": 1,
+    "quote": "The corresponding value of GM is GM = 3.9862216 x 10^14 meters 3 sec-2"
+   },
+   {
+    "name": "spoon",
+    "value": "0.000015",
+    "unit": "cubic metres",
+    "source": "assumption",
+    "quote": "a 15 ml tablespoon, one full spoon every second without a break"
+   },
+   {
+    "name": "hole",
+    "value": "1",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "a round hole one meter wide, our rule for the question"
+   }
+  ],
+  "steps": [
+   {
+    "name": "volume",
+    "expr": "pi / 4 * hole ** 2 * earth_wide",
+    "unit": "cubic metres"
+   },
+   {
+    "name": "years",
+    "expr": "volume / spoon / year",
+    "unit": "years"
+   },
+   {
+    "name": "year_m",
+    "expr": "spoon * year / (pi / 4 * hole ** 2)",
+    "unit": "m after a year"
+   },
+   {
+    "name": "fall",
+    "expr": "pi * sqrt((earth_wide / 2) ** 3 / gm) / 60",
+    "unit": "minutes from one side to the other (even Earth, no air)"
+   },
+   {
+    "name": "ml",
+    "expr": "spoon * 1000000",
+    "unit": "ml"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "one meter",
+    "value": "hole",
+    "is": 1
+   },
+   {
+    "line": 2,
+    "phrase": "600 meters",
+    "value": "year_m",
+    "is": 600
+   },
+   {
+    "line": 3,
+    "phrase": "21,000 years",
+    "value": "years",
+    "is": 21000
+   },
+   {
+    "line": 4,
+    "phrase": "42 minutes",
+    "value": "fall",
+    "is": 42
+   },
+   {
+    "line": "claim",
+    "phrase": "one meter",
+    "value": "hole",
+    "is": 1
+   },
+   {
+    "line": "claim",
+    "phrase": "21,000 years",
+    "value": "years",
+    "is": 21000
+   },
+   {
+    "line": "claim",
+    "phrase": "42 minutes",
+    "value": "fall",
+    "is": 42
+   },
+   {
+    "line": "note",
+    "phrase": "15 ML",
+    "value": "ml",
+    "is": 15
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Earth facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1962, NASA, US Air Force and Weather Bureau",
+   "url": "https://ntrs.nasa.gov/citations/19630003300",
+   "checked": "opened"
+  }
+ ],
+ "true_scale": "The picture is a cartoon, not to scale. The fall counts Earth as an even ball that stands still; the real inside is denser, which makes the fall a little shorter.",
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ }
+}
