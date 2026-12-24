@@ -177,7 +177,7 @@
      "clips": [
       "pb:126662",
       "pb:171362",
-      "nasa:jsc2022e045240"
+      "pb:216826"
      ],
      "hook_clips": [
       "nasa:jsc2022e045240",
@@ -194,7 +194,8 @@
      "visual2": "boiling water",
      "clips": [
       "pb:199840",
-      "pb:105688"
+      "pb:105688",
+      "pb:1085"
      ]
     },
     {
@@ -233,7 +234,8 @@
      "visual2": "stopwatch close up",
      "clips": [
       "card:clock",
-      "card:clock@2"
+      "card:clock@2",
+      "pb:113733"
      ]
     },
     {
@@ -275,7 +277,8 @@
      "visual2": "sun close up",
      "clips": [
       "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
-      "nasa:PIA15164"
+      "nasa:PIA15164",
+      "pb:38921"
      ],
      "hook_clips": [
       "nasa:PIA10398"
@@ -344,7 +347,8 @@
      "visual2": "cracked dry desert ground",
      "clips": [
       "pb:17177",
-      "pb:91363"
+      "pb:91363",
+      "pb:219833"
      ]
     },
     {
@@ -412,7 +416,8 @@
      "visual": "planet venus",
      "visual2": "planet venus clouds",
      "clips": [
-      "nasa:PIA00104"
+      "nasa:PIA00104",
+      "nasa:PIA00106"
      ]
     }
    ]
@@ -439,7 +444,8 @@
      "visual2": "thick orange fog",
      "clips": [
       "pb:22441",
-      "nasa:PIA00252"
+      "pb:204006",
+      "pb:64767"
      ]
     },
     {
@@ -529,7 +535,8 @@
      "clips": [
       "nasa:PIA00103",
       "pb:219833",
-      "nasa:PIA00252"
+      "nasa:PIA00252",
+      "nasa:PIA00104"
      ]
     }
    ]
@@ -543,7 +550,8 @@
      "visual2": "deep sea diver",
      "clips": [
       "pb:171362",
-      "pb:234416"
+      "pb:234416",
+      "pb:137085"
      ],
      "hook_clips": [
       "nasa:PIA00246"
@@ -575,7 +583,8 @@
      "visual2": "planet venus",
      "clips": [
       "pb:37712",
-      "nasa:PIA00252"
+      "nasa:PIA00252",
+      "pb:16160"
      ]
     },
     {
@@ -594,7 +603,8 @@
      "visual2": "above the clouds",
      "clips": [
       "pb:18390",
-      "pb:204006"
+      "pb:204006",
+      "pb:25780"
      ]
     },
     {
@@ -613,7 +623,8 @@
      "visual2": "above the clouds",
      "clips": [
       "pb:184737",
-      "pb:93305"
+      "pb:93305",
+      "nasa:PIA00102"
      ]
     },
     {
@@ -655,7 +666,8 @@
      "visual2": "open door light",
      "clips": [
       "pb:56751",
-      "pb:6714"
+      "pb:6714",
+      "pb:20837"
      ],
      "hook_clips": [
       "nasa:as17-148-22727"
@@ -677,7 +689,8 @@
      "visual2": "splash underwater",
      "clips": [
       "pb:1085",
-      "pb:44034"
+      "pb:44034",
+      "pb:37712"
      ]
     },
     {
@@ -706,7 +719,8 @@
      "visual2": "snow storm",
      "clips": [
       "pb:142579",
-      "pb:49443"
+      "pb:49443",
+      "pb:7491"
      ]
     },
     {
@@ -802,7 +816,7 @@
      "clips": [
       "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
       "nasa:PIA22207",
-      "nasa:PIA16032"
+      "nasa:PIA11181"
      ]
     },
     {
@@ -841,7 +855,8 @@
      "visual2": "planet mars",
      "clips": [
       "card:mars",
-      "card:mars@2"
+      "card:mars@2",
+      "pb:134308"
      ]
     },
     {
@@ -865,7 +880,8 @@
      "visual2": "sunset desert",
      "clips": [
       "pb:137085",
-      "nasa:PIA24813"
+      "nasa:PIA24813",
+      "pb:16139"
      ],
      "hook_clips": [
       "nasa:PIA19912"
@@ -886,7 +902,8 @@
      "visual": "night desert stars",
      "visual2": "frozen ice close up",
      "clips": [
-      "pb:234080"
+      "pb:234080",
+      "pb:7491"
      ]
     },
     {
@@ -925,7 +942,8 @@
      "visual2": "doctor",
      "clips": [
       "pb:49809",
-      "pb:139040"
+      "pb:139040",
+      "pb:262188"
      ]
     },
     {
@@ -1009,9 +1027,9 @@
      "visual": "frozen thermometer",
      "visual2": "gas clouds",
      "clips": [
-      "nasa:PIA03451",
       "pb:185273",
-      "pb:53906"
+      "pb:53906",
+      "pb:27983"
      ]
     },
     {
@@ -1049,7 +1067,8 @@
      "visual": "vacuum chamber",
      "visual2": "stopwatch close up",
      "clips": [
-      "card:gas"
+      "card:gas",
+      "pb:122810"
      ]
     },
     {
@@ -1145,7 +1164,8 @@
      "visual2": "molten metal",
      "clips": [
       "pb:262905",
-      "pb:206890"
+      "pb:206890",
+      "pb:144678"
      ]
     },
     {
@@ -1183,7 +1203,8 @@
      "visual": "molten metal",
      "visual2": "lava close up",
      "clips": [
-      "pb:219833"
+      "pb:219833",
+      "pb:140380"
      ]
     },
     {
@@ -1225,7 +1246,7 @@
      "visual": "outer space stars",
      "visual2": "gas clouds",
      "clips": [
-      "nasa:PIA17172",
+      "pb:215697",
       "pb:134308",
       "pb:111179"
      ]
@@ -1236,7 +1257,8 @@
      "visual2": "clouds",
      "clips": [
       "pb:119600",
-      "pb:133435"
+      "pb:133435",
+      "pb:139362"
      ]
     },
     {
@@ -1315,7 +1337,8 @@
      "visual2": "cassini",
      "clips": [
       "nasa:PIA17172",
-      "pb:124488"
+      "pb:124488",
+      "nasa:PIA12570"
      ]
     },
     {
@@ -1362,7 +1385,8 @@
      "visual2": "astronaut suit close up",
      "clips": [
       "nasa:PIA08113",
-      "pb:171362"
+      "pb:171362",
+      "pb:161162"
      ]
     },
     {
@@ -1401,7 +1425,8 @@
      "visual2": "starry sky",
      "clips": [
       "pb:47601",
-      "pb:73144"
+      "pb:73144",
+      "pb:281915"
      ]
     },
     {
@@ -1409,7 +1434,7 @@
      "visual": "orange haze",
      "visual2": "birds flying sunset",
      "clips": [
-      "nasa:GSFC_20170728_Titan_m12467_Discovery_4k",
+      "nasa:PIA17172",
       "pb:19641",
       "pb:121799"
      ]
@@ -1420,7 +1445,8 @@
      "visual2": "person jumping",
      "clips": [
       "pb:375658",
-      "pb:140113"
+      "pb:140113",
+      "pb:3258"
      ]
     },
     {
@@ -1448,7 +1474,9 @@
      "visual": "planet uranus",
      "visual2": "planet neptune",
      "clips": [
-      "nasa:PIA18182"
+      "nasa:PIA18182",
+      "pb:226381",
+      "nasa:PIA01492"
      ]
     }
    ]
@@ -1494,7 +1522,9 @@
      "visual": "stopwatch close up",
      "visual2": "planet uranus",
      "clips": [
-      "pb:122810"
+      "pb:122810",
+      "pb:43295",
+      "pb:326934"
      ]
     },
     {
@@ -1523,7 +1553,8 @@
      "visual2": "frozen ice close up",
      "clips": [
       "pb:7105",
-      "pb:236893"
+      "pb:236893",
+      "pb:27983"
      ]
     },
     {
@@ -1552,7 +1583,8 @@
      "visual2": "sunrise",
      "clips": [
       "pb:91853",
-      "pb:212511"
+      "pb:212511",
+      "pb:139362"
      ]
     },
     {
@@ -1580,7 +1612,9 @@
      "visual": "planet neptune",
      "visual2": "outer space stars",
      "clips": [
-      "nasa:PIA01492"
+      "nasa:PIA01492",
+      "pb:390869",
+      "pb:133518"
      ]
     }
    ]
@@ -1617,7 +1651,8 @@
      "visual2": "frozen ice close up",
      "clips": [
       "pb:236893",
-      "pb:27983"
+      "pb:27983",
+      "pb:53906"
      ]
     },
     {
@@ -1636,7 +1671,8 @@
      "visual2": "dark night sky",
      "clips": [
       "pb:201308",
-      "pb:22183"
+      "pb:22183",
+      "pb:202877"
      ]
     },
     {
@@ -1655,7 +1691,8 @@
      "visual2": "gas clouds",
      "clips": [
       "pb:9825",
-      "pb:213424"
+      "pb:213424",
+      "pb:7491"
      ]
     },
     {
@@ -1664,7 +1701,8 @@
      "visual2": "planet neptune",
      "clips": [
       "pb:143016",
-      "pb:19641"
+      "pb:19641",
+      "pb:126662"
      ]
     },
     {
@@ -1711,7 +1749,8 @@
      "visual2": "starry sky",
      "clips": [
       "pb:121799",
-      "pb:5"
+      "pb:5",
+      "nasa:S84-27031"
      ]
     }
    ]
@@ -1786,7 +1825,8 @@
      "visual2": "astronaut alone in space",
      "clips": [
       "nasa:as17-148-22727",
-      "nasa:iss074e0779393"
+      "nasa:iss074e0779393",
+      "pb:51560"
      ]
     },
     {
