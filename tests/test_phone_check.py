@@ -97,15 +97,16 @@ class PhoneCheck(unittest.TestCase):
                               last=i == len(qs), closing_text="Which one got you?", ask=None, think=4.0, qd=2.0) for k in range(4)]
                     self.assertEqual(C.check_frames([R.A.compose(sc.bg.frame(p.T), sc.frame(p)) for p in ps]), [], (cls.__name__, i, kind, lt))
 
-    def test_every_answer_tile_is_seen_as_a_tile(self):
-        """All four colours on all backgrounds: the tile's own edge shows on both sides, not only the words at its left."""
+    def test_wrong_answers_fade_but_stay_tiles(self):
+        """After the reveal, on every background and with every tile as the right one: the faded tiles are still seen whole, not only the words at their left."""
+        opts = ["The removal of a limb", "Return of the King", "Leonardo da Vinci", "Lt. Barbara Duran"]
         for name, th in R.QTHEMES.items():
-            sc = TS.Trivia(th, np.random.default_rng(1))
             for k in range(4):
-                for t in (0.0, 5.0):
-                    im = R.A.compose(sc.bg.frame(t), [R.A.Sprite(sc.option_tile(k, "The Fellowship of the Ring"), Z.CX, 1100)])
-                    b = C.blocks(C.edges(im)); self.assertTrue(b, (name, k)); x0, x1 = min(x[0] for x in b), max(x[2] for x in b)
-                    self.assertLess(abs((x0 + x1) / 2 - Z.CX), C.OFF, (name, k, t)); self.assertGreater(x1 - x0, 620, (name, k, t))
+                sc = TS.Trivia(th, np.random.default_rng(1)); q = dict(q="In medical parlance, what is an AKA?", options=opts, answer=opts[k], difficulty="hard")
+                for lt in (0.4, 1.2, 2.0):
+                    ps = [R.P(kind="reveal", i=1, n=4, q=q, lt=lt + 0.2 * j, T=lt + 0.2 * j, cd=3.0, hook="", hook_until=2, words=[], opts_at=0, lead=0,
+                              last=False, closing_text="", ask=None, think=4.0, qd=2.0) for j in range(3)]
+                    self.assertEqual(C.check_frames([R.A.compose(sc.bg.frame(p.T), sc.frame(p)) for p in ps]), [], (name, k, lt))
 
     def test_phone_worksheet(self):
         packs = [p for p in WS.load_packs() if p["id"] in ("usa", "flags_by_sight", "unscramble_countries") or (p["id"] == "emoji_movies" and QF.available("emoji"))]
