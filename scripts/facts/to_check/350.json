@@ -37,11 +37,11 @@
    "clips": [
     "pb:197976",
     "pb:197974",
-    "pb:199039"
+    "pb:91698"
    ]
   },
   {
-   "text": "So someone who turns 70 in 2027 still looks through material made around 1957, in the middle of those tests.",
+   "text": "So someone born in 1957 still looks through material made around that year, in the middle of those tests.",
    "visual": "old woman eyes",
    "visual2": "1950s street",
    "label": "MADE IN 1957",
@@ -54,7 +54,7 @@
  ],
  "insight": {
   "line": 4,
-  "math": "2027 - 70 = 1957, which falls between 1955 and 1963."
+  "math": "1957 - 1955 = 2 years after the tests began, 1963 - 1957 = 6 years before they ended."
  },
  "sources": [
   {
@@ -75,6 +75,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:91698"
+  "pb:199039"
  ]
 }

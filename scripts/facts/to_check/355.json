@@ -21,13 +21,13 @@
   },
   {
    "text": "Aristotle already wondered about it, more than 2,000 years ago. He thought the heat tickled your nose.",
-   "visual": "aristotle statue",
+   "visual": "school of athens fresco",
    "visual2": "ancient greece",
    "label": "ARISTOTLE",
    "clips": [
     "pb:269310",
-    "pb:35649",
-    "pb:30096"
+    "pb:41042",
+    "pb:156220"
    ],
    "needs_visual": "No free clip shows it: Aristotle (other Greek statues and a temple shown instead)"
   },
@@ -42,7 +42,7 @@
    ]
   },
   {
-   "text": "In a study of 3,417 people in China, 874 had it. So on a bus with 40 people, about ten would sneeze when it leaves a tunnel into the sun.",
+   "text": "In a study of 3,417 people in China, 874 had it. So on a bus with 40 people, about ten might sneeze when it leaves a tunnel into the sun.",
    "visual": "bus passengers",
    "visual2": "tunnel exit light",
    "label": "10 PER BUS",

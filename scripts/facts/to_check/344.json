@@ -5,7 +5,7 @@
  "hook": "Every goosebump is a tiny muscle pulling on a hair.",
  "hook_text": "TINY MUSCLES",
  "pattern": "why_question",
- "hook_visual": "goosebumps skin",
+ "hook_visual": "cat fur close up",
  "claim": "Goosebumps are made by tiny muscles that pull your hairs upright",
  "lines": [
   {
@@ -26,7 +26,7 @@
    "label": "A THICKER COAT",
    "clips": [
     "pb:63210",
-    "pb:51890",
+    "pb:132355",
     "pb:79386"
    ]
   },
@@ -38,7 +38,7 @@
    "clips": [
     "pb:65809",
     "pb:197486",
-    "pb:17799"
+    "pb:262187"
    ]
   },
   {
@@ -77,6 +77,6 @@
   "changed": []
  },
  "hook_clips": [
-  "pb:38079"
+  "pb:51890"
  ]
 }
