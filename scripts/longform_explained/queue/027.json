@@ -41,7 +41,7 @@
       "pb:207485"
      ],
      "hook_clips": [
-      "card:027-tiger",
+      "card:027-open",
       "card:027-bird",
       "pb:200245",
       "pb:349087",
@@ -115,8 +115,8 @@
      "visual2": "kangaroo",
      "clips": [
       "pb:201309",
-      "pb:267194",
-      "pb:80672"
+      "card:027-pouch",
+      "card:027-pouch@2"
      ]
     }
    ]
@@ -436,7 +436,7 @@
      "clips": [
       "pb:5598",
       "pb:108941",
-      "pb:1307"
+      "card:027-tiger"
      ]
     },
     {
@@ -491,7 +491,7 @@
      "clips": [
       "pb:19314",
       "pb:29389",
-      "pb:53870"
+      "card:027-bird"
      ],
      "hook_clips": [
       "pb:2265"
@@ -504,7 +504,7 @@
      "clips": [
       "pb:118729",
       "pb:6282",
-      "pb:100934"
+      "card:027-shot"
      ]
     },
     {
@@ -1119,6 +1119,39 @@
    "label": {
     "text": "STILL A DUNNART",
     "sub": "one that looks like a tiger"
+   }
+  },
+  "027-open": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "note": " "
+  },
+  "027-pouch": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "WITH A POUCH",
+    "sub": "even the males had one"
+   }
+  },
+  "027-shot": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "dodo"
+    }
+   ],
+   "label": {
+    "text": "SHOT",
+    "sub": "lead balls in its head"
    }
   }
  },

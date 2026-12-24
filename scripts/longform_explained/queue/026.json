@@ -65,7 +65,7 @@
      "visual2": "drilling ice",
      "clips": [
       "pb:1409",
-      "pb:8419",
+      "pb:150393",
       "card:026-bow"
      ]
     },
@@ -647,9 +647,9 @@
      "visual": "blood bag",
      "visual2": "blood donation",
      "clips": [
-      "card:026-blood",
-      "card:026-blood@2",
-      "pb:131701"
+      "pb:131701",
+      "pb:189681",
+      "card:026-blood"
      ]
     },
     {
