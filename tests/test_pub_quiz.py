@@ -248,9 +248,9 @@ def test_a_broken_or_silent_file_is_a_fault(tmp_path):
     for f, sec in ((film("short.mp4", 1, "sine=f=300"), 9), (film("mute.mp4", 3, "anullsrc"), 3), (tmp_path / "none.mp4", 3)):
         with pytest.raises(RuntimeError): P.check_file(f, sec)
     import time
-    with pytest.raises(TimeoutError), P.time_limit(1):
-        t = time.monotonic()  # no sleep: another test file switches time.sleep off
-        while time.monotonic() < t + 4: pass
+    def work(t):  # no sleep: another test file switches time.sleep off. A function, as in longform_quiz.main: Python 3.11+ does not guard the
+        while time.monotonic() < t + 4: pass  # jump of a bare loop inside "with", so now and then the error went past pytest.raises
+    with pytest.raises(TimeoutError), P.time_limit(1): work(time.monotonic())
 
 
 def test_the_first_episode_is_the_checked_one():
