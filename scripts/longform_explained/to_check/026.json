@@ -34,32 +34,70 @@
     {
      "text": "In September 1991, two hikers were crossing a high pass in the Alps. They saw the head and shoulders of a man sticking out of the ice.",
      "visual": "hiker mountain ridge snow",
-     "visual2": "glacier ice"
+     "visual2": "glacier ice",
+     "clips": [
+      "map:026-find",
+      "pb:232696",
+      "pb:234081"
+     ],
+     "hook_clips": [
+      "pb:385077",
+      "map:026-find-hook",
+      "pb:239190",
+      "pb:81025",
+      "pb:197658",
+      "pb:34662"
+     ]
     },
     {
      "text": "Everybody thought of a climber who had died not long ago. So nobody called an archaeologist.",
      "visual": "mountain rescue",
-     "visual2": "mountaineer snow"
+     "visual2": "mountaineer snow",
+     "clips": [
+      "pb:313422",
+      "pb:1408",
+      "pb:118448"
+     ]
     },
     {
      "text": "They used picks and an air drill to get him out. The drill went into his hip. A long stick next to him broke. It was his bow.",
      "visual": "pickaxe",
-     "visual2": "drilling ice"
+     "visual2": "drilling ice",
+     "clips": [
+      "pb:1409",
+      "pb:173689",
+      "pb:345020"
+     ]
     },
     {
      "text": "Five days after the find, an expert looked at the axe that had been lying there, and said that this man was at least 4,000 years old.",
      "visual": "old axe",
-     "visual2": "museum artifact"
+     "visual2": "museum artifact",
+     "clips": [
+      "pb:192778",
+      "pb:53870",
+      "pb:29389"
+     ]
     },
     {
      "text": "Even that was too young. He lived about 5,300 years ago. He was around 45, five feet three, with dark skin and probably not much hair.",
      "visual": "mountain silhouette man",
-     "visual2": "dna helix"
+     "visual2": "dna helix",
+     "clips": [
+      "pb:141412",
+      "pb:23678",
+      "pb:44317"
+     ]
     },
     {
      "text": "Today he is called Ötzi, or the Iceman. This is the story of his last day and a half. We go through it by the clock.",
      "visual": "old clock ticking",
-     "visual2": "snowy mountain peak"
+     "visual2": "snowy mountain peak",
+     "clips": [
+      "pb:160472",
+      "pb:6358",
+      "pb:43295"
+     ]
     }
    ]
   },
@@ -69,37 +107,72 @@
     {
      "text": "How do you get a clock out of a dead body? With pollen.",
      "visual": "pollen flower macro",
-     "visual2": "hourglass"
+     "visual2": "hourglass",
+     "clips": [
+      "pb:326934",
+      "pb:37144",
+      "pb:372811"
+     ]
     },
     {
      "text": "Trees and flowers fill the air with it, and every place has its own mix. You breathe it, you drink it, and you swallow it with your food.",
      "visual": "pollen in the wind",
-     "visual2": "forest sunlight"
+     "visual2": "forest sunlight",
+     "clips": [
+      "pb:49981",
+      "pb:169772",
+      "pb:8281"
+     ]
     },
     {
      "text": "Food needs time to travel through the body. So what sits near the end of the gut is old, and what sits near the stomach is new.",
      "visual": "digestive system",
-     "visual2": "conveyor belt"
+     "visual2": "conveyor belt",
+     "clips": [
+      "pb:14239",
+      "pb:57695",
+      "pb:149583"
+     ]
     },
     {
      "text": "Scientists took samples from five places along the way. Each one was a small note. I was here.",
      "visual": "laboratory samples",
-     "visual2": "microscope"
+     "visual2": "microscope",
+     "clips": [
+      "pb:262189",
+      "pb:74255",
+      "pb:262187"
+     ]
     },
     {
      "text": "The oldest note says mountain forest. About 33 hours before his death, he was high up, at around 8,200 feet, where the last evergreen trees grow.",
      "visual": "conifer forest mountains",
-     "visual2": "mountain forest fog"
+     "visual2": "mountain forest fog",
+     "clips": [
+      "pb:191985",
+      "card:026-h33",
+      "card:026-h33@2"
+     ]
     },
     {
      "text": "That number is not sharp. It could be 14 hours, and it could be 55. But the order of the places is clear.",
      "visual": "blurry clock",
-     "visual2": "signpost mountain trail"
+     "visual2": "signpost mountain trail",
+     "clips": [
+      "pb:104275",
+      "pb:197759",
+      "pb:29782"
+     ]
     },
     {
      "text": "And he had eaten there. Meat of a wild mountain goat, the ibex, and grain.",
      "visual": "ibex",
-     "visual2": "wheat grain"
+     "visual2": "wheat grain",
+     "clips": [
+      "pb:145152",
+      "pb:136469",
+      "pb:17285"
+     ]
     }
    ]
   },
@@ -109,42 +182,82 @@
     {
      "text": "Then he went down. The next notes come from about 3,900 feet, on the south side of the mountains.",
      "visual": "alpine valley",
-     "visual2": "walking downhill trail"
+     "visual2": "walking downhill trail",
+     "clips": [
+      "pb:44702",
+      "pb:211641",
+      "pb:56592"
+     ]
     },
     {
      "text": "They hold the pollen of a tree called the hop hornbeam. It grows down there, and not up where he died.",
      "visual": "tree blossom spring",
-     "visual2": "green forest valley"
+     "visual2": "green forest valley",
+     "clips": [
+      "pb:287510",
+      "pb:33893",
+      "pb:164360"
+     ]
     },
     {
      "text": "And the pollen was still fresh when he swallowed it. The tiny grains were not empty yet. That happens within days or weeks.",
      "visual": "pollen microscope",
-     "visual2": "spring flowers"
+     "visual2": "spring flowers",
+     "clips": [
+      "pb:384550",
+      "pb:197486",
+      "pb:112429"
+     ]
     },
     {
      "text": "So this tree was in flower. That means that he died in late spring or early summer. Before that, many people had thought of autumn.",
      "visual": "spring meadow alps",
-     "visual2": "autumn leaves"
+     "visual2": "autumn leaves",
+     "clips": [
+      "pb:162891",
+      "pb:23881",
+      "pb:242945"
+     ]
     },
     {
      "text": "Somewhere around this time, something went wrong. There is a deep cut in his right hand, between the thumb and the first finger.",
      "visual": "hand close up",
-     "visual2": "knife blade"
+     "visual2": "knife blade",
+     "clips": [
+      "pb:73847",
+      "pb:7954",
+      "pb:34730"
+     ]
     },
     {
      "text": "One study says that it was one or two days old when he died. Another says a few days. But both say that it came before the arrow.",
      "visual": "bandaged hand",
-     "visual2": "calendar pages"
+     "visual2": "calendar pages",
+     "clips": [
+      "pb:9085",
+      "pb:197974",
+      "pb:144023"
+     ]
     },
     {
      "text": "A cut in that place is typical for somebody who grabs at a blade to protect himself.",
      "visual": "hands defending",
-     "visual2": "knife dark"
+     "visual2": "knife dark",
+     "clips": [
+      "pb:116615",
+      "pb:212477",
+      "pb:168341"
+     ]
     },
     {
      "text": "And the wear on his tools shows that he was right-handed. So he had lost his good hand.",
      "visual": "hand tool stone",
-     "visual2": "hands working wood"
+     "visual2": "hands working wood",
+     "clips": [
+      "pb:54708",
+      "pb:164351",
+      "pb:50062"
+     ]
     }
    ]
   },
@@ -154,32 +267,62 @@
     {
      "text": "By now, scientists know this man better than many of us know our own neighbors.",
      "visual": "crowd street",
-     "visual2": "microscope laboratory"
+     "visual2": "microscope laboratory",
+     "clips": [
+      "pb:181114",
+      "pb:1694",
+      "pb:86259"
+     ]
     },
     {
      "text": "His leg bones say that he had walked long distances over hills all his life. He may have been a shepherd who followed his animals high up into the mountains.",
      "visual": "shepherd sheep mountains",
-     "visual2": "sheep flock alps"
+     "visual2": "sheep flock alps",
+     "clips": [
+      "pb:122712",
+      "pb:120494",
+      "pb:73550"
+     ]
     },
     {
      "text": "He had 61 tattoos. They are not pictures, just short lines and two small crosses, made with soot. Many of them sit on his back and his legs, right where his joints were worn.",
      "visual": "tattoo needle",
-     "visual2": "old man back pain"
+     "visual2": "old man back pain",
+     "clips": [
+      "pb:44579",
+      "pb:153297",
+      "pb:135150"
+     ]
     },
     {
      "text": "So they may have been a treatment against pain, and not decoration.",
      "visual": "acupuncture",
-     "visual2": "rubbing knee pain"
+     "visual2": "rubbing knee pain",
+     "clips": [
+      "pb:229071",
+      "pb:143990",
+      "pb:229069"
+     ]
     },
     {
      "text": "One of his fingernails shows that he had been ill three times in his last half year. The last time was about two months before his death, and it lasted for at least two weeks.",
      "visual": "fingernail close up",
-     "visual2": "sick man"
+     "visual2": "sick man",
+     "clips": [
+      "pb:34766",
+      "pb:121287",
+      "pb:34610"
+     ]
     },
     {
      "text": "Over all that, he wore a coat of goat and sheep skin, leggings of goat, and a cap made of brown bear.",
      "visual": "fur coat",
-     "visual2": "brown bear"
+     "visual2": "brown bear",
+     "clips": [
+      "pb:145897",
+      "pb:236883",
+      "pb:209017"
+     ]
     }
    ]
   },
@@ -189,32 +332,62 @@
     {
      "text": "Now look at what he had with him. A quiver with 14 arrows. Only two of them had ever had a stone tip, and both of those were broken.",
      "visual": "arrows quiver",
-     "visual2": "stone arrowhead"
+     "visual2": "stone arrowhead",
+     "clips": [
+      "pb:40769",
+      "pb:28435",
+      "pb:43254"
+     ]
     },
     {
      "text": "The other 12 were just sticks. And his bow, six feet long, was not finished either.",
      "visual": "wooden sticks",
-     "visual2": "carving wood knife"
+     "visual2": "carving wood knife",
+     "clips": [
+      "pb:94444",
+      "pb:73535",
+      "pb:253423"
+     ]
     },
     {
      "text": "His knife had lost its point. The other blades had been sharpened again and again, until there was hardly anything left.",
      "visual": "flint knife",
-     "visual2": "stone tools"
+     "visual2": "stone tools",
+     "clips": [
+      "pb:75267",
+      "pb:143326",
+      "pb:144317"
+     ]
     },
     {
      "text": "He had a tool to make new arrowheads. But he had no stone to make them from, and he had not had any for quite some time.",
      "visual": "flint stone",
-     "visual2": "empty hands"
+     "visual2": "empty hands",
+     "clips": [
+      "pb:186517",
+      "pb:158088",
+      "pb:93248"
+     ]
     },
     {
      "text": "So this is a man with a hurt hand, broken weapons, and new ones that he never got to finish.",
      "visual": "broken arrow",
-     "visual2": "campfire night"
+     "visual2": "campfire night",
+     "clips": [
+      "pb:257593",
+      "pb:236711",
+      "pb:61277"
+     ]
     },
     {
      "text": "But one thing was in perfect order. A copper axe, with metal that came from Tuscany, south of these mountains. In his time, a thing like that was worth a lot.",
      "visual": "copper metal",
-     "visual2": "tuscany hills"
+     "visual2": "tuscany hills",
+     "clips": [
+      "pb:11001",
+      "pb:53833",
+      "pb:51722"
+     ]
     }
    ]
   },
@@ -224,32 +397,60 @@
     {
      "text": "And then he turned around and went up again.",
      "visual": "climbing steep mountain",
-     "visual2": "mountain path"
+     "visual2": "mountain path",
+     "clips": [
+      "pb:119076"
+     ]
     },
     {
      "text": "From the valley to the place where he was found, it is 6,600 feet of climbing. With a bad hand, a heavy axe, and a bow that could not shoot.",
      "visual": "steep mountain trail",
-     "visual2": "hiker climbing"
+     "visual2": "hiker climbing",
+     "clips": [
+      "pb:230882",
+      "pb:1842",
+      "pb:134302"
+     ]
     },
     {
      "text": "We even know which way he took, because of moss. Bits of it were stuck to his things and in his gut, and some of those mosses grow only low down.",
      "visual": "moss forest macro",
-     "visual2": "moss on rock"
+     "visual2": "moss on rock",
+     "clips": [
+      "pb:26593",
+      "pb:34301",
+      "pb:53310"
+     ]
     },
     {
      "text": "They point to one valley, and to a gorge in it. It was the hardest way up.",
      "visual": "river gorge",
-     "visual2": "narrow canyon"
+     "visual2": "narrow canyon",
+     "clips": [
+      "pb:187068",
+      "pb:301750",
+      "pb:218059"
+     ]
     },
     {
      "text": "The people who studied the moss found that strange. Unless, they said, he was on the run. A gorge has many places to hide.",
      "visual": "dark forest running",
-     "visual2": "rocky canyon shadow"
+     "visual2": "rocky canyon shadow",
+     "clips": [
+      "pb:203449",
+      "pb:79946",
+      "pb:169951"
+     ]
     },
     {
      "text": "Four or five hours before the end, he was above 9,800 feet.",
      "visual": "high mountain clouds",
-     "visual2": "snow mountain wind"
+     "visual2": "snow mountain wind",
+     "clips": [
+      "card:026-h5",
+      "card:026-h5@2",
+      "card:026-h5@3"
+     ]
     }
    ]
   },
@@ -259,32 +460,62 @@
     {
      "text": "For almost twenty years, his stomach was missing. In 2009, somebody found it on an old scan. While he dried out, it had moved up, to where the lungs should be.",
      "visual": "ct scan",
-     "visual2": "x ray chest"
+     "visual2": "x ray chest",
+     "clips": [
+      "pb:49809",
+      "pb:49812",
+      "pb:177204"
+     ]
     },
     {
      "text": "And it was full. He had eaten less than two hours before he died.",
      "visual": "plate of meat",
-     "visual2": "campfire cooking"
+     "visual2": "campfire cooking",
+     "clips": [
+      "card:026-h2",
+      "card:026-h2@2",
+      "card:026-h2@3"
+     ]
     },
     {
      "text": "It was a heavy meal. Almost half of what was left in there was fat. There was ibex and red deer, and an old kind of wheat called einkorn.",
      "visual": "meat fat",
-     "visual2": "red deer"
+     "visual2": "red deer",
+     "clips": [
+      "card:026-fat",
+      "pb:94393",
+      "pb:121876"
+     ]
     },
     {
      "text": "The meat had not been cooked. Under a strong microscope, its fibers still had their fine stripes, and heat destroys those. It was fresh, or dried.",
      "visual": "dried meat",
-     "visual2": "microscope"
+     "visual2": "microscope",
+     "clips": [
+      "pb:111832",
+      "pb:4352",
+      "pb:69527"
+     ]
     },
     {
      "text": "There were also traces of a fern that is poisonous. Maybe it was a kind of medicine. Maybe he had only wrapped his food in it.",
      "visual": "fern leaves",
-     "visual2": "fern forest"
+     "visual2": "fern forest",
+     "clips": [
+      "pb:164300",
+      "pb:120513",
+      "pb:24545"
+     ]
     },
     {
      "text": "Think about that for a moment. If somebody is right behind you, you do not sit down for a big meal. So up here, he may have felt safe. That is our guess, and not a proof.",
      "visual": "resting on mountain",
-     "visual2": "looking over shoulder"
+     "visual2": "looking over shoulder",
+     "clips": [
+      "pb:4527",
+      "pb:231700",
+      "pb:102377"
+     ]
     }
    ]
   },
@@ -294,32 +525,62 @@
     {
      "text": "For ten years, nobody knew how he had died. First, people thought of a winter storm. Later, some of them believed that he had been a sacrifice.",
      "visual": "snowstorm mountain",
-     "visual2": "ancient ritual fire"
+     "visual2": "ancient ritual fire",
+     "clips": [
+      "pb:173799",
+      "pb:223113",
+      "pb:216832"
+     ]
     },
     {
      "text": "He had been X-rayed soon after he was found. But it took until 2001 before somebody saw a small, sharp shadow behind his left shoulder.",
      "visual": "x ray shoulder",
-     "visual2": "doctor looking x ray"
+     "visual2": "doctor looking x ray",
+     "clips": [
+      "pb:52094",
+      "pb:118729",
+      "pb:34753"
+     ]
     },
     {
      "text": "It was an arrowhead made of stone, about one inch long. It was sitting between his shoulder blade and his ribs.",
      "visual": "flint arrowhead",
-     "visual2": "rib cage skeleton"
+     "visual2": "rib cage skeleton",
+     "clips": [
+      "pb:84709",
+      "pb:84707",
+      "pb:145904"
+     ]
     },
     {
      "text": "It had come from behind, and it had cut the big artery that feeds the arm.",
      "visual": "archer bow",
-     "visual2": "artery blood flow"
+     "visual2": "artery blood flow",
+     "clips": [
+      "pb:176394",
+      "pb:57691",
+      "pb:21617"
+     ]
     },
     {
      "text": "If he was standing upright, the path of the arrow was straight. If he was bending down, the archer must have stood higher up. We cannot tell which.",
      "visual": "archer silhouette",
-     "visual2": "mountain slope"
+     "visual2": "mountain slope",
+     "clips": [
+      "pb:48662",
+      "pb:204564",
+      "pb:1701"
+     ]
     },
     {
      "text": "And the shaft was gone. Somebody had pulled it out, maybe Ötzi himself, and the stone tip had stayed inside.",
      "visual": "broken arrow",
-     "visual2": "snow blood"
+     "visual2": "snow blood",
+     "clips": [
+      "pb:189681",
+      "pb:27840",
+      "pb:91545"
+     ]
     }
    ]
   },
@@ -329,37 +590,72 @@
     {
      "text": "So the case looked closed. An artery was cut, and he bled to death in a short time. That is what most people have read about him.",
      "visual": "closed file folder",
-     "visual2": "old newspaper"
+     "visual2": "old newspaper",
+     "clips": [
+      "pb:164603",
+      "pb:213277",
+      "pb:5393"
+     ]
     },
     {
      "text": "But in 2025, doctors went through his wounds once more. They asked a simple question. How much blood did he really lose?",
      "visual": "surgeon",
-     "visual2": "medical records"
+     "visual2": "medical records",
+     "clips": [
+      "pb:238889",
+      "pb:378726",
+      "pb:143381"
+     ]
     },
     {
      "text": "A man of his weight has about five quarts of blood. They think that he lost about one pint of it.",
      "visual": "blood bag",
-     "visual2": "blood donation"
+     "visual2": "blood donation",
+     "clips": [
+      "pb:131701",
+      "card:026-blood",
+      "card:026-blood@2"
+     ]
     },
     {
      "text": "That is one tenth. It is about what you give when you donate blood, and then you get a cookie and walk home.",
      "visual": "blood donation",
-     "visual2": "cookies"
+     "visual2": "cookies",
+     "clips": [
+      "pb:144015",
+      "pb:191429",
+      "pb:282995"
+     ]
     },
     {
      "text": "So the arrow alone may not have killed him quickly. In their view, he probably lived for several more hours.",
      "visual": "sunset mountain snow",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:203681",
+      "pb:111846",
+      "pb:88207"
+     ]
     },
     {
      "text": "But he was at 10,500 feet, tired, hurt, and in the cold. Up there, even that much blood could be too much.",
      "visual": "blizzard mountain",
-     "visual2": "cold breath snow"
+     "visual2": "cold breath snow",
+     "clips": [
+      "pb:191288",
+      "pb:142579",
+      "pb:28115"
+     ]
     },
     {
      "text": "They also doubt the famous blow to the head that is in so many books. It is still an open case.",
      "visual": "book pages",
-     "visual2": "magnifying glass"
+     "visual2": "magnifying glass",
+     "clips": [
+      "pb:207982",
+      "pb:135898",
+      "pb:104270"
+     ]
     }
    ]
   },
@@ -369,27 +665,52 @@
     {
      "text": "We will probably never know who it was, or why. But there is one more clue, and it was lying right next to him.",
      "visual": "footprints snow",
-     "visual2": "detective"
+     "visual2": "detective",
+     "clips": [
+      "pb:66704",
+      "pb:210745",
+      "pb:103065"
+     ]
     },
     {
      "text": "The axe. It was worth a lot, and it was still there.",
      "visual": "copper metal",
-     "visual2": "axe blade"
+     "visual2": "axe blade",
+     "clips": [
+      "pb:3999",
+      "pb:192743",
+      "pb:68559"
+     ]
     },
     {
      "text": "So either this was no robbery, or the archer never came near enough to see what he had left behind.",
      "visual": "archer silhouette",
-     "visual2": "empty mountain snow"
+     "visual2": "empty mountain snow",
+     "clips": [
+      "pb:22512",
+      "pb:25477",
+      "pb:22582"
+     ]
     },
     {
      "text": "Then the snow came. It covered the man, the axe, the 12 arrows without a tip, and the last meal, and it kept them for 5,300 years.",
      "visual": "snow falling",
-     "visual2": "glacier"
+     "visual2": "glacier",
+     "clips": [
+      "pb:7123",
+      "pb:139777",
+      "pb:83926"
+     ]
     },
     {
      "text": "He could not tell anybody what had happened to him. But everything that he ate, touched and walked through was still there, waiting for somebody to read it.",
      "visual": "reading old document",
-     "visual2": "sunrise alps"
+     "visual2": "sunrise alps",
+     "clips": [
+      "pb:111280",
+      "pb:30850",
+      "pb:322480"
+     ]
     }
    ]
   }

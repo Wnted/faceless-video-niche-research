@@ -34,37 +34,80 @@
     {
      "text": "Let us begin with the tiger. Its real name is the thylacine, and until the last century it lived in Tasmania, the big island south of Australia.",
      "visual": "tasmania landscape",
-     "visual2": "tasmania forest"
+     "visual2": "tasmania forest",
+     "clips": [
+      "map:027-tasmania",
+      "map:027-tasmania@2",
+      "pb:207485"
+     ],
+     "hook_clips": [
+      "pb:98829",
+      "pb:102632",
+      "pb:242247",
+      "pb:200245",
+      "pb:349087",
+      "pb:27019"
+     ]
     },
     {
      "text": "It was as big as a dog. It had the head of a dog, the teeth of a dog, and about 15 to 20 dark stripes across its back.",
      "visual": "dog walking forest",
-     "visual2": "tiger stripes"
+     "visual2": "tiger stripes",
+     "clips": [
+      "pb:98821",
+      "pb:143892",
+      "pb:122124"
+     ]
     },
     {
      "text": "There is a short film of the last ones. One of them walks around its cage, yawns, lies down, and later bites the cameraman in the backside.",
      "visual": "old film projector",
-     "visual2": "empty zoo cage"
+     "visual2": "empty zoo cage",
+     "clips": [
+      "pb:28014",
+      "pb:9615",
+      "pb:5598"
+     ]
     },
     {
      "text": "So what was it? A wild dog? A strange wolf? Scientists got the answer from a baby. It had been lying in a jar of alcohol for more than a hundred years.",
      "visual": "specimen jar",
-     "visual2": "museum specimen"
+     "visual2": "museum specimen",
+     "clips": [
+      "pb:217806",
+      "pb:85745",
+      "pb:262189"
+     ]
     },
     {
      "text": "They read its whole DNA. The last time that this animal and a dog had the same grandparents was about 160 million years ago.",
      "visual": "dna helix",
-     "visual2": "jurassic landscape"
+     "visual2": "jurassic landscape",
+     "clips": [
+      "pb:141412",
+      "pb:284543",
+      "pb:29555"
+     ]
     },
     {
      "text": "That was the time of the dinosaurs. You are much closer to a dog than the Tasmanian tiger ever was.",
      "visual": "dinosaur",
-     "visual2": "person with dog"
+     "visual2": "person with dog",
+     "clips": [
+      "pb:30883",
+      "pb:7603",
+      "pb:335863"
+     ]
     },
     {
      "text": "It was a marsupial, like a kangaroo. It carried its young in a pouch. Even the males had one.",
      "visual": "kangaroo pouch",
-     "visual2": "kangaroo"
+     "visual2": "kangaroo",
+     "clips": [
+      "pb:201309",
+      "pb:267194",
+      "pb:80672"
+     ]
     }
    ]
   },
@@ -74,32 +117,62 @@
     {
      "text": "But then why did it look so much like one? This is where the DNA got really interesting.",
      "visual": "wolf portrait",
-     "visual2": "dna sequence screen"
+     "visual2": "dna sequence screen",
+     "clips": [
+      "pb:216196",
+      "pb:48958",
+      "pb:5458"
+     ]
     },
     {
      "text": "Sometimes nature finds the same shape twice, in two families that have nothing to do with each other. Among mammals, this pair is the most famous case of all.",
      "visual": "wolf running",
-     "visual2": "tasmania forest"
+     "visual2": "tasmania forest",
+     "clips": [
+      "pb:92848",
+      "pb:100593",
+      "pb:382582"
+     ]
     },
     {
      "text": "They both ran after smaller animals, and they both needed a long snout full of sharp teeth.",
      "visual": "wolf teeth",
-     "visual2": "animal running forest"
+     "visual2": "animal running forest",
+     "clips": [
+      "pb:146345",
+      "pb:151273",
+      "pb:214443"
+     ]
     },
     {
      "text": "So scientists looked for the same changes in the genes of the tiger and the wolf. They did find some. But they did not explain the skull.",
      "visual": "wolf",
-     "visual2": "scientist computer dna"
+     "visual2": "scientist computer dna",
+     "clips": [
+      "pb:138688",
+      "pb:144023",
+      "pb:174944"
+     ]
     },
     {
      "text": "The parts are not the same. What seems to be alike is how they are used. Think of two cooks with different kitchens, who serve you the same soup.",
      "visual": "cooking soup",
-     "visual2": "chef kitchen"
+     "visual2": "chef kitchen",
+     "clips": [
+      "pb:11614",
+      "pb:24999",
+      "pb:163383"
+     ]
     },
     {
      "text": "In other words, evolution did not copy the wolf. It got to the same face on a different road.",
      "visual": "forest road fork",
-     "visual2": "wolf face"
+     "visual2": "wolf face",
+     "clips": [
+      "pb:57993",
+      "pb:26168",
+      "pb:161071"
+     ]
     }
    ]
   },
@@ -109,42 +182,82 @@
     {
      "text": "Now the dodo. It lived in one place on Earth, the island of Mauritius in the Indian Ocean. Dutch sailors wrote about it in 1598. In 1662, somebody saw it for the last time that we can trust.",
      "visual": "mauritius island",
-     "visual2": "old sailing ship"
+     "visual2": "old sailing ship",
+     "clips": [
+      "map:027-mauritius",
+      "map:027-mauritius@2",
+      "pb:103078"
+     ]
     },
     {
      "text": "That makes 64 years. A person could have seen the beginning and the end of it.",
      "visual": "old book pages",
-     "visual2": "hourglass"
+     "visual2": "hourglass",
+     "clips": [
+      "pb:207982",
+      "pb:326934",
+      "pb:370911"
+     ]
     },
     {
      "text": "The dodo was a heavy bird, somewhere between 23 and 39 pounds, and it could not fly. People later drew it fat and clumsy, and made a joke of it.",
      "visual": "weighing scale",
-     "visual2": "vintage drawing"
+     "visual2": "vintage drawing",
+     "clips": [
+      "pb:169027",
+      "pb:131993",
+      "pb:49395"
+     ]
     },
     {
      "text": "But when scientists measured its brain, it was just as large for its body as the brain of a pigeon. And its sense of smell seems to have been good.",
      "visual": "brain scan",
-     "visual2": "pigeon"
+     "visual2": "pigeon",
+     "clips": [
+      "pb:119670",
+      "pb:2629",
+      "pb:95184"
+     ]
     },
     {
      "text": "It was not stupid. It only had no reason to be afraid. On its island, there had been almost nothing that wanted to eat it.",
      "visual": "bird on beach",
-     "visual2": "tropical forest"
+     "visual2": "tropical forest",
+     "clips": [
+      "pb:198358",
+      "pb:356398",
+      "pb:191354"
+     ]
     },
     {
      "text": "And a pigeon is the right animal to compare it to. In 2002, scientists read the first pieces of its DNA. The dodo was a pigeon. A giant one, that walked.",
      "visual": "pigeon walking",
-     "visual2": "dna laboratory"
+     "visual2": "dna laboratory",
+     "clips": [
+      "pb:115046",
+      "pb:217018",
+      "pb:135726"
+     ]
     },
     {
      "text": "It had one cousin that was even closer, the solitaire, on the next island. That one is gone, too.",
      "visual": "tropical island aerial",
-     "visual2": "old bird drawing"
+     "visual2": "old bird drawing",
+     "clips": [
+      "pb:344380",
+      "pb:262911",
+      "pb:359535"
+     ]
     },
     {
      "text": "Its closest living cousin lives on small islands, from India to the Pacific, and it can fly. It is called the Nicobar pigeon, it shines in green and copper, and it weighs about one pound.",
      "visual": "nicobar pigeon",
-     "visual2": "colorful pigeon"
+     "visual2": "colorful pigeon",
+     "clips": [
+      "pb:154197",
+      "pb:223594",
+      "pb:8623"
+     ]
     }
    ]
   },
@@ -154,32 +267,62 @@
     {
      "text": "Here is the part that fooled everybody. In 2016, another team used the DNA as a clock.",
      "visual": "clock mechanism",
-     "visual2": "dna helix"
+     "visual2": "dna helix",
+     "clips": [
+      "pb:198866",
+      "pb:6050",
+      "pb:197931"
+     ]
     },
     {
      "text": "They asked when the family of the dodo had split from its closest relative that could fly. Then they compared that date with the age of the island.",
      "visual": "pigeon flying",
-     "visual2": "volcanic island"
+     "visual2": "volcanic island",
+     "clips": [
+      "pb:102693",
+      "pb:87355",
+      "pb:151217"
+     ]
     },
     {
      "text": "The answer was strange. The dodo's family is at least 10 million years older than Mauritius itself.",
      "visual": "volcanic island aerial",
-     "visual2": "ocean waves empty"
+     "visual2": "ocean waves empty",
+     "clips": [
+      "pb:223041",
+      "pb:348904",
+      "pb:137933"
+     ]
     },
     {
      "text": "When these birds went their own way, there was no island there. There was only water.",
      "visual": "ocean waves empty",
-     "visual2": "underwater volcano"
+     "visual2": "underwater volcano",
+     "clips": [
+      "pb:59860",
+      "pb:152085",
+      "pb:360432"
+     ]
     },
     {
      "text": "So they must have come from somewhere else. Maybe from older islands, which have sunk since then. That last part is only an idea.",
      "visual": "sunken island underwater",
-     "visual2": "tropical island aerial"
+     "visual2": "tropical island aerial",
+     "clips": [
+      "pb:245069",
+      "pb:13704",
+      "pb:70796"
+     ]
     },
     {
      "text": "But it means that the dodo's story did not begin on Mauritius. It only ended there.",
      "visual": "mauritius beach",
-     "visual2": "footprints beach"
+     "visual2": "footprints beach",
+     "clips": [
+      "pb:259154",
+      "pb:140111",
+      "pb:160767"
+     ]
     }
    ]
   },
@@ -189,47 +332,92 @@
     {
      "text": "Two islands, and two dead animals. So who did it? For the dodo, everybody says hungry sailors.",
      "visual": "old sailing ship",
-     "visual2": "sailors ship"
+     "visual2": "sailors ship",
+     "clips": [
+      "pb:102852",
+      "pb:173605",
+      "pb:308289"
+     ]
     },
     {
      "text": "But in the 17th century, there were never more than 50 people on the whole island. And diggers have found hardly any dodo bones in their trash.",
      "visual": "archaeology digging",
-     "visual2": "animal bones"
+     "visual2": "animal bones",
+     "clips": [
+      "pb:308281",
+      "pb:1635",
+      "pb:145904"
+     ]
     },
     {
      "text": "The bigger killers came with the ships. Pigs and monkeys went for the nests on the ground. And the dodo seems to have laid only one egg at a time.",
      "visual": "wild pig",
-     "visual2": "macaque monkey"
+     "visual2": "macaque monkey",
+     "clips": [
+      "pb:170238",
+      "pb:117749",
+      "pb:29874"
+     ]
     },
     {
      "text": "Its bones even show the rhythm of its year. The chicks probably hatched around August, and had to grow fast before the storms came.",
      "visual": "bird chick",
-     "visual2": "tropical storm"
+     "visual2": "tropical storm",
+     "clips": [
+      "pb:10157",
+      "pb:265499",
+      "pb:28381"
+     ]
     },
     {
      "text": "The tiger is a different case. There, people paid for it. The government gave one pound for every dead adult, and it paid more than 2,200 times.",
      "visual": "old coins",
-     "visual2": "hunter forest"
+     "visual2": "hunter forest",
+     "clips": [
+      "pb:91679",
+      "pb:90559",
+      "pb:198901"
+     ]
     },
     {
      "text": "The farmers said that it killed their sheep. But scientists later tested its jaw and its skull, and they think that it was made for smaller animals.",
      "visual": "sheep flock",
-     "visual2": "animal skull"
+     "visual2": "animal skull",
+     "clips": [
+      "pb:79168",
+      "pb:47621",
+      "pb:145853"
+     ]
     },
     {
      "text": "Then came wild dogs, fewer forests, and a disease. And on the mainland of Australia, the tiger had already been gone for more than 3,000 years.",
      "visual": "dingo",
-     "visual2": "australian outback"
+     "visual2": "australian outback",
+     "clips": [
+      "pb:45023",
+      "pb:110619",
+      "pb:110245"
+     ]
     },
     {
      "text": "And the DNA adds something sad. There was very little variety left in it. The tigers had become more and more alike, long before the first people came to Australia.",
      "visual": "dna helix",
-     "visual2": "lonely animal silhouette"
+     "visual2": "lonely animal silhouette",
+     "clips": [
+      "pb:32268",
+      "pb:38108",
+      "pb:32479"
+     ]
     },
     {
      "text": "The last one that we know of died in the zoo of Hobart, on the seventh of September 1936. A few may have lived on in the forest for decades after that. But nobody ever proved it, and in 1986 it was declared extinct.",
      "visual": "empty zoo cage",
-     "visual2": "dark forest"
+     "visual2": "dark forest",
+     "clips": [
+      "pb:111101",
+      "pb:203449",
+      "pb:40034"
+     ]
     }
    ]
   },
@@ -239,37 +427,72 @@
     {
      "text": "So what do we still have? Of the dodo, the only soft skin in the world is on one dried head in Oxford.",
      "visual": "museum drawer",
-     "visual2": "oxford museum"
+     "visual2": "oxford museum",
+     "clips": [
+      "pb:19314",
+      "pb:29389",
+      "pb:53870"
+     ]
     },
     {
      "text": "In 2018, that head went into a scanner. There were small lead balls in it. At some point, somebody had shot this dodo.",
      "visual": "ct scan",
-     "visual2": "lead shot pellets"
+     "visual2": "lead shot pellets",
+     "clips": [
+      "pb:118729",
+      "pb:6282",
+      "pb:2420"
+     ]
     },
     {
      "text": "Of the tiger, there is much more. One dried skin had been lying in Stockholm since 1891, at normal room temperature.",
      "visual": "museum storage",
-     "visual2": "stockholm"
+     "visual2": "stockholm",
+     "clips": [
+      "pb:85765",
+      "pb:85757",
+      "pb:85764"
+     ]
     },
     {
      "text": "And in 2023, scientists found something in it that nobody had ever taken from an extinct animal. RNA.",
      "visual": "laboratory pipette",
-     "visual2": "rna strand"
+     "visual2": "rna strand",
+     "clips": [
+      "pb:76395",
+      "pb:5451",
+      "pb:32667"
+     ]
     },
     {
      "text": "If DNA is the cookbook, RNA is the note on the kitchen table that says what is being cooked today. It falls apart much faster.",
      "visual": "cookbook",
-     "visual2": "handwritten note"
+     "visual2": "handwritten note",
+     "clips": [
+      "pb:277042",
+      "pb:155023",
+      "pb:33262"
+     ]
     },
     {
      "text": "They even found small traces of viruses that this animal had carried around.",
      "visual": "virus microscope",
-     "visual2": "museum storage"
+     "visual2": "museum storage",
+     "clips": [
+      "pb:33267",
+      "pb:66101",
+      "pb:33131"
+     ]
     },
     {
      "text": "So for a moment, they could see which genes had been switched on in the muscle and in the skin of a tiger that died more than 130 years ago.",
      "visual": "muscle fibers microscope",
-     "visual2": "light switch"
+     "visual2": "light switch",
+     "clips": [
+      "pb:262188",
+      "pb:197486",
+      "pb:369802"
+     ]
     }
    ]
   },
@@ -279,47 +502,91 @@
     {
      "text": "One American company says that it wants to do it. It works on the tiger, on the dodo, and on the mammoth. In 2024, it said that it had 99.9 percent of the tiger's DNA.",
      "visual": "modern laboratory",
-     "visual2": "mammoth"
+     "visual2": "mammoth",
+     "clips": [
+      "pb:192281",
+      "pb:17659",
+      "pb:4372"
+     ]
     },
     {
      "text": "That is what the company says about itself. But let us take it at its word. Then the book is there. You still need somebody who can read it out.",
      "visual": "reading book",
-     "visual2": "microscope laboratory"
+     "visual2": "microscope laboratory",
+     "clips": [
+      "pb:122232",
+      "pb:84006",
+      "pb:86259"
+     ]
     },
     {
      "text": "You cannot make a cell from nothing. You take a living relative, and you change its DNA, one letter after another.",
      "visual": "cell division microscope",
-     "visual2": "dna editing"
+     "visual2": "dna editing",
+     "clips": [
+      "pb:85064",
+      "pb:23134",
+      "pb:37720"
+     ]
     },
     {
      "text": "For the dodo, that is the Nicobar pigeon. For the tiger, it is a little animal called the dunnart. It looks like a mouse, and it is a marsupial too.",
      "visual": "nicobar pigeon",
-     "visual2": "small marsupial mouse"
+     "visual2": "small marsupial mouse",
+     "clips": [
+      "pb:219527",
+      "pb:65809",
+      "pb:81445"
+     ]
     },
     {
      "text": "Is that close enough? Close is a big word here. The two families of the tiger and the dunnart went apart around 40 million years ago.",
      "visual": "family tree",
-     "visual2": "dunnart"
+     "visual2": "dunnart",
+     "clips": [
+      "pb:139660",
+      "pb:121870",
+      "pb:376190"
+     ]
     },
     {
      "text": "Now put them on a scale. We did it for both.",
      "visual": "weighing scale",
-     "visual2": "kitchen scale"
+     "visual2": "kitchen scale",
+     "clips": [
+      "pb:141046",
+      "pb:27263"
+     ]
     },
     {
      "text": "One dodo weighed as much as 26 of its pigeons. One Tasmanian tiger weighed as much as 1,100 dunnarts.",
      "visual": "pigeons flock",
-     "visual2": "mouse on scale"
+     "visual2": "mouse on scale",
+     "clips": [
+      "card:027-dodo",
+      "card:027-dodo@2",
+      "pb:65812"
+     ]
     },
     {
      "text": "And there is a hole in the book. With an extinct rat, scientists tested how much you can ever get back, even with a very close living cousin.",
      "visual": "brown rat",
-     "visual2": "torn book page"
+     "visual2": "torn book page",
+     "clips": [
+      "pb:6281",
+      "pb:139658",
+      "pb:56285"
+     ]
     },
     {
      "text": "Five percent stayed blank. And the missing pages were not random. Many of them were about smell, and about fighting off disease.",
      "visual": "blank book pages",
-     "visual2": "rat sniffing"
+     "visual2": "rat sniffing",
+     "clips": [
+      "card:027-rat",
+      "card:027-rat@2",
+      "pb:211603"
+     ]
     }
    ]
   },
@@ -329,37 +596,72 @@
     {
      "text": "Even with a perfect book, you still need a mother. And this has been tried once. The last wild goat of a kind from the Pyrenees died in the year 2000. Three years later, a clone of it was born.",
      "visual": "mountain goat",
-     "visual2": "pyrenees mountains"
+     "visual2": "pyrenees mountains",
+     "clips": [
+      "pb:94199",
+      "pb:84543",
+      "pb:39662"
+     ]
     },
     {
      "text": "It lived for a few minutes. That makes it the only animal that has ever died out twice.",
      "visual": "candle blown out",
-     "visual2": "mountain goat"
+     "visual2": "mountain goat",
+     "clips": [
+      "pb:136469",
+      "pb:93480",
+      "pb:4933"
+     ]
     },
     {
      "text": "So imagine that it all works one day. A striped animal walks out of a laboratory in Australia.",
      "visual": "laboratory door",
-     "visual2": "forest path australia"
+     "visual2": "forest path australia",
+     "clips": [
+      "pb:216230",
+      "pb:145320",
+      "pb:394852"
+     ]
     },
     {
      "text": "It would be a changed dunnart that looks like a tiger. Its mother would not be one. There would be nobody to show it how to hunt.",
      "visual": "forest morning fog",
-     "visual2": "empty forest"
+     "visual2": "empty forest",
+     "clips": [
+      "pb:83880",
+      "pb:174677",
+      "pb:117135"
+     ]
     },
     {
      "text": "Remember how all of this started. An animal looked like a dog, and it was no dog at all.",
      "visual": "dog silhouette",
-     "visual2": "tiger stripes"
+     "visual2": "tiger stripes",
+     "clips": [
+      "pb:124864",
+      "pb:109814",
+      "pb:70854"
+     ]
     },
     {
      "text": "We would have done the same trick as nature, once more. The right face, on somebody else.",
      "visual": "mask",
-     "visual2": "mirror reflection"
+     "visual2": "mirror reflection",
+     "clips": [
+      "pb:62821",
+      "pb:28745",
+      "pb:62824"
+     ]
     },
     {
      "text": "That is what the DNA has really told us. Looks are easy to copy. Everything behind them took millions of years, and it is much harder to get back.",
      "visual": "dna helix",
-     "visual2": "sunset forest"
+     "visual2": "sunset forest",
+     "clips": [
+      "pb:6368",
+      "pb:224535",
+      "pb:59291"
+     ]
     }
    ]
   }

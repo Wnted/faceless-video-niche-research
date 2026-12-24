@@ -5,7 +5,7 @@
  "topic": "science history",
  "pattern": "suspects",
  "hook_text": "SIX SUSPECTS, ONE SECRET",
- "thumb_text": "SALT AND BORAX",
+ "thumb_text": "WHY THE SALT?",
  "thumb_subject": "quiz/violin",
  "alt_title": "Six Suspects for the Secret of the Stradivarius, and One Nasty Surprise",
  "description": "One violin sold for 15.9 million dollars, and for two hundred years people have looked for its secret. We line up six suspects: the cold winters, the varnish, the holes, the wood itself, the years, and one that nobody had on the list. Chips of real Stradivari wood went into the laboratory, and there really was something in them. Then comes the test that nobody likes to talk about, in which the best players in the world were not allowed to see what they played.",
@@ -34,22 +34,50 @@
     {
      "text": "The maker was Antonio Stradivari. He worked in Cremona, a small city in Italy, and he built more than 1,100 instruments. About 650 of them are still here.",
      "visual": "cremona italy",
-     "visual2": "violin workshop"
+     "visual2": "violin workshop",
+     "clips": [
+      "map:029-cremona",
+      "card:029-left",
+      "card:029-left@2"
+     ],
+     "hook_clips": [
+      "pb:85285",
+      "pb:120177",
+      "pb:177800",
+      "pb:262187",
+      "pb:192281",
+      "pb:229521"
+     ]
     },
     {
      "text": "He never wrote down a secret, as far as anybody knows. And for more than 200 years, people have tried to copy him.",
      "visual": "old handwriting",
-     "visual2": "violin maker"
+     "visual2": "violin maker",
+     "clips": [
+      "pb:111280",
+      "pb:107240",
+      "pb:80762"
+     ]
     },
     {
      "text": "There are thousands of violins with his name on the label. The label proves nothing. Many of them were built long after he had died.",
      "visual": "violin label",
-     "visual2": "old violin"
+     "visual2": "old violin",
+     "clips": [
+      "pb:53308",
+      "pb:113407",
+      "pb:125639"
+     ]
     },
     {
      "text": "So let us do this like a police case. We have six suspects. We go through them one by one, and we throw out everybody who has an alibi.",
      "visual": "police lineup silhouettes",
-     "visual2": "detective board"
+     "visual2": "detective board",
+     "clips": [
+      "pb:200525",
+      "pb:20454",
+      "pb:50326"
+     ]
     }
    ]
   },
@@ -59,27 +87,52 @@
     {
      "text": "The first one is the weather. When Stradivari was alive, Europe had some very cold decades. People call them the Little Ice Age.",
      "visual": "frozen river winter",
-     "visual2": "snow forest"
+     "visual2": "snow forest",
+     "clips": [
+      "pb:329674",
+      "pb:21",
+      "pb:144895"
+     ]
     },
     {
      "text": "Trees grow slowly in the cold, and their rings get narrow. So the idea was simple. Cold winters gave him denser wood than anybody has today.",
      "visual": "tree rings",
-     "visual2": "spruce forest snow"
+     "visual2": "spruce forest snow",
+     "clips": [
+      "pb:328180",
+      "pb:32227",
+      "pb:29314"
+     ]
     },
     {
      "text": "It is a lovely story. So in the end, somebody put violins into a hospital scanner. All in all, there were 30 instruments, old and new.",
      "visual": "ct scanner",
-     "visual2": "violin"
+     "visual2": "violin",
+     "clips": [
+      "pb:132961",
+      "pb:225546",
+      "pb:118729"
+     ]
     },
     {
      "text": "The scanner can weigh wood without a scratch. And on average, the old wood from Cremona was just as dense as the new wood.",
      "visual": "ct scan",
-     "visual2": "wood plank texture"
+     "visual2": "wood plank texture",
+     "clips": [
+      "pb:2420",
+      "pb:136783",
+      "pb:4973"
+     ]
     },
     {
      "text": "There was one difference. In the old violins, the light and the dark parts of each ring were more alike. That is still interesting. But a better tree is not the answer.",
      "visual": "tree rings macro",
-     "visual2": "wood grain"
+     "visual2": "wood grain",
+     "clips": [
+      "pb:68184",
+      "pb:39723",
+      "pb:313072"
+     ]
     }
    ]
   },
@@ -89,27 +142,52 @@
     {
      "text": "The second suspect has always been the favorite one. The varnish. That deep, red and golden shine.",
      "visual": "violin close up",
-     "visual2": "varnish brush"
+     "visual2": "varnish brush",
+     "clips": [
+      "pb:6385",
+      "pb:136713",
+      "pb:93204"
+     ]
     },
     {
      "text": "People have dreamed of everything in there. Amber, egg white, honey, and secret powders.",
      "visual": "amber stone",
-     "visual2": "honey"
+     "visual2": "honey",
+     "clips": [
+      "pb:39125",
+      "pb:61585",
+      "pb:273476"
+     ]
     },
     {
      "text": "Then a chemist from France looked at the real thing. He found oil, resin from trees, and a bit of color. No amber, and no egg.",
      "visual": "chemist laboratory",
-     "visual2": "tree resin"
+     "visual2": "tree resin",
+     "clips": [
+      "pb:226198",
+      "pb:257898",
+      "pb:216230"
+     ]
     },
     {
      "text": "It was the same kind of varnish that others in the city could use, too. And something very close to it is still used today.",
      "visual": "painting wood brush",
-     "visual2": "violin workshop"
+     "visual2": "violin workshop",
+     "clips": [
+      "pb:6446",
+      "pb:85346",
+      "pb:22910"
+     ]
     },
     {
      "text": "So we can let the varnish go. It is beautiful, but it is innocent.",
      "visual": "violin shining",
-     "visual2": "open door light"
+     "visual2": "open door light",
+     "clips": [
+      "pb:6714",
+      "pb:293817",
+      "pb:123762"
+     ]
     }
    ]
   },
@@ -119,37 +197,72 @@
     {
      "text": "Number three is hiding in plain sight. Look at the two long holes in the front. They have the shape of the letter f.",
      "visual": "violin f hole",
-     "visual2": "violin close up"
+     "visual2": "violin close up",
+     "clips": [
+      "pb:85285",
+      "pb:8645",
+      "pb:77214"
+     ]
     },
     {
      "text": "The ancestors of the violin had simple round holes. Over hundreds of years, they got longer and thinner.",
      "visual": "old lute",
-     "visual2": "guitar sound hole"
+     "visual2": "guitar sound hole",
+     "clips": [
+      "pb:32615",
+      "pb:21328",
+      "pb:211313"
+     ]
     },
     {
      "text": "In 2015, engineers found out why that matters. The air does not come out through the middle of the hole. Most of it moves along the edge.",
      "visual": "air flow smoke",
-     "visual2": "engineer computer"
+     "visual2": "engineer computer",
+     "clips": [
+      "pb:136264",
+      "pb:67358",
+      "pb:135573"
+     ]
     },
     {
      "text": "A long, thin hole has much more edge. So it makes the low notes stronger, with the same work.",
      "visual": "violin playing",
-     "visual2": "sound waves"
+     "visual2": "sound waves",
+     "clips": [
+      "pb:27915",
+      "pb:136713",
+      "pb:5058"
+     ]
     },
     {
      "text": "In the workshops of Cremona, the holes grew by about 30 percent in 200 years. And the power of the air in there went up by about 60 percent.",
      "visual": "violin workshop",
-     "visual2": "measuring wood"
+     "visual2": "measuring wood",
+     "clips": [
+      "pb:54755",
+      "pb:67201",
+      "pb:142815"
+     ]
     },
     {
      "text": "And here is the best part. It may not even have been a plan. The changes are so small that they could have been little mistakes. The violins with the lucky mistakes sounded better, so people copied those.",
      "visual": "carving wood",
-     "visual2": "violin maker hands"
+     "visual2": "violin maker hands",
+     "clips": [
+      "pb:50062",
+      "pb:91377",
+      "pb:166809"
+     ]
     },
     {
      "text": "So the holes did help. But anybody can measure them and saw them out today. That cannot be the whole secret.",
      "visual": "saw wood",
-     "visual2": "ruler measuring"
+     "visual2": "ruler measuring",
+     "clips": [
+      "pb:145599",
+      "pb:125458",
+      "pb:19600"
+     ]
     }
    ]
   },
@@ -159,32 +272,62 @@
     {
      "text": "Before we go on, let us hear a witness. Does a Stradivari sound different at all?",
      "visual": "courtroom",
-     "visual2": "violin playing"
+     "visual2": "violin playing",
+     "clips": [
+      "pb:198893",
+      "pb:136835",
+      "pb:177800"
+     ]
     },
     {
      "text": "In his century, a violin teacher wrote that the perfect tone should rival the most perfect human voice. So in 2018, scientists took him at his word.",
      "visual": "opera singer",
-     "visual2": "old sheet music"
+     "visual2": "old sheet music",
+     "clips": [
+      "pb:55755",
+      "pb:238854",
+      "pb:133080"
+     ]
     },
     {
      "text": "They recorded 15 old Italian violins, and then men and women who sang. And they compared them, the way that you study speech.",
      "visual": "recording studio microphone",
-     "visual2": "singer"
+     "visual2": "singer",
+     "clips": [
+      "pb:122750",
+      "pb:8645",
+      "pb:156076"
+     ]
     },
     {
      "text": "The oldest violins sounded like a man with a low voice. A bass, or a baritone.",
      "visual": "male opera singer",
-     "visual2": "old violin"
+     "visual2": "old violin",
+     "clips": [
+      "pb:92301",
+      "pb:35865",
+      "pb:121113"
+     ]
     },
     {
      "text": "Stradivari had moved the voice up. His violins are closer to a tenor, or to a woman with a low voice. That may be the bright sound that players talk about.",
      "visual": "female singer",
-     "visual2": "violin playing"
+     "visual2": "violin playing",
+     "clips": [
+      "pb:225546",
+      "pb:33517",
+      "pb:35862"
+     ]
     },
     {
      "text": "So yes, there is something to explain. You can measure it. Back to the suspects.",
      "visual": "sound waves",
-     "visual2": "detective board"
+     "visual2": "detective board",
+     "clips": [
+      "pb:380561",
+      "pb:142815",
+      "pb:50326"
+     ]
     }
    ]
   },
@@ -194,37 +337,72 @@
     {
      "text": "Now to the chips. When an old violin is repaired, tiny bits of wood come off on the inside. Some restorers had kept them.",
      "visual": "violin repair",
-     "visual2": "wood shavings"
+     "visual2": "wood shavings",
+     "clips": [
+      "pb:166807",
+      "pb:164351",
+      "pb:5456"
+     ]
     },
     {
      "text": "Such a bit weighs less than a third of a gram. A team in Taiwan got some of them, and put them through a long list of tests.",
      "visual": "small wood chips",
-     "visual2": "laboratory analysis"
+     "visual2": "laboratory analysis",
+     "clips": [
+      "pb:144023",
+      "pb:262188",
+      "pb:161739"
+     ]
     },
     {
      "text": "The trees were normal. It was ordinary spruce on the front, the same kind that is used today.",
      "visual": "spruce forest",
-     "visual2": "wood plank"
+     "visual2": "wood plank",
+     "clips": [
+      "pb:181175",
+      "pb:31450",
+      "pb:200328"
+     ]
     },
     {
      "text": "But inside the wood, there were things that no tree puts there. Borax. Table salt. Potash. Copper, iron and zinc.",
      "visual": "salt crystals",
-     "visual2": "chemical powder"
+     "visual2": "chemical powder",
+     "clips": [
+      "pb:79896",
+      "pb:7320",
+      "pb:89785"
+     ]
     },
     {
      "text": "Somebody had treated this wood before it became a violin. And it was not only paint on the surface.",
      "visual": "soaking wood",
-     "visual2": "wooden barrels"
+     "visual2": "wooden barrels",
+     "clips": [
+      "pb:114260",
+      "pb:6385",
+      "pb:94444"
+     ]
     },
     {
      "text": "When you brush something onto dry spruce, it gets in about a fifth of a millimeter. These samples came from at least half a millimeter down. That is more than twice as deep.",
      "visual": "brush on wood",
-     "visual2": "wood microscope"
+     "visual2": "wood microscope",
+     "clips": [
+      "pb:262188",
+      "card:029-depth",
+      "card:029-depth@2"
+     ]
     },
     {
      "text": "And each workshop seems to have had its own recipe. The older master, Amati, kept it simple. The next ones, Stradivari and Guarneri, went much further.",
      "visual": "old recipe book",
-     "visual2": "violin workshop"
+     "visual2": "violin workshop",
+     "clips": [
+      "pb:111281",
+      "pb:207982",
+      "pb:91376"
+     ]
     }
    ]
   },
@@ -234,32 +412,62 @@
     {
      "text": "So what did he want with all that salt? The most boring answer may be the right one. Worms.",
      "visual": "woodworm holes",
-     "visual2": "wood beetle"
+     "visual2": "wood beetle",
+     "clips": [
+      "pb:79896",
+      "pb:223800",
+      "pb:32227"
+     ]
     },
     {
      "text": "Borax and metal salts keep insects and mold away from wood. Maybe he only wanted his violins to last.",
      "visual": "old furniture",
-     "visual2": "mold"
+     "visual2": "mold",
+     "clips": [
+      "pb:123491",
+      "pb:42166",
+      "pb:29148"
+     ]
     },
     {
      "text": "But it did change the wood. In some of the pieces, its smallest building blocks had been moved around. The treatment had gone right into the fibers.",
      "visual": "wood microscope",
-     "visual2": "fibers macro"
+     "visual2": "fibers macro",
+     "clips": [
+      "pb:197485",
+      "pb:66974",
+      "pb:197486"
+     ]
     },
     {
      "text": "And that may be why the fronts of his violins could be so thin. Many are between 2 and 2.8 millimeters. A modern maker stays at about three, because he is afraid of cracks.",
      "visual": "thin wood plate",
-     "visual2": "cracked wood"
+     "visual2": "cracked wood",
+     "clips": [
+      "card:029-thin",
+      "card:029-thin@2",
+      "pb:49560"
+     ]
     },
     {
      "text": "After Stradivari, this habit was forgotten. No later maker seems to have known about it.",
      "visual": "dusty workshop",
-     "visual2": "old tools"
+     "visual2": "old tools",
+     "clips": [
+      "pb:6133",
+      "pb:68184",
+      "pb:11581"
+     ]
     },
     {
      "text": "But now read the small print. The team itself says that nobody has shown yet what these salts do to the sound. For that, somebody has to build new violins with them, and listen.",
      "visual": "reading document",
-     "visual2": "violin workshop"
+     "visual2": "violin workshop",
+     "clips": [
+      "pb:212508",
+      "pb:9037",
+      "pb:4973"
+     ]
     }
    ]
   },
@@ -269,27 +477,52 @@
     {
      "text": "The fifth suspect is one that no maker can buy. Three hundred years.",
      "visual": "hourglass",
-     "visual2": "old clock"
+     "visual2": "old clock",
+     "clips": [
+      "pb:326934",
+      "pb:26452",
+      "pb:108947"
+     ]
     },
     {
      "text": "Wood changes, even when it just hangs on a wall. In his maple, about one third of one important part had simply fallen apart.",
      "visual": "old wood texture",
-     "visual2": "maple wood"
+     "visual2": "maple wood",
+     "clips": [
+      "pb:242945",
+      "pb:20458",
+      "pb:18712"
+     ]
     },
     {
      "text": "So the wood takes up less water from the air than new wood does. And maybe hundreds of years of playing have shaken it, too.",
      "visual": "water drops wood",
-     "visual2": "violin playing"
+     "visual2": "violin playing",
+     "clips": [
+      "pb:98747",
+      "pb:10885",
+      "pb:123762"
+     ]
     },
     {
      "text": "But time works on every old violin. The team also tested some cheap ones from the 18th and 19th century. They had aged, too, but their wood did not have the same mix in it.",
      "visual": "old violins",
-     "visual2": "violin shop"
+     "visual2": "violin shop",
+     "clips": [
+      "pb:68062",
+      "pb:133080",
+      "pb:76395"
+     ]
     },
     {
      "text": "So time was in on it. But it did not act alone.",
      "visual": "old clock ticking",
-     "visual2": "shadow silhouettes"
+     "visual2": "shadow silhouettes",
+     "clips": [
+      "pb:113733",
+      "pb:43295",
+      "pb:257242"
+     ]
     }
    ]
   },
@@ -299,52 +532,102 @@
     {
      "text": "And now the last suspect. It is the one that nobody had on the list.",
      "visual": "detective",
-     "visual2": "spotlight dark stage"
+     "visual2": "spotlight dark stage",
+     "clips": [
+      "pb:395951",
+      "pb:55298",
+      "pb:198896"
+     ]
     },
     {
      "text": "In 1977, the BBC put a player behind a screen, with four violins. One was a Stradivari, and one was only a year old. Two world-famous violinists and a dealer had to guess.",
      "visual": "old radio",
-     "visual2": "stage curtain"
+     "visual2": "stage curtain",
+     "clips": [
+      "pb:171435",
+      "pb:145631",
+      "pb:380563"
+     ]
     },
     {
      "text": "Nobody got more than two of the four right. And two of them thought that the new one was the Stradivari.",
      "visual": "confused man",
-     "visual2": "violinist"
+     "visual2": "violinist",
+     "clips": [
+      "pb:284347",
+      "pb:564",
+      "pb:177800"
+     ]
     },
     {
      "text": "In 2009, there was a violin made of new wood that had been treated with a fungus. It got 90 votes out of 180. The Stradivari came second, with 39.",
      "visual": "mushroom wood",
-     "visual2": "audience voting"
+     "visual2": "audience voting",
+     "clips": [
+      "pb:150870",
+      "card:029-votes",
+      "card:029-votes@2"
+     ]
     },
     {
      "text": "In 2012, scientists did it properly. They gave old and new violins to 21 good players, and nobody in the room was told which one was which.",
      "visual": "violinist playing dark",
-     "visual2": "violin"
+     "visual2": "violin",
+     "clips": [
+      "pb:29942",
+      "pb:225546",
+      "pb:85290"
+     ]
     },
     {
      "text": "The one that they liked best was new. And the one that they liked least was a Stradivari.",
      "visual": "violinist",
-     "visual2": "violin"
+     "visual2": "violin",
+     "clips": [
+      "pb:13394",
+      "pb:162047",
+      "pb:77214"
+     ]
     },
     {
      "text": "People got angry. The test was too short, and the room was too small. So the team did it again, in a concert hall, with ten of the best soloists in the world and 12 violins.",
      "visual": "concert hall",
-     "visual2": "violin soloist"
+     "visual2": "violin soloist",
+     "clips": [
+      "pb:78448",
+      "pb:199382",
+      "pb:200275"
+     ]
     },
     {
      "text": "They had to pick one for a tour. Six of the ten picked a new violin. And when they had to say which ones were old, they could just as well have flipped a coin.",
      "visual": "coin flip",
-     "visual2": "violinist"
+     "visual2": "violinist",
+     "clips": [
+      "pb:91679",
+      "card:029-ten",
+      "card:029-ten@2"
+     ]
     },
     {
      "text": "In 2017, they asked the people in the seats. The new violins carried better through the hall, and the listeners liked them more.",
      "visual": "audience concert hall",
-     "visual2": "applause"
+     "visual2": "applause",
+     "clips": [
+      "pb:124044",
+      "pb:58303",
+      "pb:146051"
+     ]
     },
     {
      "text": "To be fair, one of these scientists builds violins himself. And in 2022, in another blind test with 70 violin makers, it was a Stradivari that won.",
      "visual": "violin maker",
-     "visual2": "judge scoring"
+     "visual2": "judge scoring",
+     "clips": [
+      "pb:4973",
+      "pb:198889",
+      "pb:85285"
+     ]
     }
    ]
   },
@@ -354,27 +637,52 @@
     {
      "text": "So who did it? Here is what we can really say. Stradivari had no magic trees, and he had no magic varnish.",
      "visual": "magic smoke",
-     "visual2": "spruce forest"
+     "visual2": "spruce forest",
+     "clips": [
+      "pb:304943",
+      "pb:42129",
+      "pb:89241"
+     ]
     },
     {
      "text": "He had normal wood, and he did something to it. Something with salt and borax that everybody after him forgot.",
      "visual": "salt crystals",
-     "visual2": "old workshop"
+     "visual2": "old workshop",
+     "clips": [
+      "pb:229521",
+      "pb:128192",
+      "pb:11581"
+     ]
     },
     {
      "text": "He built with great care, on a shape that had been getting better for 200 years. And then time went on working for him.",
      "visual": "carving wood",
-     "visual2": "hourglass"
+     "visual2": "hourglass",
+     "clips": [
+      "pb:80762",
+      "pb:111846",
+      "pb:41146"
+     ]
     },
     {
      "text": "All of that is real. It is in the wood. But when nobody can see the violin, most of the magic is gone.",
      "visual": "dark concert stage",
-     "visual2": "violin"
+     "visual2": "violin",
+     "clips": [
+      "pb:138638",
+      "pb:61879",
+      "pb:225546"
+     ]
     },
     {
      "text": "Maybe that is the real secret. A sound is not only in the air. It is also in what you believe about it. And 15.9 million dollars are very easy to hear.",
      "visual": "audience listening",
-     "visual2": "money"
+     "visual2": "money",
+     "clips": [
+      "pb:44686",
+      "pb:136713",
+      "pb:179649"
+     ]
     }
    ]
   }

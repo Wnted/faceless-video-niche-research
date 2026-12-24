@@ -34,27 +34,58 @@
     {
      "text": "Here is how it works. Now is midnight, at the start of January the first. A trillion years from now is midnight on New Year's Eve.",
      "visual": "fireworks midnight",
-     "visual2": "calendar pages"
+     "visual2": "calendar pages",
+     "clips": [
+      "pb:102064",
+      "pb:92281",
+      "pb:192051"
+     ],
+     "hook_clips": [
+      "pb:281915",
+      "pb:56995",
+      "pb:161333",
+      "pb:197974",
+      "pb:130911",
+      "pb:218740"
+     ]
     },
     {
      "text": "So one day is 2.7 billion years. One hour is 114 million years, and one minute is almost two million.",
      "visual": "clock ticking",
-     "visual2": "calendar pages"
+     "visual2": "calendar pages",
+     "clips": [
+      "card:028-cal-scale",
+      "card:028-cal-scale@2",
+      "pb:43295"
+     ]
     },
     {
      "text": "All of human history, every king and every war, would fit into less than one second.",
      "visual": "ancient ruins",
-     "visual2": "crowd street"
+     "visual2": "crowd street",
+     "clips": [
+      "pb:33241",
+      "pb:199127",
+      "pb:181114"
+     ]
     },
     {
      "text": "One warning first. Nobody can say where a planet will stand in a billion years. These are computer runs and good estimates. The order is better known than the hour.",
      "visual": "computer simulation",
-     "visual2": "weather forecast map"
+     "visual2": "weather forecast map",
+     "clips": [
+      "pb:8107",
+      "pb:103690",
+      "pb:1236"
+     ]
     },
     {
      "text": "With that in mind, let us start the clock.",
      "visual": "starting stopwatch",
-     "visual2": "sunrise from space"
+     "visual2": "sunrise from space",
+     "clips": [
+      "pb:140912"
+     ]
     }
    ]
   },
@@ -64,32 +95,62 @@
     {
      "text": "Before half past midnight, Mars loses a moon. Phobos is slowly coming down. In 30 to 50 million years, it will be torn apart, or it will crash.",
      "visual": "mars planet",
-     "visual2": "moon breaking"
+     "visual2": "moon breaking",
+     "clips": [
+      "pb:149029",
+      "nasa:PIA00407",
+      "pb:184344"
+     ]
     },
     {
      "text": "Before one in the morning, the rings of Saturn may be gone. A hundred million years is the most that one estimate gives them.",
      "visual": "saturn rings",
-     "visual2": "saturn"
+     "visual2": "saturn",
+     "clips": [
+      "nasa:GSFC_20181217_Saturn_m12672_Rings",
+      "pb:147239",
+      "nasa:PIA11142"
+     ]
     },
     {
      "text": "Then it is our turn. The Sun gets a little brighter all the time, by about ten percent in a billion years.",
      "visual": "bright sun",
-     "visual2": "sunrise desert"
+     "visual2": "sunrise desert",
+     "clips": [
+      "nasa:GSFC_20150211_SDO_m11762_5Years",
+      "pb:6350",
+      "pb:168579"
+     ]
     },
     {
      "text": "Around five in the morning, the forests go. Around seven, the last animals and other complex life.",
      "visual": "dead trees",
-     "visual2": "dry cracked earth"
+     "visual2": "dry cracked earth",
+     "clips": [
+      "pb:217738",
+      "pb:190466",
+      "pb:89835"
+     ]
     },
     {
      "text": "And by about ten, there is no ocean left on Earth. It is not even lunchtime on New Year's Day.",
      "visual": "ocean waves",
-     "visual2": "dry seabed"
+     "visual2": "dry seabed",
+     "clips": [
+      "pb:33194",
+      "pb:284566",
+      "pb:128689"
+     ]
     },
     {
      "text": "Nothing has hit us. No planet has moved. It simply got too warm.",
      "visual": "desert sun heat",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:70970",
+      "pb:159409",
+      "pb:204738"
+     ]
     }
    ]
   },
@@ -99,32 +160,62 @@
     {
      "text": "The second day is quiet. But there is one planet that you should keep an eye on. Mercury.",
      "visual": "mercury planet",
-     "visual2": "planets orbit"
+     "visual2": "planets orbit",
+     "clips": [
+      "nasa:PIA10398",
+      "pb:25795",
+      "nasa:GSFC_20160509_Mercury_m12235_Transit2016"
+     ]
     },
     {
      "text": "Its path around the Sun is not quite steady. If Jupiter keeps pulling at the wrong moment, the path gets longer and thinner.",
      "visual": "mercury planet",
-     "visual2": "jupiter planet"
+     "visual2": "jupiter planet",
+     "clips": [
+      "pb:4138",
+      "pb:118001",
+      "pb:2619"
+     ]
     },
     {
      "text": "In the worst case, Mercury falls into the Sun, or it runs into Venus. The chance is about one percent.",
      "visual": "planet collision",
-     "visual2": "sun surface"
+     "visual2": "sun surface",
+     "clips": [
+      "nasa:PIA03104",
+      "card:028-mercury",
+      "card:028-mercury@2"
+     ]
     },
     {
      "text": "So in 99 of 100 futures, nothing happens, and all eight planets are still there on the evening of January the second.",
      "visual": "planets solar system",
-     "visual2": "evening sky stars"
+     "visual2": "evening sky stars",
+     "clips": [
+      "pb:82978",
+      "pb:72540",
+      "pb:67251"
+     ]
     },
     {
      "text": "But the planets hang together like the parts of a mobile. If something moved Neptune's path by only a tenth of one percent, the risk of chaos would be ten times higher.",
      "visual": "neptune planet",
-     "visual2": "baby mobile"
+     "visual2": "baby mobile",
+     "clips": [
+      "pb:556",
+      "pb:398",
+      "pb:55612"
+     ]
     },
     {
      "text": "Just before midnight, the Sun has used up the fuel in its middle. And then it starts to grow.",
      "visual": "sun surface",
-     "visual2": "red sun"
+     "visual2": "red sun",
+     "clips": [
+      "pb:188306",
+      "nasa:GSFC_20160624_SDO_m12292_Bursts",
+      "pb:108222"
+     ]
     }
    ]
   },
@@ -134,42 +225,82 @@
     {
      "text": "On the third day, the Sun is a red giant. In the evening, it is about 256 times as wide as today.",
      "visual": "red giant star",
-     "visual2": "red sun"
+     "visual2": "red sun",
+     "clips": [
+      "card:028-cal-jan3",
+      "card:028-cal-jan3@2",
+      "pb:202235"
+     ]
     },
     {
      "text": "Mercury is swallowed. Then Venus. In the models, neither of them can get away in time.",
      "visual": "sun surface",
-     "visual2": "venus planet"
+     "visual2": "venus planet",
+     "clips": [
+      "nasa:PIA12998",
+      "nasa:PIA00104",
+      "pb:16948"
+     ]
     },
     {
      "text": "And Earth? This is where scientists really do not agree. In 2008, a well-known study said that we go in, too.",
      "visual": "earth from space",
-     "visual2": "red sun"
+     "visual2": "red sun",
+     "clips": [
+      "nasa:as17-148-22727",
+      "pb:155895",
+      "pb:275632"
+     ]
     },
     {
      "text": "But the giant Sun also blows a lot of itself away into space. It gets lighter, so it holds its planets less tightly, and they drift outward.",
      "visual": "solar wind",
-     "visual2": "planets orbit"
+     "visual2": "planets orbit",
+     "clips": [
+      "nasa:GSFC_20150630_SDO_m11908_ArchingEruption",
+      "nasa:GSFC_20160624_SDO_m12292_TwistingSolarMaterial",
+      "pb:346712"
+     ]
     },
     {
      "text": "In June 2026, a new study did the numbers again, with better physics for the tides. In that one, Earth just gets away.",
      "visual": "computer simulation",
-     "visual2": "earth from space"
+     "visual2": "earth from space",
+     "clips": [
+      "pb:746",
+      "pb:135988",
+      "pb:51560"
+     ]
     },
     {
      "text": "But do not pack for it. What gets away is a burnt ball of rock.",
      "visual": "lava",
-     "visual2": "dry cracked rock"
+     "visual2": "dry cracked rock",
+     "clips": [
+      "pb:46245",
+      "pb:165041",
+      "pb:152085"
+     ]
     },
     {
      "text": "For a short time, it is spring somewhere else. The warm zone moves out past Neptune, and the ice on Pluto may melt.",
      "visual": "pluto",
-     "visual2": "melting ice"
+     "visual2": "melting ice",
+     "clips": [
+      "nasa:PIA19952",
+      "nasa:PIA19948",
+      "pb:154726"
+     ]
     },
     {
      "text": "And before the day is over, the show has ended. What is left of the Sun is a white dwarf. It has half of its weight, and it is only as big as Earth.",
      "visual": "white dwarf star",
-     "visual2": "planetary nebula"
+     "visual2": "planetary nebula",
+     "clips": [
+      "nasa:PIA15817",
+      "nasa:PIA23121",
+      "pb:197923"
+     ]
     }
    ]
   },
@@ -179,32 +310,62 @@
     {
      "text": "So now count what we have. Two planets are gone. Earth is a maybe. Mars is probably still there. And the four giants have not been harmed at all.",
      "visual": "mars planet",
-     "visual2": "jupiter planet"
+     "visual2": "jupiter planet",
+     "clips": [
+      "nasa:PIA18033",
+      "pb:191254",
+      "pb:82982"
+     ]
     },
     {
      "text": "But everything has moved. A Sun with half the weight can only hold its planets at almost twice the distance.",
      "visual": "planets orbit",
-     "visual2": "dark space stars"
+     "visual2": "dark space stars",
+     "clips": [
+      "pb:66949",
+      "pb:207616",
+      "pb:215697"
+     ]
     },
     {
      "text": "Jupiter now needs about 40 years for one lap, instead of 12.",
      "visual": "jupiter planet",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "nasa:PIA04866",
+      "pb:104275",
+      "pb:24858"
+     ]
     },
     {
      "text": "Is that just a story? No. In 2021, astronomers described a dead star with a planet like Jupiter still going around it. That is what our own system may look like one day.",
      "visual": "telescope night",
-     "visual2": "dead star"
+     "visual2": "dead star",
+     "clips": [
+      "pb:104814",
+      "pb:26968",
+      "pb:202184"
+     ]
     },
     {
      "text": "It gets cold and quiet. This is the star that once warmed our oceans. Now it can only cool down.",
      "visual": "dark frozen landscape",
-     "visual2": "dim star"
+     "visual2": "dim star",
+     "clips": [
+      "pb:216829",
+      "pb:204362",
+      "pb:11186"
+     ]
     },
     {
      "text": "Around January the eleventh, Neptune does something pretty. Its big moon Triton comes too close, breaks apart, and may turn into a ring.",
      "visual": "neptune planet",
-     "visual2": "planet rings"
+     "visual2": "planet rings",
+     "clips": [
+      "nasa:PIA01492",
+      "nasa:PIA00317",
+      "pb:134108"
+     ]
     }
    ]
   },
@@ -214,27 +375,52 @@
     {
      "text": "While all of this is going on, our whole galaxy may have an accident. The big Andromeda galaxy could run into it.",
      "visual": "andromeda galaxy",
-     "visual2": "galaxies colliding"
+     "visual2": "galaxies colliding",
+     "clips": [
+      "pb:19641",
+      "nasa:PIA15416",
+      "nasa:PIA13316"
+     ]
     },
     {
      "text": "For years, that was told as a sure thing. In 2024, astronomers did the numbers again. They say that it is about fifty-fifty for the next 10 billion years.",
      "visual": "coin flip",
-     "visual2": "astronomer telescope"
+     "visual2": "astronomer telescope",
+     "clips": [
+      "nasa:PIA26276",
+      "pb:26967",
+      "pb:91679"
+     ]
     },
     {
      "text": "It sounds like the end of everything. But galaxies are mostly empty. The stars are so far apart that the planets would hardly notice.",
      "visual": "galaxies colliding",
-     "visual2": "star field"
+     "visual2": "star field",
+     "clips": [
+      "pb:134308",
+      "pb:133518",
+      "nasa:PIA13932"
+     ]
     },
     {
      "text": "Around the same time, the dead Sun begins to turn hard. The carbon and oxygen inside it freeze into a crystal. It becomes a glowing gem as big as our planet.",
      "visual": "crystal glowing",
-     "visual2": "diamond dark"
+     "visual2": "diamond dark",
+     "clips": [
+      "pb:42376",
+      "pb:151046",
+      "pb:89251"
+     ]
     },
     {
      "text": "Until it is completely dark, it takes about a quadrillion years. That is a thousand of these calendars.",
      "visual": "dim star",
-     "visual2": "calendar pages"
+     "visual2": "calendar pages",
+     "clips": [
+      "pb:141825",
+      "pb:197973",
+      "pb:9085"
+     ]
     }
    ]
   },
@@ -244,27 +430,52 @@
     {
      "text": "From here on, the danger does not come from the Sun. It comes from other stars.",
      "visual": "stars moving",
-     "visual2": "star field"
+     "visual2": "star field",
+     "clips": [
+      "nasa:PIA20468",
+      "pb:36471",
+      "pb:24623"
+     ]
     },
     {
      "text": "Now and then, one of them passes by. They are small, faint, and far away. But they do not have to hit anything. A little tug is enough.",
      "visual": "red dwarf star",
-     "visual2": "passing light dark"
+     "visual2": "passing light dark",
+     "clips": [
+      "pb:389195",
+      "pb:201742",
+      "pb:118675"
+     ]
     },
     {
      "text": "For our own time, that is no reason to worry. A really close visit happens about once in 100 billion years. And even then, there is a 92 percent chance that all eight planets stay.",
      "visual": "starry night sky",
-     "visual2": "night landscape stars"
+     "visual2": "night landscape stars",
+     "clips": [
+      "pb:31569",
+      "card:028-stay",
+      "card:028-stay@2"
+     ]
     },
     {
      "text": "But by now, Jupiter and Saturn have fallen into step. Five laps of Jupiter take as long as two laps of Saturn.",
      "visual": "jupiter planet",
-     "visual2": "saturn"
+     "visual2": "saturn",
+     "clips": [
+      "pb:160398",
+      "nasa:PIA21046",
+      "pb:42691"
+     ]
     },
     {
      "text": "It is like two children on swings, who always give each other a push at the same moment. It can go well for a very long time. Until somebody bumps into them.",
      "visual": "children on swings",
-     "visual2": "pendulum"
+     "visual2": "pendulum",
+     "clips": [
+      "pb:36724",
+      "pb:8131",
+      "pb:63040"
+     ]
     }
    ]
   },
@@ -274,37 +485,70 @@
     {
      "text": "In 2020, three scientists let this run ten times on a computer. And every time, the giants were lost in the end.",
      "visual": "computer simulation",
-     "visual2": "server room"
+     "visual2": "server room",
+     "clips": [
+      "pb:4000",
+      "pb:14900",
+      "pb:171"
+     ]
     },
     {
      "text": "After some 30 billion years, one star too many has passed. The two giants fall out of step, and the whole outer system loses its balance.",
      "visual": "planets chaos",
-     "visual2": "billiard balls"
+     "visual2": "billiard balls",
+     "clips": [
+      "pb:122511",
+      "pb:165080",
+      "pb:3204"
+     ]
     },
     {
      "text": "On our calendar, that is around the middle of January.",
      "visual": "calendar pages",
-     "visual2": "winter january"
+     "visual2": "winter january",
+     "clips": [
+      "card:028-cal-jan14"
+     ]
     },
     {
      "text": "Uranus usually goes first. It gets pulled and pushed until it is too fast for the dead Sun to hold. And then it just leaves.",
      "visual": "uranus planet",
-     "visual2": "dark space stars"
+     "visual2": "dark space stars",
+     "clips": [
+      "nasa:PIA18182",
+      "pb:226381",
+      "pb:314101"
+     ]
     },
     {
      "text": "Neptune is next. Then Saturn, the most beautiful of them all, flies off into the dark, and never comes back.",
      "visual": "neptune planet",
-     "visual2": "saturn"
+     "visual2": "saturn",
+     "clips": [
+      "pb:50040",
+      "nasa:PIA17172",
+      "pb:223763"
+     ]
     },
     {
      "text": "The three of them are usually gone within two days on our calendar. That is five billion years, but after such a long peace, it feels sudden.",
      "visual": "calendar pages",
-     "visual2": "empty dark space"
+     "visual2": "empty dark space",
+     "clips": [
+      "pb:107138",
+      "pb:231544",
+      "pb:49252"
+     ]
     },
     {
      "text": "These planets are not destroyed. They go on through the galaxy, without a star, without a morning, for longer than anybody can count.",
      "visual": "rogue planet",
-     "visual2": "milky way"
+     "visual2": "milky way",
+     "clips": [
+      "pb:143638",
+      "pb:129936",
+      "pb:229467"
+     ]
     }
    ]
   },
@@ -314,27 +558,50 @@
     {
      "text": "One planet stays behind. In most of the runs, it was Jupiter. Once it was Saturn, and once it was Neptune.",
      "visual": "jupiter planet",
-     "visual2": "jupiter clouds"
+     "visual2": "jupiter clouds",
+     "clips": [
+      "nasa:PIA02873",
+      "blender:saturn",
+      "pb:49127"
+     ]
     },
     {
      "text": "Its path is no longer round. It swings in close, and then far out again, all alone.",
      "visual": "comet orbit",
-     "visual2": "lonely light dark"
+     "visual2": "lonely light dark",
+     "clips": [
+      "pb:48563",
+      "pb:38108",
+      "pb:37252"
+     ]
     },
     {
      "text": "It goes on like that for another 50 billion years. That is most of the time that is left in January, and a bit of February.",
      "visual": "snow february",
-     "visual2": "clock ticking"
+     "visual2": "clock ticking",
+     "clips": [
+      "pb:142579",
+      "pb:25477",
+      "pb:160366"
+     ]
     },
     {
      "text": "Then one more star comes by, a little closer than all the others. And it takes the last giant away, too.",
      "visual": "passing star",
-     "visual2": "dark space stars"
+     "visual2": "dark space stars",
+     "clips": [
+      "pb:208576",
+      "pb:236340",
+      "pb:215018"
+     ]
     },
     {
      "text": "On average, that happens in the second week of February.",
      "visual": "calendar pages",
-     "visual2": "winter fog"
+     "visual2": "winter fog",
+     "clips": [
+      "card:028-cal-feb"
+     ]
     }
    ]
   },
@@ -344,47 +611,92 @@
     {
      "text": "And that is what we did not expect when we made this calendar. We are in February. There are still more than ten months to go.",
      "visual": "calendar pages",
-     "visual2": "empty road"
+     "visual2": "empty road",
+     "clips": [
+      "card:028-cal-rest",
+      "card:028-cal-rest@2",
+      "pb:62004"
+     ]
     },
     {
      "text": "By now, even the sky is getting empty. Space has grown so much that all the galaxies beyond our own group are out of sight, for good.",
      "visual": "galaxies",
-     "visual2": "night sky"
+     "visual2": "night sky",
+     "clips": [
+      "pb:156133",
+      "nasa:PIA15226",
+      "pb:169951"
+     ]
     },
     {
      "text": "Not every light is out. Proxima Centauri, the closest star to our Sun today, is a small red one, and it burns so slowly that it would last for four of these calendars.",
      "visual": "red dwarf star",
-     "visual2": "candle burning"
+     "visual2": "candle burning",
+     "clips": [
+      "pb:31420",
+      "pb:142380",
+      "pb:95608"
+     ]
     },
     {
      "text": "But is there really nobody left with the Sun? There may be. The study followed only the four giants. If Mars got away from the red Sun, and maybe Earth, they are much closer in.",
      "visual": "mars planet",
-     "visual2": "earth night"
+     "visual2": "earth night",
+     "clips": [
+      "pb:160399",
+      "pb:65129",
+      "pb:26070"
+     ]
     },
     {
      "text": "A small circle is a small target. An older estimate says how long it takes until a star flies right through one. For a circle like that of Mars, it comes out at more than 100 trillion years.",
      "visual": "dart board",
-     "visual2": "archery target"
+     "visual2": "archery target",
+     "clips": [
+      "pb:115074",
+      "pb:19512",
+      "nasa:PIA00003"
+     ]
     },
     {
      "text": "If Earth is one of them, it may have lost its Moon. By the end of January, the Moon would have come so close that it breaks apart, and turns into a ring.",
      "visual": "moon",
-     "visual2": "planet rings"
+     "visual2": "planet rings",
+     "clips": [
+      "nasa:art002e009057",
+      "pb:140728",
+      "pb:131927"
+     ]
     },
     {
      "text": "So the end of the story could be this. It is New Year's Eve, a trillion years from now. The giants have been gone since February.",
      "visual": "fireworks midnight",
-     "visual2": "dark planet"
+     "visual2": "dark planet",
+     "clips": [
+      "pb:6969",
+      "pb:144484",
+      "pb:183279"
+     ]
     },
     {
      "text": "And next to a faint old Sun, no bigger than Earth, one or two burnt little worlds may still be going around. Nobody can say for sure. The computer runs have not gone there yet.",
      "visual": "dark planet",
-     "visual2": "stars moving"
+     "visual2": "stars moving",
+     "clips": [
+      "pb:225173",
+      "pb:138117",
+      "pb:18741"
+     ]
     },
     {
      "text": "The biggest planets were not the safest ones. In the long run, it helps to be small, and to stay close.",
      "visual": "jupiter planet",
-     "visual2": "mars planet"
+     "visual2": "mars planet",
+     "clips": [
+      "nasa:PIA01384",
+      "nasa:JPL-20210816-MSLf-0001-2160",
+      "nasa:PIA25704"
+     ]
     }
    ]
   }
