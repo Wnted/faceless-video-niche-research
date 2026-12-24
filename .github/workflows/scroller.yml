@@ -1,0 +1,26 @@
+name: scroller
+# Daily, no Claude: finds narrated 3D / cartoon story Shorts that take off, with the official YouTube API (at most 306 quota
+# units, paid by three searches taken out of src/winners.py). Writes state/scroller/ and state/scroller.md.
+# Its own workflow, so a failure turns only this run red and leaves the other jobs and the last good lists alone.
+on:
+  schedule: [{cron: "40 4 * * *"}]   # after winners (04:10), in the same quota day
+  workflow_dispatch:
+concurrency: {group: scroller, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  scroll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        run: python src/scroller.py --explain
+      - name: Save the lists
+        run: |
+          git config user.name "claude-scroller"; git config user.email "claude-scroller@users.noreply.github.com"
+          git add state/scroller state/scroller.md
+          git diff --cached --quiet || { git commit -qm "scroller: $(date -u +%F)"; bash scripts/push_state.sh; }
