@@ -50,7 +50,7 @@ The number most often quoted is four thousand five hundred and sixty-seven milli
 
 visuals: Meteor Crater Arizona from orbit
 
-The first good answer of this kind came from a geochemist named Clair Patterson. He was measuring lead, and lead is a troublesome thing to measure, because there is a little of it nearly everywhere. It is in the dust, and it is in the air. So the work had to be kept very clean, and then he counted the atoms.
+The first good answer of this kind came from a geochemist named Clair Patterson. He was measuring lead, and lead is a troublesome thing to measure, because there is a little of it nearly everywhere. It is in the dust, and it is in the air. So anyone who counts its atoms has to keep the work very clean.
 
 In nineteen fifty-six he had his result. The meteorites, and the Earth with them, were four point five five billion years old. All the better instruments since then have hardly moved that figure.
 

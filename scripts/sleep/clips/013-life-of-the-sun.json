@@ -106,14 +106,15 @@
   ],
   "Hidden newborn star NASA Hubble": [
    "nasa:potw1853a",
-   "nasa:GSFC_20171208_Archive_e001397",
+   "nasa:PIA17835",
+   "nasa:GSFC_20171208_Archive_e000497",
    "nasa:GSFC_20171208_Archive_e001708"
   ],
   "Webb and Hubble baby stars NASA": [
-   "nasa:PIA17835",
-   "nasa:GSFC_20171208_Archive_e000497",
-   "nasa:GSFC_20171208_Archive_e000776",
-   "nasa:GSFC_20171208_Archive_e000357"
+   "nasa:GSFC_20171208_Archive_e000357",
+   "pb:185100",
+   "nasa:iss073e0516005",
+   "nasa:PIA03243"
   ],
   "Disk around a young star NASA concept": [
    "nasa:PIA05988",
@@ -164,8 +165,8 @@
    "nasa:GSFC_20171208_Archive_e000161"
   ],
   "Allende meteorite and birth cluster": [
+   "nasa:GSFC_20171208_Archive_e002049",
    "nasa:ARC-1971-A71-7431",
-   "nasa:GSFC_20171208_Archive_e000742",
    "nasa:GSFC_20171208_Archive_e002063"
   ],
   "Massive stars and their winds NASA": [
@@ -350,9 +351,7 @@
    "pb:22183",
    "pb:388064",
    "pb:74888",
-   "pb:340469",
-   "nasa:iss015e16913",
-   "pb:10876"
+   "nasa:iss015e16913"
   ],
   "Shark Bay Australia stromatolites": [
    "nasa:iss058e002638",
@@ -674,13 +673,11 @@
    "nasa:GSFC_20171208_Archive_e001925"
   ],
   "Devonian forest New York": [
-   "pb:120513",
-   "pb:24545",
-   "pb:229257",
-   "pb:111520",
    "nasa:iss074e0209281",
-   "pb:211641",
-   "pb:206135"
+   "pb:120513",
+   "pb:229257",
+   "pb:24545",
+   "pb:111520"
   ],
   "Bubble of gas NASA Hubble": [
    "nasa:GSFC_20171208_Archive_e000383",
@@ -748,8 +745,8 @@
    "nasa:GSFC_20171208_Archive_e000005"
   ],
   "Grasslands of Africa from orbit": [
-   "pb:17285",
-   "pb:121875",
+   "pb:117745",
+   "pb:118948",
    "nasa:s49-91-079",
    "nasa:iss071e522575",
    "nasa:iss028e006830"
@@ -798,9 +795,9 @@
    "pb:201015"
   ],
   "Red giant neighborhood NASA Herschel": [
-   "nasa:PIA22352",
-   "nasa:GSFC_20171208_Archive_e000790",
-   "pb:191253"
+   "nasa:PIA13994",
+   "nasa:PIA22352#close",
+   "nasa:PIA22350#close"
   ],
   "Pluto and Neptune at the edge NASA": [
    "nasa:PIA22350",
@@ -827,8 +824,8 @@
   ],
   "Red giant pulling NASA concept": [
    "nasa:PIA22352",
-   "nasa:PIA22123",
-   "pb:191253"
+   "nasa:PIA13994",
+   "nasa:PIA22350#close"
   ],
   "Tides and coast from orbit": [
    "nasa:iss010e09287",
@@ -851,9 +848,9 @@
   ],
   "Star that swallowed a planet": [
    "nasa:PIA13994",
+   "nasa:GSFC_20171208_Archive_e001116",
    "nasa:PIA20690",
-   "pb:29342",
-   "nasa:PIA22354"
+   "pb:29342"
   ],
   "Webb telescope NASA": [
    "nasa:GSFC_20171208_Archive_e000357",
@@ -881,10 +878,10 @@
    "nasa:iss041e067595"
   ],
   "Red giant at its largest NASA concept": [
-   "nasa:PIA22352",
+   "nasa:PIA22350#close",
    "nasa:PIA22350",
    "nasa:PIA22661",
-   "pb:191253"
+   "nasa:PIA22352#close"
   ],
   "Helium fire inside NASA": [
    "pb:44699",
@@ -944,7 +941,6 @@
   ],
   "Ring Nebula in Lyra NASA": [
    "nasa:GSFC_20171208_Archive_e001465",
-   "nasa:GSFC_20171208_Archive_e001464",
    "nasa:PIA07343"
   ],
   "Sun and its far future NASA": [
@@ -961,7 +957,7 @@
   ],
   "Dim ring in a far telescope NASA": [
    "nasa:PIA17564",
-   "nasa:PIA18164",
+   "nasa:PIA15817",
    "pb:29342",
    "nasa:PIA06755"
   ],
@@ -993,8 +989,8 @@
    "nasa:PIA22353"
   ],
   "Sirius in the winter sky": [
-   "pb:139105",
    "pb:18492",
+   "pb:31569",
    "nasa:PIA22353"
   ],
   "Eddington and the matchbox": [
@@ -1097,8 +1093,7 @@
    "pb:122355",
    "pb:364926",
    "nasa:iss072e340644",
-   "pb:260397",
-   "pb:28975"
+   "pb:260397"
   ],
   "Sun at sunrise from International Space Station": [
    "nasa:iss072e487315",
@@ -1189,7 +1184,7 @@
    "nasa:iss066e116300"
   ],
   "Everybody knows Sirius": [
-   "pb:139105",
+   "pb:31569",
    "pb:18492"
   ],
   "The first people to catch sight of it": [
@@ -1217,6 +1212,50 @@
   "That warmth is not for you": [
    "pb:122355",
    "pb:364926"
+  ],
+  "We can look at a star of that age": [
+   "pb:185100",
+   "nasa:iss073e0516005"
+  ],
+  "The Webb telescope has taken its picture": [
+   "nasa:GSFC_20171208_Archive_e000357",
+   "nasa:GSFC_20171208_Archive_e000356"
+  ],
+  "The line is the shadow of a disk": [
+   "nasa:PIA20700"
+  ],
+  "On our small calendar it was born": [
+   "nasa:PIA03243",
+   "nasa:PIA05988"
+  ],
+  "Its disk is about as wide": [
+   "nasa:PIA12008"
+  ],
+  "It is about two and a half thousand light years off": [
+   "pb:104814",
+   "nasa:GSFC_20171208_Archive_e001465"
+  ],
+  "The Webb telescope has shown what it is made of": [
+   "nasa:GSFC_20171208_Archive_e000356",
+   "nasa:PIA07343"
+  ],
+  "And if the Earth does slip free": [
+   "nasa:PIA19833",
+   "nasa:iss066e137375"
+  ],
+  "But it will be itself": [
+   "nasa:GSFC_20171208_Archive_e000678"
+  ],
+  "It will come out of that long red evening": [
+   "nasa:GSFC_20171208_Archive_e001711"
+  ],
+  "So the outgoing wind is swung around": [
+   "nasa:GSFC_20171208_Archive_e001259",
+   "nasa:PIA14093"
+  ],
+  "In nineteen seventy-two the astronomer": [
+   "pb:159050",
+   "pb:107240"
   ]
  },
  "clips": {
@@ -1738,15 +1777,6 @@
    "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
    "frame": {}
   },
-  "nasa:GSFC_20171208_Archive_e001397": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001397/GSFC_20171208_Archive_e001397~large.jpg",
-   "sec": 0,
-   "by": "NASA/ESA/STScI",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001397",
-   "title": "NASA’s Hubble Sees a Cosmic Caterpillar",
-   "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
-   "frame": {}
-  },
   "nasa:PIA17835": {
    "url": "https://images-assets.nasa.gov/image/PIA17835/PIA17835~large.jpg",
    "sec": 0,
@@ -1965,15 +1995,6 @@
    "by": "ESA/Hubble & NASA",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000161",
    "title": "Hubble Takes Flight with the Toucan and the Cluster",
-   "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
-   "frame": {}
-  },
-  "nasa:GSFC_20171208_Archive_e000742": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000742/GSFC_20171208_Archive_e000742~large.jpg",
-   "sec": 0,
-   "by": "NASA/ESA/STScI/G. Bacon",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000742",
-   "title": "Hubble Space Telescope Celebrates 25 Years of Unveiling the Universe",
    "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
    "frame": {}
   },
@@ -2918,13 +2939,6 @@
    "by": "daniloriba",
    "page": "https://pixabay.com/videos/id-74888/"
   },
-  "pb:340469": {
-   "url": "https://cdn.pixabay.com/video/2026/03/16/340469_medium.mp4",
-   "sec": 30,
-   "by": "stefaniejockschat",
-   "page": "https://pixabay.com/videos/id-340469/",
-   "title": "sea, nature, ocean, beach, water, seaview, baltic sea, waves, coastal, seashore, seascape, shore, horizon, pea"
-  },
   "nasa:iss015e16913": {
    "url": "https://images-assets.nasa.gov/image/iss015e16913/iss015e16913~large.jpg",
    "sec": 0,
@@ -2932,13 +2946,6 @@
    "page": "https://images.nasa.gov/details/iss015e16913",
    "title": "Earth Observations taken by the Expedition 15 Crew",
    "frame": {}
-  },
-  "pb:10876": {
-   "url": "https://cdn.pixabay.com/video/2017/07/23/10876-226635352_medium.mp4",
-   "sec": 40,
-   "by": "Life-Of-Vids",
-   "page": "https://pixabay.com/videos/id-10876/",
-   "title": "boat, ocean, bay, sea, ship, transportation, calm, misty, foggy"
   },
   "nasa:iss058e002638": {
    "url": "https://images-assets.nasa.gov/image/iss058e002638/iss058e002638~large.jpg",
@@ -4117,20 +4124,6 @@
    "title": "The wintry landscape of New Jersey, New York, and Connecticut",
    "frame": {}
   },
-  "pb:211641": {
-   "url": "https://cdn.pixabay.com/video/2024/05/12/211641_medium.mp4",
-   "sec": 30,
-   "by": "43485955",
-   "page": "https://pixabay.com/videos/id-211641/",
-   "title": "forest, woodland, forest trail, dirt path, tree, fern, foliage, summer, sunlight, dappled "
-  },
-  "pb:206135": {
-   "url": "https://cdn.pixabay.com/video/2024/03/29/206135_medium.mp4",
-   "sec": 10,
-   "by": "SkyScapeDrone",
-   "page": "https://pixabay.com/videos/id-206135/",
-   "title": "forest, tree, leaf, sunlight, sunbeam, mist, woodland, foliage, undergrowth, forest-floor,"
-  },
   "nasa:GSFC_20171208_Archive_e000382": {
    "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000382/GSFC_20171208_Archive_e000382~large.jpg",
    "sec": 0,
@@ -4374,20 +4367,6 @@
    "title": "NASA's EPIC View of 2017 Eclipse Across America",
    "frame": {}
   },
-  "pb:17285": {
-   "url": "https://cdn.pixabay.com/video/2018/07/14/17285-280038627_medium.mp4",
-   "sec": 28,
-   "by": "ulleo",
-   "page": "https://pixabay.com/videos/id-17285/",
-   "title": "wheat, wheat field, nature, agriculture, field, summer, grain, cereals, cornfield, spike, plant, close-up, sta"
-  },
-  "pb:121875": {
-   "url": "https://cdn.pixabay.com/video/2022/06/23/121875-724720089_medium.mp4",
-   "sec": 22,
-   "by": "ChristianBodhi",
-   "page": "https://pixabay.com/videos/id-121875/",
-   "title": "wheat, grain, wheat-field, agriculture, crop, harvest, ripe, golden, summer, breeze, wind, countryside, farmin"
-  },
   "nasa:s49-91-079": {
    "url": "https://images-assets.nasa.gov/image/s49-91-079/s49-91-079~large.jpg",
    "sec": 0,
@@ -4574,12 +4553,6 @@
    "by": "MustaKor",
    "page": "https://pixabay.com/videos/id-201015/"
   },
-  "pb:191253": {
-   "url": "https://cdn.pixabay.com/video/2023/11/28/191253-890894250_medium.mp4",
-   "sec": 40,
-   "by": "UniverseUnique",
-   "page": "https://pixabay.com/videos/id-191253/"
-  },
   "nasa:PIA19857": {
    "url": "https://images-assets.nasa.gov/image/PIA19857/PIA19857~large.jpg",
    "sec": 0,
@@ -4754,14 +4727,6 @@
    "page": "https://images.nasa.gov/details/PIA13994",
    "title": "Planets Under a Red Sun Artist Concept",
    "concept": true,
-   "frame": {}
-  },
-  "nasa:PIA22354": {
-   "url": "https://images-assets.nasa.gov/image/PIA22354/PIA22354~large.jpg",
-   "sec": 0,
-   "by": "NASA/JPL-Caltech",
-   "page": "https://images.nasa.gov/details/PIA22354",
-   "title": "Large Binocular Telescope Interferometer (LBTI)",
    "frame": {}
   },
   "nasa:GSFC_20171208_Archive_e000356": {
@@ -4985,15 +4950,6 @@
    "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
    "frame": {}
   },
-  "nasa:GSFC_20171208_Archive_e001464": {
-   "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001464/GSFC_20171208_Archive_e001464~large.jpg",
-   "sec": 0,
-   "by": "NASA/ESA/STScI",
-   "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001464",
-   "title": "Hubble reveals the Ring Nebula’s true shape",
-   "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
-   "frame": {}
-  },
   "nasa:PIA07902": {
    "url": "https://images-assets.nasa.gov/image/PIA07902/PIA07902~large.jpg",
    "sec": 0,
@@ -5067,15 +5023,6 @@
    "page": "https://images.nasa.gov/details/PIA17564",
    "title": "March of Asteroids Across Dying Star",
    "rights_ok_because": "No copyright or licence notice in NASA's record; the university or institute belongs to the science team of this NASA mission and stands after NASA in the credit.",
-   "frame": {}
-  },
-  "nasa:PIA18164": {
-   "url": "https://images-assets.nasa.gov/image/PIA18164/PIA18164~large.jpg",
-   "sec": 0,
-   "by": "NASA/ESA/STScI",
-   "page": "https://images.nasa.gov/details/PIA18164",
-   "title": "Iridescent Glory of Nearby Helix Nebula",
-   "rights_ok_because": "Hubble picture credited to NASA and ESA; the names are the astronomers who took it or the Hubble teams at the Space Telescope Science Institute. No copyright or licence notice in NASA's record.",
    "frame": {}
   },
   "nasa:PIA06755": {
@@ -5177,12 +5124,6 @@
    "page": "https://images.nasa.gov/details/PIA00123",
    "title": "Earth - Pacific Ocean",
    "frame": {}
-  },
-  "pb:139105": {
-   "url": "https://cdn.pixabay.com/video/2022/11/15/139105-771366013_medium.mp4",
-   "sec": 8,
-   "by": "AiVreaSaStii",
-   "page": "https://pixabay.com/videos/id-139105/"
   },
   "pb:18492": {
    "url": "https://cdn.pixabay.com/video/2018/09/30/18492-292594998_medium.mp4",
@@ -5392,13 +5333,6 @@
    "page": "https://pixabay.com/videos/id-260397/",
    "title": "fog, sun, sunlight, mist, frost, hoarfrost, winter-day, winter-morning, sunrise, sunrays, fog-line, sea-of-fog"
   },
-  "pb:28975": {
-   "url": "https://cdn.pixabay.com/video/2019/11/11/28975-372617944_medium.mp4",
-   "sec": 27,
-   "by": "adege",
-   "page": "https://pixabay.com/videos/id-28975/",
-   "title": "sunrise, fog, fog-sea, autumn, landscape, morning, dawn, silhouette, atmosphere, clouds, sun, jura, midlands, "
-  },
   "nasa:PIA23535": {
    "url": "https://images-assets.nasa.gov/image/PIA23535/PIA23535~large.jpg",
    "sec": 0,
@@ -5456,6 +5390,61 @@
    "by": "Dx21",
    "page": "https://pixabay.com/videos/id-137603/",
    "title": "laundry, clothesline, clothespin, garment, clothing, laundry-drying, drying, outdoors, sunlight, green, white,"
+  },
+  "pb:117745": {
+   "url": "https://cdn.pixabay.com/video/2022/05/22/117745-713036088_medium.mp4",
+   "sec": 48,
+   "by": "D-GM",
+   "page": "https://pixabay.com/videos/id-117745/",
+   "title": "sunrise, dawn, pasture, grassland, meadow, countryside, aerial, drone, tree, sunlight, mor"
+  },
+  "pb:118948": {
+   "url": "https://cdn.pixabay.com/video/2022/06/01/118948-716230930_medium.mp4",
+   "sec": 63,
+   "by": "Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-118948/",
+   "title": "nature, sunset, oak tree, meadow, grassland, dry grass, tree, field, woodland, horizon, go"
+  },
+  "nasa:PIA22352#close": {
+   "url": "https://images-assets.nasa.gov/image/PIA22352/PIA22352~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22352",
+   "title": "Kepler Beyond Planets: Finding Exploding Stars (Type Ia Supernova from a White Dwarf Stealing Matter)",
+   "concept": true,
+   "frame": {
+    "crop": [
+     0.12,
+     0.12,
+     0.6,
+     0.92
+    ]
+   }
+  },
+  "nasa:PIA22350#close": {
+   "url": "https://images-assets.nasa.gov/image/PIA22350/PIA22350~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA22350",
+   "title": "Kepler Beyond Planets: Finding Exploding Stars (Core Collapse Supernova)",
+   "concept": true,
+   "frame": {
+    "crop": [
+     0.32,
+     0.18,
+     0.74,
+     0.8
+    ]
+   }
+  },
+  "nasa:PIA19833": {
+   "url": "https://images-assets.nasa.gov/image/PIA19833/PIA19833~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL-Caltech",
+   "page": "https://images.nasa.gov/details/PIA19833",
+   "title": "Hot, Rocky World Artist Concept",
+   "concept": true,
+   "frame": {}
   }
  },
  "avoid": []
