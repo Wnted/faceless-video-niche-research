@@ -189,6 +189,7 @@ def mesh(name, v, f, m, C=None, parent=None, smooth=True):
     else: me.from_pydata(v.tolist(), [], f)
     if C is not None:
         a = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.concatenate([C, np.ones((len(C), 1))], 1).astype(np.float32).ravel())
+    a = me.attributes.new("rest", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", v.ravel())   # where the texture sits, so it does not swim when the figure moves
     me.materials.append(m); me.polygons.foreach_set("use_smooth", [smooth] * len(me.polygons)); me.validate(); return link(bpy.data.objects.new(name, me), parent)
 
 
@@ -267,7 +268,7 @@ def mat(c=None, rough=.5, metal=0.0, coat=0.0, sss=0.0, feel=None, amount=1.0, a
     """c=None takes the colours of the clay. feel: skin, cloth, knit, hair, paper, shell, wood, brushed."""
     key = (str(c), rough, metal, coat, sss, feel, amount, alpha, trans, emit, radius, spec, ior, scale)
     if key in MATS: return MATS[key]
-    N = Nodes("m"); tc = N.n("TexCoord").outputs["Object"]; base = N.n("Attribute", attribute_name="Col").outputs["Color"] if c is None else (*col(c), 1); inp = {}
+    N = Nodes("m"); tc = N.n("Attribute", attribute_name="rest").outputs["Vector"]; base = N.n("Attribute", attribute_name="Col").outputs["Color"] if c is None else (*col(c), 1); inp = {}
     if feel:
         noise = lambda sc, xyz=(1, 1, 1), det=2, dis=0.0: N.n("TexNoise", {"Vector": N.n("Mapping", {"Vector": tc, "Scale": xyz}).outputs[0], "Scale": sc * scale, "Detail": det, "Distortion": dis}).outputs[0]
         if feel == "skin": h, st = N.math("ADD", noise(420), N.math("MULTIPLY", noise(60), .8)), .06

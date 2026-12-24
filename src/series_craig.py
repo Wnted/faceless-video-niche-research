@@ -18,9 +18,10 @@ def speckle(C, m, amt=.0, size=.0105): return C.tint(free(lambda P: dots(P, size
 def shade(C, z0, z1, c, a): return C.tint(free(lambda P: P[:, 2] - (z0 + z1) / 2, *anything), c, abs(z1 - z0), a)   # colour that fades in downwards
 
 
-def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(0, 0), mouth=(.0, .0), hands=None, claws=None, tie_=False, h=.0013, blush=0.0, feel="rest", lean=(0, 0, 0), size=1.0, head_e=(0, 0, 0), wide=1.0, badge="name", skew=0.0):
+def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(0, 0), mouth=(.0, .0), hands=None, claws=None, tie_=False, h=.0013, blush=0.0, feel="rest", lean=(0, 0, 0), size=1.0, head_e=(0, 0, 0), wide=1.0, badge="name", skew=0.0, naked=False, rig=False):
     """mouth = (open, curve), closed and straight as he stands. lids = (upper, lower) edge of the shell cups in degrees, one pair or one for each eye; roll tips them.
-    hands = {L/R: (wrist, palm, name[, the way the fingers point])}. claws = {L/R: (wrist, direction)}. stalks and feel = a name, or numbers for each side. badge = name, back or none."""
+    hands = {L/R: (wrist, palm, name[, the way the fingers point])}. claws = {L/R: (wrist, direction)}. stalks and feel = a name, or numbers for each side. badge = name, back or none.
+    naked = no clothes (his colleagues in the tank). rig = parts for series_rig.py: named eyes, shell cups wide open, no knobs that depend on the pose."""
     root = empty(at, (0, 0, math.radians(turn)), size=size); up = empty((0, 0, .10), [math.radians(k) for k in lean], root); Z = lambda *q: V(*q) - V(0, 0, .10); sh = mat(None, .34, coat=.55, feel="shell", sss=.05, radius=.004)
     # body under the shirt, two legs, tail that curls out to the right
     B = Clay(SHELL); B.add(ell(Z(0, .005, .13), (.066, .058, .050)))
@@ -41,13 +42,18 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     base = Clay(SHIRT); base.ops = list(S.ops); S.add(path([V(0, base.front(0, z), z) for z in np.linspace(.026, .165, 9)], .0035), k=.003)
     y = base.front(.040, .108); S.add(rbox((.040, y, .108), (.019, .0025, .020), .002, (0, 0, .42)), k=.0015).add(rbox((.040, y - .0008, .125), (.0195, .003, .003), .002, (0, 0, .42)), k=.0008)
     S.tint(ell((.034, y, .090), (.008, .02, .010)), "#27408F", .006, .85)   # the pen has leaked and nobody has told him
-    folds(S, .0016, .030, 2).mesh(cloth, h, up, "shirt")
-    for z in (.045, .078, .140): cyl(.0042, .0018, mat("#c9c5b8", .3, coat=.5), (0, base.front(0, z) - .0028, z), (PI / 2, 0, 0), up)
-    cyl(.0032, .040, mat("#1d3fae", .25, coat=.6), (.033, y - .0065, .104), (.10, .02, 0), up); box((.0022, .002, .020), mat("#e8e8ee", .2, metal=1), (.033, y - .0108, .134), parent=up, bev=.0008)
+    
+    if naked:   # the same barrel as bare shell: overlapping plates, cream belly
+        N_ = Clay(SHELL); N_.ops = [(m, p, col(SHELL) if m == "u" else c, k, x) for m, p, c, k, x in base.ops if not (m == "s" and c)]
+        for i in range(4): z = Z(0, 0, .285 - .034 * i)[2]; N_.bump(lambda P, z=z: -.0030 * np.exp(-((P[:, 2] - z + 2.0 * P[:, 0] ** 2) / .0032) ** 2)); N_.tint(free(lambda P, z=z: np.abs(P[:, 2] - z + 2.0 * P[:, 0] ** 2) - .0014, *anything), SPOT, .005, .7)
+        N_.tint(free(lambda P: np.maximum(np.abs(P[:, 0]) - .040, P[:, 1] + .01), *anything), CREAM, .030, .85); speckle(N_, 0).mesh(sh, h, up, "shirt")
+    else: folds(S, .0016, .030, 2).mesh(cloth, h, up, "shirt")
+    for z in (.045, .078, .140)[:0 if naked else 3]: cyl(.0042, .0018, mat("#c9c5b8", .3, coat=.5), (0, base.front(0, z) - .0028, z), (PI / 2, 0, 0), up)
+    if not naked: cyl(.0032, .040, mat("#1d3fae", .25, coat=.6), (.033, y - .0065, .104), (.10, .02, 0), up); box((.0022, .002, .020), mat("#e8e8ee", .2, metal=1), (.033, y - .0108, .134), parent=up, bev=.0008)
     K = Clay("#D6D4CB"); K.add(ring(Z(0, .002, .290), .052, .0085, (0, 0, 0), (1, .9)))   # collar: a band round the neck and two flaps that lie on the shirt
     for q in (-1, 1):
         fl = grow(poly([(q * .004, .180), (q * .030, .196), (q * .062, .176), (q * .047, .124)][::q]), .0015); K.add(free(lambda P, fl=fl: np.maximum(np.abs(base.field(P) - .0060) - .0024 - .0022 * np.clip((.160 - P[:, 2]) / .03, 0, 1), fl.f(P)), (fl.lo[0], -.10, fl.lo[2]), (fl.hi[0], .0, fl.hi[2])), k=.004); K.tint(free(lambda P, fl=fl: np.maximum(np.abs(fl.f(P) + .0045) - .0006, base.field(P) - .02), fl.lo, fl.hi), "#9b9a94", .0010, .8)
-    K.mesh(cloth, min(h, .0011), up, "collar")
+    if not naked: K.mesh(cloth, min(h, .0011), up, "collar")
     if tie_: tie(up, base, .162, .050, "#A8442A", .020, .0105, "#d9793f")
     # lanyard and badge
     if badge != "none":
@@ -56,7 +62,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         yb = float(base.front(0, .070)) - .007; L.mesh(mat(None, .5, feel="cloth", scale=4), .0011, up, "lanyard"); bd = empty((0, yb - .004, .076), (-.08, .10, 0), up); box((.012, .004, .014), mat("#cfd4da", .2, metal=1), (0, 0, -.001), parent=bd, bev=.001)
         box((.080, .004, .100), mat("#ffffff" if badge == "name" else "#c9ccd0", .35, coat=.5), (0, 0, -.056), parent=bd, bev=.004)
         if badge == "name":
-            box((.080, .0045, .020), mat(PINK, .35, coat=.5), (0, -.0004, -.0162), parent=bd, bev=.002); ink = mat("#14131f", .6); text("CRAI", .0270, ink, (-.0120, -.0032, -.058), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0240, ink, (.0250, -.0032, -.0545), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
+            box((.080, .0045, .020), mat(PINK, .35, coat=.5), (0, -.0004, -.0162), parent=bd, bev=.002); ink = mat("#14131f", .6); text("CRAI", .0270, ink, (-.0085, -.0032, -.058), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0240, ink, (.0238, -.0032, -.0565), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
     # head: a real lobster's front end, with a beak between the eyes and a groove across the back of it
     HS = 1.22; he = empty(Z(0, -.004, .362), [math.radians(k) for k in head_e], up, HS); H = Clay(SHELL); H.add(ell((0, .004, .008), (.082, .074, .058))).add(ell((0, -.016, -.024), (.070, .058, .034)), k=.02).add(cap((0, .006, -.03), (0, .006, -.070), .042), CREAM, k=.01)
     H.add(path([(0, .060, .048), (0, .010, .062), (0, -.040, .060)], [.004, .010, .012], .01), k=.012).add(path([(0, -.034, .058), (0, -.080, .066), (0, -.112, .084)], [.0135, .0080, .0022], .004), k=.010)
@@ -74,7 +80,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         ul, ll, ro = math.radians(ld[i][0]), math.radians(ld[i][1]), math.radians(roll[i]) * q; M = rot((0, ro, 0)); F_.add(ell(o, er * 1.13), k=.008)   # shell cup round the eye: its upper edge does the work of a lid
         def slot(P, o=o, M=M, ul=ul, ll=ll): r = (P - o) @ M; return np.max([r[:, 2] * math.cos(ul) + r[:, 1] * math.sin(ul), -r[:, 2] * math.cos(ll) - r[:, 1] * math.sin(ll), np.linalg.norm(r, axis=1) - er * 1.6, r[:, 1] + er * .12], 0)
         F_.tint(free(lambda P, sl=slot: sl(P) - .0035, o - er * 2, o + er * 2), "#1E3F54", .003, .8); F_.cut(free(slot, o - er * 1.6, o + er * 1.6), SPOT, .0022)
-        g = V(gaze[i]) if hasattr(gaze[0], "__len__") else V(gaze); ball(er, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64); ball(er * .13, glowing("#ffffff", 2.4), o + unit((-.50, -.80, .34 if ld[i][0] > 24 else .04)) * er * .97, parent=he, n=16)
+        g = V(gaze[i]) if hasattr(gaze[0], "__len__") else V(gaze); ball(er, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64).name = "eye"; gl = ball(er * .13, glowing("#ffffff", 2.4), o + unit((-.50, -.80, .34 if ld[i][0] > 24 else .04)) * er * .97, parent=he, n=16); gl.name = "glint"
     speckle(F_, 0).mesh(sh, h * .9, he, "stalks"); JJ = Clay(RUST); [JJ.add(j) for j in joints]; JJ.mesh(sh, .0010, he, "stalk joints")
     # feelers: three thick joints, then a whip that bends over and hangs; two pairs of short ones by the beak
     fe = [FEEL[f] if isinstance(f, str) else f for f in ((feel, feel) if isinstance(feel, str) else feel)]; P_ = Clay(RUST)
@@ -103,7 +109,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     for q, n in ((-1, "L"), (1, "R")):
         t, pn, nm, *fd = hd[n]; A = Clay(CREAM); s_ = V(q * .052, base.front(q * .052, .115) + .004, .115); t = Z(t); e, w = elbow(s_, t, .052, .050, (q, -.3, -.8)); A.add(cap(s_, e, .0095, .0085), SHELL, k=.003).add(ell(e, .0098), RUST, k=.002).add(cap(e, w, .0082, .0065), k=.003)
         hand(A, w, unit(fd[0]) if fd else unit(w - e), pn, nm, q, .054, k=.0008, spread=1.5); A.mesh(mat(None, .38, coat=.4, sss=.15, radius=.004), .0009, up, "little arm")
-    return dict(root=root, up=up, head=he)
+    return dict(root=root, up=up, head=he, base=base, bd=None if badge == "none" else bd)
 
 
 # ---------------------------------------------------------------- places

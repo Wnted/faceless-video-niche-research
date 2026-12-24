@@ -1,0 +1,64 @@
+name: series-render
+# Pictures of the 3D story series (src/series_*.py), shared between machines. Starts when a run file is pushed to the series branch; publishes nothing anywhere, the result is a run artifact.
+# runs/series.json: {"ep": "ep1", "shots": "", "size": 0.6667, "samples": 16, "step": 1, "blur": 0, "machines": 16, "tests": [["name", "--flags"], ...]}. With "tests" every test is timed on its own machine instead.
+on:
+  push:
+    branches: [sprint/series]
+    paths: [runs/series.json]
+permissions: {contents: read, actions: read}
+concurrency: {group: series-render, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {jobs: "${{ steps.m.outputs.jobs }}", film: "${{ steps.m.outputs.film }}", shots: "${{ steps.m.outputs.shots }}", step: "${{ steps.m.outputs.step }}", ep: "${{ steps.m.outputs.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          r = json.load(open("runs/series.json")); ep = r["ep"]; assert re.fullmatch(r"\w+", ep); shots = r.get("shots", ""); assert re.fullmatch(r"[\w,]*", shots); n = min(int(r.get("machines", 16)), 16)
+          same = f'--shots "{shots}"' if shots else ""; look = f'--size {float(r.get("size", .6667))} --samples {int(r.get("samples", 16))} --step {int(r.get("step", 1))} --blur {float(r.get("blur", 0))}'
+          jobs = [{"name": a, "flags": b} for a, b in r["tests"]] if r.get("tests") else [{"name": f"p{k:02d}", "flags": f"{same} {look} --piece {k}/{n}"} for k in range(n)]
+          assert all(re.fullmatch(r"[\w .,\-/\"]*", j["flags"]) and re.fullmatch(r"[\w\-]+", j["name"]) for j in jobs)
+          print("jobs=" + json.dumps(jobs)); print("film=" + ("no" if r.get("tests") else "yes")); print("shots=" + shots); print("step=" + str(int(r.get("step", 1)))); print("ep=" + ep)
+          P
+  frames:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy: {fail-fast: false, max-parallel: 16, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: bash scripts/apt_install.sh libegl1 libegl-mesa0 libgl1 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libsm6
+      - run: pip install -q bpy==5.3.1 pillow
+      - name: pictures
+        run: |
+          nproc; lscpu | grep "Model name"
+          python src/series_film.py ${{ needs.plan.outputs.ep }} --out out ${{ matrix.job.flags }} 2>&1 | grep --line-buffered -E "BUILD|FRAME|SHOT|rror|line |Traceback" | tee out.log
+          echo "::notice title=${{ matrix.job.name }}::$(lscpu | grep 'Model name' | sed 's/.*: *//') | $(grep -E 'BUILD|SHOT|rror' out.log | tr '\n' ';' | cut -c1-900)"
+          test -n "$(ls out/raw)"
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with: {name: "raw-${{ matrix.job.name }}", path: out/raw, retention-days: 3}
+  film:
+    needs: [plan, frames]
+    if: needs.plan.outputs.film == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "raw-*", path: out/raw, merge-multiple: true}
+      - run: bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1 libsm6
+      - run: pip install -q bpy==5.3.1 pillow
+      - run: |
+          python src/series_film.py ${{ needs.plan.outputs.ep }} --out out --finish --step ${{ needs.plan.outputs.step }} --shots "${{ needs.plan.outputs.shots }}" | tee f.log
+          echo "::notice title=film::$(grep FILM f.log) $(ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -of csv out/film.mp4)"
+      - uses: actions/upload-artifact@v4
+        with: {name: film, path: out/film.mp4, retention-days: 7}
