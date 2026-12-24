@@ -56,7 +56,23 @@
      0.5
     ],
     "ease": "out"
-   }
+   },
+   "tags": [
+    {
+     "text": "ONE AIR MOLECULE",
+     "at": [
+      0,
+      0.36
+     ]
+    },
+    {
+     "text": "RED BAR: HOW FAR EARTH MOVES",
+     "at": [
+      0.74,
+      1
+     ]
+    }
+   ]
   },
   {
    "text": "Then we land, and Earth moves right back. The total is zero.",
@@ -249,8 +265,8 @@
  "fact_check": {
   "date": "2026-12-24",
   "pass": 2,
-  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
-  "key": "5e8fef20b46eb6e2"
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer); afterwards two labels were put on the picture and checked, text, sources and numbers are the same",
+  "key": "c333e7cbc24171ee"
  },
  "render": {
   "file": "sim-003.mp4",

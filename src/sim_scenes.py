@@ -13,7 +13,7 @@ import sim_core as C
 
 ROOT = Path(__file__).resolve().parent.parent
 import bpy, bmesh
-from mathutils import Vector, Matrix, Euler, noise
+from mathutils import Vector, Matrix, Euler, Quaternion, noise
 
 P = {}  # the plan
 COL = {"skin": (.86, .55, .36), "orange": (1.0, .30, .04), "teal": (.03, .55, .60), "navy": (.05, .09, .22), "white": (.92, .92, .9), "black": (.02, .02, .025),
@@ -527,7 +527,7 @@ def scene_jump():
 # ---------------------------------------------------------------- scene 4: the ocean and one bucket
 def scene_ocean():
     V = P["values"]; T = P["beats"]; W = Sky((.98, .62, .38), (1.0, .84, .62), 0, .95); lamp = sun((.80, -.45, .4), 3.8, reach=45); SZ, DEEP = 9.0, 3.2
-    glass = mat((.02, .24, .55), .12, alpha=.80, spec=.8); sand, rock = mat((.86, .66, .36), .95), mat((.62, .50, .36), .95); rng = random.Random(2)
+    glass = mat((.02, .24, .55), .12, alpha=.80, spec=.8); sand, rock = mat((.86, .66, .36), .95), mat((.62, .50, .36), .95); rng = random.Random(2); rng2 = random.Random(9); BED = -2.0
     box((SZ + .5, SZ + .5, .7), mat((.55, .36, .20), .95), None, (0, 0, -DEEP - .65), .10); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=SZ / 2)
     for v in bm.verts: v.co.z = -DEEP + .12 + .42 * (noise.noise(v.co * .45) + .5) + (.5 if abs(v.co.x) > 3.4 and v.co.y > 1 else 0) * .6
     mesh_ob(bm, sand)
@@ -535,6 +535,14 @@ def scene_ocean():
     for k in range(20):  # coral and weed
         x, y = rng.uniform(-4.1, 4.1), rng.uniform(-4.2, 4); c = rng.choice(["pink", "orange", "purple", "green", "green"]); e = empty(None, (x, y, -DEEP + .3))
         for j in range(4): capsule(.05, rng.uniform(.3, .7), mat(c, .7), e, ((j - 1.5) * .11, 0, .3), 8).rotation_euler = (0, (j - 1.5) * .3, 0)
+    # what is left when one person has finished after trillions of years: a dry floor to the horizon
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=120, y_segments=120, size=60)
+    for v in bm.verts: v.co.z = .30 * noise.noise(v.co * .35) + .9 * smooth(v.co.y, 5, 45) * noise.noise(v.co * .09)
+    floor = [mesh_ob(bm, sand, None, (0, 45, BED)), cyl(2500, .002, sand, None, (0, 0, BED - .3), seg=256)]
+    for k in range(40): floor.append(ball(rng2.uniform(.12, .55), rock, None, (rng2.uniform(-9, 9), rng2.uniform(-2, 24), BED + .05), scale=(1.2, 1, .7), seg=12))
+    for k in range(26):
+        x, y = rng2.uniform(-7, 7), rng2.uniform(-1.5, 16); c = rng2.choice(["pink", "orange", "purple", "green"])
+        for j in range(4): o = capsule(.05, rng2.uniform(.3, .7), mat(c, .7), None, (x + (j - 1.5) * .11, y, BED + .3), 8); o.rotation_euler = (0, (j - 1.5) * .3, 0); floor.append(o)
     # the open sea of the question and the first lines: water to the horizon
     bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=150, y_segments=150, size=60); open_ = mesh_ob(bm, mat((.02, .33, .62), .16, spec=.7), None, (0, 45, 0)); owave = [v.co.copy() for v in open_.data.vertices]
     far = cyl(2500, .002, mat((.02, .33, .62), .16, spec=.7), None, (0, 0, -.13), seg=256)
@@ -575,6 +583,10 @@ def scene_ocean():
         open_.hide_render = far.hide_render = beach.hide_render = not sea
         for o in basin: o.hide_render = sea
         for e, *_ in fish: hide(e) if sea else None
+        gone = smooth(beat(3, t), .16, .60) if i == 3 else 0.0; dawn = smooth(beat(3, t), .48, .62) if i == 3 else 0.0  # the last drop is out when the voice has said "trillion years"
+        for o in floor: o.hide_render = i != 3
+        open_.location.z = 1.5 * BED * gone; far.location.z = -.13 + 1.5 * BED * gone
+        if gone > .98: open_.hide_render = far.hide_render = True
         z = -(DEEP + .12) * lvl; amp = .035 * (1 - .6 * lvl); top.hide_render = sides.hide_render = lvl > .995 or sea  # really empty at the end of the line
         if sea:
             for v, p in zip(open_.data.vertices, owave): v.co.z = .06 * (math.sin(p.x * 1.6 + t * 2.4) + math.sin(p.y * 1.3 - t * 1.9 + p.x * .4)) - .05
@@ -584,7 +596,7 @@ def scene_ocean():
         scoop = 0
         if i == 0 or (i == 5 and sea): scoop = ((t if i == 0 else t - P["total"]) + .85) % 1.25 / 1.25 if not i == 0 or t < T[0][1] - .3 else 0  # the water is in the air on the first frame
         if i == 1: scoop = (beat(1, t) * 3) % 1 if beat(1, t) < 1 else 0
-        elif i in (2, 3): scoop = (t * (2.2 if i == 2 else 3.0)) % 1
+        elif i == 2 or i == 3 and gone < .97: scoop = (t * (2.2 if i == 2 else 3.0)) % 1
         if i == 3: h, b = beards, b2; hide(hero["root"]); b1.location = (0, 0, -9000)
         thr = pose(h, b, t, scoop); drops = []
         if sea and .60 < scoop < 1:
@@ -592,12 +604,13 @@ def scene_ocean():
             for k in range(14): r = random.Random(k + int(t) * 50); drops.append((b.location.x + (1.2 + r.uniform(0, 1.2)) * f * (1.4), b.location.y - (.8 + r.uniform(-.6, .8)) * f * 1.5, b.location.z + (1.7 + r.uniform(-.4, .6)) * f - 4.9 * f * f))
         spin = 0
         if i == 2: spin = beat(2, t) * 5
-        if i == 3: spin = 5 + 9 * beat(3, t); night = smooth(beat(3, t), .25, .75)
-        day = .5 + .5 * math.cos(spin * math.tau) if i in (2, 3) else 1; day = lerp(day, 0, night); A = ((.03, .04, .16), (.16, .12, .34)); B = ((.12, .46, .90), (.98, .78, .56)); W.set(vlerp(A[0], B[0], day), vlerp(A[1], B[1], day), (1 - day) * (1 - .7 * smooth(beat(3, t), .7, 1)), .95, .45, amb=vlerp((.22, .25, .45), (.62, .64, .70), day)); lamp.data.energy = lerp(.9, 3.8, day); lamp.rotation_euler = (.80, -.45 + .5 * math.sin(spin * math.tau), .4)
+        if i == 3: spin = 5 + 9 * beat(3, t); night = smooth(beat(3, t), .08, .30)
+        day = .5 + .5 * math.cos(spin * math.tau) if i in (2, 3) else 1; day = lerp(lerp(day, 0, night), 1, dawn); A = ((.03, .04, .16), (.16, .12, .34)); B = ((.12, .46, .90), (.98, .78, .56)); W.set(vlerp(A[0], B[0], day), vlerp(A[1], B[1], day), 1 - day, .95, .45, amb=vlerp((.22, .25, .45), (.62, .64, .70), day)); lamp.data.energy = lerp(.9, 3.8, day); lamp.rotation_euler = (.80, -.45 + .5 * math.sin(spin * math.tau) * (1 - dawn), .4)
         for k, (e, x, y, zz, sp, ph) in enumerate(fish if not sea else []):
             xx = ((x + sp * t + 3.6) % 7.2) - 3.6; bed = -DEEP + .62; zf = min(zz, z - .35); flop = zf < bed; e.location = (xx if not flop else x, y, max(bed, zf) + (.18 * abs(math.sin(t * 9 + ph)) if flop else .06 * math.sin(t * 2 + ph))); e.rotation_euler = (1.3 if flop else 0, 0, 0 if sp < 0 else math.pi)
         wx = 1.4 - .5 * math.sin(t * .35); whale.location = (wx, .4, max(-DEEP + .95, min(-1.35, z - .75))); whale.rotation_euler = (.25 * lvl * math.sin(t * 6), .05 * math.sin(t), .25)
         if sea: whale.location = (.35, 3.9, -.10 + .10 * math.sin(t * 1.5)); whale.rotation_euler = (0, .04 * math.sin(t * 1.5), .55)  # it comes up to look
+        if gone: whale.location.z = max(BED + .85, whale.location.z + 1.5 * BED * gone); whale.rotation_euler = (.10 * math.sin(t * 5) * gone, whale.rotation_euler[1], .55)
         G = [[] for _ in crowd]; pl = []; arrive = -1 if i < 4 else smooth(beat(4, t), .06, .36) if i == 4 else (1 if T5 < SWAP else -1); pour = smooth(T5, .22, .35) if i == 5 else 0
         if arrive >= 0:
             for k, (x, y, r, u) in enumerate(ring):

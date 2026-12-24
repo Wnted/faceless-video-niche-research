@@ -7,7 +7,8 @@ A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every 
 Numbers written as words count too; words that count nothing ("Three, two, one") go in "not_numbers".
 check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
-"sig" rounds the number the counter ends on, the way the voice says it."""
+"sig" rounds the number the counter ends on, the way the voice says it. "wait": true keeps the counter away until it starts to run.
+A line's "tags" are short labels under the counter: [{"text", "at": [a, b]}], a and b = parts of the line. A number in one must be spoken in that line."""
 import ast, datetime, hashlib, json, math, operator, re
 from pathlib import Path
 
@@ -68,7 +69,7 @@ def counter(script):
         if n is None: out.append({**prev, "from": prev["to"], "hold": True} if prev else None); continue
         if n.get("hide"): prev = None; out.append(None); continue
         get = lambda v: vals[v] if isinstance(v, str) else v
-        p = {"label": n["label"], "to": sig(get(n["to"]), n.get("sig")), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in")}
+        p = {"label": n["label"], "to": sig(get(n["to"]), n.get("sig")), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in"), **({"wait": True} if n.get("wait") else {})}
         p["from"] = get(n["from"]) if "from" in n else (prev["to"] if prev and prev["label"] == p["label"] else 0)
         out.append(p); prev = p
     return out
@@ -79,6 +80,7 @@ def count_at(plan, beats, t):
     i = max((k for k, b in enumerate(beats) if b[0] <= t + 1e-6), default=0); p = plan[i]
     if not p: return None
     a, b = p["at"]; x = (t - beats[i][0]) / max(1e-6, beats[i][1] - beats[i][0])
+    if p.get("wait") and not p.get("hold") and x < a: return None
     x = 1.0 if p.get("hold") else ease((x - a) / max(1e-6, b - a), p["ease"])
     v = p["from"] + (p["to"] - p["from"]) * x
     if x >= 1: v = p["to"]
@@ -107,11 +109,23 @@ def number_in(phrase):
     return None if cur is None and not total else total + (cur or 0)
 
 
-def in_quote(value, quote):
-    """True when the quote states the value: one of its numbers is the value, or the value moved by whole powers of ten (12,756 kilometers = 12756000 m)."""
-    nums = {float(x.replace(",", "")) for x in _NUM.findall(quote)}
-    want = {calc(value, {})} | {float(n.value) for n in ast.walk(ast.parse(str(value), mode="eval")) if isinstance(n, ast.Constant)}  # "365.25 * 86400": the quote gives the days
-    return any(n > 0 and w > 0 and abs((k := math.log10(w / n)) - round(k)) < 1e-9 for n in nums for w in want)
+_STATED = re.compile(r"(?<![\d.])(\d[\d,]*(?:\.\d+)?|\.\d+)(?:\s*[x\u00d7]\s*10\s*\^?\s*([-\u2212]?\d+)|\s+(thousand|million|billion|trillion)\b)?", re.I)
+_UNITS = {  # unit of the input: {words in the quote: how much one of them is in that unit}
+    "m": {r"(?<!cubic )(?:km|kilomet(?:er|re)s?)\b": 1000, r"cm\b(?!3)": .01, r"mm\b": .001, r"(?:m|met(?:er|re)s?)\b": 1},
+    "kg": {r"kg\b": 1, r"mg\b": 1e-6, r"g\b": .001, r"(?:t|tonnes?)\b": 1000},
+    "s": {r"days?\b": 86400, r"(?:s|seconds?)\b": 1},
+    "cubic metres": {r"(?:cubic kilomet(?:er|re)s?|km3)\b": 1e9, r"(?:cm3|ml)\b": 1e-6, r"(?:cubic met(?:er|re)s?|m3)\b": 1},
+    "cubic km": {r"(?:cubic kilomet(?:er|re)s?|km3)\b": 1},
+    "kg per cubic metre": {r"g/(?:ml|cm3)\b": 1000, r"kg m-3": 1, r"kg/m3\b": 1}}
+
+
+def in_quote(value, quote, unit=""):
+    """True when the quote states the value: one of its numbers ("12,756", "8 billion", "6.674 x 10-11"), converted from a unit that stands in the
+    quote to the unit of the input, is the value. A slip of 10, 100 or 1000 is an error. A unit without a table is compared as it stands."""
+    want = calc(value, {}); per = re.sub(r" (?:a|per) (?:day|year)$", "", unit)
+    found = [f for w, f in _UNITS.get(per, {}).items() if re.search(r"(?<![A-Za-z])" + w, quote)] or ([] if per in _UNITS else [1])
+    big = lambda m: 10.0 ** int(m[2].replace("\u2212", "-")) if m[2] else _BIG[m[3].lower()] if m[3] else 1
+    return any(abs(float(m[1].replace(",", "")) * big(m) * f - want) <= 1e-9 * abs(want) for m in _STATED.finditer(quote) for f in found)
 
 
 def check(s, final=True):
@@ -136,9 +150,9 @@ def check(s, final=True):
         if src == "assumption": continue
         if not isinstance(src, int) or not 0 <= src < len(s["sources"]): e.append(f"input {x['name']}: source must be an index or 'assumption'"); continue
         if s["sources"][src].get("checked") != "opened": e.append(f"input {x['name']}: its source was not opened")
-        try: said_so = in_quote(x["value"], str(x.get("quote")))
+        try: said_so = in_quote(x["value"], str(x.get("quote")), str(x.get("unit") or ""))
         except Exception: said_so = False
-        if not said_so: e.append(f"input {x['name']}: the quote does not state {x['value']}")
+        if not said_so: e.append(f"input {x['name']}: the quote does not state {x['value']} {x.get('unit', '')}")
     used = {x.get("source") for x in s["calc"]["inputs"]}
     e += [f"source {k} ({x.get('name')}) backs no number" for k, x in enumerate(s["sources"]) if k not in used]
     for x in s["sources"]:
@@ -154,6 +168,12 @@ def check(s, final=True):
     for i, t in parts.items():  # every number a viewer reads or hears needs its calculation, the claim in the description too
         for m in [*_NUM.finditer(t), *_WORD.finditer(t)]:
             if not any(t.find(p) <= m.start() < t.find(p) + len(p) for p in covered.get(i, []) + (s["calc"].get("not_numbers") or [])  if p in t): e.append(f"line {i}: {m[0]} has no calculation (says)")
+    for i, l in enumerate(s["lines"], 1):  # labels on the picture
+        for g in l.get("tags") or []:
+            if not str(g.get("text") or "").strip() or not 0 <= g["at"][0] < g["at"][1] <= 1: e.append(f"line {i}: a tag needs a text and a time inside the line")
+            elif len(g["text"]) > 40: e.append(f"line {i}: tag over 40 characters")
+            for m in [*_NUM.finditer(g["text"]), *_WORD.finditer(g["text"])]:
+                if number_in(m[0]) not in [y["is"] for y in s["calc"].get("says") or [] if y["line"] == i]: e.append(f"line {i}: {m[0]} on a tag is not spoken there")
     try: counter(s)
     except Exception as x: e.append(f"counter: {x!r}")
     if not any(c for c in ([s.get("hook_num")] + [l.get("num") for l in s["lines"]])): e.append("no running number")
@@ -163,9 +183,14 @@ def check(s, final=True):
     return e
 
 
+def approved(s):
+    """Somebody who did not write it did the second fact check. Whether it still counts is up to check()."""
+    p = (s.get("fact_check") or {}).get("pass"); return isinstance(p, int) and p >= 2
+
+
 def facts_key(s):
     """Changes with every fact a viewer can read or hear, sources and calculation included, so an edit after the second check needs a new check."""
-    return hashlib.sha1(json.dumps([s.get(k) for k in ("title", "hook", "hook_text", "claim", "note", "true_scale", "sources", "calc")] + [[l["text"] for l in s["lines"]]], sort_keys=True).encode()).hexdigest()[:16]
+    return hashlib.sha1(json.dumps([s.get(k) for k in ("title", "hook", "hook_text", "claim", "note", "true_scale", "sources", "calc")] + [[l["text"] for l in s["lines"]]] + ([tags] if any(tags := [l.get("tags") for l in s["lines"]]) else []), sort_keys=True).encode()).hexdigest()[:16]
 
 
 def render_key(s):
@@ -183,7 +208,7 @@ def ready_error(s, folder=None):
     if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
     if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
     h = r.get("heard")
-    if not isinstance(h, dict) or h.get("how") not in ("speech-to-text", "person") or not str(h.get("by") or "").strip(): return "no listening check of the video"
+    if not isinstance(h, dict) or h.get("how") not in ("speech-to-text", "person") or not str(h.get("by") or "").split(", no person")[0].strip(" ,"): return "no listening check of the video"
     if h.get("sha256") != r["sha256"]: return "the listening check is of another video file"
     return None
 
@@ -200,7 +225,9 @@ def heard_record(report, sha, day):
     Raises when the report is of another file, or when a model missed so many words that it says nothing about the sound."""
     if not isinstance(report, dict): return {"how": "person", "by": str(report), "date": day, "sha256": sha}
     if report.get("sha256") != sha: raise ValueError("the report is of another video file")
+    if not report.get("models"): raise ValueError("no speech-to-text model listened")
     for m in report["models"]:
+        if not m["words"] or not str(m.get("name") or "").strip(): raise ValueError("a model without a name or without words")
         if m["words"] - m["misheard_words"] < .9 * m["words"]: raise ValueError(f"{m['name']} did not understand a tenth of the words")
     return {"how": "speech-to-text", "by": " and ".join(m["name"] for m in report["models"]) + ", no person listened", "date": day, "sha256": sha,
             "misheard": [{"model": m["name"], **x} for m in report["models"] for x in m["misheard"]]}
@@ -222,7 +249,8 @@ def _pick(made, cfg, queue, folder, videos):
     """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
     Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
     a second fact check that passes check() and a finished video that was looked at. The rule of docs/sim-shorts.md holds by itself: STOP ends the
-    test, and after the first six nothing is posted until it says CONTINUE. videos = state/videos_facts.json."""
+    test, and after the first six nothing is posted until it says CONTINUE. A script without a second fact check is not approved yet and is passed over.
+    A fault in the next approved one gives this slot its normal Short, and the test waits until the fault is mended. videos = state/videos_facts.json."""
     cfg = cfg or switch()
     if cfg.get("on") is not True: return None
     fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
@@ -233,10 +261,11 @@ def _pick(made, cfg, queue, folder, videos):
     since = next((i for i, f in enumerate(reversed(fmts)) if f == "sim"), None)
     if since is not None and since < int(cfg.get("gap", 4)): return None
     for p in sorted(Path(queue or QUEUE).glob("*.json")):
-        try: s = json.loads(p.read_text(encoding="utf-8")); bad = check(s) or [x for x in [ready_error(s, folder)] if x]
-        except Exception as x: s, bad = None, [str(x)]
+        s = json.loads(p.read_text(encoding="utf-8"))
+        if not approved(s): continue
+        bad = check(s) or [x for x in [ready_error(s, folder)] if x]
         if not bad: return p, s
-        print(f"sim script {p.name} skipped: {bad[0]}")
+        print(f"no simulated Short, {p.name} has a fault: {bad[0]}"); return None
     return None
 
 

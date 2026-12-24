@@ -160,7 +160,7 @@ def scene_spoon():
 
 # ---------------------------------------------------------------- scene 9: one noodle around Earth
 def scene_noodle():
-    V = P["values"]; T = P["beats"]; Sky((.08, .10, .42), (.98, .56, .42), .25, .9); sun((.75, -.45, .4), 3.9, reach=70); R0 = 4.0; globe = earth(R0, seg=128, tilt=(.35, 0, 2.2)); PHI = .52; F = Vector((math.sin(PHI), -math.cos(PHI), 0)); Z = Vector((0, 0, 1))
+    V = P["values"]; T = P["beats"]; Sky((.08, .10, .42), (.98, .56, .42), .25, .9); sun((.75, -.45, .4), 3.9, reach=70); R0 = 4.0; globe = earth(R0, seg=128); PHI = .52; F = Vector((math.sin(PHI), -math.cos(PHI), 0)); Z = Vector((0, 0, 1)); globe.rotation_mode = "QUATERNION"; EQ = Z.rotation_difference(-Z.cross(F)); SPIN = 0.0
     pasta = mat((1.0, .74, .26), .35, spec=.6); nood = link(bpy.data.objects.new("noodle", bpy.data.meshes.new("noodle"))); kid = person("orange"); S = 2.1; ball_ = ball(1.0, mat((.34, .13, .06), .8), None, (-7.4, 26, 6.0), scale=(1.7, 1.7, 1.6), seg=32); ball(1.0, mat((.75, .06, .02), .35), None, (-7.4, 25.5, 7.0), scale=(1.55, 1.5, .9), seg=28)
     puffs = [cloud((x, y, z), .55, k) for k, (x, y, z) in enumerate(((-4.6, 1.5, 3.4), (4.9, 1.0, 1.6), (-4.8, 0, -2.4), (4.4, .5, -3.6)))]
     # the sharing shot, far away: a crowd, everybody with a fork and one tiny piece
@@ -193,7 +193,7 @@ def scene_noodle():
         i = line_at(t); b = beat(i, t); share = i == 4 or (i == 5 and b < .40); s = t if i == 0 else rest(t); base = ((.6, -17.2, 6.6), (0, 0, 2.6), 32.); fat = 0.0; frac = 1.0
         kid["root"].location = (0, 0, R0 - .02); kid["root"].rotation_euler = (0, 0, PHI); chew = 1 + .05 * math.sin(s * 15); kid["root"].scale = (S,) * 3; kid["head"].scale = (chew, chew, 2 - chew); kid["head"].rotation_euler = (.08 + .03 * math.sin(s * 15), 0, 0)
         for k, z in (("armL", .5), ("armR", -.5)): kid[k].rotation_euler = (-1.35 + .10 * math.sin(s * 15), z, 0)
-        globe.rotation_euler = (.35, 0, 2.2 + .10 * s)
+        globe.rotation_quaternion = EQ @ Quaternion((0, 0, 1), SPIN - .10 * s)  # the noodle lies on the equator, north is on the left
         if i == 2: frac = 1 - .05 * b; fat = .12 * b
         if i == 3: frac = max(.012, 1 - smooth(b, 0, .86) * .988); fat = lerp(.12, 1, smooth(b, .05, .86))
         kid["body"].scale = (1 + .75 * fat, 1 + .85 * fat, 1); kid["head"].scale = tuple(x / y for x, y in zip(kid["head"].scale, kid["body"].scale)); rope(frac, s, 1.0)

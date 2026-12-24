@@ -79,8 +79,18 @@
      0.45,
      0.92
     ],
-    "ease": "lin"
-   }
+    "ease": "lin",
+    "wait": true
+   },
+   "tags": [
+    {
+     "text": "790 KILOS OF POPCORN",
+     "at": [
+      0.05,
+      0.42
+     ]
+    }
+   ]
   },
   {
    "text": "Or you just open the door.",

@@ -5,13 +5,13 @@
  "voice": "bf_emma",
  "title": "How Many Mice Weigh as Much as an Elephant?",
  "hook": "How many mice weigh as much as an elephant?",
- "hook_text": "HOW MANY MICE LIFT AN ELEPHANT?",
+ "hook_text": "HOW MANY MICE WEIGH THAT MUCH?",
  "claim": "It takes about 206,000 grown mice to weigh as much as a 6 tonne elephant, and they eat almost five times as much",
  "note": "A 6 TONNE BULL AND 29 GRAM MICE",
  "surprise": 4,
  "lines": [
   {
-   "text": "One grown mouse weighs 29 grams. The elephant doesn't even notice.",
+   "text": "Grown mice weigh just 29 grams each. The elephant doesn't even notice.",
    "num": {
     "label": "MICE",
     "from": 0,
@@ -84,6 +84,15 @@
      0.35,
      "pop3"
     ]
+   ],
+   "tags": [
+    {
+     "text": "DRY MOUSE FOOD, FRESH ELEPHANT FOOD",
+     "at": [
+      0.45,
+      1
+     ]
+    }
    ]
   },
   {
