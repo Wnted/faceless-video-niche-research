@@ -257,6 +257,8 @@
   "der",
   "domus",
   "ducie",
+  "dunnart",
+  "dunnarts",
   "dwynwen",
   "döbereiner",
   "eagleman",
@@ -362,6 +364,7 @@
   "neopoints",
   "nestmates",
   "newcomen",
+  "nicobar",
   "nicodemus",
   "nunchucks",
   "oceania",
@@ -435,7 +438,11 @@
   "teetor",
   "tenochtitlan",
   "tereshkova",
+<<<<<<< HEAD
   "theriac",
+=======
+  "thylacine",
+>>>>>>> origin/main
   "tidied",
   "titicaca",
   "tohil",
@@ -447,6 +454,7 @@
   "utc",
   "vescovo",
   "viminal",
+  "violinists",
   "watermills",
   "wd",
   "whitefriar",
@@ -460,8 +468,13 @@
   "zebrafish",
   "zimbardo",
   "zipporah",
+<<<<<<< HEAD
   "zompini",
   "zootopia"
+=======
+  "zootopia",
+  "ötzi"
+>>>>>>> origin/main
  ],
  "respellings_inside_scripts": [
   "balkanska",
