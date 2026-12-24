@@ -1,0 +1,19 @@
+pub quiz rule: wait, 0 pub and 0 themed quizzes have their 28 days, two of each are needed
+pub quiz: its turn (Wed 2026-12-30 18:00 UTC)
+pub quiz: 6 episode(s) left without repeats {'quick': 10, 'emoji': 15, 'odd': 6, 'truth': 6, 'final': 6}
+pub plan: 55 questions = 750 s, round three starts at 240 s, voice af_heart
+::warning::pub quiz failed, themed quiz instead: forced fault after the whole pub quiz was rendered
+theme: The Bible (5 rounds)
+plan: 50 questions = 614 s
+{"video": "/home/runner/work/faceless-video-niche-research/faceless-video-niche-research/out/longquiz-20261224-0929.mp4", "duration": 614.4, "title": "Bible Quiz: Can You Score 48 of 60 Points?"}
+total 28596
+drwxr-xr-x  2 runner runner     4096 Dec 24 09:32 .
+drwxr-xr-x 24 runner runner     4096 Dec 24 09:26 ..
+-rw-r--r--  1 runner runner   107717 Dec 24 09:32 longquiz-20261224-0929.jpg
+-rw-r--r--  1 runner runner     2450 Dec 24 09:32 longquiz-20261224-0929.json
+-rw-r--r--  1 runner runner 29156725 Dec 24 09:32 longquiz-20261224-0929.mp4
+ M state/made_quiz_native.json
+?? state/used_questions_original.json
+[FORMAT]
+duration=614.333333
+[/FORMAT]
