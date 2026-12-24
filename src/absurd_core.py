@@ -4,6 +4,7 @@ A script (scripts/absurd/queue/abs-NNN.json) is pure nonsense told seriously, so
   text   what the voice says ("" = a silent shot, then "hold" is its length)      say   other spelling for the voice only
   shots  [[name of a function in src/absurd_scenes.py, start as a share of the line]]     hold  seconds the picture stays after the words
   cap    height of the caption in pixels of 1920, for a shot that needs the usual place itself
+  A script with "bpm" is the fast kind, cut to the music: its extra fields are in src/absurd_beat.py.
   sfx    [[time as a share of the spoken line, effect of src/absurd_sfx.py or src/sfx.py, volume]]"""
 import datetime, hashlib, json, re
 from pathlib import Path
@@ -16,7 +17,7 @@ LABEL = "Absurd fiction. Nothing in this video is true."
 
 def scenes():
     """Names of all shots that exist, read from the source because the file only runs inside Blender."""
-    return re.findall(r'^@shot\("(\w+)"', (ROOT / "src/absurd_scenes.py").read_text(encoding="utf-8"), re.M)
+    return [n for f in ("absurd_scenes.py", "absurd_energy.py") for n in re.findall(r'^@shot\("(\w+)"', (ROOT / "src" / f).read_text(encoding="utf-8"), re.M)]
 
 
 def check(s):
@@ -24,7 +25,11 @@ def check(s):
     e = [f"missing {k}" for k in ("id", "title", "voice", "lines", "tags") if not s.get(k)]
     if e: return e
     text = " ".join(l["text"] for l in s["lines"]); w = len(text.split()); shots = [x[0] for l in s["lines"] for x in l.get("shots") or []]; known = set(scenes())
-    if not 90 <= w <= 150: e.append(f"{w} words (want 90 to 150, 35 to 60 s)")
+    fast = bool(s.get("bpm"))   # the fast kind, src/absurd_beat.py
+    if not (70 if fast else 90) <= w <= 150: e.append(f"{w} words (want {70 if fast else 90} to 150)")
+    if fast:
+        sec = lambda b: b * 60 / s["bpm"]; cuts = [(x[0], sec(l["beats"]) * (y - x[1])) for l in s["lines"] for x, y in zip(l["shots"], [z[1] for z in l["shots"][1:]] + [1])]
+        e += [f"shot {n} is {d:.1f} s, want 2 at most" for n, d in cuts if d > 2.05] + ([] if 28 <= sec(sum(l["beats"] for l in s["lines"])) <= 40 else ["want 28 to 40 s"]) + ([] if s.get("music") and s["music"][0][0] == 0 and s["music"][0][1] else ["the music must start at once"])
     if len(set(shots)) < 15: e.append(f"{len(set(shots))} different shots (want 15 or more)")
     if len(set(shots)) != len(shots): e.append("a shot is used twice")
     e += [f"unknown shot {x}" for x in shots if x not in known]
@@ -32,15 +37,18 @@ def check(s):
     if re.search("[\u2013\u2014]", json.dumps(s, ensure_ascii=False)): e.append("no em or en dashes")
     for i, l in enumerate(s["lines"]):
         if not l.get("shots") or l["shots"][0][1] != 0: e.append(f"line {i} has no shot at its start")
-        if not l["text"] and not l.get("hold"): e.append(f"line {i} is silent and has no length")
+        if not l["text"] and not (l.get("hold") or l.get("beats")): e.append(f"line {i} is silent and has no length")
         if [x[1] for x in l.get("shots") or []] != sorted({x[1] for x in l.get("shots") or []}): e.append(f"line {i}: shots out of order")
     return e
 
 
 def render_key(s):
     """Changes with everything a viewer sees or hears of the script and with the code of the pictures."""
-    code = "".join((ROOT / "src" / f).read_text(encoding="utf-8") for f in ("absurd_scenes.py", "absurd_kit.py"))
-    return hashlib.sha1((json.dumps([s.get(k) for k in ("voice", "title", "seed", "lines")], sort_keys=True) + code).encode()).hexdigest()[:16]
+    return digest([s.get(k) for k in ("voice", "title", "seed", "lines")] + [s[k] for k in ("bpm", "music") if s.get(k)], code=True)
+
+
+def digest(x, code=False):
+    return hashlib.sha1((json.dumps(x, sort_keys=True) + ("".join((ROOT / "src" / f).read_text(encoding="utf-8") for f in ("absurd_scenes.py", "absurd_energy.py", "absurd_kit.py")) if code else "")).encode()).hexdigest()[:16]
 
 
 def ready_error(s, folder=None):

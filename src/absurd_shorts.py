@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 import render as R
 import facts as F
 import absurd_core as C
+import absurd_beat as B
 
 ROOT = C.ROOT
 FPS, GAP, CAP_Y = 30, .16, 1280
@@ -28,7 +29,7 @@ def plan(s, durs):
     return {"scene": "absurd", "fps": FPS, "total": round(t, 4), "beats": [[a, c] for a, _b, c in lines], "lines": lines, "shots": shots}
 
 
-def rough(s): return plan(s, [len(l["text"]) / 15.5 + .15 if l["text"] else 0 for l in s["lines"]])
+def rough(s): return B.plan(s) if s.get("bpm") else plan(s, [len(l["text"]) / 15.5 + .15 if l["text"] else 0 for l in s["lines"]])
 
 
 # ---------------------------------------------------------------- captions
@@ -75,6 +76,12 @@ def overlay(im, caps, t, y=CAP_Y):
     return im
 
 
+def painter(s, pl):
+    """draw(picture, frame) puts the captions (and the effects of the fast kind) on a frame."""
+    if s.get("bpm"): caps = B.captions(s, pl); return lambda im, k: B.caption(B.effects(im, pl, k), caps, k / FPS, cap_y(s, pl, k / FPS))
+    caps = captions(s, pl); return lambda im, k: overlay(im, caps, k / FPS, cap_y(s, pl, k / FPS))
+
+
 # ---------------------------------------------------------------- sound
 def audio(s, pl, parts, wav):
     import absurd_sfx as X
@@ -105,7 +112,11 @@ def blender(plan_path, frames_dir, frames="::1", scale=1.0, samples=8):
 def prepare(s, tts, tmp):
     bad = C.check(s)
     if bad: raise ValueError(f"{s.get('id')}: {'; '.join(bad)}")
-    tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True); parts = [tts(l.get("say") or l["text"], s["voice"]) if l["text"] else None for l in s["lines"]]
+    tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
+    if s.get("bpm"):
+        import absurd_sfx as X
+        parts, info = B.voices(s, X.SR); pl = B.plan(s, info); print("lines made faster:", {i: q["faster"] for i, q in enumerate(info) if q and q["faster"] > 1}); pl["audio"] = B.mix(s, pl, parts, tmp / "a.wav", X.SR); pl["key"] = C.render_key(s); (tmp / "plan.json").write_text(json.dumps(pl)); return pl
+    parts = [tts(l.get("say") or l["text"], s["voice"]) if l["text"] else None for l in s["lines"]]
     pl = plan(s, [None if p is None else len(p) / R.SR for p in parts])
     if not 35 <= pl["total"] <= 60: raise ValueError(f"{s['id']} runs {pl['total']:.1f} s, want 35 to 60")
     pl["audio"] = audio(s, pl, parts, tmp / "a.wav"); pl["key"] = C.render_key(s); (tmp / "plan.json").write_text(json.dumps(pl)); return pl
@@ -117,10 +128,10 @@ def finish(s, tmp, out_path):
     if pl["key"] != C.render_key(s): raise ValueError("the script or the scenes changed after the plan was made")
     miss = [k for k in range(N) if not (fr / f"{k:05d}.jpg").exists()]
     if miss: raise RuntimeError(f"{len(miss)} frames missing, first {miss[0]}")
-    caps = captions(s, pl); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "22",
+    draw = painter(s, pl); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "22",
                            "-pix_fmt", "yuv420p", *pl["audio"], "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for k in range(N):
-        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB"); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.LANCZOS); ff.stdin.write(overlay(im, caps, k / FPS, cap_y(s, pl, k / FPS)).tobytes())
+        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB"); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.LANCZOS); ff.stdin.write(draw(im, k).tobytes())
     ff.stdin.close()
     if ff.wait(): raise RuntimeError("ffmpeg failed")
     return {"file": Path(out_path).name, "sha256": hashlib.sha256(Path(out_path).read_bytes()).hexdigest(), "text": C.text_key(s), "key": pl["key"], "seconds": round(pl["total"], 1), "shots": len(pl["shots"]), "looked": "", "heard": "", "approved": ""}
@@ -179,13 +190,13 @@ def main():
     ap.add_argument("--look", type=int, default=0, help="contact sheet with so many frames of every shot, no voice"); ap.add_argument("--only", default="", help="with --look: only these shots"); ap.add_argument("--scale", type=float, default=1); ap.add_argument("--samples", type=int, default=8)
     a = ap.parse_args(); s = json.loads((C.QUEUE / f"{a.id}.json").read_text(encoding="utf-8")); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); w = Path(a.work) / a.id
     if a.look:
-        pl = rough(s); d = out / a.id; shutil.rmtree(d, ignore_errors=True); d.mkdir(); (d / "plan.json").write_text(json.dumps(pl)); caps = captions(s, pl); only = set(a.only.split(",")) - {""}
+        pl = rough(s); d = out / a.id; shutil.rmtree(d, ignore_errors=True); d.mkdir(); (d / "plan.json").write_text(json.dumps(pl)); draw = painter(s, pl); only = set(a.only.split(",")) - {""}
         want = {int((p["a"] + (k + .5) / a.look * (p["b"] - p["a"])) * FPS): f"{p['shot']} {(k + .5) / a.look:.2f}" for p in pl["shots"] if not only or p["shot"] in only for k in range(a.look)}
         blender(d / "plan.json", d / "frames", ",".join(map(str, sorted(want))) + ("," if len(want) == 1 else ""), a.scale, a.samples) if len(want) > 1 else None
-        tile([(overlay(Image.open(d / "frames" / f"{k:05d}.jpg").convert("RGB").resize((1080, 1920)), caps, k / FPS, cap_y(s, pl, k / FPS)), want[k]) for k in sorted(want)], out / f"{a.id}-look.jpg", 8 if len(want) > 12 else 6); print(f"{pl['total']:.1f} s", out / f"{a.id}-look.jpg"); return
+        tile([(draw(Image.open(d / "frames" / f"{k:05d}.jpg").convert("RGB").resize((1080, 1920)), k), want[k]) for k in sorted(want)], out / f"{a.id}-look.jpg", 8 if len(want) > 12 else 6); print(f"{pl['total']:.1f} s", out / f"{a.id}-look.jpg"); return
     if a.stage in ("all", "voice"):
         from make_video import tts_factory
-        print(f"{a.id}: {prepare(s, tts_factory(SPEED), w)['total']:.1f} s")
+        print(f"{a.id}: {prepare(s, None if s.get('bpm') else tts_factory(SPEED), w)['total']:.1f} s")
     if a.stage == "all": blender(w / "plan.json", w / "frames", scale=a.scale, samples=a.samples)
     if a.stage in ("all", "finish"):
         mp4 = out / f"{a.id}.mp4"; r = finish(s, w, mp4); pl = json.loads((w / "plan.json").read_text()); sheets(mp4, pl, out, a.id); (out / f"{a.id}-description.txt").write_text(description(s), encoding="utf-8"); (out / f"{a.id}-render.json").write_text(json.dumps(r, indent=1)); print(json.dumps(r))

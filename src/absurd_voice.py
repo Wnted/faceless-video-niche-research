@@ -2,6 +2,8 @@
 (.github/workflows/absurd-voice.yml). Only built-in voices or voices made by another speech engine: never a recording of a real person.
 
   python src/absurd_voice.py speak reading.json --out takes/NAME [--takes 3]     one wav per line, takes.json with words heard, pitch and loudness
+  python src/absurd_voice.py story abs-001 --cast NAME --out takes/abs-001 [--shard 0/4]   the lines of a story with a cast of scripts/absurd/voice/casts.json
+  python src/absurd_voice.py keep takes/abs-001 --out scripts/absurd/voice/abs-001/NAME     the chosen takes as NN.ogg
 reading.json: {"name", "engine", "cast": {who: {...}}, "lines": [{"who", "text", "say", "how", ...}]}. text = what the captions show and speech-to-text must
 hear, say = what the engine gets (capitals, dots, [gasp]), how = the direction. The other keys go to the engine:
   qwen-design   cast.voice = description of an invented person            qwen-custom   cast.speaker = built-in speaker (Ryan, Aiden, ...)
@@ -28,17 +30,17 @@ def resample(x, sr, to=SR):
     import librosa; return librosa.resample(np.asarray(x, np.float32), orig_sr=sr, target_sr=to)
 
 
-def trim(x, sr=SR, db=-42):
+def trim(x, sr=SR, db=-48):
     """Cuts silence at both ends and shortens a pause inside to .35 s at most."""
     h = sr // 100; n = len(x) // h
     if n < 5: return x
     r = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)); cut = max(r.max() * 10 ** (db / 20), 1e-4); on = np.flatnonzero(r > cut)
     if not len(on): return x
     keep, last = [], on[0]
-    for i in range(max(0, on[0] - 2), min(n, on[-1] + 6)):
+    for i in range(max(0, on[0] - 5), min(n, on[-1] + 8)):
         if r[i] > cut: last = i
         if i - last <= 35: keep.append(x[i * h:(i + 1) * h])
-    y = np.concatenate(keep); f = min(len(y) // 4, int(.008 * sr)); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); return y
+    y = np.concatenate(keep); f = min(len(y) // 4, int(.005 * sr)); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); return y
 
 
 def level(x, db=-20.0):
@@ -135,6 +137,7 @@ def speak(r, out, takes):
     import soundfile as sf
     out.mkdir(parents=True, exist_ok=True); eng, ear, log, ref = engine(r["engine"]), Ear(), [], {}
     for i, l in enumerate(r["lines"]):
+        if not l["text"] or i % r.get("of", 1) != r.get("shard", 0): continue
         who = r["cast"][l["who"]]; rows = []
         for k in range(l.get("takes", takes)):
             try: x, sr = eng(l.get("say") or l["text"], who, l, 100 * i + 7 * k + r.get("seed", 1))
@@ -143,15 +146,32 @@ def speak(r, out, takes):
             if len(x) < SR * .15: continue
             x = level(x, -20 + l.get("gain", 0)); j = judge(ear, x, l["text"]); p = ear.print_of(x); j["same"] = round(float(p @ ref[l["who"]]), 2) if p is not None and l["who"] in ref else None
             # words first, then a normal length, the same voice as before, then the livelier take
-            j["score"] = round(10 * j["match"] - 3 * max(0, j["long"] - 1.7) - 3 * max(0, .5 - j["long"]) - 40 * j["clip"] - 6 * max(0, .72 - (j["same"] if j["same"] is not None else 1)) + min(j["range_st"], 16) * .09 + min(j["loud_db"], 9) * .05, 2); rows.append((j["score"], k, x, j, p)); sf.write(out / f"{i:02d}-take{k}.wav", x, SR)
+            j["score"] = round(10 * j["match"] - 3 * max(0, j["long"] - 1.7) - 3 * max(0, .5 - j["long"]) - 40 * j["clip"] - 6 * max(0, .72 - (j["same"] if j["same"] is not None else 1)) + min(j["range_st"], 16) * .09 + min(j["loud_db"], 9) * .05 - 5 * max(0, j["seconds"] / l["room"] - 1.12 if l.get("room") else 0), 2); rows.append((j["score"], k, x, j, p)); sf.write(out / f"{i:02d}-take{k}.wav", x, SR)
             print(f"line {i} take {k} {l['who']:8} {j['score']:6} match {j['match']} {j['seconds']} s range {j['range_st']} st same {j['same']} | {j['heard']}", flush=True)
         if not rows: raise SystemExit(f"line {i}: no take")
-        s, k, x, j, p = max(rows, key=lambda q: q[0]); sf.write(out / f"{i:02d}.wav", x, SR); log.append({"line": i, "who": l["who"], "text": l["text"], "take": k, **j})
+        s, k, x, j, p = max(rows, key=lambda q: q[0]); sf.write(out / f"{i:02d}.wav", x, SR); log.append({"line": i, "who": l["who"], "text": l["text"], "take": k, **j, "all": [{"take": q[1], **q[3]} for q in rows]})
         if p is not None and l["who"] not in ref: ref[l["who"]] = p
         (out / "takes.json").write_text(json.dumps({"name": r["name"], "engine": r["engine"], "lines": log}, indent=1))
     bad = [q["line"] for q in log if q["match"] < 1]; print("words not all heard in lines", bad)
 
 
+def story(sid, cast, shard=0, of=1):
+    s = json.loads((ROOT / f"scripts/absurd/queue/{sid}.json").read_text(encoding="utf-8")); c = json.loads((ROOT / "scripts/absurd/voice/casts.json").read_text(encoding="utf-8"))[cast]; b = 60 / s["bpm"]
+    return {"name": cast, "engine": c["engine"], "seed": c.get("seed", 1), "shard": shard, "of": of, "cast": c["cast"], "lines": [{"text": l["text"], "who": l.get("who"), "say": l.get("say"), "how": l.get("how", ""), "room": l["beats"] * b - l.get("wait", .02) + l.get("spill", .06), **l.get("voice", {})} for l in s["lines"]]}
+
+
+def keep(src, out, pick=()):
+    """The best take of every line as ogg; pick = "7=2" takes another one, after someone listened or looked at the list."""
+    out.mkdir(parents=True, exist_ok=True); rows = []
+    for f in sorted(Path(src).rglob("takes*.json")): rows += json.loads(f.read_text())["lines"]
+    want = dict(p.split("=") for p in pick); done = []
+    for q in sorted(rows, key=lambda q: q["line"]):
+        i = q["line"]; f = next(Path(src).rglob(f"{i:02d}-take{want[str(i)]}.wav" if str(i) in want else f"{i:02d}.wav")); q = next(z for z in q["all"] if z["take"] == int(want[str(i)])) | {"line": i, "text": q["text"], "who": q["who"]} if str(i) in want else {k: v for k, v in q.items() if k != "all"}
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-c:a", "libvorbis", "-q:a", "6", str(out / f"{i:02d}.ogg")], check=True); done.append(q)
+    (out / "takes.json").write_text(json.dumps({"name": out.name, "lines": done}, indent=None).replace('{"line"', '\n{"line"') + "\n")
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["speak"]); ap.add_argument("reading"); ap.add_argument("--out", required=True); ap.add_argument("--takes", type=int, default=3); a = ap.parse_args()
-    speak(json.loads(Path(a.reading).read_text(encoding="utf-8")), Path(a.out), a.takes)
+    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["speak", "story", "keep"]); ap.add_argument("what"); ap.add_argument("--out", required=True); ap.add_argument("--takes", type=int, default=3); ap.add_argument("--cast"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--pick", nargs="*", default=[]); a = ap.parse_args()
+    if a.do == "keep": keep(a.what, Path(a.out), a.pick)
+    else: speak(story(a.what, a.cast, *map(int, a.shard.split("/"))) if a.do == "story" else json.loads(Path(a.what).read_text(encoding="utf-8")), Path(a.out), a.takes)

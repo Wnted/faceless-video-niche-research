@@ -812,6 +812,10 @@ def _():
     return look
 
 
+import absurd_energy as N   # the fast shots
+N.OLD.update(SHOTS); N.HELP["calendar"] = calendar; SHOTS.update(N.SHOTS)
+
+
 # ---------------------------------------------------------------- the dispatcher
 def scene_absurd():
     """Builds a shot the first time one of its frames is asked for and hides all others."""
