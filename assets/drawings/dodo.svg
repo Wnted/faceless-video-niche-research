@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="700"><stop offset="0" stop-color="#8f8a86"/><stop offset=".6" stop-color="#a39c95"/><stop offset="1" stop-color="#c9c1b6"/></linearGradient>
+<linearGradient id="k" gradientUnits="userSpaceOnUse" x1="430" y1="0" x2="700" y2="0"><stop offset="0" stop-color="#5a4a3a"/><stop offset=".35" stop-color="#d8c79a"/><stop offset="1" stop-color="#b7a986"/></linearGradient></defs>
+<!-- tail plumes -->
+<g fill="#ddd6ca"><path d="M1090 380 C1130 300 1210 290 1222 340 C1190 330 1150 370 1120 430Z"/><path d="M1100 400 C1160 340 1250 350 1246 402 C1210 384 1160 400 1120 450Z"/><path d="M1090 360 C1100 270 1180 240 1196 284 C1160 290 1140 330 1120 400Z"/></g>
+<!-- far leg -->
+<path fill="#a8812f" d="M900 610 L896 730 L846 748 q-10 10 4 14 l74 0 l54 0 q8 -8 -4 -14 l-42 -18 L938 610Z"/>
+<!-- body -->
+<path fill="url(#g)" d="M720 170 C770 190 780 250 770 310 C840 300 960 290 1050 330 C1130 370 1150 450 1110 530 C1060 620 960 660 860 650 C750 640 670 580 650 490 C636 420 660 340 670 280 C672 240 640 230 650 190Z"/>
+<!-- near leg -->
+<path fill="#c79a3a" d="M800 620 L800 742 L748 760 q-10 10 4 16 l78 0 l58 0 q10 -8 -4 -16 l-42 -18 L846 630Z"/>
+<!-- wing -->
+<path fill="#7f7a77" d="M850 410 C920 370 1010 390 1040 440 C1020 500 950 530 890 510 C850 490 836 450 850 410Z"/>
+<g stroke="#ddd6ca" stroke-width="13" stroke-linecap="round" fill="none"><path d="M1032 442 q26 30 4 60"/><path d="M1006 470 q22 28 -2 56"/><path d="M976 490 q18 26 -6 50"/></g>
+<!-- head -->
+<path fill="url(#g)" d="M640 120 C690 96 750 120 764 180 C772 240 740 290 690 290 C640 290 600 260 596 210 C594 170 606 136 640 120Z"/>
+<path fill="#cbb9a2" d="M640 150 C610 150 590 176 590 214 C594 250 624 268 656 258 C686 240 690 180 640 150Z"/>
+<!-- beak -->
+<path fill="url(#k)" d="M640 176 C580 168 520 180 474 206 C436 230 420 276 440 330 C452 344 466 336 470 318 C476 292 496 278 530 274 C570 270 610 268 640 256Z"/>
+<path fill="none" stroke="#5b4a35" stroke-width="5" stroke-linecap="round" d="M476 282 C510 246 570 238 634 232"/>
+<path fill="#5b4a35" d="M536 206 q14 -8 26 -2 q-8 10 -26 2Z"/>
+<circle cx="672" cy="188" r="17" fill="#e8c24a"/><circle cx="672" cy="188" r="10" fill="#1d120c"/><circle cx="668" cy="184" r="3" fill="#fff"/>
+</svg>

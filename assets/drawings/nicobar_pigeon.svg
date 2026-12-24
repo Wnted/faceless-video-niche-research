@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 820" width="1600" height="820">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="600" y1="240" x2="1120" y2="560"><stop offset="0" stop-color="#2f8f6a"/><stop offset=".35" stop-color="#7fae4a"/><stop offset=".6" stop-color="#b8743a"/><stop offset="1" stop-color="#1f6f74"/></linearGradient>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="640"><stop offset="0" stop-color="#3f4a5c"/><stop offset=".5" stop-color="#37586a"/><stop offset="1" stop-color="#25424e"/></linearGradient></defs>
+<path fill="#f4f1ea" d="M1080 470 L1230 540 C1240 556 1230 570 1212 568 L1060 540Z"/>
+<g fill="none" stroke="#b0574a" stroke-width="20" stroke-linecap="round"><path d="M800 610 L800 720"/><path d="M800 720 l-56 18 M800 720 l54 14 M800 720 l-10 26"/><path d="M880 610 L884 716"/><path d="M884 716 l-52 20 M884 716 l56 12 M884 716 l-4 28"/></g>
+<path fill="url(#d)" d="M640 170 C690 150 740 180 742 240 C780 320 960 330 1080 440 C1120 480 1110 540 1040 570 C950 620 820 650 730 600 C640 550 610 440 622 340 C628 280 590 220 640 170Z"/>
+<path fill="url(#g)" d="M760 350 C880 330 1040 410 1140 520 C1150 540 1130 552 1110 546 C980 560 850 560 780 480 C740 430 730 380 760 350Z"/>
+<g fill="none" stroke="#173f45" stroke-width="5" opacity=".55"><path d="M800 400 C900 400 1010 460 1110 540"/><path d="M790 440 C880 440 980 490 1070 548"/><path d="M800 482 C870 480 940 510 1000 552"/></g>
+<g><path fill="#3f9a72" d="M640 250 C620 330 610 400 640 470 C660 410 660 330 670 256Z"/><path fill="#7fae4a" d="M664 256 C656 340 656 420 690 500 C706 430 696 340 696 258Z"/><path fill="#b8743a" d="M692 256 C694 330 710 410 752 480 C756 410 736 330 722 256Z"/><path fill="#2f8f6a" d="M716 250 C730 320 760 380 806 430 C800 370 770 310 742 250Z"/></g>
+<path fill="#4a5568" d="M636 160 C690 134 744 166 746 226 C746 270 710 290 676 286 C630 280 606 250 608 214 C610 190 616 172 636 160Z"/>
+<path fill="#23272f" d="M612 200 C580 200 556 212 540 232 C538 242 548 246 560 242 C580 238 600 240 614 238Z"/><circle cx="600" cy="196" r="13" fill="#23272f"/>
+<circle cx="662" cy="206" r="13" fill="#e9e4da"/><circle cx="662" cy="206" r="8" fill="#1d120c"/>
+</svg>
