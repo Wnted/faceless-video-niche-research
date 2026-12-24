@@ -251,6 +251,10 @@ def test_fast_scripts_keep_the_pace_and_know_their_pictures_and_sounds(sid):
     assert s["lines"][s["note_line"] - 1] and C.render_key(s) != C.render_key(s | {"note_line": 1 + s["note_line"] % len(s["lines"])})
 
 
+def test_a_step_that_stands_twice_is_an_error():
+    assert "twice" in _bad(lambda s: s["calc"]["steps"].append(dict(s["calc"]["steps"][-1])))
+
+
 def test_word_at_and_shots_follow_the_words():
     assert C.word_at("One. Two three", "two") == pytest.approx(5 / 14) and C.word_at("x", .5) == .5
     with pytest.raises(ValueError): C.word_at("One", "two")

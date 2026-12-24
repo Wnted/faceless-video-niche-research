@@ -37,7 +37,9 @@ def values(script):
     """{name: number} of all inputs and steps."""
     out = {}
     for x in script["calc"]["inputs"]: out[x["name"]] = calc(x["value"], {})
-    for x in script["calc"]["steps"]: out[x["name"]] = calc(x["expr"], out)
+    for x in script["calc"]["steps"]:
+        if x["name"] in out: raise ValueError(f"{x['name']} is calculated twice")
+        out[x["name"]] = calc(x["expr"], out)
     return out
 
 
