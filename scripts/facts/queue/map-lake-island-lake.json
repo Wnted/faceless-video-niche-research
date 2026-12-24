@@ -344,11 +344,12 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
+  "changed": [],
   "note": "The 2020 eruption nearly emptied the crater lake; NASA (an-ash-damaged-island-in-the-philippines-146444) says water came back in 2020. Wikipedia says Vulcan Point survived that eruption; line 5 still says 'NASA pictured', because no opened page shows it as an island today. Volcano Island is drawn as a circle 5 km wide (NASA's width); the crater lake circle is a sketch.",
-  "changed": [
+  "pass1_changed": [
    "'the largest one of this kind' -> 'the largest one known' (NASA: a larger one may still be found)"
   ]
  },

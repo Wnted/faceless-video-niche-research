@@ -333,11 +333,12 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
+  "changed": [],
   "note": "The clocks on the two islands differ by less than 24 hours, so for a few hours a day the date is the same on both; the script says 'one day later' only for crossing the line, as NOAA does. Cross-read in Wikipedia (not a listed source): it gives 2.4 miles between the islands, NASA 3 km = 1.9; 'about two miles' covers both.",
-  "changed": [
+  "pass1_changed": [
    "'less than two miles' -> 'about two miles', because sources differ (1.9 and 2.4 miles)",
    "last line: 40 minutes is the walk to the other island, not to the date line"
   ]

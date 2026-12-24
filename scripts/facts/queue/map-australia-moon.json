@@ -224,12 +224,23 @@
     5
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Geoscience Australia, Area of Australia, states and territories (total area 7,688,287 square km)",
+   "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
+  "changed": [
+   "Geoscience Australia added for Australia's area (7,688,287 square km) behind the 'almost five times' line"
+  ],
   "note": "ESA rounds the Moon to 3,400 km; the script uses NASA's radius. Our own map shapes give 3,970 to 4,000 km for Australia, depending on the two coast points. Australia's 7.7 million square km: our shape measures 7.71."
  },
  "visual_check": {

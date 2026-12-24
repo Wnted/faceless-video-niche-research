@@ -361,14 +361,28 @@
     6
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Phys.org (AFP), Aussie scientists un-discover Pacific island (Southern Surveyor found nothing; shown on Google Earth and Google Maps)",
+   "url": "https://phys.org/news/2012-11-aussie-scientists-un-discover-pacific-island.html",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "One source for all lines (History.com). It mentions Cook's log of the 1770s only as a supposed discovery. Cross-read in Wikipedia (not a listed source): Cook's 'Sandy I.' was a real reef off New Caledonia about four degrees further east, the Velocity's report dates from 1876, and France took the island off its sea charts in 1974. Whether Bermeja vanished or never existed is still open (History.com), so the script only says that ships looked in vain. The second check should look for another reputable page about Sandy Island.",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
   "changed": [
+   "second source for Sandy Island added (Phys.org/AFP, 2012 search and Google Maps)",
+   "Hy-Brasil 'about five hundred years' checked against History.com: 14th to 19th centuries"
+  ],
+  "note": "One source for all lines (History.com). It mentions Cook's log of the 1770s only as a supposed discovery. Cross-read in Wikipedia (not a listed source): Cook's 'Sandy I.' was a real reef off New Caledonia about four degrees further east, the Velocity's report dates from 1876, and France took the island off its sea charts in 1974. Whether Bermeja vanished or never existed is still open (History.com), so the script only says that ships looked in vain. The second check should look for another reputable page about Sandy Island.",
+  "pass1_changed": [
    "Sandy Island no longer credited to Captain Cook; the Velocity's report of the late 1800s instead",
    "'more than 230 years' -> 'more than a century', label and math too",
    "Bermeja: the 2009 search comes first, so the picture and the voice agree"

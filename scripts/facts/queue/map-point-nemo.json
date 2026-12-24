@@ -330,9 +330,10 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
+  "changed": [],
   "note": "Coordinates of the three islands for the drawing come from general map data; the distances computed from them agree with NOAA's 2,688 km within 0.3%."
  },
  "visual_check": {
