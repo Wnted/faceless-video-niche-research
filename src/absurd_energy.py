@@ -133,7 +133,7 @@ def _():
     o, p = base("soup_leaves"); f = face(p.g); cat = quad("cat", (0, 0, 0), .6, 1.2); y = fig("sister", (0, 0, 0)); fy = face(y)
     def look(u, s):
         o(s * 1.7, 2.6); z = .60 + .85 * out(s / 1.1, 2) ** 1.4; p.e.location = (.03 * math.sin(s * 9), -.34, z); q = 1 + .28 * math.sin(s * 16) * math.exp(-1.5 * s); p.e.scale = (1.35 / q, 1.35, 1.35 * q); f(1.35 * pop((s - .12) / .2), .04, .012 + .05 * smooth(s, .15, .3), .6, 0, .018 * smooth(s, .2, .8)); p.g["brows"](-.7, 2.4); p.g["head"].rotation_euler = (-.10 - .35 * smooth(s, .3, 1), 0, 0); squash(p.g["root"], 1 + .22 * smooth(s, .1, .3))
-        cat["root"].location = (.80 - .2 * s, 1.0, .9 + .55 * s); cat["root"].rotation_euler = (2.6 + s, .4, .6 + 1.5 * s); gallop(cat, s, 3, 1); y["root"].location = (-.85, 1.0, .35 + .6 * s); y["root"].rotation_euler = (.3, -.4 - 1.6 * s, 0); flail(y, s * 3); fy(1.1, .05, .05)
+        cat["root"].location = (.98 - .2 * s, 1.0, .9 + .55 * s); cat["root"].rotation_euler = (2.6 + s, .4, .6 + 1.5 * s); gallop(cat, s, 3, 1); y["root"].location = (-.85, 1.0, .35 + .6 * s); y["root"].rotation_euler = (.3, -.4 - 1.6 * s, 0); flail(y, s * 3); fy(1.1, .05, .05)
         return cam(s, (-.5, -2.5, .75), (.20, -1.75, 1.05), 1.1, (0, 0, .72), (0, 0, .98), 31, None, whip=-1.5)
     return look
 
@@ -215,7 +215,7 @@ def _():
     e = S.earth(2.1, None, (.3, 3.6, -1.75), 64, (.2, .3, 0)); sp = [(fig(w), a, r) for w, a, r in (("kevin", .3, 1.0), ("a", 1.5, .95), ("ref", 2.5, .85), ("sister", 3.9, 1.1), ("a", 5.1, 1.05))]; fc = [face(d) for d, _, _ in sp]; b = football(None, r=.17); c = moocow(); goal = empty(); w = mat("white", .4, emit=.2); [cyl(.05, 1.0, w, goal, (x, 0, .5), seg=12) for x in (-.8, .8)]; q = cyl(.05, 1.65, w, goal, (0, 0, 1.0), seg=12); q.rotation_euler = (0, PI / 2, 0); [S.tube((-.8 + .2 * i, .1, 0), (-.8 + .2 * i, .1, 1.0), .008, w, goal) for i in range(9)]; [S.tube((-.8, .1, .2 * i), (.8, .1, .2 * i), .008, w, goal) for i in range(5)]
     def look(u, s):
         for i, ((d, a, r), f) in enumerate(zip(sp, fc)): a = a + s * 1.1; d["root"].location = (r * .92 * math.cos(a), .1 + .35 * math.sin(a * 2), 1.15 + r * .85 * math.sin(a) - .35); d["root"].rotation_euler = (.5 * math.sin(s * 3 + i), s * (2.2 if i % 2 else -2.0) + i, 0); flail(d, s * 3); f(1.25, .05, .06, .55); d["root"].scale = (1.05,) * 3
-        b.location = (.05, -.5, 1.0 + .1 * math.sin(s * 6)); b.rotation_euler = (s * 4, s * 3, 0); goal.location = (-.55, 1.4, 1.35 + .1 * s); goal.rotation_euler = (.3 + s * .5, .35 + .5 * s, .3); c["root"].location = (1.5 - 1.1 * s, 2.6, 1.9); c["root"].rotation_euler = (0, .4 + 1.5 * s, .2); c["root"].scale = (.6,) * 3
+        b.location = (.10, -.55, .62 + .1 * math.sin(s * 6)); b.rotation_euler = (s * 4, s * 3, 0); goal.location = (-.55, 1.4, 1.35 + .1 * s); goal.rotation_euler = (.3 + s * .5, .35 + .5 * s, .3); c["root"].location = (1.5 - 1.1 * s, 2.6, 1.9); c["root"].rotation_euler = (0, .4 + 1.5 * s, .2); c["root"].scale = (.6,) * 3
         return cam(s, (0, -2.4, 1.0), (.1, -4.3, .95), .85, (0, 0, .85), (0, 0, .75), 29, None, [(.02, .06)])
     return look
 

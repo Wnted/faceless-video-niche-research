@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       id: {description: story, default: abs-001, type: string}
-      cast: {description: name in casts.json, default: cast, type: string}
+      cast: {description: name in casts.json, default: cartoon, type: string}
       takes: {description: takes per line, default: "5", type: string}
       to: {description: branch for the results, default: sprint/absurd-energy-out-takes, type: string}
 permissions: {contents: read}
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7]}}
-    env: {ID: "${{ inputs.id }}", CAST: "${{ inputs.cast }}", TAKES: "${{ inputs.takes }}"}
+    env: {ID: "${{ inputs.id || 'abs-001' }}", CAST: "${{ inputs.cast || 'cartoon' }}", TAKES: "${{ inputs.takes || '5' }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions: {contents: write}
-    env: {TO: "${{ inputs.to }}"}
+    env: {TO: "${{ inputs.to || 'sprint/absurd-energy-out-takes' }}"}
     steps:
       - uses: actions/download-artifact@v4
         with: {pattern: "voice-*", path: takes, merge-multiple: true}
