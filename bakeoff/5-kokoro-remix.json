@@ -1,5 +1,5 @@
 {
- "name": "5-turbo-kokoro",
+ "name": "5-kokoro-remix",
  "engine": "kokoro",
  "cast": {
   "N": {
@@ -7,7 +7,7 @@
     "am_puck": 0.55,
     "am_fenrir": 0.45
    },
-   "expand": 1.7,
+   "expand": 1.5,
    "semis": 2
   }
  },
@@ -22,8 +22,9 @@
     0,
     1
    ],
-   "speed": 1.2,
+   "speed": 1.08,
    "semis": 2,
+   "tempo": 1.08,
    "gain": 0
   },
   {
@@ -38,6 +39,7 @@
    ],
    "speed": 0.9,
    "semis": 0,
+   "tempo": 1,
    "gain": -2
   },
   {
@@ -50,8 +52,9 @@
     0,
     0.55
    ],
-   "speed": 1.35,
-   "semis": 2,
+   "speed": 1.1,
+   "semis": 1,
+   "tempo": 1.05,
    "gain": 0
   },
   {
@@ -64,8 +67,9 @@
     0.55,
     1
    ],
-   "speed": 1.25,
-   "semis": 5,
+   "speed": 1.0,
+   "semis": 4,
+   "tempo": 1,
    "gain": 1
   },
   {
@@ -78,8 +82,9 @@
     0,
     1
    ],
-   "speed": 1.2,
-   "semis": 3,
+   "speed": 1.05,
+   "semis": 2,
+   "tempo": 1.05,
    "gain": 0
   },
   {
@@ -94,6 +99,7 @@
    ],
    "speed": 0.85,
    "semis": 0,
+   "tempo": 1,
    "gain": -5
   },
   {
@@ -106,8 +112,9 @@
     0,
     1
    ],
-   "speed": 1.45,
-   "semis": 4,
+   "speed": 1.15,
+   "semis": 3,
+   "tempo": 1.12,
    "gain": 1
   },
   {
@@ -120,8 +127,9 @@
     0,
     1
    ],
-   "speed": 1.35,
-   "semis": 5,
+   "speed": 1.1,
+   "semis": 4,
+   "tempo": 1.1,
    "gain": 1
   }
  ]

@@ -6,7 +6,7 @@ jobs:
   speak:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    strategy: {fail-fast: false, matrix: {name: [1-crazy-kid, 2-full-cast, 3-drama-queen, 4-losing-it, 5-turbo-kokoro, 6-cartoon-cast]}}
+    strategy: {fail-fast: false, matrix: {name: [3-drama-queen, 5-kokoro-remix, 6-cartoon-cast]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +28,8 @@ jobs:
       - run: bash scripts/apt_install.sh ffmpeg && bash scripts/absurd_voice_setup.sh kokoro
       - uses: actions/download-artifact@v4
         with: {pattern: "takes-*", path: takes, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "takes-[124]-*", path: takes, merge-multiple: true, run-id: "51588885691", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "frames-abs-001-*", path: old, merge-multiple: true, run-id: "51568037818", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4

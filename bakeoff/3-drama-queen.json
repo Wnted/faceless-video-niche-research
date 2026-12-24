@@ -28,6 +28,8 @@
    ],
    "exaggeration": 1.1,
    "cfg": 0.3,
+   "tempo": 1.12,
+   "takes": 5,
    "gain": 0
   },
   {
@@ -42,6 +44,8 @@
    ],
    "exaggeration": 0.5,
    "cfg": 0.5,
+   "tempo": 1,
+   "takes": 5,
    "gain": -2
   },
   {
@@ -56,6 +60,8 @@
    ],
    "exaggeration": 0.8,
    "cfg": 0.4,
+   "tempo": 1,
+   "takes": 5,
    "gain": 0
   },
   {
@@ -68,8 +74,10 @@
     0.55,
     1
    ],
-   "exaggeration": 1.5,
-   "cfg": 0.3,
+   "exaggeration": 1.0,
+   "cfg": 0.4,
+   "tempo": 1.05,
+   "takes": 5,
    "gain": 1
   },
   {
@@ -82,8 +90,10 @@
     0,
     1
    ],
-   "exaggeration": 1.2,
+   "exaggeration": 1.0,
    "cfg": 0.3,
+   "tempo": 1.05,
+   "takes": 5,
    "gain": 0
   },
   {
@@ -98,6 +108,8 @@
    ],
    "exaggeration": 0.35,
    "cfg": 0.5,
+   "tempo": 1,
+   "takes": 5,
    "gain": -5
   },
   {
@@ -110,8 +122,10 @@
     0,
     1
    ],
-   "exaggeration": 1.4,
-   "cfg": 0.3,
+   "exaggeration": 1.0,
+   "cfg": 0.4,
+   "tempo": 1.15,
+   "takes": 5,
    "gain": 1
   },
   {
@@ -124,8 +138,10 @@
     0,
     1
    ],
-   "exaggeration": 1.5,
+   "exaggeration": 1.1,
    "cfg": 0.3,
+   "tempo": 1.15,
+   "takes": 5,
    "gain": 1
   }
  ]
