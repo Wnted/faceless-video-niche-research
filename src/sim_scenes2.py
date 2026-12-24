@@ -149,11 +149,11 @@ def scene_spoon():
             stand(kid, z - (1.0 if q < 1 else 0) * 0, 1 if q < 1 else -1, -.02 if q < 1 else -.02 - .7 * out, 0, W_ * lerp(.55, 1, out) if q > .05 else W_); kid["root"].location.y = -.45; kid["body"].rotation_euler = (0, 0, 0)
             if q >= 1: kid["root"].location.z = -R0 - .9 * math.sin(out * math.pi)
             for k, s in (("armL", 1), ("armR", -1)): kid[k].rotation_euler = (-1.2 + .8 * math.sin(t * 22), s * .2, 0) if q < 1 else (0, s * (.22 - 2.4 * out), 0)
-            sp.location = kid["root"].location + Vector((.25, -.2, .45 if q < 1 else -.9)); sp.rotation_euler = (0, .6 * math.sin(t * 20) * (q < 1), 0); sp.scale = (1.2,) * 3; return track([(T[3][0], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.)), (T[3][0] + .25 * (T[3][1] - T[3][0]), ((2.0, -22.5, 1.5), (0, 0, .2), 32.)), (T[3][1], ((2.4, -25.5, -1.4), (0, 0, -.75), 32.))], t)
+            sp.location = kid["root"].location + Vector((.25, -.2, .45 if q < 1 else -.9)); sp.rotation_euler = (0, .6 * math.sin(t * 20) * (q < 1), 0); sp.scale = (1.2,) * 3; return track([(T[3][0], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.)), (T[3][0] + .25 * (T[3][1] - T[3][0]), ((2.0, -22.5, 1.5), (0, 0, .2), 32.)), (T[3][1], ((2.4, -29.5, -2.4), (0, 0, -2.1), 32.))], t)
         if i == 4 or b < .42:
             bits.set([]); hole(1); dirt(); stand(kid, -R0, -1, -.95, .5); kid["body"].rotation_euler = (0, 0, 0); q = min(1, count(t) / V["fall"]) if i == 4 else 1; z = -R0 * 1.0 * math.cos(math.pi * q)  # half a swing: slow at both ends, fast in the middle
             hold = i == 4 and b < .45; kid["armL"].rotation_euler = (-1.6 if hold else -.3, .3, 0); kid["armR"].rotation_euler = (0, -.22, 0); sp.location = (0, -.42, (-R0 - .75) if hold else z + (.55 * smooth(q, .94, 1))); sp.rotation_euler = (0, 0 if hold else q * 25, 0); sp.scale = (2.0,) * 3
-            kid["head"].rotation_euler = (.5 * smooth(b, .45, .6) if i == 4 else .5, 0, 0); return ((2.4, -25.5, -1.4), (0, 0, -.75), 32.)
+            kid["head"].rotation_euler = (.5 * smooth(b, .45, .6) if i == 4 else .5, 0, 0); return ((2.4, -29.5, -2.4), (0, 0, -2.1), 32.)
         x = smooth(b, .42, .98); hole(1); dirt(); dig(rest(t) + 5 + .62); return (vlerp((.8, -15.0, 6.6), base[0], x), vlerp((0, 0, 4.2), base[1], x), 32.)
     return apply
 
@@ -339,7 +339,7 @@ def scene_ants():
         for x in (-.48, .48):
             for y in (-1.0, 1.0): box((.09, .09, .20), wood, b, (x, y, .10), .01)
         q = ball(1, mat("blue", .9), b, (0, -.28, .46), scale=(.53, .74, .22), seg=36); box((1.08, 1.36, .10), mat("blue", .9), b, (0, -.30, .47), .05); box((1.09, .20, .04), mat("yellow", .9), b, (0, .32, .52), .015); return b
-    bed = make_bed(); pillow = box((.72, .42, .15), mat("white", .95), None, bevel=.06); kid = person("orange", seg=20); kid["root"].parent = bed; kid["root"].rotation_euler = (-math.pi / 2, 0, 0); kid["root"].location = (0, -.36, .56); kid["root"].scale = (1.05,) * 3
+    bed = make_bed(); pillow = box((.72, .42, .15), mat("white", .95), None, bevel=.06); kid = person("orange", seg=20); kid["root"].parent = bed; kid["root"].rotation_euler = (-math.pi / 2, 0, 0); kid["root"].location = (0, -.36, .56); kid["root"].scale = (1.05,) * 3; kid["head"].rotation_euler = (.75, 0, 0)  # propped up by the pillow, so the face is seen from the foot of the bed
     for o in kid["objs"]:
         if o.parent == kid["head"] and tuple(o.data.materials)[0] == mat("black", .2): o.scale = (1.6, 1, .22)  # eyes shut
     zz = []

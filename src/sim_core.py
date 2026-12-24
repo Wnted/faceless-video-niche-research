@@ -213,6 +213,12 @@ def past_views():
 
 
 def pick(made, cfg=None, queue=None, folder=None, videos=None):
+    """_pick, or None on any fault in it: a broken file of this test must never cost the slot its normal Short."""
+    try: return _pick(made, cfg, queue, folder, videos)
+    except Exception as x: print("no simulated Short, picking one failed:", repr(x)[:300]); return None
+
+
+def _pick(made, cfg, queue, folder, videos):
     """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
     Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
     a second fact check that passes check() and a finished video that was looked at. The rule of docs/sim-shorts.md holds by itself: STOP ends the

@@ -6,12 +6,12 @@
  "title": "What If You Put a Cloud on a Scale?",
  "hook": "What if you put a cloud on a scale?",
  "hook_text": "HOW HEAVY IS A CLOUD?",
- "claim": "The water in a cloud one kilometer wide, long and high weighs about 250 tonnes, as much as 367 cows",
+ "claim": "The water in a cloud one kilometer wide, long and high weighs about 300 tonnes, as much as 441 cows",
  "note": "ONLY THE WATER IS WEIGHED. NOT TO SCALE",
  "surprise": 4,
  "lines": [
   {
-   "text": "One cubic meter of cloud holds just a quarter of a gram of water.",
+   "text": "One cubic meter of cloud holds just 0.3 grams of water.",
    "num": {
     "label": "GRAMS OF WATER",
     "from": 0,
@@ -44,7 +44,7 @@
    }
   },
   {
-   "text": "So its water weighs 250 tonnes. That's 367 cows.",
+   "text": "So its water weighs 300 tonnes. That's 441 cows.",
    "num": {
     "label": "COWS",
     "from": 0,
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "text": "And the air inside that same cloud? 1 million tonnes. 4,000 times more than the water.",
+   "text": "And the air inside that same cloud? 1 million tonnes. 3,400 times more than the water.",
    "num": {
     "label": "TONNES OF AIR",
     "from": 0,
@@ -101,10 +101,10 @@
   "inputs": [
    {
     "name": "lwc",
-    "value": "0.25",
+    "value": "0.30",
     "unit": "g per cubic metre",
     "source": 0,
-    "quote": "cumulus .25-.30 g per cubic metre; we use the low end, .25"
+    "quote": "cumulus .25-.30 g per cubic metre; we use the high end, .30"
    },
    {
     "name": "cow",
@@ -163,9 +163,9 @@
   "says": [
    {
     "line": 1,
-    "phrase": "a quarter",
+    "phrase": "0.3 grams",
     "value": "lwc",
-    "is": 0.25
+    "is": 0.3
    },
    {
     "line": 2,
@@ -175,15 +175,15 @@
    },
    {
     "line": 3,
-    "phrase": "250 tonnes",
+    "phrase": "300 tonnes",
     "value": "water_t",
-    "is": 250
+    "is": 300
    },
    {
     "line": 3,
-    "phrase": "367 cows",
+    "phrase": "441 cows",
     "value": "cows",
-    "is": 367
+    "is": 441
    },
    {
     "line": 4,
@@ -193,9 +193,9 @@
    },
    {
     "line": 4,
-    "phrase": "4,000 times",
+    "phrase": "3,400 times",
     "value": "more",
-    "is": 4000
+    "is": 3400
    },
    {
     "line": "claim",
@@ -205,15 +205,15 @@
    },
    {
     "line": "claim",
-    "phrase": "250 tonnes",
+    "phrase": "300 tonnes",
     "value": "water_t",
-    "is": 250
+    "is": 300
    },
    {
     "line": "claim",
-    "phrase": "367 cows",
+    "phrase": "441 cows",
     "value": "cows",
-    "is": 367
+    "is": 441
    }
   ]
  },
