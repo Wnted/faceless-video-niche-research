@@ -20,6 +20,8 @@ Nothing that a child can copy and be hurt by, however silly the story is: nobody
 | 61 shots | src/absurd_scenes.py |
 | Figures, animals, things, rooms | src/absurd_kit.py, on top of src/sim_scenes.py |
 | Voice, captions, sound, video | src/absurd_shorts.py |
+| The fast kind: beats, music, captions, 36 shots | src/absurd_beat.py, src/absurd_energy.py |
+| Expressive voices, casts, takes | src/absurd_voice.py, scripts/absurd/voice/ |
 | Sounds, own synthesis, CC0 | src/absurd_sfx.py, listed in assets/audio/LICENSES.md |
 | Render, never uploads | .github/workflows/absurd-shorts.yml |
 | Finished videos that may be posted | scripts/absurd/ready/ (empty until the lead approves) |
@@ -30,6 +32,28 @@ Nothing that a child can copy and be hurt by, however silly the story is: nobody
 `cap` in a line moves its caption when the usual place (two thirds down, under the faces) covers the thing the shot is about.
 
 A new story needs a new shot function for every shot. That is the cost of this format, and the reason the shots are worth looking at.
+
+## The fast kind (script with "bpm"), built 2026-12-24
+The account owner watched abs-001 and abs-002: "good, but still not stimulating enough. The voices seem boring". abs-001 is now a new film: 36 to 37 seconds instead of 50, 36 shots of one second on average, cut to music of 160 beats per minute. abs-002 and abs-004 are still the calm kind.
+
+- **Beats, not speech, set the times.** Every line has a length in beats (src/absurd_beat.py). Another voice therefore needs no new frames, as long as it fits its lines (made up to 1.38 times faster). Render only the sound again: `gh workflow run absurd-shorts.yml -f ids='["abs-001"]' -f frames_from=RUN`. The run stops when the pictures changed since that run.
+- **Shots:** src/absurd_energy.py. They use the finished sets of src/absurd_scenes.py with new cameras (push, whip, crash zoom), bigger faces, squash and stretch, and a second thing going on behind.
+- **After Blender:** smear on a whip, flash on a hit, speed lines, captions that pop in; the stressed word (`hot`) is yellow, bigger and still growing.
+- **Music:** `music` lists the level from a beat on. It starts in the first frame, gets fuller, and level 0 is a dead stop: once before everything falls down, once before the punchline.
+
+**Voices.** src/absurd_voice.py speaks a story with a cast of scripts/absurd/voice/casts.json, several takes of every line, and keeps the take in which speech-to-text hears the right words, then the livelier one. Run it with `gh workflow run absurd-voice.yml -f cast=NAME`, fetch the branch it names, then `python src/absurd_voice.py keep`. No person listens in that choice. Only built-in or synthetic voices: the samples that Chatterbox imitates are spoken by Kokoro.
+
+| Engine | Licence of code, weights | Weights last changed | Used |
+|---|---|---|---|
+| Chatterbox (Resemble AI) | MIT, MIT | 2026-06-10 | yes. Exaggeration setting. Spells out some words in capitals: the takes are checked for it |
+| Qwen3-TTS 1.7B VoiceDesign and CustomVoice | Apache 2.0, Apache 2.0 | 2026-01-29 | yes. Follows a direction per line ("whispering", "outraged") |
+| Kokoro 82M | Apache 2.0, Apache 2.0 | 2025-04-10 | yes. Clear and fast, acts the least, even with voices mixed and pitch moved |
+| Chatterbox Turbo | MIT, MIT | 2025-12-15 | tried, more unclear words |
+| Parler mini 1.1, VoxCPM2, Orpheus 3B | weights Apache 2.0 | 2024-10-30, 2026-11-09, 2025-05-06 | not tried |
+| Fish S2 Pro | weights: research licence | 2026-03-11 | no, not for commercial use |
+| IndexTTS 2 | no licence stated on the model page | 2026-01-20 | no |
+
+Licences and dates come from the model pages (Hugging Face interface) and GitHub, read by run 51596125568 on 2026-12-24.
 
 ## Labels
 - **TikTok:** direct posts are always sent with `is_aigc: true` (src/tiktok.py). A video that goes to the TikTok inbox carries no label from us: whoever posts it switches "AI-generated content" on by hand. The inbox is the setting today, and the run then shows a warning that names the video.

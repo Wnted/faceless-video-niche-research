@@ -100,7 +100,7 @@
  },
  "comedian": {
   "engine": "qwen-design",
-  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person.",
+  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person. In abs-001 the cow (lines 9 and 21) comes from the cast cartoon, where she is deeper.",
   "cast": {
    "N": {
     "voice": "A young American comedian with a warm, mid pitched, slightly raspy male voice that cracks when he gets excited, telling his best friends the craziest thing that ever happened to him. Wildly expressive: huge jumps between a low growl, a whisper and a scream. Talks very fast."
