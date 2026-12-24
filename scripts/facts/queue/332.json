@@ -128,5 +128,8 @@
   "pass": 2,
   "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
   "changed": []
- }
+ },
+ "hook_clips": [
+  "pb:209892"
+ ]
 }

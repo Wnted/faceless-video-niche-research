@@ -2,7 +2,7 @@
  "id": "273",
  "topic": "space, Earth and extreme nature",
  "title": "What If Earth Stopped Spinning?",
- "hook": "If Earth suddenly stopped spinning, everything would keep moving at up to 1,000 miles per hour.",
+ "hook": "If Earth suddenly stopped spinning, you'd fly east at up to 1,000 miles an hour.",
  "hook_text": "STOP = 1,000 MPH",
  "pattern": "what_if",
  "hook_visual": "earth spinning",
@@ -119,6 +119,14 @@
    "one-year-day line cut",
    "'almost five times' -> about four times: the WMO record gust is 253 mph, 1,040 / 253 = 4.1"
   ],
-  "note": "History.com notes tornado winds may top 300 mph, but those are radar estimates, so the line says 'weather station'."
- }
+  "note": "History.com notes tornado winds may top 300 mph, but those are radar estimates, so the line says 'weather station'.",
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "hook: 'everything would keep moving' -> 'you'd fly east' (same source, line 1 already gives the direction)"
+   ]
+  }
+ },
+ "order": 149.1
 }

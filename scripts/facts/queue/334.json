@@ -2,7 +2,7 @@
  "id": "334",
  "topic": "space, Earth and extreme nature",
  "order": 153.5,
- "title": "Neutron Stars Can Show You Their Far Side",
+ "title": "Why You Can See the Back of a Neutron Star",
  "hook": "A neutron star can show you its far side.",
  "hook_text": "YOU CAN SEE ITS FAR SIDE",
  "follows": "lSIYnTpoFvk",
@@ -13,13 +13,14 @@
  "claim": "A neutron star bends light so strongly that part of its far side is visible from the front",
  "lines": [
   {
-   "text": "Its gravity is so strong that it bends light from the back around to the front.",
+   "text": "It's a dead star the size of a city. Its gravity is so strong that light from the back bends around to the front.",
    "visual": "neutron star",
    "visual2": "pulsar star",
-   "label": "BENDS LIGHT",
+   "label": "CITY SIZE",
    "clips": [
     "pb:379155",
-    "pb:192906"
+    "pb:192906",
+    "pb:208281"
    ]
   },
   {
@@ -127,6 +128,14 @@
   "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
   "changed": [
    "gold line moved up, so the loop back to the hook no longer hides the gold picture; platinum added, both sources name it"
-  ]
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "line 1 says what a neutron star is: 'mass of 1.5-2 suns compressed into a city-size volume' (NASA, NICER Lensing)",
+    "title: the back instead of the far side"
+   ]
+  }
  }
 }

@@ -1,0 +1,466 @@
+{
+ "id": "abs-004",
+ "title": "My Shadow Got a Better Job",
+ "voice": "bm_george",
+ "seed": 7,
+ "tags": [
+  "absurd",
+  "3d animation",
+  "comedy",
+  "shadow",
+  "job"
+ ],
+ "lines": [
+  {
+   "text": "My shadow got a better job.",
+   "shots": [
+    [
+     "shadow_leaves",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.12,
+     "whoosh",
+     0.22
+    ],
+    [
+     0.42,
+     "pop2",
+     0.2
+    ],
+    [
+     0.55,
+     "steps",
+     0.26
+    ]
+   ],
+   "hold": 0.35,
+   "cap": 1540
+  },
+  {
+   "text": "He works for somebody taller now.",
+   "shots": [
+    [
+     "taller_man",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "steps",
+     0.26
+    ],
+    [
+     0.55,
+     "pop1",
+     0.12
+    ]
+   ],
+   "hold": 0.2,
+   "cap": 1540
+  },
+  {
+   "text": "So I put up a sign.",
+   "shots": [
+    [
+     "shadow_wanted",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.02,
+     "thud",
+     0.26
+    ],
+    [
+     0.4,
+     "thud",
+     0.26
+    ],
+    [
+     0.8,
+     "thud",
+     0.26
+    ]
+   ],
+   "hold": 0.45
+  },
+  {
+   "text": "The first one was a duck.",
+   "shots": [
+    [
+     "duck_shadow",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.45,
+     "quack",
+     0.3
+    ],
+    [
+     0.75,
+     "quack",
+     0.26
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "He was never there at noon. That was his lunch break.",
+   "shots": [
+    [
+     "duck_noon",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "bell",
+     0.18
+    ],
+    [
+     0.5,
+     "slurp",
+     0.18
+    ],
+    [
+     0.8,
+     "quack",
+     0.22
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "The second one was a giraffe.",
+   "shots": [
+    [
+     "giraffe_wall",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "steps",
+     0.16
+    ],
+    [
+     0.4,
+     "rise",
+     0.14
+    ]
+   ],
+   "hold": 0.7
+  },
+  {
+   "text": "We didn't fit in the lift.",
+   "shots": [
+    [
+     "giraffe_lift",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "bell",
+     0.34
+    ],
+    [
+     0.3,
+     "creak",
+     0.18
+    ]
+   ],
+   "hold": 0.6
+  },
+  {
+   "text": "The third one was a cow.",
+   "shots": [
+    [
+     "cow_shadow",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.45,
+     "moo",
+     0.3
+    ]
+   ],
+   "hold": 0.25
+  },
+  {
+   "text": "She sat down. So I sat down.",
+   "shots": [
+    [
+     "race_sit",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.18,
+     "moo",
+     0.2
+    ],
+    [
+     0.55,
+     "impact",
+     0.34
+    ],
+    [
+     0.62,
+     "steps",
+     0.3
+    ],
+    [
+     0.74,
+     "thud",
+     0.26
+    ]
+   ],
+   "hold": 0.9,
+   "cap": 1470
+  },
+  {
+   "text": "And none of them work nights.",
+   "shots": [
+    [
+     "night_bus",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.2
+    ],
+    [
+     0.45,
+     "quack",
+     0.22
+    ],
+    [
+     0.7,
+     "moo",
+     0.18
+    ]
+   ],
+   "hold": 0.4
+  },
+  {
+   "text": "So I shared one with my neighbour.",
+   "shots": [
+    [
+     "share_shadow",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "steps",
+     0.22
+    ],
+    [
+     0.55,
+     "pop3",
+     0.12
+    ]
+   ],
+   "hold": 0.2,
+   "cap": 1540
+  },
+  {
+   "text": "He went to the dentist.",
+   "shots": [
+    [
+     "dentist",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "drill",
+     0.22
+    ],
+    [
+     0.55,
+     "drill",
+     0.22
+    ]
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "I was in a meeting.",
+   "shots": [
+    [
+     "meeting",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "drill",
+     0.12
+    ],
+    [
+     0.7,
+     "tick",
+     0.2
+    ]
+   ],
+   "hold": 0.85
+  },
+  {
+   "text": "Then I saw my old shadow in town.",
+   "shots": [
+    [
+     "old_shadow",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "steps",
+     0.2
+    ],
+    [
+     0.6,
+     "pop2",
+     0.2
+    ]
+   ]
+  },
+  {
+   "text": "He had a hat.",
+   "shots": [
+    [
+     "shadow_hat",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "pop1",
+     0.3
+    ]
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "He had a car.",
+   "shots": [
+    [
+     "shadow_car",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whoosh",
+     0.3
+    ],
+    [
+     0.5,
+     "horn",
+     0.26
+    ]
+   ],
+   "hold": 0.35
+  },
+  {
+   "text": "He had a shadow.",
+   "shots": [
+    [
+     "shadow_shadow",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "boing",
+     0.24
+    ]
+   ],
+   "hold": 0.55,
+   "cap": 1540
+  },
+  {
+   "text": "He was looking for somebody.",
+   "shots": [
+    [
+     "interview",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.1,
+     "typing",
+     0.18
+    ]
+   ],
+   "hold": 0.2
+  },
+  {
+   "text": "To lie on the ground behind him.",
+   "shots": [
+    [
+     "job_paper",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.6,
+     "stamp",
+     0.4
+    ]
+   ],
+   "hold": 0.3,
+   "cap": 1540
+  },
+  {
+   "text": "I start on Monday.",
+   "shots": [
+    [
+     "monday",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "steps",
+     0.22
+    ],
+    [
+     0.75,
+     "steps",
+     0.2
+    ]
+   ],
+   "hold": 2.0,
+   "cap": 1470
+  }
+ ]
+}
