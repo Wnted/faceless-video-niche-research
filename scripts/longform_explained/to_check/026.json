@@ -37,8 +37,8 @@
      "visual2": "glacier ice",
      "clips": [
       "map:026-find",
-      "pb:232696",
-      "pb:234081"
+      "map:026-find@2",
+      "pb:232696"
      ],
      "hook_clips": [
       "pb:385077",
@@ -64,7 +64,7 @@
      "visual": "pickaxe",
      "visual2": "drilling ice",
      "clips": [
-      "pb:1409",
+      "pb:364730",
       "pb:173689",
       "pb:345020"
      ]
@@ -112,6 +112,9 @@
       "pb:326934",
       "pb:37144",
       "pb:372811"
+     ],
+     "hook_clips": [
+      "pb:113733"
      ]
     },
     {
@@ -187,6 +190,9 @@
       "pb:44702",
       "pb:211641",
       "pb:56592"
+     ],
+     "hook_clips": [
+      "pb:43136"
      ]
     },
     {
@@ -225,7 +231,7 @@
      "visual2": "knife blade",
      "clips": [
       "pb:73847",
-      "pb:7954",
+      "pb:55542",
       "pb:34730"
      ]
     },
@@ -234,9 +240,9 @@
      "visual": "bandaged hand",
      "visual2": "calendar pages",
      "clips": [
-      "pb:9085",
       "pb:197974",
-      "pb:144023"
+      "pb:144023",
+      "pb:197973"
      ]
     },
     {
@@ -272,6 +278,9 @@
       "pb:181114",
       "pb:1694",
       "pb:86259"
+     ],
+     "hook_clips": [
+      "pb:317821"
      ]
     },
     {
@@ -337,6 +346,9 @@
       "pb:40769",
       "pb:28435",
       "pb:43254"
+     ],
+     "hook_clips": [
+      "pb:286314"
      ]
     },
     {
@@ -399,7 +411,11 @@
      "visual": "climbing steep mountain",
      "visual2": "mountain path",
      "clips": [
-      "pb:119076"
+      "pb:119076",
+      "pb:20579"
+     ],
+     "hook_clips": [
+      "pb:157724"
      ]
     },
     {
@@ -465,6 +481,9 @@
       "pb:49809",
       "pb:49812",
       "pb:177204"
+     ],
+     "hook_clips": [
+      "pb:4122"
      ]
     },
     {
@@ -530,6 +549,9 @@
       "pb:173799",
       "pb:223113",
       "pb:216832"
+     ],
+     "hook_clips": [
+      "pb:143414"
      ]
     },
     {
@@ -548,7 +570,7 @@
      "visual2": "rib cage skeleton",
      "clips": [
       "pb:84709",
-      "pb:84707",
+      "pb:4041",
       "pb:145904"
      ]
     },
@@ -595,6 +617,9 @@
       "pb:164603",
       "pb:213277",
       "pb:5393"
+     ],
+     "hook_clips": [
+      "pb:349087"
      ]
     },
     {
@@ -612,9 +637,9 @@
      "visual": "blood bag",
      "visual2": "blood donation",
      "clips": [
-      "pb:131701",
       "card:026-blood",
-      "card:026-blood@2"
+      "card:026-blood@2",
+      "pb:131701"
      ]
     },
     {
@@ -670,6 +695,9 @@
       "pb:66704",
       "pb:210745",
       "pb:103065"
+     ],
+     "hook_clips": [
+      "pb:103361"
      ]
     },
     {

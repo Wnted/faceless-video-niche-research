@@ -100,6 +100,9 @@
       "pb:149029",
       "nasa:PIA00407",
       "pb:184344"
+     ],
+     "hook_clips": [
+      "pb:208206"
      ]
     },
     {
@@ -165,6 +168,9 @@
       "nasa:PIA10398",
       "pb:25795",
       "nasa:GSFC_20160509_Mercury_m12235_Transit2016"
+     ],
+     "hook_clips": [
+      "pb:90730"
      ]
     },
     {
@@ -182,9 +188,9 @@
      "visual": "planet collision",
      "visual2": "sun surface",
      "clips": [
-      "nasa:PIA03104",
       "card:028-mercury",
-      "card:028-mercury@2"
+      "card:028-mercury@2",
+      "nasa:PIA03104"
      ]
     },
     {
@@ -230,6 +236,9 @@
       "card:028-cal-jan3",
       "card:028-cal-jan3@2",
       "pb:202235"
+     ],
+     "hook_clips": [
+      "pb:223488"
      ]
     },
     {
@@ -315,6 +324,9 @@
       "nasa:PIA18033",
       "pb:191254",
       "pb:82982"
+     ],
+     "hook_clips": [
+      "pb:2528"
      ]
     },
     {
@@ -380,6 +392,9 @@
       "pb:19641",
       "nasa:PIA15416",
       "nasa:PIA13316"
+     ],
+     "hook_clips": [
+      "pb:228152"
      ]
     },
     {
@@ -435,6 +450,9 @@
       "nasa:PIA20468",
       "pb:36471",
       "pb:24623"
+     ],
+     "hook_clips": [
+      "pb:71886"
      ]
     },
     {
@@ -490,6 +508,9 @@
       "pb:4000",
       "pb:14900",
       "pb:171"
+     ],
+     "hook_clips": [
+      "pb:377885"
      ]
     },
     {
@@ -507,7 +528,8 @@
      "visual": "calendar pages",
      "visual2": "winter january",
      "clips": [
-      "card:028-cal-jan14"
+      "card:028-cal-jan14",
+      "pb:223364"
      ]
     },
     {
@@ -563,6 +585,9 @@
       "nasa:PIA02873",
       "blender:saturn",
       "pb:49127"
+     ],
+     "hook_clips": [
+      "pb:117997"
      ]
     },
     {
@@ -600,7 +625,8 @@
      "visual": "calendar pages",
      "visual2": "winter fog",
      "clips": [
-      "card:028-cal-feb"
+      "card:028-cal-feb",
+      "pb:206132"
      ]
     }
    ]
@@ -616,6 +642,9 @@
       "card:028-cal-rest",
       "card:028-cal-rest@2",
       "pb:62004"
+     ],
+     "hook_clips": [
+      "pb:153015"
      ]
     },
     {
