@@ -94,5 +94,153 @@
    }
   ],
   "first": "3d:planet_spin:jupiter"
+ },
+ {
+  "id": "facts-20261224-0720",
+  "script": "338",
+  "created": "2026-12-24T07:21:04+00:00",
+  "clips": [
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:48635",
+    "how": "pinned",
+    "line": "Your body glows in the dark. Real or fake?",
+    "t": 0.0,
+    "creator": "14540626",
+    "url": "https://pixabay.com/videos/id-48635/",
+    "shows": "man, face, eye, close-up, portrait, green light, blue light, neon light, colored lighting,"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:79395",
+    "how": "pinned",
+    "line": "It's real. You can't see it. The light is about a thousand times weaker than your eyes can pick up.",
+    "t": 2.69,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-79395/",
+    "shows": "woman, portrait, face, close-up, eye, gaze, hair, wind, black-and-white, monochrome, shado"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:34848",
+    "how": "pinned",
+    "line": "It's real. You can't see it. The light is about a thousand times weaker than your eyes can pick up.",
+    "t": 4.4,
+    "creator": "BlenderTimer",
+    "url": "https://pixabay.com/videos/id-34848/",
+    "shows": "eye, human, macro, close-up, iris, eyelash, pupil, eyelid, gaze, vision, reflection, anato"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:203731",
+    "how": "pinned",
+    "line": "It's real. You can't see it. The light is about a thousand times weaker than your eyes can pick up.",
+    "t": 6.12,
+    "creator": "mehranbiabani",
+    "url": "https://pixabay.com/videos/id-203731/",
+    "shows": "woman, portrait, smile, face, eye contact, makeup, beauty, fashion, model, black hat, dark"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:203363",
+    "how": "pinned",
+    "line": "So scientists in Japan put five men in a pitch black room, one at a time, in front of a camera that catches single particles of light.",
+    "t": 7.84,
+    "creator": "ChristianBodhi",
+    "url": "https://pixabay.com/videos/id-203363/",
+    "shows": "silhouette, man, walking, doorway, light, darkness, shadow, corridor, path, backlight, aft"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:27594",
+    "how": "pinned",
+    "line": "So scientists in Japan put five men in a pitch black room, one at a time, in front of a camera that catches single particles of light.",
+    "t": 10.38,
+    "creator": "Danil_Shostak",
+    "url": "https://pixabay.com/videos/id-27594/",
+    "shows": "camera, lens, camera lens, optical glass, reflection, lens flare, light, blue, macro, clos"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:24497",
+    "how": "pinned",
+    "line": "So scientists in Japan put five men in a pitch black room, one at a time, in front of a camera that catches single particles of light.",
+    "t": 12.91,
+    "creator": "ninosouza",
+    "url": "https://pixabay.com/videos/id-24497/",
+    "shows": "camcorder, video camera, lens, zoom lens, camera operator, hand, focus ring, viewfinder, r"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:203252",
+    "how": "pinned",
+    "line": "Their faces were the brightest part, above all the cheeks. And the glow peaked at about four in the afternoon.",
+    "t": 15.45,
+    "creator": "conte_public",
+    "url": "https://pixabay.com/videos/id-203252/",
+    "shows": "man, thinking, pondering, contemplation, thoughtful, face, expression, beard, hand, chin, "
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:42963",
+    "how": "pinned",
+    "line": "Their faces were the brightest part, above all the cheeks. And the glow peaked at about four in the afternoon.",
+    "t": 17.33,
+    "creator": "MaxMedyk",
+    "url": "https://pixabay.com/videos/id-42963/",
+    "shows": "man, skincare, moisturizer, face, application, grooming, mirror, reflection, facial-care, "
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:202770",
+    "how": "pinned",
+    "line": "Their faces were the brightest part, above all the cheeks. And the glow peaked at about four in the afternoon.",
+    "t": 19.22,
+    "creator": "JACLOU-DL",
+    "url": "https://pixabay.com/videos/id-202770/",
+    "shows": "clock, wall clock, analog clock, time, hour, hand, hour hand, minute hand, second hand, cl"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:121632",
+    "how": "pinned",
+    "line": "One square centimeter of cheek gave off up to 3,000 particles of light a second. For a patch as big as a stamp, that's about 12,000.",
+    "t": 21.1,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-121632/",
+    "shows": "particle, dust, bokeh, sparkle, light, golden, abstract, background, floating, shimmer, gl"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:199547",
+    "how": "pinned",
+    "line": "One square centimeter of cheek gave off up to 3,000 particles of light a second. For a patch as big as a stamp, that's about 12,000.",
+    "t": 23.11,
+    "creator": "skarletmotion",
+    "url": "https://pixabay.com/videos/id-199547/",
+    "shows": "abstract, golden, light, light streak, particle, sparkle, glitter, bokeh, background, anim"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:229001",
+    "how": "pinned",
+    "line": "One square centimeter of cheek gave off up to 3,000 particles of light a second. For a patch as big as a stamp, that's about 12,000.",
+    "t": 25.11,
+    "creator": "AdisResic",
+    "url": "https://pixabay.com/videos/id-229001/",
+    "shows": "abstract, loop, fantasy, illusion, art, light, tunnel, particle, spark, glowing, golden, o"
+   },
+   {
+    "part": "facts-20261224-0720",
+    "spec": "pb:48635",
+    "how": "loop",
+    "line": "One square centimeter of cheek gave off up to 3,000 particles of light a second. For a patch as big as a stamp, that's about 12,000.",
+    "t": 27.12,
+    "creator": "14540626",
+    "url": "https://pixabay.com/videos/id-48635/",
+    "shows": "man, face, eye, close-up, portrait, green light, blue light, neon light, colored lighting,"
+   }
+  ],
+  "first": "pb:48635"
  }
 ]
