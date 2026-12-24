@@ -228,7 +228,6 @@ def _black(im, axis):
 def frame_picture(im, W, H, e, over=1.14):
     """The picture as a (W*over, H*over) canvas: cropped to fill, or whole on black when its sky is black."""
     im = im.convert("RGB"); cw, ch = round(W * over), round(H * over)
-    if e.get("crop"): im = im.crop([round(v * (im.height if i % 2 else im.width)) for i, v in enumerate(e["crop"])])
     iw, ih = im.size; wide = iw / ih > cw / ch   # wide: a crop would cut left and right
     fit = e.get("fit") or ("pad" if _black(im, 1 if wide else 0) else "cover")
     if fit == "pad":
@@ -282,7 +281,9 @@ def path_at(t, W, H, over, seed):
 def still_clip(src, out, seconds, landscape, e, seed=""):
     """Slow move over one picture. Frames are cut at sub-pixel positions, because ffmpeg's zoompan shakes on slow moves."""
     W, H = (1920, 1080) if landscape else (1080, 1920); over = 1.14
-    canvas = frame_picture(Image.open(src), W, H, e, over)
+    im = Image.open(src)
+    if e.get("crop"): im = im.crop([round(v * (im.height if i % 2 else im.width)) for i, v in enumerate(e["crop"])])  # here, not in frame_picture: longform_sleep crops its pictures itself
+    canvas = frame_picture(im, W, H, e, over)
     lab = label_layer(W, H) if e["is_artist_concept"] else None
     n = max(2, round(seconds * FPS))
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
