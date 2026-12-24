@@ -6,6 +6,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import flags as F
+import phone_check as C
+import phone_zones as Z
 import quiz_formats as QF
 import render as R
 import tiktok_quiz as TQ
@@ -87,18 +89,24 @@ class TikTokQuiz(unittest.TestCase):
                     own = {id(s.img) for s in R.confetti(lt - TQ.THINK[lv], TQ.CX, 1000, seed=lv * 13, n=26 if lv < 6 else 60)}
                     for s in TQ.sprites(q, Ls[lv], lv, lt, TQ.THINK[lv]):
                         if id(s.img) in own or max(s.img.size) < 40: continue
-                        x1, y1, y0 = s.cx + s.dx + s.img.width * s.scale / 2, s.cy + s.dy + s.img.height * s.scale / 2, s.cy + s.dy - s.img.height * s.scale / 2
-                        self.assertLessEqual(y1, TQ.SAFE["bottom"] + 5, (f, lv, lt))
-                        if y0 >= TQ.SAFE["right_from"]: self.assertLessEqual(x1, TQ.SAFE["right"] + 35, (f, lv, lt))
+                        self.assertEqual(C.check_boxes({"it": self.box(s)}), [], (f, lv, lt))
             a, b = (np.asarray(TQ.frame(rs, Ls, k).resize((108, 192)), np.int16) for k in (0, 671))
             mid = (slice(20, 150), slice(10, 98)); self.assertLess(np.abs(a[mid] - b[mid]).mean(), 30, f)  # the last frame is mostly the first one again
 
+    @staticmethod
+    def box(s):
+        """Where the picture really is: without its see-through border and its soft shadow."""
+        b = s.img.getchannel("A").point(lambda v: 255 * (v > 200)).getbbox() or (0, 0, 1, 1); x, y = s.cx + s.dx - s.img.width * s.scale / 2, s.cy + s.dy - s.img.height * s.scale / 2
+        return x + b[0] * s.scale, y + b[1] * s.scale, x + b[2] * s.scale, y + b[3] * s.scale
+
     def test_every_answer_fits(self):
+        """Every answer of the pool: under the pictures, above the level row, never into one another."""
         for cat, em, ans, d in TQ.emoji_pool():
             q = dict(kind="emoji", emoji=em, cat=cat, answer=ans, hints=[])
             for lv in (4, 6):
-                for s in TQ.sprites(q, {"pics": []}, lv, TQ.THINK[lv] + 0.75, TQ.THINK[lv]):
-                    if max(s.img.size) > 40: self.assertLessEqual(s.cy + s.dy + s.img.height * s.scale / 2, TQ.SAFE["bottom"], (ans, lv))
+                L = TQ.layers(q); ss = [s for s in TQ.sprites(q, L, lv, TQ.THINK[lv] + 0.75, TQ.THINK[lv]) if not s.img.info.get("behind")][len(L["pics"]):]
+                bs = sorted((self.box(s) for s in ss), key=lambda b: b[1]); self.assertGreaterEqual(bs[0][1], L["low"], (ans, lv))
+                for a, b in zip(bs, bs[1:]): self.assertGreaterEqual(b[1], a[3] - 6, (ans, lv))
 
     def test_something_moves_all_the_time(self):
         for f, rs in self.all_rounds().items():
