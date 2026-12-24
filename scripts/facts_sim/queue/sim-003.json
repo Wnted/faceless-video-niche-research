@@ -270,15 +270,15 @@
  },
  "render": {
   "file": "sim-003.mp4",
-  "sha256": "504d905204355cd1408d94f025ae5162b14f93bddf1096f4dc94cf8c41233845",
-  "key": "ab9fec9fc9220d3d",
+  "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
+  "key": "c455f9a7382cc817",
   "seconds": 21.5,
-  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
+  "looked": "Claude (sprint/sim-shorts-go-live, after the review) looked at the frames of this file, 2026-12-24; the lead approved the look on an earlier render",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "504d905204355cd1408d94f025ae5162b14f93bddf1096f4dc94cf8c41233845",
+   "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
    "misheard": []
   }
  }

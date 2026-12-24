@@ -256,15 +256,15 @@
  },
  "render": {
   "file": "sim-004.mp4",
-  "sha256": "02db3b7d8a5edb815e74c86627d71e5136893527c2358b0975ac4f3351a0e24e",
+  "sha256": "d95518d1b6c7cf289a5f986136bb2aa571597df572132d7b98ab18a182810da0",
   "key": "b82a823fa2a62f2b",
   "seconds": 22.3,
-  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
+  "looked": "Claude (sprint/sim-shorts-go-live, after the review) looked at the frames of this file, 2026-12-24; the lead approved the look on an earlier render",
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "02db3b7d8a5edb815e74c86627d71e5136893527c2358b0975ac4f3351a0e24e",
+   "sha256": "d95518d1b6c7cf289a5f986136bb2aa571597df572132d7b98ab18a182810da0",
    "misheard": [
     {
      "model": "faster-whisper small.en",

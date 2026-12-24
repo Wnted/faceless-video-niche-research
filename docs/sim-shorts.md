@@ -24,9 +24,9 @@ One absurd question in the first second, answered by a Blender simulation with a
 | Place in the rotation | make_facts and make_sim in src/make_video.py |
 | Earth texture | assets/sim/earth.png, drawn from Natural Earth coastlines (public domain) |
 
-`python src/sim_core.py` recalculates every script and prints the steps. A spoken number that differs from its calculation, or has none, is an error and does not render. That covers digits and number words in the lines, the title, the question on screen, the note and the claim in the description. The number on screen comes from the same calculation, and the description lists every input with its source. Every input with a source needs a quote that states that number, and every source must back a number.
+`python src/sim_core.py` recalculates every script and prints the steps. A spoken number that differs from its calculation, or has none, is an error and does not render. That covers digits and number words in the lines, the title, the question on screen, the note and the claim in the description. The number on screen comes from the same calculation, and the description lists every input with its source. Every input with a source needs a quote that states exactly that number, converted by the unit that stands in the quote (`_UNITS` in src/sim_core.py), so a slip of 10, 100 or 1000 is an error. Every source must back a number.
 
-The first frame shows the absurd thing itself, never the empty stage, and the last frame is the same picture. The assumption line is 54 px high (5% of the picture width). `card_y` in a script moves the question on screen when it would cover the picture.
+The first frame shows the absurd thing itself, never the empty stage, and the last frame is the same picture. The assumption line is 54 px high (5% of the picture width). `card_y` in a script moves the question on screen when it would cover the picture. `tags` on a line put a short label under the counter; a number in it must be spoken in that line.
 
 ## Make a video
 `gh workflow run sim-shorts.yml -f ids='["sim-001"]'` makes the voice, shares the frames between eight machines (one machine would need well over an hour) and joins them. The run ends in a private draft release `sim-shorts-<run id>` (every run by hand makes one; delete it after the review) with the video, a sheet of 20 frames, the description, `<id>-render.json` and `<id>-heard.json`. A push to main that changes the scenes only renders six small frames per script.
@@ -40,9 +40,9 @@ The posting job never renders. It posts exactly the file that was looked at: ano
 The repository is public, so a video in scripts/facts_sim/ready/ can be downloaded by anyone before it is posted, and it stays in the git history. Commit only finished versions.
 
 ## How the first six look and sound (2026-12-24)
-All six were rendered again in runs 51522416296 (sim-001 to 003) and 51522437157 (sim-004 to 006) and are in ready/. Length 21.3 to 27.2 s, loudness -14.3 to -15.6 LUFS.
+All six were rendered again and are in ready/: sim-001 and 002 in run 51522416296, sim-005 and 006 in run 51522437157, sim-003 and 004 after the review in run 51538676501. Length 21.3 to 27.2 s, loudness -14.3 to -15.6 LUFS.
 
-Changed since the first review: every opening shows the absurd thing itself (the flying cow, the stairs with the whole Moon, everybody in the air, a full glass box, pizzas to the horizon); the question no longer covers the balloons; the assumption line is bigger; the sea reaches the horizon, is empty when the voice says so and keeps its crowd to the end; the counter of the box ends on 0.001 like the voice; the parasol is a striped dome; the Moon has a round outline.
+Changed since the first review: every opening shows the absurd thing itself (the flying cow, the stairs with the whole Moon, everybody in the air, a full glass box, pizzas to the horizon); the question no longer covers the balloons; the assumption line is bigger; the sea reaches the horizon, is dry both after 4.2 trillion years alone and after 529 years together, and keeps its crowd to the end; labels say what the air molecule and the red bar are; the counter of the box ends on 0.001 like the voice; the parasol is a striped dome; the Moon has a round outline.
 
 Listening check: faster-whisper small.en and medium.en wrote down all six files. **No person has listened.** Misheard words, one model each time while the other one had it right:
 
@@ -58,7 +58,7 @@ The dry run of 14 days puts sim-001 to 006 in slots 1, 6, 11, 16, 21 and 26 of 2
 Honest verdict on the frames: a clean, consistent toy look, simple cartoon 3D, not realistic 3D.
 
 ## The next six (sim-007 to 012), waiting
-How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written and rendered 2026-12-24 (run 51522867161, 19.3 to 25.3 s). They stand at `pass: 1`, so nothing can post them. The videos are only in the draft release `sim-shorts-51522867161`: keep it until the later check, then put the approved files in ready/ and set `max` as written below.
+How many mice weigh as much as an elephant, digging through Earth with a spoon, one noodle around Earth, a bedroom full of popcorn, a cloud on a scale, ants that carry you off in bed. Written 2026-12-24, sim-012 rendered in run 51522867161, sim-007 to 011 again after the review in run 51538679578. They stand at `pass: 1`, so nothing can post them. The videos are only in the draft releases `sim-shorts-51522867161` (use only its sim-012) and `sim-shorts-51538679578` (sim-007 to 011): keep both until the later check, then put the approved files in ready/ and set `max` as written below.
 
 Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" (small.en only), sim-008 "You'd pop out" as "You pop out" (both models; say "You would" if it is rendered again), sim-011 "tonnes. 3,400" as "tons, 3 ,400" (both, only the way it is written). sim-011 uses 0.3 g of water per cubic meter, the same number as facts script 156.
 
@@ -68,7 +68,7 @@ Both speech-to-text models heard them. Misheard: sim-007 "seesaw" as "seashore" 
 2. A finished video that was looked at, with a listening check, whose file and script are both unchanged since then.
 3. The rule below does not say STOP, and after the first six it says CONTINUE. sim_core.pick() checks this by itself.
 
-A simulated Short takes the place of a normal one, so the number of uploads stays the same. Dated scripts and follow-ups of a hit go first. On any fault, a broken switch file included, the slot gets its normal Short. Uploads carry `arms.format = "sim"`.
+A simulated Short takes the place of a normal one, so the number of uploads stays the same. Dated scripts and follow-ups of a hit go first. On any fault, a broken switch file included, the slot gets its normal Short. A fault in the next approved script holds the test back until it is mended (the log names it); no later simulated Short takes its place. The test suite fails while an approved script in the queue cannot be posted, so this is seen before the slot comes. A script without a second fact check is no fault and is passed over. Uploads carry `arms.format = "sim"`.
 
 `python tools/sim_schedule.py` runs the real rotation code for the next 14 days in a temporary copy, without rendering or uploading, and compares every simulated Short with the approved file. `--fault sim-002:changed` puts a fault in.
 
