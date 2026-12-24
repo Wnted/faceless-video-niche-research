@@ -7,8 +7,8 @@
  "hook_text": "HIS GUT KEPT A DIARY",
  "thumb_text": "SHOT FROM BEHIND",
  "thumb_subject": "quiz/bow_and_arrow",
- "alt_title": "He Ate a Big Meal at 10,500 Feet. Two Hours Later He Was Dead",
- "description": "A man was found in the ice of the Alps in 1991. Nobody saw how he died, but his gut had kept a diary: pollen, moss and food from the last 33 hours of his life. We follow him hour by hour, from the high forest down to the valley and back up the mountain, to his last big meal and the arrow that nobody noticed for ten years. Then a study from 2025 that changes the old story of his death.",
+ "alt_title": "He Ate One Last Big Meal. Two Hours Later He Was Dead",
+ "description": "A man was found in the ice of the Alps in 1991. Nobody saw how he died, but his gut had kept a diary: pollen, moss and food from the last 33 hours of his life. We follow him hour by hour, from the high forest down to the valley and back up the mountain, to his last big meal and the arrow that nobody noticed for ten years. Then a study from 2025 that may turn the order of his last hours around.",
  "tags": [
   "otzi",
   "iceman",
@@ -64,9 +64,9 @@
      "visual": "pickaxe",
      "visual2": "drilling ice",
      "clips": [
-      "pb:364730",
-      "pb:173689",
-      "pb:345020"
+      "pb:1409",
+      "pb:8419",
+      "card:026-bow"
      ]
     },
     {
@@ -74,8 +74,8 @@
      "visual": "old axe",
      "visual2": "museum artifact",
      "clips": [
-      "pb:192778",
-      "pb:53870",
+      "card:026-axe",
+      "card:026-axe@2",
       "pb:29389"
      ]
     },
@@ -133,7 +133,7 @@
      "visual2": "conveyor belt",
      "clips": [
       "pb:14239",
-      "pb:57695",
+      "pb:81025",
       "pb:149583"
      ]
     },
@@ -221,8 +221,8 @@
      "visual2": "autumn leaves",
      "clips": [
       "pb:162891",
-      "pb:23881",
-      "pb:242945"
+      "pb:44701",
+      "pb:23881"
      ]
     },
     {
@@ -344,8 +344,8 @@
      "visual2": "stone arrowhead",
      "clips": [
       "pb:40769",
-      "pb:28435",
-      "pb:43254"
+      "card:026-tips",
+      "card:026-tips@2"
      ],
      "hook_clips": [
       "pb:286314"
@@ -356,9 +356,9 @@
      "visual": "wooden sticks",
      "visual2": "carving wood knife",
      "clips": [
-      "pb:94444",
+      "pb:253423",
       "pb:73535",
-      "pb:253423"
+      "pb:54708"
      ]
     },
     {
@@ -382,6 +382,16 @@
      ]
     },
     {
+     "text": "What he still had was a kit to make fire. Tinder fungus, a stone that gives sparks, and bits of more than a dozen plants.",
+     "visual": "campfire sparks",
+     "visual2": "meadow plants",
+     "clips": [
+      "pb:219971",
+      "pb:29496",
+      "pb:30265"
+     ]
+    },
+    {
      "text": "So this is a man with a hurt hand, broken weapons, and new ones that he never got to finish.",
      "visual": "broken arrow",
      "visual2": "campfire night",
@@ -396,9 +406,9 @@
      "visual": "copper metal",
      "visual2": "tuscany hills",
      "clips": [
-      "pb:11001",
-      "pb:53833",
-      "pb:51722"
+      "card:026-axe",
+      "card:026-axe@2",
+      "pb:53833"
      ]
     }
    ]
@@ -527,7 +537,7 @@
      ]
     },
     {
-     "text": "Think about that for a moment. If somebody is right behind you, you do not sit down for a big meal. So up here, he may have felt safe. That is our guess, and not a proof.",
+     "text": "Think about that for a moment. If somebody is right behind you, you do not sit down for a big meal. So up here, he may have felt safe. That is our first guess. Keep it in mind, because it will not last.",
      "visual": "resting on mountain",
      "visual2": "looking over shoulder",
      "clips": [
@@ -569,9 +579,9 @@
      "visual": "flint arrowhead",
      "visual2": "rib cage skeleton",
      "clips": [
-      "pb:84709",
-      "pb:34662",
-      "pb:145904"
+      "card:026-tip",
+      "card:026-tip@2",
+      "pb:34662"
      ]
     },
     {
@@ -607,7 +617,7 @@
    ]
   },
   {
-   "heading": "The last hour",
+   "heading": "The case opens again",
    "lines": [
     {
      "text": "So the case looked closed. An artery was cut, and he bled to death in a short time. That is what most people have read about him.",
@@ -633,7 +643,7 @@
      ]
     },
     {
-     "text": "A man of his weight has about five quarts of blood. They think that he lost about one pint of it.",
+     "text": "A man of his weight has about five quarts of blood. Another team had measured the old bleeding in his shoulder, and it was less than a quarter of a pint. More may have run out. The doctors reckoned with a full pint.",
      "visual": "blood bag",
      "visual2": "blood donation",
      "clips": [
@@ -643,7 +653,7 @@
      ]
     },
     {
-     "text": "That is one tenth. It is about what you give when you donate blood, and then you get a cookie and walk home.",
+     "text": "Even that is only one tenth. It is about what you give when you donate blood, and then you get a cookie and walk home.",
      "visual": "blood donation",
      "visual2": "cookies",
      "clips": [
@@ -663,7 +673,37 @@
      ]
     },
     {
-     "text": "But he was at 10,500 feet, tired, hurt, and in the cold. Up there, even that much blood could be too much.",
+     "text": "But wait. He had eaten less than two hours before he died. If both are right, then the arrow came first. He was hit, he climbed on for hours, and then he sat down to eat.",
+     "visual": "clock ticking",
+     "visual2": "resting on mountain",
+     "clips": [
+      "card:026-h2",
+      "card:026-h2@2",
+      "pb:209489"
+     ]
+    },
+    {
+     "text": "The doctors do think that he may have been hit on the way up, and not at the place where he was found. They do not say how the big meal fits in. So maybe one of the two numbers is wrong.",
+     "visual": "steep mountain trail",
+     "visual2": "mountain ridge",
+     "clips": [
+      "pb:157724",
+      "pb:83927",
+      "pb:103065"
+     ]
+    },
+    {
+     "text": "But if they are right, our guess is gone. He did not feel safe up there. He was a wounded man who was still trying to get away.",
+     "visual": "lonely hiker snow",
+     "visual2": "mountain clouds",
+     "clips": [
+      "pb:120422",
+      "pb:102377",
+      "pb:22582"
+     ]
+    },
+    {
+     "text": "And he was at 10,500 feet, tired, hurt, and in the cold. Up there, even that much blood could be too much.",
      "visual": "blizzard mountain",
      "visual2": "cold breath snow",
      "clips": [
@@ -705,13 +745,13 @@
      "visual": "copper metal",
      "visual2": "axe blade",
      "clips": [
-      "pb:3999",
-      "pb:192743",
+      "card:026-axe",
+      "card:026-axe@2",
       "pb:68559"
      ]
     },
     {
-     "text": "So either this was no robbery, or the archer never came near enough to see what he had left behind.",
+     "text": "Maybe this was no robbery. Maybe the archer never came near enough to see it. Or, as those doctors think is possible, he was shot further down, got away, and died up here alone.",
      "visual": "archer silhouette",
      "visual2": "empty mountain snow",
      "clips": [
@@ -755,17 +795,17 @@
  ],
  "evidence": [
   {
-   "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/5, 1/6, 2/1, 2/2, 2/3, 2/4, 2/5, 2/7, 3/2, 3/3, 3/4, 4/1, 4/2, 4/3, 4/4, 4/5, 4/6, 5/1, 5/2, 5/6, 6/2, 7/1, 7/2, 7/5, 8/1, 8/2, 8/6, 9/1, 10/1, 10/2, 10/4",
+   "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/5, 1/6, 2/1, 2/2, 2/3, 2/4, 2/5, 2/7, 3/2, 3/3, 3/4, 4/1, 4/2, 4/3, 4/4, 4/5, 4/6, 5/1, 5/2, 5/5, 5/7, 6/2, 7/1, 7/2, 7/5, 8/1, 8/2, 8/6, 9/1, 9/6, 10/1, 10/2, 10/4",
    "url": "https://en.wikipedia.org/wiki/%C3%96tzi",
    "access": "opened"
   },
   {
-   "at": "hook, 2/1, 2/2, 2/3, 2/5, 2/6, 3/1, 3/5, 3/6, 3/7, 3/8, 5/1, 5/2, 5/3, 5/4, 5/5, 6/1, 6/2, 6/6, 10/4, 10/5",
+   "at": "hook, 2/1, 2/2, 2/3, 2/5, 2/6, 3/1, 3/5, 3/6, 3/7, 3/8, 5/1, 5/2, 5/3, 5/4, 5/6, 6/1, 6/2, 6/6, 10/4, 10/5",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6010222/",
    "access": "opened"
   },
   {
-   "at": "hook, 8/2, 8/3, 8/4, 8/5, 9/1",
+   "at": "hook, 8/2, 8/3, 8/4, 8/5, 9/1, 9/3",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12354122/",
    "access": "opened"
   },
@@ -805,7 +845,7 @@
    "access": "opened"
   },
   {
-   "at": "3/5, 3/6, 8/6, 9/2, 9/3, 9/4, 9/5, 9/6, 9/7",
+   "at": "3/5, 3/6, 8/6, 9/2, 9/3, 9/4, 9/5, 9/6, 9/7, 9/9, 9/10, 10/3",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12663357/",
    "access": "opened"
   },
@@ -847,18 +887,37 @@
    "calc": "500 / 4,880 = 0.10"
   },
   {
-   "at": "9/6",
+   "at": "9/9",
    "calc": "3,210 m x 3.281 = 10,532 ft"
   },
   {
    "at": "10/3",
    "calc": "conclusion from the axe found with the body (5/6)"
+  },
+  {
+   "at": "9/3",
+   "calc": "110 ml / 473 = 0.23 US pints"
+  },
+  {
+   "at": "9/6",
+   "calc": "several hours after the arrow (9/5) is longer than the less than two hours after the meal (7/2)"
+  },
+  {
+   "at": "9/8",
+   "calc": "our own conclusion from the two lines before"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
-  "pass": 1,
-  "note": "Written and checked by the writer; every page in evidence was opened. Open for the second check: 33 hours is a middle value (14 to 55 h, said in 2/6); the date of the hand cut differs between Wierer 2018 (24 to 48 h) and Weber 2025 (several days), said in 3/6; 9/3 rests on 61 kg x 80 ml; Villa 2025 cannot exclude blood lost to the outside, Weber 2025 thinks it unlikely; 7/6 and 10/3 are our own conclusions and the script says so for 7/6."
+  "pass": 2,
+  "by": "two checking sessions, not the writer (sprint/explained-next-four)",
+  "changed": [
+   "new or reworded after the check: 5/5, 7/6, 9/3, 9/4, 9/6, 9/7, 9/8, 9/9, 10/3",
+   "reserve title: was \"He Ate a Big Meal at 10,500 Feet. Two Hours Later He Was Dead\"",
+   "heading of chapter 9 changed",
+   "pictures replaced where the clip showed something else"
+  ],
+  "note": "Checked by two sessions that did not write it; they opened the pages again. The first draft told the big meal as a sign that he felt safe, and two chapters later that he lived for hours after the arrow. Both cannot be true. The script now marks the first reading as a guess and takes it back in chapter 9. The doctors of 2025 (Weber) do not mention the meal, and the script says so. 33 hours is a middle value (14 to 55 h, said in 2/6). The date of the hand cut differs between two studies, said in 3/6. 9/3: Villa 2025 measured about 110 ml in the shoulder and cannot exclude blood lost to the outside; Weber 2025 reckons with 500 ml of 4,880 ml. 7/6, 9/8 and 10/3 are readings, and the text says so. The lines named in changed were written after that check by the session that fixed the points, with the pages open."
  },
  "cards": {
   "026-blood": {
@@ -961,6 +1020,54 @@
     "sub": "the last meal"
    },
    "note": "BEST ESTIMATE"
+  },
+  "026-axe": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "copper_axe"
+    }
+   ],
+   "label": {
+    "text": "A COPPER AXE",
+    "sub": "the blade is almost pure copper"
+   }
+  },
+  "026-bow": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "broken_bow"
+    }
+   ],
+   "label": {
+    "text": "HIS BOW",
+    "sub": "broken by the people who dug him out"
+   }
+  },
+  "026-tips": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "arrowhead"
+    }
+   ],
+   "label": {
+    "text": "14 ARROWS",
+    "sub": "only two ever had a stone tip"
+   }
+  },
+  "026-tip": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "arrowhead"
+    }
+   ],
+   "label": {
+    "text": "ONE INCH",
+    "sub": "behind his left shoulder"
+   }
   }
  },
  "maps": {

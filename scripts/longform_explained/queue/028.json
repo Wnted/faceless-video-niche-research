@@ -116,6 +116,16 @@
      ]
     },
     {
+     "text": "Between two and three in the morning, all the continents may have moved together again, into one. And around five, the Moon is so far away that it can no longer cover the whole Sun. After that, there is never a total eclipse again.",
+     "visual": "drifting continents",
+     "visual2": "total solar eclipse",
+     "clips": [
+      "nasa:PIA18033",
+      "nasa:AFRC2017-0233-005",
+      "nasa:art002e010782"
+     ]
+    },
+    {
      "text": "Then it is our turn. The Sun gets a little brighter all the time, by about ten percent in a billion years.",
      "visual": "bright sun",
      "visual2": "sunrise desert",
@@ -126,7 +136,7 @@
      ]
     },
     {
-     "text": "Around five in the morning, the forests go. Around seven, the last animals and other complex life.",
+     "text": "Not long after that, the forests may go. Around seven, the last animals and other complex life. Some newer estimates give them more time.",
      "visual": "dead trees",
      "visual2": "dry cracked earth",
      "clips": [
@@ -146,7 +156,7 @@
      ]
     },
     {
-     "text": "Nothing has hit us. No planet has moved. It simply got too warm.",
+     "text": "And this was not an impact. No planet has moved out of its place. It simply got too warm.",
      "visual": "desert sun heat",
      "visual2": "earth from space",
      "clips": [
@@ -368,21 +378,11 @@
       "pb:204362",
       "pb:11186"
      ]
-    },
-    {
-     "text": "Around January the eleventh, Neptune does something pretty. Its big moon Triton comes too close, breaks apart, and may turn into a ring.",
-     "visual": "neptune planet",
-     "visual2": "planet rings",
-     "clips": [
-      "nasa:PIA01492",
-      "nasa:PIA00317",
-      "pb:134108"
-     ]
     }
    ]
   },
   {
-   "heading": "January 4",
+   "heading": "January 4 to January 11",
    "lines": [
     {
      "text": "While all of this is going on, our whole galaxy may have an accident. The big Andromeda galaxy could run into it.",
@@ -435,6 +435,16 @@
       "pb:141825",
       "pb:197973",
       "pb:9085"
+     ]
+    },
+    {
+     "text": "Around January the eleventh, Neptune does something pretty. Its big moon Triton comes too close, breaks apart, and may turn into a ring.",
+     "visual": "neptune planet",
+     "visual2": "planet rings",
+     "clips": [
+      "nasa:PIA01492",
+      "nasa:PIA00317",
+      "pb:134108"
      ]
     }
    ]
@@ -524,11 +534,12 @@
      ]
     },
     {
-     "text": "On our calendar, that is around the middle of January.",
+     "text": "On our calendar, that is around the middle of January. The Sun has been dead for eleven days by then.",
      "visual": "calendar pages",
      "visual2": "winter january",
      "clips": [
       "card:028-cal-jan14",
+      "card:028-cal-jan14@2",
       "pb:223364"
      ]
     },
@@ -558,7 +569,7 @@
      "visual2": "empty dark space",
      "clips": [
       "pb:107138",
-      "pb:231544",
+      "pb:326937",
       "pb:49252"
      ]
     },
@@ -621,11 +632,12 @@
      ]
     },
     {
-     "text": "On average, that happens in the second week of February.",
+     "text": "On average, that happens in the second week of February. In real time, it is about 100 billion years from now.",
      "visual": "calendar pages",
      "visual2": "winter fog",
      "clips": [
       "card:028-cal-feb",
+      "card:028-cal-feb@2",
       "pb:206132"
      ]
     }
@@ -718,7 +730,7 @@
      ]
     },
     {
-     "text": "The biggest planets were not the safest ones. In the long run, it helps to be small, and to stay close.",
+     "text": "The biggest planets were not the safest ones. If you get through the red Sun, the best place is close in, on a small circle.",
      "visual": "jupiter planet",
      "visual2": "mars planet",
      "clips": [
@@ -750,7 +762,7 @@
    "access": "opened"
   },
   {
-   "at": "hook, 2/1, 2/3, 2/4, 2/5, 2/6, 3/6, 4/1, 4/2, 4/4, 4/6, 4/7, 4/8, 5/1, 5/2, 5/5, 5/6, 6/1, 6/3, 6/4, 6/5, 10/8",
+   "at": "hook, 2/1, 2/4, 2/5, 2/6, 2/7, 3/6, 4/1, 4/2, 4/4, 4/6, 4/7, 4/8, 5/1, 5/2, 5/5, 6/1, 6/3, 6/4, 6/5, 6/6, 10/8",
    "url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
    "access": "opened"
   },
@@ -789,7 +801,7 @@
    "calc": "30 / 1.9 = 16 min; 50 / 1.9 = 26 min past midnight"
   },
   {
-   "at": "2/2, 3/1, 3/3, 3/4, 4/7, 4/8, 5/6, 6/3, 10/2, 10/3, 10/6",
+   "at": "2/2, 2/3, 2/5, 3/1, 3/3, 3/4, 4/7, 4/8, 6/3, 6/6, 10/2, 10/3, 10/6",
    "url": "https://en.wikipedia.org/wiki/Timeline_of_the_far_future",
    "access": "opened"
   },
@@ -798,11 +810,11 @@
    "calc": "100 / 114 x 60 = 53 min past midnight"
   },
   {
-   "at": "2/4",
+   "at": "2/5",
    "calc": "600 / 114 = 5.3 h; 800 / 114 = 7.0 h"
   },
   {
-   "at": "2/5",
+   "at": "2/6",
    "calc": "1,100 / 114 = 9.6 h = 9:38"
   },
   {
@@ -849,7 +861,7 @@
    "access": "opened"
   },
   {
-   "at": "5/6",
+   "at": "6/6",
    "calc": "28 / 2.74 = 10.2 days"
   },
   {
@@ -918,12 +930,26 @@
   {
    "at": "10/9",
    "calc": "our own conclusion from 9/4 and 10/4"
+  },
+  {
+   "at": "2/3",
+   "calc": "250 to 350 / 114 = 2.2 to 3.1 h; 600 / 114 = 5.3 h"
+  },
+  {
+   "at": "8/3",
+   "calc": "13.9 - 2.9 = 11 days"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
-  "pass": 1,
-  "note": "Written and checked by the writer; every page in evidence was opened (the 2020 paper in full, for the other arXiv papers the abstract, for the 2026 paper also the results). Open for the second check: do every calendar date again; times in Zink 2020 count from the end of the mass loss, about 7 to 8 billion years from now; Earth's fate is open and the script says so; 10/4 uses equation 3.36 of Adams and Laughlin for a star crossing the orbit, it does not cover slow tugs or damage done when the giants left; Phobos and ring ages are estimates."
+  "pass": 2,
+  "by": "two checking sessions, not the writer (sprint/explained-next-four)",
+  "changed": [
+   "new or reworded after the check: 2/3, 2/5, 2/7, 8/3, 9/5, 10/9",
+   "heading of chapter 6 changed",
+   "pictures replaced where the clip showed something else"
+  ],
+  "note": "Checked by two sessions that did not write it; they did the calendar dates again. The times in Zink 2020 count from the end of the mass loss, about 7 to 8 billion years from now. Earth's fate is open and the script says so. 10/4 uses equation 3.36 of Adams and Laughlin for a star that crosses the orbit; it does not cover slow tugs or damage done when the giants left, and 10/8 says that nobody has run it. Phobos, the rings, the forests and the supercontinent are estimates. For most arXiv papers only the abstract was read. The lines named in changed were written after that check by the session that fixed the points, with the pages open."
  },
  "cards": {
   "028-cal-scale": {

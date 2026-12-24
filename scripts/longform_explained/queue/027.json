@@ -22,7 +22,7 @@
   "science history"
  ],
  "insight": {
-  "chapter": 7,
+  "chapter": 8,
   "line": 7,
   "math": "thylacine 16,700 g / dunnart 15 g = 1,113; dodo 14,050 g / Nicobar pigeon 530 g = 26.5"
  },
@@ -41,12 +41,12 @@
       "pb:207485"
      ],
      "hook_clips": [
-      "pb:98829",
-      "pb:102632",
-      "pb:242247",
+      "card:027-tiger",
+      "card:027-bird",
       "pb:200245",
       "pb:349087",
-      "pb:27019"
+      "pb:27019",
+      "card:027-both"
      ]
     },
     {
@@ -55,8 +55,8 @@
      "visual2": "tiger stripes",
      "clips": [
       "pb:98821",
-      "pb:143892",
-      "pb:122124"
+      "card:027-dog",
+      "card:027-dog@2"
      ]
     },
     {
@@ -67,6 +67,16 @@
       "pb:28014",
       "pb:4050",
       "pb:5598"
+     ]
+    },
+    {
+     "text": "It could open its mouth as wide as 80 degrees. And in captivity, people saw it hop on its two back legs, a bit like a kangaroo.",
+     "visual": "tasmania forest",
+     "visual2": "kangaroo",
+     "clips": [
+      "card:027-mouth",
+      "card:027-mouth@2",
+      "pb:285702"
      ]
     },
     {
@@ -133,8 +143,8 @@
      "visual2": "tasmania forest",
      "clips": [
       "pb:92848",
-      "pb:100593",
-      "pb:382582"
+      "card:027-twice",
+      "card:027-twice@2"
      ]
     },
     {
@@ -210,13 +220,13 @@
      "visual": "weighing scale",
      "visual2": "vintage drawing",
      "clips": [
-      "pb:169027",
-      "pb:131993",
+      "card:027-heavy",
+      "card:027-heavy@2",
       "pb:49395"
      ]
     },
     {
-     "text": "But when scientists measured its brain, it was just as large for its body as the brain of a pigeon. And its sense of smell seems to have been good.",
+     "text": "But when scientists measured its brain, it was just as large for its body as the brain of a pigeon. And in 2026, another team found that it was especially good at seeing, smelling and feeling.",
      "visual": "brain scan",
      "visual2": "pigeon",
      "clips": [
@@ -230,9 +240,9 @@
      "visual": "bird on beach",
      "visual2": "tropical forest",
      "clips": [
-      "pb:198358",
-      "pb:356398",
-      "pb:191354"
+      "card:027-calm",
+      "card:027-calm@2",
+      "pb:356398"
      ]
     },
     {
@@ -242,7 +252,7 @@
      "clips": [
       "pb:115046",
       "pb:217018",
-      "pb:135726"
+      "card:027-giant"
      ]
     },
     {
@@ -252,7 +262,7 @@
      "clips": [
       "pb:344380",
       "pb:262911",
-      "pb:359535"
+      "pb:128756"
      ]
     },
     {
@@ -261,8 +271,8 @@
      "visual2": "colorful pigeon",
      "clips": [
       "pb:154197",
-      "pb:223594",
-      "pb:8623"
+      "card:027-nicobar",
+      "card:027-nicobar@2"
      ]
     }
    ]
@@ -271,7 +281,7 @@
    "heading": "Older than its own island",
    "lines": [
     {
-     "text": "Here is the part that fooled everybody. In 2016, another team used the DNA as a clock.",
+     "text": "Here is the part that is really strange. In 2016, another team used the DNA as a clock.",
      "visual": "clock mechanism",
      "visual2": "dna helix",
      "clips": [
@@ -294,7 +304,7 @@
      ]
     },
     {
-     "text": "The answer was strange. The dodo's family is at least 10 million years older than Mauritius itself.",
+     "text": "And the two did not fit together. The dodo's family is at least 10 million years older than Mauritius itself.",
      "visual": "volcanic island aerial",
      "visual2": "ocean waves empty",
      "clips": [
@@ -352,6 +362,16 @@
      ]
     },
     {
+     "text": "But the first Dutch sailors did not even like the taste. They called it the sickly bird. They said that the longer they cooked it, the tougher it got. They would rather eat pigeons.",
+     "visual": "cooking pot fire",
+     "visual2": "pigeons flock",
+     "clips": [
+      "pb:4527",
+      "pb:122295",
+      "pb:191354"
+     ]
+    },
+    {
      "text": "But in the 17th century, there were never more than 50 people on the whole island. And diggers have found hardly any dodo bones in their trash.",
      "visual": "archaeology digging",
      "visual2": "animal bones",
@@ -372,7 +392,7 @@
      ]
     },
     {
-     "text": "Its bones even show the rhythm of its year. The chicks probably hatched around August, and had to grow fast before the storms came.",
+     "text": "Its bones even show the rhythm of its year. The birds probably bred around August, and the chicks had to grow fast before the storms came.",
      "visual": "bird chick",
      "visual2": "tropical storm",
      "clips": [
@@ -380,25 +400,43 @@
       "pb:265499",
       "pb:28381"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "heading": "A price on its head",
+   "lines": [
     {
      "text": "The tiger is a different case. There, people paid for it. The government gave one pound for every dead adult, and it paid more than 2,200 times.",
      "visual": "old coins",
      "visual2": "hunter forest",
      "clips": [
-      "pb:91679",
       "pb:90559",
-      "pb:198901"
+      "pb:198890",
+      "pb:110619"
+     ],
+     "hook_clips": [
+      "pb:91679"
      ]
     },
     {
-     "text": "The farmers said that it killed their sheep. But scientists later tested its jaw and its skull, and they think that it was made for smaller animals.",
+     "text": "The farmers said that it killed their sheep. But scientists later tested its jaw and its skull on a computer, and they think that it went for smaller animals.",
      "visual": "sheep flock",
      "visual2": "animal skull",
      "clips": [
       "pb:79168",
       "pb:47621",
-      "pb:145853"
+      "card:027-prey"
+     ]
+    },
+    {
+     "text": "There is even a famous photo from 1921, of a tiger with a chicken in its mouth. It had been cropped, to hide that the animal was in captivity. And one researcher thinks that it was dead, and only posed for the camera.",
+     "visual": "old photograph",
+     "visual2": "old camera",
+     "clips": [
+      "pb:5598",
+      "pb:108941",
+      "pb:1307"
      ]
     },
     {
@@ -407,7 +445,7 @@
      "visual2": "australian outback",
      "clips": [
       "pb:45023",
-      "pb:110619",
+      "pb:274069",
       "pb:110245"
      ]
     },
@@ -417,16 +455,26 @@
      "visual2": "lonely animal silhouette",
      "clips": [
       "pb:32268",
-      "pb:38108",
+      "pb:124412",
       "pb:32479"
      ]
     },
     {
-     "text": "The last one that we know of died in the zoo of Hobart, on the seventh of September 1936. A few may have lived on in the forest for decades after that. But nobody ever proved it, and in 1986 it was declared extinct.",
+     "text": "In July 1936, the tiger was finally protected by law. It was a bit late. The last one that we know of had 59 days left to live.",
+     "visual": "law book gavel",
+     "visual2": "calendar july",
+     "clips": [
+      "pb:162047",
+      "pb:81038",
+      "pb:111101"
+     ]
+    },
+    {
+     "text": "It died in the zoo of Hobart, on the seventh of September 1936. A few may have lived on in the forest for decades after that. But nobody ever proved it, and in 1986 it was declared extinct.",
      "visual": "empty zoo cage",
      "visual2": "dark forest",
      "clips": [
-      "pb:111101",
+      "pb:38108",
       "pb:203449",
       "pb:40034"
      ]
@@ -490,7 +538,7 @@
      ]
     },
     {
-     "text": "They even found small traces of viruses that this animal had carried around.",
+     "text": "They also found traces of viruses. But most of those probably came from fungi, and from the hands of people. So that part is still open.",
      "visual": "virus microscope",
      "visual2": "museum storage",
      "clips": [
@@ -552,9 +600,9 @@
      "visual": "nicobar pigeon",
      "visual2": "small marsupial mouse",
      "clips": [
-      "pb:219527",
-      "pb:65809",
-      "pb:81445"
+      "card:027-relatives",
+      "card:027-relatives@2",
+      "card:027-relatives@3"
      ]
     },
     {
@@ -562,9 +610,9 @@
      "visual": "family tree",
      "visual2": "dunnart",
      "clips": [
-      "pb:139660",
-      "pb:121870",
-      "pb:376190"
+      "card:027-split",
+      "card:027-split@2",
+      "pb:121870"
      ]
     },
     {
@@ -583,7 +631,7 @@
      "clips": [
       "card:027-dodo",
       "card:027-dodo@2",
-      "pb:65812"
+      "card:027-weigh"
      ]
     },
     {
@@ -640,8 +688,8 @@
      "visual2": "forest path australia",
      "clips": [
       "pb:216230",
-      "pb:145320",
-      "pb:394852"
+      "pb:394852",
+      "pb:83880"
      ]
     },
     {
@@ -649,8 +697,8 @@
      "visual": "forest morning fog",
      "visual2": "empty forest",
      "clips": [
-      "pb:83880",
-      "pb:174677",
+      "card:027-copy",
+      "card:027-copy@2",
       "pb:117135"
      ]
     },
@@ -661,7 +709,7 @@
      "clips": [
       "pb:124864",
       "pb:109814",
-      "pb:70854"
+      "card:027-dog"
      ]
     },
     {
@@ -705,17 +753,17 @@
  ],
  "evidence": [
   {
-   "at": "hook, 1/1, 1/2, 1/3, 1/7, 2/2, 2/3, 5/5, 5/6, 5/7, 5/9, 7/5, 7/7",
+   "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/8, 2/2, 2/3, 6/1, 6/2, 6/3, 6/4, 6/6, 6/7, 8/5, 8/7",
    "url": "https://en.wikipedia.org/wiki/Thylacine",
    "access": "opened"
   },
   {
-   "at": "hook, 3/1, 3/2, 3/3, 3/4, 3/5, 3/6, 3/7, 4/5, 4/6, 5/1, 5/2, 5/3, 6/1, 6/2, 7/7",
+   "at": "hook, 3/1, 3/2, 3/3, 3/4, 3/5, 3/6, 3/7, 4/5, 4/6, 5/1, 5/2, 5/3, 5/4, 7/1, 7/2, 8/7",
    "url": "https://en.wikipedia.org/wiki/Dodo",
    "access": "opened"
   },
   {
-   "at": "hook, 1/4, 1/5, 1/6, 2/1, 2/2, 2/4, 2/5, 2/6, 5/8, 8/5, 8/7",
+   "at": "hook, 1/5, 1/6, 1/7, 2/1, 2/2, 2/4, 2/5, 2/6, 6/5, 9/5, 9/7",
    "url": "https://pubmed.ncbi.nlm.nih.gov/29230027/",
    "access": "opened"
   },
@@ -725,17 +773,17 @@
    "access": "opened"
   },
   {
-   "at": "1/4, 5/8, 5/9",
+   "at": "1/5, 6/5, 6/7",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9007325/",
    "access": "opened"
   },
   {
-   "at": "1/5, 6/3, 6/4, 6/5, 6/6, 6/7",
+   "at": "1/6, 7/3, 7/4, 7/5, 7/6, 7/7",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10552650/",
    "access": "opened"
   },
   {
-   "at": "1/6",
+   "at": "1/7",
    "calc": "humans and dogs are both placental mammals; the split with marsupials (160 million years) is older than any split among them"
   },
   {
@@ -743,7 +791,7 @@
    "calc": "1662 - 1598 = 64"
   },
   {
-   "at": "3/8, 7/7",
+   "at": "3/8, 8/7",
    "url": "https://en.wikipedia.org/wiki/Nicobar_pigeon",
    "access": "opened"
   },
@@ -752,73 +800,79 @@
    "calc": "530 g / 454 = 1.2 pounds"
   },
   {
-   "at": "5/4",
+   "at": "5/5",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5570941/",
    "access": "opened"
   },
   {
-   "at": "5/6",
+   "at": "6/2",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2288692/",
    "access": "opened"
   },
   {
-   "at": "5/9",
+   "at": "6/7",
    "url": "https://pubmed.ncbi.nlm.nih.gov/36934937/",
    "access": "opened"
   },
   {
-   "at": "6/7",
+   "at": "7/7",
    "calc": "2023 - 1891 = 132"
   },
   {
-   "at": "7/1, 7/2, 7/3, 7/4, 8/4",
+   "at": "8/1, 8/2, 8/3, 8/4, 9/4",
    "url": "https://en.wikipedia.org/wiki/Colossal_Biosciences",
    "access": "opened"
   },
   {
-   "at": "7/3, 7/8, 7/9, 8/7",
+   "at": "8/3, 8/8, 8/9, 9/7",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9044923/",
    "access": "opened"
   },
   {
-   "at": "7/4, 7/7, 8/4",
+   "at": "8/4, 8/7, 9/4",
    "url": "https://en.wikipedia.org/wiki/Fat-tailed_dunnart",
    "access": "opened"
   },
   {
-   "at": "7/5",
+   "at": "8/5",
    "calc": "the page gives 42 to 36 million years for the split from the Tasmanian devil's family, and the dunnart belongs to that family"
   },
   {
-   "at": "7/6",
+   "at": "8/6",
    "calc": "our own comparison, next line"
   },
   {
-   "at": "7/7",
+   "at": "8/7",
    "calc": "(10.6 + 17.5) / 2 = 14.05 kg; 14,050 g / 530 g = 26.5; 16,700 g / 15 g = 1,113"
   },
   {
-   "at": "8/1, 8/2",
+   "at": "9/1, 9/2",
    "url": "https://en.wikipedia.org/wiki/Pyrenean_ibex",
    "access": "opened"
   },
   {
-   "at": "8/3",
+   "at": "9/3",
    "calc": "a thought experiment"
   },
   {
-   "at": "8/4",
+   "at": "9/4",
    "calc": "conclusion from how the animal would be made (7/3, 7/4)"
   },
   {
-   "at": "8/6",
+   "at": "9/6",
    "calc": "our own conclusion"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
-  "pass": 1,
-  "note": "Written and checked by the writer; every page in evidence was opened (PubMed entries: the abstract). Open for the second check: do the weight comparison again (mean of the ranges on the pages); 1/6 is a conclusion from the tree of mammals; 7/1 is a claim of the company and the script says so; 4/5 older sunken islands is an idea and the script says so; 5/6 the skull study is one computer model, and the wording 'they think' covers it."
+  "pass": 2,
+  "by": "two checking sessions, not the writer (sprint/explained-next-four)",
+  "changed": [
+   "new or reworded after the check: 1/4, 3/4, 4/1, 4/3, 5/2, 5/5, 6/2, 6/3, 6/6, 6/7, 7/6",
+   "chapter 5 cut in two",
+   "pictures replaced where the clip showed something else"
+  ],
+  "note": "Checked by two sessions that did not write it; they opened the pages again (PubMed entries: only the abstract). Pictures: there is no stock clip of a thylacine, a dodo, a Nicobar pigeon or a dunnart, so our own drawings stand there, and no other animal stands in for them. 1/7 is a conclusion from the tree of mammals; the claim of the company in the later chapters is told as its claim; that the dodo is older than its island is explained with sunken islands only as an idea; the jaw and skull study is a computer model, 'they think' covers it. 6/3: the photo itself is not shown, only told. The lines named in changed were written after that check by the session that fixed the points, with the pages open."
  },
  "cards": {
   "027-dodo": {
@@ -865,6 +919,206 @@
     "num": 5,
     "unit": "%",
     "sub": "of the book stays blank"
+   }
+  },
+  "027-tiger": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "THYLACINE",
+    "sub": "the Tasmanian tiger"
+   }
+  },
+  "027-dog": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "NOT A DOG",
+    "sub": "but it looks like one"
+   }
+  },
+  "027-bird": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "dodo"
+    }
+   ],
+   "label": {
+    "text": "THE DODO",
+    "sub": "it became a word for stupid"
+   }
+  },
+  "027-both": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine",
+     "name": "Thylacine"
+    },
+    {
+     "file": "dodo",
+     "name": "Dodo"
+    }
+   ],
+   "label": {
+    "text": "WRONG ABOUT BOTH",
+    "sub": "says their DNA"
+   }
+  },
+  "027-mouth": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "80 DEGREES",
+    "sub": "that is how wide its mouth opened"
+   }
+  },
+  "027-twice": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "SAME SHAPE",
+    "sub": "but not from the same family"
+   }
+  },
+  "027-heavy": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "dodo"
+    }
+   ],
+   "label": {
+    "text": "23 TO 39 LB",
+    "sub": "and it could not fly"
+   }
+  },
+  "027-calm": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "dodo"
+    }
+   ],
+   "label": {
+    "text": "NOT STUPID",
+    "sub": "it had nothing to be afraid of"
+   }
+  },
+  "027-giant": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "dodo"
+    }
+   ],
+   "label": {
+    "text": "A GIANT PIGEON",
+    "sub": "that is what the DNA says"
+   }
+  },
+  "027-nicobar": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "nicobar_pigeon"
+    }
+   ],
+   "label": {
+    "text": "NICOBAR PIGEON",
+    "sub": "the closest living cousin"
+   }
+  },
+  "027-prey": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "SMALLER PREY",
+    "sub": "says the model of its skull"
+   }
+  },
+  "027-relatives": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "nicobar_pigeon",
+     "name": "Nicobar pigeon"
+    },
+    {
+     "file": "dunnart",
+     "name": "Dunnart"
+    }
+   ],
+   "label": {
+    "text": "LIVING COUSINS",
+    "sub": "one for each of them"
+   }
+  },
+  "027-split": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine",
+     "name": "Thylacine"
+    },
+    {
+     "file": "dunnart",
+     "name": "Dunnart"
+    }
+   ],
+   "label": {
+    "text": "40 MILLION YEARS",
+    "sub": "since their families split"
+   }
+  },
+  "027-weigh": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine",
+     "name": "Thylacine"
+    },
+    {
+     "file": "dunnart",
+     "name": "Dunnart"
+    }
+   ],
+   "label": {
+    "text": "1,100 TIMES",
+    "sub": "as heavy as a dunnart"
+   }
+  },
+  "027-copy": {
+   "card": "picture",
+   "items": [
+    {
+     "file": "thylacine"
+    }
+   ],
+   "label": {
+    "text": "STILL A DUNNART",
+    "sub": "one that looks like a tiger"
    }
   }
  },

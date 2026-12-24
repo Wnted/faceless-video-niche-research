@@ -41,12 +41,22 @@
       "card:029-left@2"
      ],
      "hook_clips": [
-      "pb:85285",
+      "pb:136713",
       "pb:120177",
       "pb:177800",
       "pb:262187",
       "pb:192281",
       "pb:229521"
+     ]
+    },
+    {
+     "text": "The one for 15.9 million is from 1721. It was sold in 2011, and the money went to people in Japan, after the great earthquake and the tsunami.",
+     "visual": "violin close up",
+     "visual2": "japan coast",
+     "clips": [
+      "pb:314563",
+      "pb:162047",
+      "pb:181114"
      ]
     },
     {
@@ -67,6 +77,16 @@
       "pb:53308",
       "pb:113407",
       "pb:125639"
+     ]
+    },
+    {
+     "text": "Some of the real ones get stolen. But then the thief has a problem. The dealers know these violins, and they will usually call the police.",
+     "visual": "violin case",
+     "visual2": "police lights",
+     "clips": [
+      "pb:192281",
+      "pb:200525",
+      "pb:20454"
      ]
     },
     {
@@ -205,8 +225,8 @@
      "visual": "violin f hole",
      "visual2": "violin close up",
      "clips": [
-      "pb:85285",
       "pb:8645",
+      "pb:136713",
       "pb:77214"
      ],
      "hook_clips": [
@@ -270,7 +290,7 @@
      "clips": [
       "pb:145599",
       "pb:125458",
-      "pb:19600"
+      "pb:54708"
      ]
     }
    ]
@@ -380,12 +400,12 @@
      ]
     },
     {
-     "text": "But inside the wood, there were things that no tree puts there. Borax. Table salt. Potash. Copper, iron and zinc.",
+     "text": "But inside the wood, the tests found traces of things that no tree puts there. They point to borax, table salt and potash. And there was copper, iron and zinc.",
      "visual": "salt crystals",
      "visual2": "chemical powder",
      "clips": [
       "pb:79896",
-      "pb:7320",
+      "pb:128114",
       "pb:89785"
      ]
     },
@@ -396,7 +416,7 @@
      "clips": [
       "pb:114260",
       "pb:6385",
-      "pb:94444"
+      "pb:54708"
      ]
     },
     {
@@ -458,7 +478,7 @@
      ]
     },
     {
-     "text": "And that may be why the fronts of his violins could be so thin. Many are between 2 and 2.8 millimeters. A modern maker stays at about three, because he is afraid of cracks.",
+     "text": "And that may be why the fronts of his violins could be so thin. Many are between 2 and 2.8 millimeters. Some of that may come from later repairs. But a modern maker stays at about three, because he is afraid of cracks.",
      "visual": "thin wood plate",
      "visual2": "cracked wood",
      "clips": [
@@ -564,7 +584,7 @@
      ]
     },
     {
-     "text": "In 1977, the BBC put a player behind a screen, with four violins. One was a Stradivari, and one was only a year old. Two world-famous violinists and a dealer had to guess.",
+     "text": "In 1977, a player sat behind a screen for the BBC, with four violins. One was a Stradivari, and one was only a year old. Two world-famous violinists and a dealer had to guess. The two violinists had even been allowed to try all four of them first.",
      "visual": "old radio",
      "visual2": "stage curtain",
      "clips": [
@@ -579,12 +599,12 @@
      "visual2": "violinist",
      "clips": [
       "pb:284347",
-      "pb:8645",
+      "pb:36867",
       "pb:177800"
      ]
     },
     {
-     "text": "In 2009, there was a violin made of new wood that had been treated with a fungus. It got 90 votes out of 180. The Stradivari came second, with 39.",
+     "text": "In 2009, there was a violin made of new wood that had been treated with a fungus. It got 90 votes out of 180. The Stradivari came second, with 39. And 113 of the listeners thought that the winner was the Stradivari.",
      "visual": "mushroom wood",
      "visual2": "audience voting",
      "clips": [
@@ -599,7 +619,7 @@
      "visual2": "violin",
      "clips": [
       "pb:29942",
-      "pb:225546",
+      "pb:136713",
       "pb:85290"
      ]
     },
@@ -672,7 +692,7 @@
      ]
     },
     {
-     "text": "He had normal wood, and he did something to it. Something with salt and borax that everybody after him forgot.",
+     "text": "He had normal wood. But it looks as if somebody in his workshop had treated it, with things like salt and borax. And everybody after him forgot about it.",
      "visual": "salt crystals",
      "visual2": "old workshop",
      "clips": [
@@ -686,7 +706,7 @@
      "visual": "carving wood",
      "visual2": "hourglass",
      "clips": [
-      "pb:80762",
+      "pb:54708",
       "pb:111846",
       "pb:41146"
      ]
@@ -729,12 +749,12 @@
  ],
  "evidence": [
   {
-   "at": "hook, 1/1, 1/3, 2/1, 2/2, 3/1, 3/2, 3/3, 3/4, 7/1, 9/2, 9/3, 9/4, 10/1, 10/5",
+   "at": "hook, 1/1, 1/2, 1/4, 1/5, 2/1, 2/2, 3/1, 3/2, 3/3, 3/4, 7/1, 9/2, 9/3, 9/4, 10/1, 10/5",
    "url": "https://en.wikipedia.org/wiki/Stradivarius",
    "access": "opened"
   },
   {
-   "at": "hook, 1/2, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 8/4, 10/1, 10/2, 10/4",
+   "at": "hook, 1/3, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 8/4, 10/1, 10/2, 10/4",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8457145/",
    "access": "opened"
   },
@@ -743,12 +763,12 @@
    "calc": "2011 sale of a violin from 1721: 2026 - 1721 = 305 years"
   },
   {
-   "at": "1/2, 6/4, 6/5, 7/5, 8/1, 8/2, 8/3, 10/2, 10/3",
+   "at": "1/3, 6/4, 6/5, 7/5, 8/1, 8/2, 8/3, 10/2, 10/3",
    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5224390/",
    "access": "opened"
   },
   {
-   "at": "1/4, 5/1, 9/1",
+   "at": "1/6, 5/1, 9/1",
    "calc": "structure"
   },
   {
@@ -822,8 +842,13 @@
  ],
  "fact_check": {
   "date": "2026-12-24",
-  "pass": 1,
-  "note": "Written and checked by the writer; every page in evidence was opened. For five papers only the abstract could be read (2012, 2014, 2015, 2017 and 2022), and the maple paper too: the script uses only what stands there. Open for the second check: 5/2 the quote is from Geminiani as given in the 2018 paper; 7/4 the thin plates may partly come from later scraping, which the paper says; 2/4 compares medians."
+  "pass": 2,
+  "by": "two checking sessions, not the writer (sprint/explained-next-four)",
+  "changed": [
+   "new or reworded after the check: 1/2, 1/5, 6/4, 7/4, 9/2, 9/4, 10/2",
+   "pictures replaced where the clip showed something else"
+  ],
+  "note": "Checked by two sessions that did not write it; they opened the pages again. For six papers only the abstract could be read (2012, 2014, 2015, 2017, 2022 and the maple paper); the script uses only what stands there. The minerals are worked out from the elements that were measured, so 6/4 says 'point to'. That the wood was treated in the workshop is the reading of the authors, so 10/2 says 'it looks as if'. The thin plates may partly come from later repairs, said in 7/4. 2/4 compares medians. The lines named in changed were written after that check by the session that fixed the points, with the pages open."
  },
  "cards": {
   "029-left": {
