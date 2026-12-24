@@ -28,8 +28,7 @@
   "Canberra Deep Space antenna": [
    "nasa:PIA23796",
    "nasa:PIA23795",
-   "nasa:PIA23797",
-   "nasa:PIA10953"
+   "nasa:PIA23797"
   ],
   "Canopus star seen from orbit": [
    "nasa:iss006e28068"
@@ -130,7 +129,7 @@
    "nasa:PIA17792",
    "nasa:PIA21114"
   ],
-  "Goldstone dish at sunrise": [
+  "Goldstone dish at sunset": [
    "nasa:PIA26150",
    "nasa:PIA26717"
   ],
@@ -151,8 +150,7 @@
    "nasa:PIA17048"
   ],
   "Humpback whale in the ocean": [
-   "pb:244188",
-   "pb:151490"
+   "pb:244188"
   ],
   "Hyperion moon of Saturn": [
    "nasa:PIA07740",
@@ -189,8 +187,7 @@
    "nasa:PIA01112"
   ],
   "JPL mission control": [
-   "nasa:PIA21120",
-   "nasa:PIA26275"
+   "nasa:PIA21120"
   ],
   "Jet Propulsion Laboratory Pasadena": [
    "nasa:PIA21118",
@@ -653,13 +650,90 @@
   ]
  },
  "lines": {
+  "In a place with no air": [
+   "nasa:PIA21839",
+   "nasa:PIA17049"
+  ],
+  "In front of it is a": [
+   "nasa:PIA17462",
+   "nasa:PIA26353"
+  ],
+  "Somewhere close beside it, too faint": [
+   "nasa:PIA17792",
+   "nasa:PIA17790"
+  ],
+  "Call it the signal. It has": [
+   "nasa:PIA23796",
+   "nasa:PIA23795"
+  ],
+  "It slips off the edge of": [
+   "nasa:PIA21736",
+   "nasa:PIA14111"
+  ],
+  "It will get there in a": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "The machine that sent it is": [
+   "nasa:PIA17036",
+   "nasa:PIA04495"
+  ],
+  "On the eighteenth of November, twenty": [
+   "nasa:PIA17460",
+   "nasa:PIA17462"
+  ],
+  "Light itself needs a day to": [
+   "nasa:PIA17793",
+   "nasa:PIA26717"
+  ],
+  "The spacecraft took forty-nine years to": [
+   "nasa:PIA23797",
+   "nasa:PIA23796"
+  ],
+  "By the time it has been": [
+   "nasa:PIA21734",
+   "nasa:PIA21726",
+   "nasa:PIA21736"
+  ],
+  "We will look in on it": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "It has a student in it,": [
+   "nasa:PIA22915",
+   "nasa:PIA17049"
+  ],
+  "It has a few astonishing afternoons,": [
+   "nasa:PIA26353",
+   "nasa:PIA17460"
+  ],
+  "You may well lose count of": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
+  "If you sleep through some of": [
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "The rocket that set each of": [
+   "nasa:PIA14111",
+   "nasa:PIA21734"
+  ],
+  "The first hour has already begun.": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "Ahead there is no landmark of": [
+   "nasa:PIA17036",
+   "nasa:PIA04495"
+  ],
   "In the summer of nineteen sixty-five,": [
    "nasa:NHQ201709050008",
-   "nasa:PIA21118"
+   "nasa:PIA00545"
   ],
   "His task sounded dull. He was": [
-   "nasa:PIA00545",
-   "nasa:PIA01341"
+   "nasa:PIA01341",
+   "nasa:PIA03153"
   ],
   "A spacecraft sent straight to Neptune,": [
    "nasa:PIA00046",
@@ -670,8 +744,8 @@
    "nasa:PIA00358"
   ],
   "When a spacecraft falls toward a": [
-   "nasa:PIA00358",
-   "nasa:PIA00235"
+   "nasa:PIA00235",
+   "nasa:PIA00454"
   ],
   "But a planet does not stand": [
    "nasa:7994970",
@@ -690,13 +764,12 @@
    "nasa:PIA01341"
   ],
   "And late in that summer he": [
-   "nasa:PIA03153",
-   "nasa:PIA00545"
+   "nasa:PIA00545",
+   "nasa:PIA03153"
   ],
   "A single spacecraft could swing past": [
-   "nasa:PIA00358",
    "nasa:PIA01364",
-   "nasa:PIA18182"
+   "nasa:PIA00358"
   ],
   "The journey to Neptune would shrink": [
    "nasa:PIA01492",
@@ -719,17 +792,15 @@
    "nasa:GRC-1964-C-70182"
   ],
   "The price was near one billion": [
-   "nasa:PIA21118",
-   "nasa:PIA21120"
+   "nasa:PIA21118"
   ],
   "The laboratory suggested something smaller. It": [
    "nasa:PIA04594",
-   "nasa:PIA21122",
-   "nasa:PIA01364"
+   "nasa:PIA21122"
   ],
   "That could be afforded. The new": [
-   "nasa:PIA21122",
-   "nasa:PIA00400"
+   "nasa:PIA00400",
+   "nasa:PIA09235"
   ],
   "The curve was still there, waiting": [
    "nasa:PIA00030",
@@ -745,8 +816,7 @@
   ],
   "The other would reach Saturn in": [
    "nasa:PIA00400",
-   "nasa:PIA18182",
-   "nasa:PIA02210"
+   "nasa:PIA18182"
   ],
   "Nobody promised anything. The door was": [
    "nasa:PIA21476",
@@ -756,8 +826,8 @@
    "nasa:PIA17036"
   ],
   "Picture a clean, bright room, with": [
-   "nasa:PIA21476",
-   "nasa:PIA21735"
+   "nasa:PIA21735",
+   "nasa:PIA21733"
   ],
   "In the middle of the floor": [
    "nasa:PIA21480",
@@ -765,7 +835,7 @@
   ],
   "It is a little over twelve": [
    "nasa:PIA21479",
-   "nasa:PIA21480"
+   "nasa:PIA21477"
   ],
   "Its whole purpose is to face": [
    "nasa:PIA14111",
@@ -777,31 +847,31 @@
   ],
   "From the body, long thin arms": [
    "nasa:PIA21738",
-   "nasa:PIA14111"
+   "nasa:PIA21730"
   ],
   "It carries instruments that feel for": [
-   "nasa:PIA21738",
-   "nasa:PIA21736"
+   "nasa:PIA21736",
+   "nasa:PIA21726"
   ],
   "A second arm holds the cameras": [
    "nasa:PIA21733",
    "nasa:PIA21734"
   ],
   "The body of the craft stays": [
-   "nasa:PIA21734",
-   "nasa:PIA21733"
+   "nasa:PIA21733",
+   "nasa:PIA21476"
   ],
   "One sees wide, and the other": [
-   "nasa:PIA21733",
-   "nasa:PIA21730"
+   "nasa:PIA21730",
+   "nasa:PIA21480"
   ],
   "The cameras take their pictures in": [
-   "nasa:PIA21733",
-   "nasa:PIA14111"
+   "nasa:PIA14111",
+   "nasa:PIA21479"
   ],
   "Each picture is a square, eight": [
-   "nasa:PIA14111",
-   "nasa:PIA21733"
+   "nasa:PIA21733",
+   "nasa:PIA21477"
   ],
   "Another arm holds the power supply.": [
    "nasa:PIA25782",
@@ -809,31 +879,31 @@
   ],
   "So each spacecraft carries three metal": [
    "nasa:PIA25782",
-   "nasa:PIA21477"
+   "nasa:PIA21731"
   ],
   "The heat is turned into electricity": [
    "nasa:PIA21477",
-   "nasa:PIA25782"
+   "nasa:PIA21735"
   ],
   "That is less than many a": [
-   "nasa:PIA21726",
-   "nasa:PIA21476"
+   "nasa:PIA21738",
+   "nasa:PIA21736"
   ],
   "And the cup was slowly draining": [
+   "nasa:PIA21726",
+   "nasa:PIA21734"
+  ],
+  "Together the six of them held": [
+   "nasa:PIA21476",
+   "nasa:PIA21730"
+  ],
+  "In that space lived everything the": [
    "nasa:PIA21480",
    "nasa:PIA21479"
   ],
-  "Together the six of them held": [
-   "nasa:PIA21735",
-   "nasa:PIA21731"
-  ],
-  "In that space lived everything the": [
-   "nasa:PIA21736",
-   "nasa:PIA21738"
-  ],
   "It knew how to aim, how": [
-   "nasa:PIA21734",
-   "nasa:PIA21730"
+   "nasa:PIA21733",
+   "nasa:PIA21731"
   ],
   "Around Jupiter there are belts of": [
    "nasa:PIA00358",
@@ -844,188 +914,184 @@
    "nasa:PIA00235"
   ],
   "So the engineers went back to": [
-   "nasa:PIA21733",
    "nasa:PIA21477"
   ],
   "Some of those shields were made": [
-   "nasa:PIA21726",
-   "nasa:PIA21476"
-  ],
-  "Think of that for a moment.": [
-   "nasa:PIA21480",
-   "nasa:PIA21479"
-  ],
-  "When it was finished, each spacecraft": [
    "nasa:PIA21735",
-   "nasa:PIA21731"
-  ],
-  "The two were as alike as": [
-   "nasa:PIA21736",
    "nasa:PIA21738"
   ],
-  "They were all elbows and struts.": [
+  "Think of that for a moment.": [
+   "nasa:PIA21736",
+   "nasa:PIA21726"
+  ],
+  "When it was finished, each spacecraft": [
    "nasa:PIA21734",
-   "nasa:PIA21730"
+   "nasa:PIA21476"
+  ],
+  "The two were as alike as": [
+   "nasa:PIA21730",
+   "nasa:PIA21480"
+  ],
+  "They were all elbows and struts.": [
+   "nasa:PIA21479",
+   "nasa:PIA21733"
   ],
   "One more thing was fixed to": [
-   "nasa:PIA21740"
+   "nasa:PIA21740",
+   "nasa:PIA21731"
   ],
   "The passenger was a phonograph record.": [
    "nasa:PIA21741",
-   "nasa:PIA14113"
+   "nasa:PIA17035"
   ],
   "It came with a cover, and": [
-   "nasa:PIA17035",
-   "nasa:PIA21740"
+   "nasa:PIA21740",
+   "nasa:PIA18033"
   ],
   "The Voyagers would leave the solar": [
    "nasa:PIA17036",
    "nasa:PIA14113"
   ],
   "A small committee was gathered, with": [
-   "nasa:PIA18033",
-   "nasa:PIA21741"
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
   ],
   "It is an odd question to": [
-   "pb:244188",
-   "nasa:s05-14-514"
+   "nasa:s05-14-514",
+   "pb:244188"
   ],
   "It has birds. It has the": [
-   "pb:151490",
-   "pb:244188",
-   "nasa:PIA14113"
+   "nasa:PIA14113",
+   "nasa:as17-148-22727"
   ],
   "There are fifty-five languages in all.": [
-   "nasa:GSFC_20171208_Archive_e000678",
-   "nasa:as17-148-22727"
+   "nasa:iss044e022791",
+   "nasa:iss067e302248"
   ],
   "Someone who spoke in Akkadian said,": [
-   "nasa:iss044e022791",
-   "nasa:iss067e302248"
+   "nasa:iss073e0982783",
+   "nasa:iss062e081621"
   ],
   "In English there is the voice": [
-   "nasa:iss073e0982783",
-   "nasa:iss062e081621"
+   "nasa:PIA17035",
+   "nasa:PIA21740"
   ],
   "There were also printed messages, from": [
-   "nasa:PIA21740",
-   "nasa:PIA17035"
+   "nasa:PIA18033"
   ],
   "The President's begins by calling the": [
-   "nasa:PIA14113",
-   "nasa:PIA21741"
+   "nasa:PIA21741",
+   "nasa:GSFC_20171208_Archive_e000678"
   ],
   "Somebody sits down in front of": [
-   "nasa:PIA18033",
-   "nasa:s05-14-514"
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
   ],
   "Then they gather their coat and": [
-   "nasa:GSFC_20171208_Archive_e000678",
-   "nasa:as17-148-22727"
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
   ],
   "There is a court gamelan from": [
-   "nasa:iss044e022791",
-   "nasa:iss067e302248"
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
   ],
   "Chuck Berry plays Johnny B. Goode,": [
-   "nasa:iss073e0982783",
-   "nasa:iss062e081621"
+   "nasa:iss062e081621",
+   "nasa:PIA17035"
   ],
   "And there is a blues by": [
    "nasa:PIA21740",
-   "nasa:PIA17035"
+   "nasa:PIA18033"
   ],
   "There is also a slow movement": [
    "nasa:PIA21741",
-   "nasa:PIA14113"
+   "nasa:GSFC_20171208_Archive_e000678"
   ],
   "There are also pictures, one hundred": [
-   "nasa:PIA18033",
-   "nasa:s05-14-514"
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
   ],
   "But if you knew how to": [
-   "nasa:GSFC_20171208_Archive_e000678",
-   "nasa:as17-148-22727"
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
   ],
   "How would anyone know how to": [
-   "nasa:iss044e022791",
-   "nasa:iss067e302248"
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
   ],
   "One shows the record seen from": [
-   "nasa:iss073e0982783",
-   "nasa:iss062e081621"
+   "nasa:iss062e081621",
+   "nasa:PIA17035"
   ],
   "The time that change takes is": [
    "nasa:PIA21740",
-   "nasa:PIA17035"
+   "nasa:PIA18033"
   ],
   "It looks like a burst of": [
    "nasa:PIA21741",
-   "nasa:PIA14113"
+   "nasa:GSFC_20171208_Archive_e000678"
   ],
   "Someone who knew those pulsars could": [
-   "nasa:PIA18033",
-   "nasa:s05-14-514"
+   "nasa:s05-14-514",
+   "nasa:PIA14113"
   ],
   "On the cover is a small": [
-   "nasa:GSFC_20171208_Archive_e000678",
-   "nasa:as17-148-22727"
+   "nasa:as17-148-22727",
+   "nasa:iss044e022791"
   ],
   "Anyone who measured what was left": [
-   "nasa:iss044e022791",
-   "nasa:iss067e302248"
+   "nasa:iss067e302248",
+   "nasa:iss073e0982783"
   ],
   "The spaces out there are too": [
-   "nasa:iss073e0982783",
-   "nasa:iss062e081621"
-  ],
-  "There are worse ways of doing": [
-   "nasa:PIA21740",
+   "nasa:iss062e081621",
    "nasa:PIA17035"
   ],
+  "There are worse ways of doing": [
+   "nasa:PIA21740"
+  ],
   "The second one went first. That": [
-   "nasa:PIA01480",
-   "nasa:PIA21744"
+   "nasa:PIA21744",
+   "nasa:iss069e054120"
   ],
   "Voyager Two was launched on the": [
-   "nasa:PIA21745",
-   "nasa:PIA01480"
+   "nasa:PIA21745"
   ],
   "It rose from Cape Canaveral on": [
    "nasa:PIA21742",
-   "nasa:PIA21744"
+   "nasa:iss071e130759"
   ],
   "Its twin would leave sixteen days": [
    "nasa:PIA21739",
    "nasa:PIA04495"
   ],
   "So the planners had given the": [
-   "nasa:iss069e054120",
-   "nasa:iss071e130759"
+   "nasa:sts066-103-027",
+   "nasa:PIA17049"
   ],
   "The first hours of Voyager Two": [
-   "nasa:PIA17049",
-   "nasa:PIA14111"
+   "nasa:PIA14111",
+   "nasa:PIA21738"
   ],
   "One of the computers that kept": [
    "nasa:PIA21736",
-   "nasa:PIA21738"
+   "nasa:PIA21730"
   ],
   "There was also the matter of": [
-   "nasa:PIA21730",
-   "nasa:PIA04495"
+   "nasa:PIA21728",
+   "nasa:PIA21743"
   ],
   "The click never came. No signal": [
-   "nasa:PIA14111",
-   "nasa:PIA17049"
+   "nasa:PIA04495",
+   "nasa:PIA21727"
   ],
   "The engineers tried one test and": [
-   "nasa:PIA21736",
-   "nasa:PIA21738"
+   "nasa:PIA17049",
+   "nasa:PIA14111"
   ],
   "The little switch that was meant": [
-   "nasa:PIA21743",
-   "nasa:77P-0210"
+   "nasa:77P-0210",
+   "nasa:PIA21743"
   ],
   "It was taken out again. Workers": [
    "nasa:PIA21731",
@@ -1041,20 +1107,19 @@
   ],
   "What nobody could see from the": [
    "nasa:PIA21747",
-   "nasa:PIA21746"
+   "nasa:iss069e054120"
   ],
   "There were some twelve hundred pounds": [
    "nasa:9141932",
-   "nasa:PIA17464"
+   "nasa:iss071e130759"
   ],
   "It simply burned for longer. It": [
-   "nasa:iss069e054120",
-   "nasa:iss071e130759"
+   "nasa:PIA21738",
+   "nasa:PIA21736"
   ],
   "Three and a half seconds is": [
    "nasa:PIA00010",
-   "nasa:PIA01532",
-   "nasa:PIA23645"
+   "nasa:PIA01532"
   ],
   "There is a gentle footnote to": [
    "nasa:PIA01480",
@@ -1077,13 +1142,64 @@
    "nasa:PIA22915"
   ],
   "From now on they would coast.": [
-   "nasa:PIA26353",
-   "nasa:ARC-1977-AC77-0849"
+   "nasa:PIA26353"
+  ],
+  "Three hours have gone by. The": [
+   "nasa:PIA17462",
+   "nasa:iss074e0521637"
+  ],
+  "What is it, exactly, this thing": [
+   "nasa:iss073e0982679",
+   "nasa:iss044e045215"
+  ],
+  "It rises and falls about eight": [
+   "nasa:PIA25137",
+   "nasa:PIA24163"
+  ],
+  "They might say how warm some": [
+   "nasa:PIA26716",
+   "nasa:PIA26719"
+  ],
+  "It is all said in noughts": [
+   "nasa:PIA22566",
+   "nasa:PIA22835"
+  ],
+  "In the course of a day,": [
+   "nasa:PIA17036",
+   "nasa:PIA14111",
+   "nasa:PIA21736"
+  ],
+  "If you shared the road out": [
+   "nasa:PIA21839",
+   "nasa:PIA26353"
   ],
   "Far in front of it is": [
    "nasa:PIA23796",
-   "nasa:PIA17793",
-   "nasa:PIA25136"
+   "nasa:PIA17793"
+  ],
+  "It does not get tired. A": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "But it does spread. The dish": [
+   "nasa:PIA21114",
+   "nasa:PIA17792"
+  ],
+  "There is one thing here that": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "It would have been late in": [
+   "nasa:PIA17036",
+   "nasa:PIA14111"
+  ],
+  "All the same, on that day,": [
+   "nasa:PIA17462",
+   "nasa:PIA21839"
+  ],
+  "The day after, it was a": [
+   "nasa:PIA13932",
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "Twenty-one hours are left. And in": [
    "nasa:PIA17049",
@@ -1099,7 +1215,7 @@
   ],
   "The smaller one, above it, is": [
    "nasa:PIA03239",
-   "nasa:GSFC_20171208_Archive_e000390"
+   "nasa:ARC-1977-AC77-0849"
   ],
   "At that moment Voyager was standing": [
    "nasa:iss072e340644",
@@ -1119,98 +1235,96 @@
   ],
   "There was nothing to see. They": [
    "nasa:GSFC_20171208_Archive_e000717",
-   "nasa:PIA22915"
+   "nasa:iss073e0516005"
   ],
   "It took until the following September": [
    "nasa:PIA00136",
    "nasa:PIA00135"
   ],
   "In the middle of that calm,": [
-   "nasa:PIA13277",
-   "nasa:PIA26150"
+   "nasa:PIA23214",
+   "nasa:PIA13277"
   ],
   "The spacecraft had been taught to": [
-   "nasa:PIA17790",
-   "nasa:PIA26717"
+   "nasa:PIA26150",
+   "nasa:PIA17790"
   ],
   "On about the fifth or sixth": [
-   "nasa:PIA10953",
-   "nasa:PIA23797"
+   "nasa:PIA26717",
+   "nasa:PIA10953"
   ],
   "The engineers told the spacecraft to": [
-   "nasa:PIA26718",
-   "nasa:PIA23214"
+   "nasa:PIA26718"
   ],
   "Now there was no way to": [
    "nasa:PIA23795",
-   "nasa:PIA21477"
+   "nasa:PIA23797"
   ],
   "But nothing anybody said could get": [
-   "nasa:PIA21726",
-   "nasa:PIA21476"
+   "nasa:PIA21477",
+   "nasa:PIA21735"
   ],
   "A week later, it did. It": [
-   "nasa:PIA21480",
-   "nasa:PIA21479"
-  ],
-  "This one could no longer follow.": [
-   "nasa:PIA21735",
+   "nasa:PIA21726",
    "nasa:PIA21734"
   ],
+  "This one could no longer follow.": [
+   "nasa:PIA21476",
+   "nasa:PIA21480"
+  ],
   "Worse, the note itself wandered. When": [
-   "nasa:PIA21738",
+   "nasa:PIA21479",
    "nasa:PIA21731"
   ],
   "So the engineers learned to think": [
    "nasa:PIA21730",
-   "nasa:iss073e0516005"
+   "nasa:PIA21738"
   ],
   "Then they tuned their transmitter to": [
-   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA22915",
    "nasa:PIA24163"
   ],
   "Every instruction that Voyager Two has": [
-   "nasa:PIA26716",
-   "nasa:PIA14111"
+   "nasa:PIA26716"
   ],
   "The team also did something thoughtful.": [
-   "nasa:PIA26353",
-   "nasa:PIA17793"
+   "nasa:PIA21736",
+   "nasa:PIA26353"
   ],
   "It was a kind of packed": [
    "nasa:PIA23796",
-   "nasa:PIA25137"
+   "nasa:PIA17793"
   ],
   "Ahead of both of them, a": [
    "nasa:PIA00454"
   ],
   "On the sixth of January, nineteen": [
-   "nasa:PIA00454",
-   "nasa:7994970"
+   "nasa:7994970",
+   "nasa:PIA00014"
   ],
   "In the pictures it was a": [
-   "nasa:PIA00454",
-   "nasa:PIA00358"
-  ],
-  "Because the pictures were always taken": [
-   "nasa:PIA00014",
+   "nasa:PIA00358",
    "nasa:PIA00359"
   ],
-  "The scientists ran the frames together": [
+  "Because the pictures were always taken": [
    "nasa:PIA00065",
    "nasa:PIA01384"
   ],
-  "Small white storms drift along, catch": [
+  "The scientists ran the frames together": [
    "nasa:PIA01512",
    "nasa:PIA01513"
   ],
-  "It looked less like a planet": [
+  "Small white storms drift along, catch": [
    "nasa:PIA00456",
    "nasa:PIA01527"
   ],
+  "It looked less like a planet": [
+   "nasa:PIA00458",
+   "nasa:PIA01369"
+  ],
   "By the third of February the": [
-   "nasa:PIA09235",
-   "nasa:PIA00371"
+   "nasa:PIA00371",
+   "nasa:PIA09235"
   ],
   "The Great Red Spot came up": [
    "nasa:PIA00022",
@@ -1229,79 +1343,76 @@
    "nasa:PIA00235"
   ],
   "Yet hour after hour the speed": [
-   "nasa:7994970",
-   "nasa:PIA00358"
+   "nasa:PIA00454",
+   "nasa:7994970"
   ],
   "The shutter was held open for": [
    "nasa:PIA02251",
    "nasa:PIA21733"
   ],
   "And across the middle there runs": [
-   "nasa:PIA02251",
-   "nasa:PIA00657"
+   "nasa:PIA00657",
+   "nasa:PIA00372"
   ],
   "It had been there all along,": [
-   "nasa:PIA00657"
+   "nasa:PIA00657",
+   "nasa:PIA01512"
   ],
   "The next day was the fifth": [
-   "nasa:PIA00454",
+   "nasa:PIA00358",
    "nasa:PIA00371"
   ],
   "Our own Moon is farther from": [
-   "nasa:PIA00458",
-   "nasa:PIA01369"
+   "nasa:PIA01513",
+   "nasa:PIA01527"
   ],
   "Then came the moons, one after": [
-   "nasa:PIA00372",
-   "nasa:PIA01512"
+   "nasa:PIA00458"
   ],
   "After it came Io, and Europa,": [
    "nasa:PIA00012",
    "nasa:PIA00010"
   ],
   "A great invisible doughnut of charged": [
-   "nasa:PIA01081",
-   "nasa:PIA00023"
+   "nasa:PIA01081"
   ],
   "Voyager also looked back at the": [
    "nasa:PIA22474",
    "nasa:PIA01324"
   ],
   "It is a homely thing to": [
-   "nasa:PIA01324",
-   "nasa:PIA22474"
+   "nasa:PIA22474",
+   "nasa:PIA01369"
   ],
   "Nearly nineteen thousand pictures came home": [
-   "nasa:PIA01513",
-   "nasa:PIA01527"
+   "nasa:PIA00022",
+   "nasa:PIA00014"
   ],
   "And all the while the planet": [
    "nasa:PIA09235",
-   "nasa:PIA00014"
+   "nasa:PIA00359"
   ],
   "Jupiter, in return, had slowed down": [
-   "nasa:PIA01324",
-   "nasa:PIA00144"
+   "nasa:PIA01324"
   ],
   "The crescent grew thin. Everyone thought": [
    "nasa:PIA00144",
-   "nasa:PIA01324"
+   "nasa:PIA00065"
   ],
   "Friday the ninth of March was": [
    "nasa:PIA02860",
    "nasa:iss074e0521637"
   ],
   "A young engineer named Linda Morabito": [
-   "nasa:iss073e0982679",
-   "nasa:iss044e045215"
+   "nasa:iss073e0982679"
   ],
   "She was not looking for discoveries.": [
-   "nasa:PIA13932",
-   "nasa:PIA09653"
+   "nasa:iss044e045215",
+   "nasa:PIA13932"
   ],
   "By measuring the moon against the": [
-   "nasa:iss063e058447",
-   "nasa:PIA03239"
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA09653"
   ],
   "It showed Io as a crescent,": [
    "nasa:PIA01081",
@@ -1309,46 +1420,45 @@
   ],
   "And at the edge of the": [
    "nasa:PIA00010",
-   "nasa:PIA01081"
+   "nasa:PIA00319"
   ],
   "She looked at it for a": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:iss063e058447",
+   "nasa:PIA03239"
   ],
   "Could it be a fault in": [
-   "nasa:iss073e0516005",
-   "nasa:PIA00235"
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
   ],
   "Could it be a distant galaxy,": [
-   "nasa:PIA09235",
-   "nasa:PIA00144"
+   "nasa:PIA00235",
+   "nasa:PIA09235"
   ],
   "The cloud was coming from the": [
    "nasa:PIA00010",
    "nasa:PIA01223"
   ],
   "It was erupting as they looked": [
-   "nasa:PIA00319",
-   "nasa:PIA00320"
+   "nasa:PIA00320",
+   "nasa:PIA01112"
   ],
   "They went back to the other": [
-   "nasa:PIA01112",
+   "nasa:PIA00023",
    "nasa:PIA00292"
   ],
   "In the close pictures it is": [
-   "nasa:PIA00712",
-   "nasa:ARC-1979-A79-7022"
+   "nasa:PIA00712"
   ],
   "The colours come from sulphur and": [
-   "nasa:PIA00023",
+   "nasa:ARC-1979-A79-7022",
    "nasa:PIA01081"
   ],
   "On Io, the marks are buried": [
-   "nasa:PIA00010",
-   "nasa:PIA01223"
+   "nasa:PIA00319",
+   "nasa:PIA00010"
   ],
   "What is most pleasing about this": [
-   "nasa:PIA00319",
+   "nasa:PIA01223",
    "nasa:PIA00320"
   ],
   "They had been thinking about the": [
@@ -1356,48 +1466,49 @@
    "nasa:PIA00012"
   ],
   "It is drawn a little nearer,": [
+   "nasa:PIA00144",
    "nasa:PIA00371",
    "nasa:PIA00235"
   ],
   "They wrote that much of Io": [
-   "nasa:PIA00144",
-   "nasa:PIA09235"
+   "nasa:PIA09235",
+   "nasa:PIA01112"
   ],
   "Three days later Voyager was there.": [
-   "nasa:PIA01112",
-   "nasa:PIA00292"
+   "nasa:PIA00023",
+   "nasa:PIA00292",
+   "nasa:PIA00712"
   ],
   "Io has gone on erupting ever": [
-   "nasa:PIA00712",
-   "nasa:ARC-1979-A79-7022"
-  ],
-  "They open out at the top": [
-   "nasa:PIA00023",
+   "nasa:ARC-1979-A79-7022",
    "nasa:PIA01081"
   ],
+  "They open out at the top": [
+   "nasa:PIA00319",
+   "nasa:PIA00010"
+  ],
   "Linda Morabito's picture is not a": [
-   "nasa:PIA00010",
-   "nasa:PIA01223"
+   "nasa:PIA01223",
+   "nasa:PIA00320"
   ],
   "For as long as there had": [
-   "nasa:PIA00319",
-   "nasa:PIA00320"
+   "nasa:PIA02860",
+   "nasa:PIA00144"
   ],
   "Four months later, in July, the": [
    "nasa:PIA00371",
    "nasa:PIA01369"
   ],
   "It made its closest approach to": [
-   "nasa:PIA01369",
-   "nasa:PIA00371"
+   "nasa:PIA00371",
+   "nasa:PIA01384"
   ],
   "The storms had changed. The Great": [
-   "nasa:PIA00065",
-   "nasa:PIA00022"
+   "nasa:PIA00065"
   ],
   "In four months the bands around": [
-   "nasa:PIA01369",
-   "nasa:PIA00457"
+   "nasa:PIA00457",
+   "nasa:PIA00456"
   ],
   "Callisto came first, at a distance": [
    "nasa:PIA02253",
@@ -1409,7 +1520,7 @@
   ],
   "It is called Valhalla. Something large": [
    "nasa:PIA02277",
-   "nasa:PIA00484"
+   "nasa:PIA00457"
   ],
   "Next was Ganymede, a good deal": [
    "nasa:PIA01972",
@@ -1452,8 +1563,8 @@
    "nasa:PIA00380"
   ],
   "The spacecraft were never able to": [
-   "nasa:PIA00457",
-   "nasa:PIA02253"
+   "nasa:PIA02253",
+   "nasa:PIA00484"
   ],
   "They saw each place once, for": [
    "nasa:PIA00362",
@@ -1469,19 +1580,19 @@
   ],
   "Fine dust is like that. With": [
    "nasa:PIA01621",
-   "nasa:PIA09249"
+   "nasa:PIA00372"
   ],
   "In those pictures, close by the": [
-   "nasa:PIA00657",
-   "nasa:PIA00371"
+   "nasa:PIA00371",
+   "nasa:PIA01512"
   ],
   "They are small, dark lumps, hurrying": [
-   "nasa:PIA00359",
-   "nasa:PIA01384"
+   "nasa:PIA01513",
+   "nasa:PIA01527"
   ],
   "Then Jupiter let go. It had": [
-   "nasa:PIA00371",
-   "nasa:PIA00400"
+   "nasa:PIA00400",
+   "nasa:PIA00458"
   ],
   "A little after the seventh hour,": [
    "nasa:PIA16734",
@@ -1499,37 +1610,87 @@
    "nasa:PIA17669",
    "nasa:PIA14093"
   ],
+  "A signal needs about seventeen hours": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "For a small particle this is": [
+   "nasa:iss074e0521637",
+   "nasa:iss073e0982679"
+  ],
+  "A radio wave takes no notice": [
+   "nasa:PIA22835",
+   "nasa:GSFC_20171208_Archive_e000759"
+  ],
+  "The spacecraft was here in the": [
+   "nasa:PIA16482",
+   "nasa:PIA16485"
+  ],
+  "We will come to that later": [
+   "nasa:PIA17462",
+   "nasa:PIA17033"
+  ],
+  "The planets all go around the": [
+   "nasa:GSFC_20171208_Archive_e001517",
+   "nasa:PIA17669"
+  ],
+  "Voyager One left that floor a": [
+   "nasa:PIA13892"
+  ],
+  "So the signal is not coming": [
+   "nasa:iss044e045215",
+   "nasa:PIA13932"
+  ],
+  "Think of somebody in stockinged feet": [
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "And in the house, so to": [
+   "nasa:PIA22566",
+   "nasa:PIA16482"
+  ],
+  "Where it was evening it is": [
+   "nasa:PIA17462",
+   "nasa:PIA17033"
+  ],
+  "In the older story, too, there": [
+   "nasa:PIA14093",
+   "nasa:GSFC_20171208_Archive_e000759"
+  ],
+  "It is a good place for": [
+   "nasa:PIA13892"
+  ],
   "The long parts between the planets": [
    "nasa:PIA17036",
-   "nasa:PIA04495"
+   "nasa:PIA14111"
   ],
   "Most of this voyage has been": [
-   "nasa:PIA21839",
-   "nasa:PIA17049"
+   "nasa:PIA04495",
+   "nasa:PIA21839"
   ],
   "Jupiter is far behind Voyager One,": [
-   "nasa:PIA22915",
-   "nasa:ARC-1977-AC77-0849"
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA22915"
   ],
   "The stars are very sharp and": [
-   "nasa:PIA21839",
-   "nasa:PIA00450"
+   "nasa:PIA00450",
+   "nasa:PIA26353"
   ],
   "The spacecraft is not quite still.": [
-   "nasa:PIA14111",
-   "nasa:PIA26353"
+   "nasa:PIA17049",
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "One of them looks for the": [
    "nasa:iss006e28068",
-   "nasa:PIA00450"
-  ],
-  "When it has leaned too far": [
-   "nasa:GSFC_20171208_Archive_e000390",
    "nasa:GSFC_20171208_Archive_e000717"
   ],
-  "That is all. There is a": [
+  "When it has leaned too far": [
    "nasa:iss073e0516005",
    "nasa:PIA17036"
+  ],
+  "That is all. There is a": [
+   "nasa:PIA14111",
+   "nasa:PIA04495"
   ],
   "All this uses surprisingly little. By": [
    "nasa:PIA21730",
@@ -1552,23 +1713,24 @@
    "nasa:PIA25137"
   ],
   "These things were done with the": [
-   "nasa:PIA04495",
+   "nasa:PIA21839",
    "nasa:ARC-1977-AC77-0849"
   ],
   "The team waited. No signal came.": [
    "nasa:PIA22915",
-   "nasa:PIA21839"
+   "nasa:PIA26353"
   ],
   "The spacecraft was alive. But it": [
-   "nasa:PIA26353",
-   "nasa:PIA14111"
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:GSFC_20171208_Archive_e000717"
   ],
   "The trouble was a star. Voyager": [
    "nasa:iss006e28068",
    "nasa:iss073e0982679"
   ],
   "But it had found Alpha Centauri": [
-   "nasa:GSFC_20171208_Archive_e000214"
+   "nasa:GSFC_20171208_Archive_e000214",
+   "nasa:iss073e0516005"
   ],
   "So a message was sent out,": [
    "nasa:PIA17036",
@@ -1583,11 +1745,10 @@
    "nasa:PIA13932"
   ],
   "The same stars would be standing": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:PIA14111",
+   "nasa:PIA04495"
   ],
   "They only carry you along, while": [
-   "nasa:iss073e0516005",
    "nasa:PIA17049"
   ],
   "It took Voyager One twenty months": [
@@ -1595,58 +1756,54 @@
    "nasa:PIA00400"
   ],
   "It began to watch the planet": [
-   "nasa:PIA00024",
    "nasa:PIA05380"
   ],
   "Everyone knows what Saturn looks like.": [
-   "nasa:PIA05380",
-   "nasa:PIA00030"
+   "nasa:PIA00030",
+   "nasa:PIA01486"
   ],
   "That is what people expected to": [
-   "nasa:PIA01486",
-   "nasa:PIA01988"
+   "nasa:PIA01988",
+   "nasa:PIA21627"
   ],
   "There were thousands of ringlets, some": [
-   "nasa:PIA21627",
-   "nasa:PIA21628"
+   "nasa:PIA21628",
+   "nasa:PIA02241"
   ],
   "What are they made of? They": [
-   "nasa:PIA02241",
-   "nasa:PIA08955"
+   "nasa:PIA08955",
+   "nasa:PIA08302"
   ],
   "Each piece is a tiny moon": [
-   "nasa:PIA08302",
-   "nasa:PIA07807"
+   "nasa:PIA07807",
+   "nasa:PIA08874"
   ],
   "There would be white boulders in": [
-   "nasa:PIA08874",
    "nasa:PIA06422"
   ],
   "There were things in the rings": [
    "nasa:PIA08302",
-   "nasa:PIA07807",
    "nasa:PIA08955"
   ],
   "They formed, and lasted for a": [
-   "nasa:PIA07807",
-   "nasa:PIA08955",
-   "nasa:PIA08302"
+   "nasa:PIA08302",
+   "nasa:PIA07807"
   ],
   "It is the same force that": [
    "nasa:PIA17157",
    "nasa:PIA01387"
   ],
   "In Voyager's pictures it was kinked,": [
-   "nasa:PIA01387",
-   "nasa:PIA17157"
+   "nasa:PIA17157",
+   "nasa:PIA01486"
   ],
   "One of them keeps the ring": [
    "nasa:PIA06422",
    "nasa:PIA18271"
   ],
   "Their flock is very long and": [
-   "nasa:PIA17157",
-   "nasa:PIA01364"
+   "nasa:PIA01364",
+   "nasa:PIA01988"
   ],
   "Now each one became a place.": [
    "nasa:PIA12570",
@@ -1654,24 +1811,25 @@
   ],
   "From the right side it looks": [
    "nasa:PIA12574",
-   "nasa:PIA08974",
-   "nasa:PIA20527"
+   "nasa:PIA08974"
   ],
   "Hyperion was a tumbling, lopsided thing.": [
    "nasa:PIA07740",
-   "nasa:PIA11690"
+   "nasa:PIA11690",
+   "nasa:PIA21627"
   ],
   "It had taken three hundred and": [
-   "nasa:PIA11690",
-   "nasa:PIA00024"
+   "nasa:PIA00024",
+   "nasa:PIA21628",
+   "nasa:PIA02241"
   ],
   "The winds below it, near the": [
    "nasa:PIA06193",
    "nasa:PIA00400"
   ],
   "It has the same bands as": [
-   "nasa:PIA00030",
-   "nasa:PIA05380"
+   "nasa:PIA05380",
+   "nasa:PIA00030"
   ],
   "It is the only one that": [
    "nasa:PIA00335",
@@ -1679,96 +1837,93 @@
   ],
   "From the Earth we can only": [
    "nasa:PIA17218",
-   "nasa:PIA00335"
+   "nasa:PIA08874"
   ],
   "No one had seen it from": [
-   "nasa:PIA12726",
-   "nasa:PIA00335"
+   "nasa:PIA08955",
+   "nasa:PIA08302"
   ],
   "Eighteen hours before it reached Saturn,": [
-   "nasa:PIA01533",
-   "nasa:PIA02290"
+   "nasa:PIA01533"
   ],
   "Titan is the largest of Saturn's": [
-   "nasa:PIA14602",
-   "nasa:PIA17177"
+   "nasa:PIA02290"
   ],
   "That made it a place of": [
-   "nasa:PIA09833",
-   "nasa:PIA14913"
+   "nasa:PIA14602",
+   "nasa:PIA17177"
   ],
   "To see Titan properly, Voyager One": [
    "nasa:PIA14909",
    "nasa:PIA00400"
   ],
   "There would be no Uranus, and": [
-   "nasa:PIA18182",
-   "nasa:PIA00046"
+   "nasa:PIA18182"
   ],
   "The visit to Titan would be": [
-   "nasa:PIA17177",
-   "nasa:PIA17049"
+   "nasa:PIA17049",
+   "nasa:PIA09833"
   ],
   "So a good deal hung on": [
-   "nasa:PIA12320",
-   "nasa:PIA07774"
+   "nasa:PIA14913",
+   "nasa:PIA12320"
   ],
   "On that November day the spacecraft": [
-   "nasa:PIA17163",
-   "nasa:PIA21624"
+   "nasa:PIA07774",
+   "nasa:PIA17163"
   ],
   "The camera was ready. The pictures": [
-   "nasa:PIA01532",
-   "nasa:PIA01533"
-  ],
-  "The haze was complete. It covered": [
-   "nasa:PIA02290",
-   "nasa:PIA14602"
-  ],
-  "Of the ground below, Voyager saw": [
-   "nasa:PIA09833",
-   "nasa:PIA14913"
-  ],
-  "For a time it was thought": [
-   "nasa:PIA01972",
+   "nasa:PIA21624",
    "nasa:PIA01532"
   ],
-  "If you had given up Pluto": [
-   "nasa:PIA14909",
-   "nasa:PIA17177"
-  ],
-  "The spacecraft also slipped behind Titan,": [
-   "nasa:PIA12320",
-   "nasa:PIA07774"
-  ],
-  "From these came a description of": [
-   "nasa:PIA17163",
-   "nasa:PIA21624"
-  ],
-  "There is methane in it too.": [
+  "The haze was complete. It covered": [
    "nasa:PIA01533",
    "nasa:PIA02290"
   ],
-  "So there might be methane rain": [
-   "nasa:PIA14602",
+  "Of the ground below, Voyager saw": [
+   "nasa:PIA14602"
+  ],
+  "For a time it was thought": [
+   "nasa:PIA01972",
+   "nasa:PIA17177"
+  ],
+  "If you had given up Pluto": [
+   "nasa:PIA14909",
    "nasa:PIA09833"
+  ],
+  "The spacecraft also slipped behind Titan,": [
+   "nasa:PIA14913",
+   "nasa:PIA12320"
+  ],
+  "From these came a description of": [
+   "nasa:PIA07774",
+   "nasa:PIA17163"
+  ],
+  "There is methane in it too.": [
+   "nasa:PIA21624",
+   "nasa:PIA01532"
+  ],
+  "So there might be methane rain": [
+   "nasa:PIA01533",
+   "nasa:PIA02290"
   ],
   "Then a small probe named Huygens": [
    "nasa:PIA14913",
-   "nasa:PIA08113"
+   "nasa:PIA17163"
   ],
   "On the way it took pictures,": [
-   "nasa:PIA08113"
+   "nasa:PIA08113",
+   "nasa:PIA14602"
   ],
   "Nobody had built it to survive": [
-   "nasa:PIA08113"
+   "nasa:PIA17177",
+   "nasa:PIA14909"
   ],
   "And in the years that followed,": [
    "nasa:PIA20016",
    "nasa:PIA23172"
   ],
   "It had asked the question so": [
-   "nasa:PIA01532",
    "nasa:PIA08113"
   ],
   "Saturn's gravity bent the path to": [
@@ -1780,59 +1935,55 @@
    "nasa:PIA00400"
   ],
   "It would never pass close to": [
-   "nasa:PIA04495",
+   "nasa:PIA21839",
    "nasa:ARC-1977-AC77-0849"
   ],
   "Somebody might have switched it off": [
-   "nasa:PIA21839",
-   "nasa:PIA22915"
+   "nasa:PIA22915",
+   "nasa:PIA26353"
   ],
   "We will leave it there for": [
-   "nasa:PIA26353",
-   "nasa:PIA14111"
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "Voyager Two came to Saturn in": [
-   "nasa:PIA01364",
-   "nasa:PIA00024"
+   "nasa:PIA00024",
+   "nasa:PIA06193"
   ],
   "One experiment was very simple and": [
    "nasa:PIA10181",
    "nasa:PIA02241"
   ],
   "An instrument that measures brightness was": [
-   "nasa:PIA01486",
-   "nasa:PIA01988"
+   "nasa:PIA07807",
+   "nasa:PIA01486"
   ],
   "When there was a gap, it": [
+   "nasa:PIA06422",
+   "nasa:PIA01988"
+  ],
+  "It showed detail far finer than": [
    "nasa:PIA21627",
    "nasa:PIA21628"
   ],
-  "It showed detail far finer than": [
-   "nasa:PIA08874",
-   "nasa:PIA08302"
-  ],
   "There were hardly any true gaps.": [
-   "nasa:PIA08955",
-   "nasa:PIA07807"
+   "nasa:PIA08874",
+   "nasa:PIA08955"
   ],
   "And at several places the edge": [
-   "nasa:PIA06422",
+   "nasa:PIA08302",
    "nasa:PIA02241"
   ],
   "Voyager Two also went closer to": [
    "nasa:PIA00347",
-   "nasa:PIA01367",
-   "nasa:PIA01395"
+   "nasa:PIA06191"
   ],
   "It reflects light better than anything": [
-   "nasa:PIA01367",
    "nasa:PIA01395",
-   "nasa:PIA00347"
+   "nasa:PIA01367"
   ],
   "For such a little world, that": [
-   "nasa:PIA01395",
    "nasa:PIA00347",
-   "nasa:PIA01367"
+   "nasa:PIA06191"
   ],
   "It was not until two thousand": [
    "nasa:PIA11688",
@@ -1843,12 +1994,11 @@
    "nasa:PIA12734"
   ],
   "When it came out again, something": [
-   "nasa:PIA21733",
-   "nasa:PIA21734"
+   "nasa:PIA21733"
   ],
   "The platform that carried the cameras": [
    "nasa:PIA21734",
-   "nasa:PIA21733"
+   "nasa:PIA21477"
   ],
   "It was a sad moment, on": [
    "nasa:PIA01395",
@@ -1860,16 +2010,13 @@
   ],
   "They thought about it slowly. The": [
    "nasa:PIA21730",
-   "nasa:PIA21733",
    "nasa:PIA21734"
   ],
   "The trouble, it seemed, was the": [
-   "nasa:PIA21733",
-   "nasa:PIA21734",
-   "nasa:PIA21730"
+   "nasa:PIA21730",
+   "nasa:PIA21726"
   ],
   "The gears had run dry, and": [
-   "nasa:PIA21734",
    "nasa:PIA21730",
    "nasa:PIA21733"
   ],
@@ -1879,13 +2026,11 @@
   ],
   "From that time on the platform": [
    "nasa:PIA21736",
-   "nasa:PIA04495",
-   "nasa:PIA14111"
+   "nasa:PIA04495"
   ],
   "For the largest turns they would": [
-   "nasa:PIA04495",
    "nasa:PIA14111",
-   "nasa:PIA21736"
+   "nasa:PIA21476"
   ],
   "Voyager One had done well at": [
    "nasa:PIA01532",
@@ -1897,6 +2042,61 @@
   ],
   "The first leg would take nearly": [
    "nasa:PIA17049"
+  ],
+  "For almost four hours now the": [
+   "nasa:PIA15178",
+   "nasa:PIA15176"
+  ],
+  "Then, around the eleventh hour, there": [
+   "nasa:GSFC_20171208_Archive_e001517",
+   "nasa:PIA17669"
+  ],
+  "It blows outward, at around a": [
+   "nasa:PIA17036",
+   "nasa:PIA21839"
+  ],
+  "It would be hard to say": [
+   "nasa:PIA17048",
+   "nasa:PIA22835"
+  ],
+  "It met the first, the outer": [
+   "nasa:S92-52043",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "For the signal it was the": [
+   "nasa:iss073e0982679",
+   "nasa:iss073e0516005"
+  ],
+  "One hour of light is about": [
+   "nasa:PIA17460",
+   "nasa:PIA16482"
+  ],
+  "If you would like something to": [
+   "nasa:PIA14093"
+  ],
+  "The twelfth is two thousand and": [
+   "nasa:PIA22915",
+   "nasa:PIA04495"
+  ],
+  "The signal will pass that by": [
+   "nasa:PIA22566",
+   "nasa:PIA13892"
+  ],
+  "At the twelfth hour there is": [
+   "nasa:S92-52043",
+   "nasa:ARC-1977-AC77-0849"
+  ],
+  "It is simply the point at": [
+   "nasa:iss074e0521637",
+   "nasa:iss044e045215"
+  ],
+  "In eleven hours, Voyager One has": [
+   "nasa:PIA17033",
+   "nasa:PIA15178"
+  ],
+  "Seen from here, it has hardly": [
+   "nasa:GSFC_20171208_Archive_e000759",
+   "nasa:GSFC_20171208_Archive_e001517"
   ],
   "The other has a mended arm": [
    "nasa:PIA04495",
@@ -1919,76 +2119,73 @@
    "nasa:PIA17049"
   ],
   "Second, it is far. The signal": [
-   "nasa:PIA17792",
-   "nasa:PIA13277"
+   "nasa:PIA17792"
   ],
   "A weak signal has to be": [
-   "nasa:PIA26150",
-   "nasa:PIA17790"
+   "nasa:PIA23214",
+   "nasa:PIA13277"
   ],
   "It seemed a pity to go": [
-   "nasa:PIA21477",
-   "nasa:PIA21726"
+   "nasa:PIA21480",
+   "nasa:PIA21479"
   ],
   "No new part could be bolted": [
-   "nasa:PIA21476",
-   "nasa:PIA21480"
-  ],
-  "It is one of the loveliest": [
-   "nasa:PIA21479",
+   "nasa:PIA21731",
    "nasa:PIA21738"
   ],
+  "It is one of the loveliest": [
+   "nasa:PIA21735",
+   "nasa:PIA26353"
+  ],
   "To cure the blur, the engineers": [
-   "nasa:PIA21731",
-   "nasa:PIA21735"
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA21477"
   ],
   "You do the same thing without": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:PIA21734",
+   "nasa:PIA21726"
   ],
   "Until then, the brightness of every": [
-   "nasa:iss073e0516005",
-   "nasa:ARC-1977-AC77-0849"
-  ],
-  "So a spare computer was given": [
-   "nasa:PIA26353",
-   "nasa:PIA21734"
-  ],
-  "There was a new code as": [
    "nasa:PIA21730",
    "nasa:PIA14111"
   ],
+  "So a spare computer was given": [
+   "nasa:PIA21476",
+   "nasa:PIA17036"
+  ],
+  "There was a new code as": [
+   "nasa:PIA21839",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
   "The listeners on the ground made": [
-   "nasa:PIA26717",
-   "nasa:PIA10953"
+   "nasa:PIA26150"
   ],
   "In Australia, a radio telescope at": [
-   "nasa:PIA23797",
-   "nasa:PIA26718"
+   "nasa:PIA17790",
+   "nasa:PIA26717"
   ],
   "There are three stations, one in": [
-   "nasa:PIA23214",
-   "nasa:PIA23795"
+   "nasa:PIA10953",
+   "nasa:PIA26718"
   ],
   "As the Earth turns, a spacecraft": [
-   "nasa:PIA26716",
-   "nasa:PIA17793"
+   "nasa:PIA23795",
+   "nasa:PIA23797"
   ],
   "Someone is always awake. There has": [
-   "nasa:PIA23796",
-   "nasa:PIA24163"
+   "nasa:PIA26716",
+   "nasa:PIA23796"
   ],
   "There is a person at a": [
-   "nasa:PIA25136",
-   "nasa:PIA25137"
+   "nasa:PIA17793",
+   "nasa:PIA24163"
   ],
   "Nineteen eighty-two, eighty-three, eighty-four. The spacecraft": [
    "nasa:PIA09653",
    "nasa:PIA03239"
   ],
   "The team practised. They sent up": [
-   "nasa:iss063e058447",
-   "nasa:PIA17036"
+   "nasa:iss063e058447"
   ],
   "What did they expect to find?": [
    "nasa:ARC-1986-AC86-7000",
@@ -2000,38 +2197,37 @@
   ],
   "They had given themselves away five": [
    "nasa:PIA18182",
-   "nasa:PIA01360"
+   "nasa:iss073e0516005"
   ],
   "It was small, and close in": [
-   "nasa:ARC-1986-AC86-7000",
-   "nasa:PIA00032"
+   "nasa:PIA22915",
+   "nasa:ARC-1977-AC77-0849"
   ],
   "They called it Puck.": [
-   "nasa:PIA01488",
-   "nasa:PIA18182"
+   "nasa:PIA04495"
   ],
   "All of that practice was for": [
-   "nasa:PIA01360",
-   "nasa:PIA00032"
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01360"
   ],
   "There could hardly have been a": [
-   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01488",
+   "nasa:PIA00032",
    "nasa:PIA18182"
   ],
   "The rings and the moons go": [
-   "nasa:PIA01488",
-   "nasa:PIA00032"
+   "nasa:PIA00142",
+   "nasa:PIA01977"
   ],
   "At Jupiter and at Saturn it": [
    "nasa:PIA01361",
-   "nasa:PIA00032"
+   "nasa:PIA01983"
   ],
   "Voyager was the dart, and it": [
-   "nasa:PIA01360",
-   "nasa:PIA18182"
+   "nasa:ARC-1986-AC86-7000",
+   "nasa:PIA01360"
   ],
   "It was a smooth, pale, blue-green": [
-   "nasa:ARC-1986-AC86-7000",
    "nasa:PIA01488"
   ],
   "But there is something restful in": [
@@ -2039,8 +2235,8 @@
    "nasa:PIA18182"
   ],
   "The sunlit pole and the dark": [
-   "nasa:PIA01360",
-   "nasa:PIA01488"
+   "nasa:PIA00035",
+   "nasa:PIA00142"
   ],
   "Somehow the warmth is shared around.": [
    "nasa:PIA00143",
@@ -2051,20 +2247,19 @@
    "nasa:ARC-1986-AC86-7000"
   ],
   "As the planet turns, once every": [
-   "nasa:PIA18182",
-   "nasa:PIA00032"
+   "nasa:PIA01360",
+   "nasa:PIA01488"
   ],
   "They are narrow, and as dark": [
-   "nasa:PIA00142",
-   "nasa:PIA01977"
+   "nasa:PIA01977",
+   "nasa:PIA01983"
   ],
   "There is a Juliet, and an": [
-   "nasa:PIA01983",
-   "nasa:PIA00035"
+   "nasa:PIA00035",
+   "nasa:PIA00142"
   ],
   "Of the five larger moons, each": [
-   "nasa:PIA00041",
-   "nasa:PIA01534"
+   "nasa:PIA00041"
   ],
   "Umbriel was the darkest of the": [
    "nasa:ARC-1986-A86-7037",
@@ -2075,8 +2270,8 @@
    "nasa:PIA00043"
   ],
   "The path that led onward passed": [
-   "nasa:PIA00043",
-   "nasa:PIA01490"
+   "nasa:PIA01490",
+   "nasa:PIA00032"
   ],
   "The turning trick worked. The pictures": [
    "nasa:PIA00038",
@@ -2091,95 +2286,93 @@
    "nasa:PIA02218"
   ],
   "There is also a cliff, along": [
-   "nasa:PIA01490",
-   "nasa:PIA00043"
+   "nasa:PIA00043",
+   "nasa:PIA01490"
   ],
   "You may, if you like, imagine": [
-   "nasa:PIA00038",
-   "nasa:PIA00140"
+   "nasa:PIA18182",
+   "nasa:PIA00038"
   ],
   "It would drift down past the": [
-   "nasa:PIA01354",
-   "nasa:PIA00044"
+   "nasa:PIA00140",
+   "nasa:PIA01354"
   ],
   "Another, which may be more likely,": [
-   "nasa:PIA00141",
-   "nasa:PIA02218"
+   "nasa:PIA00044",
+   "nasa:PIA00141"
   ],
   "Nobody is sure. No spacecraft has": [
-   "nasa:PIA01360",
-   "nasa:PIA01488"
-  ],
-  "They found a wrinkle that lasted": [
    "nasa:PIA00143",
    "nasa:PIA01391"
+  ],
+  "They found a wrinkle that lasted": [
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:ARC-1986-AC86-7000"
   ],
   "Then, in twenty twenty-four, others noticed": [
    "nasa:PIA17669",
    "nasa:PIA14093"
   ],
   "It is squeezed like that less": [
-   "nasa:ARC-1986-AC86-7000",
-   "nasa:PIA18182"
+   "nasa:PIA01360",
+   "nasa:PIA01488"
   ],
   "It is like meeting someone once,": [
    "nasa:PIA00032",
-   "nasa:PIA01360"
+   "nasa:PIA18182"
   ],
   "It was a hard week for": [
-   "nasa:ARC-1986-AC86-7042",
-   "nasa:PIA00143"
+   "nasa:PIA00143",
+   "nasa:PIA01391"
   ],
   "Behind the spacecraft Uranus became a": [
-   "nasa:PIA01391",
-   "nasa:PIA00143"
+   "nasa:ARC-1986-AC86-7042",
+   "nasa:PIA01977"
   ],
   "Neptune is about two thousand eight": [
-   "nasa:8910708",
-   "nasa:PIA01142"
+   "nasa:8910708"
   ],
   "At noon there, the day is": [
-   "nasa:PIA00048",
-   "nasa:PIA00049"
+   "nasa:PIA01142",
+   "nasa:PIA00048"
   ],
   "It took a little over three": [
-   "nasa:PIA02245",
-   "nasa:PIA00063"
+   "nasa:PIA00049",
+   "nasa:PIA02245"
   ],
   "More dishes were added to the": [
    "nasa:PIA17792",
-   "nasa:PIA13277"
+   "nasa:PIA23214"
   ],
   "It was linked to the stations": [
-   "nasa:PIA17790",
-   "nasa:PIA26150"
+   "nasa:PIA13277"
   ],
   "Working as one, they could take": [
-   "nasa:PIA26717",
-   "nasa:PIA10953"
+   "nasa:PIA26150",
+   "nasa:PIA17790"
   ],
   "In the summer of nineteen eighty-nine,": [
-   "nasa:ARC-1989-AC89-7001",
-   "nasa:PIA01492"
+   "nasa:PIA00063",
+   "nasa:ARC-1989-AC89-7001"
   ],
   "In the south there was a": [
-   "nasa:PIA00046",
-   "nasa:PIA02210"
+   "nasa:PIA01492",
+   "nasa:PIA00046"
   ],
   "It was soon known as the": [
-   "nasa:8910708",
-   "nasa:PIA01142"
+   "nasa:PIA02210",
+   "nasa:8910708"
   ],
   "The blue comes from methane, high": [
-   "nasa:PIA00048",
-   "nasa:PIA00049"
+   "nasa:PIA01142",
+   "nasa:PIA00048"
   ],
   "Near the dark spot they were": [
-   "nasa:PIA02245",
-   "nasa:PIA00063"
+   "nasa:PIA00049",
+   "nasa:PIA02245"
   ],
   "The sunlight there is about nine": [
-   "nasa:PIA01492",
+   "nasa:PIA00063",
    "nasa:ARC-1989-AC89-7001"
   ],
   "It is still cooling, from the": [
@@ -2187,36 +2380,33 @@
    "nasa:PIA01997"
   ],
   "It seemed as if there might": [
-   "nasa:PIA01493",
-   "nasa:PIA01997"
+   "nasa:PIA01492",
+   "nasa:PIA00046"
   ],
   "When Voyager came close it found": [
-   "nasa:PIA01493",
-   "nasa:PIA01997"
+   "nasa:PIA02210",
+   "nasa:8910708"
   ],
   "It found new moons, too, five": [
    "nasa:PIA01493",
-   "nasa:PIA00046"
-  ],
-  "The largest was a dark, battered": [
-   "nasa:PIA00062",
-   "nasa:PIA02210"
-  ],
-  "The rotation of a planet with": [
-   "nasa:8910708",
    "nasa:PIA01142"
   ],
+  "The largest was a dark, battered": [
+   "nasa:PIA00062"
+  ],
+  "The rotation of a planet with": [
+   "nasa:PIA00048"
+  ],
   "But Voyager could hear Neptune's radio": [
-   "nasa:PIA00048",
-   "nasa:PIA00049"
+   "nasa:PIA00049",
+   "nasa:PIA02245"
   ],
   "The field, like that of Uranus,": [
-   "nasa:PIA02245",
    "nasa:PIA00063"
   ],
   "Whatever makes the fields crooked had": [
-   "nasa:PIA01492",
-   "nasa:ARC-1989-AC89-7001"
+   "nasa:ARC-1989-AC89-7001",
+   "nasa:PIA01492"
   ],
   "The moment came at about nine": [
    "nasa:PIA00046",
@@ -2235,96 +2425,85 @@
    "nasa:PIA00063"
   ],
   "Nobody in the halls could know,": [
-   "nasa:PIA01492",
-   "nasa:ARC-1989-AC89-7001"
+   "nasa:ARC-1989-AC89-7001",
+   "nasa:PIA01492"
   ],
   "It was past midnight in California": [
-   "nasa:PIA00046",
-   "nasa:PIA02210"
+   "nasa:PIA00046"
   ],
   "Five hours after Neptune, Voyager Two": [
-   "nasa:PIA00317",
-   "nasa:PIA02208"
+   "nasa:PIA00317"
   ],
   "This was the last solid world": [
-   "nasa:PIA00061",
-   "nasa:PIA02234"
+   "nasa:PIA02208",
+   "nasa:PIA00061"
   ],
   "It goes around Neptune the wrong": [
-   "nasa:PIA01537",
-   "nasa:PIA00059"
+   "nasa:PIA02234",
+   "nasa:PIA01537"
   ],
   "Triton travels backward. So it was": [
-   "nasa:PIA01536",
-   "nasa:PIA01538"
-  ],
-  "It is also extraordinarily cold. When": [
-   "nasa:PIA02216",
-   "nasa:PIA01994"
-  ],
-  "The air we breathe is mostly": [
-   "nasa:PIA00317",
-   "nasa:PIA02208"
-  ],
-  "North of it the land is": [
-   "nasa:PIA00061",
-   "nasa:PIA02234"
-  ],
-  "It probably formed when blobs of": [
-   "nasa:PIA01537",
-   "nasa:PIA00059"
-  ],
-  "No one expected to see anything": [
-   "nasa:PIA00059",
-   "nasa:PIA01536",
-   "nasa:PIA00317",
-   "nasa:PIA02216"
-  ],
-  "They rose for about five miles,": [
-   "nasa:PIA01536",
-   "nasa:PIA00317",
-   "nasa:PIA02216",
-   "nasa:PIA00059"
-  ],
-  "At least four of them were": [
-   "nasa:PIA00317",
-   "nasa:PIA02216",
    "nasa:PIA00059",
    "nasa:PIA01536"
   ],
-  "The difference is only a few": [
-   "nasa:PIA02216",
-   "nasa:PIA00059",
-   "nasa:PIA01536",
+  "It is also extraordinarily cold. When": [
+   "nasa:PIA01538",
+   "nasa:PIA02216"
+  ],
+  "The air we breathe is mostly": [
+   "nasa:PIA01994",
    "nasa:PIA00317"
   ],
-  "And so, on the coldest ground": [
+  "North of it the land is": [
+   "nasa:PIA02208",
+   "nasa:PIA00061"
+  ],
+  "It probably formed when blobs of": [
+   "nasa:PIA02234",
+   "nasa:PIA01537"
+  ],
+  "No one expected to see anything": [
    "nasa:PIA00059",
+   "nasa:PIA01536"
+  ],
+  "They rose for about five miles,": [
+   "nasa:PIA00317"
+  ],
+  "At least four of them were": [
+   "nasa:PIA02216",
+   "nasa:PIA01538"
+  ],
+  "The difference is only a few": [
+   "nasa:PIA00059",
+   "nasa:PIA01994"
+  ],
+  "And so, on the coldest ground": [
    "nasa:PIA01536",
-   "nasa:PIA00317",
-   "nasa:PIA02216"
+   "nasa:PIA00317"
   ],
   "Think how close it came to": [
    "nasa:PIA21733",
    "nasa:PIA00061"
   ],
   "Suppose the narrow radio window had": [
-   "nasa:PIA14113",
-   "nasa:PIA21741"
+   "nasa:PIA21741",
+   "nasa:PIA14113"
   ],
   "He played Johnny B. Goode, the": [
-   "nasa:PIA14113",
-   "nasa:PIA21740"
+   "nasa:PIA21740",
+   "nasa:PIA02208"
   ],
   "It was Carl Sagan who had": [
-   "nasa:PIA01538",
-   "nasa:PIA01994"
+   "nasa:PIA02234",
+   "nasa:PIA01537"
   ],
   "The camera looked back. There is": [
-   "nasa:PIA02215"
+   "nasa:PIA02215",
+   "nasa:PIA02216"
   ],
   "It looks very much like the": [
-   "nasa:PIA02215"
+   "nasa:PIA02215",
+   "nasa:PIA01538"
   ],
   "In October and December of that": [
    "nasa:PIA21733",
@@ -2335,29 +2514,48 @@
    "nasa:PIA02247"
   ],
   "The path now led downward, out": [
+   "nasa:PIA02215",
+   "nasa:PIA00059"
+  ],
+  "Eighteen hours, and then a little": [
+   "nasa:PIA26719",
+   "nasa:PIA21114"
+  ],
+  "About five and a half hours": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "On the Earth a whole day's": [
+   "nasa:PIA23681",
+   "nasa:PIA17036"
+  ],
+  "The dish that is going to": [
    "nasa:PIA01539",
    "nasa:PIA02215"
   ],
+  "The right piece of sky will": [
+   "nasa:PIA17218",
+   "nasa:PIA00335"
+  ],
   "It is about three point seven": [
-   "nasa:PIA22915",
-   "nasa:PIA04495"
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "But one winter, a long time": [
-   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA14111",
    "nasa:GSFC_20171208_Archive_e000717"
   ],
   "There was Jupiter, twice, and Saturn,": [
    "nasa:PIA00144",
-   "nasa:PIA01364",
-   "nasa:PIA00046"
+   "nasa:PIA01364"
   ],
   "Its twin still had working eyes,": [
-   "nasa:ARC-1977-AC77-0849",
-   "nasa:iss073e0516005"
+   "nasa:iss073e0516005",
+   "nasa:PIA22915"
   ],
   "Nobody learned from it how hot": [
-   "nasa:PIA26353",
-   "nasa:PIA14111"
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA04495"
   ],
   "And it is very likely the": [
    "nasa:PIA17049",
@@ -2365,101 +2563,99 @@
   ],
   "It was taken from here. The": [
    "nasa:PIA17036",
-   "nasa:PIA04495"
+   "nasa:PIA26353"
   ],
   "Let us stay where we are": [
-   "nasa:PIA22915",
-   "nasa:GSFC_20171208_Archive_e000390"
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA14111"
   ],
   "Carl Sagan had been turning over": [
-   "nasa:PIA23645",
-   "nasa:PIA00451"
+   "nasa:PIA00451",
+   "nasa:PIA00453"
   ],
   "It would not be a picture": [
-   "nasa:PIA00453",
-   "nasa:PIA21736"
+   "nasa:PIA21736",
+   "nasa:PIA21480"
   ],
   "It was not an easy thing": [
-   "nasa:PIA21726",
-   "nasa:PIA21477"
+   "nasa:PIA21479",
+   "nasa:PIA21731"
   ],
   "There were always more pressing jobs.": [
-   "nasa:PIA21476",
-   "nasa:PIA21480"
+   "nasa:PIA21738",
+   "nasa:PIA21735"
   ],
   "So it came to the thirteenth": [
    "nasa:PIA21839",
-   "nasa:PIA17036",
-   "nasa:PIA23681"
+   "nasa:PIA17036"
   ],
   "From up there it could look": [
-   "nasa:PIA17036",
    "nasa:PIA23681",
-   "nasa:PIA21839"
+   "nasa:GSFC_20171208_Archive_e000717"
   ],
   "The platform turned, slowly, from one": [
    "nasa:PIA00453",
    "nasa:PIA00451"
   ],
   "It found Venus. Mercury could not": [
-   "nasa:PIA00451",
-   "nasa:PIA00453"
+   "nasa:PIA00453",
+   "nasa:iss073e0516005"
   ],
   "And at twelve minutes to five": [
    "nasa:PIA23645",
    "nasa:PIA00450"
   ],
   "The pictures were stored on a": [
-   "nasa:PIA23645",
-   "nasa:PIA17790"
+   "nasa:PIA17790",
+   "nasa:PIA22915"
   ],
   "In the picture there are some": [
    "nasa:PIA23681",
-   "nasa:PIA00451"
-  ],
-  "And in one of those bands,": [
-   "nasa:PIA00453",
-   "nasa:PIA00450"
-  ],
-  "That is the Earth. It is": [
-   "nasa:PIA23645",
-   "nasa:PIA00451"
-  ],
-  "Somebody was painting a fence. In": [
-   "nasa:PIA23681",
-   "nasa:PIA00450"
-  ],
-  "Every person who was alive was": [
-   "nasa:GSFC_20171208_Archive_e000717",
    "nasa:ARC-1977-AC77-0849"
   ],
-  "None of it could be seen.": [
-   "nasa:iss073e0516005",
-   "nasa:PIA26353"
+  "And in one of those bands,": [
+   "nasa:PIA00451",
+   "nasa:PIA00453"
   ],
-  "Others find that it does something": [
-   "nasa:PIA14111",
+  "That is the Earth. It is": [
+   "nasa:PIA04495",
+   "nasa:PIA23645"
+  ],
+  "Somebody was painting a fence. In": [
+   "nasa:PIA00450",
    "nasa:PIA17049"
   ],
+  "Every person who was alive was": [
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
+  "None of it could be seen.": [
+   "nasa:PIA14111",
+   "nasa:PIA21839"
+  ],
+  "Others find that it does something": [
+   "nasa:PIA17036",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
   "Nothing that is troubling you tonight": [
-   "nasa:PIA04495",
+   "nasa:iss073e0516005",
    "nasa:PIA22915"
   ],
   "Thirty years later, somebody took the": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:PIA21839"
+   "nasa:PIA23681",
+   "nasa:ARC-1977-AC77-0849"
   ],
   "An engineer named Kevin Gill did": [
-   "nasa:PIA17036",
+   "nasa:PIA00451",
    "nasa:PIA00453"
   ],
   "The dot was still there. It": [
-   "nasa:PIA23645",
-   "nasa:PIA00451"
+   "nasa:PIA04495",
+   "nasa:PIA23645"
   ],
   "It pointed where it had been": [
    "nasa:PIA00450",
-   "nasa:PIA23681"
+   "nasa:PIA17049"
   ],
   "And then, having seen the place": [
    "nasa:PIA17036"
@@ -2469,7 +2665,7 @@
    "nasa:PIA16485"
   ],
   "The aim was to go on": [
-   "nasa:PIA22566",
+   "nasa:PIA17048",
    "nasa:PIA22835"
   ],
   "The Sun has a wind. It": [
@@ -2478,47 +2674,47 @@
   ],
   "It blows past the Earth, and": [
    "nasa:PIA00046",
-   "nasa:PIA17048"
+   "nasa:PIA17462"
   ],
   "So the Sun sits inside a": [
    "nasa:PIA17460",
    "nasa:PIA16482"
   ],
   "A bubble must have a skin.": [
-   "nasa:PIA13892",
-   "nasa:PIA17033"
+   "nasa:PIA22566",
+   "nasa:PIA13892"
   ],
   "It might be so distant that": [
-   "nasa:PIA16734",
-   "nasa:PIA16485"
+   "nasa:PIA17033",
+   "nasa:PIA16734"
   ],
   "In the summer of nineteen ninety-two,": [
-   "nasa:PIA22566",
-   "nasa:PIA22835"
+   "nasa:PIA16485",
+   "nasa:PIA17048"
   ],
   "A great storm had blown off": [
    "nasa:PIA17669",
    "nasa:PIA14093"
   ],
   "It was the first direct sign": [
-   "nasa:PIA17048",
+   "nasa:PIA22835",
    "nasa:PIA17460"
   ],
   "The distance, they guessed, might be": [
    "nasa:PIA16482",
-   "nasa:PIA13892"
+   "nasa:PIA22566"
   ],
   "That was still a long way": [
-   "nasa:PIA17049",
-   "nasa:ARC-1973-AC73-4247-2"
+   "nasa:ARC-1973-AC73-4247-2",
+   "nasa:PIA17049"
   ],
   "That made it the most distant": [
-   "nasa:ARC-1977-AC77-0849",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:PIA26353",
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "It has held that place without": [
-   "nasa:PIA26353",
-   "nasa:iss073e0516005"
+   "nasa:PIA14111",
+   "nasa:PIA21839"
   ],
   "That is enough for three or": [
    "nasa:PIA17790",
@@ -2541,15 +2737,15 @@
    "nasa:PIA17460"
   ],
   "The boundary around the Sun is": [
-   "nasa:PIA15173",
-   "nasa:PIA15177"
+   "nasa:PIA17462",
+   "nasa:PIA13892"
   ],
   "Voyager Two crossed the same line": [
    "nasa:PIA16734",
    "nasa:PIA16485"
   ],
   "So the bubble is not perfectly": [
-   "nasa:PIA22566",
+   "nasa:PIA17048",
    "nasa:PIA22835"
   ],
   "By the middle of two thousand": [
@@ -2557,12 +2753,31 @@
    "nasa:PIA15176"
   ],
   "The spacecraft slid on through it,": [
-   "nasa:PIA14111",
-   "nasa:PIA04495"
+   "nasa:GSFC_20171208_Archive_e000717",
+   "nasa:iss073e0516005"
   ],
   "It must be very near now,": [
-   "nasa:PIA22915",
-   "nasa:PIA21839"
+   "nasa:PIA22915"
+  ],
+  "In the summer of two thousand": [
+   "nasa:PIA26353",
+   "nasa:PIA17460"
+  ],
+  "Some come from inside the bubble,": [
+   "nasa:PIA17049",
+   "nasa:PIA22835"
+  ],
+  "On the twenty-eighth of July, the": [
+   "nasa:PIA13892",
+   "nasa:PIA17048"
+  ],
+  "Then it happened again. It was": [
+   "nasa:PIA22566",
+   "nasa:PIA16482"
+  ],
+  "On the twenty-fifth of August the": [
+   "nasa:PIA13932",
+   "nasa:iss073e0982679"
   ],
   "The cosmic rays climbed, and stayed": [
    "nasa:PIA21735",
@@ -2574,92 +2789,98 @@
   ],
   "So they waited, and argued, very": [
    "nasa:GSFC_20171208_Archive_e001517",
-   "nasa:PIA17045"
+   "nasa:PIA17045",
+   "nasa:PIA21839"
   ],
   "The gas around Voyager shivered. The": [
    "nasa:PIA17045",
-   "nasa:PIA17462"
+   "nasa:PIA17033"
   ],
   "The thicker the gas, the higher": [
    "nasa:PIA17462",
-   "nasa:PIA17045"
+   "nasa:PIA16734"
   ],
   "That could only mean one thing.": [
-   "nasa:PIA17045",
-   "nasa:PIA17462"
+   "nasa:PIA17045"
   ],
   "It had crossed over on or": [
    "nasa:PIA17462",
-   "nasa:PIA17045"
+   "nasa:PIA26353"
+  ],
+  "So a thing that people had": [
+   "nasa:PIA17460",
+   "nasa:PIA17049"
+  ],
+  "There was no jolt. There was": [
+   "nasa:PIA22835",
+   "nasa:PIA13892"
   ],
   "Six years later, on the fifth": [
    "nasa:PIA22835",
    "nasa:PIA26353"
   ],
   "It had been feeling the wind": [
-   "nasa:PIA26353",
-   "nasa:PIA22835"
+   "nasa:PIA22835",
+   "nasa:PIA17048"
   ],
   "It was then about eleven billion": [
    "nasa:PIA26353",
-   "nasa:PIA17048"
+   "nasa:PIA22566"
+  ],
+  "It is cooler. The galaxy's cosmic": [
+   "nasa:PIA17045",
+   "nasa:PIA17462"
   ],
   "In twenty twenty-one a group of": [
    "nasa:PIA17036",
    "nasa:PIA21839"
   ],
   "It had been there since about": [
-   "nasa:PIA21839",
-   "nasa:PIA17036"
+   "nasa:PIA17036",
+   "nasa:PIA16482"
   ],
   "Now and then a real gust": [
    "nasa:GSFC_20171208_Archive_e000759",
    "nasa:PIA17669"
   ],
-  "The two crossings had one odd": [
-   "nasa:PIA16482",
-   "nasa:PIA16485",
-   "nasa:PIA17033"
+  "From time to time, Voyager One": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
   ],
-  "On Voyager One it did not.": [
+  "The two crossings had one odd": [
    "nasa:PIA16485",
-   "nasa:PIA17033",
    "nasa:PIA16482"
   ],
-  "The lines on either side of": [
+  "On Voyager One it did not.": [
    "nasa:PIA17033",
+   "nasa:PIA16734"
+  ],
+  "The lines on either side of": [
    "nasa:PIA16482",
-   "nasa:PIA16485"
+   "nasa:PIA17460"
   ],
   "No one is certain why. We": [
    "nasa:PIA22566",
    "nasa:PIA17046"
   ],
   "The Sun's gravity reaches far beyond": [
-   "nasa:PIA17046",
-   "nasa:PIA22566"
+   "nasa:PIA22566",
+   "nasa:PIA17049"
   ],
   "Crossing it may take thirty thousand": [
-   "nasa:PIA21122",
-   "nasa:PIA00010",
-   "nasa:PIA01532",
-   "nasa:PIA17036"
-  ],
-  "He had taken the job in": [
-   "nasa:PIA00010",
-   "nasa:PIA01532",
    "nasa:PIA17036",
    "nasa:PIA21122"
   ],
+  "He had taken the job in": [
+   "nasa:PIA00010",
+   "nasa:PIA01532"
+  ],
   "He laid the work down in": [
-   "nasa:PIA01532",
-   "nasa:PIA17036",
-   "nasa:PIA21122",
-   "nasa:PIA00010"
+   "nasa:PIA21839",
+   "nasa:PIA17048"
   ],
   "He had been born in Iowa,": [
-   "nasa:iss044e045215",
-   "nasa:PIA13932"
+   "nasa:iss074e0521637"
   ],
   "It all happens rather quickly at": [
    "nasa:PIA17036",
@@ -2670,8 +2891,7 @@
    "nasa:PIA18182"
   ],
   "With eighty minutes left it was": [
-   "nasa:PIA00400",
-   "nasa:PIA00358"
+   "nasa:PIA00400"
   ],
   "That is only a matter of": [
    "nasa:PIA00545",
@@ -2679,57 +2899,54 @@
   ],
   "If one of them happened to": [
    "nasa:PIA00358",
-   "nasa:PIA00400",
    "nasa:PIA17049"
   ],
   "Voyager One needed twenty months to": [
-   "nasa:PIA00400",
-   "nasa:PIA17049",
    "nasa:PIA00358"
   ],
   "Voyager Two was twelve years on": [
    "nasa:PIA01492",
-   "nasa:PIA17049"
-  ],
-  "And on the ground, somebody is": [
-   "nasa:PIA26718",
-   "nasa:PIA23797"
-  ],
-  "It may be one of the": [
-   "nasa:PIA23214",
-   "nasa:PIA23795"
-  ],
-  "You would have to look away": [
-   "nasa:PIA17793",
-   "nasa:PIA26716"
-  ],
-  "If you stood beside it and": [
-   "nasa:PIA23796",
-   "nasa:PIA24163"
-  ],
-  "The people inside are not hoping": [
-   "nasa:PIA25137",
    "nasa:PIA25136"
   ],
+  "And on the ground, somebody is": [
+   "nasa:PIA25137",
+   "nasa:PIA26717"
+  ],
+  "It may be one of the": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
+  "You would have to look away": [
+   "nasa:PIA23795",
+   "nasa:PIA23797"
+  ],
+  "If you stood beside it and": [
+   "nasa:PIA26716",
+   "nasa:PIA23796"
+  ],
+  "The people inside are not hoping": [
+   "nasa:PIA17793",
+   "nasa:PIA24163"
+  ],
   "Nothing can run ahead of light": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:ARC-1977-AC77-0849"
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA04495"
   ],
   "We have about half an hour.": [
-   "nasa:GSFC_20171208_Archive_e000717",
-   "nasa:iss073e0516005"
+   "nasa:GSFC_20171208_Archive_e000390",
+   "nasa:PIA14111"
   ],
   "Every year, each of the Voyagers": [
    "nasa:PIA25782",
-   "nasa:PIA17049"
+   "nasa:PIA21477"
   ],
   "That much would run a small": [
-   "nasa:PIA21738",
-   "nasa:PIA21479"
+   "nasa:PIA21734",
+   "nasa:PIA21726"
   ],
   "So the people on the ground": [
-   "nasa:PIA21731",
-   "nasa:PIA21734"
+   "nasa:PIA21730",
+   "nasa:PIA21476"
   ],
   "First went the cameras, and then": [
    "nasa:PIA21733",
@@ -2740,20 +2957,20 @@
    "nasa:PIA17049"
   ],
   "The little thrusters that keep the": [
-   "nasa:PIA21730",
-   "nasa:PIA21736"
-  ],
-  "It needed more and more puffs": [
-   "nasa:PIA21726",
-   "nasa:PIA21477"
-  ],
-  "It had not been used since": [
-   "nasa:PIA21476",
+   "nasa:PIA21736",
    "nasa:PIA21480"
   ],
+  "It needed more and more puffs": [
+   "nasa:PIA21479",
+   "nasa:PIA21731"
+  ],
+  "It had not been used since": [
+   "nasa:PIA21738",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
   "They lit at once, in pulses": [
-   "nasa:PIA04495",
-   "nasa:PIA14111"
+   "nasa:iss073e0516005",
+   "nasa:PIA22915"
   ],
   "Only one station on the Earth": [
    "nasa:PIA23797",
@@ -2764,72 +2981,71 @@
    "nasa:PIA23796"
   ],
   "On the twenty-ninth of October they": [
-   "nasa:PIA23797",
-   "nasa:PIA23796"
-  ],
-  "Then in July of twenty twenty-three,": [
-   "nasa:PIA22915",
+   "nasa:PIA21735",
    "nasa:PIA26353"
   ],
-  "It does not sound like much.": [
+  "Then in July of twenty twenty-three,": [
    "nasa:PIA21839",
    "nasa:ARC-1977-AC77-0849"
   ],
+  "It does not sound like much.": [
+   "nasa:PIA04495",
+   "nasa:GSFC_20171208_Archive_e000390"
+  ],
   "But they did not care to": [
-   "nasa:PIA23795",
-   "nasa:PIA23796"
+   "nasa:PIA23797",
+   "nasa:PIA23795"
   ],
   "It took eighteen and a half": [
    "nasa:PIA23796",
    "nasa:PIA26353"
   ],
   "That same autumn it was the": [
-   "nasa:PIA21735",
-   "nasa:GSFC_20171208_Archive_e000390"
+   "nasa:PIA14111",
+   "nasa:PIA21477"
   ],
   "It obeyed. But the messages it": [
+   "nasa:PIA21734",
+   "nasa:PIA21726"
+  ],
+  "In March they sent a small": [
+   "nasa:PIA21730",
+   "nasa:PIA21476"
+  ],
+  "About three parts in a hundred": [
+   "nasa:PIA21733",
+   "nasa:PIA17036"
+  ],
+  "There was no one place in": [
+   "nasa:PIA21736",
+   "nasa:PIA21480"
+  ],
+  "On the eighteenth of April, twenty": [
    "nasa:GSFC_20171208_Archive_e000717",
    "nasa:iss073e0516005"
   ],
-  "In March they sent a small": [
-   "nasa:PIA21738",
-   "nasa:PIA21479"
-  ],
-  "About three parts in a hundred": [
-   "nasa:PIA21734",
-   "nasa:PIA21731"
-  ],
-  "There was no one place in": [
-   "nasa:PIA17036",
-   "nasa:PIA21733"
-  ],
-  "On the eighteenth of April, twenty": [
-   "nasa:PIA17462",
-   "nasa:PIA26275"
-  ],
   "And it was words again. It": [
-   "nasa:PIA26275",
-   "nasa:PIA17462"
+   "nasa:PIA26275"
   ],
   "There were other rescues. In October": [
    "nasa:PIA17792",
-   "nasa:PIA13277"
-  ],
-  "It turned off its main transmitter,": [
-   "nasa:PIA26150",
-   "nasa:PIA26717"
-  ],
-  "For a while nobody could find": [
-   "nasa:PIA10953",
-   "nasa:PIA17790"
-  ],
-  "By the end of November the": [
-   "nasa:PIA26718",
    "nasa:PIA23214"
   ],
+  "It turned off its main transmitter,": [
+   "nasa:PIA13277",
+   "nasa:PIA26150"
+  ],
+  "For a while nobody could find": [
+   "nasa:PIA17790",
+   "nasa:PIA26717"
+  ],
+  "By the end of November the": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
   "They had to do it from": [
-   "nasa:PIA17793",
-   "nasa:PIA26716"
+   "nasa:PIA26716",
+   "nasa:PIA17793"
   ],
   "And still there was the slow": [
    "nasa:PIA22915",
@@ -2840,12 +3056,12 @@
    "nasa:PIA26353"
   ],
   "It had been tested for half": [
-   "nasa:PIA26353",
-   "nasa:PIA16487"
+   "nasa:PIA16487",
+   "nasa:PIA21479"
   ],
   "In April of twenty twenty-six its": [
-   "nasa:PIA16487",
-   "nasa:PIA17462"
+   "nasa:PIA17462",
+   "nasa:PIA21731"
   ],
   "That summer the team did something": [
    "nasa:PIA26275",
@@ -2856,20 +3072,67 @@
    "nasa:PIA17792"
   ],
   "It is not a matter of": [
-   "nasa:PIA04495",
-   "nasa:PIA14111"
-  ],
-  "You find a warmer blanket, and": [
    "nasa:PIA21839",
    "nasa:ARC-1977-AC77-0849"
   ],
+  "You find a warmer blanket, and": [
+   "nasa:PIA04495"
+  ],
   "The signal comes down through the": [
-   "nasa:PIA26150",
-   "nasa:PIA17793"
+   "nasa:PIA17793",
+   "nasa:iss044e045215"
+  ],
+  "It falls on the white dish": [
+   "nasa:PIA21120",
+   "nasa:PIA26716"
+  ],
+  "What does it say? On most": [
+   "nasa:PIA17036",
+   "nasa:PIA17049"
+  ],
+  "It is a report from a": [
+   "nasa:PIA26719",
+   "nasa:PIA21114"
+  ],
+  "All through that year the team": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "No line was painted there. But": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "In October there was a small": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
   ],
   "The dish at Canberra found the": [
    "nasa:PIA23797",
    "nasa:PIA23795"
+  ],
+  "But there were no words in": [
+   "nasa:PIA17790",
+   "nasa:PIA21120"
+  ],
+  "It was only humming a single": [
+   "nasa:PIA22915",
+   "nasa:PIA04495"
+  ],
+  "At sixteen minutes past five, by": [
+   "nasa:PIA10953",
+   "nasa:PIA26718"
+  ],
+  "That is around a hundred and": [
+   "nasa:PIA24163",
+   "nasa:PIA25136"
+  ],
+  "If you had left home that": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "The people who had been waiting": [
+   "nasa:PIA22566",
+   "nasa:PIA17048"
   ],
   "It appeared that a list of": [
    "nasa:PIA21735",
@@ -2878,6 +3141,66 @@
   "The old papers were found and": [
    "nasa:PIA17792",
    "nasa:PIA17036"
+  ],
+  "On the eighth of December it": [
+   "nasa:PIA17049",
+   "nasa:PIA22915"
+  ],
+  "On the seventeenth they asked it": [
+   "nasa:PIA26716",
+   "nasa:PIA26719"
+  ],
+  "When these words were written, in": [
+   "nasa:PIA25137",
+   "nasa:PIA24163"
+  ],
+  "The plan was to see to": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "You may be hearing this a": [
+   "nasa:PIA13892",
+   "nasa:PIA22835"
+  ],
+  "But unexpected things do happen, and": [
+   "nasa:PIA26150",
+   "nasa:PIA26717"
+  ],
+  "Whoever asks the question goes home,": [
+   "nasa:PIA21120",
+   "nasa:iss067e302248"
+  ],
+  "The spacecraft answers at once. It": [
+   "nasa:PIA04495",
+   "nasa:PIA17036"
+  ],
+  "By then the spacecraft itself has": [
+   "nasa:PIA21114",
+   "nasa:PIA10953"
+  ],
+  "There is no loneliness in the": [
+   "nasa:PIA25136",
+   "nasa:PIA25137"
+  ],
+  "But it has been a remarkable": [
+   "nasa:PIA00450",
+   "nasa:PIA21839"
+  ],
+  "They have learned the old language": [
+   "nasa:PIA22566",
+   "nasa:PIA17048"
+  ],
+  "One day, not very far off,": [
+   "nasa:PIA13974",
+   "nasa:PIA09653"
+  ],
+  "A dish somewhere will be pointed": [
+   "nasa:iss006e28068",
+   "nasa:iss073e0982679"
+  ],
+  "It will not be the end": [
+   "nasa:PIA10748",
+   "nasa:PIA03239"
   ],
   "There is no ground to land": [
    "nasa:PIA17462",
@@ -2889,35 +3212,35 @@
   ],
   "The cold will settle into them.": [
    "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:PIA14111"
   ],
   "The arms will still be held": [
    "nasa:PIA17046",
    "nasa:PIA20118"
   ],
   "After that come the long numbers,": [
-   "nasa:PIA09653",
-   "nasa:PIA03239"
-  ],
-  "It will not pass close to": [
    "nasa:iss063e058447",
-   "nasa:iss074e0521637"
-  ],
-  "At around the same period, Voyager": [
-   "nasa:iss044e045215",
    "nasa:PIA13932"
   ],
-  "It is a good stretch of": [
+  "It will not pass close to": [
+   "nasa:iss074e0521637",
+   "nasa:GSFC_20171208_Archive_e000717"
+  ],
+  "At around the same period, Voyager": [
    "nasa:iss073e0516005",
+   "nasa:iss044e045215"
+  ],
+  "It is a good stretch of": [
+   "nasa:PIA09653",
    "nasa:iss073e0982679"
   ],
   "We do not know who it": [
-   "nasa:GSFC_20171208_Archive_e000390",
-   "nasa:GSFC_20171208_Archive_e000717"
+   "nasa:PIA03239",
+   "nasa:GSFC_20171208_Archive_e000390"
   ],
   "It will still be several light-years": [
-   "nasa:PIA14111",
-   "nasa:ARC-1977-AC77-0849"
+   "nasa:ARC-1977-AC77-0849",
+   "nasa:PIA17049"
   ],
   "The whole galaxy is turning, very": [
    "nasa:PIA10748",
@@ -2929,27 +3252,27 @@
   ],
   "The record will be there, under": [
    "nasa:PIA21741",
-   "nasa:PIA21740"
+   "nasa:PIA14113"
   ],
   "There will be a guitar, and": [
-   "nasa:PIA14113",
-   "nasa:PIA17035"
+   "nasa:PIA21740",
+   "nasa:iss063e058447"
   ],
   "Perhaps nobody will ever play it.": [
-   "nasa:PIA21740",
-   "nasa:PIA21741"
+   "nasa:iss074e0521637",
+   "nasa:GSFC_20171208_Archive_e000717"
   ],
   "That is all of the outward": [
    "nasa:PIA17793",
    "nasa:PIA26716"
   ],
   "But the dish at the far": [
-   "nasa:PIA16734",
-   "nasa:PIA17460"
-  ],
-  "They are strung out behind each": [
    "nasa:PIA16485",
    "nasa:PIA17033"
+  ],
+  "They are strung out behind each": [
+   "nasa:PIA16734",
+   "nasa:PIA16482"
   ],
   "One is passing the place where": [
    "nasa:PIA23645",
@@ -2957,11 +3280,10 @@
   ],
   "You need not wait up for": [
    "nasa:PIA23796",
-   "nasa:PIA13277"
+   "nasa:PIA23214"
   ],
   "As for you, there is nothing": [
-   "nasa:PIA09653",
-   "nasa:PIA03239"
+   "nasa:iss073e0516005"
   ]
  },
  "clips": {
@@ -4295,6 +4617,14 @@
    "title": "The Face of Phoebe",
    "frame": {}
   },
+  "nasa:PIA06191": {
+   "url": "https://images-assets.nasa.gov/image/PIA06191/PIA06191~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/SSI",
+   "page": "https://images.nasa.gov/details/PIA06191",
+   "title": "Enceladus Mosaic",
+   "frame": {}
+  },
   "nasa:PIA06193": {
    "url": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~large.jpg",
    "sec": 0,
@@ -5539,13 +5869,6 @@
     "lift": 1.5
    },
    "rights_ok_because": "The credit is a NASA astronaut on the Space Station (Chris Williams); no other owner is named."
-  },
-  "pb:151490": {
-   "url": "https://cdn.pixabay.com/video/2023/02/21/151490-800921102_medium.mp4",
-   "sec": 26,
-   "by": "Rockey223",
-   "page": "https://pixabay.com/videos/id-151490/",
-   "title": "whale, marine mammal, open ocean, blue water, aerial view, wildlife, swimming, s"
   },
   "pb:244188": {
    "url": "https://cdn.pixabay.com/video/2024/12/01/244188_medium.mp4",

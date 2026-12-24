@@ -729,7 +729,7 @@ That summer the team did something bolder with Voyager Two. In a single step the
 It is not a matter of rescue any longer. Everyone knows how it ends. It is more like looking after someone very old, whom you are fond of. You find a warmer blanket, and move the lamp a little closer, and sit with them.
 
 ## Hour Twenty-Four: Somebody Is Listening
-visuals: Goldstone dish at sunrise, JPL mission control, Voyager 1 in deep space artist concept, Goldstone dish at night, Madrid Deep Space Station 63, The Sun as a star among stars, Heliosphere map with both Voyagers
+visuals: Goldstone dish at sunset, JPL mission control, Voyager 1 in deep space artist concept, Goldstone dish at night, Madrid Deep Space Station 63, The Sun as a star among stars, Heliosphere map with both Voyagers
 
 The signal comes down through the air. After a day in the emptiness it goes through the whole depth of the sky, clouds and all, in far less time than it takes to blink. It falls on the white dish and is gone. By now it carries only a fraction of a billion billionth of a watt. And yet the dish hears it.
 
