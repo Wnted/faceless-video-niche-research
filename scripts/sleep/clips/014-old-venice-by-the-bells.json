@@ -1839,10 +1839,10 @@
    "page": "https://www.metmuseum.org/art/collection/search/436904",
    "frame": {
     "crop": [
-     0.43,
-     0.4857,
-     0.93,
-     0.7143
+     0.38,
+     0.3928,
+     0.98,
+     0.6672
     ],
     "lift": 1.35
    }
@@ -8014,10 +8014,10 @@
    "page": "https://www.metmuseum.org/art/collection/search/438544",
    "frame": {
     "crop": [
-     0.05,
-     0.3918,
-     0.95,
-     0.8082
+     0.17,
+     0.1773,
+     0.83,
+     0.4827
     ]
    }
   },

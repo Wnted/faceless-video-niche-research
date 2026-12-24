@@ -311,6 +311,22 @@ def test_museum_picture_is_cropped_downloaded_once_and_called_historical_art(box
     assert "historical art" in text and "public domain" in text and text.endswith("By Canaletto.") and "NASA" not in text and "Stock" not in text
 
 
+def test_own_drawing_is_read_from_the_repository_and_named_in_the_credit(box, monkeypatch):
+    import subprocess
+    from PIL import Image
+    monkeypatch.setattr(L, "ROOT", box); (box / "assets").mkdir(exist_ok=True)
+    im = Image.new("RGB", (1920, 1080), (200, 40, 40)); im.paste((40, 40, 200), (960, 0, 1920, 1080)); im.save(box / "assets" / "a.webp")
+    monkeypatch.setattr(L.facts.requests, "get", lambda *a, **k: pytest.fail("a drawing is never downloaded"))
+    half = {"file": "assets/a.webp", "sec": 20, "frame": {"crop": [.5, .25, 1, .75], "fit": "cover"}}
+    (box / "clips").mkdir(exist_ok=True)
+    (box / "clips" / "ep.json").write_text(json.dumps({"note": "Drawn in code.", "pins": {"q": ["art:a.2"]}, "clips": {"art:a.2": half, "art:out": {"file": "assets/../b.webp"}}}))
+    c = L.Clips("ep", box); png = box / "a.png"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(c("q", 5, box, set())), "-frames:v", "1", str(png)], check=True)
+    px = Image.open(png).convert("RGB"); assert px.size == (1920, 1080) and px.getpixel((20, 540))[2] > 150 > px.getpixel((20, 540))[0]
+    assert "made for this video" in c.credit() and "not photographs" in c.credit() and "NASA" not in c.credit() and c.credit().endswith("Drawn in code.")
+    with pytest.raises(RuntimeError): c.fetch("art:out")
+
+
 def test_nasa_video_pin_uses_the_approved_stretch(box, monkeypatch):
     import nasa_media
     class R:
@@ -374,7 +390,7 @@ def test_pin_files_are_complete():
         terms = {ep["intro_visual"]} | {l["visual"] for c in ep["chapters"] for l in c["lines"]}
         assert terms <= set(d["pins"]), terms - set(d["pins"])
         for q, ids in d["pins"].items():
-            assert ids and all(d["clips"][i]["url"].startswith("https://") for i in ids), q
+            assert ids and all((ROOT / d["clips"][i]["file"]).is_file() if i.startswith("art:") else d["clips"][i]["url"].startswith("https://") for i in ids), q
             assert not set(ids) & set(d.get("avoid", [])), q
         assert all(c.get("by") for i, c in d["clips"].items() if i.startswith("nasa:"))
         for i, c in d["clips"].items():  # every museum picture carries its rights: who made it, where it hangs, its number, licence and page
@@ -398,9 +414,18 @@ def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):
     assert report.FORMAT_WF["longform_sleep"] == "longform-sleep.yml"
 
 
-def test_life_of_the_sun_waits_for_15_january_behind_rome(tmp_path, monkeypatch):
+def test_ancient_rome_is_fully_pinned_and_waits_for_its_day():
+    import datetime as dt
+    p = next((ROOT / "scripts/sleep").glob("003-*.md")); ep = L.load_episode(p); d = json.loads((ROOT / "scripts/sleep/clips" / f"{p.stem}.json").read_text())
+    used = {l["visual"] for c in ep["chapters"] for l in c["lines"] if l.get("visual")} | {ep["intro_visual"]}
+    assert used <= set(d["pins"]) and len(used) > 300 and "not_before: 2027-01-19" in p.read_text()
+    assert not [i for i in d["clips"] if not i.startswith(("art:", "pb:"))]  # drawings of our own and free stock clips only
+    assert all((ROOT / c["file"]).resolve().is_relative_to(ROOT / "assets/rome") for i, c in d["clips"].items() if i.startswith("art:"))
+
+
+def test_life_of_the_sun_waits_for_15_january_before_rome(tmp_path, monkeypatch):
     ids = {e["id"][:3]: e["id"] for e in L.episodes()}
     monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json")
-    order = [e["id"][:3] for e in L.episodes()]; assert order.index("003") < order.index("013") < order.index("004")
+    order = [e["id"][:3] for e in L.episodes()]; assert order.index("013") < order.index("003") < order.index("004")
     L.STATE.write_text(json.dumps({"made": [{"episode": e["id"]} for e in L.episodes() if e["order"] < 14]}))
     assert L.next_episode("2027-01-14") is None and L.next_episode("2027-01-15")["id"] == ids["013"]

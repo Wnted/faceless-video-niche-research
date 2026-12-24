@@ -1,0 +1,8909 @@
+{
+ "about": "Pictures for episode 003. Free stock footage cannot carry an hour of ancient Rome without modern people, cars and signs, so rooms, people, maps and buildings are drawn by tools/rome_scenes.py (ids art:, files in assets/rome) and stock clips (Pixabay) only show fire, sky, water, fields, animals and ruins. Every line has its own term, in the order of the script.",
+ "note": "The filmed ruins and aqueducts are Roman remains in several countries, not always the place being described.",
+ "pins": {
+  "rome before sunrise": [
+   "art:city_dawn",
+   "art:lamp_night"
+  ],
+  "roman rooster 1-1": [
+   "art:rooster",
+   "art:city_night.0-30-60"
+  ],
+  "roman lamp night 1-2": [
+   "art:lamp_night.0-30-60",
+   "art:lamp_night"
+  ],
+  "roman lamp night 1-3": [
+   "art:lamp_night.10-40-42",
+   "pb:206803"
+  ],
+  "roman rooster 1-4": [
+   "art:rooster.25-25-60",
+   "pb:154675"
+  ],
+  "roman pb307036 1-5": [
+   "pb:307036",
+   "art:city_dawn.30-20-60"
+  ],
+  "roman city dawn 1-6": [
+   "art:city_dawn",
+   "art:trajan_column.0-20-65"
+  ],
+  "roman city night 1-7": [
+   "art:city_night",
+   "art:city_dawn.40-40-55"
+  ],
+  "roman moon window 1-8": [
+   "art:moon_window",
+   "art:city_night.35-20-60"
+  ],
+  "roman seven hills 1-9": [
+   "art:seven_hills.25-10-65",
+   "art:seven_hills"
+  ],
+  "roman city night 1-10": [
+   "art:city_night.20-30-55",
+   "art:night_cart"
+  ],
+  "roman night cart 1-11": [
+   "art:night_cart.20-45-50",
+   "art:night_cart.0-20-65"
+  ],
+  "roman city night 1-12": [
+   "art:city_night.35-35-45",
+   "pb:11721"
+  ],
+  "roman writing table 1-13": [
+   "art:writing_table",
+   "art:open_scroll.20-15-55"
+  ],
+  "roman vesuvius 1-14": [
+   "art:vesuvius",
+   "art:painted_wall",
+   "art:loaves"
+  ],
+  "roman street 1-15": [
+   "art:street.10-20-65"
+  ],
+  "roman city dawn 2-1": [
+   "art:city_dawn.0-25-60",
+   "pb:30850"
+  ],
+  "roman lamp night 2-2": [
+   "art:lamp_night.30-10-65",
+   "art:insula_cut"
+  ],
+  "roman insula cut 2-3": [
+   "art:insula_cut.30-45-45",
+   "art:insula_cut.30-8-50"
+  ],
+  "roman stairs 2-4": [
+   "art:stairs.15-10-70",
+   "art:lamp_night.5-25-65"
+  ],
+  "roman builders 2-5": [
+   "art:builders.40-20-55"
+  ],
+  "roman insula cut 2-6": [
+   "art:insula_cut.35-15-40",
+   "art:food_counter.10-30-60"
+  ],
+  "roman watchmen 2-7": [
+   "art:watchmen",
+   "art:torches_home.0-20-60"
+  ],
+  "roman watchmen 2-8": [
+   "art:watchmen.15-40-50"
+  ],
+  "roman atrium 2-9": [
+   "art:atrium.20-0-65",
+   "art:peristyle.0-20-60"
+  ],
+  "roman atrium 2-10": [
+   "art:atrium.25-40-55",
+   "art:peristyle.20-35-60"
+  ],
+  "roman dining room 2-11": [
+   "art:dining_room.0-0-55",
+   "art:dining_room.35-0-60"
+  ],
+  "roman dog mosaic 2-12": [
+   "art:dog_mosaic",
+   "art:dog_mosaic.20-10-60",
+   "art:dog_mosaic.0-30-55"
+  ],
+  "roman cat mosaic 2-13": [
+   "art:cat_mosaic"
+  ],
+  "roman doorway dog 2-14": [
+   "art:doorway_dog",
+   "art:doorway_dog.20-35-60"
+  ],
+  "roman lamp out 3-1": [
+   "art:lamp_out.45-5-55",
+   "art:lamp_out"
+  ],
+  "roman lamp out 3-2": [
+   "art:lamp_out.0-30-60",
+   "art:lamp_out.10-45-45"
+  ],
+  "roman city dawn 3-3": [
+   "art:city_dawn.35-30-60"
+  ],
+  "roman lararium 3-4": [
+   "art:lararium",
+   "art:lararium.30-10-45"
+  ],
+  "roman lararium 3-5": [
+   "art:lararium.0-40-60"
+  ],
+  "roman clothes 3-6": [
+   "art:clothes",
+   "art:loom"
+  ],
+  "roman clothes 3-7": [
+   "art:clothes.0-30-40"
+  ],
+  "roman clothes 3-8": [
+   "art:clothes.42-25-45",
+   "art:toga_flat.5-10-70"
+  ],
+  "roman toga flat 3-9": [
+   "art:toga_flat",
+   "art:salutatio.15-40-50"
+  ],
+  "roman forum 3-10": [
+   "art:forum.0-45-50"
+  ],
+  "roman forum 3-11": [
+   "art:forum.30-40-60",
+   "art:rostra.20-5-60"
+  ],
+  "roman daily acts 3-12": [
+   "art:daily_acts.20-40-55",
+   "art:street.35-20-60"
+  ],
+  "roman clothes 3-13": [
+   "art:clothes.18-25-45",
+   "art:clothes.60-25-40"
+  ],
+  "roman pb206910 3-14": [
+   "pb:206910",
+   "art:clothes.55-20-45"
+  ],
+  "roman loom 3-15": [
+   "art:loom.35-30-55",
+   "art:painted_statue.45-15-45"
+  ],
+  "roman sandals 3-16": [
+   "art:sandals",
+   "art:sandals.15-10-60"
+  ],
+  "roman barber 3-17": [
+   "art:barber",
+   "art:barber.20-40-50"
+  ],
+  "roman bearded bust 3-18": [
+   "art:bearded_bust.45-5-55"
+  ],
+  "roman bearded bust 3-19": [
+   "art:bearded_bust"
+  ],
+  "roman city morning 4-1": [
+   "art:city_morning",
+   "pb:236096"
+  ],
+  "roman loaves 4-2": [
+   "art:loaves",
+   "art:egg_to_apple.20-40-55"
+  ],
+  "roman bakery 4-3": [
+   "art:bakery",
+   "art:bakery.0-20-60"
+  ],
+  "roman vesuvius 4-4": [
+   "art:vesuvius.15-15-70",
+   "art:vesuvius.0-30-60"
+  ],
+  "roman donkey mill 4-5": [
+   "art:donkey_mill.15-30-60",
+   "art:bakery.55-10-45"
+  ],
+  "roman donkey mill 4-6": [
+   "art:donkey_mill.30-30-45",
+   "art:donkey_mill"
+  ],
+  "roman donkey mill 4-7": [
+   "art:donkey_mill.45-35-50",
+   "art:donkey_mill.0-20-60"
+  ],
+  "roman baker tomb 4-8": [
+   "art:baker_tomb",
+   "art:baker_tomb.35-15-60"
+  ],
+  "roman baker tomb 4-9": [
+   "art:baker_tomb.12-40-45",
+   "art:baker_tomb.18-15-42"
+  ],
+  "roman bakery 4-10": [
+   "art:bakery.10-40-50",
+   "art:loaves.10-40-55"
+  ],
+  "roman grain dole 4-11": [
+   "art:grain_dole",
+   "art:grain_dole.28-45-50"
+  ],
+  "roman pb17285 4-12": [
+   "pb:17285",
+   "pb:187354"
+  ],
+  "roman salutatio 4-13": [
+   "art:salutatio",
+   "art:salutatio.0-30-60"
+  ],
+  "roman atrium 4-14": [
+   "art:atrium",
+   "art:salutatio.45-35-55"
+  ],
+  "roman forum 4-15": [
+   "art:forum.0-30-65"
+  ],
+  "roman forum 4-16": [
+   "art:forum.35-35-65"
+  ],
+  "roman city morning 5-1": [
+   "art:city_morning.0-20-65",
+   "art:school"
+  ],
+  "roman school 5-2": [
+   "art:school.35-40-60",
+   "art:street.0-45-50"
+  ],
+  "roman school 5-3": [
+   "art:school.0-40-60",
+   "art:wax_tablet"
+  ],
+  "roman wax tablet 5-4": [
+   "art:wax_tablet.45-20-55",
+   "art:wax_tablet.15-10-55"
+  ],
+  "roman wax tablet 5-5": [
+   "art:wax_tablet.35-40-55",
+   "art:wax_tablet.5-30-45"
+  ],
+  "roman numerals 5-6": [
+   "art:numerals",
+   "art:numerals.10-10-60"
+  ],
+  "roman numerals 5-7": [
+   "art:numerals.35-40-55",
+   "art:arch_titus.30-10-45"
+  ],
+  "roman numerals 5-8": [
+   "art:numerals.30-10-60",
+   "art:abacus.20-20-60"
+  ],
+  "roman abacus 5-9": [
+   "art:abacus",
+   "art:abacus.15-30-45"
+  ],
+  "roman school 5-10": [
+   "art:school.20-25-65",
+   "art:open_scroll"
+  ],
+  "roman pb184069 5-11": [
+   "pb:184069",
+   "art:sailing_ship"
+  ],
+  "roman school 5-12": [
+   "art:school.55-20-45",
+   "pb:187355"
+  ],
+  "roman potter 5-13": [
+   "art:potter",
+   "art:loom.45-40-50"
+  ],
+  "roman toys 5-14": [
+   "art:toys",
+   "art:toys.5-45-50"
+  ],
+  "roman toys 5-15": [
+   "art:toys.15-40-55",
+   "art:atrium.15-20-60"
+  ],
+  "roman salutatio 5-16": [
+   "art:salutatio.30-30-60",
+   "art:atrium.0-30-55"
+  ],
+  "roman toga flat 5-17": [
+   "art:toga_flat.55-30-45",
+   "art:clothes.55-30-45"
+  ],
+  "roman lararium 5-18": [
+   "art:lararium.10-20-60",
+   "art:clothes.30-25-45"
+  ],
+  "roman siesta 5-19": [
+   "art:siesta.20-45-50",
+   "art:school.25-40-50"
+  ],
+  "roman forum 6-1": [
+   "art:forum",
+   "pb:222448"
+  ],
+  "roman forum 6-2": [
+   "art:forum.50-30-50",
+   "art:forum.0-20-60"
+  ],
+  "roman reeds 6-3": [
+   "art:reeds",
+   "art:reeds.35-35-50"
+  ],
+  "roman forum 6-4": [
+   "art:forum.15-45-50",
+   "art:forum.40-20-55"
+  ],
+  "roman rostra 6-5": [
+   "art:rostra.55-20-45"
+  ],
+  "roman rostra 6-6": [
+   "art:rostra.0-40-55",
+   "art:rostra.10-10-60"
+  ],
+  "roman arch titus 6-7": [
+   "art:arch_titus.25-40-60",
+   "art:arch_titus.0-0-55"
+  ],
+  "roman arch titus 6-8": [
+   "art:arch_titus",
+   "art:column_band.10-25-55"
+  ],
+  "roman arch titus 6-9": [
+   "art:arch_titus.30-55-40",
+   "art:arch_titus.0-20-60"
+  ],
+  "roman rostra 6-10": [
+   "art:rostra.20-40-55"
+  ],
+  "roman golden stone 6-11": [
+   "art:golden_stone"
+  ],
+  "roman daily acts 6-12": [
+   "art:daily_acts",
+   "art:daily_acts.25-5-55"
+  ],
+  "roman daily acts 6-13": [
+   "art:daily_acts.30-45-50",
+   "art:city_noon.30-20-60"
+  ],
+  "roman trajan column 6-14": [
+   "art:trajan_column",
+   "art:trajan_column.35-0-45"
+  ],
+  "roman column band 6-15": [
+   "art:column_band",
+   "art:trajan_column.40-20-40"
+  ],
+  "roman column band 6-16": [
+   "art:column_band.0-30-50"
+  ],
+  "roman street 7-1": [
+   "art:street.20-30-60",
+   "art:litter.0-45-50"
+  ],
+  "roman street 7-2": [
+   "art:street",
+   "art:street.0-40-45"
+  ],
+  "roman street 7-3": [
+   "art:street.22-40-42",
+   "art:insula_cut.25-55-45"
+  ],
+  "roman street 7-4": [
+   "art:street.55-40-45",
+   "art:barber.0-30-60"
+  ],
+  "roman food counter 7-5": [
+   "art:food_counter",
+   "art:food_counter.20-20-55"
+  ],
+  "roman food counter 7-6": [
+   "art:food_counter.5-55-45",
+   "art:food_counter.50-55-42"
+  ],
+  "roman stepping stones 7-7": [
+   "art:stepping_stones.15-40-60",
+   "art:stepping_stones.25-35-50"
+  ],
+  "roman stepping stones 7-8": [
+   "art:stepping_stones",
+   "art:stepping_stones.30-55-45"
+  ],
+  "roman stepping stones 7-9": [
+   "art:stepping_stones.15-20-50",
+   "art:painted_wall"
+  ],
+  "roman painted wall 7-10": [
+   "art:painted_wall.40-5-60",
+   "art:painted_wall.0-5-55"
+  ],
+  "roman litter 7-11": [
+   "art:litter"
+  ],
+  "roman litter 7-12": [
+   "art:litter.20-30-60",
+   "art:street.5-20-65"
+  ],
+  "roman trajans market 7-13": [
+   "art:trajans_market",
+   "art:trajans_market.20-25-60"
+  ],
+  "roman trajans market 7-14": [
+   "art:trajans_market.35-40-55"
+  ],
+  "roman trajans market 7-15": [
+   "art:trajans_market.0-40-50"
+  ],
+  "roman potter 8-1": [
+   "art:potter.40-35-60",
+   "art:smith.15-30-55"
+  ],
+  "roman potter 8-2": [
+   "art:potter.50-55-40",
+   "art:lamp_evening.0-45-50"
+  ],
+  "roman potter 8-3": [
+   "art:potter.0-5-50"
+  ],
+  "roman potter 8-4": [
+   "art:potter.40-20-55",
+   "art:potter.5-0-65"
+  ],
+  "roman glass 8-5": [
+   "art:glass",
+   "art:glass.25-40-50"
+  ],
+  "roman glass 8-6": [
+   "art:glass.58-30-40"
+  ],
+  "roman glass 8-7": [
+   "art:glass.50-20-50"
+  ],
+  "roman glass 8-8": [
+   "art:glass.0-20-55",
+   "art:smith.15-30-65"
+  ],
+  "roman loom 8-9": [
+   "art:loom.10-10-60",
+   "art:loom.12-50-40"
+  ],
+  "roman loom 8-10": [
+   "art:loom.55-45-45",
+   "pb:73548"
+  ],
+  "roman fullers 8-11": [
+   "art:fullers"
+  ],
+  "roman fullers 8-12": [
+   "art:fullers.0-40-50",
+   "art:fullers.40-20-60"
+  ],
+  "roman pb110683 8-13": [
+   "pb:110683"
+  ],
+  "roman golden stone 8-14": [
+   "art:golden_stone.30-10-55",
+   "pb:33240"
+  ],
+  "roman builders 8-15": [
+   "art:builders",
+   "art:builders.0-10-60"
+  ],
+  "roman brick stamp 8-16": [
+   "art:brick_stamp",
+   "art:builders.45-35-45"
+  ],
+  "roman brick stamp 8-17": [
+   "art:brick_stamp.25-15-55",
+   "pb:65998"
+  ],
+  "roman builders 8-18": [
+   "art:builders.42-15-50"
+  ],
+  "roman quay 9-1": [
+   "art:quay",
+   "art:barge_tow.0-10-65"
+  ],
+  "roman quay 9-2": [
+   "art:quay.15-30-60",
+   "art:portus.0-5-70"
+  ],
+  "roman portus 9-3": [
+   "art:portus",
+   "art:portus.20-10-45"
+  ],
+  "roman barge tow 9-4": [
+   "art:barge_tow.35-20-60"
+  ],
+  "roman barge tow 9-5": [
+   "art:barge_tow",
+   "art:barge_tow.0-50-50"
+  ],
+  "roman barge tow 9-6": [
+   "art:barge_tow.35-30-55",
+   "art:barge_tow.0-30-60"
+  ],
+  "roman reeds 9-7": [
+   "art:reeds.30-25-60",
+   "art:barge_tow.45-25-45"
+  ],
+  "roman quay 9-8": [
+   "art:quay.0-45-55",
+   "art:warehouse"
+  ],
+  "roman warehouse 9-9": [
+   "art:warehouse.20-55-45",
+   "art:warehouse.15-25-60"
+  ],
+  "roman warehouse 9-10": [
+   "art:warehouse.40-40-45",
+   "art:warehouse.0-30-55"
+  ],
+  "roman testaccio 9-11": [
+   "art:testaccio.0-45-50",
+   "art:quay.50-50-50"
+  ],
+  "roman testaccio 9-12": [
+   "art:testaccio",
+   "art:testaccio.15-30-55"
+  ],
+  "roman testaccio 9-13": [
+   "art:testaccio.30-10-60",
+   "art:testaccio.40-0-60"
+  ],
+  "roman testaccio 9-14": [
+   "art:testaccio.20-40-40"
+  ],
+  "roman testaccio 9-15": [
+   "art:testaccio.0-5-65",
+   "art:city_noon"
+  ],
+  "roman tiber island 9-16": [
+   "art:tiber_island",
+   "art:tiber_island.20-25-60"
+  ],
+  "roman tiber island 9-17": [
+   "art:tiber_island.5-45-45",
+   "art:tiber_island.50-25-50"
+  ],
+  "roman tiber island 9-18": [
+   "art:tiber_island.25-35-45"
+  ],
+  "roman pb218961 10-1": [
+   "pb:218961",
+   "pb:104572"
+  ],
+  "roman pb237808 10-2": [
+   "pb:237808"
+  ],
+  "roman aqueduct section 10-3": [
+   "art:aqueduct_section",
+   "art:aqueduct_section.0-30-55"
+  ],
+  "roman clear channel 10-4": [
+   "art:clear_channel",
+   "pb:282556"
+  ],
+  "roman clear channel 10-5": [
+   "art:clear_channel.25-30-50"
+  ],
+  "roman aqueduct section 10-6": [
+   "art:aqueduct_section.35-35-55",
+   "art:aqueduct_land.35-20-60"
+  ],
+  "roman aqueduct land 10-7": [
+   "art:aqueduct_land",
+   "art:aqueduct_land.5-30-55"
+  ],
+  "roman water shares 10-8": [
+   "art:water_shares",
+   "art:water_shares.20-5-60"
+  ],
+  "roman street fountain 10-9": [
+   "art:street_fountain.0-30-60",
+   "art:street_fountain"
+  ],
+  "roman lead pipe 10-10": [
+   "art:lead_pipe",
+   "art:lead_pipe.10-35-60"
+  ],
+  "roman lead pipe 10-11": [
+   "art:lead_pipe.35-30-60",
+   "art:aqueduct_land.0-30-60"
+  ],
+  "roman writing table 10-12": [
+   "art:writing_table.10-35-50",
+   "art:writing_table.25-25-65"
+  ],
+  "roman clear channel 10-13": [
+   "art:clear_channel.15-20-70",
+   "art:aqueduct_section.20-20-55"
+  ],
+  "roman pb25301 10-14": [
+   "pb:25301",
+   "art:street_fountain.25-30-50"
+  ],
+  "roman street fountain 10-15": [
+   "art:street_fountain.35-45-45"
+  ],
+  "roman pb81995 10-16": [
+   "pb:81995",
+   "art:clear_channel.30-50-45"
+  ],
+  "roman pb104572 10-17": [
+   "pb:104572"
+  ],
+  "roman pantheon front 11-1": [
+   "art:pantheon_front.40-5-60",
+   "art:altar.25-0-55"
+  ],
+  "roman altar 11-2": [
+   "art:altar",
+   "art:altar.35-40-45"
+  ],
+  "roman altar 11-3": [
+   "art:altar.0-35-60",
+   "art:city_morning.25-20-50"
+  ],
+  "roman lararium 11-4": [
+   "art:lararium.28-20-40",
+   "art:altar.45-35-55"
+  ],
+  "roman altar 11-5": [
+   "art:altar.30-45-40"
+  ],
+  "roman vesta 11-6": [
+   "art:vesta"
+  ],
+  "roman vesta 11-7": [
+   "art:vesta.15-40-60"
+  ],
+  "roman vesta 11-8": [
+   "art:vesta.30-20-45"
+  ],
+  "roman pantheon front 11-9": [
+   "art:pantheon_front",
+   "art:pantheon_front.10-20-55"
+  ],
+  "roman pantheon morning 11-10": [
+   "art:pantheon_morning",
+   "art:pantheon_noon.20-5-60"
+  ],
+  "roman pantheon noon 11-11": [
+   "art:pantheon_noon",
+   "art:pantheon_morning.25-0-50"
+  ],
+  "roman pantheon noon 11-12": [
+   "art:pantheon_noon.30-0-40",
+   "art:pantheon_late.20-10-60"
+  ],
+  "roman pantheon morning 11-13": [
+   "art:pantheon_morning.22-30-45"
+  ],
+  "roman pantheon late 11-14": [
+   "art:pantheon_late",
+   "art:pantheon_noon.25-45-50"
+  ],
+  "roman painted statue 11-15": [
+   "art:painted_statue",
+   "art:painted_statue.18-15-45"
+  ],
+  "roman painted statue 11-16": [
+   "art:painted_statue.50-20-40",
+   "art:painted_statue.10-5-70"
+  ],
+  "roman isis temple 11-17": [
+   "art:isis_temple",
+   "art:mithraeum"
+  ],
+  "roman mithraeum 11-18": [
+   "art:mithraeum.0-45-55",
+   "art:mithraeum.30-55-45"
+  ],
+  "roman sundial 12-1": [
+   "art:sundial",
+   "art:city_noon.0-20-60"
+  ],
+  "roman food counter 12-2": [
+   "art:food_counter.30-40-45",
+   "art:loaves.25-45-50"
+  ],
+  "roman siesta 12-3": [
+   "art:siesta"
+  ],
+  "roman siesta 12-4": [
+   "art:siesta.25-50-45",
+   "art:twelve_hours"
+  ],
+  "roman twelve hours 12-5": [
+   "art:twelve_hours.20-15-60",
+   "art:twelve_hours.10-40-60"
+  ],
+  "roman pb121876 12-6": [
+   "pb:121876",
+   "art:sundial.25-20-55"
+  ],
+  "roman sundial 12-7": [
+   "art:sundial.30-20-42",
+   "pb:234685"
+  ],
+  "roman sundial 12-8": [
+   "art:sundial.15-10-70",
+   "pb:23872"
+  ],
+  "roman obelisk 12-9": [
+   "art:obelisk"
+  ],
+  "roman obelisk 12-10": [
+   "art:obelisk.15-30-60",
+   "art:obelisk.30-0-50"
+  ],
+  "roman water clock 12-11": [
+   "art:water_clock",
+   "art:water_clock.40-15-45"
+  ],
+  "roman water clock 12-12": [
+   "art:water_clock.45-30-40"
+  ],
+  "roman water clock 12-13": [
+   "art:water_clock.20-20-60",
+   "art:siesta.10-30-65"
+  ],
+  "roman siesta 12-14": [
+   "art:siesta.20-40-55"
+  ],
+  "roman siesta 12-15": [
+   "art:siesta.0-55-45"
+  ],
+  "roman insula cut 12-16": [
+   "art:insula_cut.28-5-45"
+  ],
+  "roman insula cut 12-17": [
+   "art:insula_cut.40-12-40",
+   "art:atrium.20-35-60"
+  ],
+  "roman lamp day 12-18": [
+   "art:lamp_day.0-30-60"
+  ],
+  "roman city noon 13-1": [
+   "art:city_noon.35-15-60",
+   "pb:185860"
+  ],
+  "roman colosseum 13-2": [
+   "art:colosseum.0-40-60",
+   "art:awning.20-20-55"
+  ],
+  "roman lamp day 13-3": [
+   "art:lamp_day.40-0-60",
+   "art:colosseum.40-30-60"
+  ],
+  "roman colosseum 13-4": [
+   "art:colosseum",
+   "art:colosseum.15-10-60"
+  ],
+  "roman awning 13-5": [
+   "art:awning",
+   "art:awning.0-25-60"
+  ],
+  "roman colosseum 13-6": [
+   "art:colosseum.30-20-45",
+   "art:golden_stone.35-0-60"
+  ],
+  "roman colosseum 13-7": [
+   "art:colosseum.20-55-45"
+  ],
+  "roman awning 13-8": [
+   "art:awning.15-0-60"
+  ],
+  "roman awning 13-9": [
+   "art:awning.40-0-55"
+  ],
+  "roman awning 13-10": [
+   "art:awning.25-35-60",
+   "art:city_noon.20-25-45"
+  ],
+  "roman circus 13-11": [
+   "art:circus",
+   "art:circus.0-10-60"
+  ],
+  "roman circus 13-12": [
+   "art:circus.0-50-50",
+   "art:circus.45-45-45"
+  ],
+  "roman circus 13-13": [
+   "art:circus.25-30-45"
+  ],
+  "roman colosseum 13-14": [
+   "art:colosseum.0-45-50",
+   "art:street.30-40-55"
+  ],
+  "roman pb344672 13-15": [
+   "pb:344672"
+  ],
+  "roman city gold 14-1": [
+   "art:city_gold",
+   "art:bath_hall.0-20-60"
+  ],
+  "roman pantheon front 14-2": [
+   "art:pantheon_front.25-30-65",
+   "art:bath_hall",
+   "art:insula_cut.0-20-65"
+  ],
+  "roman street 14-3": [
+   "art:street.35-20-60",
+   "art:bath_hall.50-40-50"
+  ],
+  "roman bath hall 14-4": [
+   "art:bath_hall.0-45-50",
+   "art:ball_court.45-35-55"
+  ],
+  "roman ball court 14-5": [
+   "art:ball_court",
+   "art:ball_court.10-40-50"
+  ],
+  "roman oil and scraper 14-6": [
+   "art:oil_and_scraper",
+   "art:oil_and_scraper.10-30-50"
+  ],
+  "roman oil and scraper 14-7": [
+   "art:oil_and_scraper.50-40-45"
+  ],
+  "roman hot room 14-8": [
+   "art:hot_room",
+   "art:bath_hall.20-40-60"
+  ],
+  "roman bath hall 14-9": [
+   "art:bath_hall.25-10-55"
+  ],
+  "roman hot room 14-10": [
+   "art:hot_room.20-50-50",
+   "art:hypocaust.20-35-60"
+  ],
+  "roman hypocaust 14-11": [
+   "art:hypocaust.15-55-45",
+   "art:hypocaust"
+  ],
+  "roman hot room 14-12": [
+   "art:hot_room.0-20-60",
+   "art:hot_room.50-40-50"
+  ],
+  "roman library 14-13": [
+   "art:library",
+   "art:ball_court.0-20-65"
+  ],
+  "roman bath hall 14-14": [
+   "art:bath_hall.5-5-65"
+  ],
+  "roman bath hall 14-15": [
+   "art:bath_hall.30-45-50",
+   "art:hot_room.30-10-50"
+  ],
+  "roman bath hall 14-16": [
+   "art:bath_hall.0-10-45",
+   "art:ball_court.40-10-60"
+  ],
+  "roman ball court 14-17": [
+   "art:ball_court.55-40-45"
+  ],
+  "roman city gold 14-18": [
+   "art:city_gold.35-15-60"
+  ],
+  "roman writing table 15-1": [
+   "art:writing_table.40-15-60",
+   "art:open_scroll.0-15-60"
+  ],
+  "roman open scroll 15-2": [
+   "art:open_scroll.35-15-60"
+  ],
+  "roman papyrus 15-3": [
+   "art:papyrus",
+   "art:papyrus.10-5-55"
+  ],
+  "roman papyrus strips 15-4": [
+   "art:papyrus_strips"
+  ],
+  "roman writing table 15-5": [
+   "art:writing_table.25-45-45",
+   "art:papyrus_strips.60-15-40"
+  ],
+  "roman open scroll 15-6": [
+   "art:open_scroll.25-25-45"
+  ],
+  "roman library 15-7": [
+   "art:library.0-10-60",
+   "art:library.5-45-50"
+  ],
+  "roman library 15-8": [
+   "art:library.35-10-55",
+   "art:library.0-0-45"
+  ],
+  "roman codex 15-9": [
+   "art:codex"
+  ],
+  "roman codex 15-10": [
+   "art:codex.40-35-45"
+  ],
+  "roman codex 15-11": [
+   "art:codex.12-30-60"
+  ],
+  "roman writing table 15-12": [
+   "art:writing_table.5-40-60",
+   "pb:216471"
+  ],
+  "roman peristyle 15-13": [
+   "art:peristyle",
+   "art:vesuvius.30-10-55"
+  ],
+  "roman pb206910 15-14": [
+   "pb:206910",
+   "art:writing_table.20-40-55",
+   "art:sandals.20-20-60"
+  ],
+  "roman clothes 15-15": [
+   "art:clothes.45-20-50",
+   "art:library.10-20-50"
+  ],
+  "roman library 15-16": [
+   "art:library.25-50-50"
+  ],
+  "roman library 15-17": [
+   "art:library.48-50-40",
+   "art:open_scroll.10-25-60"
+  ],
+  "roman codex 15-18": [
+   "art:codex.50-5-50"
+  ],
+  "roman kitchen 16-1": [
+   "art:kitchen",
+   "art:kitchen.5-30-55"
+  ],
+  "roman not yet 16-2": [
+   "art:not_yet.45-5-55"
+  ],
+  "roman not yet 16-3": [
+   "art:not_yet",
+   "art:not_yet.5-15-55"
+  ],
+  "roman pb273476 16-4": [
+   "pb:273476"
+  ],
+  "roman pepper route 16-5": [
+   "art:pepper_route.35-35-65",
+   "pb:187355"
+  ],
+  "roman pepper route 16-6": [
+   "art:pepper_route"
+  ],
+  "roman pepper route 16-7": [
+   "art:pepper_route.0-0-50"
+  ],
+  "roman writing table 16-8": [
+   "art:writing_table.15-50-40"
+  ],
+  "roman kitchen 16-9": [
+   "art:kitchen.20-35-50"
+  ],
+  "roman kitchen 16-10": [
+   "art:kitchen.55-35-45",
+   "art:kitchen.60-10-40"
+  ],
+  "roman macellum 16-11": [
+   "art:macellum"
+  ],
+  "roman macellum 16-12": [
+   "art:macellum.25-25-50",
+   "art:macellum.0-45-55"
+  ],
+  "roman roman balance 16-13": [
+   "art:roman_balance",
+   "art:roman_balance.20-25-55"
+  ],
+  "roman insula cut 16-14": [
+   "art:insula_cut.30-30-40"
+  ],
+  "roman pb121875 16-15": [
+   "pb:121875",
+   "pb:129720"
+  ],
+  "roman pb132583 16-16": [
+   "pb:132583",
+   "art:city_gold.20-25-60"
+  ],
+  "roman city gold 16-17": [
+   "art:city_gold.0-0-65"
+  ],
+  "roman city dusk 17-1": [
+   "art:city_dusk.0-15-65",
+   "art:dining_room"
+  ],
+  "roman dining room 17-2": [
+   "art:dining_room.15-45-55",
+   "art:couches_plan"
+  ],
+  "roman couches plan 17-3": [
+   "art:couches_plan.20-10-55"
+  ],
+  "roman couches plan 17-4": [
+   "art:couches_plan.25-35-60",
+   "art:dining_room.30-40-50"
+  ],
+  "roman egg to apple 17-5": [
+   "art:egg_to_apple",
+   "art:egg_to_apple.0-40-50"
+  ],
+  "roman egg to apple 17-6": [
+   "art:egg_to_apple.50-40-50"
+  ],
+  "roman garum 17-7": [
+   "art:garum",
+   "art:garum.55-40-45"
+  ],
+  "roman garum 17-8": [
+   "art:garum.0-40-55",
+   "pb:184069"
+  ],
+  "roman wine and water 17-9": [
+   "art:wine_and_water",
+   "art:wine_and_water.10-35-50"
+  ],
+  "roman dining room 17-10": [
+   "art:dining_room.25-45-45"
+  ],
+  "roman lyre 17-11": [
+   "art:lyre"
+  ],
+  "roman dining room 17-12": [
+   "art:dining_room.0-0-45"
+  ],
+  "roman dining room 17-13": [
+   "art:dining_room.55-45-42"
+  ],
+  "roman kitchen 17-14": [
+   "art:kitchen.40-45-40"
+  ],
+  "roman insula cut 17-15": [
+   "art:insula_cut.32-20-40",
+   "art:brazier"
+  ],
+  "roman loaves 17-16": [
+   "art:loaves.35-30-50",
+   "art:brazier.20-30-60"
+  ],
+  "roman story 17-17": [
+   "art:story.35-45-50",
+   "art:city_dusk.25-30-50"
+  ],
+  "roman lamp evening 18-1": [
+   "art:lamp_evening",
+   "art:lamp_evening.0-40-55"
+  ],
+  "roman lamp evening 18-2": [
+   "art:lamp_evening.20-30-50",
+   "art:lamp_evening.5-20-60"
+  ],
+  "roman soldiers game 18-3": [
+   "art:soldiers_game.40-20-60",
+   "art:soldiers_game"
+  ],
+  "roman soldiers game 18-4": [
+   "art:soldiers_game.15-10-50",
+   "art:soldiers_game.30-40-45"
+  ],
+  "roman soldiers game 18-5": [
+   "art:soldiers_game.10-40-55",
+   "art:twelve_points"
+  ],
+  "roman twelve points 18-6": [
+   "art:twelve_points.0-10-55"
+  ],
+  "roman knucklebones 18-7": [
+   "art:knucklebones"
+  ],
+  "roman dice 18-8": [
+   "art:dice_and_nuts",
+   "art:dice_and_nuts.20-15-55"
+  ],
+  "roman knucklebones 18-9": [
+   "art:knucklebones.10-10-60"
+  ],
+  "roman saturnalia 18-10": [
+   "art:saturnalia",
+   "art:saturnalia.0-0-60"
+  ],
+  "roman saturnalia 18-11": [
+   "art:saturnalia.0-45-50"
+  ],
+  "roman saturnalia 18-12": [
+   "art:saturnalia.45-45-50",
+   "art:saturnalia.20-50-50"
+  ],
+  "roman saturnalia 18-13": [
+   "art:saturnalia.40-0-60",
+   "art:lyre.20-5-60"
+  ],
+  "roman story 18-14": [
+   "art:story"
+  ],
+  "roman river night 18-15": [
+   "art:river_night.30-0-65",
+   "art:story.5-40-60"
+  ],
+  "roman story 18-16": [
+   "art:story.45-45-45"
+  ],
+  "roman city dusk 19-1": [
+   "art:city_dusk",
+   "pb:7215"
+  ],
+  "roman torches home 19-2": [
+   "art:torches_home",
+   "art:shutters"
+  ],
+  "roman shutters 19-3": [
+   "art:shutters.20-40-50",
+   "art:city_dusk.30-45-50"
+  ],
+  "roman bedroom 19-4": [
+   "art:bedroom",
+   "art:bedroom.0-40-55"
+  ],
+  "roman bedroom 19-5": [
+   "art:bedroom.5-45-45"
+  ],
+  "roman bedroom 19-6": [
+   "art:bedroom.0-20-65",
+   "pb:79168"
+  ],
+  "roman bedroom 19-7": [
+   "art:bedroom.20-30-50",
+   "art:moon_window.20-5-55"
+  ],
+  "roman moon window 19-8": [
+   "art:moon_window.15-20-65"
+  ],
+  "roman city dusk 19-9": [
+   "art:city_dusk.0-40-55",
+   "art:torches_home.10-35-55"
+  ],
+  "roman shutters 19-10": [
+   "art:shutters.45-35-50",
+   "art:river_night.0-20-60"
+  ],
+  "roman sandals 19-11": [
+   "art:sandals.10-15-60",
+   "art:bedroom.25-25-60"
+  ],
+  "roman stairs 19-12": [
+   "art:stairs.30-0-65"
+  ],
+  "roman lamp night 19-13": [
+   "art:lamp_night.0-35-45"
+  ],
+  "roman lamp night 19-14": [
+   "art:lamp_night.12-30-50",
+   "art:lamp_night.35-5-60"
+  ],
+  "roman night cart 20-1": [
+   "art:night_cart.0-20-65",
+   "art:night_cart.15-40-55"
+  ],
+  "roman moon window 20-2": [
+   "art:moon_window.25-10-45",
+   "art:watchmen.0-20-70"
+  ],
+  "roman watchmen 20-3": [
+   "art:watchmen.30-45-50",
+   "art:torches_home.30-30-60"
+  ],
+  "roman river night 20-4": [
+   "art:river_night",
+   "art:river_night.0-45-55"
+  ],
+  "roman vesta night 20-5": [
+   "art:vesta_night",
+   "art:quiet_ruins.20-10-60"
+  ],
+  "roman bakery 20-6": [
+   "art:bakery.0-10-55",
+   "art:donkey_mill.50-40-50"
+  ],
+  "roman bakery 20-7": [
+   "art:bakery.50-0-50",
+   "art:loaves.0-30-60"
+  ],
+  "roman aqueduct evening 20-8": [
+   "art:aqueduct_evening",
+   "art:aqueduct_evening.40-20-60"
+  ],
+  "roman aqueduct evening 20-9": [
+   "art:aqueduct_evening.0-30-60",
+   "art:river_night.20-30-60"
+  ],
+  "roman pb183279 20-10": [
+   "pb:183279",
+   "art:latin_stars"
+  ],
+  "roman milky road 20-11": [
+   "art:milky_road",
+   "pb:1099"
+  ],
+  "roman moon month 20-12": [
+   "art:moon_month.0-10-60",
+   "art:moon_month"
+  ],
+  "roman pb7215 20-13": [
+   "pb:7215"
+  ],
+  "roman moon month 20-14": [
+   "art:moon_month.35-10-60",
+   "pb:2145"
+  ],
+  "roman quiet ruins 20-15": [
+   "art:quiet_ruins"
+  ],
+  "roman quiet ruins 20-16": [
+   "art:quiet_ruins.0-30-60",
+   "art:lamp_out_night.0-30-60"
+  ],
+  "roman lamp out night 20-17": [
+   "art:lamp_out_night",
+   "art:lamp_out_night.5-40-45"
+  ],
+  "roman city night 20-18": [
+   "art:city_night.45-0-55",
+   "art:city_night.0-10-65"
+  ],
+  "roman milky road 20-19": [
+   "art:milky_road.0-10-70"
+  ]
+ },
+ "avoid": [],
+ "clips": {
+  "art:city_dawn": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lamp_night": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:rooster": {
+   "file": "assets/rome/rooster.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rooster",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:city_night.0-30-60": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.0-30-60": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.10-40-42": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.52,
+     0.82
+    ],
+    "lift": 1.35
+   }
+  },
+  "pb:206803": {
+   "url": "https://cdn.pixabay.com/video/2024/04/03/206803_medium.mp4",
+   "sec": 23,
+   "by": "KavindaF",
+   "page": "https://pixabay.com/videos/id-206803/"
+  },
+  "art:rooster.25-25-60": {
+   "file": "assets/rome/rooster.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rooster",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.25,
+     0.85,
+     0.85
+    ]
+   }
+  },
+  "pb:154675": {
+   "url": "https://cdn.pixabay.com/video/2023/03/14/154675-808146451_medium.mp4",
+   "sec": 22,
+   "by": "Jari-Lobo",
+   "page": "https://pixabay.com/videos/id-154675/"
+  },
+  "pb:307036": {
+   "url": "https://cdn.pixabay.com/video/2025/09/29/307036_medium.mp4",
+   "sec": 17,
+   "by": "Solarselle77",
+   "page": "https://pixabay.com/videos/id-307036/"
+  },
+  "art:city_dawn.30-20-60": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.2,
+     0.9,
+     0.8
+    ]
+   }
+  },
+  "art:trajan_column.0-20-65": {
+   "file": "assets/rome/trajan_column.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajan column",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ]
+   }
+  },
+  "art:city_night": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:city_dawn.40-40-55": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.4,
+     0.95,
+     0.95
+    ]
+   }
+  },
+  "art:moon_window": {
+   "file": "assets/rome/moon_window.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon window",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:city_night.35-20-60": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:seven_hills.25-10-65": {
+   "file": "assets/rome/seven_hills.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "seven hills",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.1,
+     0.9,
+     0.75
+    ]
+   }
+  },
+  "art:seven_hills": {
+   "file": "assets/rome/seven_hills.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "seven hills",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:city_night.20-30-55": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.75,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:night_cart": {
+   "file": "assets/rome/night_cart.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "night cart",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:night_cart.20-45-50": {
+   "file": "assets/rome/night_cart.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "night cart",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.45,
+     0.7,
+     0.95
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:night_cart.0-20-65": {
+   "file": "assets/rome/night_cart.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "night cart",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:city_night.35-35-45": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     0.8,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "pb:11721": {
+   "url": "https://cdn.pixabay.com/video/2017/08/30/11721-231759067_medium.mp4",
+   "sec": 29,
+   "by": "Iconikmg",
+   "page": "https://pixabay.com/videos/id-11721/"
+  },
+  "art:writing_table": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:open_scroll.20-15-55": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.15,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:vesuvius": {
+   "file": "assets/rome/vesuvius.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesuvius",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:painted_wall": {
+   "file": "assets/rome/painted_wall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted wall",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:loaves": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:street.10-20-65": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.75,
+     0.85
+    ]
+   }
+  },
+  "art:city_dawn.0-25-60": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.25,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "pb:30850": {
+   "url": "https://cdn.pixabay.com/video/2020/01/03/30850-382770814_medium.mp4",
+   "sec": 33,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-30850/"
+  },
+  "art:lamp_night.30-10-65": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.95,
+     0.75
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:insula_cut": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:insula_cut.30-45-45": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:insula_cut.30-8-50": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.08,
+     0.8,
+     0.58
+    ]
+   }
+  },
+  "art:stairs.15-10-70": {
+   "file": "assets/rome/stairs.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stairs",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.85,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.5-25-65": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.25,
+     0.7,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:builders.40-20-55": {
+   "file": "assets/rome/builders.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "builders",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:insula_cut.35-15-40": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.75,
+     0.55
+    ]
+   }
+  },
+  "art:food_counter.10-30-60": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.3,
+     0.7,
+     0.9
+    ]
+   }
+  },
+  "art:watchmen": {
+   "file": "assets/rome/watchmen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "watchmen",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:torches_home.0-20-60": {
+   "file": "assets/rome/torches_home.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "torches home",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:watchmen.15-40-50": {
+   "file": "assets/rome/watchmen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "watchmen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.65,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:atrium.20-0-65": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.0,
+     0.85,
+     0.65
+    ]
+   }
+  },
+  "art:peristyle.0-20-60": {
+   "file": "assets/rome/peristyle.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "peristyle",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:atrium.25-40-55": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.4,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:peristyle.20-35-60": {
+   "file": "assets/rome/peristyle.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "peristyle",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:dining_room.0-0-55": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.55,
+     0.55
+    ]
+   }
+  },
+  "art:dining_room.35-0-60": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.0,
+     0.95,
+     0.6
+    ]
+   }
+  },
+  "art:dog_mosaic": {
+   "file": "assets/rome/dog_mosaic.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dog mosaic",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dog_mosaic.20-10-60": {
+   "file": "assets/rome/dog_mosaic.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dog mosaic",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.1,
+     0.8,
+     0.7
+    ]
+   }
+  },
+  "art:dog_mosaic.0-30-55": {
+   "file": "assets/rome/dog_mosaic.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dog mosaic",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
+  "art:cat_mosaic": {
+   "file": "assets/rome/cat_mosaic.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "cat mosaic",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:doorway_dog": {
+   "file": "assets/rome/doorway_dog.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "doorway dog",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:doorway_dog.20-35-60": {
+   "file": "assets/rome/doorway_dog.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "doorway dog",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:lamp_out.45-5-55": {
+   "file": "assets/rome/lamp_out.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.05,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:lamp_out": {
+   "file": "assets/rome/lamp_out.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lamp_out.0-30-60": {
+   "file": "assets/rome/lamp_out.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:lamp_out.10-45-45": {
+   "file": "assets/rome/lamp_out.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.45,
+     0.55,
+     0.9
+    ]
+   }
+  },
+  "art:city_dawn.35-30-60": {
+   "file": "assets/rome/city_dawn.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dawn",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.95,
+     0.9
+    ]
+   }
+  },
+  "art:lararium": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lararium.30-10-45": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.75,
+     0.55
+    ]
+   }
+  },
+  "art:lararium.0-40-60": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "art:clothes": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:loom": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:clothes.0-30-40": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.4,
+     0.7
+    ]
+   }
+  },
+  "art:clothes.42-25-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.42,
+     0.25,
+     0.87,
+     0.7
+    ]
+   }
+  },
+  "art:toga_flat.5-10-70": {
+   "file": "assets/rome/toga_flat.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toga flat",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.1,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:toga_flat": {
+   "file": "assets/rome/toga_flat.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toga flat",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:salutatio.15-40-50": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.65,
+     0.9
+    ]
+   }
+  },
+  "art:forum.0-45-50": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:forum.30-40-60": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.4,
+     0.9,
+     1.0
+    ]
+   }
+  },
+  "art:rostra.20-5-60": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.65
+    ]
+   }
+  },
+  "art:daily_acts.20-40-55": {
+   "file": "assets/rome/daily_acts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "daily acts",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:street.35-20-60": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ]
+   }
+  },
+  "art:clothes.18-25-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.18,
+     0.25,
+     0.63,
+     0.7
+    ]
+   }
+  },
+  "art:clothes.60-25-40": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.6,
+     0.25,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "pb:206910": {
+   "url": "https://cdn.pixabay.com/video/2024/04/04/206910_medium.mp4",
+   "sec": 24,
+   "by": "WN79",
+   "page": "https://pixabay.com/videos/id-206910/"
+  },
+  "art:clothes.55-20-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.2,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "art:loom.35-30-55": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.9,
+     0.85
+    ]
+   }
+  },
+  "art:painted_statue.45-15-45": {
+   "file": "assets/rome/painted_statue.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted statue",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.15,
+     0.9,
+     0.6
+    ]
+   }
+  },
+  "art:sandals": {
+   "file": "assets/rome/sandals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sandals",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:sandals.15-10-60": {
+   "file": "assets/rome/sandals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sandals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:barber": {
+   "file": "assets/rome/barber.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barber",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:barber.20-40-50": {
+   "file": "assets/rome/barber.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barber",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.7,
+     0.9
+    ]
+   }
+  },
+  "art:bearded_bust.45-5-55": {
+   "file": "assets/rome/bearded_bust.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bearded bust",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.05,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:bearded_bust": {
+   "file": "assets/rome/bearded_bust.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bearded bust",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:city_morning": {
+   "file": "assets/rome/city_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city morning",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "pb:236096": {
+   "url": "https://cdn.pixabay.com/video/2024/10/12/236096_medium.mp4",
+   "sec": 12,
+   "by": "JoshuaWoroniecki",
+   "page": "https://pixabay.com/videos/id-236096/"
+  },
+  "art:egg_to_apple.20-40-55": {
+   "file": "assets/rome/egg_to_apple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "egg to apple",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:bakery": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:bakery.0-20-60": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:vesuvius.15-15-70": {
+   "file": "assets/rome/vesuvius.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesuvius",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.15,
+     0.85,
+     0.85
+    ]
+   }
+  },
+  "art:vesuvius.0-30-60": {
+   "file": "assets/rome/vesuvius.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesuvius",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:donkey_mill.15-30-60": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:bakery.55-10-45": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.1,
+     1.0,
+     0.55
+    ]
+   }
+  },
+  "art:donkey_mill.30-30-45": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.3,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "art:donkey_mill": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:donkey_mill.45-35-50": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     0.95,
+     0.85
+    ]
+   }
+  },
+  "art:donkey_mill.0-20-60": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:baker_tomb": {
+   "file": "assets/rome/baker_tomb.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "baker tomb",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:baker_tomb.35-15-60": {
+   "file": "assets/rome/baker_tomb.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "baker tomb",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:baker_tomb.12-40-45": {
+   "file": "assets/rome/baker_tomb.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "baker tomb",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.12,
+     0.4,
+     0.57,
+     0.85
+    ]
+   }
+  },
+  "art:baker_tomb.18-15-42": {
+   "file": "assets/rome/baker_tomb.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "baker tomb",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.18,
+     0.15,
+     0.6,
+     0.57
+    ]
+   }
+  },
+  "art:bakery.10-40-50": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:loaves.10-40-55": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.65,
+     0.95
+    ]
+   }
+  },
+  "art:grain_dole": {
+   "file": "assets/rome/grain_dole.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "grain dole",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:grain_dole.28-45-50": {
+   "file": "assets/rome/grain_dole.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "grain dole",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.28,
+     0.45,
+     0.78,
+     0.95
+    ]
+   }
+  },
+  "pb:17285": {
+   "url": "https://cdn.pixabay.com/video/2018/07/14/17285-280038627_medium.mp4",
+   "sec": 28,
+   "by": "ulleo",
+   "page": "https://pixabay.com/videos/id-17285/"
+  },
+  "pb:187354": {
+   "url": "https://cdn.pixabay.com/video/2023/11/01/187354-880352413_medium.mp4",
+   "sec": 19,
+   "by": "Leolo212",
+   "page": "https://pixabay.com/videos/id-187354/"
+  },
+  "art:salutatio": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:salutatio.0-30-60": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:atrium": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:salutatio.45-35-55": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:forum.0-30-65": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.65,
+     0.95
+    ]
+   }
+  },
+  "art:forum.35-35-65": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "art:city_morning.0-20-65": {
+   "file": "assets/rome/city_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city morning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ]
+   }
+  },
+  "art:school": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:school.35-40-60": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.4,
+     0.95,
+     1.0
+    ]
+   }
+  },
+  "art:street.0-45-50": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:school.0-40-60": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "art:wax_tablet": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:wax_tablet.45-20-55": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.2,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:wax_tablet.15-10-55": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.7,
+     0.65
+    ]
+   }
+  },
+  "art:wax_tablet.35-40-55": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.4,
+     0.9,
+     0.95
+    ]
+   }
+  },
+  "art:wax_tablet.5-30-45": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.3,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  "art:numerals": {
+   "file": "assets/rome/numerals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "numerals",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:numerals.10-10-60": {
+   "file": "assets/rome/numerals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "numerals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:numerals.35-40-55": {
+   "file": "assets/rome/numerals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "numerals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.4,
+     0.9,
+     0.95
+    ]
+   }
+  },
+  "art:arch_titus.30-10-45": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.75,
+     0.55
+    ]
+   }
+  },
+  "art:numerals.30-10-60": {
+   "file": "assets/rome/numerals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "numerals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.9,
+     0.7
+    ]
+   }
+  },
+  "art:abacus.20-20-60": {
+   "file": "assets/rome/abacus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "abacus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  "art:abacus": {
+   "file": "assets/rome/abacus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "abacus",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:abacus.15-30-45": {
+   "file": "assets/rome/abacus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "abacus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.6,
+     0.75
+    ]
+   }
+  },
+  "art:school.20-25-65": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.85,
+     0.9
+    ]
+   }
+  },
+  "art:open_scroll": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "pb:184069": {
+   "url": "https://cdn.pixabay.com/video/2023/10/08/184069-872413642_medium.mp4",
+   "sec": 26,
+   "by": "Radds",
+   "page": "https://pixabay.com/videos/id-184069/"
+  },
+  "art:sailing_ship": {
+   "file": "assets/rome/sailing_ship.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sailing ship",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:school.55-20-45": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.2,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "pb:187355": {
+   "url": "https://cdn.pixabay.com/video/2023/11/01/187355-880352417_medium.mp4",
+   "sec": 21,
+   "by": "Leolo212",
+   "page": "https://pixabay.com/videos/id-187355/"
+  },
+  "art:potter": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:loom.45-40-50": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.4,
+     0.95,
+     0.9
+    ]
+   }
+  },
+  "art:toys": {
+   "file": "assets/rome/toys.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toys",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:toys.5-45-50": {
+   "file": "assets/rome/toys.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toys",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.45,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:toys.15-40-55": {
+   "file": "assets/rome/toys.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toys",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:atrium.15-20-60": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:salutatio.30-30-60": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.3,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:atrium.0-30-55": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
+  "art:toga_flat.55-30-45": {
+   "file": "assets/rome/toga_flat.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toga flat",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.3,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:clothes.55-30-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.3,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:lararium.10-20-60": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.7,
+     0.8
+    ]
+   }
+  },
+  "art:clothes.30-25-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.25,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:siesta.20-45-50": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.45,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:school.25-40-50": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.4,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:forum": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "pb:222448": {
+   "url": "https://cdn.pixabay.com/video/2024/07/22/222448_medium.mp4",
+   "sec": 39,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-222448/"
+  },
+  "art:forum.50-30-50": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.3,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "art:forum.0-20-60": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:reeds": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:reeds.35-35-50": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     0.85,
+     0.85
+    ]
+   }
+  },
+  "art:forum.15-45-50": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.45,
+     0.65,
+     0.95
+    ]
+   }
+  },
+  "art:forum.40-20-55": {
+   "file": "assets/rome/forum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "forum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:rostra.55-20-45": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.2,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "art:rostra.0-40-55": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:rostra.10-10-60": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:arch_titus.25-40-60": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.4,
+     0.85,
+     1.0
+    ]
+   }
+  },
+  "art:arch_titus.0-0-55": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.55,
+     0.55
+    ]
+   }
+  },
+  "art:arch_titus": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:column_band.10-25-55": {
+   "file": "assets/rome/column_band.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "column band",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.25,
+     0.65,
+     0.8
+    ]
+   }
+  },
+  "art:arch_titus.30-55-40": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.55,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:arch_titus.0-20-60": {
+   "file": "assets/rome/arch_titus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "arch titus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:rostra.20-40-55": {
+   "file": "assets/rome/rostra.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "rostra",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:golden_stone": {
+   "file": "assets/rome/golden_stone.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "golden stone",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:daily_acts": {
+   "file": "assets/rome/daily_acts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "daily acts",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:daily_acts.25-5-55": {
+   "file": "assets/rome/daily_acts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "daily acts",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.05,
+     0.8,
+     0.6
+    ]
+   }
+  },
+  "art:daily_acts.30-45-50": {
+   "file": "assets/rome/daily_acts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "daily acts",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:city_noon.30-20-60": {
+   "file": "assets/rome/city_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.2,
+     0.9,
+     0.8
+    ]
+   }
+  },
+  "art:trajan_column": {
+   "file": "assets/rome/trajan_column.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajan column",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:trajan_column.35-0-45": {
+   "file": "assets/rome/trajan_column.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajan column",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.0,
+     0.8,
+     0.45
+    ]
+   }
+  },
+  "art:column_band": {
+   "file": "assets/rome/column_band.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "column band",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:trajan_column.40-20-40": {
+   "file": "assets/rome/trajan_column.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajan column",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.8,
+     0.6
+    ]
+   }
+  },
+  "art:column_band.0-30-50": {
+   "file": "assets/rome/column_band.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "column band",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.5,
+     0.8
+    ]
+   }
+  },
+  "art:street.20-30-60": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "art:litter.0-45-50": {
+   "file": "assets/rome/litter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "litter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:street": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:street.0-40-45": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.45,
+     0.85
+    ]
+   }
+  },
+  "art:street.22-40-42": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.22,
+     0.4,
+     0.64,
+     0.82
+    ]
+   }
+  },
+  "art:insula_cut.25-55-45": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.55,
+     0.7,
+     1.0
+    ]
+   }
+  },
+  "art:street.55-40-45": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.4,
+     1.0,
+     0.85
+    ]
+   }
+  },
+  "art:barber.0-30-60": {
+   "file": "assets/rome/barber.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barber",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:food_counter": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:food_counter.20-20-55": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "art:food_counter.5-55-45": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.55,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "art:food_counter.50-55-42": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.55,
+     0.92,
+     0.97
+    ]
+   }
+  },
+  "art:stepping_stones.15-40-60": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  "art:stepping_stones.25-35-50": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.35,
+     0.75,
+     0.85
+    ]
+   }
+  },
+  "art:stepping_stones": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:stepping_stones.30-55-45": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.55,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  "art:stepping_stones.15-20-50": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.65,
+     0.7
+    ]
+   }
+  },
+  "art:painted_wall.40-5-60": {
+   "file": "assets/rome/painted_wall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted wall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.05,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "art:painted_wall.0-5-55": {
+   "file": "assets/rome/painted_wall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted wall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.05,
+     0.55,
+     0.6
+    ]
+   }
+  },
+  "art:litter": {
+   "file": "assets/rome/litter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "litter",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:litter.20-30-60": {
+   "file": "assets/rome/litter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "litter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "art:street.5-20-65": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.2,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:trajans_market": {
+   "file": "assets/rome/trajans_market.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajans market",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:trajans_market.20-25-60": {
+   "file": "assets/rome/trajans_market.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajans market",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.8,
+     0.85
+    ]
+   }
+  },
+  "art:trajans_market.35-40-55": {
+   "file": "assets/rome/trajans_market.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajans market",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.4,
+     0.9,
+     0.95
+    ]
+   }
+  },
+  "art:trajans_market.0-40-50": {
+   "file": "assets/rome/trajans_market.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "trajans market",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.5,
+     0.9
+    ]
+   }
+  },
+  "art:potter.40-35-60": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.35,
+     1.0,
+     0.95
+    ]
+   }
+  },
+  "art:smith.15-30-55": {
+   "file": "assets/rome/smith.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "smith",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:potter.50-55-40": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.55,
+     0.9,
+     0.95
+    ]
+   }
+  },
+  "art:lamp_evening.0-45-50": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:potter.0-5-50": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.05,
+     0.5,
+     0.55
+    ]
+   }
+  },
+  "art:potter.40-20-55": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:potter.5-0-65": {
+   "file": "assets/rome/potter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "potter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.0,
+     0.7,
+     0.65
+    ]
+   }
+  },
+  "art:glass": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:glass.25-40-50": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.4,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:glass.58-30-40": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.58,
+     0.3,
+     0.98,
+     0.7
+    ]
+   }
+  },
+  "art:glass.50-20-50": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.2,
+     1.0,
+     0.7
+    ]
+   }
+  },
+  "art:glass.0-20-55": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.55,
+     0.75
+    ]
+   }
+  },
+  "art:smith.15-30-65": {
+   "file": "assets/rome/smith.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "smith",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:loom.10-10-60": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:loom.12-50-40": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.12,
+     0.5,
+     0.52,
+     0.9
+    ]
+   }
+  },
+  "art:loom.55-45-45": {
+   "file": "assets/rome/loom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.45,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "pb:73548": {
+   "url": "https://cdn.pixabay.com/video/2021/05/08/73548-548671183_medium.mp4",
+   "sec": 32,
+   "by": "RoyBuri",
+   "page": "https://pixabay.com/videos/id-73548/"
+  },
+  "art:fullers": {
+   "file": "assets/rome/fullers.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "fullers",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:fullers.0-40-50": {
+   "file": "assets/rome/fullers.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "fullers",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.5,
+     0.9
+    ]
+   }
+  },
+  "art:fullers.40-20-60": {
+   "file": "assets/rome/fullers.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "fullers",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "pb:110683": {
+   "url": "https://cdn.pixabay.com/video/2022/03/14/110683-688200168_medium.mp4",
+   "sec": 29,
+   "by": "NickyPe",
+   "page": "https://pixabay.com/videos/id-110683/"
+  },
+  "art:golden_stone.30-10-55": {
+   "file": "assets/rome/golden_stone.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "golden stone",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.85,
+     0.65
+    ]
+   }
+  },
+  "pb:33240": {
+   "url": "https://cdn.pixabay.com/video/2020/03/04/33240-395657686_medium.mp4",
+   "sec": 23,
+   "by": "caelan",
+   "page": "https://pixabay.com/videos/id-33240/"
+  },
+  "art:builders": {
+   "file": "assets/rome/builders.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "builders",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:builders.0-10-60": {
+   "file": "assets/rome/builders.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "builders",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.6,
+     0.7
+    ]
+   }
+  },
+  "art:brick_stamp": {
+   "file": "assets/rome/brick_stamp.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "brick stamp",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:builders.45-35-45": {
+   "file": "assets/rome/builders.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "builders",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     0.9,
+     0.8
+    ]
+   }
+  },
+  "art:brick_stamp.25-15-55": {
+   "file": "assets/rome/brick_stamp.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "brick stamp",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.15,
+     0.8,
+     0.7
+    ]
+   }
+  },
+  "pb:65998": {
+   "url": "https://cdn.pixabay.com/video/2021/02/22/65998-516088997_medium.mp4",
+   "sec": 14,
+   "by": "Kmeel_com",
+   "page": "https://pixabay.com/videos/id-65998/"
+  },
+  "art:builders.42-15-50": {
+   "file": "assets/rome/builders.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "builders",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.42,
+     0.15,
+     0.92,
+     0.65
+    ]
+   }
+  },
+  "art:quay": {
+   "file": "assets/rome/quay.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quay",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:barge_tow.0-10-65": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.65,
+     0.75
+    ]
+   }
+  },
+  "art:quay.15-30-60": {
+   "file": "assets/rome/quay.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quay",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:portus.0-5-70": {
+   "file": "assets/rome/portus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "portus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.05,
+     0.7,
+     0.75
+    ]
+   }
+  },
+  "art:portus": {
+   "file": "assets/rome/portus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "portus",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:portus.20-10-45": {
+   "file": "assets/rome/portus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "portus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.1,
+     0.65,
+     0.55
+    ]
+   }
+  },
+  "art:barge_tow.35-20-60": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ]
+   }
+  },
+  "art:barge_tow": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:barge_tow.0-50-50": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "art:barge_tow.35-30-55": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.9,
+     0.85
+    ]
+   }
+  },
+  "art:barge_tow.0-30-60": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:reeds.30-25-60": {
+   "file": "assets/rome/reeds.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "reeds",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.25,
+     0.9,
+     0.85
+    ]
+   }
+  },
+  "art:barge_tow.45-25-45": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.25,
+     0.9,
+     0.7
+    ]
+   }
+  },
+  "art:quay.0-45-55": {
+   "file": "assets/rome/quay.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quay",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.55,
+     1.0
+    ]
+   }
+  },
+  "art:warehouse": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:warehouse.20-55-45": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.55,
+     0.65,
+     1.0
+    ]
+   }
+  },
+  "art:warehouse.15-25-60": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.25,
+     0.75,
+     0.85
+    ]
+   }
+  },
+  "art:warehouse.40-40-45": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.4,
+     0.85,
+     0.85
+    ]
+   }
+  },
+  "art:warehouse.0-30-55": {
+   "file": "assets/rome/warehouse.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "warehouse",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
+  "art:testaccio.0-45-50": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:quay.50-50-50": {
+   "file": "assets/rome/quay.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quay",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.5,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "art:testaccio": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:testaccio.15-30-55": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:testaccio.30-10-60": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.9,
+     0.7
+    ]
+   }
+  },
+  "art:testaccio.40-0-60": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:testaccio.20-40-40": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:testaccio.0-5-65": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.05,
+     0.65,
+     0.7
+    ]
+   }
+  },
+  "art:city_noon": {
+   "file": "assets/rome/city_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city noon",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:tiber_island": {
+   "file": "assets/rome/tiber_island.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "tiber island",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:tiber_island.20-25-60": {
+   "file": "assets/rome/tiber_island.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "tiber island",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.8,
+     0.85
+    ]
+   }
+  },
+  "art:tiber_island.5-45-45": {
+   "file": "assets/rome/tiber_island.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "tiber island",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.45,
+     0.5,
+     0.9
+    ]
+   }
+  },
+  "art:tiber_island.50-25-50": {
+   "file": "assets/rome/tiber_island.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "tiber island",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.25,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:tiber_island.25-35-45": {
+   "file": "assets/rome/tiber_island.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "tiber island",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.35,
+     0.7,
+     0.8
+    ]
+   }
+  },
+  "pb:218961": {
+   "url": "https://cdn.pixabay.com/video/2024/07/01/218961_medium.mp4",
+   "sec": 60,
+   "by": "Nils_Vega",
+   "page": "https://pixabay.com/videos/id-218961/"
+  },
+  "pb:104572": {
+   "url": "https://cdn.pixabay.com/video/2022/01/15/104572-667563077_medium.mp4",
+   "sec": 59,
+   "by": "Who_made_this",
+   "page": "https://pixabay.com/videos/id-104572/"
+  },
+  "pb:237808": {
+   "url": "https://cdn.pixabay.com/video/2024/10/23/237808_medium.mp4",
+   "sec": 59,
+   "by": "20463076",
+   "page": "https://pixabay.com/videos/id-237808/"
+  },
+  "art:aqueduct_section": {
+   "file": "assets/rome/aqueduct_section.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct section",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:aqueduct_section.0-30-55": {
+   "file": "assets/rome/aqueduct_section.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct section",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
+  "art:clear_channel": {
+   "file": "assets/rome/clear_channel.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clear channel",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "pb:282556": {
+   "url": "https://cdn.pixabay.com/video/2025/05/29/282556_medium.mp4",
+   "sec": 37,
+   "by": "xat-ch",
+   "page": "https://pixabay.com/videos/id-282556/"
+  },
+  "art:clear_channel.25-30-50": {
+   "file": "assets/rome/clear_channel.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clear channel",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.3,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:aqueduct_section.35-35-55": {
+   "file": "assets/rome/aqueduct_section.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct section",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:aqueduct_land.35-20-60": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.2,
+     0.95,
+     0.8
+    ]
+   }
+  },
+  "art:aqueduct_land": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:aqueduct_land.5-30-55": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.3,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "art:water_shares": {
+   "file": "assets/rome/water_shares.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water shares",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:water_shares.20-5-60": {
+   "file": "assets/rome/water_shares.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water shares",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.65
+    ]
+   }
+  },
+  "art:street_fountain.0-30-60": {
+   "file": "assets/rome/street_fountain.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street fountain",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:street_fountain": {
+   "file": "assets/rome/street_fountain.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street fountain",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lead_pipe": {
+   "file": "assets/rome/lead_pipe.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lead pipe",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lead_pipe.10-35-60": {
+   "file": "assets/rome/lead_pipe.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lead pipe",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.35,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:lead_pipe.35-30-60": {
+   "file": "assets/rome/lead_pipe.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lead pipe",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.95,
+     0.9
+    ]
+   }
+  },
+  "art:aqueduct_land.0-30-60": {
+   "file": "assets/rome/aqueduct_land.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct land",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:writing_table.10-35-50": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.35,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "art:writing_table.25-25-65": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.25,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:clear_channel.15-20-70": {
+   "file": "assets/rome/clear_channel.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clear channel",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.85,
+     0.9
+    ]
+   }
+  },
+  "art:aqueduct_section.20-20-55": {
+   "file": "assets/rome/aqueduct_section.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct section",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "pb:25301": {
+   "url": "https://cdn.pixabay.com/video/2019/07/17/25301-349020712_medium.mp4",
+   "sec": 24,
+   "by": "adege",
+   "page": "https://pixabay.com/videos/id-25301/"
+  },
+  "art:street_fountain.25-30-50": {
+   "file": "assets/rome/street_fountain.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street fountain",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.3,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:street_fountain.35-45-45": {
+   "file": "assets/rome/street_fountain.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street fountain",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.45,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "pb:81995": {
+   "url": "https://cdn.pixabay.com/video/2021/07/19/81995-577017457_medium.mp4",
+   "sec": 45,
+   "by": "Hrabal-38",
+   "page": "https://pixabay.com/videos/id-81995/"
+  },
+  "art:clear_channel.30-50-45": {
+   "file": "assets/rome/clear_channel.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clear channel",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.5,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:pantheon_front.40-5-60": {
+   "file": "assets/rome/pantheon_front.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon front",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.05,
+     1.0,
+     0.65
+    ]
+   }
+  },
+  "art:altar.25-0-55": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.0,
+     0.8,
+     0.55
+    ]
+   }
+  },
+  "art:altar": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:altar.35-40-45": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.4,
+     0.8,
+     0.85
+    ]
+   }
+  },
+  "art:altar.0-35-60": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.35,
+     0.6,
+     0.95
+    ]
+   }
+  },
+  "art:city_morning.25-20-50": {
+   "file": "assets/rome/city_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city morning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.2,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:lararium.28-20-40": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.28,
+     0.2,
+     0.68,
+     0.6
+    ]
+   }
+  },
+  "art:altar.45-35-55": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:altar.30-45-40": {
+   "file": "assets/rome/altar.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "altar",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:vesta": {
+   "file": "assets/rome/vesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesta",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:vesta.15-40-60": {
+   "file": "assets/rome/vesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  "art:vesta.30-20-45": {
+   "file": "assets/rome/vesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.2,
+     0.75,
+     0.65
+    ]
+   }
+  },
+  "art:pantheon_front": {
+   "file": "assets/rome/pantheon_front.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon front",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:pantheon_front.10-20-55": {
+   "file": "assets/rome/pantheon_front.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon front",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.65,
+     0.75
+    ]
+   }
+  },
+  "art:pantheon_morning": {
+   "file": "assets/rome/pantheon_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon morning",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:pantheon_noon.20-5-60": {
+   "file": "assets/rome/pantheon_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.65
+    ]
+   }
+  },
+  "art:pantheon_noon": {
+   "file": "assets/rome/pantheon_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon noon",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:pantheon_morning.25-0-50": {
+   "file": "assets/rome/pantheon_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon morning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.0,
+     0.75,
+     0.5
+    ]
+   }
+  },
+  "art:pantheon_noon.30-0-40": {
+   "file": "assets/rome/pantheon_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.0,
+     0.7,
+     0.4
+    ]
+   }
+  },
+  "art:pantheon_late.20-10-60": {
+   "file": "assets/rome/pantheon_late.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon late",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.1,
+     0.8,
+     0.7
+    ]
+   }
+  },
+  "art:pantheon_morning.22-30-45": {
+   "file": "assets/rome/pantheon_morning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon morning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.22,
+     0.3,
+     0.67,
+     0.75
+    ]
+   }
+  },
+  "art:pantheon_late": {
+   "file": "assets/rome/pantheon_late.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon late",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:pantheon_noon.25-45-50": {
+   "file": "assets/rome/pantheon_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.45,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:painted_statue": {
+   "file": "assets/rome/painted_statue.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted statue",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:painted_statue.18-15-45": {
+   "file": "assets/rome/painted_statue.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted statue",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.18,
+     0.15,
+     0.63,
+     0.6
+    ]
+   }
+  },
+  "art:painted_statue.50-20-40": {
+   "file": "assets/rome/painted_statue.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted statue",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.2,
+     0.9,
+     0.6
+    ]
+   }
+  },
+  "art:painted_statue.10-5-70": {
+   "file": "assets/rome/painted_statue.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "painted statue",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.05,
+     0.8,
+     0.75
+    ]
+   }
+  },
+  "art:isis_temple": {
+   "file": "assets/rome/isis_temple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "isis temple",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:mithraeum": {
+   "file": "assets/rome/mithraeum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "mithraeum",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:mithraeum.0-45-55": {
+   "file": "assets/rome/mithraeum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "mithraeum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.55,
+     1.0
+    ]
+   }
+  },
+  "art:mithraeum.30-55-45": {
+   "file": "assets/rome/mithraeum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "mithraeum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.55,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  "art:sundial": {
+   "file": "assets/rome/sundial.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sundial",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:city_noon.0-20-60": {
+   "file": "assets/rome/city_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:food_counter.30-40-45": {
+   "file": "assets/rome/food_counter.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "food counter",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.4,
+     0.75,
+     0.85
+    ]
+   }
+  },
+  "art:loaves.25-45-50": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.45,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:siesta": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:siesta.25-50-45": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.5,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:twelve_hours": {
+   "file": "assets/rome/twelve_hours.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "twelve hours",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:twelve_hours.20-15-60": {
+   "file": "assets/rome/twelve_hours.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "twelve hours",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.15,
+     0.8,
+     0.75
+    ]
+   }
+  },
+  "art:twelve_hours.10-40-60": {
+   "file": "assets/rome/twelve_hours.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "twelve hours",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.7,
+     1.0
+    ]
+   }
+  },
+  "pb:121876": {
+   "url": "https://cdn.pixabay.com/video/2022/06/23/121876-724720092_medium.mp4",
+   "sec": 24,
+   "by": "ChristianBodhi",
+   "page": "https://pixabay.com/videos/id-121876/"
+  },
+  "art:sundial.25-20-55": {
+   "file": "assets/rome/sundial.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sundial",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.2,
+     0.8,
+     0.75
+    ]
+   }
+  },
+  "art:sundial.30-20-42": {
+   "file": "assets/rome/sundial.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sundial",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.2,
+     0.72,
+     0.62
+    ]
+   }
+  },
+  "pb:234685": {
+   "url": "https://cdn.pixabay.com/video/2024/10/04/234685_medium.mp4",
+   "sec": 34,
+   "by": "Engin_Akyurt",
+   "page": "https://pixabay.com/videos/id-234685/"
+  },
+  "art:sundial.15-10-70": {
+   "file": "assets/rome/sundial.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sundial",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.85,
+     0.8
+    ]
+   }
+  },
+  "pb:23872": {
+   "url": "https://cdn.pixabay.com/video/2019/05/22/23872-338863706_medium.mp4",
+   "sec": 53,
+   "by": "Lionheart84",
+   "page": "https://pixabay.com/videos/id-23872/"
+  },
+  "art:obelisk": {
+   "file": "assets/rome/obelisk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "obelisk",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:obelisk.15-30-60": {
+   "file": "assets/rome/obelisk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "obelisk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.3,
+     0.75,
+     0.9
+    ]
+   }
+  },
+  "art:obelisk.30-0-50": {
+   "file": "assets/rome/obelisk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "obelisk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.0,
+     0.8,
+     0.5
+    ]
+   }
+  },
+  "art:water_clock": {
+   "file": "assets/rome/water_clock.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water clock",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:water_clock.40-15-45": {
+   "file": "assets/rome/water_clock.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water clock",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.15,
+     0.85,
+     0.6
+    ]
+   }
+  },
+  "art:water_clock.45-30-40": {
+   "file": "assets/rome/water_clock.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water clock",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.3,
+     0.85,
+     0.7
+    ]
+   }
+  },
+  "art:water_clock.20-20-60": {
+   "file": "assets/rome/water_clock.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water clock",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  "art:siesta.10-30-65": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.3,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:siesta.20-40-55": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:siesta.0-55-45": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.55,
+     0.45,
+     1.0
+    ]
+   }
+  },
+  "art:insula_cut.28-5-45": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.28,
+     0.05,
+     0.73,
+     0.5
+    ]
+   }
+  },
+  "art:insula_cut.40-12-40": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.12,
+     0.8,
+     0.52
+    ]
+   }
+  },
+  "art:atrium.20-35-60": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:lamp_day.0-30-60": {
+   "file": "assets/rome/lamp_day.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp day",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:city_noon.35-15-60": {
+   "file": "assets/rome/city_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "pb:185860": {
+   "url": "https://cdn.pixabay.com/video/2023/10/20/185860-876963163_medium.mp4",
+   "sec": 42,
+   "by": "minehart",
+   "page": "https://pixabay.com/videos/id-185860/"
+  },
+  "art:colosseum.0-40-60": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "art:awning.20-20-55": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "art:lamp_day.40-0-60": {
+   "file": "assets/rome/lamp_day.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp day",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:colosseum.40-30-60": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.3,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:colosseum": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:colosseum.15-10-60": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:awning": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:awning.0-25-60": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.25,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "art:colosseum.30-20-45": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.2,
+     0.75,
+     0.65
+    ]
+   }
+  },
+  "art:golden_stone.35-0-60": {
+   "file": "assets/rome/golden_stone.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "golden stone",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.0,
+     0.95,
+     0.6
+    ]
+   }
+  },
+  "art:colosseum.20-55-45": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.55,
+     0.65,
+     1.0
+    ]
+   }
+  },
+  "art:awning.15-0-60": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.0,
+     0.75,
+     0.6
+    ]
+   }
+  },
+  "art:awning.40-0-55": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     0.95,
+     0.55
+    ]
+   }
+  },
+  "art:awning.25-35-60": {
+   "file": "assets/rome/awning.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "awning",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.35,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "art:city_noon.20-25-45": {
+   "file": "assets/rome/city_noon.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city noon",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.65,
+     0.7
+    ]
+   }
+  },
+  "art:circus": {
+   "file": "assets/rome/circus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "circus",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:circus.0-10-60": {
+   "file": "assets/rome/circus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "circus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.6,
+     0.7
+    ]
+   }
+  },
+  "art:circus.0-50-50": {
+   "file": "assets/rome/circus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "circus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ]
+   }
+  },
+  "art:circus.45-45-45": {
+   "file": "assets/rome/circus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "circus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.45,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:circus.25-30-45": {
+   "file": "assets/rome/circus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "circus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.3,
+     0.7,
+     0.75
+    ]
+   }
+  },
+  "art:colosseum.0-45-50": {
+   "file": "assets/rome/colosseum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "colosseum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:street.30-40-55": {
+   "file": "assets/rome/street.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "street",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.4,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "pb:344672": {
+   "url": "https://cdn.pixabay.com/video/2026/04/05/344672_medium.mp4",
+   "sec": 13,
+   "by": "TheBritishWild",
+   "page": "https://pixabay.com/videos/id-344672/"
+  },
+  "art:city_gold": {
+   "file": "assets/rome/city_gold.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city gold",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:bath_hall.0-20-60": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:pantheon_front.25-30-65": {
+   "file": "assets/rome/pantheon_front.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pantheon front",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.3,
+     0.9,
+     0.95
+    ]
+   }
+  },
+  "art:bath_hall": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:insula_cut.0-20-65": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ]
+   }
+  },
+  "art:bath_hall.50-40-50": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:bath_hall.0-45-50": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:ball_court.45-35-55": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:ball_court": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:ball_court.10-40-50": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:oil_and_scraper": {
+   "file": "assets/rome/oil_and_scraper.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "oil and scraper",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:oil_and_scraper.10-30-50": {
+   "file": "assets/rome/oil_and_scraper.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "oil and scraper",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.3,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:oil_and_scraper.50-40-45": {
+   "file": "assets/rome/oil_and_scraper.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "oil and scraper",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     0.95,
+     0.85
+    ]
+   }
+  },
+  "art:hot_room": {
+   "file": "assets/rome/hot_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hot room",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:bath_hall.20-40-60": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.8,
+     1.0
+    ]
+   }
+  },
+  "art:bath_hall.25-10-55": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.1,
+     0.8,
+     0.65
+    ]
+   }
+  },
+  "art:hot_room.20-50-50": {
+   "file": "assets/rome/hot_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hot room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.5,
+     0.7,
+     1.0
+    ]
+   }
+  },
+  "art:hypocaust.20-35-60": {
+   "file": "assets/rome/hypocaust.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hypocaust",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:hypocaust.15-55-45": {
+   "file": "assets/rome/hypocaust.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hypocaust",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.55,
+     0.6,
+     1.0
+    ]
+   }
+  },
+  "art:hypocaust": {
+   "file": "assets/rome/hypocaust.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hypocaust",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:hot_room.0-20-60": {
+   "file": "assets/rome/hot_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hot room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ]
+   }
+  },
+  "art:hot_room.50-40-50": {
+   "file": "assets/rome/hot_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hot room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:library": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:ball_court.0-20-65": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ]
+   }
+  },
+  "art:bath_hall.5-5-65": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.05,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:bath_hall.30-45-50": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:hot_room.30-10-50": {
+   "file": "assets/rome/hot_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "hot room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.8,
+     0.6
+    ]
+   }
+  },
+  "art:bath_hall.0-10-45": {
+   "file": "assets/rome/bath_hall.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bath hall",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.45,
+     0.55
+    ]
+   }
+  },
+  "art:ball_court.40-10-60": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.1,
+     1.0,
+     0.7
+    ]
+   }
+  },
+  "art:ball_court.55-40-45": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.4,
+     1.0,
+     0.85
+    ]
+   }
+  },
+  "art:city_gold.35-15-60": {
+   "file": "assets/rome/city_gold.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city gold",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:writing_table.40-15-60": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.15,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:open_scroll.0-15-60": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.15,
+     0.6,
+     0.75
+    ]
+   }
+  },
+  "art:open_scroll.35-15-60": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.95,
+     0.75
+    ]
+   }
+  },
+  "art:papyrus": {
+   "file": "assets/rome/papyrus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "papyrus",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:papyrus.10-5-55": {
+   "file": "assets/rome/papyrus.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "papyrus",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.05,
+     0.65,
+     0.6
+    ]
+   }
+  },
+  "art:papyrus_strips": {
+   "file": "assets/rome/papyrus_strips.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "papyrus strips",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:writing_table.25-45-45": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.45,
+     0.7,
+     0.9
+    ]
+   }
+  },
+  "art:papyrus_strips.60-15-40": {
+   "file": "assets/rome/papyrus_strips.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "papyrus strips",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.6,
+     0.15,
+     1.0,
+     0.55
+    ]
+   }
+  },
+  "art:open_scroll.25-25-45": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.25,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:library.0-10-60": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.6,
+     0.7
+    ]
+   }
+  },
+  "art:library.5-45-50": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.45,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:library.35-10-55": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.1,
+     0.9,
+     0.65
+    ]
+   }
+  },
+  "art:library.0-0-45": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.45,
+     0.45
+    ]
+   }
+  },
+  "art:codex": {
+   "file": "assets/rome/codex.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "codex",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:codex.40-35-45": {
+   "file": "assets/rome/codex.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "codex",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.35,
+     0.85,
+     0.8
+    ]
+   }
+  },
+  "art:codex.12-30-60": {
+   "file": "assets/rome/codex.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "codex",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.12,
+     0.3,
+     0.72,
+     0.9
+    ]
+   }
+  },
+  "art:writing_table.5-40-60": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.4,
+     0.65,
+     1.0
+    ]
+   }
+  },
+  "pb:216471": {
+   "url": "https://cdn.pixabay.com/video/2024/06/12/216471_medium.mp4",
+   "sec": 15,
+   "by": "Engin_Akyurt",
+   "page": "https://pixabay.com/videos/id-216471/"
+  },
+  "art:peristyle": {
+   "file": "assets/rome/peristyle.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "peristyle",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:vesuvius.30-10-55": {
+   "file": "assets/rome/vesuvius.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesuvius",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.1,
+     0.85,
+     0.65
+    ]
+   }
+  },
+  "art:writing_table.20-40-55": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:sandals.20-20-60": {
+   "file": "assets/rome/sandals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sandals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  "art:clothes.45-20-50": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.2,
+     0.95,
+     0.7
+    ]
+   }
+  },
+  "art:library.10-20-50": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.6,
+     0.7
+    ]
+   }
+  },
+  "art:library.25-50-50": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.5,
+     0.75,
+     1.0
+    ]
+   }
+  },
+  "art:library.48-50-40": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.48,
+     0.5,
+     0.88,
+     0.9
+    ]
+   }
+  },
+  "art:open_scroll.10-25-60": {
+   "file": "assets/rome/open_scroll.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "open scroll",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.25,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:codex.50-5-50": {
+   "file": "assets/rome/codex.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "codex",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.05,
+     1.0,
+     0.55
+    ]
+   }
+  },
+  "art:kitchen": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:kitchen.5-30-55": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.3,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "art:not_yet.45-5-55": {
+   "file": "assets/rome/not_yet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "not yet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.05,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:not_yet": {
+   "file": "assets/rome/not_yet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "not yet",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:not_yet.5-15-55": {
+   "file": "assets/rome/not_yet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "not yet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.15,
+     0.6,
+     0.7
+    ]
+   }
+  },
+  "pb:273476": {
+   "url": "https://cdn.pixabay.com/video/2025/04/22/273476_medium.mp4",
+   "sec": 10,
+   "by": "RaimundoMaciel",
+   "page": "https://pixabay.com/videos/id-273476/"
+  },
+  "art:pepper_route.35-35-65": {
+   "file": "assets/rome/pepper_route.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pepper route",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.35,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "art:pepper_route": {
+   "file": "assets/rome/pepper_route.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pepper route",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:pepper_route.0-0-50": {
+   "file": "assets/rome/pepper_route.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "pepper route",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "art:writing_table.15-50-40": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.5,
+     0.55,
+     0.9
+    ]
+   }
+  },
+  "art:kitchen.20-35-50": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.7,
+     0.85
+    ]
+   }
+  },
+  "art:kitchen.55-35-45": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.35,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "art:kitchen.60-10-40": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.6,
+     0.1,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  "art:macellum": {
+   "file": "assets/rome/macellum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "macellum",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:macellum.25-25-50": {
+   "file": "assets/rome/macellum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "macellum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.25,
+     0.75,
+     0.75
+    ]
+   }
+  },
+  "art:macellum.0-45-55": {
+   "file": "assets/rome/macellum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "macellum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.55,
+     1.0
+    ]
+   }
+  },
+  "art:roman_balance": {
+   "file": "assets/rome/roman_balance.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "roman balance",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:roman_balance.20-25-55": {
+   "file": "assets/rome/roman_balance.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "roman balance",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:insula_cut.30-30-40": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.3,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "pb:121875": {
+   "url": "https://cdn.pixabay.com/video/2022/06/23/121875-724720089_medium.mp4",
+   "sec": 22,
+   "by": "ChristianBodhi",
+   "page": "https://pixabay.com/videos/id-121875/"
+  },
+  "pb:129720": {
+   "url": "https://cdn.pixabay.com/video/2022/08/31/129720-745175002_medium.mp4",
+   "sec": 24,
+   "by": "Dx21",
+   "page": "https://pixabay.com/videos/id-129720/"
+  },
+  "pb:132583": {
+   "url": "https://cdn.pixabay.com/video/2022/09/26/132583-754103130_medium.mp4",
+   "sec": 20,
+   "by": "NickyPe",
+   "page": "https://pixabay.com/videos/id-132583/"
+  },
+  "art:city_gold.20-25-60": {
+   "file": "assets/rome/city_gold.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city gold",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.25,
+     0.8,
+     0.85
+    ]
+   }
+  },
+  "art:city_gold.0-0-65": {
+   "file": "assets/rome/city_gold.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city gold",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.65,
+     0.65
+    ]
+   }
+  },
+  "art:city_dusk.0-15-65": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.15,
+     0.65,
+     0.8
+    ]
+   }
+  },
+  "art:dining_room": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dining_room.15-45-55": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.45,
+     0.7,
+     1.0
+    ]
+   }
+  },
+  "art:couches_plan": {
+   "file": "assets/rome/couches_plan.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "couches plan",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:couches_plan.20-10-55": {
+   "file": "assets/rome/couches_plan.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "couches plan",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.1,
+     0.75,
+     0.65
+    ]
+   }
+  },
+  "art:couches_plan.25-35-60": {
+   "file": "assets/rome/couches_plan.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "couches plan",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.35,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "art:dining_room.30-40-50": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.4,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "art:egg_to_apple": {
+   "file": "assets/rome/egg_to_apple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "egg to apple",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:egg_to_apple.0-40-50": {
+   "file": "assets/rome/egg_to_apple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "egg to apple",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.5,
+     0.9
+    ]
+   }
+  },
+  "art:egg_to_apple.50-40-50": {
+   "file": "assets/rome/egg_to_apple.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "egg to apple",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:garum": {
+   "file": "assets/rome/garum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "garum",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:garum.55-40-45": {
+   "file": "assets/rome/garum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "garum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.4,
+     1.0,
+     0.85
+    ]
+   }
+  },
+  "art:garum.0-40-55": {
+   "file": "assets/rome/garum.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "garum",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:wine_and_water": {
+   "file": "assets/rome/wine_and_water.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wine and water",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:wine_and_water.10-35-50": {
+   "file": "assets/rome/wine_and_water.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wine and water",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.35,
+     0.6,
+     0.85
+    ]
+   }
+  },
+  "art:dining_room.25-45-45": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.45,
+     0.7,
+     0.9
+    ]
+   }
+  },
+  "art:lyre": {
+   "file": "assets/rome/lyre.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lyre",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dining_room.0-0-45": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.45,
+     0.45
+    ]
+   }
+  },
+  "art:dining_room.55-45-42": {
+   "file": "assets/rome/dining_room.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dining room",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.45,
+     0.97,
+     0.87
+    ]
+   }
+  },
+  "art:kitchen.40-45-40": {
+   "file": "assets/rome/kitchen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "kitchen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.45,
+     0.8,
+     0.85
+    ]
+   }
+  },
+  "art:insula_cut.32-20-40": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.32,
+     0.2,
+     0.72,
+     0.6
+    ]
+   }
+  },
+  "art:brazier": {
+   "file": "assets/rome/brazier.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "brazier",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:loaves.35-30-50": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.85,
+     0.8
+    ]
+   }
+  },
+  "art:brazier.20-30-60": {
+   "file": "assets/rome/brazier.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "brazier",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.8,
+     0.9
+    ]
+   }
+  },
+  "art:story.35-45-50": {
+   "file": "assets/rome/story.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "story",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.45,
+     0.85,
+     0.95
+    ]
+   }
+  },
+  "art:city_dusk.25-30-50": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.3,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:lamp_evening": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:lamp_evening.0-40-55": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:lamp_evening.20-30-50": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.7,
+     0.8
+    ]
+   }
+  },
+  "art:lamp_evening.5-20-60": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.2,
+     0.65,
+     0.8
+    ]
+   }
+  },
+  "art:soldiers_game.40-20-60": {
+   "file": "assets/rome/soldiers_game.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "soldiers game",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "art:soldiers_game": {
+   "file": "assets/rome/soldiers_game.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "soldiers game",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:soldiers_game.15-10-50": {
+   "file": "assets/rome/soldiers_game.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "soldiers game",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.1,
+     0.65,
+     0.6
+    ]
+   }
+  },
+  "art:soldiers_game.30-40-45": {
+   "file": "assets/rome/soldiers_game.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "soldiers game",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.4,
+     0.75,
+     0.85
+    ]
+   }
+  },
+  "art:soldiers_game.10-40-55": {
+   "file": "assets/rome/soldiers_game.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "soldiers game",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.4,
+     0.65,
+     0.95
+    ]
+   }
+  },
+  "art:twelve_points": {
+   "file": "assets/rome/twelve_points.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "twelve points",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:twelve_points.0-10-55": {
+   "file": "assets/rome/twelve_points.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "twelve points",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.55,
+     0.65
+    ]
+   }
+  },
+  "art:knucklebones": {
+   "file": "assets/rome/knucklebones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "knucklebones",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dice_and_nuts": {
+   "file": "assets/rome/dice_and_nuts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dice and nuts",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:dice_and_nuts.20-15-55": {
+   "file": "assets/rome/dice_and_nuts.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dice and nuts",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.15,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:knucklebones.10-10-60": {
+   "file": "assets/rome/knucklebones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "knucklebones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
+  },
+  "art:saturnalia": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:saturnalia.0-0-60": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.6,
+     0.6
+    ]
+   }
+  },
+  "art:saturnalia.0-45-50": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.5,
+     0.95
+    ]
+   }
+  },
+  "art:saturnalia.45-45-50": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.45,
+     0.95,
+     0.95
+    ]
+   }
+  },
+  "art:saturnalia.20-50-50": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.5,
+     0.7,
+     1.0
+    ]
+   }
+  },
+  "art:saturnalia.40-0-60": {
+   "file": "assets/rome/saturnalia.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "saturnalia",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     1.0,
+     0.6
+    ]
+   }
+  },
+  "art:lyre.20-5-60": {
+   "file": "assets/rome/lyre.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lyre",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.05,
+     0.8,
+     0.65
+    ]
+   }
+  },
+  "art:story": {
+   "file": "assets/rome/story.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "story",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:river_night.30-0-65": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.0,
+     0.95,
+     0.65
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:story.5-40-60": {
+   "file": "assets/rome/story.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "story",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.4,
+     0.65,
+     1.0
+    ]
+   }
+  },
+  "art:story.45-45-45": {
+   "file": "assets/rome/story.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "story",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.45,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:city_dusk": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "pb:7215": {
+   "url": "https://cdn.pixabay.com/video/2017/01/10/7215-198992418_medium.mp4",
+   "sec": 39,
+   "by": "quimuns",
+   "page": "https://pixabay.com/videos/id-7215/"
+  },
+  "art:torches_home": {
+   "file": "assets/rome/torches_home.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "torches home",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:shutters": {
+   "file": "assets/rome/shutters.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "shutters",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:shutters.20-40-50": {
+   "file": "assets/rome/shutters.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "shutters",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.7,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:city_dusk.30-45-50": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.8,
+     0.95
+    ]
+   }
+  },
+  "art:bedroom": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:bedroom.0-40-55": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:bedroom.5-45-45": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.45,
+     0.5,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:bedroom.0-20-65": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.65,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "pb:79168": {
+   "url": "https://cdn.pixabay.com/video/2021/06/27/79168-568252365_medium.mp4",
+   "sec": 21,
+   "by": "JuliusH",
+   "page": "https://pixabay.com/videos/id-79168/"
+  },
+  "art:bedroom.20-30-50": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.7,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:moon_window.20-5-55": {
+   "file": "assets/rome/moon_window.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon window",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.05,
+     0.75,
+     0.6
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:moon_window.15-20-65": {
+   "file": "assets/rome/moon_window.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon window",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.8,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:city_dusk.0-40-55": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:torches_home.10-35-55": {
+   "file": "assets/rome/torches_home.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "torches home",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.35,
+     0.65,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:shutters.45-35-50": {
+   "file": "assets/rome/shutters.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "shutters",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     0.95,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:river_night.0-20-60": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:sandals.10-15-60": {
+   "file": "assets/rome/sandals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sandals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.15,
+     0.7,
+     0.75
+    ]
+   }
+  },
+  "art:bedroom.25-25-60": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.25,
+     0.85,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:stairs.30-0-65": {
+   "file": "assets/rome/stairs.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stairs",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.0,
+     0.95,
+     0.65
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.0-35-45": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.35,
+     0.45,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.12-30-50": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.12,
+     0.3,
+     0.62,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.35-5-60": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.05,
+     0.95,
+     0.65
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:night_cart.15-40-55": {
+   "file": "assets/rome/night_cart.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "night cart",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.4,
+     0.7,
+     0.95
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:moon_window.25-10-45": {
+   "file": "assets/rome/moon_window.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon window",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.1,
+     0.7,
+     0.55
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:watchmen.0-20-70": {
+   "file": "assets/rome/watchmen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "watchmen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.7,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:watchmen.30-45-50": {
+   "file": "assets/rome/watchmen.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "watchmen",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.45,
+     0.8,
+     0.95
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:torches_home.30-30-60": {
+   "file": "assets/rome/torches_home.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "torches home",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.3,
+     0.9,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:river_night": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:river_night.0-45-55": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.45,
+     0.55,
+     1.0
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:vesta_night": {
+   "file": "assets/rome/vesta_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "vesta night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:quiet_ruins.20-10-60": {
+   "file": "assets/rome/quiet_ruins.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quiet ruins",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.1,
+     0.8,
+     0.7
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:bakery.0-10-55": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.55,
+     0.65
+    ]
+   }
+  },
+  "art:donkey_mill.50-40-50": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:bakery.50-0-50": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  "art:loaves.0-30-60": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:aqueduct_evening": {
+   "file": "assets/rome/aqueduct_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct evening",
+   "frame": {
+    "fit": "cover"
+   }
+  },
+  "art:aqueduct_evening.40-20-60": {
+   "file": "assets/rome/aqueduct_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.2,
+     1.0,
+     0.8
+    ]
+   }
+  },
+  "art:aqueduct_evening.0-30-60": {
+   "file": "assets/rome/aqueduct_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "aqueduct evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:river_night.20-30-60": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.8,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "pb:183279": {
+   "url": "https://cdn.pixabay.com/video/2023/10/02/183279-870457579_medium.mp4",
+   "sec": 10,
+   "by": "TIMETORELAXSCREENSAVER",
+   "page": "https://pixabay.com/videos/id-183279/"
+  },
+  "art:latin_stars": {
+   "file": "assets/rome/latin_stars.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "latin stars",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:milky_road": {
+   "file": "assets/rome/milky_road.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "milky road",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "pb:1099": {
+   "url": "https://cdn.pixabay.com/video/2015/10/19/1099-143052470_medium.mp4",
+   "sec": 21,
+   "by": "Vimeo-Free-Videos",
+   "page": "https://pixabay.com/videos/id-1099/"
+  },
+  "art:moon_month.0-10-60": {
+   "file": "assets/rome/moon_month.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon month",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.6,
+     0.7
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:moon_month": {
+   "file": "assets/rome/moon_month.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon month",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:moon_month.35-10-60": {
+   "file": "assets/rome/moon_month.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "moon month",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.1,
+     0.95,
+     0.7
+    ],
+    "lift": 1.35
+   }
+  },
+  "pb:2145": {
+   "url": "https://cdn.pixabay.com/video/2016/02/13/2145-155246345_medium.mp4",
+   "sec": 25,
+   "by": "FindingFootage",
+   "page": "https://pixabay.com/videos/id-2145/"
+  },
+  "art:quiet_ruins": {
+   "file": "assets/rome/quiet_ruins.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quiet ruins",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:quiet_ruins.0-30-60": {
+   "file": "assets/rome/quiet_ruins.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "quiet ruins",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_out_night.0-30-60": {
+   "file": "assets/rome/lamp_out_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_out_night": {
+   "file": "assets/rome/lamp_out_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out night",
+   "frame": {
+    "fit": "cover",
+    "lift": 1.35
+   }
+  },
+  "art:lamp_out_night.5-40-45": {
+   "file": "assets/rome/lamp_out_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp out night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.4,
+     0.5,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:city_night.45-0-55": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.0,
+     1.0,
+     0.55
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:city_night.0-10-65": {
+   "file": "assets/rome/city_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.65,
+     0.75
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:milky_road.0-10-70": {
+   "file": "assets/rome/milky_road.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "milky road",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.7,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  }
+ }
+}

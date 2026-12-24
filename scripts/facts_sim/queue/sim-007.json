@@ -1,0 +1,273 @@
+{
+ "id": "sim-007",
+ "topic": "simulated what-if",
+ "scene": "mice",
+ "voice": "bf_emma",
+ "title": "How Many Mice Weigh as Much as an Elephant?",
+ "hook": "How many mice weigh as much as an elephant?",
+ "hook_text": "HOW MANY MICE WEIGH THAT MUCH?",
+ "claim": "It takes about 206,000 grown mice to weigh as much as a 6 tonne elephant, and they eat almost five times as much",
+ "note": "A 6 TONNE BULL AND 29 GRAM MICE",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "Grown mice weigh just 29 grams each. The elephant doesn't even notice.",
+   "num": {
+    "label": "MICE",
+    "from": 0,
+    "to": 40,
+    "at": [
+     0.1,
+     1
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.1,
+     "pop1"
+    ],
+    [
+     0.4,
+     "pop2"
+    ]
+   ]
+  },
+  {
+   "text": "He weighs 6 tonnes. So keep sending mice.",
+   "num": {
+    "label": "MICE",
+    "from": 40,
+    "to": 50000,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "At about 206,000 mice, the seesaw finally tips.",
+   "num": {
+    "label": "MICE",
+    "from": 50000,
+    "to": "mice",
+    "sig": 3,
+    "at": [
+     0,
+     0.62
+    ],
+    "ease": "out"
+   },
+   "sfx": [
+    [
+     0.62,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "But now everybody wants lunch. And the mice eat almost five times as much as the elephant.",
+   "num": {
+    "label": "KILOS OF FOOD A DAY",
+    "from": 0,
+    "to": "mice_food",
+    "sig": 2,
+    "at": [
+     0.35,
+     0.8
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.35,
+     "pop3"
+    ]
+   ],
+   "tags": [
+    {
+     "text": "DRY MOUSE FOOD, FRESH ELEPHANT FOOD",
+     "at": [
+      0.45,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "text": "He doesn't care. He just wants another go.",
+   "num": {
+    "hide": true
+   },
+   "sfx": [
+    [
+     0.55,
+     "impact"
+    ]
+   ]
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "elephant",
+    "value": "6000",
+    "unit": "kg",
+    "source": 0,
+    "quote": "fully grown mature males are about 3.20 m (10.5 ft) tall at the shoulder and weigh 6.0 t (6.6 short tons) on average"
+   },
+   {
+    "name": "mouse",
+    "value": "0.0291",
+    "unit": "kg",
+    "source": 1,
+    "quote": "mature adult (29.1 ± 2.8 g)"
+   },
+   {
+    "name": "mouse_food",
+    "value": "0.0035",
+    "unit": "kg a day",
+    "source": 1,
+    "quote": "average actual food consumption 3.5 to 4.0 g a day; we use the low end 3.5"
+   },
+   {
+    "name": "elephant_food",
+    "value": "150",
+    "unit": "kg a day",
+    "source": 0,
+    "quote": "The average adult consumes about 150 kg of vegetation each day"
+   }
+  ],
+  "steps": [
+   {
+    "name": "mice",
+    "expr": "elephant / mouse",
+    "unit": "mice"
+   },
+   {
+    "name": "mouse_g",
+    "expr": "mouse * 1000",
+    "unit": "g"
+   },
+   {
+    "name": "tonnes",
+    "expr": "elephant / 1000",
+    "unit": "tonnes"
+   },
+   {
+    "name": "mice_food",
+    "expr": "mice * mouse_food",
+    "unit": "kg of food a day"
+   },
+   {
+    "name": "more",
+    "expr": "mice_food / elephant_food",
+    "unit": "times as much food"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "29 grams",
+    "value": "mouse_g",
+    "is": 29
+   },
+   {
+    "line": 2,
+    "phrase": "6 tonnes",
+    "value": "tonnes",
+    "is": 6
+   },
+   {
+    "line": 3,
+    "phrase": "206,000 mice",
+    "value": "mice",
+    "is": 206000
+   },
+   {
+    "line": 4,
+    "phrase": "five times",
+    "value": "more",
+    "is": 5,
+    "tol": 0.05
+   },
+   {
+    "line": "claim",
+    "phrase": "206,000 grown mice",
+    "value": "mice",
+    "is": 206000
+   },
+   {
+    "line": "claim",
+    "phrase": "6 tonne",
+    "value": "tonnes",
+    "is": 6
+   },
+   {
+    "line": "claim",
+    "phrase": "five times",
+    "value": "more",
+    "is": 5,
+    "tol": 0.05
+   },
+   {
+    "line": "note",
+    "phrase": "6 TONNE",
+    "value": "tonnes",
+    "is": 6
+   },
+   {
+    "line": "note",
+    "phrase": "29 GRAM",
+    "value": "mouse_g",
+    "is": 29
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Wikipedia, African bush elephant",
+   "url": "https://en.wikipedia.org/wiki/African_bush_elephant",
+   "checked": "opened"
+  },
+  {
+   "name": "Journals of Gerontology A 2012, Age-Related Increase in Food Spilling by Laboratory Mice (full text)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3437968/",
+   "checked": "opened"
+  }
+ ],
+ "true_scale": "The heap is drawn to scale: 206,000 mice as dense as water, loosely packed, next to a 3.2 m elephant. The mice food is dry lab food, the elephant food is fresh plants, so by dry weight the gap is even larger.",
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-007.mp4",
+  "sha256": "8d2afa6ced0ff42bcb9b7a1a31d0f435475b61efe16f10a8907533f4c7cd4357",
+  "key": "d3afd5fbd0ce9dea",
+  "seconds": 20.7,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "8d2afa6ced0ff42bcb9b7a1a31d0f435475b61efe16f10a8907533f4c7cd4357",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 11.8,
+     "script": "seesaw",
+     "heard": "seashore"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 11.9,
+     "script": "seesaw",
+     "heard": "seashore"
+    }
+   ]
+  }
+ }
+}
