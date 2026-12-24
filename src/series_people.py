@@ -59,7 +59,7 @@ def head(sp, face=None, parent=None, h=.0028):
         if s["age"] > .8: p = [V(q * nr * nw * 1.5, 0, nz), V(q * mw * 1.12, 0, mz + .022), V(q * mw * 1.18, 0, mz - .012)]; p = [V(k[0], base.front(k[0], k[2]), k[2]) for k in p]; C.cut(path(p, .003), tuple(sk * .72), .010)
         C.tint(ell((q * .60 * a, -.80 * b, -.26 * c), (.30 * a, .4 * b, .20 * c)), s["blush"], .05, s.get("blush_a", .20))
     if s.get("scar"): q = s["scar"]; zb = ez + er * s["brow_z"]; C.tint(both(free(lambda P: np.abs(P[:, 0] * q - ex - er * .15 - (P[:, 2] - zb) * .5) - .0030, [-9] * 3, [9] * 3), ell((q * (ex + er * .15), ey, zb), (.05, .2, .030))), tuple(np.minimum(sk * 1.9 + .06, 1)), .002)
-    if s["stubble"]: C.tint(both(ell((0, .05 * b, .42 * c), (a * 1.06, b * 1.02, .70 * c)), free(lambda P: P[:, 1] + b * .62 - .05 * np.cos(P[:, 0] / a * 3), [-9] * 3, [9] * 3)), s["stubble"], .02, .8)
+    if s["stubble"]: C.tint(both(ell((0, .05 * b, .42 * c), V(a * 1.06, b * 1.06, .80 * c) * s.get("stubble_r", 1)), free(lambda P: -(P[:, 2] * .75 + P[:, 1] + b * .34 - .42 * np.abs(P[:, 0])), [-9] * 3, [9] * 3)), s["stubble"], .02, .8)
     o = C.mesh(skin(), h, R, "head")
     if op > .004 and f["teeth"]:
         T = Clay("#fbf5ea"); n = 8; tw = mw * 1.7 / n; th = max(op * .52, .010) if f["teeth"] != "both" else op * .5

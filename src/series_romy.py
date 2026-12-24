@@ -3,7 +3,7 @@ from series_people import *
 
 SKIN, BLUE, LINING, HAIR, TAG = "#C98F62", "#2347D9", "#C9CED6", "#17141A", "#FF5A1F"
 ROMY = dict(w=.27, h=.345, d=.285, skin=SKIN, jaw=.88, jaw_z=-.44, jaw_h=.56, chin=.36, cheek=.34, nose=(.0215, .046, -.16), bump=.60, nose_w=1.0, eye=(.44, .08, .0365), lip="#7B1E3A", lip_t=.0088, mouth=(-.55, .086), ear=.055, neck=(.040, .10), brow=("#0f0c10", .0088, 1.12), brow_z=1.36, flat=True,
-            liner=.0042, shadow="#a2653f", iris="#3B2317", pupil=.36, ring=.62, hc=1.53, sh=(.345, 1.235, .060), chest=(.27, .12), belly=(.25, .12), hip=(.115, .80), arm=(.265, .25), armr=(.040, .036, .027), hand=.165, leg=(.070, .048, .036), stubble="#4a3530", feet=.085, foot=.255, top=BLUE, sleeve=.47, sleeve_r=(.080, .074), cuff=LINING, bottom="#1C1C22", shoe="#C9CED6", sole="#ffffff", cloth=.50, seed=6, nail="#7B1E3A")
+            liner=.0042, shadow="#a2653f", iris="#3B2317", pupil=.36, ring=.62, hc=1.53, sh=(.345, 1.235, .060), chest=(.27, .12), belly=(.25, .12), hip=(.115, .80), arm=(.265, .25), armr=(.040, .036, .027), hand=.165, leg=(.070, .048, .036), stubble="#4a3530", stubble_r=1.32, feet=.085, foot=.255, top=BLUE, sleeve=.47, sleeve_r=(.080, .074), cuff=LINING, bottom="#1C1C22", shoe="#C9CED6", sole="#ffffff", cloth=.50, seed=6, nail="#7B1E3A")
 FLICK = (20, 2)   # to her own left, a quarter of a second before every lie
 
 
@@ -111,7 +111,7 @@ def front(clear=False):
 def side(): studio(); romy(turn=-90); camera((0, -6.0, 1.0), (0, 0, .88), 94); return 540, 960, {}
 def feel(n):
     studio(1.5)
-    if n == 1: romy(turn=8, face=dict(up=38, lo=-24, gaze=(-8, 0), open=.016, smile=.46, teeth=True, wide=1.25, brow=((.004, .012), (-4, 4))), pose=dict(head=(-8, 4, 0)))
+    if n == 1: romy(turn=8, face=dict(up=38, lo=-24, gaze=(-8, 0), open=.016, smile=.46, teeth=True, wide=1.25, brow=((.004, .012), (-4, 4))), pose=dict(head=(-3, 4, 0)))
     if n == 2: romy(turn=0, face=dict(up=66, lo=-58, gaze=(0, 0), brow=(.018, 16), open=.040, round=1, wide=.62, smile=0), pose=dict(head=(6, 0, 0), lean=(-4, 0, 0)))
     if n == 3: romy(turn=-14, face=dict(up=(20, 26), lo=-26, gaze=(16, 2), brow=((-.007, .010), (-10, -4)), smile=-.05, skew=.22, wide=.85), pose=dict(head=(2, -5, 0)))
     camera((0, -3.0, 1.52), (0, 0, 1.485), 125); return 540, 540, {}

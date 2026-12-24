@@ -69,7 +69,10 @@ def raymond(at, turn=0, pose=None, face=None, h=.0045):
         H = []; rnd = np.random.RandomState(2); hb = r["base"]
         for i in range(260):   # a thin grey fringe round the back and a few long ones over the top
             a = rnd.uniform(-2.2, 2.2); z = rnd.uniform(-.06, .06); p = V(math.sin(a) * .125, .02 + math.cos(a) * .135, z); H.append((np.array([p, p * (1.10, 1.08, 1) + (0, .005, -.02), p * (1.10, 1.08, 1) + (0, .010, -.055)]), .0032, tuple(V(.72, .71, .70) * rnd.uniform(.7, 1.1))))
-        for i in range(9): x = -.10 + .012 * i; H.append((bez([(-.118, -.01 + .010 * i, .10), (-.05, -.03 + .014 * i, .205), (.04, -.03 + .014 * i, .212), (.112, -.01 + .012 * i, .135)], 12), .0024, "#cfccc6"))
+        for i in range(9):
+            q = bez([(-.118, -.01 + .010 * i, .10), (-.05, -.03 + .014 * i, .205), (.04, -.03 + .014 * i, .212), (.112, -.01 + .012 * i, .135)], 16)
+            for _ in range(12): q = q - (q / np.linalg.norm(q, axis=1)[:, None]) * (hb.field(q) - .0015)[:, None]   # lay them on the scalp
+            H.append((q, .0026, "#cfccc6"))
         tubes(H, mat(None, .5), 5, r["head"], "hair")
     r = human(sp, pose, face, at, turn, h, extra=robe); return r
 
