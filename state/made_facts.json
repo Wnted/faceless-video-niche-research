@@ -328,5 +328,27 @@
   },
   "script": "338",
   "created": "2026-12-24T07:21:08.015529+00:00"
+ },
+ {
+  "ep": 17,
+  "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "australia is wider|L1",
+   "hook_layout": "1",
+   "caption_look": "1",
+   "voice": "bf_emma",
+   "theme_format": "0",
+   "first_clip": "map:moon-hook"
+  },
+  "script": "map-australia-moon",
+  "created": "2026-12-24T21:14:42.932077+00:00"
  }
 ]

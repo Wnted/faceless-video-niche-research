@@ -720,5 +720,166 @@
    }
   ],
   "first": "pb:729"
+ },
+ {
+  "id": "facts-20261224-2112",
+  "script": "map-australia-moon",
+  "created": "2026-12-24T21:14:39+00:00",
+  "clips": [
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-hook",
+    "how": "pinned",
+    "line": "Australia is wider than the Moon.",
+    "t": 0.0,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-slide",
+    "how": "pinned",
+    "line": "Put the Moon on the map at the same scale. The coast sticks out on both sides.",
+    "t": 2.08,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-width",
+    "how": "pinned",
+    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
+    "t": 6.22,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, route"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-width@2",
+    "how": "pinned",
+    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
+    "t": 8.15,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, route"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-width@3",
+    "how": "pinned",
+    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
+    "t": 10.08,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, route"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-gap",
+    "how": "pinned",
+    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
+    "t": 12.01,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-gap@2",
+    "how": "pinned",
+    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
+    "t": 14.57,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-gap@3",
+    "how": "pinned",
+    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
+    "t": 17.14,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-area",
+    "how": "pinned",
+    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
+    "t": 19.71,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-area@2",
+    "how": "pinned",
+    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
+    "t": 21.42,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-area@3",
+    "how": "pinned",
+    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
+    "t": 23.13,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-far",
+    "how": "pinned",
+    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
+    "t": 24.84,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-far@2",
+    "how": "pinned",
+    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
+    "t": 26.89,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-far@3",
+    "how": "pinned",
+    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
+    "t": 28.94,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261224-2112",
+    "spec": "map:moon-hook",
+    "how": "loop",
+    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
+    "t": 31.0,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, size"
+   }
+  ],
+  "first": "map:moon-hook"
  }
 ]
