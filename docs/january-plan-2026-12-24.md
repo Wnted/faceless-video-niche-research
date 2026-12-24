@@ -4,7 +4,7 @@ Marks: **[M]** measured by us, 18-23 Dec. **[S]** outside source, read only as a
 
 ## Short answer
 - **Expect $0 in January.** Nothing we run can pay yet: no sales, no product live, no channel near a YouTube threshold [M].
-- **Best use of the month: long videos on the facts channel.** Only long videos build the watch hours YouTube asks for. This is a bet, and so far it has failed: the facts channel's 3 long videos have **3 views and 0 hours** (2 of them are now unlisted). The quiz channel's 2 have 19 views [M].
+- **Best use of the month: long videos on the facts channel.** Only long videos build the watch hours YouTube asks for. This is a bet with no result yet: the facts channel's 3 long videos have **3 views and 0 hours** (2 now unlisted). The quiz channel's 2 have 19 views [M].
 - **Second: the finished book.** It needs no subscribers first. Whether anyone buys it is unknown.
 - **More Shorts is not an income plan.** They would pay $1-10 a month even inside YouTube's program.
 
@@ -30,7 +30,7 @@ Until 31 January, step 2 asks 4,000 hours or 10M Shorts views [S]. We cannot mak
 
 So at this pace no channel ever reaches step 1. Five days is a tiny sample, and the last day brought under half the average views (1,882) [M].
 
-**What would be enough:** four long videos a week is 208 a year. If people watch 12 minutes on average (our own target, [G]), step 1 needs 3,000 x 60 / 12 / 208 = **72 views per video** and step 2 needs **192**. Our best, a quiz video, has 15 views at 4.4 minutes each [M]. At 4.4 minutes step 1 needs 3,000 x 60 / 4.4 / 208 = **197 views per video**.
+**What would be enough:** four long videos a week is 208 a year. If people watch 12 minutes on average (our own target, [G]), step 1 needs 3,000 x 60 / 12 / 208 = **72 views per video** and step 2 needs **192**. Our best, a quiz video, has 15 views of 4.4 minutes on average [M]. At 4.4 minutes step 1 needs 3,000 x 60 / 4.4 / 208 = **197 views per video**.
 
 ## What it would pay
 | Source | Rate per 1,000 views | For us |
@@ -56,10 +56,9 @@ AIR sells services to creators, so its rates are rough. It also saw rates fall b
 | YouTube ads | Later | 18, or paid to a parent or guardian [S: [Google](https://support.google.com/adsense/answer/14230?hl=en)]. Channel memberships: 18 |
 | Amazon book (KDP) | **Best fit**, book ready | 18, or a parent or guardian is the publisher [S: [KDP](https://kdp.amazon.com/terms-and-conditions)] |
 | Printables (Payhip) | Fits, ready, 5% fee | Payhip's own rule not found. Payout: PayPal 18, Stripe from 13 with a guardian [S: [PayPal](https://www.paypal.com/us/legalhub/paypal/useragreement-full), [Stripe](https://support.stripe.com/questions/age-requirement-to-create-a-stripe-account)] |
-| Shirts (Redbubble) | Weak fit | 18; a parent can sell from their own account [S: [Redbubble](https://www.redbubble.com/agreement)] |
 | Amazon links | Already in use. Needs 3 sales in the first 180 days; our start date is not in this repo. Links in Shorts cannot be clicked [S: [Amazon](https://affiliate-program.amazon.com/help/node/topic/G8TW5AE9XL2VX9VM), [YouTube](https://support.google.com/youtube/answer/13748639?hl=en)] | Must be able to sign contracts by law, so probably adults only (excerpt breaks off). Check it, and whose name the account is in [S: [agreement](https://affiliate-program.amazon.com/help/operating/agreement)] |
-| Stock video | **No.** Pond5 and Shutterstock refuse AI-made clips [S: [Pond5](https://www.pond5.com/help/en/articles/10086182-does-pond5-allow-ai-generated-content-for-licensing), [Shutterstock](https://submit.shutterstock.com/help/en/articles/10594622-content-policy-updates-ai-generated-content)] | Not checked |
-| TikTok rewards | No: needs 10,000 followers and an eligible country [S: [TikTok](https://www.tiktok.com/creator-academy/article/eligibility)] | 18 |
+
+**Not now.** Stock video: [Pond5](https://www.pond5.com/help/en/articles/10086182-does-pond5-allow-ai-generated-content-for-licensing) and [Shutterstock](https://submit.shutterstock.com/help/en/articles/10594622-content-policy-updates-ai-generated-content) refuse AI-made clips [S]. [TikTok rewards](https://www.tiktok.com/creator-academy/article/eligibility): 18, 10,000 followers and an eligible country [S]. [Redbubble](https://www.redbubble.com/agreement) shirts: weak fit; 18, or a parent sells from their own account [S].
 
 ## What to do, best first
 | # | Action | Expected effect | Cost | Evidence |
@@ -67,10 +66,10 @@ AIR sells services to creators, so its rates are rough. It also saw rates fall b
 | 1 | Four long facts videos a week: 2 explained (running), 2 sleep (first due 25 December) | The only route to ad income. $0 in January | **The biggest job here.** Only sleep 002 and 010 are ready (25 and 29 December). January has 9 more dates; 001 and 006 need pictures, 011-013 also need every source opened. Without that, dates are skipped | Threshold math [S]; two space examples [M]. Against it: 3 views on 3 facts long videos [M] |
 | 2 | Own subject, structure and pictures for each long video, and a second check | Protects all later ad income | About one check per video | YouTube's rule [S], AIR's September report [S] |
 | 3 | Link every second new Short to a fitting long video (YouTube Studio, "related video") | If 1 in 1,000 views leads to a tap: (2,678 + 1,373) x 30 days x 1/2 linked / 1,000 = about **61 long views a month**, 12 hours at 12 minutes [G] | A browser task; the account owner's go-ahead | 0 viewers come across now [M] |
-| 4 | Turn on YouTube's Reporting API (local-tasks/011) | Shows whether long videos are not shown or not clicked | Minutes in a browser, free | Both channels report "not enabled" [M] |
-| 5 | Finish checking the main book's sources (launch date: the account owner decides) | $3.69 per copy; number unknown | One checking round | Finished, needs no subscribers |
-| 6 | Quiz: at most two long videos a week until a rebuilt one gets 200 views in 28 days | Avoids work on a format nobody watches yet | None | 19 views on two live videos [M] |
-| 7 | Leave Shorts at two a day per channel, space and body topics first | Subscribers, not money | None extra | $1-10 a month, see above |
+| 4 | Turn on YouTube reach data (local-tasks/011) | Shows whether long videos are not shown or not clicked | Minutes in a browser, free | Both channels report "not enabled" [M] |
+| 5 | Finish checking the main book's sources | $3.69 per copy; number unknown | One checking round; the account owner decides the launch date | Finished, needs no subscribers |
+| 6 | At most two long quiz videos a week | No more until a rebuilt one gets 200 views in 28 days | None | 19 views on two live videos [M] |
+| 7 | Keep two Shorts a day per channel | Subscribers, not money | None extra; space and body topics first | $1-10 a month, see above |
 | 8 | Stop the items below; recount on 31 January | Less noise, Claude budget for 1 and 2 | Under an hour [G] | Below |
 
 **Stop now**
