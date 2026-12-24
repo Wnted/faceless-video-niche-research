@@ -234,10 +234,22 @@
   "level": "opened",
   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
   "evidence": "World English Bible, esther 2:7: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. | Why line, esther 2:7;esther 2:19: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. ... When the virgins were gathered together the second time, Mordecai was sitting in the king’s gate.",
-  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
-  "hash": "068b8bc9d04c",
+  "note": "King James Version read for the same verses, it agrees. Why line changed after review (no \"every day\"), Esther 2:7 and 2:19 read again. Checked by a review session.",
+  "hash": "35074faaf8f3",
   "date": "2026-12-24",
-  "q": "Who raised the orphan Esther as his own daughter?"
+  "q": "Who raised the orphan Esther as his own daughter?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+    "evidence": "World English Bible, esther 2:7: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. | Why line, esther 2:7;esther 2:19: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. ... When the virgins were gathered together the second time, Mordecai was sitting in the king’s gate.",
+    "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+    "hash": "068b8bc9d04c",
+    "date": "2026-12-24",
+    "q": "Who raised the orphan Esther as his own daughter?"
+   }
+  ]
  },
  "biblepeople-25": {
   "verdict": "ok",
@@ -414,10 +426,22 @@
   "level": "opened",
   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
   "evidence": "World English Bible, acts 5:1-2;acts 5:5;acts 5:10: But a certain man named Ananias, with Sapphira, ... and kept back part of the price, ... fell down and died. ... She fell down immediately at his feet and died. | Why line, acts 5:5;acts 5:7-10: fell down and died. ... About three hours later, ... Peter answered her, ... But Peter asked her, ... She fell down immediately at his feet and died. The young men came in and found her dead,",
-  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
-  "hash": "cfa7fe2a7768",
+  "note": "King James Version read for the same verses, it agrees. Why line changed after review (\"confronted\"), Acts 5:3-10 read again. Checked by a review session.",
+  "hash": "c66d68a2b0d5",
   "date": "2026-12-24",
-  "q": "Which couple died after lying about the price of their land?"
+  "q": "Which couple died after lying about the price of their land?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+    "evidence": "World English Bible, acts 5:1-2;acts 5:5;acts 5:10: But a certain man named Ananias, with Sapphira, ... and kept back part of the price, ... fell down and died. ... She fell down immediately at his feet and died. | Why line, acts 5:5;acts 5:7-10: fell down and died. ... About three hours later, ... Peter answered her, ... But Peter asked her, ... She fell down immediately at his feet and died. The young men came in and found her dead,",
+    "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+    "hash": "cfa7fe2a7768",
+    "date": "2026-12-24",
+    "q": "Which couple died after lying about the price of their land?"
+   }
+  ]
  },
  "biblepeople-43": {
   "verdict": "ok",

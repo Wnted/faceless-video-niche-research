@@ -30,7 +30,7 @@ MIN_Q = 45
 WEB = dict(tag="biblequiz", checked="the World English Bible and the King James Version")  # sources() would name the server that holds the text
 INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),
         "Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about="animals"),
-        "The Bible: Easy Mix": dict(slug="bibleeasy", adj="Easy Bible", thumb="Easy Bible Quiz", about="famous Bible stories", low="easy Bible",
+        "The Bible: Easy Mix": dict(slug="bibleeasy", adj="Easy Bible", thumb="Easy Bible Quiz", about="famous Bible stories", low="Bible",
                                     span="", level="mainly easy ones", curve=[(9, 1, 0), (8, 2, 0), (7, 3, 0), (6, 4, 0), (4, 6, 0)], **WEB),
         "World Geography": dict(slug="geography", adj="World Geography", thumb="World Quiz", about="world geography"),
         "The Human Body": dict(slug="body", adj="Human Body", thumb="Human Body Quiz", about="the human body"),
@@ -39,7 +39,7 @@ INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="
         "Space": dict(slug="space", adj="Space", thumb="Space Quiz", about="space"),
         "Food and Drink": dict(slug="food", adj="Food and Drink", thumb="Food Quiz", about="food and drink"),
         "Sports": dict(slug="sports", adj="Sports", thumb="Sports Quiz", about="sports"),
-        "The Bible: Hard": dict(slug="biblehard", adj="Hard Bible", thumb="Hard Bible Quiz", about="small Bible details", low="hard Bible",
+        "The Bible: Hard": dict(slug="biblehard", adj="Hard Bible", thumb="Hard Bible Quiz", about="small Bible details", low="Bible",
                                 span="", level="from medium to hard", curve=[(0, 9, 1), (0, 7, 3), (0, 5, 5), (0, 3, 7), (0, 1, 9)], **WEB),
         "Movies and TV": dict(slug="screen", adj="Movie and TV", thumb="Movie & TV Quiz", about="movies and TV", low="movie and TV"),
         "Music": dict(slug="music", adj="Music", thumb="Music Quiz", about="music"),
@@ -377,10 +377,10 @@ class Scene:
             d.text((W // 2, 232), f"out of {points(self.rounds[:r])}", font=font("Bold", 58), fill=(255, 255, 255), anchor="mm")
             b = shape(1500, 290, 60, th[3]); t = f"ROUND {r + 1}: {rd['name'].upper()}"
             text_box(b, (76, 30, 1456, 180), t, "Black", 104, th[4], 1); text_box(b, (76, 180, 1456, 280), MODES[rd["mode"]][1], "Bold", 56, th[4], 1)
-            c = Image.new("RGBA", (W, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(c); q = self.teaser(r)
+            c = Image.new("RGBA", (W, 230), (0, 0, 0, 0)); d = ImageDraw.Draw(c); q = self.teaser(r)  # room for two lines
             d.text((W // 2, 40), "COMING UP", font=font("Black", 44), fill=th[3], anchor="mm")
-            f, lines = fit_lines(q, "Bold", 54, 1640, 130, 2); center_text(d, lines, f, W // 2, 76, (255, 255, 255))
-            return [A.Sprite(a, W / 2, 230, key=(self.u, "ra", r)), A.Sprite(b, W / 2, 570, key=(self.u, "rb", r)), A.Sprite(c, W / 2, 860, key=(self.u, "rc", r))]
+            f, lines = fit_lines(q, "Bold", 54, 1640, 130, 2); center_text(d, balanced(q, f, 1640, len(lines)), f, W // 2, 76, (255, 255, 255))
+            return [A.Sprite(a, W / 2, 230, key=(self.u, "ra", r)), A.Sprite(b, W / 2, 570, key=(self.u, "rb", r)), A.Sprite(c, W / 2, 880, key=(self.u, "rc", r))]
         out = []
         for k, s in enumerate(self._keep(("round", r), draw)):
             e = A.ease_out_cubic(A.prog(lt, 0.9 * k if k < 2 else 1.4, 0.4)); s = s.moved(0, (1 - e) * 80); s.alpha = e; out.append(s)

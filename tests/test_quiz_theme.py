@@ -216,6 +216,18 @@ def test_the_bible_comes_back_with_new_questions_and_true_names():
         assert ("from easy to hard" in d) == (t == "The Bible: Characters")
 
 
+def test_the_hook_calls_no_mixed_episode_easy_or_hard():
+    """Easy Mix holds 16 medium questions and Hard 25: "50 hard Bible questions" would be untrue."""
+    for t in ("The Bible: Easy Mix", "The Bible: Hard"): assert QT.info(t)["low"] == "Bible"
+
+
+def test_a_coming_up_question_on_two_lines_is_not_cut_off(monkeypatch):
+    q = "Which two people walked with Jesus on the road to a village before the feast of Pentecost?"
+    rounds, _ = _episode("The Bible"); sc = QT.Scene(rounds, "The Bible", 0, 1); monkeypatch.setattr(sc, "teaser", lambda r: q)
+    sc.round_card(1, 9.0); a = np.asarray(sc._keep(("round", 1), None)[2].img)[:, :, 3]
+    rows = np.flatnonzero(a.max(1)); assert rows[-1] - rows[0] > 140 and rows[-1] < a.shape[0] - 4  # both lines are there, with room below
+
+
 def test_new_bible_sets_only_speak_checked_names():
     """The right-or-wrong round also reads one wrong option aloud: common_wrong, or any of them when the question has none."""
     import voice_check
