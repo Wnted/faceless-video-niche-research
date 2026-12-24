@@ -1151,7 +1151,7 @@ def main():
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
                          "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
                          "(4 weeks before -> Easter Sunday); a season name = force it; none = never; "
-                         "flags = the one-off with all 195 flags (src/flag_longform.py); pub = the five-round pub quiz (src/pub_quiz.py)")
+                         "flags = the one-off with all 195 flags (src/flag_longform.py); pub = the five-round pub quiz (src/pub_quiz.py), which auto also makes every second Wednesday")
     ap.add_argument("--now", default=None, help="pretend this UTC time when choosing the episode (dry runs), e.g. 2026-12-30T14:00")
     a = ap.parse_args()
     import learn
