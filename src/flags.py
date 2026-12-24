@@ -35,7 +35,11 @@ ASK = "Which round got you?"
 
 
 def load(code, size):
-    return Image.open(FL / f"{code}.png").convert("RGB").resize(size, Image.LANCZOS)
+    """The flag at this size. Most are pressed into the tile's 3:2; Switzerland's is square and its cross would come out half as wide again as it is
+    high, like a fake: it keeps its shape, on the middle of a field of its own red."""
+    im = Image.open(FL / f"{code}.png").convert("RGB")
+    if code != "ch": return im.resize(size, Image.LANCZOS)
+    k = min(size); out = Image.new("RGB", size, im.getpixel((2, 2))); out.paste(im.resize((k, k), Image.LANCZOS), ((size[0] - k) // 2, (size[1] - k) // 2)); return out
 
 
 def _diff(a, b):

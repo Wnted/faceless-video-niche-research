@@ -375,7 +375,7 @@
  "sources": [
   {
    "name": "Chabukswar and Mukherjee, Longest Straight Line Paths on Water or Land on the Earth (arXiv 1804.07389)",
-   "url": "https://arxiv.org/pdf/1804.07389",
+   "url": "https://ar5iv.labs.arxiv.org/html/1804.07389",
    "lines": [
     0,
     1,
@@ -386,13 +386,39 @@
     6
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Guinness World Records, Longest straight line that can be sailed (32,090 km, 19,940 miles, Pakistan to Kamchatka)",
+   "url": "https://www.guinnessworldrecords.com/world-records/113423-longest-straight-line-that-can-be-sailed",
+   "lines": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, the longest straight-line ocean journey (between Madagascar and Africa, great circle, branch-and-bound)",
+   "url": "https://www.smithsonianmag.com/smart-news/longest-straight-line-ocean-journey-earth-180968930/",
+   "lines": [
+    0,
+    1,
+    2,
+    5,
+    6
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km.",
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
+  "changed": [
+   "paper read in arXiv's HTML version (ar5iv), as the PDF text could not be extracted: 288 degrees 35 minutes, 32,090 km, Sonmiani Pakistan to Karaginsky District Kamchatka, between Africa and Madagascar and between Antarctica and Tierra del Fuego",
+   "Guinness World Records and Smithsonian added as second sources for the length and route"
+  ],
+  "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km."
  }
 }

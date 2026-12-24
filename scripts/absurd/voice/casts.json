@@ -1,0 +1,126 @@
+{
+ "cartoon": {
+  "engine": "chatterbox",
+  "about": "Chatterbox, code and weights MIT. The samples it imitates are spoken by blends of Kokoro voices (Apache 2.0) moved in pitch: no real person.",
+  "cast": {
+   "N": {
+    "prompt": {
+     "blend": {
+      "am_puck": 1
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 1.15,
+     "semis": 2,
+     "expand": 1.6
+    },
+    "tempo": 1.12
+   },
+   "G": {
+    "prompt": {
+     "blend": {
+      "bf_emma": 0.5,
+      "bf_isabella": 0.5
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 1.05,
+     "semis": 4,
+     "expand": 1.6
+    }
+   },
+   "C": {
+    "prompt": {
+     "blend": {
+      "am_michael": 1
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 1.15,
+     "semis": 4,
+     "expand": 1.5
+    }
+   },
+   "P": {
+    "prompt": {
+     "blend": {
+      "am_santa": 0.6,
+      "bm_george": 0.4
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 1,
+     "semis": -2,
+     "expand": 1.4
+    }
+   },
+   "W": {
+    "prompt": {
+     "blend": {
+      "bf_alice": 1
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 0.85,
+     "semis": -5,
+     "expand": 1.4
+    }
+   },
+   "K": {
+    "prompt": {
+     "blend": {
+      "am_echo": 1
+     },
+     "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+     "speed": 1.1,
+     "semis": 5,
+     "expand": 1.3
+    }
+   }
+  }
+ },
+ "design": {
+  "engine": "qwen-design",
+  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person. The narrator is a shrieking child: too much of the same height next to the grandmother.",
+  "cast": {
+   "N": {
+    "voice": "A hyperactive twelve year old American boy with a bright, high, squeaky voice, telling the craziest story of his life. Extremely expressive, exaggerated cartoon acting, huge jumps in pitch, very fast."
+   },
+   "G": {
+    "voice": "A tiny, furious ninety year old British grandmother with a high, croaky, scratchy cartoon voice."
+   },
+   "C": {
+    "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
+   },
+   "P": {
+    "voice": "A jolly very old grandfather with a deep, rumbling, wheezy voice."
+   },
+   "W": {
+    "voice": "A talking cartoon cow: a very deep, slow, booming woman's voice with a long moo in the vowels."
+   },
+   "K": {
+    "voice": "A cheerful, dim, very friendly teenage boy with a goofy, nasal, drawling voice."
+   }
+  }
+ },
+ "comedian": {
+  "engine": "qwen-design",
+  "about": "Qwen3-TTS VoiceDesign, code and weights Apache 2.0. Every voice is made from its description: no real person. In abs-001 the cow (lines 9 and 21) comes from the cast cartoon, where she is deeper.",
+  "cast": {
+   "N": {
+    "voice": "A young American comedian with a warm, mid pitched, slightly raspy male voice that cracks when he gets excited, telling his best friends the craziest thing that ever happened to him. Wildly expressive: huge jumps between a low growl, a whisper and a scream. Talks very fast."
+   },
+   "G": {
+    "voice": "A tiny, furious ninety year old British grandmother with a croaky, scratchy, bossy cartoon voice. Talks fast."
+   },
+   "C": {
+    "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
+   },
+   "P": {
+    "voice": "A jolly very old grandfather with a deep, rumbling, wheezy voice."
+   },
+   "W": {
+    "voice": "A very large, very lazy cartoon cow: an extremely low, deep, slow, mooing contralto."
+   },
+   "K": {
+    "voice": "A cheerful, dim, very friendly teenage boy with a goofy nasal voice. Talks fast."
+   }
+  },
+  "seed": 40
+ }
+}

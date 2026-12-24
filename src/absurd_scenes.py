@@ -30,7 +30,7 @@ def rise(o, base, s, speed=.35, delay=0.0, spin=.6, k=0):
     x = max(0.0, s - delay); z = speed * x * x / (x + .6); o.location = (base[0] + .10 * math.sin(x * .9 + k) * min(1, x), base[1], base[2] + z); o.rotation_euler = (.35 * spin * math.sin(x * .8 + k), .45 * spin * math.sin(x * .7 + k * 2), spin * x * (.5 if k % 2 else -.5)); return z
 
 
-# ================================================================ story 1: grandma returns gravity
+# ================================================================ story 1: grandma returns gravity, the sets of the fast shots in absurd_energy.py
 def receipt(parent, loc, title, price, w=.40, n=16):
     """A long receipt: a flat top part to read and a tail that rolls out. roll(x) sets how much of the tail is out."""
     e = empty(parent, loc); p = mat("white", .8); k = mat("black", .8); box((w, .008, .50), p, e, (0, 0, 0)); text("RECEIPT", .046, k, e, (0, -.010, .205)); text(title, .096 if len(title) < 8 else .066, k, e, (0, -.010, .10)); text(price, .13, mat("red", .7), e, (0, -.010, -.045))
@@ -142,17 +142,6 @@ def _():
     return look
 
 
-@shot("second_half", DAY)
-def _():
-    cl = [cloud((x, y, z), k, i) for i, (x, y, z, k) in enumerate(((-1.7, 3, -1.1, .8), (1.8, 4, -.7, .9), (0, 5.5, -1.6, 1.2), (-2.4, 8, .6, 1.0), (2.8, 9, 1.8, 1.1), (-.3, 2.2, -1.35, .6), (0, 14, -3, 3.2), (-6, 16, -3, 3), (6, 17, -3, 3)))]; r = fig("ref", (0, 0, 0), 0); wh = empty(r["head"], (0, -.24, -.075)); ball(.035, mat("yellow", .3), wh, seg=12); box((.03, .06, .02), mat("yellow", .3), wh, (0, .03, .012), .004); ps = [(fig(w, p, a), p) for w, p, a in (("kevin", (-.72, .9, .75), .5), ("a", (.78, 1.0, -.25), -.5), ("kevin", (.62, 2.6, 1.45), -.2), ("a", (-1.0, 2.8, -.5), .3))]; b = football(None, r=.14)
-    def look(u, s):
-        r["root"].location = (0, 0, .05 * math.sin(s * 1.5)); r["root"].rotation_euler = (0, .15 * math.sin(s * 1.2), .15 * math.sin(s)); r["armR"].rotation_euler = (-2.9, -.1, 0); reach(r, .3); r["armL"].rotation_euler = (-1.5 + .25 * math.sin(s * 14), .2, 0); r["brows"](.7); r["legL"].rotation_euler = (osc(s, .6, .5), 0, 0); r["legR"].rotation_euler = (osc(s, .6, .5, 2), 0, 0)
-        for i, (f, p) in enumerate(ps): f["root"].location = (p[0], p[1], p[2] + .10 * math.sin(s * 1.1 + i)); f["root"].rotation_euler = (s * .5 * (-1) ** i, .5 * math.sin(s * .6 + i), s * .4 + i); flail(f, s, 1.1)
-        b.location = (.33, -.4, .95 + .07 * math.sin(s * 1.5)); b.rotation_euler = (s, s * .7, 0)
-        return (.25 - .3 * u, -3.0, .85), (.02, .3, .42), 38
-    return look
-
-
 @shot("cow_scale", DAY)
 def _():
     lawn(tufts=300, avoid=1.5); fence(-5, 5, 4.2, .8, "wood"); barn = empty(None, (-3.6, 9, 0)); box((4, 3, 2.4), mat("red", .8), barn, (0, 0, 1.2), .04); [setattr(box((2.9, 3.6, .18), mat((.16, .14, .16), .8), barn, (s * 1.1, 0, 2.85), .03), "rotation_euler", (0, s * .55, 0)) for s in (-1, 1)]
@@ -172,15 +161,6 @@ def calendar(day, loc):
 
 def cat_room(day):
     room("rose", window=None, pictures=()); calendar(day, (.0, 2.12, 2.02)); box((1.5, .42, .06), mat("wood", .6), None, (1.45, 1.75, 1.35), .01); jar((1.2, 1.7, 1.38), (.1, .4, .5), .3, "TEA"); mesh_ob(S.torus(.55, .10), mat("yellow", .9), None, (0, .0, .02)); cyl(.55, .03, mat("teal", .95), None, (0, 0, .02), seg=48); return quad("cat", (0, 0, 0), .7, 1.6)
-
-
-@shot("cat_monday", ROOM)
-def _():
-    c = cat_room("MONDAY")
-    def look(u, s):
-        c["root"].location = (0, 0, 1.52 - .07 * s); c["root"].rotation_euler = (.25 * math.sin(s * .8), PI - .9 + .35 * s, .8 + .15 * s); gallop(c, s, .35, 1.0); c["head"].rotation_euler = (0, 0, .4 * math.sin(s)); c["tail"].rotation_euler = (0, 0, .5 * math.sin(s * 2))
-        return (0, -3.7 + .25 * u, 1.35), (0, .2, .94), 41
-    return look
 
 
 @shot("cat_thursday", ROOM)
@@ -310,18 +290,6 @@ def _():
     def look(u, s):
         rays.rotation_euler = (0, s * .5, 0); reach(g, 1.25, 1.25, -.12, -.12); g["brows"](0, 1); g["mouth"](.045, .014); roll(.3 + .6 * smooth(s, .1, 1.3), s, -.385); g["head"].rotation_euler = (.10 - .1 * u, 0, .15 * math.sin(s * 2)); gm["brows"](-.6, 1.2); gm["mouth"](.03, .012 + .02 * smooth(u, .5, .8)); gm["head"].rotation_euler = (0, 0, .5); reach(gm, .3, 1.9 * smooth(u, .45, .7), .1, .1)
         return (.12, -3.1 + .3 * smooth(u), 1.10), (.14, 0, .58 - .03 * u), 38
-    return look
-
-
-@shot("lights_out", dict(top=(.004, .004, .010), bottom=(.004, .004, .010), amb=(.004, .004, .010), strength=.3, horizon=.5, stars=0.0, sun=0.0))
-def _():
-    w, k = mat("white", .5, emit=1.2), mat("black", .9, name="pupil"); ps = []
-    for x, z, r in ((-.26, .82, .058), (.42, .78, .058), (.05, .28, .040)): e = empty(None, (x, 0, z)); [ball(r, w, e, (s * r * 1.15, 0, 0), scale=(1, .4, 1.15), seg=20) for s in (-1, 1)]; pu = [ball(r * .45, k, e, (s * r * 1.15, -r * .42, 0), scale=(1, .5, 1.2), seg=14) for s in (-1, 1)]; ps.append((e, pu, r))
-    def look(u, s):
-        for i, (e, pu, r) in enumerate(ps):
-            t = s - .12 - .22 * i; b = 0 if t < 0 else smooth(t, 0, .12) * (1 - max(pulse(t, .55, .07), pulse(t, .78, .07))); e.scale = (1, 1, max(.001, b))
-            for o, q in zip(pu, (-1, 1)): o.location.x = q * r * 1.15 + r * .38 * ((.0 if t < .9 else (1, -1, .2)[i]) * smooth(t, .9, 1.05))
-        return (.05, -2.6, .75), (.05, 0, .66), 42
     return look
 
 
@@ -810,6 +778,10 @@ def _():
         b["root"].location.x = 2.4; b["head"].rotation_euler = (.25, 0, -.3 + .5 * u); b["tail"].rotation_euler = (0, 0, .5 * math.sin(s * 4)); cx = x - .40
         return (cx, -4.2 + .5 * smooth(u), 1.35), (cx, 0, .56), 38
     return look
+
+
+import absurd_energy as N   # the fast shots
+N.OLD.update(SHOTS); N.HELP["calendar"] = calendar; SHOTS.update(N.SHOTS)
 
 
 # ---------------------------------------------------------------- the dispatcher

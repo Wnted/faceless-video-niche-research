@@ -6,7 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       ids: {description: 'stories to render, e.g. ["abs-001","abs-002"]', default: '["abs-001","abs-002","abs-004"]', type: string}
-permissions: {contents: read}
+      scale: {description: 'size of the frames, 1 = full, .4 = draft to look at the movement', default: "1", type: string}
+      frames_from: {description: 'number of an earlier run whose frames are used again: only the voice, sound or captions changed (one story)', default: "", type: string}
+permissions: {contents: read, actions: read}
 jobs:
   voice:
     runs-on: ubuntu-24.04
@@ -35,9 +37,10 @@ jobs:
           P
           for x in $(python -c "import json,os;print(*json.loads(os.environ['IDS']))"); do python src/absurd_shorts.py --id "$x" --stage voice; done
       - uses: actions/upload-artifact@v4
-        with: {name: absurd-plans, path: "work/*/*.*", retention-days: 3}
+        with: {name: absurd-plans, path: "work/*/*.*", retention-days: 7}
   frames:
     needs: voice
+    if: inputs.frames_from == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy: {fail-fast: false, max-parallel: 14, matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}}
@@ -46,12 +49,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: absurd-plans, path: work}
       - run: bash scripts/apt_install.sh blender libegl1 libegl-mesa0 && blender --version | head -1
-      - run: blender -b --factory-startup -noaudio -P src/absurd_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale 1 --samples 8 | grep -E "SIM|rror|line "
+      - run: blender -b --factory-startup -noaudio -P src/absurd_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale ${{ inputs.scale }} --samples 8 | grep -E "SIM|rror|line "
         shell: bash
       - uses: actions/upload-artifact@v4
-        with: {name: "frames-${{ matrix.job.id }}-${{ matrix.job.piece }}", path: frames, retention-days: 2}
+        with: {name: "frames-${{ matrix.job.id }}-${{ matrix.job.piece }}", path: frames, retention-days: 7}
   video:
     needs: [voice, frames]
+    if: ${{ !cancelled() && needs.voice.result == 'success' && (needs.frames.result == 'success' || inputs.frames_from != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy: {fail-fast: false, matrix: {id: "${{ fromJSON(needs.voice.outputs.ids) }}"}}
@@ -63,7 +67,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: absurd-plans, path: work}
       - uses: actions/download-artifact@v4
-        with: {pattern: "frames-${{ matrix.id }}-*", path: work, merge-multiple: true}
+        with: {pattern: "frames-${{ matrix.id }}-*", path: work, merge-multiple: true, run-id: "${{ inputs.frames_from || github.run_id }}", github-token: "${{ github.token }}"}
+      - if: inputs.frames_from != ''   # the old frames must belong to the same picture
+        uses: actions/download-artifact@v4
+        with: {name: absurd-plans, path: oldplans, run-id: "${{ inputs.frames_from }}", github-token: "${{ github.token }}"}
+      - if: inputs.frames_from != ''
+        run: python src/absurd_beat.py same oldplans/${{ matrix.id }}/plan.json work/${{ matrix.id }}/plan.json work/${{ matrix.id }}/frames
       - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage finish --out out
       - run: python src/absurd_shorts.py --id ${{ matrix.id }} --stage listen --out out   # speech-to-text, no person listens
       - uses: actions/upload-artifact@v4
