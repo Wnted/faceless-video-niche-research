@@ -1,0 +1,90 @@
+{
+ "id": "341",
+ "topic": "the human body and everyday science",
+ "title": "Why Do Humans Have a Chin?",
+ "hook": "Humans are the only primates with a chin.",
+ "hook_text": "ONLY HUMANS HAVE THIS",
+ "pattern": "why_question",
+ "hook_visual": "man chin close up",
+ "claim": "Humans are the only primates, living or extinct, with a true chin",
+ "lines": [
+  {
+   "text": "Chimps don't have one. Even Neanderthals didn't. Their jaws had no bony point sticking out under the teeth.",
+   "visual": "chimpanzee face",
+   "visual2": "neanderthal skull",
+   "label": "NOT NEANDERTHALS",
+   "clips": [
+    "pb:134320",
+    "pb:151911",
+    "pb:127591"
+   ],
+   "needs_visual": "No free clip shows it: a Neanderthal jaw (chimps shown instead)"
+  },
+  {
+   "text": "Scientists have argued about it for a century. Is it for chewing, for speech, or for looking good? No idea has won.",
+   "visual": "man rubbing chin thinking",
+   "visual2": "people talking close up",
+   "clips": [
+    "pb:203251",
+    "pb:41820",
+    "pb:169594"
+   ]
+  },
+  {
+   "text": "In 2026, a team compared the skulls and jaws of humans and apes. Of nine chin traits, evolution seemed to favor only three directly.",
+   "visual": "human skull jaw",
+   "visual2": "gorilla skull",
+   "label": "3 OF 9",
+   "clips": [
+    "pb:85903",
+    "pb:49785",
+    "pb:54037"
+   ]
+  },
+  {
+   "text": "The other six look like side effects. Our front teeth got smaller, the jaw changed with them, and a chin was left behind.",
+   "visual": "human teeth smile",
+   "visual2": "man chin profile",
+   "label": "6 SIDE EFFECTS",
+   "clips": [
+    "pb:39016",
+    "pb:8924",
+    "pb:78731"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "9 chin traits tested - 3 under significant direct selection = 6 under no selection or only indirect selection."
+ },
+ "sources": [
+  {
+   "name": "Is the human chin a spandrel? Insights from an evolutionary analysis of ape craniomandibular form (PLoS One, 2026)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12854472/",
+   "lines": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The enduring puzzle of the human chin (Evolutionary Anthropology, 2016)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26800015/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ },
+ "hook_clips": [
+  "pb:45283"
+ ]
+}
