@@ -1,0 +1,730 @@
+{
+ "_note": "Extra rows for the five-round pub quiz (src/pub_quiz.py). statements: true or false lines written from the checked question with that id in data/original_trivia.json; a false one uses one of its wrong answers, and the reveal shows its answer and why line. odd_pictures: our own rows; source = the articles read for the group on 2026-12-24 (easy rows without a doubt about the group: the article to look at). odd_flags: three flags of one region and one from elsewhere, regions = the folder of the CIA World Factbook copy each flag was checked against in data/flags_master.json; no flag with a look-alike on another continent. skip: questions the pub quiz leaves out (needs its four choices, or the same subject twice). Levels are our own estimate.",
+ "skip": ["everyday-07", "history-39", "history-40", "history-49", "inventions-44", "inventions-45", "screen-44", "screen-46"],
+ "statements": [
+  {
+   "id": "history-01",
+   "true": true,
+   "say": "In 1932, Australia's army used machine guns against emus."
+  },
+  {
+   "id": "history-06",
+   "true": true,
+   "say": "In 1919, a flood of molasses hit a Boston neighborhood."
+  },
+  {
+   "id": "history-18",
+   "true": true,
+   "say": "In 1518, people in Strasbourg danced for weeks."
+  },
+  {
+   "id": "history-21",
+   "true": true,
+   "say": "A war between Britain and Spain was named after an ear."
+  },
+  {
+   "id": "history-24",
+   "true": true,
+   "say": "Fanta was invented in Nazi Germany."
+  },
+  {
+   "id": "history-20",
+   "true": true,
+   "say": "In 1896, Britain fought a war that was over in under an hour."
+  },
+  {
+   "id": "history-22",
+   "true": true,
+   "say": "In the 1960s, the CIA wired a cat for sound."
+  },
+  {
+   "id": "history-26",
+   "true": true,
+   "say": "In 1386, a pig was put on trial and hanged in France."
+  },
+  {
+   "id": "inventions-02",
+   "true": true,
+   "say": "Bubble Wrap was first meant to be wallpaper."
+  },
+  {
+   "id": "inventions-13",
+   "true": true,
+   "say": "A waffle iron shaped the soles of early Nike running shoes."
+  },
+  {
+   "id": "inventions-17",
+   "true": true,
+   "say": "A dentist was one of the inventors of the cotton candy machine."
+  },
+  {
+   "id": "inventions-21",
+   "true": true,
+   "say": "Nintendo started out making playing cards."
+  },
+  {
+   "id": "inventions-26",
+   "true": true,
+   "say": "The earliest chainsaw was designed to help with childbirth."
+  },
+  {
+   "id": "inventions-28",
+   "true": true,
+   "say": "Some of the Pringles can inventor's ashes were buried in a Pringles can."
+  },
+  {
+   "id": "music-28",
+   "true": true,
+   "say": "You play a theremin without touching it."
+  },
+  {
+   "id": "music-36",
+   "true": true,
+   "say": "Trinidad's steelpans are made from oil drums."
+  },
+  {
+   "id": "music-38",
+   "true": true,
+   "say": "In John Cage's famous 1952 piece, the pianist plays nothing at all."
+  },
+  {
+   "id": "music-27",
+   "true": true,
+   "say": "The Japanese word karaoke means empty orchestra."
+  },
+  {
+   "id": "music-33",
+   "true": true,
+   "say": "Lynyrd Skynyrd's name was inspired by a gym teacher."
+  },
+  {
+   "id": "screen-21",
+   "true": true,
+   "say": "The crew of Jaws called their mechanical shark Bruce."
+  },
+  {
+   "id": "screen-22",
+   "true": true,
+   "say": "The first Oscars ceremony was over in 15 minutes."
+  },
+  {
+   "id": "screen-24",
+   "true": true,
+   "say": "The first movie Lassie was played by a male dog."
+  },
+  {
+   "id": "screen-26",
+   "true": true,
+   "say": "Nobody in Casablanca says the line \"Play it again, Sam.\""
+  },
+  {
+   "id": "screen-38",
+   "true": true,
+   "say": "The mask in the first Halloween film is a repainted Captain Kirk mask."
+  },
+  {
+   "id": "everyday-01",
+   "true": true,
+   "say": "People once used bread as a pencil eraser."
+  },
+  {
+   "id": "everyday-14",
+   "true": true,
+   "say": "Bluetooth is named after a Viking king."
+  },
+  {
+   "id": "everyday-20",
+   "true": true,
+   "say": "The very first phone book had no phone numbers in it."
+  },
+  {
+   "id": "everyday-27",
+   "true": true,
+   "say": "Albert Einstein was one of the inventors of a refrigerator."
+  },
+  {
+   "id": "everyday-26",
+   "true": true,
+   "say": "Shoe stores once used X-ray machines to check the fit."
+  },
+  {
+   "id": "everyday-34",
+   "true": true,
+   "say": "The inventor of cruise control was blind."
+  },
+  {
+   "id": "history-29",
+   "true": false,
+   "say": "Norway once knighted a polar bear at Edinburgh Zoo."
+  },
+  {
+   "id": "history-33",
+   "true": false,
+   "say": "In the 1940s, the US tested squirrels as firebomb carriers."
+  },
+  {
+   "id": "history-32",
+   "true": false,
+   "say": "In 1814, a flood of hot tar killed eight people in London."
+  },
+  {
+   "id": "history-35",
+   "true": false,
+   "say": "Mixing copper and arsenic gave Victorian dresses a purple color."
+  },
+  {
+   "id": "history-27",
+   "true": false,
+   "say": "In 1967, Canada's prime minister vanished while swimming."
+  },
+  {
+   "id": "inventions-10",
+   "true": false,
+   "say": "The tiny extra pocket on jeans was made for coins."
+  },
+  {
+   "id": "inventions-11",
+   "true": false,
+   "say": "The first computer mouse had a case made of steel."
+  },
+  {
+   "id": "inventions-19",
+   "true": false,
+   "say": "The world's first webcam was pointed at a fish tank."
+  },
+  {
+   "id": "inventions-20",
+   "true": false,
+   "say": "The first text message ever sent said \"Happy birthday.\""
+  },
+  {
+   "id": "inventions-32",
+   "true": false,
+   "say": "The Band-Aid was invented to help a baseball player."
+  },
+  {
+   "id": "inventions-29",
+   "true": false,
+   "say": "Kevlar was first developed to strengthen police vests."
+  },
+  {
+   "id": "music-26",
+   "true": false,
+   "say": "Violin bows are traditionally strung with silk thread."
+  },
+  {
+   "id": "music-22",
+   "true": false,
+   "say": "The saxophone belongs to the brass family."
+  },
+  {
+   "id": "music-29",
+   "true": false,
+   "say": "The piano was invented in Germany."
+  },
+  {
+   "id": "music-01",
+   "true": false,
+   "say": "A standard piano has 100 keys."
+  },
+  {
+   "id": "music-21",
+   "true": false,
+   "say": "The first song ever played on MTV was \"Take On Me.\""
+  },
+  {
+   "id": "music-30",
+   "true": false,
+   "say": "An orchestra usually tunes to a note from the harp."
+  },
+  {
+   "id": "music-24",
+   "true": false,
+   "say": "The 1969 Woodstock festival was held on a potato farm."
+  },
+  {
+   "id": "screen-25",
+   "true": false,
+   "say": "The first official American TV ad sold soap."
+  },
+  {
+   "id": "screen-27",
+   "true": false,
+   "say": "The Hollywood Sign was first built to advertise a film studio."
+  },
+  {
+   "id": "screen-33",
+   "true": false,
+   "say": "The real James Bond, who gave 007 his name, was a race car driver."
+  },
+  {
+   "id": "screen-34",
+   "true": false,
+   "say": "Darth Vader's breathing was recorded with a vacuum cleaner."
+  },
+  {
+   "id": "screen-36",
+   "true": false,
+   "say": "The Big Bird costume is covered in ostrich feathers."
+  },
+  {
+   "id": "screen-31",
+   "true": false,
+   "say": "Harrison Ford worked as a plumber before Star Wars."
+  },
+  {
+   "id": "everyday-08",
+   "true": false,
+   "say": "An airplane's black box is jet black."
+  },
+  {
+   "id": "everyday-16",
+   "true": false,
+   "say": "The first toothbrush bristles were made of bird feathers."
+  },
+  {
+   "id": "everyday-19",
+   "true": false,
+   "say": "Most of the first people to wear wristwatches were pilots."
+  },
+  {
+   "id": "everyday-32",
+   "true": false,
+   "say": "The first handheld cell phone call went to the inventor's mother."
+  },
+  {
+   "id": "everyday-09",
+   "true": false,
+   "say": "Alexander Graham Bell wanted people to answer the phone with \"Good day.\""
+  },
+  {
+   "id": "everyday-03",
+   "true": false,
+   "say": "Kleenex tissues were first sold for cleaning eyeglasses."
+  }
+ ],
+ "odd_pictures": [
+  {
+   "level": "easy",
+   "emoji": ["🍷", "🥂", "🍺", "🥛"],
+   "odd": "Milk",
+   "why": "The other three contain alcohol.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Alcoholic_beverage"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["♠️", "♥️", "♦️", "⭐"],
+   "odd": "Star",
+   "why": "The other three are card suits.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Playing_card_suit"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["⛷️", "🏂", "⛸️", "🚴"],
+   "odd": "Cycling",
+   "why": "The other three need snow or ice.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Winter_sport"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🦁", "🐯", "🐆", "🐺"],
+   "odd": "Wolf",
+   "why": "The other three are cats.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Felidae", "https://en.wikipedia.org/wiki/Canidae"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🚲", "🛹", "🛴", "🛵"],
+   "odd": "Motor scooter",
+   "why": "The other three run on your legs.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Scooter_(motorcycle)"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🐝", "🦋", "🐞", "🐦"],
+   "odd": "Bird",
+   "why": "The other three are insects.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Insect"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🎸", "🎻", "🪕", "🎺"],
+   "odd": "Trumpet",
+   "why": "The other three have strings.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Banjo", "https://en.wikipedia.org/wiki/Trumpet"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🥐", "🥖", "🍞", "🍚"],
+   "odd": "Rice",
+   "why": "The other three are baked from dough.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Croissant", "https://en.wikipedia.org/wiki/Baguette"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🏊", "🤽", "🏄", "🧗"],
+   "odd": "Climbing",
+   "why": "The other three happen in water.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/List_of_water_sports"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🐬", "🐳", "🦭", "🦈"],
+   "odd": "Shark",
+   "why": "The other three are mammals.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Shark", "https://en.wikipedia.org/wiki/Dolphin", "https://en.wikipedia.org/wiki/Pinniped"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🐢", "🐍", "🦎", "🐸"],
+   "odd": "Frog",
+   "why": "It's an amphibian. The other three are reptiles.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Frog", "https://en.wikipedia.org/wiki/Reptile"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🕷️", "🐜", "🐝", "🦋"],
+   "odd": "Spider",
+   "why": "It's an arachnid. The other three are insects.",
+   "hint": "Count the legs.",
+   "source": ["https://en.wikipedia.org/wiki/Spider", "https://en.wikipedia.org/wiki/Insect"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🦅", "🦉", "🦜", "🦇"],
+   "odd": "Bat",
+   "why": "It's a mammal. The other three are birds.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Bat"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🧀", "🥛", "🧈", "🥚"],
+   "odd": "Egg",
+   "why": "The other three are dairy.",
+   "hint": "Think of where it comes from.",
+   "source": ["https://en.wikipedia.org/wiki/Dairy_product"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["⚽", "🏀", "🏈", "🏒"],
+   "odd": "Ice hockey",
+   "why": "It's played with a puck. The other three use a ball.",
+   "hint": "Think of what you play with.",
+   "source": ["https://en.wikipedia.org/wiki/Ice_hockey"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🍄", "🥕", "🥔", "🧅"],
+   "odd": "Mushroom",
+   "why": "It's a fungus. The other three are plants.",
+   "hint": "Is it really a vegetable?",
+   "source": ["https://en.wikipedia.org/wiki/Mushroom"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🌽", "🌾", "🍚", "🥔"],
+   "odd": "Potato",
+   "why": "The other three are grains.",
+   "hint": "Think of the kind of crop.",
+   "source": ["https://en.wikipedia.org/wiki/Cereal", "https://en.wikipedia.org/wiki/Potato"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🐺", "🦊", "🐕", "🐈"],
+   "odd": "Cat",
+   "why": "The other three belong to the dog family.",
+   "hint": "Think of the animal family.",
+   "source": ["https://en.wikipedia.org/wiki/Canidae"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🐒", "🦍", "🦧", "🐨"],
+   "odd": "Koala",
+   "why": "It's a marsupial. The other three are primates.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Koala", "https://en.wikipedia.org/wiki/Primate"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🐙", "🦑", "🦀", "🐟"],
+   "odd": "Fish",
+   "why": "It has a backbone. The other three don't.",
+   "hint": "Think of the skeleton.",
+   "source": ["https://en.wikipedia.org/wiki/Invertebrate", "https://en.wikipedia.org/wiki/Octopus", "https://en.wikipedia.org/wiki/Crab"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🌹", "🍓", "🍎", "🌷"],
+   "odd": "Tulip",
+   "why": "It's in the lily family. The other three are in the rose family.",
+   "hint": "Think of the plant family.",
+   "source": ["https://en.wikipedia.org/wiki/Rosaceae", "https://en.wikipedia.org/wiki/Tulip"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🍅", "🥔", "🍆", "🥕"],
+   "odd": "Carrot",
+   "why": "The other three belong to the nightshade family.",
+   "hint": "Think of the plant family.",
+   "source": ["https://en.wikipedia.org/wiki/Solanaceae", "https://en.wikipedia.org/wiki/Carrot"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🐁", "🐿️", "🦫", "🐇"],
+   "odd": "Rabbit",
+   "why": "The other three are rodents. A rabbit isn't one.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Rabbit", "https://en.wikipedia.org/wiki/Rodent"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🐌", "🦪", "🐙", "🦀"],
+   "odd": "Crab",
+   "why": "It's a crustacean. The other three are mollusks.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Mollusca", "https://en.wikipedia.org/wiki/Crab"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🦐", "🦀", "🦞", "🐙"],
+   "odd": "Octopus",
+   "why": "It's a mollusk. The other three are crustaceans.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Crustacean", "https://en.wikipedia.org/wiki/Octopus"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🐪", "🐄", "🐑", "🐖"],
+   "odd": "Pig",
+   "why": "The other three chew the cud.",
+   "hint": "Think of how they eat.",
+   "source": ["https://en.wikipedia.org/wiki/Camel", "https://en.wikipedia.org/wiki/Ruminant", "https://en.wikipedia.org/wiki/Pig"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🧅", "🧄", "🌷", "🥕"],
+   "odd": "Carrot",
+   "why": "It's a root. The other three grow from bulbs.",
+   "hint": "Think of what is under the ground.",
+   "source": ["https://en.wikipedia.org/wiki/Carrot", "https://en.wikipedia.org/wiki/Garlic", "https://en.wikipedia.org/wiki/Tulip", "https://en.wikipedia.org/wiki/Onion"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🎷", "🎺", "🪗", "🥁"],
+   "odd": "Drum",
+   "why": "The other three make their sound with moving air.",
+   "hint": "Think of what makes the sound.",
+   "source": ["https://en.wikipedia.org/wiki/Accordion", "https://en.wikipedia.org/wiki/Saxophone", "https://en.wikipedia.org/wiki/Trumpet", "https://en.wikipedia.org/wiki/Drum"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🍅", "🥑", "🫑", "🥔"],
+   "odd": "Potato",
+   "why": "To a botanist, the other three are fruits.",
+   "hint": "Think like a botanist.",
+   "source": ["https://en.wikipedia.org/wiki/Tomato", "https://en.wikipedia.org/wiki/Avocado", "https://en.wikipedia.org/wiki/Bell_pepper", "https://en.wikipedia.org/wiki/Potato"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🐋", "🐟", "🦈", "🐡"],
+   "odd": "Whale",
+   "why": "It's a mammal. The other three are fish.",
+   "hint": "Think of the animal group.",
+   "source": ["https://en.wikipedia.org/wiki/Whale", "https://en.wikipedia.org/wiki/Shark", "https://en.wikipedia.org/wiki/Pufferfish"]
+  }
+ ],
+ "odd_flags": [
+  {
+   "level": "easy",
+   "place": "Africa",
+   "flags": ["za", "ke", "ng"],
+   "odd": "br"
+  },
+  {
+   "level": "easy",
+   "place": "Africa",
+   "flags": ["dz", "cm", "sn"],
+   "odd": "kr"
+  },
+  {
+   "level": "easy",
+   "place": "Europe",
+   "flags": ["fr", "de", "es"],
+   "odd": "ca"
+  },
+  {
+   "level": "easy",
+   "place": "Europe",
+   "flags": ["se", "ch", "pt"],
+   "odd": "cl"
+  },
+  {
+   "level": "easy",
+   "place": "Europe",
+   "flags": ["be", "dk", "no"],
+   "odd": "cu"
+  },
+  {
+   "level": "easy",
+   "place": "South America",
+   "flags": ["br", "ar", "cl"],
+   "odd": "za"
+  },
+  {
+   "level": "easy",
+   "place": "South America",
+   "flags": ["co", "pe", "ve"],
+   "odd": "es"
+  },
+  {
+   "level": "easy",
+   "place": "Asia",
+   "flags": ["cn", "kr", "np"],
+   "odd": "ch"
+  },
+  {
+   "level": "easy",
+   "place": "Asia",
+   "flags": ["sg", "kh", "pk"],
+   "odd": "al"
+  },
+  {
+   "level": "easy",
+   "place": "the Caribbean",
+   "flags": ["jm", "cu", "do"],
+   "odd": "br"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["ly", "ug", "zw"],
+   "odd": "ar"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["cg", "cd", "mz"],
+   "odd": "jm"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["ao", "bw", "rw"],
+   "odd": "kh"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["mg", "mr", "ml"],
+   "odd": "pe"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["gn", "ga", "gm"],
+   "odd": "co"
+  },
+  {
+   "level": "medium",
+   "place": "Europe",
+   "flags": ["fi", "is", "at"],
+   "odd": "pa"
+  },
+  {
+   "level": "medium",
+   "place": "Europe",
+   "flags": ["hr", "al", "bg"],
+   "odd": "mn"
+  },
+  {
+   "level": "medium",
+   "place": "Europe",
+   "flags": ["ee", "lv", "mt"],
+   "odd": "bw"
+  },
+  {
+   "level": "medium",
+   "place": "South America",
+   "flags": ["ec", "gy", "sr"],
+   "odd": "tg"
+  },
+  {
+   "level": "medium",
+   "place": "Asia",
+   "flags": ["mn", "la", "lk"],
+   "odd": "mr"
+  },
+  {
+   "level": "hard",
+   "place": "Africa",
+   "flags": ["zm", "mu", "sc"],
+   "odd": "vu"
+  },
+  {
+   "level": "hard",
+   "place": "Africa",
+   "flags": ["tg", "bj", "ls"],
+   "odd": "sr"
+  },
+  {
+   "level": "hard",
+   "place": "Africa",
+   "flags": ["mw", "sz", "bi"],
+   "odd": "lc"
+  },
+  {
+   "level": "hard",
+   "place": "Europe",
+   "flags": ["ba", "me", "sm"],
+   "odd": "uz"
+  },
+  {
+   "level": "hard",
+   "place": "Asia",
+   "flags": ["bn", "bt", "mv"],
+   "odd": "zm"
+  },
+  {
+   "level": "hard",
+   "place": "Asia",
+   "flags": ["tm", "uz", "kp"],
+   "odd": "cv"
+  },
+  {
+   "level": "hard",
+   "place": "the Caribbean",
+   "flags": ["bb", "tt", "dm"],
+   "odd": "mu"
+  },
+  {
+   "level": "hard",
+   "place": "the Caribbean",
+   "flags": ["vc", "lc", "ag"],
+   "odd": "sb"
+  },
+  {
+   "level": "hard",
+   "place": "Oceania",
+   "flags": ["fj", "to", "ws"],
+   "odd": "gd"
+  },
+  {
+   "level": "hard",
+   "place": "Oceania",
+   "flags": ["nr", "mh", "ki"],
+   "odd": "ag"
+  }
+ ]
+}
