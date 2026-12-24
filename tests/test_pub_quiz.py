@@ -248,7 +248,9 @@ def test_a_broken_or_silent_file_is_a_fault(tmp_path):
     for f, sec in ((film("short.mp4", 1, "sine=f=300"), 9), (film("mute.mp4", 3, "anullsrc"), 3), (tmp_path / "none.mp4", 3)):
         with pytest.raises(RuntimeError): P.check_file(f, sec)
     import time
-    with pytest.raises(TimeoutError), P.time_limit(1): time.sleep(3)
+    with pytest.raises(TimeoutError), P.time_limit(1):
+        t = time.monotonic()  # no sleep: another test file switches time.sleep off
+        while time.monotonic() < t + 4: pass
 
 
 def test_the_first_episode_is_the_checked_one():
