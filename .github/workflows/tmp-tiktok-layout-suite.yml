@@ -48,7 +48,7 @@ jobs:
   trivia:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {s: ["1 2 3 4 5", "6 7 8 9 10", "11 12 13 14 15"], ref: [new, old]}}
+    strategy: {fail-fast: false, matrix: {s: ["1 2 3 4 5", "6 7 8 9 10", "11 12 13 14 15"], ref: [new, new2]}}
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -64,7 +64,7 @@ jobs:
       - run: pip install -q -r requirements.txt
       - if: matrix.ref == 'old'
         run: git checkout -q 0fe9be069155579621836234a3d57d2995b084b0 -- src
-      - run: "e=0; for s in ${{ matrix.s }}; do python src/make_video.py --channel quiz --out out$s --pa''ce tiktok --seed $s --format trivia > log 2>&1 || { e=1; echo SEED $s; }; tail -5 log; done; for f in out*/*.refused.mp4; do [ -f $f ] && python src/phone_check.py $f --sheet ${f%.mp4}.jpg; done; exit $e"
+      - run: "e=0; for s0 in ${{ matrix.s }}; do s=$s0; [ ${{ matrix.ref }} = new2 ] && s=$((s0+15)); python src/make_video.py --channel quiz --out out$s --pa''ce tiktok --seed $s --format trivia > log 2>&1 || { e=1; echo SEED $s; }; tail -5 log; done; for f in out*/*.refused.mp4; do [ -f $f ] && python src/phone_check.py $f --sheet ${f%.mp4}.jpg; done; exit $e"
         shell: bash
       - if: always()
         uses: actions/upload-artifact@v4
