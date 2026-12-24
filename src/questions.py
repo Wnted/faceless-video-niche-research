@@ -154,7 +154,12 @@ def theme_pool(used=None) -> dict:
     try: bank = load_original()
     except (OSError, ValueError, KeyError, TypeError) as e:
         print("original bank unreadable:", str(e)[:200]); return {}
-    used, pool = used_original() if used is None else used, {}
+    live = used is None; used, pool = used_original() if live else used, {}
+    try:  # live only: a question that a seasonal quiz of the last 60 days asked in other words waits
+        import worksheet_long as WL
+        out = WL.season_asked() if live else []
+        if out: bank = [q for q in bank if not any(WL.same_question((q["q"], q["answer"]), x) for x in out)]
+    except Exception as e: print("seasonal quizzes not compared:", str(e)[:200])
     for q in bank:
         if _key(q["q"]) not in used: pool.setdefault(q["theme"], []).append(q)
     return pool
