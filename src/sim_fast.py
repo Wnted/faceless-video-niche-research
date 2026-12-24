@@ -84,16 +84,26 @@ def cap_mesh(r, m, parent, scale=(1, 1, 1), seg=20):
     sset(m, use_backface_culling=False); return mesh_ob(bm, m, parent)
 
 
+def pupil(r, m, parent, wide=.60):
+    """A round black patch that lies on the eyeball, so its edge stays clean from every side. Its origin is its own middle."""
+    bm = bmesh.new(); R = r * 1.025; top = bm.verts.new((0, 0, 0)); prev = None
+    for i in range(1, 7):
+        a = wide * i / 6; ring = [bm.verts.new((R * math.sin(a) * math.cos(k * math.pi / 16), R * (1 - math.cos(a)), R * math.sin(a) * math.sin(k * math.pi / 16))) for k in range(32)]
+        for k in range(32): bm.faces.new((top, ring[k], ring[(k + 1) % 32]) if prev is None else (prev[k], ring[k], ring[(k + 1) % 32], prev[(k + 1) % 32]))
+        prev = ring
+    return mesh_ob(bm, m, parent, (0, -R, 0))
+
+
 def eye(parent, loc, r, lid, yaw=0.0):
     """A big cartoon eye that looks along -y of its own empty (yaw turns it). Move it with set_eye."""
-    e = empty(parent, loc); e.rotation_euler = (0, 0, yaw); w = empty(e); ball(r, mat((.96, .96, .95), .15), w, seg=20); p = empty(w)
-    dot = ball(r * .56, mat("black", .1), p, (0, -r * .60, 0), scale=(1, .80, 1), seg=16); ball(r * .16, mat((1, 1, 1), .2, emit=1.2), p, (r * .20, -r * 1.02, r * .24), seg=10)
-    return {"e": e, "w": w, "p": p, "dot": dot, "lid": cap_mesh(r * 1.09, lid, e), "r": r}
+    e = empty(parent, loc); e.rotation_euler = (0, 0, yaw); w = empty(e); ball(r, mat((.96, .96, .95), .15), w, seg=36); p = empty(w)
+    dot = pupil(r, mat("black", .1), p); shine = ball(r * .16, mat((1, 1, 1), .2, emit=1.2), p, (r * .20, -r * 1.00, r * .24), seg=10)
+    return {"e": e, "w": w, "p": p, "dot": dot, "shine": shine, "lid": cap_mesh(r * 1.09, lid, e), "r": r}
 
 
 def set_eye(e, look=(0, 0), blink=0.0, wide=1.0, small=1.0):
-    e["p"].rotation_euler = (-look[1] * .62, 0, look[0] * .62); e["dot"].scale = (small,) * 3; e["dot"].location = (0, -e["r"] * (1.05 - .45 * small), 0); e["w"].scale = (wide, wide, wide)
-    e["lid"].rotation_euler = (lerp(-1.05 if wide < 1.1 else -1.5, 1.50, min(1, max(0, blink))), 0, 0); e["lid"].scale = (min(wide, 1.12),) * 3
+    e["p"].rotation_euler = (-look[1] * .62, 0, look[0] * .62); e["dot"].scale = (small, small * small, small); e["w"].scale = (wide, wide, wide)
+    e["lid"].rotation_euler = (lerp(-1.05 if wide < 1.1 else -1.5, 1.50, min(1, max(0, blink))), 0, 0); e["lid"].scale = ((wide if blink > .01 or wide < 1.1 else .8),) * 3; e["shine"].scale = (max(.01, min(1, 1.6 - 2 * blink)),) * 3   # wide open: the lid hides inside the ball
 
 
 def actor(shirt="orange", trousers="navy", hair=(.10, .05, .03), skin="skin", straw=False, beard=None, seg=28, helmet=False):

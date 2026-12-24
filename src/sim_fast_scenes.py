@@ -239,7 +239,7 @@ def scene_stairs():
 
     @S.view("feet")
     def _(s, u, d):  # shoes come at the lens, one step a second
-        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-6, -6, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
+        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-7.6, -4.4, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
         return at(q) + V3(1.35 - .25 * u, .90, .66), at(q) + V3(.02, -.05, .36 + .10 * u), 30., .10 - .16 * u
 
     @S.view("sandwich")
