@@ -26,7 +26,8 @@
    "eyelashes02",
    "Teeth_Base",
    "tongue01",
-   "female_elegantsuit01"
+   "female_elegantsuit01",
+   "shoes04"
   ],
   "lawyer.": [
    "short02",
@@ -96,6 +97,10 @@
   "female_elegantsuit01": {
    "diffuse": "female_elegantsuit01_diffuse.png",
    "normal": "female_elegantsuit01_normal.png"
+  },
+  "shoes04": {
+   "diffuse": "shoes04_diffuse.png",
+   "normal": "shoes04_normal.png"
   },
   "short02": {
    "diffuse": "short02_diffuse.png"
@@ -191,6 +196,12 @@
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni, Jonas Hauquier"
+  },
+  "clothes/shoes04": {
+   "homepage": "http://www.makehuman.org/",
+   "copyright": "(c) MakeHuman.org 2001-2015",
+   "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
+   "author": "Jonas Hauquier"
   },
   "hair/short02": {
    "homepage": "http://www.makehuman.org/",

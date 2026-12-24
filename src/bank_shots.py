@@ -164,7 +164,7 @@ def nolimit():
 def creative():
     desk(); g = mug(None, c="#8a2f22"); f = Figure("man", loc=(0, 0, SZ)); c = cam(70)
     def up(q, t):
-        k = ph(q, .05, .45); h = mix((-.22, -.42, .88), (-.085, -.30, 1.0), k); g.location = h; g.rotation_euler = (0, 0, PI); w = Vector(h) + Vector((-.085, .035, .05 - SZ)); f.pose(body(t, 6, 0, -8 * k, -4, True), {"R": dict(to=tuple(w), pole=(-.6, 0, 1.2), dir=(.75, -.6, .05), palm=(.6, .75, 0), curl=.55), "L": rest("L", .15, -.45, 1.27)}, fmix("sly", "hm", ph(q, .6, 1)), (14, -2)); aim(c, mix((-.40, -1.50, 1.24), (-.30, -1.28, 1.22), ez(q)), (-.0, -.1, 1.10), roll=2, fstop=2.8, focus=(0, -.12, 1.18))
+        k = ph(q, .05, .45); h = mix((-.22, -.42, .88), (-.085, -.32, .965), k); g.location = h; g.rotation_euler = (0, 0, PI); w = Vector(h) + Vector((-.085, .035, .02 - SZ)); f.pose(body(t, 6, 0, -8 * k, -4, True), {"R": dict(to=tuple(w), pole=(-.6, 0, 1.2), dir=(.75, -.6, .05), palm=(.6, .75, 0), curl=.55), "L": rest("L", .15, -.45, 1.27)}, fmix("sly", "hm", ph(q, .6, 1)), (14, -2)); aim(c, mix((-.40, -1.50, 1.24), (-.30, -1.28, 1.22), ez(q)), (-.0, -.1, 1.10), roll=2, fstop=2.8, focus=(0, -.12, 1.18))
     return up
 
 @shot
@@ -443,7 +443,7 @@ def secret():
 def newcard():
     office(); office_light(); [stack(None, (x, y, .76), n, i, dz=.007) for i, (x, y, n) in enumerate(((-.62, -.55, 50), (.66, -.50, 64)))]; k = card(None, "DEBIT", "#d9d6cc", "#2c4d8f"); f = Figure("clerk", loc=(0, 0, SZ + .02)); c = cam(46); spot((-.4, -1.4, 1.9), (0, -.75, .77), 16, 30, "#fff0d0")
     def up(q, t):
-        x = ph(q, .15, .75); y = mix(-.42, -.78, x); k.location = (.0, y, .762); k.rotation_euler = (0, 0, .1); k.scale = (1.25,) * 3; f.pose(body(t, 6 + 12 * x, 8, 0, 3, True), {"R": dict(to=(-.02, y + .20, .79 - SZ - .02 + .03), pole=(-.6, .1, 1.1), dir=(.1, -1, -.16), palm=(0, 0, -1), curl=.05), "L": rest("L", .25, -.35, 1.27)}, blink(fmix("dead", "stern", .8), t, (.7,)), (0, 5)); aim(c, mix((.32, -1.85, 1.38), (.22, -1.62, 1.28), ez(q)), (.0, -.3, 1.04), roll=2)
+        x = ph(q, .15, .75); y = mix(-.42, -.70, x); k.location = (.0, y, .762); k.rotation_euler = (0, 0, .1); k.scale = (1.25,) * 3; f.pose(body(t, 6 + 12 * x, 8, 0, 3, True), {"R": dict(to=(-.02, y + .20, .79 - SZ - .02 + .03), pole=(-.6, .1, 1.1), dir=(.1, -1, -.16), palm=(0, 0, -1), curl=.05), "L": rest("L", .25, -.35, 1.27)}, blink(fmix("dead", "stern", .8), t, (.7,)), (0, 5)); aim(c, mix((.30, -1.80, 1.50), (.16, -1.62, 1.50), ez(q)), (.0, -.34, mix(.96, .87, ez(q))), roll=2)
     return up
 
 @shot

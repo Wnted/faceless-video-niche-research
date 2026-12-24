@@ -1,6 +1,6 @@
 name: bank-story
 # The 3D Short of the bank contract (src/bank_*.py). Started by a push that changes scripts/bank/run.json on its own branch. Never uploads anything: results are run artifacts and a private draft release for review.
-# run.json: stage voice | look | full, scale, samples, only (shot names), frames_from (an earlier run whose frames are used again)
+# run.json: stage voice | look | full, scale, samples, only (shot names), frames_from (an earlier run whose frames are used again; with only, just those shots are drawn anew)
 on:
   push:
     branches: [sprint/bank-story]
@@ -33,7 +33,7 @@ jobs:
         with: {name: voice, path: work, retention-days: 14}
   frames:
     needs: plan
-    if: needs.plan.outputs.stage != 'voice' && needs.plan.outputs.from == ''
+    if: needs.plan.outputs.stage != 'voice' && (needs.plan.outputs.from == '' || needs.plan.outputs.only != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy: {fail-fast: false, max-parallel: 18, matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
@@ -54,7 +54,7 @@ jobs:
         with: {name: "frames-${{ matrix.part }}", path: frames, retention-days: 7}
   video:
     needs: [plan, frames]
-    if: ${{ !cancelled() && needs.plan.outputs.stage == 'full' && (needs.frames.result == 'success' || needs.plan.outputs.from != '') }}
+    if: ${{ !cancelled() && needs.plan.outputs.stage == 'full' && (needs.frames.result == 'success' || (needs.plan.outputs.from != '' && needs.plan.outputs.only == '')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -62,8 +62,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.13"}
       - run: bash scripts/apt_install.sh ffmpeg && pip install -q numpy pillow scipy faster-whisper
-      - uses: actions/download-artifact@v4
-        with: {pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ needs.plan.outputs.from || github.run_id }}", github-token: "${{ github.token }}"}
+      - if: needs.plan.outputs.from != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ needs.plan.outputs.from }}", github-token: "${{ github.token }}"}
+      - if: needs.frames.result == 'success'   # new frames go over the older ones
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
       - run: |
           mkdir -p work; cp scripts/bank/words.json scripts/bank/plan.json work/; ffmpeg -loglevel error -i assets/bank_story/voice.flac work/voice.wav
           python src/bank_finish.py --work work --frames frames --out out; ffmpeg -y -loglevel error -i out/bank-story.mp4 -vn -ac 1 work/voice.wav; python src/bank_align.py work; cp work/heard.txt out/heard.txt
