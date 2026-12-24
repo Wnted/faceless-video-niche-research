@@ -23,6 +23,8 @@ def test_proportions_match_the_numbers_within_1_percent(key):
         elif s["card"] == "distance":
             for m, x in zip(s.get("marks", []), g["marks"]): assert (x - g["x0"]) / (g["x1"] - g["x0"]) == pytest.approx(m["num"] / s["num"], rel=.01)
             assert (g["end"] - g["x0"]) / (g["x1"] - g["x0"]) == pytest.approx(s.get("end", s["num"]) / s["num"], rel=.01)
+        elif s["card"] == "picture":   # nothing is to scale, but a drawing keeps its own shape
+            for i, q in zip(s["items"], g): d = F.drawing(i["file"]); assert q["len"] / q["h"] == pytest.approx(d.width / d.height, rel=.01)
         else:
             v = [i["num"] for i in s.get("items") or s["parts"]]
             for a, q in zip(v, g): assert q["len"] / g[0]["len"] == pytest.approx(a / v[0], rel=.01)
@@ -63,6 +65,13 @@ def test_a_card_that_is_not_to_scale_says_so():
     assert any("under 6 pixels" in e for e in F.problems({**s, "scale": True, "items": [{"name": "Sun", "num": 1392700}, {"name": "Neutron star", "num": 20}]}))
     assert F.problems({**s, "scale": True}) and F.problems({**s, "note": "nice"})
     assert any('needs "draw"' in e for e in F.problems({**s, "items": [{"name": "a", "num": 2}, {"name": "b", "num": 1}]}))
+
+
+def test_a_picture_card_says_that_it_is_a_drawing():
+    s = {"card": "picture", "items": [{"file": "thylacine"}], "label": {"text": "THYLACINE", "sub": "the Tasmanian tiger"}}
+    for w, h in ((1080, 1920), (1920, 1080)): assert F.problems(s) == [] and "OUR DRAWING, NOT TO SCALE" in [t for t, _ in F.frame(s, 1, 9, w, h, .25).texts]
+    assert F.problems({**s, "items": [{"file": "unicorn"}]}) and F.problems({**s, "items": []})
+    assert abs(np.array(F.frame(s, 1, 9, 960, 540).done()).astype(int) - np.array(F.frame({**s, "items": [{"file": "dodo"}]}, 1, 9, 960, 540).done())).max() > 60
 
 
 def test_filled_card_lays_the_small_disc_across_the_big_one():

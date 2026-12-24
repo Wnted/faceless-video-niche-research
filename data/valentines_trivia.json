@@ -504,16 +504,16 @@
   "name": "Hearts & Biology",
   "questions": [
    {
-    "q": "How many chambers does the human heart have?",
-    "answer": "4",
+    "q": "Which instrument does a doctor use to listen to your heart?",
+    "answer": "Stethoscope",
     "options": [
-     "2",
-     "3",
-     "4",
-     "6"
+     "Microscope",
+     "Thermometer",
+     "Stethoscope",
+     "Otoscope"
     ],
     "difficulty": "easy",
-    "source": "https://en.wikipedia.org/wiki/Heart"
+    "source": "https://en.wikipedia.org/wiki/Stethoscope"
    },
    {
     "q": "Which graceful birds usually stay with one partner for life?",

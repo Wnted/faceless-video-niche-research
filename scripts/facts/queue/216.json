@@ -56,7 +56,8 @@
    "label": "88 HOURS LOST",
    "clips": [
     "pb:151295",
-    "pb:151297"
+    "pb:151297",
+    "pb:729"
    ]
   },
   {
@@ -64,7 +65,7 @@
    "visual": "man waking up in the morning",
    "label": "9 HOURS",
    "clips": [
-    "pb:729",
+    "pb:224421",
     "pb:202743"
    ],
    "visual2": "man walking at sunrise"
