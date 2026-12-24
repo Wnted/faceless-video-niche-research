@@ -705,7 +705,8 @@ def due(now, made):
 
 def results(videos, hist):
     """{"pub": [...], "themed": [...]}: (title, views, minutes watched) of every quiz that reached 28 days, both from the first daily
-    report (state/report_history.json) in which it was 28 to 35 days old, so that every video is measured at the same age."""
+    report (state/report_history.json) in which it was 28 to 35 days old, so that every video is measured at the same age. A report without
+    the minutes of a video that was viewed (YouTube Analytics did not answer) does not count: the next day is taken, else the video is left out."""
     out = {"pub": [], "themed": []}
     for v in videos:
         arms = v.get("arms") or {}; kind = "pub" if is_pub(v) else "themed" if arms.get("quiz_theme") else None
@@ -713,8 +714,9 @@ def results(videos, hist):
         day = dt.datetime.fromisoformat(v["published"]).date()
         for n in range(JUDGE_DAYS, JUDGE_DAYS + JUDGE_SLACK + 1):
             snap = hist.get((day + dt.timedelta(days=n)).isoformat()) or {}; views = (snap.get("quiz_long") or {}).get(v["id"])
-            if views is None: continue
-            out[kind].append((v.get("title", v["id"]), views, (snap.get("_watch_quiz_long") or {}).get(v["id"], 0.0))); break
+            mins = (snap.get("_watch_quiz_long") or {}).get(v["id"], None if views else 0.0)
+            if views is None or mins is None: continue
+            out[kind].append((v.get("title", v["id"]), views, mins)); break
     return out
 
 
@@ -734,7 +736,7 @@ def verdict(videos=None, hist=None):
 
 # ---------------- texts and thumbnail ----------------
 # The names of the games stand in the title: on the one small channel with quizzes of this kind (docs/pub-quiz.md) every title does that.
-TITLES = ["Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More", "5 Round Pub Quiz: Emojis, Flags, True or False and a Hard Final",
+TITLES = ["Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More", "Pub Quiz Night: 5 Rounds of Emoji Codes, Flags and True or False",
           "Pub Quiz: {n} Questions, 5 Different Games (Emojis, Flags, True or False)"]
 THUMB_LINE = "5-ROUND PUB QUIZ"
 ART = {"\u2694": "crossed_swords", "\U0001f54a": "dove", "\U0001f577": "spider", "\U0001f981": "lion", "\U0001f418": "elephant", "\U0001f419": "octopus",
@@ -809,12 +811,20 @@ def make(a, seed, rng, ep, made, made_p, out, now):
             "tiktok_caption": f"5 rounds, {total_points(rounds)} points. #pubquiz #quiz #trivia"}
     (out / f"longquiz-pub-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     import worksheet_long as WL
+    if hasattr(signal, "SIGALRM"): signal.alarm(0)  # the video is done: the time limit must not strike between two state files
+    p = state_path(); files = [WL.seen_path(), Q._original_state(), p, made_p]; before = {f: f.read_bytes() if f.exists() else None for f in files}
+    try: save_state(WL, rounds, keys, now, made, made_p, dict(ep=ep, title=title, arms=arms, created=now.isoformat()))
+    except Exception:  # all of it or nothing
+        for f, b in before.items(): f.unlink(missing_ok=True) if b is None else f.write_bytes(b)
+        raise
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False)); return meta
+
+
+def save_state(WL, rounds, keys, now, made, made_p, entry):
     WL.mark_seen([r["key"] for rd in rounds for r in rd["rows"] if rd["key"] == "emoji"], now.date())  # the worksheet episodes draw from the same emoji packs
     Q.mark_used([r for rd in rounds for r in rd["rows"] if rd["key"] in ("quick", "truth", "final")])
     p = state_path(); p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(sorted(load_used() | set(keys)), ensure_ascii=False), encoding="utf-8")
-    made.append({"ep": ep, "title": title, "arms": arms, "created": now.isoformat()})
-    made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False)); return meta
+    made_p.write_text(json.dumps(made + [entry], indent=1, ensure_ascii=False), encoding="utf-8"); made.append(entry)
 
 
 if __name__ == "__main__":

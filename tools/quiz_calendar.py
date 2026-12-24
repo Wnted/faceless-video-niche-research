@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Which quiz takes which slot: runs the real src/longform_quiz.py main() for every Wednesday and Saturday slot, without voice, pictures,
-network or upload, on a copy of the state. Prints one line per slot and every question that comes back within 60 days.
+network or upload, on a copy of the state. Prints one line per slot and every question that comes back within 60 days, also in other words
+and also from the seasonal quizzes that are already out.
 
 Usage: python tools/quiz_calendar.py [--from 2026-12-26] [--to 2027-02-28] [--late 4] [--fail 2026-12-30,2027-01-13]
 --late: hours after 14:00 UTC at which the run really starts. --fail: dates on which the pub quiz render breaks.
@@ -73,13 +74,22 @@ def simulate(start, end, late=4.0, fail=(), seed=1, state=ROOT / "state"):
     shutil.rmtree(tmp); return out
 
 
+def past(state=ROOT / "state"):
+    """The seasonal quizzes that are out already, as slots: every question of their bank."""
+    import worksheet_long as WL
+    made = [m for m in json.loads((state / "made_quiz_native.json").read_text()) if str(m.get("special")).split("-")[0] in WL.SEASON_BANKS]
+    return [dict(date=dt.date.fromisoformat(m["created"][:10]), kind=m["special"], qs=[name(q) for q in WL.season_bank(m["special"].split("-")[0])]) for m in made]
+
+
 def repeats(slots, days=60):
-    """[(question, first date, second date)] for every question asked twice within `days` days."""
-    last, out = {}, []
+    """[(question, first date, second date, the first wording)] for every question asked twice within `days` days or in one quiz, also in
+    other words (worksheet_long.same_question: the same answer and the same or very telling words)."""
+    from worksheet_long import same_question
+    last, out = [], []; pair = lambda q: tuple(q.split(" | ", 1)) if " | " in q else None  # pictures and emojis: only the very same one
     for s in slots:
         for q in s["qs"]:
-            if q in last and (s["date"] - last[q]).days <= days: out.append((q, last[q], s["date"]))
-        last.update(dict.fromkeys(s["qs"], s["date"]))
+            out += [(q, d, s["date"], old) for old, d in last if (s["date"] - d).days <= days and (q == old or pair(q) and pair(old) and same_question(pair(q), pair(old)))]
+            last.append((q, s["date"]))
     return out
 
 
@@ -89,7 +99,7 @@ def main():
     ap.add_argument("--late", type=float, default=4.0); ap.add_argument("--fail", default=""); ap.add_argument("--seed", type=int, default=1); a = ap.parse_args()
     slots = simulate(a.start, a.to, a.late, tuple(x for x in a.fail.split(",") if x), a.seed)
     for s in slots: print(f"{s['date']:%a %d %b %Y}  {s['kind']:<16} {len(s['qs']):>3} questions  {s['videos']} video  {s['title']}")
-    rep = repeats(slots); print(f"{len(slots)} slots, {len(rep)} questions back within 60 days"); [print("  ", *r) for r in rep]
+    rep = [r for r in repeats(past() + slots) if r[2] >= a.start]; print(f"{len(slots)} slots, {len(rep)} questions back within 60 days"); [print("  ", *r) for r in rep]
 
 
 if __name__ == "__main__": main()
