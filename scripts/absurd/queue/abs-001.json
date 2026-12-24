@@ -582,6 +582,7 @@
    ],
    "hot": "space",
    "up": 3,
+   "wait": 0.12,
    "say": "Our match is in SPACE!!",
    "how": "Losing his mind, very fast.",
    "voice": {

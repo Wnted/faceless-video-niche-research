@@ -34,12 +34,14 @@ Nothing that a child can copy and be hurt by, however silly the story is: nobody
 A new story needs a new shot function for every shot. That is the cost of this format, and the reason the shots are worth looking at.
 
 ## The fast kind (script with "bpm"), built 2026-12-24
-The account owner watched abs-001 and abs-002: "good, but still not stimulating enough. The voices seem boring". abs-001 is now a new film: 36 to 37 seconds instead of 50, 36 shots of one second on average, cut to music of 160 beats per minute. abs-002 and abs-004 are still the calm kind.
+The account owner watched abs-001 and abs-002: "good, but still not stimulating enough. The voices seem boring". abs-001 is now a new film: 36.6 seconds instead of 49.5, 36 shots of one second on average, cut to music of 160 beats per minute. abs-002 and abs-004 are still the calm kind. In small grey pictures two frames .25 s apart differ 2.3 times as much as in the old film, and the quietest three seconds move more than the average second did. No person has listened to it yet.
 
 - **Beats, not speech, set the times.** Every line has a length in beats (src/absurd_beat.py). Another voice therefore needs no new frames, as long as it fits its lines (made up to 1.38 times faster). Render only the sound again: `gh workflow run absurd-shorts.yml -f ids='["abs-001"]' -f frames_from=RUN`. The run stops when the pictures changed since that run.
 - **Shots:** src/absurd_energy.py. They use the finished sets of src/absurd_scenes.py with new cameras (push, whip, crash zoom), bigger faces, squash and stretch, and a second thing going on behind.
 - **After Blender:** smear on a whip, flash on a hit, speed lines, captions that pop in; the stressed word (`hot`) is yellow, bigger and still growing.
 - **Music:** `music` lists the level from a beat on. It starts in the first frame, gets fuller, and level 0 is a dead stop: once before everything falls down, once before the punchline.
+
+**Which voice.** The six readings of the bake-off were ranked by pitch range (today's voice 6 semitones, the new ones 16 to 30) and by speech-to-text on the clip with music. The cast `comedian` won: every character invented from a description, one direction per line. The cow is from the cast `cartoon`.
 
 **Voices.** src/absurd_voice.py speaks a story with a cast of scripts/absurd/voice/casts.json, several takes of every line, and keeps the take in which speech-to-text hears the right words, then the livelier one. Run it with `gh workflow run absurd-voice.yml -f cast=NAME`, fetch the branch it names, then `python src/absurd_voice.py keep`. No person listens in that choice. Only built-in or synthetic voices: the samples that Chatterbox imitates are spoken by Kokoro.
 
