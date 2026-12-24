@@ -677,5 +677,41 @@
     ]
    ]
   }
- ]
+ ],
+ "render": {
+  "file": "sim-002.mp4",
+  "sha256": "4422a8edbc3d0a2ab229d5368ad9a7702ae69bb28cc303b3aeae7ddc8440d0a9",
+  "key": "e1479d0249f5cf20",
+  "seconds": 23.3,
+  "looked": "Claude (builder), four frames a second of the finished file, run 51585274411, 2026-12-24",
+  "pace": {
+   "shots": 15,
+   "cuts_seen": 15,
+   "longest_shot": 2.42,
+   "sounds": 37,
+   "words_a_minute": 188,
+   "longest_pause": 0.18,
+   "bed_db": -17.9
+  },
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "4422a8edbc3d0a2ab229d5368ad9a7702ae69bb28cc303b3aeae7ddc8440d0a9",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 12.8,
+     "script": "1.5 percent.",
+     "heard": "1 .5%,"
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 12.8,
+     "script": "1.5 percent.",
+     "heard": "1 .5"
+    }
+   ]
+  }
+ }
 }
