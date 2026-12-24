@@ -39,7 +39,24 @@ The posting job never renders. It posts exactly the file that was looked at: ano
 
 The repository is public, so a video in scripts/facts_sim/ready/ can be downloaded by anyone before it is posted, and it stays in the git history. Commit only finished versions.
 
-@@LOOK@@
+## How the first six look and sound (2026-12-24)
+All six were rendered again in runs 51522416296 (sim-001 to 003) and 51522437157 (sim-004 to 006) and are in ready/. Length 21.3 to 27.2 s, loudness -14.3 to -15.6 LUFS.
+
+Changed since the first review: every opening shows the absurd thing itself (the flying cow, the stairs with the whole Moon, everybody in the air, a full glass box, pizzas to the horizon); the question no longer covers the balloons; the assumption line is bigger; the sea reaches the horizon, is empty when the voice says so and keeps its crowd to the end; the counter of the box ends on 0.001 like the voice; the parasol is a striped dome; the Moon has a round outline.
+
+Listening check: faster-whisper small.en and medium.en wrote down all six files. **No person has listened.** Misheard words, one model each time while the other one had it right:
+
+| Video | Second | Script | Heard | Model |
+|---|---|---|---|---|
+| sim-004 | 21.4 | put | pick | small.en |
+| sim-005 | 17.1 | one thousandth | 1,000th (the same words in digits) | medium.en |
+
+A model guesses from the sentence, so it can miss a word that sounds odd to a person.
+
+The dry run of 14 days puts sim-001 to 006 in slots 1, 6, 11, 16, 21 and 26 of 28.
+
+Honest verdict on the frames: a clean, consistent toy look, simple cartoon 3D, not realistic 3D.
+
 ## The switch
 `"on"` in data/sim_shorts.json. `gap` = other Shorts between two simulated ones, `max` = size of the test. A script is posted only when all of this holds, and it is checked again right before each post:
 1. A second fact check (`pass: 2`) by someone who did not write it: sources opened, calculations repeated, then `python src/sim_core.py --checked sim-007 "name"`. That stores a fingerprint of the text, claim, sources and calculation, so any later edit needs a new check. The body weight table opens through the NCBI service: efetch.fcgi?db=pmc&id=3408371.

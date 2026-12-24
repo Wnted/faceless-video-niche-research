@@ -248,11 +248,17 @@
  },
  "render": {
   "file": "sim-002.mp4",
-  "sha256": "1646fe5cb0d7b4e7a3c5b4adbe402d25b5bb353af8376980a7670f207a22b4a1",
-  "key": "6843c6cc518719b7",
+  "sha256": "0fcb866e3bcfb5570b9bb2d4e99fa821006092670110a52df35658884b9e293f",
+  "key": "c53199bda2a84f27",
   "seconds": 21.3,
-  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
-  "heard": ""
+  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "0fcb866e3bcfb5570b9bb2d4e99fa821006092670110a52df35658884b9e293f",
+   "misheard": []
+  }
  },
  "card_y": 335
 }
