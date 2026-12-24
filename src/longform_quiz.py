@@ -11,7 +11,7 @@ Long-form pays far more per view than Shorts ($2-10/1k vs $0.03-0.07) and >8 min
 Usage: python src/longform_quiz.py [--out out] [--seed N] [--per-round 10] [--rounds 5] [--theme Space]
 Writes out/long-<stamp>.mp4, .jpg (thumbnail) and .json (metadata for upload_youtube.py).
 """
-import argparse, datetime as dt, json, random, subprocess, sys
+import argparse, datetime as dt, json, os, random, subprocess, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -959,9 +959,9 @@ SEASON_SPECS = {k: sp for k, sp, *_ in SEASONS}
 SEASON_MAKERS = {"christmas": lambda *a: make_christmas(*a), "newyear": lambda *a: make_newyear(*a),
                  "valentines": lambda *a: make_valentines(*a), "superbowl": lambda *a: make_superbowl(*a),
                  "stpatricks": lambda *a: make_stpatricks(*a), "easter": lambda *a: make_easter(*a)}
-# Episodes that only ever start by hand (--special <name>): never by date, never as a bandit arm, no fallback episode.
+# Episodes with a module of their own (--special <name>): never a season, never a bandit arm. Started by hand there is no fallback episode.
 ONE_OFFS = ("flags",  # src/flag_longform.py: all 195 flags; blocked for upload until flag_longform.publish_block() says None
-            "pub")    # src/pub_quiz.py: five rounds, five games; can be made again until its banks are empty (capacity())
+            "pub")    # src/pub_quiz.py: five rounds, five games; also takes every second Wednesday by itself (pub_turn below)
 _has = lambda made, tag: any(m.get("special") == tag or (m.get("arms") or {}).get("special") == tag for m in made)
 
 
@@ -1036,9 +1036,33 @@ def make_worksheet(a, seed, rng, ep, made, made_p, out, picture=False):
                     + [f"{nm.lower()} quiz" for nm in names[:6]],
             "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    WL.mark_seen([q["key"] for _, qs in sheets for q in qs if q.get("key")])
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
+
+
+def season_left(kind, now):
+    """Days until the window of this season closes (0 = last day)."""
+    close = next(c for k, _s, _t, _o, c in SEASONS if k == kind); day = now.date()
+    for y in (now.year, now.year + 1):
+        md = close(y) if callable(close) else close
+        if (end := dt.date(y, *md)) >= day: return (end - day).days
+
+
+def pub_turn(a, now, made, lang="en"):
+    """True when this automatic run makes the five-round pub quiz in the slot it already has (pub_quiz.due: Wed 30 Dec 2026, then every
+    second Wednesday). Anything asked for by hand (a season, a theme, an arm, a test size) wins, and so does a season that has no other
+    slot left. Fails soft: no answer means the normal episode."""
+    if a.special != "auto" or a.theme != "auto" or a.length != "auto" or lang != "en" or os.environ.get("TEST") == "true": return False
+    if any(v is not None for v in (a.rounds, a.per_round, a.min_sec, a.max_sec)): return False
+    try:
+        import pub_quiz
+        if not pub_quiz.due(now, made): return False
+        kind = season_due(now, made, "auto", lang)
+        if kind and season_left(kind, now) < 7: print(f"pub quiz: {kind} closes within a week, it goes first"); return False
+        return True
+    except Exception as e: print("pub quiz: turn not checked, normal episode:", str(e)[:200]); return False
 
 
 def theme_still(theme, style):
@@ -1101,7 +1125,7 @@ def make_themed(a, theme, seed, rng, ep, made, made_p, out):
 
 def smoke_sheets(a, seed, rng, ep, made, made_p, out, length):
     """TEST runs also render the worksheet and the picture arm, 2 sheets x 4 questions each."""
-    import os, time
+    import time
     if os.environ.get("TEST") != "true": return
     for k, picture in ((1, False), (2, True)):
         if length == ("picture" if picture else "worksheet"): continue
@@ -1128,7 +1152,8 @@ def main():
                     help="auto = one episode per season (SEASONS, UTC): Christmas Nov 15-Dec 24, New Year's Eve Dec 21-Jan 1 "
                          "(after Christmas), Super Bowl then Valentine's Jan 10-Feb 14, St. Patrick's Feb 15-Mar 17, Easter "
                          "(4 weeks before -> Easter Sunday); a season name = force it; none = never; "
-                         "flags = the one-off with all 195 flags (src/flag_longform.py); pub = the five-round pub quiz (src/pub_quiz.py)")
+                         "flags = the one-off with all 195 flags (src/flag_longform.py); pub = the five-round pub quiz (src/pub_quiz.py), which auto also makes every second Wednesday")
+    ap.add_argument("--now", default=None, help="pretend this UTC time when choosing the episode (dry runs), e.g. 2026-12-30T14:00")
     a = ap.parse_args()
     import learn
     from make_video import tts_factory
@@ -1138,14 +1163,26 @@ def main():
     made_p = learn.sp("made", "quiz_native_es" if es else "quiz_native")
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
-    now = dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.fromisoformat(a.now).replace(tzinfo=dt.timezone.utc) if a.now else dt.datetime.now(dt.timezone.utc)
     if a.special in ONE_OFFS:
         import flag_longform, pub_quiz
         (ROOT / a.out).mkdir(exist_ok=True)
         return {"flags": flag_longform, "pub": pub_quiz}[a.special].make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+    pub = pub_turn(a, now, made, lang)
+    if pub:
+        import pub_quiz
+        print(f"pub quiz: its turn ({now:%a %Y-%m-%d %H:%M} UTC)")
+        (ROOT / a.out).mkdir(exist_ok=True)
+        try:
+            with pub_quiz.time_limit(): return pub_quiz.make(a, seed, rng, ep, made, made_p, ROOT / a.out, now)
+        except (Exception, SystemExit) as e:  # any fault: the slot gets the normal themed quiz, never two videos and never none
+            import traceback; traceback.print_exc()
+            print(f"::warning::pub quiz failed, themed quiz instead: {str(e)[:300]}")
+            for f in (ROOT / a.out).glob("longquiz-pub-*"): f.unlink()
+            a.length = "std"  # not a worksheet, whatever the episode number says
+            made = json.loads(made_p.read_text()) if made_p.exists() else []; ep = len(made) + 1
     kind = season_due(now, made, a.special, lang)
-    if kind:
-        import os
+    if kind and not pub:  # after a failed pub quiz the slot is a themed quiz, not a season
         test = os.environ.get("TEST") == "true"
         sp = SEASON_SPECS[kind]
         print(f"special: {sp['tag'](now)} (--special {a.special}, {now:%Y-%m-%d} UTC)")
@@ -1178,7 +1215,7 @@ def main():
             try:
                 return make_worksheet(a, seed, rng, ep, made, made_p, out, picture=length == "picture")
             except Exception as e:  # fail soft: never lose the week's upload (smoke tests fail loudly)
-                import os, traceback; traceback.print_exc()
+                import traceback; traceback.print_exc()
                 if os.environ.get("TEST") == "true": raise
                 print(f"lq_len {length} -> std:", str(e)[:300])
                 for f in out.glob("longquiz-*"): f.unlink()
@@ -1193,7 +1230,7 @@ def main():
                 return smoke_sheets(a, seed, rng, ep, made, made_p, out, length)
             print("no theme with enough unused questions left: old mixed episode")
         except Exception as e:  # fail soft: never lose the upload (test renders and a theme asked for by name fail loudly)
-            import os, traceback; traceback.print_exc()
+            import traceback; traceback.print_exc()
             if os.environ.get("TEST") == "true" or a.theme != "auto" or isinstance(e, thumbs.SubjectError): raise  # SubjectError: dry runs only
             print("themed -> mixed episode:", str(e)[:300])
             for f in out.glob("longquiz-*"): f.unlink()
