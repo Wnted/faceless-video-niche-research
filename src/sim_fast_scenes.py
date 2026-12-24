@@ -154,9 +154,9 @@ def scene_cow():
         S.put(wind, streaks((6, 14, 6), s, 20, -30, 2.0, 6, 7)); return (4.0, 8.6, 7.0 + .5 * u), (7.35, 15.6, 6.2 + 1.3 * u), 25., -.10
 
     @S.view("bird")
-    def _(s, u, d):  # it has landed on her nose
-        sky(); S.show(sky_clouds, (0, 6, -8 - 26 * u)); cowdo(s, (0, 0, 0), (0, .02, 0), .6, 2.2, look=(.0, .25), wide=1.25, small=.7, ears=(.8, 0), head=(0, .05, .05 * osc(s, 3))); hd = C1["head"]; bpy.context.view_layer.update(); at = hd.matrix_world @ V3(-.40, 0, .13); S.show(bird, at + V3(.0, -.02, .15), (0, 0, 1.05 + .5 * osc(s, 1.2)), .85); flap(bird, s, 5, .55 * (1 - smooth(u, .2, .4)), fold=u > .35); B.put(heap_over((0, 0, 0), V["balloons"], 1.8))
-        S.put(wind, streaks((-1, 1, 1.5), s, 16, -26, 1.2, 3.2, 9)); return (-2.15 - .1 * u, -2.10 + .25 * u, 1.85), (-1.46, 0, 1.76), 30., .06
+    def _(s, u, d):  # it lands on her head, she looks up at it
+        sky(); S.show(sky_clouds, (0, 6, -8 - 26 * u)); cowdo(s, (0, 0, 0), (0, .02, 0), .6, 2.2, look=(.05, .9 * smooth(u, .1, .35)), wide=1.3, small=.7, jaw=.5 * smooth(u, .3, .5), ears=(.8, 0), head=(0, -.05, .05 * osc(s, 3))); hd = C1["head"]; bpy.context.view_layer.update(); at = hd.matrix_world @ V3(-.02, 0, .34); S.show(bird, at + V3(.0, -.02, .15 + .5 * (1 - smooth(u, 0, .3))), (0, 0, 1.05 + .5 * osc(s, 1.2)), .85); flap(bird, s, 5, .55 * (1 - smooth(u, .2, .4)), fold=u > .35); B.put(heap_over((0, 0, 0), V["balloons"], 1.8))
+        S.put(wind, streaks((-1, 1, 1.5), s, 16, -26, 1.2, 3.2, 9)); return (-3.0 + .2 * u, -1.35 + .1 * u, 1.72), (-1.22, 0, 1.92), 30., .06
 
     @S.view("plane")
     def _(s, u, d):  # it cuts past the lens, the pilot turns his head
