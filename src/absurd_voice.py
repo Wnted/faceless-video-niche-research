@@ -3,7 +3,7 @@
 
   python src/absurd_voice.py speak reading.json --out takes/NAME [--takes 3]     one wav per line, takes.json with words heard, pitch and loudness
   python src/absurd_voice.py story abs-001 --cast NAME --out takes/abs-001 [--shard 0/4]   the lines of a story with a cast of scripts/absurd/voice/casts.json
-  python src/absurd_voice.py keep takes/abs-001 --out scripts/absurd/voice/abs-001/NAME     the chosen takes as NN.ogg
+  python src/absurd_voice.py keep takes/abs-001 --out scripts/absurd/voice/abs-001/NAME [--pick 7=2] [--only 17 18]     the chosen takes as NN.ogg
 reading.json: {"name", "engine", "cast": {who: {...}}, "lines": [{"who", "text", "say", "how", ...}]}. text = what the captions show and speech-to-text must
 hear, say = what the engine gets (capitals, dots, [gasp]), how = the direction. The other keys go to the engine:
   qwen-design   cast.voice = description of an invented person            qwen-custom   cast.speaker = built-in speaker (Ryan, Aiden, ...)
@@ -163,18 +163,19 @@ def story(sid, cast, shard=0, of=1):
     return {"name": cast, "engine": c["engine"], "seed": c.get("seed", 1), "shard": shard, "of": of, "cast": c["cast"], "lines": [{"text": l["text"], "who": l.get("who"), "say": l.get("say"), "how": l.get("how", ""), "room": l["beats"] * b - l.get("wait", .02) + l.get("spill", .06), **l.get("voice", {})} for l in s["lines"]]}
 
 
-def keep(src, out, pick=()):
-    """The best take of every line as ogg; pick = "7=2" takes another one, after someone listened or looked at the list."""
-    out.mkdir(parents=True, exist_ok=True); rows = []
+def keep(src, out, pick=(), only=()):
+    """The best take of every line as ogg; pick = "7=2" takes another one, after someone listened or looked at the list. only = these lines, the others in out
+    stay as they are: so one character can keep the voice of another cast."""
+    out.mkdir(parents=True, exist_ok=True); rows, f = [], out / "takes.json"; old = [q for q in json.loads(f.read_text())["lines"] if q["line"] not in only] if only else []
     for f in sorted(Path(src).rglob("takes*.json")): rows += json.loads(f.read_text())["lines"]
     want = dict(p.split("=") for p in pick); done = []
-    for q in sorted(rows, key=lambda q: q["line"]):
+    for q in sorted((q for q in rows if not only or q["line"] in only), key=lambda q: q["line"]):
         i = q["line"]; f = next(Path(src).rglob(f"{i:02d}-take{want[str(i)]}.wav" if str(i) in want else f"{i:02d}.wav")); q = next(z for z in q["all"] if z["take"] == int(want[str(i)])) | {"line": i, "text": q["text"], "who": q["who"]} if str(i) in want else {k: v for k, v in q.items() if k != "all"}
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-c:a", "libvorbis", "-q:a", "6", str(out / f"{i:02d}.ogg")], check=True); done.append(q)
-    (out / "takes.json").write_text(json.dumps({"name": out.name, "lines": done}, indent=None).replace('{"line"', '\n{"line"') + "\n")
+    (out / "takes.json").write_text(json.dumps({"name": out.name, "lines": sorted(old + done, key=lambda q: q["line"])}, indent=None).replace('{"line"', '\n{"line"') + "\n")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["speak", "story", "keep"]); ap.add_argument("what"); ap.add_argument("--out", required=True); ap.add_argument("--takes", type=int, default=3); ap.add_argument("--cast"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--pick", nargs="*", default=[]); a = ap.parse_args()
-    if a.do == "keep": keep(a.what, Path(a.out), a.pick)
+    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["speak", "story", "keep"]); ap.add_argument("what"); ap.add_argument("--out", required=True); ap.add_argument("--takes", type=int, default=3); ap.add_argument("--cast"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--pick", nargs="*", default=[]); ap.add_argument("--only", nargs="*", type=int, default=[]); a = ap.parse_args()
+    if a.do == "keep": keep(a.what, Path(a.out), a.pick, a.only)
     else: speak(story(a.what, a.cast, *map(int, a.shard.split("/"))) if a.do == "story" else json.loads(Path(a.what).read_text(encoding="utf-8")), Path(a.out), a.takes)

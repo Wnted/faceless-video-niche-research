@@ -37,15 +37,15 @@
    0
   ],
   [
-   78,
+   77,
    2
   ],
   [
-   86.5,
+   85.5,
    4
   ],
   [
-   90.5,
+   89.5,
    0
   ]
  ],
@@ -198,7 +198,7 @@
   },
   {
    "who": "N",
-   "text": "She got four fifty back.",
+   "text": "She got four fifty.",
    "beats": 3,
    "shots": [
     [
@@ -225,7 +225,7 @@
     ]
    ],
    "hot": "four fifty",
-   "say": "She got four fifty back.",
+   "say": "She got four fifty.",
    "how": "Fast, gossipy, amused.",
    "voice": {
     "exaggeration": 0.7,
@@ -540,7 +540,7 @@
   },
   {
    "who": "N",
-   "text": "Our football match is in SPACE!",
+   "text": "Our match is in SPACE!",
    "beats": 4,
    "shots": [
     [
@@ -587,7 +587,7 @@
     ]
    ],
    "hot": "space",
-   "say": "Our football match is in SPACE!!",
+   "say": "Our match is in SPACE!!",
    "how": "Losing his mind, very fast.",
    "voice": {
     "exaggeration": 1.05,
@@ -871,7 +871,7 @@
   },
   {
    "who": "K",
-   "text": "Hiii! I'm KEVIN!",
+   "text": "Hi! I'm KEVIN!",
    "beats": 4,
    "shots": [
     [
@@ -918,7 +918,7 @@
     ]
    ],
    "hot": "kevin",
-   "say": "Hiii! I'm KEVIN!",
+   "say": "Hi! I'm KEVIN!",
    "how": "Extremely cheerful and clueless.",
    "voice": {
     "exaggeration": 0.9,
@@ -928,7 +928,7 @@
   },
   {
    "who": "K",
-   "text": "Nobody can LEAVE my party!",
+   "text": "Nobody can LEAVE!",
    "beats": 4,
    "shots": [
     [
@@ -981,7 +981,7 @@
    ],
    "hot": "leave",
    "spill": 0.14,
-   "say": "Nobody can LEAVE my party!",
+   "say": "Nobody can LEAVE!",
    "how": "Proud, laughing.",
    "voice": {
     "exaggeration": 0.9,
@@ -1039,7 +1039,7 @@
   {
    "who": "N",
    "text": "Uh oh...",
-   "beats": 4,
+   "beats": 3,
    "shots": [
     [
      "en_uhoh",
@@ -1053,12 +1053,12 @@
      0.5
     ],
     [
-     0.95,
+     0.72,
      "squeak",
      0.18
     ]
    ],
-   "wait": 0.55,
+   "wait": 0.38,
    "say": "Uh oh.",
    "how": "Tiny frightened whisper.",
    "voice": {
@@ -1091,6 +1091,7 @@
     ]
    ],
    "hot": "moooo",
+   "spill": 0.25,
    "say": "Moooo!",
    "how": "A very long panicking cow.",
    "voice": {
@@ -1202,7 +1203,7 @@
   },
   {
    "who": "P",
-   "text": "Ooh! A receipt for the SUN!",
+   "text": "A receipt for the SUN!",
    "beats": 5,
    "shots": [
     [
@@ -1239,7 +1240,7 @@
     ]
    ],
    "hot": "sun",
-   "say": "Ooh! A receipt for the SUN!",
+   "say": "A receipt for the SUN!",
    "how": "Delighted, curious, like a child with a present.",
    "voice": {
     "exaggeration": 0.9,
@@ -1310,7 +1311,7 @@
      0.3
     ]
    ],
-   "wait": 0.62,
+   "wait": 0.5,
    "say": "How much did you get?",
    "how": "Quiet, suddenly very interested.",
    "voice": {
@@ -1342,7 +1343,7 @@
     ]
    ],
    "hot": "ninety-nine",
-   "wait": 0.12,
+   "wait": 0.05,
    "say": "Two ninety-nine.",
    "how": "Whispering proudly.",
    "voice": {

@@ -222,11 +222,13 @@ def _():
 
 @shot("en_cat", ROOM)
 def _():
-    room("rose", window=None, pictures=()); cal = [HELP["calendar"](d, (0, 2.10 - .03 * i, 2.02)) for i, d in enumerate(("MONDAY", "TUESDAY", "WEDNESDAY"))]; mesh_ob(S.torus(.55, .10), mat("yellow", .9), None, (0, .0, .02)); cyl(.55, .03, mat("teal", .95), None, (0, 0, .02), seg=48); c = quad("cat", (0, 0, 0), .7, 1.7); lamp = sofa((-1.5, 1.4, 0), "lilac", 1.2); y = fig("you", (1.05, 1.0, 0), .3); f = face(y)
+    room("rose", window=None, pictures=()); cal = [HELP["calendar"](d, (0, 2.10 - .03 * i, 2.02)) for i, d in enumerate(("MONDAY", "TUESDAY", "WEDNESDAY"))]; mesh_ob(S.torus(.55, .10), mat("yellow", .9), None, (0, .0, .02)); cyl(.55, .03, mat("teal", .95), None, (0, 0, .02), seg=48); c = quad("cat", (0, 0, 0), .7, 1.7); lamp = sofa((-1.5, 1.4, 0), "lilac", 1.2); y = fig("you", (1.05, 1.0, 0), .3); f = face(y); h = hen((0, 0, 0), 0, 1.0); pg = [box((.42, .01, .34), mat("white", .8), None) for _ in range(3)]
     def look(u, s):
+        for i, o in enumerate(pg): x = s - .5 * (i + 1) + .08; o.location = (.05 - .9 * x * (1 if i % 2 else -1), 1.7 - .8 * x, 2.0 + .9 * x) if x > 0 else (0, 0, -90); o.rotation_euler = (3 * x, 5 * x, x)
+        h["root"].location = (-1.35 + 1.75 * s, .7, 1.75 - .35 * s + .08 * math.sin(s * 9)); h["root"].rotation_euler = (0, .25, 0); [setattr(h["wing" + q], "rotation_euler", (0, z * (.9 + .8 * math.sin(s * 40)), 0)) for q, z in (("L", 1), ("R", -1))]
         for i, k in enumerate(cal): k.scale = (1 + .25 * pulse(s, .06 + .5 * i, .12),) * 3 if (i == 0 or s > .5 * i) else (0, 0, 0)
         c["root"].location = (0, 0, 1.45 - .16 * s); c["root"].rotation_euler = (.12 * math.sin(s * 2), PI - .5 + .5 * s, .8 + .3 * s); gallop(c, s, .5, 1.0); c["head"].rotation_euler = (0, 0, .4 * math.sin(s * 2)); y["head"].rotation_euler = (-.30, 0, .45); f(.9, .03, .01, .7, -.012, .012); y["root"].location.z = .15 + .04 * math.sin(s * 3)
-        return cam(s, (.3, -3.5, 1.25), (.0, -2.75, 1.35), 1.6, (0, .2, 1.05), (0, .2, 1.20), 33, None, n=1)
+        return cam(s, (.55, -3.6, 1.15), (-.15, -2.35, 1.35), 1.6, (0, .2, 1.05), (0, .2, 1.20), 33, None, n=1)
     return look
 
 
@@ -339,9 +341,10 @@ def _():
     def look(u, s):
         w = .015 * math.sin(s * 2.4)
         for i, (o, q, r) in enumerate(things): o.location = (q[0], q[1], q[2] + w); o.rotation_euler = r
-        c["say"](.012); dn = smooth(s, .45, .60)   # all of them look down
+        c["say"](.012); dn = smooth(s, .36, .44)   # all of them look down
         for i, ((p, q), f) in enumerate(zip(P, fs)): p["root"].location = (q[0], q[1], q[2] + w * (1 + i % 2)); p["root"].rotation_euler = (0, .12 * (-1) ** i, 0); p["armL"].rotation_euler = (0, 1.5, 0); p["armR"].rotation_euler = (0, -1.5, 0); f(1.2, .022 + .02 * dn, .008 + .016 * dn, .6, 0, -.026 * dn); p["head"].rotation_euler = (.30 * dn, 0, 0); p["brows"](-.8, 2 * dn)
-        return cam(s, (0, -4.4, 2.0), (0, -3.6, 2.15), 1.2, (0, 0, 2.45), (0, 0, 2.42), 28, None, n=1)
+        z = out((s - .02) / .12) * .5 + out((s - .40) / .12) * .5 + .12 * s
+        return (0, lerp(-4.7, -2.65, z), lerp(2.0, 2.12, z)), (0, 0, lerp(2.50, 2.28, z)), 28   # two crash zooms while everything is silent
     return look
 
 
@@ -396,7 +399,7 @@ def _():
 def _():
     o, p = base("receipt_sun"); f, fm = face(p.g), face(p.gm); gm = p.gm
     def look(u, s):
-        o(1.6, 2.8); x = out(s / 1.3, 2); gm["root"].location = (lerp(.75, -.02, x), lerp(.6, -.62, x), .50 + .35 * math.sin(min(1, s / 1.0) * PI)); gm["root"].rotation_euler = (1.12, .10 * math.sin(s * 5), -.25); gm["head"].rotation_euler = (-.95, 0, .1); reach(gm, 2.9 + .1 * math.sin(s * 9), 2.6, .25, .25); run(gm, s, 1.4, .5); fm(1.4, .075, .080 + .008 * math.sin(s * 20), .45); gm["brows"](-1.0, 3); p.g["root"].location = (-.52, .45, 0); p.g["root"].rotation_euler = (0, 0, .35); f(.9, .085, .02, .9); p.rays.rotation_euler = (0, s * 2, 0); p.sn.scale = (1.2,) * 3
+        o(1.6, 2.8); x = out(s / 1.3, 2); gm["root"].location = (lerp(.75, .34, x), lerp(.6, -.78, x), .62 + .30 * math.sin(min(1, s / 1.0) * PI)); gm["root"].rotation_euler = (1.12, .10 * math.sin(s * 5), -.25); gm["head"].rotation_euler = (-.95, 0, .1); reach(gm, 2.9 + .1 * math.sin(s * 9), 2.6, .25, .25); run(gm, s, 1.4, .5); fm(1.4, .075, .080 + .008 * math.sin(s * 20), .45); gm["brows"](-1.0, 3); p.g["root"].location = (-.52, .45, 0); p.g["root"].rotation_euler = (0, 0, .35); f(.9, .085, .02, .9); p.rays.rotation_euler = (0, s * 2, 0); p.sn.scale = (1.2,) * 3
         return cam(s, (.2, -2.6, .95), (.05, -2.15, 1.05), 1.1, (0, 0, .85), (0, 0, .98), 26, None, n=1, whip=0)
     return look
 
@@ -420,8 +423,9 @@ def _():
 
 @shot("en_dark2", DARK)
 def _():
-    ps = eyes_in(((0, .62, .15), (.40, 1.02, .05)), mat("white", .5, emit=1.2), mat("black", .9, name="pupil"))
+    ps = eyes_in(((0, .62, .15), (.40, 1.02, .05)), mat("white", .5, emit=1.2), mat("black", .9, name="pupil")); till = empty(None, (0, 0, 1.0)); box((.62, .02, .26), mat((.01, .05, .02), .9), till, (0, .02, 0)); text("2.99", .22, mat((.25, 1.0, .35), .5, emit=1.6, name="glow"), till, (0, -.01, -.075))
     def look(u, s):
+        till.scale = (pop((s - 1.02) / .10) if s > 1.02 else 0,) * 3
         for i, (e, pu, r) in enumerate(ps):
             b = 1 - pulse(s, .50, .06) if i == 0 else pop((s - .75) / .12); e.scale = (1 + .12 * jolt(s, .02), 1, max(.001, b)) if i == 0 else (1, 1, max(.001, b)); d = (0 if s < .62 else 1) * (i == 0)
             for o, q in zip(pu, (-1, 1)): o.location.x = q * r * 1.15 + r * .42 * d; o.location.z = r * .1 * d
