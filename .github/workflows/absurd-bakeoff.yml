@@ -3,21 +3,7 @@ name: absurd-bakeoff
 on: {push: {branches: [sprint/absurd-energy-voices], paths: ["bakeoff/**", ".github/workflows/absurd-bakeoff.yml"]}}
 permissions: {contents: write, actions: read}
 jobs:
-  fix:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {name: [2-full-cast]}}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: bash scripts/apt_install.sh ffmpeg sox && bash scripts/absurd_voice_setup.sh $(python -c "import json;print(json.load(open('bakeoff/${{ matrix.name }}.json'))['engine'])")
-      - run: python src/absurd_voice.py speak bakeoff/${{ matrix.name }}.json --out takes/${{ matrix.name }} --takes 3
-      - uses: actions/upload-artifact@v4
-        with: {name: "new-${{ matrix.name }}", path: takes, retention-days: 7}
   mix:
-    needs: fix
-    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -36,8 +22,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: absurd-plans, path: oldplan, run-id: "51568037818", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
-        with: {pattern: "new-*", path: takes-new, merge-multiple: true}
-      - run: test -f takes-new/2-full-cast/10.wav && rm -rf takes/2-full-cast takes-fix/2-full-cast && mv takes-new/2-full-cast takes/2-full-cast
+        with: {pattern: "new-*", path: takes-new, merge-multiple: true, run-id: "51605746286", github-token: "${{ github.token }}"}
+      - run: test -f takes-new/2-full-cast/10.wav && rm -rf takes/2-full-cast && mv takes-new/2-full-cast takes/2-full-cast
       - run: F=$(dirname "$(find old -name 00000.jpg | grep abs-001 | head -1)"); python bakeoff/mix.py takes "$F" oldplan/abs-001/plan.json clips
       - run: |
           for m in Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice ResembleAI/chatterbox ResembleAI/chatterbox-turbo hexgrad/Kokoro-82M parler-tts/parler-tts-mini-v1.1 openbmb/VoxCPM2 canopylabs/orpheus-3b-0.1-ft fishaudio/s2-pro IndexTeam/IndexTTS-2; do curl -s https://huggingface.co/api/models/$m | python -c "import json,sys;d=json.load(sys.stdin);print('$m',(d.get('cardData')or{}).get('license'),(d.get('cardData')or{}).get('license_name'),'changed',d.get('lastModified'),'gated',d.get('gated'))"; done | tee clips/licences.txt || true
