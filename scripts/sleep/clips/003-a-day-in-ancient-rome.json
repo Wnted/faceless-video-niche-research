@@ -270,7 +270,7 @@
   ],
   "roman wax tablet 5-5": [
    "art:wax_tablet.35-40-55",
-   "pb:128119"
+   "art:wax_tablet.5-30-45"
   ],
   "roman numerals 5-6": [
    "art:numerals",
@@ -309,8 +309,24 @@
    "art:toys.5-45-50"
   ],
   "roman toys 5-15": [
-   "art:toys.45-55-45",
-   "art:toys.15-40-55"
+   "art:toys.15-40-55",
+   "art:atrium.15-20-60"
+  ],
+  "roman salutatio 5-16": [
+   "art:salutatio.30-30-60",
+   "art:atrium.0-30-55"
+  ],
+  "roman toga flat 5-17": [
+   "art:toga_flat.55-30-45",
+   "art:clothes.55-30-45"
+  ],
+  "roman lararium 5-18": [
+   "art:lararium.10-20-60",
+   "art:clothes.30-25-45"
+  ],
+  "roman siesta 5-19": [
+   "art:siesta.20-45-50",
+   "art:school.25-40-50"
   ],
   "roman forum 6-1": [
    "art:forum",
@@ -452,44 +468,47 @@
    "art:glass.58-30-40"
   ],
   "roman glass 8-7": [
-   "art:glass.10-30-55",
-   "art:smith"
+   "art:glass.50-20-50"
   ],
-  "roman loom 8-8": [
+  "roman glass 8-8": [
+   "art:glass.0-20-55",
+   "art:smith.40-10-55"
+  ],
+  "roman loom 8-9": [
    "art:loom.10-10-60",
    "art:loom.12-50-40"
   ],
-  "roman loom 8-9": [
+  "roman loom 8-10": [
    "art:loom.55-45-45",
    "pb:73548"
   ],
-  "roman fullers 8-10": [
+  "roman fullers 8-11": [
    "art:fullers"
   ],
-  "roman fullers 8-11": [
+  "roman fullers 8-12": [
    "art:fullers.0-40-50",
    "art:fullers.40-20-60"
   ],
-  "roman pb110683 8-12": [
+  "roman pb110683 8-13": [
    "pb:110683"
   ],
-  "roman golden stone 8-13": [
+  "roman golden stone 8-14": [
    "art:golden_stone.30-10-55",
    "pb:33240"
   ],
-  "roman builders 8-14": [
+  "roman builders 8-15": [
    "art:builders",
    "art:builders.0-10-60"
   ],
-  "roman brick stamp 8-15": [
+  "roman brick stamp 8-16": [
    "art:brick_stamp",
    "art:builders.45-35-45"
   ],
-  "roman brick stamp 8-16": [
+  "roman brick stamp 8-17": [
    "art:brick_stamp.25-15-55",
    "pb:65998"
   ],
-  "roman builders 8-17": [
+  "roman builders 8-18": [
    "art:builders.42-15-50"
   ],
   "roman quay 9-1": [
@@ -513,47 +532,52 @@
   ],
   "roman barge tow 9-6": [
    "art:barge_tow.35-30-55",
-   "art:quay.0-45-55"
+   "art:barge_tow.0-30-60"
   ],
-  "roman warehouse 9-7": [
+  "roman pb168742 9-7": [
+   "pb:168742",
+   "art:barge_tow.45-25-45"
+  ],
+  "roman quay 9-8": [
+   "art:quay.0-45-55",
    "art:warehouse"
   ],
-  "roman warehouse 9-8": [
+  "roman warehouse 9-9": [
    "art:warehouse.20-55-45",
    "art:warehouse.15-25-60"
   ],
-  "roman warehouse 9-9": [
+  "roman warehouse 9-10": [
    "art:warehouse.40-40-45",
    "pb:125254"
   ],
-  "roman testaccio 9-10": [
+  "roman testaccio 9-11": [
    "art:testaccio.0-45-50",
    "art:quay.50-50-50"
   ],
-  "roman testaccio 9-11": [
+  "roman testaccio 9-12": [
    "art:testaccio",
    "art:testaccio.15-30-55"
   ],
-  "roman testaccio 9-12": [
-   "art:testaccio.30-10-60",
-   "pb:36014"
-  ],
   "roman testaccio 9-13": [
-   "art:testaccio.20-40-40"
+   "art:testaccio.30-10-60",
+   "art:testaccio.40-0-60"
   ],
   "roman testaccio 9-14": [
+   "art:testaccio.20-40-40"
+  ],
+  "roman testaccio 9-15": [
    "art:testaccio.0-5-65",
    "art:city_noon"
   ],
-  "roman tiber island 9-15": [
+  "roman tiber island 9-16": [
    "art:tiber_island",
    "art:tiber_island.20-25-60"
   ],
-  "roman tiber island 9-16": [
+  "roman tiber island 9-17": [
    "art:tiber_island.5-45-45",
    "art:tiber_island.50-25-50"
   ],
-  "roman tiber island 9-17": [
+  "roman tiber island 9-18": [
    "art:tiber_island.25-35-45"
   ],
   "roman pb218961 10-1": [
@@ -730,16 +754,26 @@
    "art:water_clock.40-15-45"
   ],
   "roman water clock 12-12": [
-   "art:water_clock.45-30-40",
-   "pb:125254"
+   "art:water_clock.45-30-40"
   ],
-  "roman siesta 12-13": [
-   "art:siesta.20-40-55"
+  "roman water clock 12-13": [
+   "art:water_clock.20-20-60",
+   "art:siesta.10-30-65"
   ],
   "roman siesta 12-14": [
+   "art:siesta.20-40-55"
+  ],
+  "roman siesta 12-15": [
    "art:siesta.0-55-45"
   ],
-  "roman lamp day 12-15": [
+  "roman insula cut 12-16": [
+   "art:insula_cut.28-5-45"
+  ],
+  "roman insula cut 12-17": [
+   "art:insula_cut.40-12-40",
+   "art:atrium.20-35-60"
+  ],
+  "roman lamp day 12-18": [
    "art:lamp_day.0-30-60"
   ],
   "roman city noon 13-1": [
@@ -856,7 +890,14 @@
    "art:hot_room.30-10-50"
   ],
   "roman bath hall 14-16": [
-   "art:bath_hall.0-10-45"
+   "art:bath_hall.0-10-45",
+   "art:ball_court.40-10-60"
+  ],
+  "roman ball court 14-17": [
+   "art:ball_court.55-40-45"
+  ],
+  "roman city gold 14-18": [
+   "art:city_gold.35-15-60"
   ],
   "roman writing table 15-1": [
    "art:writing_table.40-15-60",
@@ -905,16 +946,22 @@
    "art:vesuvius.30-10-55"
   ],
   "roman pb206910 15-14": [
-   "pb:206910"
+   "pb:206910",
+   "art:writing_table.20-40-55",
+   "art:sandals.20-20-60"
   ],
-  "roman library 15-15": [
+  "roman clothes 15-15": [
+   "art:clothes.45-20-50",
    "art:library.25-50-50"
   ],
-  "roman pb178049 15-16": [
+  "roman library 15-16": [
+   "art:library.25-50-50"
+  ],
+  "roman pb178049 15-17": [
    "pb:178049",
    "art:library.48-50-40"
   ],
-  "roman codex 15-17": [
+  "roman codex 15-18": [
    "art:codex.50-5-50"
   ],
   "roman kitchen 16-1": [
@@ -1029,7 +1076,11 @@
    "art:insula_cut.32-20-40",
    "art:brazier"
   ],
-  "roman story 17-16": [
+  "roman loaves 17-16": [
+   "art:loaves.35-30-50",
+   "art:brazier.20-30-60"
+  ],
+  "roman story 17-17": [
    "art:story.35-45-50",
    "art:city_dusk.25-30-50"
   ],
@@ -1037,8 +1088,8 @@
    "art:lamp_evening",
    "art:lamp_evening.0-40-55"
   ],
-  "roman pb128121 18-2": [
-   "pb:128121",
+  "roman lamp evening 18-2": [
+   "art:lamp_evening.20-30-50",
    "art:lamp_evening.5-20-60"
   ],
   "roman soldiers game 18-3": [
@@ -1062,29 +1113,32 @@
   "roman pb50365 18-8": [
    "pb:50365"
   ],
-  "roman saturnalia 18-9": [
+  "roman knucklebones 18-9": [
+   "art:knucklebones.10-10-60"
+  ],
+  "roman saturnalia 18-10": [
    "art:saturnalia",
    "art:saturnalia.0-0-60"
   ],
-  "roman saturnalia 18-10": [
+  "roman saturnalia 18-11": [
    "art:saturnalia.0-45-50"
   ],
-  "roman saturnalia 18-11": [
+  "roman saturnalia 18-12": [
    "art:saturnalia.45-45-50",
    "art:saturnalia.20-50-50"
   ],
-  "roman saturnalia 18-12": [
+  "roman saturnalia 18-13": [
    "art:saturnalia.40-0-60",
    "art:lyre.20-5-60"
   ],
-  "roman story 18-13": [
+  "roman story 18-14": [
    "art:story"
   ],
-  "roman river night 18-14": [
+  "roman river night 18-15": [
    "art:river_night.30-0-65",
    "art:story.5-40-60"
   ],
-  "roman story 18-15": [
+  "roman story 18-16": [
    "art:story.45-45-45"
   ],
   "roman city dusk 19-1": [
@@ -1117,18 +1171,26 @@
   "roman moon window 19-8": [
    "art:moon_window.15-20-65"
   ],
-  "roman sandals 19-9": [
+  "roman city dusk 19-9": [
+   "art:city_dusk.0-40-55",
+   "art:torches_home.10-35-55"
+  ],
+  "roman shutters 19-10": [
+   "art:shutters.45-35-50",
+   "art:river_night.0-20-60"
+  ],
+  "roman sandals 19-11": [
    "art:sandals.10-15-60",
    "art:bedroom.25-25-60"
   ],
-  "roman stairs 19-10": [
+  "roman stairs 19-12": [
    "art:stairs.30-0-65"
   ],
-  "roman lamp night 19-11": [
+  "roman lamp night 19-13": [
    "art:lamp_night.0-35-45"
   ],
-  "roman pb128119 19-12": [
-   "pb:128119",
+  "roman lamp night 19-14": [
+   "art:lamp_night.12-30-50",
    "art:lamp_night.35-5-60"
   ],
   "roman night cart 20-1": [
@@ -1151,49 +1213,57 @@
    "art:vesta_night",
    "art:quiet_ruins.20-10-60"
   ],
-  "roman aqueduct evening 20-6": [
+  "roman bakery 20-6": [
+   "art:bakery.0-10-55",
+   "art:donkey_mill.50-40-50"
+  ],
+  "roman bakery 20-7": [
+   "art:bakery.50-0-50",
+   "art:loaves.0-30-60"
+  ],
+  "roman aqueduct evening 20-8": [
    "art:aqueduct_evening",
    "art:aqueduct_evening.40-20-60"
   ],
-  "roman aqueduct evening 20-7": [
+  "roman aqueduct evening 20-9": [
    "art:aqueduct_evening.0-30-60",
    "art:river_night.20-30-60"
   ],
-  "roman pb183279 20-8": [
+  "roman pb183279 20-10": [
    "pb:183279",
    "art:latin_stars"
   ],
-  "roman milky road 20-9": [
+  "roman milky road 20-11": [
    "art:milky_road",
    "pb:1099"
   ],
-  "roman moon month 20-10": [
+  "roman moon month 20-12": [
    "art:moon_month.0-10-60",
    "art:moon_month"
   ],
-  "roman pb7093 20-11": [
+  "roman pb7093 20-13": [
    "pb:7093"
   ],
-  "roman moon month 20-12": [
+  "roman moon month 20-14": [
    "art:moon_month.35-10-60",
    "pb:2145"
   ],
-  "roman quiet ruins 20-13": [
+  "roman quiet ruins 20-15": [
    "art:quiet_ruins"
   ],
-  "roman quiet ruins 20-14": [
+  "roman quiet ruins 20-16": [
    "art:quiet_ruins.0-30-60",
    "art:lamp_out_night.0-30-60"
   ],
-  "roman lamp out night 20-15": [
+  "roman lamp out night 20-17": [
    "art:lamp_out_night",
    "art:lamp_out_night.5-40-45"
   ],
-  "roman city night 20-16": [
+  "roman city night 20-18": [
    "art:city_night.45-0-55",
    "art:city_night.0-10-65"
   ],
-  "roman milky road 20-17": [
+  "roman milky road 20-19": [
    "art:milky_road.0-10-70"
   ]
  },
@@ -2798,11 +2868,20 @@
     ]
    }
   },
-  "pb:128119": {
-   "url": "https://cdn.pixabay.com/video/2022/08/17/128119-740854496_medium.mp4",
-   "sec": 23,
-   "by": "adege",
-   "page": "https://pixabay.com/videos/id-128119/"
+  "art:wax_tablet.5-30-45": {
+   "file": "assets/rome/wax_tablet.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "wax tablet",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.3,
+     0.5,
+     0.75
+    ]
+   }
   },
   "art:numerals": {
    "file": "assets/rome/numerals.webp",
@@ -3017,21 +3096,6 @@
     ]
    }
   },
-  "art:toys.45-55-45": {
-   "file": "assets/rome/toys.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "toys",
-   "frame": {
-    "fit": "cover",
-    "crop": [
-     0.45,
-     0.55,
-     0.9,
-     1.0
-    ]
-   }
-  },
   "art:toys.15-40-55": {
    "file": "assets/rome/toys.webp",
    "sec": 20,
@@ -3044,6 +3108,141 @@
      0.4,
      0.7,
      0.95
+    ]
+   }
+  },
+  "art:atrium.15-20-60": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.75,
+     0.8
+    ]
+   }
+  },
+  "art:salutatio.30-30-60": {
+   "file": "assets/rome/salutatio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "salutatio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.3,
+     0.9,
+     0.9
+    ]
+   }
+  },
+  "art:atrium.0-30-55": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
+  "art:toga_flat.55-30-45": {
+   "file": "assets/rome/toga_flat.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "toga flat",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.3,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:clothes.55-30-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.3,
+     1.0,
+     0.75
+    ]
+   }
+  },
+  "art:lararium.10-20-60": {
+   "file": "assets/rome/lararium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lararium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.7,
+     0.8
+    ]
+   }
+  },
+  "art:clothes.30-25-45": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.3,
+     0.25,
+     0.75,
+     0.7
+    ]
+   }
+  },
+  "art:siesta.20-45-50": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.45,
+     0.7,
+     0.95
+    ]
+   }
+  },
+  "art:school.25-40-50": {
+   "file": "assets/rome/school.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "school",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.25,
+     0.4,
+     0.75,
+     0.9
     ]
    }
   },
@@ -3881,7 +4080,7 @@
     ]
    }
   },
-  "art:glass.10-30-55": {
+  "art:glass.50-20-50": {
    "file": "assets/rome/glass.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -3889,20 +4088,41 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.1,
-     0.3,
-     0.65,
-     0.85
+     0.5,
+     0.2,
+     1.0,
+     0.7
     ]
    }
   },
-  "art:smith": {
+  "art:glass.0-20-55": {
+   "file": "assets/rome/glass.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "glass",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.55,
+     0.75
+    ]
+   }
+  },
+  "art:smith.40-10-55": {
    "file": "assets/rome/smith.webp",
    "sec": 20,
    "by": "Drawn for this video",
    "title": "smith",
    "frame": {
-    "fit": "cover"
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.1,
+     0.95,
+     0.65
+    ]
    }
   },
   "art:loom.10-10-60": {
@@ -4238,6 +4458,36 @@
     ]
    }
   },
+  "art:barge_tow.0-30-60": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
+   }
+  },
+  "art:barge_tow.45-25-45": {
+   "file": "assets/rome/barge_tow.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "barge tow",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.25,
+     0.9,
+     0.7
+    ]
+   }
+  },
   "art:quay.0-45-55": {
    "file": "assets/rome/quay.webp",
    "sec": 20,
@@ -4382,11 +4632,20 @@
     ]
    }
   },
-  "pb:36014": {
-   "url": "https://cdn.pixabay.com/video/2020/04/15/36014-409042527_medium.mp4",
-   "sec": 9,
-   "by": "Miguelito_Garcia",
-   "page": "https://pixabay.com/videos/id-36014/"
+  "art:testaccio.40-0-60": {
+   "file": "assets/rome/testaccio.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "testaccio",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.0,
+     1.0,
+     0.6
+    ]
+   }
   },
   "art:testaccio.20-40-40": {
    "file": "assets/rome/testaccio.webp",
@@ -5471,6 +5730,36 @@
     ]
    }
   },
+  "art:water_clock.20-20-60": {
+   "file": "assets/rome/water_clock.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "water clock",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  "art:siesta.10-30-65": {
+   "file": "assets/rome/siesta.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "siesta",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.3,
+     0.75,
+     0.95
+    ]
+   }
+  },
   "art:siesta.20-40-55": {
    "file": "assets/rome/siesta.webp",
    "sec": 20,
@@ -5498,6 +5787,51 @@
      0.55,
      0.45,
      1.0
+    ]
+   }
+  },
+  "art:insula_cut.28-5-45": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.28,
+     0.05,
+     0.73,
+     0.5
+    ]
+   }
+  },
+  "art:insula_cut.40-12-40": {
+   "file": "assets/rome/insula_cut.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "insula cut",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.12,
+     0.8,
+     0.52
+    ]
+   }
+  },
+  "art:atrium.20-35-60": {
+   "file": "assets/rome/atrium.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "atrium",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.35,
+     0.8,
+     0.95
     ]
    }
   },
@@ -6215,6 +6549,51 @@
     ]
    }
   },
+  "art:ball_court.40-10-60": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.4,
+     0.1,
+     1.0,
+     0.7
+    ]
+   }
+  },
+  "art:ball_court.55-40-45": {
+   "file": "assets/rome/ball_court.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "ball court",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.55,
+     0.4,
+     1.0,
+     0.85
+    ]
+   }
+  },
+  "art:city_gold.35-15-60": {
+   "file": "assets/rome/city_gold.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city gold",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.15,
+     0.95,
+     0.75
+    ]
+   }
+  },
   "art:writing_table.40-15-60": {
    "file": "assets/rome/writing_table.webp",
    "sec": 20,
@@ -6479,6 +6858,51 @@
      0.1,
      0.85,
      0.65
+    ]
+   }
+  },
+  "art:writing_table.20-40-55": {
+   "file": "assets/rome/writing_table.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "writing table",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.4,
+     0.75,
+     0.95
+    ]
+   }
+  },
+  "art:sandals.20-20-60": {
+   "file": "assets/rome/sandals.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "sandals",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.2,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  "art:clothes.45-20-50": {
+   "file": "assets/rome/clothes.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "clothes",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.2,
+     0.95,
+     0.7
     ]
    }
   },
@@ -7115,6 +7539,36 @@
     "fit": "cover"
    }
   },
+  "art:loaves.35-30-50": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.35,
+     0.3,
+     0.85,
+     0.8
+    ]
+   }
+  },
+  "art:brazier.20-30-60": {
+   "file": "assets/rome/brazier.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "brazier",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.8,
+     0.9
+    ]
+   }
+  },
   "art:story.35-45-50": {
    "file": "assets/rome/story.webp",
    "sec": 20,
@@ -7169,11 +7623,20 @@
     ]
    }
   },
-  "pb:128121": {
-   "url": "https://cdn.pixabay.com/video/2022/08/17/128121-740854525_medium.mp4",
-   "sec": 40,
-   "by": "adege",
-   "page": "https://pixabay.com/videos/id-128121/"
+  "art:lamp_evening.20-30-50": {
+   "file": "assets/rome/lamp_evening.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp evening",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.7,
+     0.8
+    ]
+   }
   },
   "art:lamp_evening.5-20-60": {
    "file": "assets/rome/lamp_evening.webp",
@@ -7297,6 +7760,21 @@
    "sec": 8,
    "by": "Hucklebarry",
    "page": "https://pixabay.com/videos/id-50365/"
+  },
+  "art:knucklebones.10-10-60": {
+   "file": "assets/rome/knucklebones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "knucklebones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.1,
+     0.7,
+     0.7
+    ]
+   }
   },
   "art:saturnalia": {
    "file": "assets/rome/saturnalia.webp",
@@ -7630,6 +8108,69 @@
     "lift": 1.35
    }
   },
+  "art:city_dusk.0-40-55": {
+   "file": "assets/rome/city_dusk.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "city dusk",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.4,
+     0.55,
+     0.95
+    ]
+   }
+  },
+  "art:torches_home.10-35-55": {
+   "file": "assets/rome/torches_home.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "torches home",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.35,
+     0.65,
+     0.9
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:shutters.45-35-50": {
+   "file": "assets/rome/shutters.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "shutters",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.45,
+     0.35,
+     0.95,
+     0.85
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:river_night.0-20-60": {
+   "file": "assets/rome/river_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "river night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.2,
+     0.6,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
   "art:sandals.10-15-60": {
    "file": "assets/rome/sandals.webp",
    "sec": 20,
@@ -7688,6 +8229,22 @@
      0.0,
      0.35,
      0.45,
+     0.8
+    ],
+    "lift": 1.35
+   }
+  },
+  "art:lamp_night.12-30-50": {
+   "file": "assets/rome/lamp_night.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "lamp night",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.12,
+     0.3,
+     0.62,
      0.8
     ],
     "lift": 1.35
@@ -7839,6 +8396,66 @@
      0.7
     ],
     "lift": 1.35
+   }
+  },
+  "art:bakery.0-10-55": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.1,
+     0.55,
+     0.65
+    ]
+   }
+  },
+  "art:donkey_mill.50-40-50": {
+   "file": "assets/rome/donkey_mill.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "donkey mill",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.4,
+     1.0,
+     0.9
+    ]
+   }
+  },
+  "art:bakery.50-0-50": {
+   "file": "assets/rome/bakery.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bakery",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.5,
+     0.0,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  "art:loaves.0-30-60": {
+   "file": "assets/rome/loaves.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "loaves",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.6,
+     0.9
+    ]
    }
   },
   "art:aqueduct_evening": {

@@ -96,7 +96,7 @@ Not everyone had to buy the grain. The state gave it away to a long list of citi
 In the big houses the first hour belongs to visitors. A rich man was called a patron, and he had clients, people who depended on him and who came by at dawn to say good morning. This was the salutatio. He received them in the atrium, and they could ask him for favors. Sometimes there was a small handout to take away, called the sportula. Afterwards the clients walked with him down to the Forum, and a large crowd of followers was a sign of his importance. It must have been hard to get anywhere quickly.
 
 ## The Second Hour: Wax and Numbers
-visuals: roman city morning 5-1, roman school 5-2, roman school 5-3, roman wax tablet 5-4, roman wax tablet 5-5, roman numerals 5-6, roman numerals 5-7, roman numerals 5-8, roman abacus 5-9, roman school 5-10, roman pb184069 5-11, roman school 5-12, roman potter 5-13, roman toys 5-14, roman toys 5-15
+visuals: roman city morning 5-1, roman school 5-2, roman school 5-3, roman wax tablet 5-4, roman wax tablet 5-5, roman numerals 5-6, roman numerals 5-7, roman numerals 5-8, roman abacus 5-9, roman school 5-10, roman pb184069 5-11, roman school 5-12, roman potter 5-13, roman toys 5-14, roman toys 5-15, roman salutatio 5-16, roman toga flat 5-17, roman lararium 5-18, roman siesta 5-19
 
 The children have been out of bed for a while already. School began early, at around six o'clock in the morning, and they finished just after midday.
 
@@ -113,6 +113,8 @@ A lot of the lesson was simply saying things aloud together until they stayed. T
 Many children never saw a classroom at all. Working parents passed their own skills on to their children, at the bench or in the shop. Girls were taught to run a house, and spinning and weaving were thought to be good work for women of every class.
 
 All of them played. There were dolls made of clay, wood and ivory, and softer ones made of rags. Children rolled hoops, played with balls, spun tops, and threw little bones in the air to catch them on the back of the hand. When you see these toys in a museum, they do not need any explaining.
+
+A small child did not have a name straight away. A girl was given hers on the eighth day and a boy on the ninth, with family and friends standing around and holding presents. With the name, a boy got a bulla, a little charm that he wore on a string around his neck. He kept it on until he was grown up. Then he took it off, gave it to the Lares, the small gods in the cupboard at home, and put on the toga of a man. Many children had a dog to play with as well. The dog did not have to learn its letters, and it was asleep under the bench by the second hour.
 
 ## The Third Hour: Down to the Forum
 visuals: roman forum 6-1, roman forum 6-2, roman pb168742 6-3, roman pb33241 6-4, roman rostra 6-5, roman rostra 6-6, roman arch titus 6-7, roman arch titus 6-8, roman arch titus 6-9, roman rostra 6-10, roman golden stone 6-11, roman daily acts 6-12, roman daily acts 6-13, roman trajan column 6-14, roman column band 6-15, roman column band 6-16
@@ -151,13 +153,13 @@ Make way, please. Here comes a litter, a couch held up on long poles, sometimes 
 High up on the slope of the next hill there is a curve of new red brick, with row upon row of arches. In the time of Trajan a great complex of rooms went up there, and it is mostly still standing. We call it Trajan's Market. The name may be wrong. Many people now believe that the arcades were mostly offices, full of clerks and lists. You can still go in and climb its stairs.
 
 ## The Potter, the Glassblower and the Fuller
-visuals: roman potter 8-1, roman potter 8-2, roman potter 8-3, roman potter 8-4, roman glass 8-5, roman glass 8-6, roman glass 8-7, roman loom 8-8, roman loom 8-9, roman fullers 8-10, roman fullers 8-11, roman pb110683 8-12, roman golden stone 8-13, roman builders 8-14, roman brick stamp 8-15, roman brick stamp 8-16, roman builders 8-17
+visuals: roman potter 8-1, roman potter 8-2, roman potter 8-3, roman potter 8-4, roman glass 8-5, roman glass 8-6, roman glass 8-7, roman glass 8-8, roman loom 8-9, roman loom 8-10, roman fullers 8-11, roman fullers 8-12, roman pb110683 8-13, roman golden stone 8-14, roman builders 8-15, roman brick stamp 8-16, roman brick stamp 8-17, roman builders 8-18
 
 Behind the shops are the places where the things in the shops are made. You find them by ear.
 
 A soft wet turning sound is the potter. He makes bowls and cups and, if we are lucky, the brothers and sisters of our lamp. The good tableware in those days was a glossy red pottery, sometimes plain and sometimes decorated with raised figures. It was made in workshops in Italy and later in Gaul. Very often the maker pressed a small stamp into the bottom of the bowl. It is an odd kind of fame. We know the names of a crowd of potters, and nothing else about them.
 
-A low roar is the glassblower. Blowing glass was still a fairly new idea. It was invented in the first century before our era, by somebody who dipped a tube into melted glass and breathed into it. By the end of the first century, glass had become an ordinary material, something you could drink from and not think about. Even so, the finest pieces were still a luxury that could compete with silver and gold.
+A low roar is the glassblower. Blowing glass was still a fairly new idea. It was invented in the first century before our era, by somebody who dipped a tube into melted glass and breathed into it. By the end of the first century, glass had become an ordinary material, something you could drink from and not think about. Even so, the finest pieces were still a luxury that could compete with silver and gold. People also began to make the first glass for windows. It let in the light and kept out the wind, and that must have felt like a very good trick.
 
 A quick bright tapping is the bronze worker, who makes pots and mirrors. A slow thump and a slide is the loom. The threads hang straight down with weights tied to them, and they knock together gently each time the weaver moves. Beside her a girl is spinning, and the spindle turns round and round just above the floor.
 
@@ -168,13 +170,15 @@ There is a story about that. The emperor Vespasian put a tax on the urine, and h
 At the end of the lane they are putting up a wall. Romans built with brick and stone, and with a concrete of their own, made from lime and volcanic ash. The bricks are thin and flat, and many carry a stamp. From the year one hundred and ten, some of the stamps also named the consuls, and the consuls changed every year. So a person with a brick in one hand and a list in the other can tell you when that wall was built. The bricklayer did not know that he was writing down the date. He was only putting one brick on top of another.
 
 ## The Slow Brown River
-visuals: roman quay 9-1, roman quay 9-2, roman portus 9-3, roman barge tow 9-4, roman barge tow 9-5, roman barge tow 9-6, roman warehouse 9-7, roman warehouse 9-8, roman warehouse 9-9, roman testaccio 9-10, roman testaccio 9-11, roman testaccio 9-12, roman testaccio 9-13, roman testaccio 9-14, roman tiber island 9-15, roman tiber island 9-16, roman tiber island 9-17
+visuals: roman quay 9-1, roman quay 9-2, roman portus 9-3, roman barge tow 9-4, roman barge tow 9-5, roman barge tow 9-6, roman pb168742 9-7, roman quay 9-8, roman warehouse 9-9, roman warehouse 9-10, roman testaccio 9-11, roman testaccio 9-12, roman testaccio 9-13, roman testaccio 9-14, roman testaccio 9-15, roman tiber island 9-16, roman tiber island 9-17, roman tiber island 9-18
 
 Follow the porters downhill and you come to the water. The Tiber is brown and not in a hurry. Rome was founded on its eastern bank, and the sea is about twenty-five kilometers away.
 
 Nearly everything that the city needs comes up this river. The big ships could not. They stopped at the coast, at Ostia, or at Portus, the great harbor next to it, built by the emperor Claudius and enlarged by the emperor Trajan. Trajan gave it an inner basin shaped like a hexagon, and it is still there, still full of water, a lake with six corners among the fields. In the harbor, cargo was moved from seagoing ships onto river barges.
 
 After that, the journey had no hurry in it at all. The barges were pulled slowly upstream to Rome by animals walking along a towpath. You can picture the rope lifting out of the water, dripping, and going down again. If you were a sack of wheat, this was the pleasant part.
+
+Nobody on board looks up very often. The animals know the path, and the banks go by at the speed of a person who is out for a walk. There are reeds, and a heron, and a farm with washing spread over the wall. The man at the back of the boat has nothing to do but steer, and the river does a good part of that.
 
 In the city there was a long stone quay, and steps and ramps leading down to the water. Behind the quay stood the warehouses, called horrea, and by the end of the empire there were nearly three hundred of them. They had thick walls to guard against fire, and floors raised on pillars to keep the grain dry. Grain, olive oil, wine, clothing and even marble were stored in this quarter. It would have been cool inside, and rather dark, and it would have smelled of everything at once.
 
@@ -223,7 +227,7 @@ The marble people standing about were not white, by the way. There are still tra
 Other gods had come to town as well, because people moved here from everywhere, and they brought their gods with them. The Egyptian goddess Isis had a temple on the plain called the Campus Martius. The god Mithras was worshipped in little rooms, mostly underground and made to look like caves. His followers sat on benches along the walls and shared a meal. There was not much light in there. They would have needed a lamp like ours.
 
 ## The Sixth Hour
-visuals: roman sundial 12-1, roman food counter 12-2, roman siesta 12-3, roman siesta 12-4, roman twelve hours 12-5, roman pb121876 12-6, roman sundial 12-7, roman sundial 12-8, roman obelisk 12-9, roman obelisk 12-10, roman water clock 12-11, roman water clock 12-12, roman siesta 12-13, roman siesta 12-14, roman lamp day 12-15
+visuals: roman sundial 12-1, roman food counter 12-2, roman siesta 12-3, roman siesta 12-4, roman twelve hours 12-5, roman pb121876 12-6, roman sundial 12-7, roman sundial 12-8, roman obelisk 12-9, roman obelisk 12-10, roman water clock 12-11, roman water clock 12-12, roman water clock 12-13, roman siesta 12-14, roman siesta 12-15, roman insula cut 12-16, roman insula cut 12-17, roman lamp day 12-18
 
 The shadows have become very short. A Roman would tell you that it is the sixth hour, around noon, and that this is no time to be doing anything.
 
@@ -235,9 +239,9 @@ To see where you were in the day, you looked at a sundial. In the third century 
 
 Later the emperor Augustus did the thing on a grand scale. He had an obelisk brought from Egypt and stood it up on an open field, and its shadow fell on a pavement marked with bronze lines. The obelisk still stands in Rome, in a square in front of the Italian parliament, and it still has a shadow.
 
-When there was no sun, there were water clocks. They told the time by the steady flow of water into or out of a container, one drip after another. In a quiet room you could have heard it. It is a sound that asks nothing of you.
+When there was no sun, there were water clocks. They told the time by the steady flow of water into or out of a container, one drip after another. In a quiet room you could have heard it. It is a sound that asks nothing of you. The old Greek name for such a clock means the water thief, and that is about right. It takes the afternoon away so quietly that you never catch it at it.
 
-So the city lies down. The shutters are pulled to, and thin stripes of light fall across the floor. The shopkeeper has put his head on his arms. The dog in the doorway has moved over a little to stay in the shade. A few sparrows are looking at the crumbs around the bread stall, and for a while they have the whole street to themselves.
+So the city lies down. The shutters are pulled to, and thin stripes of light fall across the floor. The shopkeeper has put his head on his arms. The dog in the doorway has moved over a little to stay in the shade. A few sparrows are looking at the crumbs around the bread stall, and for a while they have the whole street to themselves. Near the top of the building somebody has hung a blanket over the window, and a fly is walking slowly along the edge of it. A child who was told to lie down and sleep is lying down, at least. In the big house the water in the pool has gone perfectly smooth, and the light from it moves about on the wall. Nothing is being decided anywhere.
 
 Upstairs, our lamp is standing in a patch of sun. It could not be less needed.
 
@@ -259,7 +263,7 @@ The other place is the Circus Maximus, which lies in the valley under the Palati
 Then the last race is over. The sound goes up once more and falls apart into small pieces, and the pieces are people walking home. In the empty rows there are nutshells and a forgotten cushion. After a while the pigeons come down.
 
 ## Warm Room, Hot Room, Cold Room
-visuals: roman city gold 14-1, roman pantheon front 14-2, roman street 14-3, roman bath hall 14-4, roman ball court 14-5, roman oil and scraper 14-6, roman oil and scraper 14-7, roman hot room 14-8, roman bath hall 14-9, roman hot room 14-10, roman hypocaust 14-11, roman hot room 14-12, roman library 14-13, roman bath hall 14-14, roman bath hall 14-15, roman bath hall 14-16
+visuals: roman city gold 14-1, roman pantheon front 14-2, roman street 14-3, roman bath hall 14-4, roman ball court 14-5, roman oil and scraper 14-6, roman oil and scraper 14-7, roman hot room 14-8, roman bath hall 14-9, roman hot room 14-10, roman hypocaust 14-11, roman hot room 14-12, roman library 14-13, roman bath hall 14-14, roman bath hall 14-15, roman bath hall 14-16, roman ball court 14-17, roman city gold 14-18
 
 Work is finished for the day, for a good many people, and it is time to be warm on purpose.
 
@@ -279,8 +283,10 @@ Some baths had separate sections for men and for women, and in others they had d
 
 What you would remember, I think, is the echo. Every splash goes up to the ceiling and comes down again a little later and a little softer. Someone is humming. The light falls in through a high window, and it has begun to turn yellow.
 
+Outside in the yard the ball has been put away. People are sitting on the steps with wet hair, talking about nothing much, and they smell of oil and warm stone. Nobody is quite ready to go home. The whole body has gone loose and heavy, and it thinks well of everyone.
+
 ## A Scroll Before the Light Goes
-visuals: roman writing table 15-1, roman open scroll 15-2, roman papyrus 15-3, roman papyrus strips 15-4, roman writing table 15-5, roman open scroll 15-6, roman library 15-7, roman library 15-8, roman codex 15-9, roman codex 15-10, roman codex 15-11, roman writing table 15-12, roman peristyle 15-13, roman pb206910 15-14, roman library 15-15, roman pb178049 15-16, roman codex 15-17
+visuals: roman writing table 15-1, roman open scroll 15-2, roman papyrus 15-3, roman papyrus strips 15-4, roman writing table 15-5, roman open scroll 15-6, roman library 15-7, roman library 15-8, roman codex 15-9, roman codex 15-10, roman codex 15-11, roman writing table 15-12, roman peristyle 15-13, roman pb206910 15-14, roman clothes 15-15, roman library 15-16, roman pb178049 15-17, roman codex 15-18
 
 There is a good hour left for reading, if you sit by the window.
 
@@ -292,7 +298,7 @@ Every single copy was written out by hand. Even so there was a trade in books, a
 
 Around this time something new was lying on the table too. It had pages, bound together along one edge, and you turned them. This was the codex. The poet Martial praised the codex, because it was small and you could take it on a journey. By about the year three hundred, the codex was as common as the scroll. It is still the kind of book that people fall asleep with.
 
-Then there were letters. Pliny the Younger, a magistrate who lived around the year one hundred, wrote a great many of them, and two hundred and forty-seven of his letters have survived. He writes about his country houses, and about how a garden ought to be laid out. In two of the letters he describes the eruption of Mount Vesuvius, which he had seen as a young man. The rest are mostly peaceful.
+Then there were letters. Pliny the Younger, a magistrate who lived around the year one hundred, wrote a great many of them, and two hundred and forty-seven of his letters have survived. He writes about his country houses, and about how a garden ought to be laid out. In two of the letters he describes the eruption of Mount Vesuvius, which he had seen as a young man. The rest are mostly peaceful. Other letters were never meant for a book at all. Some tablets have been found that were sent to and fro on the northern frontier, in Britain, and a few of them are about clothes sent from home, cloaks and socks and warm underwear. So somebody up there had cold feet, and somebody else had thought about it, and packed a parcel.
 
 Many scholars think that reading aloud was more common in Rome than silent reading. Books were often read aloud at meals, or in reading groups. So you may imagine a voice in this room, not a loud one. Somebody is reading a poem about bees to somebody else, who has closed their eyes in order to listen better. The scroll makes a dry little sound when it turns. The square of light on the wall is climbing, and growing long, and turning the color of honey.
 
@@ -316,7 +322,7 @@ In the rooms high up under the roof the cooking is simpler, and takes one pot. A
 And now you can smell it in the street. Small fires are burning everywhere, each with a pot on it, and the smoke from all of them goes up and lies over the roofs in one thin blue layer. It is almost evening.
 
 ## The Long Dinner
-visuals: roman city dusk 17-1, roman dining room 17-2, roman couches plan 17-3, roman couches plan 17-4, roman egg to apple 17-5, roman egg to apple 17-6, roman garum 17-7, roman garum 17-8, roman wine and water 17-9, roman dining room 17-10, roman lyre 17-11, roman dining room 17-12, roman dining room 17-13, roman kitchen 17-14, roman insula cut 17-15, roman story 17-16
+visuals: roman city dusk 17-1, roman dining room 17-2, roman couches plan 17-3, roman couches plan 17-4, roman egg to apple 17-5, roman egg to apple 17-6, roman garum 17-7, roman garum 17-8, roman wine and water 17-9, roman dining room 17-10, roman lyre 17-11, roman dining room 17-12, roman dining room 17-13, roman kitchen 17-14, roman insula cut 17-15, roman loaves 17-16, roman story 17-17
 
 Vespera, they called it, the evening. The heat goes out of the stones, and in the houses with a dining room the couches are ready.
 
@@ -332,10 +338,10 @@ Then nothing much happens, and that is the point of it. Dinner could be a slow b
 
 The people who carry the dishes in and out are slaves, and they have been on their feet since before the rooster. They will eat later, in the kitchen. It is right to remember them, because this whole evening rests on their hands.
 
-In the other Rome, the one up the stairs, dinner was shorter. There was bread, and something warm in a bowl, and on a good day a little pork or a sausage. The family sat close together, because the room was small. Through the window they could hear the party in the big house, and somebody laughing at a joke that they would never get to hear.
+In the other Rome, the one up the stairs, dinner was shorter. There was bread, and something warm in a bowl, and on a good day a little pork or a sausage. One old poem describes a flatbread made on a griddle, with cheese on top and a green paste of herbs. We would look at it and say that it was very nearly a pizza. The family sat close together, because the room was small. Through the window they could hear the party in the big house, and somebody laughing at a joke that they would never get to hear.
 
 ## When the Lamps Are Lit
-visuals: roman lamp evening 18-1, roman pb128121 18-2, roman soldiers game 18-3, roman soldiers game 18-4, roman soldiers game 18-5, roman twelve points 18-6, roman knucklebones 18-7, roman pb50365 18-8, roman saturnalia 18-9, roman saturnalia 18-10, roman saturnalia 18-11, roman saturnalia 18-12, roman story 18-13, roman river night 18-14, roman story 18-15
+visuals: roman lamp evening 18-1, roman lamp evening 18-2, roman soldiers game 18-3, roman soldiers game 18-4, roman soldiers game 18-5, roman twelve points 18-6, roman knucklebones 18-7, roman pb50365 18-8, roman knucklebones 18-9, roman saturnalia 18-10, roman saturnalia 18-11, roman saturnalia 18-12, roman saturnalia 18-13, roman story 18-14, roman river night 18-15, roman story 18-16
 
 And here is our lamp again. The Romans had a name for this moment as well. They called it the time of the first torch, when the lights are lit. Somebody pours in a little oil and pulls up the wick. The flame is blue for a second and then yellow, and the room comes closer around it.
 
@@ -345,14 +351,14 @@ In the Forum, on the floor of the Basilica Julia, there are game boards scratche
 
 Another was the game of twelve markings, played with three dice on a board with three rows. Each player had fifteen pieces and tried to bring them home. If you have ever played backgammon, you have met its grandchild. And there were knucklebones, the small ankle bones of sheep, which land on one of four sides. They cost nothing, provided that you know a sheep.
 
-Playing for money was another thing. Gambling with dice was frowned upon, except for a few days in the winter, when it was not.
+Playing for money was another thing. Gambling with dice was frowned upon, except for a few days in the winter, when it was not. Even then, the stakes were coins and nuts, so it was possible to lose everything and still have eaten most of it.
 
 Saturnalia was held in December. It began on the seventeenth, and in time it grew to last seven days. For that week everything was a little bit upside down. People went about in a soft felt cap called the pileus. There were presents, among them little figures made of wax or clay. Masters even served their slaves at the table, though one suspects that not all of them were good at it. When the week was over, everything went back to its place. Some customs of Christmas and the new year may have grown out of this festival, so a small piece of it may still be in your house every winter.
 
 But tonight is an ordinary evening. There is a story to be told, the same one as yesterday, because that was the request. It is about a wolf who found twin babies beside the river and did not eat them. The children know how it ends. That is what they like about it. One of them is asleep before the wolf arrives.
 
 ## Bedtime
-visuals: roman city dusk 19-1, roman torches home 19-2, roman shutters 19-3, roman bedroom 19-4, roman bedroom 19-5, roman bedroom 19-6, roman bedroom 19-7, roman moon window 19-8, roman sandals 19-9, roman stairs 19-10, roman lamp night 19-11, roman pb128119 19-12
+visuals: roman city dusk 19-1, roman torches home 19-2, roman shutters 19-3, roman bedroom 19-4, roman bedroom 19-5, roman bedroom 19-6, roman bedroom 19-7, roman moon window 19-8, roman city dusk 19-9, roman shutters 19-10, roman sandals 19-11, roman stairs 19-12, roman lamp night 19-13, roman lamp night 19-14
 
 There was a word for this too, and it is a lovely plain one. It was called concubia nox, the part of the night when people lie down.
 
@@ -362,18 +368,22 @@ A bedroom was called a cubiculum. It was small, and in a domus it often opened o
 
 Upstairs in the apartment block they are all in one room, which is good in winter and less good on a hot night. Somebody opens the shutter a little. The cool air that has been waiting outside comes in and goes once around the room.
 
+It brings the sounds of the street up with it, but they are small sounds by now. There is a door, and a voice saying good night to another voice. There is a bucket being set down. Somewhere a baby complains about something, and is picked up, and stops. If you listen for the river, you can almost think that you hear it.
+
 The sandals are standing beside the bed with their straps undone. The cloak is on its hook. Tomorrow's bread has not been baked yet, and there is nothing that anybody can do about that now. The things that did not get finished today are lying quite still in the dark, and they will wait.
 
 Just this lamp is left now. It has been burning since the evening, and the oil is nearly gone. The flame leans over, and stands up, and leans over again. In a moment somebody will reach out a hand to it. But let it burn a little longer, while we take one last look outside.
 
 ## The Four Watches
-visuals: roman night cart 20-1, roman moon window 20-2, roman watchmen 20-3, roman river night 20-4, roman vesta night 20-5, roman aqueduct evening 20-6, roman aqueduct evening 20-7, roman pb183279 20-8, roman milky road 20-9, roman moon month 20-10, roman pb7093 20-11, roman moon month 20-12, roman quiet ruins 20-13, roman quiet ruins 20-14, roman lamp out night 20-15, roman city night 20-16, roman milky road 20-17
+visuals: roman night cart 20-1, roman moon window 20-2, roman watchmen 20-3, roman river night 20-4, roman vesta night 20-5, roman bakery 20-6, roman bakery 20-7, roman aqueduct evening 20-8, roman aqueduct evening 20-9, roman pb183279 20-10, roman milky road 20-11, roman moon month 20-12, roman pb7093 20-13, roman moon month 20-14, roman quiet ruins 20-15, roman quiet ruins 20-16, roman lamp out night 20-17, roman city night 20-18, roman milky road 20-19
 
 The gates are open and the carts are coming in again. You can hear the first of them a long way off, iron wheels on stone, and an ox that would rather not. Up in his room, somebody turns over and puts the pillow on his head.
 
 Soldiers divided the night into four watches, each a quarter of the time between evening and morning. Someone stands at a corner now and is awake, so that others need not be. He will stand there for a while, and then somebody will come and take his place, and he can lie down as well.
 
 Down at the river the barges are tied up, and they knock against each other softly when the water moves. In the Forum the white board has been taken in. The speakers have gone home, and so have the lawyers. There is one glow left there, in the small round temple, where the fire of Vesta is burning as it does every night, and a woman is sitting beside it and looking into the coals.
+
+At the bakery they will soon be up again. For now the ovens have only a little red left in them, and the donkey is standing in his stall with his eyes nearly shut. The big stone is not turning. There is flour on everything, on the shelves and the floor and the beams, and it lies there in the dark as quietly as snow.
 
 In the hills the water is still walking. It does not know that it is night. It comes along its stone passage in the dark, and falls into the basins at the corners of the streets, and nobody is there to fetch it. The fountains sound louder than they did by day, and that is only because everything else has stopped.
 
