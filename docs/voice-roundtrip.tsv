@@ -5,6 +5,8 @@ abebe	am_michael	heard only after	abeb	abebe
 abebe	bf_emma	heard only after	a beb	abebe
 abednego	am_michael	heard only after	a biddnego	abednego
 abednego	bf_emma	heard only after	abidnego	abednego
+abram	am_michael	heard only after	a brown	abram
+abram	bf_emma	heard both	abram	abram
 absalom	am_michael	heard only after	epsalom	absalom
 absalom	bf_emma	heard only after	epsalum	absalom
 abuja	am_michael	heard only BEFORE	abuja	a bucha
@@ -43,6 +45,8 @@ amalthea	am_michael	heard both	amalthea	amalthea
 amalthea	bf_emma	heard only after	amalthia	amalthea
 amygdalae	am_michael	further after	amigdali	emigle
 amygdalae	bf_emma	closer after	amygdali	amygdalie
+ananias	am_michael	heard both	ananias	ananias
+ananias	bf_emma	heard both	ananias	ananias
 anatomist	am_michael	heard both	anatomist	anatomist
 anatomist	bf_emma	heard both	anatomist	anatomist
 andorra	am_michael	heard both	andorra	andorra
@@ -63,6 +67,8 @@ aquariids	am_michael	no change	aquariads	aquariads
 aquariids	bf_emma	no change	aquariads	aquariads
 arcturus	am_michael	heard only BEFORE	arcturus	arctaurus
 arcturus	bf_emma	heard both	arcturus	arcturus
+arimathea	am_michael	heard both	arimathea	arimathea
+arimathea	bf_emma	heard only after	arimasya	arimathea
 artach	am_michael	further after	dubardach	around the
 artach	bf_emma	further after	dubartach	around the
 asaph	am_michael	further after	a saf	asif hall
@@ -81,6 +87,8 @@ baku	am_michael	heard both	baku	baku
 baku	bf_emma	heard both	baku	baku
 balaam	am_michael	further after	balams	bail ms
 balaam	bf_emma	closer after	balums	balaams
+barnabas	am_michael	heard only BEFORE	barnabas	barnab is
+barnabas	bf_emma	heard both	barnabas	barnabas
 barsabbas	am_michael	heard only after	barsabas	barsabbas
 barsabbas	bf_emma	heard only after	bar sabaz	bar sabbas
 bartolomeo	am_michael	heard both	bartolomeo	bartolomeo
@@ -117,6 +125,8 @@ bindery	am_michael	heard only after	binduri	bindery
 bindery	bf_emma	heard only after	binduri	bindery
 bissau	am_michael	heard only after	The word on the card is BISSAO.	The word on the card is "Bissau."
 bissau	bf_emma	heard both	The word on the card is Bissau.	The word on the card is Bissau.
+boaz	am_michael	closer after	bows	bowas
+boaz	bf_emma	further after	bows	bowers
 bombay	am_michael	heard both	bombay	bombay
 bombay	bf_emma	heard both	bombay	bombay
 borborygmi	am_michael	further after	borboring me	borberigme
@@ -253,6 +263,8 @@ dakar	am_michael	heard both	Its capital is Dakar.	Its capital is Dakar.
 dakar	bf_emma	closer after	Its capital is Daco.	Its capital is Dhaka.
 daphnis	am_michael	heard only after	daphnes	daphnis
 daphnis	bf_emma	heard only after	daphnes	daphnis
+darius	am_michael	heard both	darius	darius
+darius	bf_emma	heard both	darius	darius
 dazs	am_michael	no change	hegendaz	does
 dazs	bf_emma	further after	as	does
 debussy	am_michael	heard both	debussy	debussy
@@ -365,6 +377,8 @@ fusajiro	am_michael	heard both	Fusajiro Yamachi made the decks from Mulberry Bar
 fusajiro	bf_emma	heard both	Fusajiro Yamauchi made the decks from mulberry bark and clay. Printing them with a machine he designed himself.	Fusajiro Yamaruchi made the decks from mulberry bark and clay. Printing them with a machine he designed himself.
 gabon	am_michael	heard only BEFORE	gabon	gub on
 gabon	bf_emma	heard only after	gabbun	gabon
+gabriel	am_michael	heard both	gabriel	gabriel
+gabriel	bf_emma	heard both	gabriel	gabriel
 gagarin	am_michael	heard both	gagarin	gagarin
 gagarin	bf_emma	heard both	gagarin	gagarin
 galapagos	am_michael	heard only BEFORE	galapagos	gullapagos
@@ -479,6 +493,8 @@ jajangmyeon	am_michael	further after	The word on the card is "jajingmyo."	The wo
 jajangmyeon	bf_emma	further after	The word on the card is jajingmyeon.	The word on the card is "Jjogjongmyeon
 janus	am_michael	heard both	janus	janus
 janus	bf_emma	heard both	janus	janus
+japheth	am_michael	heard both	japheth	japheth
+japheth	bf_emma	heard both	japheth	japheth
 jerome	am_michael	no change	jeromes	jeromes
 jerome	bf_emma	closer after	geromes	jeromes
 jersey	am_michael	heard both	jersey	jersey
@@ -573,6 +589,8 @@ lyon	am_michael	heard both	lyon	lyon
 lyon	bf_emma	heard both	lyon	lyon
 macellum	am_michael	heard both	macellum	macellum
 macellum	bf_emma	heard only BEFORE	macellum	maselim
+magdalene	am_michael	heard only after	magdaeline	magdalene
+magdalene	bf_emma	heard both	magdalene	magdalene
 maiken	am_michael	closer after	In 2013, a team led by Makin Nettergaard at the University of Rochester published an answer in the journal Science.	In 2013, a team led by Mike and Nedergaard at the University of Rochester published an answer in the journal Science.
 maiken	bf_emma	further after	In 2013, a team led by Makan Nedigar at the University of Rochester published an answer in the journal Science.	In 2013, a team led by Micah Nedegard at the University of Rochester published an answer in the journal Science.
 makemake	am_michael	heard only BEFORE	make make	maki maki
@@ -607,6 +625,8 @@ meshach	am_michael	heard both	meshach	meshach
 meshach	bf_emma	heard both	meshach	meshach
 methuselah	am_michael	heard both	methuselah	methuselah
 methuselah	bf_emma	heard only after	methucellar	methuselah
+michal	am_michael	closer after	mickel	michael
+michal	bf_emma	closer after	mickel	michael
 millisievert	bf_emma	heard only after	The Curiosity rover measured about two-thirds of a millisivert every day.	The Curiosity rover measured about two-thirds of a millisievert every day.
 mimas	am_michael	heard only BEFORE	mimas	mimus
 mimas	bf_emma	closer after	memus	mimus
@@ -686,6 +706,10 @@ notre	am_michael	heard both	notre	notre
 notre	bf_emma	heard both	notre	notre
 noël	am_michael	heard only after	nile	noel
 noël	bf_emma	heard only BEFORE	noel	noelle
+obadiah	am_michael	heard both	obadiah	obadiah
+obadiah	bf_emma	heard only after	obeydiah	obadiah
+obed	am_michael	heard only BEFORE	obed	obet
+obed	bf_emma	heard both	obed	obed
 oberon	am_michael	heard both	oberon	oberon
 oberon	bf_emma	heard both	oberon	oberon
 oboe	am_michael	heard both	oboe	oboe
@@ -694,6 +718,8 @@ octopuses	am_michael	heard both	Octopuses rest as well.	Octopuses rest as well.
 octopuses	bf_emma	heard both	Octopuses rest as well.	Octopuses rest as well.
 oman	am_michael	heard both	o man	oman
 oman	bf_emma	heard both	oman	oman
+onesimus	am_michael	heard only after	once imus	onesimus
+onesimus	bf_emma	heard only after	wonsimus	onesimus
 oort	am_michael	heard only after	ouit	oort
 oort	bf_emma	heard only after	ooit	oort
 openers	am_michael	heard both	openers	openers
@@ -832,6 +858,8 @@ salk	am_michael	heard only BEFORE	salk	sulk
 salk	bf_emma	heard both	salk	salk
 saltpeter	am_michael	heard only after	salt patter	salt peter
 saltpeter	bf_emma	further after	salt pettor	salt pita
+sapphira	am_michael	further after	saphira	safira
+sapphira	bf_emma	further after	saphira	safira
 sargassum	am_michael	heard only after	sargasso	sargassum
 sargassum	bf_emma	heard only after	sargasso	sargassum
 scheiner	am_michael	heard only after	schaner	scheiner
@@ -852,6 +880,10 @@ sievert	am_michael	further after	siver	seiver
 sievert	bf_emma	heard only after	sivert	sievert
 siffre	am_michael	further after	siffer	sifra
 siffre	bf_emma	closer after	siffer	sifre
+silas	am_michael	heard only after	sealas	silas
+silas	bf_emma	no change	sealers	silence
+simeon	am_michael	further after	simon	simian
+simeon	bf_emma	further after	simon	simian
 sinoatrial	am_michael	further after	synotrial	sign away trio
 sinoatrial	bf_emma	closer after	synotrial	sinuatrial
 siphonophores	am_michael	heard both	siphonophores	siphonophores
@@ -862,6 +894,8 @@ skumanich	am_michael	closer after	In 1972, the astronomer Andrew Schumann-ish no
 skumanich	bf_emma	heard only after	In 1972, the astronomer Andrew Schumannish noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.	In 1972, the astronomer Andrew Skumanich noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.
 skynyrd	am_michael	further after	skynard	skinner
 skynyrd	bf_emma	heard only BEFORE	skynyrd	skinard
+sodom	am_michael	heard both	sodom	sodom
+sodom	bf_emma	heard both	sodom	sodom
 sofar	am_michael	heard only after	safar	sofar
 sofar	bf_emma	heard both	sofar	sofar
 songhai	am_michael	heard only BEFORE	songhai	songai
