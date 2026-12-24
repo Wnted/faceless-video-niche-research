@@ -456,7 +456,8 @@ def lint_checks(rows, log, err):
         elif r["quote"] != cur[i]["quote"]: err(f"{w}: the script changed after this check, check it again")
         elif cur[i]["kind"] != "narrative": good.add(i)
     if len(good) < MIN_CHECKS: err(f"second check: {len(good)} claims, need {MIN_CHECKS}")
-    return f"{len(good)} claims checked by a second person ({sum(last[i]['result'] == 'fixed' for i in good)} fixed, {sum(last[i]['result'] == 'removed' for i in good)} removed)"
+    by = "; ".join(sorted({last[i]["checker"] for i in good}))  # who checked, in the words of the log: it may be the writer
+    return f"{len(good)} claims checked ({sum(last[i]['result'] == 'fixed' for i in good)} fixed, {sum(last[i]['result'] == 'removed' for i in good)} removed) by: {by}"
 
 
 def main(argv=None, root=ROOT):
