@@ -108,7 +108,7 @@ def effects(im, pl, k):
     t = k / FPS + 1e-6; i = max(j for j, p in enumerate(pl["shots"]) if p["a"] <= t); p = pl["shots"][i]; n = k - math.ceil(p["a"] * FPS - 1e-6); left = math.ceil(p["b"] * FPS - 1e-6) - 1 - k; nxt = pl["shots"][i + 1]["fx"] if i + 1 < len(pl["shots"]) else []
     m = (34, 18, 9, 4)[n] if "whip" in p["fx"] and n < 4 else (20, 8)[left] if "whip" in nxt and left < 2 else 0
     z = (t - p["a"]) / (p["b"] - p["a"]); g = 1 + .7 * (1 - z) ** 3 if "pull" in p["fx"] else 1 + .10 * z + .16 * math.exp(-7 * (z - .7)) * (z >= .7) if "push" in p["fx"] else 1
-    if g > 1.002: w, h = 1080 / g, 1920 / g; im = im.resize((1080, 1920), Image.BICUBIC, box=(540 - w / 2, 850 - 850 / g, 540 + w / 2, 850 - 850 / g + h))
+    if g > 1.002: x0, y0 = (1000 if "push" in p["fx"] else 540) * (1 - 1 / g), 850 * (1 - 1 / g); im = im.resize((1080, 1920), Image.BICUBIC, box=(x0, y0, x0 + 1080 / g, y0 + 1920 / g))   # push: around a point on the right, so nothing leaves the picture there
     if m: im = im.resize((1080 // m, 1920), Image.BOX).resize((1080, 1920), Image.BICUBIC)
     if "lines" in p["fx"]: r = rays(k // 2 % 4); im.paste(r, (0, 0), r)
     if "flash" in p["fx"] and n < 3: im = Image.blend(im, Image.new("RGB", im.size, (255, 255, 255)), (.75, .4, .15)[n])

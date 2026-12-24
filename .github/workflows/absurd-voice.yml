@@ -1,5 +1,5 @@
 name: absurd-voice
-# Speaks a fast absurd story with a cast of scripts/absurd/voice/casts.json (src/absurd_voice.py), four machines. Uploads nothing: the takes go to the branch
+# Speaks a fast absurd story with a cast of scripts/absurd/voice/casts.json (src/absurd_voice.py), eight machines. Uploads nothing: the takes go to the branch
 # in "to" (overwritten each time, never merged), from where the chosen ones are copied with: python src/absurd_voice.py keep
 on:
   workflow_dispatch:
