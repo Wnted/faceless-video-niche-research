@@ -24,8 +24,8 @@ LIMIT = 840         # 14 min: past it the easy questions lose their why, then qu
 MIN_Q = 45
 # How a theme is written: adj in titles and speech ("Animal Quiz", "50 animal questions"), thumb = the words on the thumbnail,
 # about = "questions about ...", low = adj inside a sentence when it is not simply lower case. ORDER is the publishing order (the theme with a full set left that comes first).
-# Order = publishing order, by measured demand: docs/longform-demand-2026-12-24.md. The Bible comes back three times with new questions, never
-# twice in a row: two other themes stand between two Bible episodes at least.
+# Order = publishing order, by measured demand: docs/longform-demand-2026-12-24.md. The Bible comes back three times with new questions,
+# never twice in a row: after one other theme, then two, then three (28 and 42 days or more apart in the simulation of 24 December).
 # Only for an episode that is not "easy to hard": curve = its own rows for CURVE, level = that in the description, span = the end of the title.
 WEB = dict(tag="biblequiz", checked="the World English Bible and the King James Version")  # sources() would name the server that holds the text
 INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),

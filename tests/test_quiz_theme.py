@@ -10,6 +10,7 @@ QT = pytest.importorskip("quiz_theme")
 L = pytest.importorskip("longform_quiz")
 BANK = json.loads((QT.ROOT / "data" / "original_trivia.json").read_text(encoding="utf-8"))
 THEMES = list(dict.fromkeys(q["theme"] for q in BANK))
+BIBLE = [t for t in QT.ORDER if t.startswith("The Bible")]
 RANK = {"easy": 0, "medium": 1, "hard": 2}
 voice = lambda t, v: np.full(int(QT.SR * (0.35 + len(t.split()) / 2.9)), 0.4, np.float32)  # about Kokoro at speed 1.1
 
@@ -38,7 +39,8 @@ def test_every_theme_makes_a_full_episode(theme):
         qs = [q for r in rounds for q in r["qs"]]
         assert len(qs) == 50 == len({q["id"] for q in qs}) and {q["theme"] for q in qs} == {theme}
         assert all([RANK[q["difficulty"]] for q in r["qs"]] == sorted(RANK[q["difficulty"]] for q in r["qs"]) for r in rounds)
-        assert not any(q["difficulty"] == "easy" for q in rounds[-1]["qs"])
+        assert [tuple(sum(q["difficulty"] == d for q in r["qs"]) for d in QT.CDS) for r in rounds] == QT.curve(5, 10, theme)
+        if "curve" not in QT.info(theme): assert not any(q["difficulty"] == "easy" for q in rounds[-1]["qs"])
         assert segs[0][:3] == (0.0, segs[0][1], "q") and segs[0][3] == 1  # question 1 from the first moment
         assert min(at for at, a in clips) < 0.2
         assert chapters[0] == (0.0, "Round 1: Warm-Up") and len(chapters) == 6
@@ -87,7 +89,7 @@ def test_why_line_is_in_the_timing_and_short_when_spoken():
 def test_short_why_lines_belong_to_the_checked_ones():
     short = json.loads((Q.DATA / "quiz_why_short.json").read_text(encoding="utf-8")); by = {q["id"]: q for q in BANK}
     assert set(short) <= set(by) and {q["id"] for q in BANK if q["difficulty"] == 3} <= set(short)
-    assert collections.Counter(by[k]["theme"] for k in short) == {t: 20 for t in THEMES}
+    assert collections.Counter(by[k]["theme"] for k in short) == {t: max(20, sum(q["difficulty"] == 3 and q["theme"] == t for q in BANK)) for t in THEMES}
     loaded = {q["id"]: q for q in Q.load_original()}
     for k, v in short.items():
         assert loaded[k]["why_short"] == v["short"], f"{k}: the why line changed, rewrite its short line"
@@ -173,7 +175,7 @@ def test_titles_name_the_theme_and_claim_nothing(monkeypatch):
         monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {"lt_title": rng.choice(o["lt_title"])})
         for seed in range(200):
             theme = QT.info(THEMES[seed % len(THEMES)])
-            _, t = titles.pick(tpl, random.Random(seed), "quiz_long", n=50, g=48 if tpl is titles.QUIZ else 40, p=60, theme=theme["adj"], about=theme["about"])
+            _, t = titles.pick(tpl, random.Random(seed), "quiz_long", n=50, g=48 if tpl is titles.QUIZ else 40, p=60, theme=theme["adj"], about=theme["about"], **({"span": theme["span"]} if "span" in theme else {}))
             assert "general knowledge" not in t.lower() and "#" not in t and "{" not in t and len(t) <= 70 and not claims_lint.claims(t)
             if tpl is titles.QUIZ: assert theme["adj"].lower() in t.lower() or theme["about"].lower() in t.lower()
     assert not claims_lint.lint_items(claims_lint.code_items(QT.__file__))
@@ -185,7 +187,7 @@ def test_theme_names_read_well_in_titles_and_in_the_hook():
             _, t = titles.pick(titles.QUIZ, random.Random(seed), "quiz_long", n=50, g=48, p=60, theme=i["adj"], about=i["about"].title().replace("The ", "the "))
             assert len(t) <= 70 and " And " not in t and " Tv" not in t, t
         assert "tv" not in i.get("low", i["adj"].lower()).split(), name
-    assert QT.INFO["The Bible"]["low"] == "Bible" and len({i["slug"] for i in QT.INFO.values()}) == len(QT.INFO) == 12
+    assert QT.INFO["The Bible"]["low"] == "Bible" and len({i["slug"] for i in QT.INFO.values()}) == len(QT.INFO) == 15
 
 
 def test_themes_are_used_up_one_by_one_then_the_old_quiz_takes_over():
@@ -193,6 +195,33 @@ def test_themes_are_used_up_one_by_one_then_the_old_quiz_takes_over():
     while ready := QT.next_themes():
         seen.append(ready[0]); Q.mark_used([q for r in QT.pick_rounds(ready[0], random.Random(1)) for q in r["qs"]])
     assert seen == [t for t in QT.ORDER if t in THEMES]
+
+
+def test_the_bible_comes_back_with_new_questions_and_true_names():
+    assert BIBLE == ["The Bible", "The Bible: Easy Mix", "The Bible: Characters", "The Bible: Hard"] and set(BIBLE) <= set(THEMES)
+    at = [QT.ORDER.index(t) for t in BIBLE]; assert QT.ORDER[:2] == ["The Bible", "Animals"]  # 26 Dec 2026 and what it announces
+    assert at == sorted(at) and all(b - a >= 2 for a, b in zip(at, at[1:]))  # never twice in a row
+    qs = [q for q in BANK if q["theme"] in BIBLE]; assert len({re.sub(r"\W+", " ", q["q"].lower()) for q in qs}) == len(qs) == 200
+    share = {t: collections.Counter(q["difficulty"] for q in qs if q["theme"] == t) for t in BIBLE}
+    assert share["The Bible: Easy Mix"] == {1: 34, 2: 16} and share["The Bible: Hard"] == {2: 25, 3: 25}
+    texts = {t: [tpl.format(theme=QT.info(t)["adj"], n=50, g=48, p=60, about=QT.info(t)["about"].title().replace("The ", "the "),
+                            span=QT.info(t).get("span", titles.EASY_HARD)) for tpl in titles.QUIZ.values()] for t in BIBLE}
+    assert texts["The Bible: Easy Mix"][0] == "Easy Bible Quiz: 50 Questions and Answers"
+    assert texts["The Bible: Characters"][0] == "Bible Character Quiz: 50 Questions and Answers, Easy to Hard"
+    assert texts["The Bible: Hard"][0] == "Hard Bible Quiz: 50 Questions and Answers"
+    assert len({x for v in texts.values() for x in v}) == 12
+    for t in BIBLE[1:]:
+        rounds, (_, _, chapters, _) = _episode(t); d = QT.description(rounds, t, chapters, lambda s: f"{int(s) // 60}:{int(s) % 60:02d}")
+        assert "World English Bible and the King James Version" in d and "github" not in d.lower() and "#biblequiz" in d and not claims_lint.claims(d)
+        assert ("from easy to hard" in d) == (t == "The Bible: Characters")
+
+
+@pytest.mark.parametrize("theme,title", [("The Bible: Easy Mix", "Easy Bible Quiz: 50 Questions and Answers"), ("The Bible: Hard", "Hard Bible Quiz: 50 Questions and Answers")])
+def test_main_names_an_episode_with_its_own_curve_truly(monkeypatch, tmp_path, theme, title):
+    monkeypatch.setattr(QT, "build", lambda rounds, *a, **k: (700, [(0, "Round 1: Warm-Up")]))
+    monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
+    meta, = _main(monkeypatch, tmp_path, "--theme", theme)
+    assert meta["title"] == title and "easy to hard" not in json.dumps(meta).lower() and meta["arms"]["quiz_theme"] == QT.info(theme)["slug"]
 
 
 def test_a_missing_or_broken_bank_is_no_crash(monkeypatch, tmp_path):

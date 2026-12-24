@@ -149,7 +149,7 @@
   ],
   "answer": "Thrown from a window",
   "difficulty": 2,
-  "why": "She had painted her eyes and done her hair before the man who ordered it arrived.",
+  "why": "She had put on makeup and done her hair before the man who ordered it arrived.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
   "checked": "2026-12-24",
   "hard_to_guess": false
@@ -558,7 +558,7 @@
  {
   "id": "biblehard-33",
   "theme": "The Bible: Hard",
-  "q": "Which animals attacked the youths who mocked Elisha?",
+  "q": "Which animals attacked a group that made fun of Elisha?",
   "options": [
    "Bears",
    "Lions",
@@ -765,7 +765,7 @@
   ],
   "answer": "Uzzah",
   "difficulty": 3,
-  "why": "The oxen had stumbled while they were pulling it on a new cart.",
+  "why": "Two brothers were driving it along on a new cart pulled by oxen.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2samuel.json",
   "checked": "2026-12-24",
   "hard_to_guess": true,
@@ -837,7 +837,7 @@
   ],
   "answer": "700",
   "difficulty": 3,
-  "why": "He had three hundred concubines too, and in his old age they turned his heart.",
+  "why": "He also had three hundred concubines, and in his old age his wives turned his heart.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
   "checked": "2026-12-24",
   "hard_to_guess": true,
