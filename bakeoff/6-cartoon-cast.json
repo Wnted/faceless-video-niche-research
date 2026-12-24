@@ -1,0 +1,230 @@
+{
+ "name": "6-cartoon-cast",
+ "engine": "chatterbox",
+ "cast": {
+  "N": {
+   "prompt": {
+    "blend": {
+     "am_puck": 1
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 1.15,
+    "semis": 2,
+    "expand": 1.6
+   }
+  },
+  "G": {
+   "prompt": {
+    "blend": {
+     "bf_emma": 0.5,
+     "bf_isabella": 0.5
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 1.05,
+    "semis": 4,
+    "expand": 1.6
+   }
+  },
+  "C": {
+   "prompt": {
+    "blend": {
+     "am_liam": 1
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 1.2,
+    "semis": 3,
+    "expand": 1.4
+   }
+  },
+  "P": {
+   "prompt": {
+    "blend": {
+     "am_santa": 0.6,
+     "bm_george": 0.4
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 1,
+    "semis": -2,
+    "expand": 1.4
+   }
+  },
+  "W": {
+   "prompt": {
+    "blend": {
+     "af_heart": 1
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 0.8,
+    "semis": -7,
+    "expand": 1.4
+   }
+  },
+  "K": {
+   "prompt": {
+    "blend": {
+     "am_echo": 1
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 1.1,
+    "semis": 5,
+    "expand": 1.3
+   }
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "My grandmother found the receipt for gravity!",
+   "say": "My grandmother found the receipt... for GRAVITY?!",
+   "how": "Gasping with disbelief, he cannot believe it, the pitch jumps up very high on the last word.",
+   "pic": [
+    0,
+    0,
+    1
+   ],
+   "exaggeration": 1.0,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "N",
+   "text": "So she returned it.",
+   "say": "So she returned it.",
+   "how": "Suddenly flat and dry, a tiny pause, then heavy stress on the word returned.",
+   "pic": [
+    1,
+    0,
+    0.42
+   ],
+   "exaggeration": 1.0,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "G",
+   "text": "I want my money back!",
+   "say": "I want my money BACK!",
+   "how": "Furious, banging on the counter, demanding.",
+   "pic": [
+    1,
+    0.42,
+    0.7
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "C",
+   "text": "For what?",
+   "say": "For... WHAT?!",
+   "how": "Utterly confused, voice cracks upward into panic.",
+   "pic": [
+    1,
+    0.7,
+    1
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "N",
+   "text": "She got four fifty.",
+   "say": "She got four fifty.",
+   "how": "Fast and gossipy, amused.",
+   "pic": [
+    2,
+    0,
+    0.55
+   ],
+   "exaggeration": 1.0,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "G",
+   "text": "Hey! Come back here!",
+   "say": "Hey! Come BACK here!",
+   "how": "Yelling after something that is flying away, outraged.",
+   "pic": [
+    2,
+    0.55,
+    1
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "N",
+   "text": "Walking the dog got harder.",
+   "say": "Walking the dog... got HARDER!",
+   "how": "Out of breath, straining as if a rope pulls him up into the air, voice cracking.",
+   "pic": [
+    3,
+    0,
+    1
+   ],
+   "exaggeration": 1.0,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "N",
+   "text": "At lunch, the soup left.",
+   "say": "At lunch... the soup... left.",
+   "how": "Whispering a scary secret very close to the microphone, slow.",
+   "pic": [
+    4,
+    0,
+    1
+   ],
+   "exaggeration": 0.4,
+   "cfg": 0.3,
+   "gain": -4
+  },
+  {
+   "who": "P",
+   "text": "Come here, soup!",
+   "say": "Come here, soup!",
+   "how": "Hungry, cheerful and determined, chasing his lunch, shouting.",
+   "pic": [
+    5,
+    0,
+    1
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "W",
+   "text": "I weigh nothing!",
+   "say": "I weigh NOTHING!",
+   "how": "Overjoyed, singing the last word very long and loud.",
+   "pic": [
+    8,
+    0.3,
+    0.9
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  },
+  {
+   "who": "K",
+   "text": "Hi! I bought gravity!",
+   "say": "Hiii! I bought GRAVITY!",
+   "how": "Extremely proud and clueless, cheerful.",
+   "pic": [
+    14,
+    0.15,
+    1
+   ],
+   "exaggeration": 1.3,
+   "cfg": 0.3,
+   "gain": 0
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "name": "4-losing-it",
+ "engine": "qwen-custom",
+ "cast": {
+  "N": {
+   "speaker": "Ryan"
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "My grandmother found the receipt for gravity!",
+   "say": "My grandmother found the receipt... for GRAVITY?!",
+   "how": "Gasping with disbelief, he cannot believe it, the pitch jumps up very high on the last word.",
+   "pic": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "So she returned it.",
+   "say": "So she... RETURNED it.",
+   "how": "Deadly serious news presenter, pause, heavy stress on returned.",
+   "pic": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "The shop gave her four fifty.",
+   "say": "The shop gave her four fifty.",
+   "how": "Calm and serious, slightly annoyed.",
+   "pic": [
+    2,
+    0,
+    0.55
+   ]
+  },
+  {
+   "who": "N",
+   "text": "It flew away!",
+   "say": "It flew AWAY!!",
+   "how": "Shouting in outrage, very high and loud.",
+   "pic": [
+    2,
+    0.55,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Walking the dog got harder.",
+   "say": "Walking the dog... got HARDER!",
+   "how": "Trying to stay calm, but the voice breaks into panic at the end.",
+   "pic": [
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "At lunch, the soup left.",
+   "say": "At lunch... the soup... left.",
+   "how": "Whispering a scary secret very close to the microphone, slow.",
+   "pic": [
+    4,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Grandpa went after it!",
+   "say": "Grandpa went AFTER it!!",
+   "how": "Speaking faster and faster, louder and louder, ending in a shriek of excitement.",
+   "pic": [
+    5,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Our football match has no result.",
+   "say": "Our football match has NO RESULT!!",
+   "how": "Screaming like a sports commentator who has lost his mind.",
+   "pic": [
+    6,
+    0,
+    1
+   ]
+  }
+ ]
+}
