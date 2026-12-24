@@ -30,7 +30,8 @@ ACCENT = (255, 212, 0)
 GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_planet", "rocket", "telescope", "satellite"),
          "body": ("brain", "anatomical_heart", "bone", "tooth"), "geography": ("mount_fuji", "world_map", "desert_island", "moai"),
          "history": ("moai", "crown", "crossed_swords", "amphora"), "inventions": ("light_bulb", "bicycle", "telephone", "camera"),
-         "bible": ("scroll", "ewe", "amphora", "dove"), "food": ("hamburger", "strawberry", "pizza", "doughnut"),
+         "bible": ("scroll", "ewe", "amphora", "dove"), "bibleeasy": ("sailboat", "bread", "ewe", "lion"),
+         "biblepeople": ("crown", "crossed_swords", "key", "scroll"), "biblehard": ("fire", "candle", "water_wave", "trumpet"), "food": ("hamburger", "strawberry", "pizza", "doughnut"),
          "music": ("guitar", "violin", "drum", "trumpet"), "screen": ("clapper_board", "television", "movie_camera", "popcorn"),
          "sports": ("soccer_ball", "boxing_glove", "basketball", "trophy"), "everyday": ("umbrella", "alarm_clock", "scissors", "key"),
          "christmas": ("christmas_tree", "snowman", "wrapped_gift", "deer"), "mixed": ("lion", "ringed_planet", "pizza", "crown"),
@@ -39,6 +40,7 @@ GRIDS = {"animals": ("lion", "octopus", "elephant", "owl"), "space": ("ringed_pl
 # have (no name, no score, no record). The mixed episode comes back again and again: five lines in turn over its three picture sets.
 GRID_LINES = {"animals": "WHO IS HIDING?", "space": "READY FOR LAUNCH?", "body": "KNOW YOUR INSIDES?", "geography": "WHERE ON EARTH?",
               "history": "DID THAT HAPPEN?", "inventions": "MADE FOR WHAT?", "christmas": "BEAT THE FAMILY", "bible": "KNOW THE STORIES?",
+              "bibleeasy": "REMEMBER THESE?", "biblepeople": "WHO WAS IT?", "biblehard": "TOO TOUGH?",
               "food": "ROOM FOR MORE?", "music": "HIT OR MISS?", "screen": "SEEN IT ALL?", "sports": "GOT GAME?", "everyday": "USED IT TODAY?"}
 MIXED_LINES = ("KNOW THEM ALL?", "GUESS OR KNOW?", "YOUR WEAK SPOT?", "TRUST YOUR GUT?", "STUCK ALREADY?")
 MIXED_LINES_ES = ("¿CUÁL TE FALLA?", "¿SABES O ADIVINAS?", "¿TU PUNTO DÉBIL?", "¿TE ATREVES?", "¿LAS SABES TODAS?")

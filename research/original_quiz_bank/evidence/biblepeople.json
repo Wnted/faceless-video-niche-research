@@ -1,0 +1,502 @@
+{
+ "biblepeople-01": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "“We have dreamed a dream, ... Joseph said to them, ... The chief cup bearer told his dream to Joseph, ... When the chief baker saw that the interpretation was good, he said to Joseph, “I also was in my dream,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "He restored the chief cup bearer to his position again, and he gave the cup into Pharaoh’s hand; ... but he hanged the chief baker, as Joseph had interpreted to them. ... Yet the chief cup bearer didn’t remember Joseph, but forgot him."
+  }
+ },
+ "biblepeople-02": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+   "quote": "Now after the death of Moses the servant of Yahweh, Yahweh spoke to Joshua the son of Nun, Moses’ servant, saying, ... “Moses my servant is dead. Now therefore arise, go across this Jordan, you and all these people, to the land which I am giving to them, even to the children of Israel."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+   "quote": "The manna ceased on the next day, after they had eaten of the produce of the land. The children of Israel didn’t have manna any more, but they ate of the fruit of the land of Canaan that year."
+  }
+ },
+ "biblepeople-03": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Rebekah took the good clothes of Esau, ... and put them on Jacob, ... and has taken away your blessing.” ... “Isn’t he rightly named Jacob? ... now he has taken away my blessing.” ... “Haven’t you reserved a blessing for me?”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Jacob went near to Isaac his father. He felt him, and said, “The voice is Jacob’s voice, but the hands are the hands of Esau.” ... He didn’t recognize him, because his hands were hairy, like his brother, Esau’s hands. So he blessed him."
+  }
+ },
+ "biblepeople-04": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Jacob became the father of Joseph, the husband of Mary, from whom was born Jesus, who is called Christ."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "But when he thought about these things, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, don’t be afraid to take to yourself Mary, your wife, for that which is conceived in her is of the Holy Spirit."
+  }
+ },
+ "biblepeople-05": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "the angel Gabriel was sent from God to a city of Galilee named Nazareth, ... The virgin’s name was Mary. ... The angel said to her, ... you will conceive in your womb and give birth to a son,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "and you shall call his name John. ... For I am an old man, and my wife is well advanced in years.”"
+  }
+ },
+ "biblepeople-06": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "She had a sister called Mary, who also sat at Jesus’ feet, and heard his word. ... But Martha was distracted with much serving, and she came up to him, and said, “Lord, don’t you care that my sister left me to serve alone? Ask her therefore to help me.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "But Martha was distracted with much serving, ... don’t you care that my sister left me to serve alone? ... Jesus answered her, “Martha, Martha, ... Mary has chosen the good part,"
+  }
+ },
+ "biblepeople-07": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Jesus said to her, ... supposing him to be the gardener, ... Mary Magdalene came and told the disciples that she had seen the Lord,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Jesus said to her, “Mary.” ... She turned and said to him, “Rabboni!” which is to say, “Teacher!”"
+  }
+ },
+ "biblepeople-08": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Solomon sat on David his father’s throne; and his kingdom was firmly established."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Then Nathan spoke to Bathsheba the mother of Solomon, ... and your son Solomon’s life. ... Go in to king David, ... “Assuredly Solomon your son shall reign after me,"
+  }
+ },
+ "biblepeople-09": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/job.json",
+   "quote": "and struck Job with painful sores from the sole of his foot to his head."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/job.json",
+   "quote": "His possessions also were seven thousand sheep, three thousand camels, ... So Yahweh blessed the latter end of Job more than his beginning. He had fourteen thousand sheep, six thousand camels, one thousand yoke of oxen, and a thousand female donkeys."
+  }
+ },
+ "biblepeople-10": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "Walking by the sea of Galilee, he saw two brothers: Simon, who is called Peter, and Andrew, his brother, casting a net into the sea; for they were fishermen."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "One of the two who heard John and followed him was Andrew, Simon Peter’s brother. ... He first found his own brother, ... He brought him to Jesus. Jesus looked at him,"
+  }
+ },
+ "biblepeople-11": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Simon Peter therefore, having a sword, drew it, struck the high priest’s servant, and cut off his right ear. The servant’s name was Malchus."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "A certain one of them struck the servant of the high priest, and cut off his right ear. ... But Jesus answered, “Let me at least do this”—and he touched his ear, and healed him."
+  }
+ },
+ "biblepeople-12": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Your name will no more be called Abram, but your name will be Abraham; for I have made you the father of a multitude of nations."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "When Abram was ninety-nine years old, Yahweh appeared to Abram and said to him, “I am God Almighty. Walk before me and be blameless."
+  }
+ },
+ "biblepeople-13": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Then Elijah said to the people, ... am left as a prophet of Yahweh; but Baal’s prophets are four hundred fifty men. ... and put no fire under; ... and put no fire under it. ... The God who answers by fire,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "“Fill four jars with water, ... The water ran around the altar; and he also filled the trench with water. ... and licked up the water that was in the trench."
+  }
+ },
+ "biblepeople-14": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "They took Lot, Abram’s brother’s son, who lived in Sodom, and his goods, and departed."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "then the angels hurried Lot, ... and the men grabbed his hand, his wife’s hand, ... and they took him out,"
+  }
+ },
+ "biblepeople-15": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/romans.json",
+   "quote": "Paul, a servant of Jesus Christ, called to be an apostle, set apart for the Good News of God, ... to all who are in Rome, beloved of God, called to be saints: Grace to you and peace from God our Father and the Lord Jesus Christ."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/romans.json",
+   "quote": "I, Tertius, who write the letter, greet you in the Lord."
+  }
+ },
+ "biblepeople-16": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "Isaac entreated Yahweh for his wife, because she was barren. Yahweh was entreated by him, and Rebekah his wife conceived. ... After that, his brother came out, and his hand had hold on Esau’s heel. He was named Jacob. Isaac was sixty years old when she bore them."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "After that, his brother came out, and his hand had hold on Esau’s heel. He was named Jacob. Isaac was sixty years old when she bore them."
+  }
+ },
+ "biblepeople-17": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "So when Pilate saw that nothing was being gained, but rather that a disturbance was starting, he took water, and washed his hands before the multitude, saying, “I am innocent of the blood of this righteous person. You see to it.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "While he was sitting on the judgment seat, his wife sent to him, saying, “Have nothing to do with that righteous man, for I have suffered many things today in a dream because of him.”"
+  }
+ },
+ "biblepeople-18": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "an evil spirit from God came mightily on Saul, ... David played with his hand, ... Saul had his spear in his hand; ... and Saul threw the spear, ... “I will pin David to the wall!” David escaped from his presence twice."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "The women sang to one another as they played, ... “Saul has slain his thousands, ... and David his ten thousands.” ... Saul was very angry, ... “They have creditd David with ten thousands, ... What can he have more but the kingdom?” ... Saul watched David from that day and forward."
+  }
+ },
+ "biblepeople-19": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "Going on a little further from there, he saw James the son of Zebedee, and John, his brother, who were also in the boat mending the nets. ... Immediately he called them, and they left their father, Zebedee, in the boat with the hired servants, and went after him."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "James the son of Zebedee; and John, the brother of James, (whom he called Boanerges, which means, Sons of Thunder);"
+  }
+ },
+ "biblepeople-20": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "The king was exceedingly sorry, but for the sake of his oaths, and of his dinner guests, he didn’t wish to refuse her. ... Immediately the king sent out a soldier of his guard, and commanded to bring John’s head, and he went and beheaded him in the prison,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "that Herod on his birthday made a supper for his nobles, ... When the daughter of Herodias herself came in and danced, she pleased Herod and those sitting with him."
+  }
+ },
+ "biblepeople-21": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "When evening had come, a rich man from Arimathaea, named Joseph, who himself was also Jesus’ disciple came. ... This man went to Pilate, and asked for Jesus’ body. Then Pilate commanded the body to be given up."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+   "quote": "When evening had come, a rich man from Arimathaea, named Joseph, who himself was also Jesus’ disciple came. ... Joseph took the body, and wrapped it in a clean linen cloth, ... and laid it in his own new tomb, which he had cut out in the rock, and he rolled a great stone against the door of the tomb, and departed."
+  }
+ },
+ "biblepeople-22": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "Now David was the son of that Ephrathite of Bethlehem Judah, whose name was Jesse; and he had eight sons. The man was an elderly old man in the days of Saul."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "Now David was the son of that Ephrathite of Bethlehem Judah, whose name was Jesse; and he had eight sons. ... Jesse said to David his son, ... and carry them quickly to the camp to your brothers; ... and bring these ten cheeses to the captain of their thousand,"
+  }
+ },
+ "biblepeople-23": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+   "quote": "Elisha saw it, and he cried, “My father, my father, the chariots of Israel and its horsemen!” ... He saw him no more. Then he took hold of his own clothes, and tore them in two pieces. ... He also took up Elijah’s mantle that fell from him, and went back, and stood by the bank of the Jordan."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "So he departed from there, and found Elisha the son of Shaphat, who was plowing with twelve yoke of oxen before him, and he with the twelfth. Elijah went over to him, and put his mantle on him."
+  }
+ },
+ "biblepeople-24": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. ... When the virgins were gathered together the second time, Mordecai was sitting in the king’s gate."
+  }
+ },
+ "biblepeople-25": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "When Haman saw that Mordecai didn’t bow down, nor pay him homage, Haman was full of wrath. ... But he scorned the thought of laying hands on Mordecai alone, for they had made known to him Mordecai’s people. Therefore Haman sought to destroy all the Jews who were throughout the whole kingdom of Ahasuerus, even Mordecai’s people."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "So they hanged Haman on the gallows that he had prepared for Mordecai. Then the king’s wrath was pacified."
+  }
+ },
+ "biblepeople-26": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "They threw him out of the city and stoned him. The witnesses placed their garments at the feet of a young man named Saul. ... They stoned Stephen as he called out, saying, “Lord Jesus, receive my spirit!”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "He kneeled down, and cried with a loud voice, “Lord, don’t hold this sin against them!” When he had said this, he fell asleep."
+  }
+ },
+ "biblepeople-27": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "But about midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them. ... Suddenly there was a great earthquake, so that the foundations of the prison were shaken; and immediately all the doors were opened, and everyone’s bonds were loosened."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Suddenly there was a great earthquake, so that the foundations of the prison were shaken; and immediately all the doors were opened, and everyone’s bonds were loosened. ... The jailer, being roused out of sleep and seeing the prison doors open, ... supposing that the prisoners had escaped."
+  }
+ },
+ "biblepeople-28": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+   "quote": "So Boaz took Ruth and she became his wife; and he went in to her, and Yahweh enabled her to conceive, and she bore a son. ... She went, and came and gleaned in the field after the reapers; and she happened to come to the portion of the field belonging to Boaz, who was of the family of Elimelech."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+   "quote": "The women, her neighbors, gave him a name, saying, “A son is born to Naomi”. They named him Obed. He is the father of Jesse, the father of David."
+  }
+ },
+ "biblepeople-29": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "Now the name of the man was Nabal; and the name of his wife Abigail. ... When Abigail saw David, ... and fell before David on her face,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "Then Abigail hurried and took two hundred loaves of bread, two containers of wine, five sheep ready dressed, five seahs of parched grain, one hundred clusters of raisins, and two hundred cakes of figs, and laid them on donkeys. ... She said to her young men, ... But she didn’t tell her husband,"
+  }
+ },
+ "biblepeople-30": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "The child Samuel ministered to Yahweh before Eli. Yahweh’s word was rare in those days. There were not many visions, then."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "Yahweh called Samuel. ... He ran to Eli and said, ... for you called me.” ... Yahweh called yet again, “Samuel!” ... Samuel arose and went to Eli and said, ... for you called me.” ... Yahweh called Samuel again the third time. ... for you called me.” ... Eli perceived that Yahweh had called the child."
+  }
+ },
+ "biblepeople-31": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+   "quote": "Caleb stilled the people before Moses, and said, “Let’s go up at once, and possess it; for we are well able to overcome it!”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+   "quote": "these forty-five years, ... I am eighty-five years old, ... As yet I am as strong today as I was in the day that Moses sent me."
+  }
+ },
+ "biblepeople-32": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/colossians.json",
+   "quote": "Luke the beloved physician and Demas greet you."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json",
+   "quote": "Only Luke is with me. Take Mark, and bring him with you, for he is useful to me for service."
+  }
+ },
+ "biblepeople-33": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "They came to Jericho. As he went out from Jericho, ... Bartimaeus, a blind beggar, ... Jesus asked him, ... The blind man said to him, ... Jesus said to him, ... and followed Jesus on the way."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+   "quote": "Jesus stood still, and said, “Call him.” ... They called the blind man, saying to him, “Cheer up! Get up. He is calling you!” ... He, casting away his cloak, sprang up, and came to Jesus."
+  }
+ },
+ "biblepeople-34": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "Therefore king Darius signed the writing and the decree. ... Then the king commanded, and they brought Daniel, and cast him into the den of lions. The king spoke and said to Daniel, “Your God whom you serve continually, he will deliver you.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+   "quote": "Then the king went to his palace, and passed the night fasting. No musical instruments were brought before him; and his sleep fled from him. ... Then the king arose very early in the morning, and went in haste to the den of lions."
+  }
+ },
+ "biblepeople-35": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "After these things Paul departed from Athens, and came to Corinth. ... He found a certain Jew named Aquila, a man of Pontus by race, who had recently come from Italy, with his wife Priscilla, because Claudius had commanded all the Jews to depart from Rome. He came to them,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "He found a certain Jew named Aquila, a man of Pontus by race, who had recently come from Italy, with his wife Priscilla, because Claudius had commanded all the Jews to depart from Rome. He came to them, ... and because he practiced the same trade, he lived with them and worked, for by trade they were tent makers."
+  }
+ },
+ "biblepeople-36": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "The sons of Noah who went out from the ship were Shem, Ham, and Japheth. Ham is the father of Canaan."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+   "quote": "This is the history of the generations of Shem: Shem was one hundred years old when he became the father of Arpachshad two years after the flood. ... Terah lived seventy years, and became the father of Abram, Nahor, and Haran."
+  }
+ },
+ "biblepeople-37": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Now there was a man of the Pharisees named Nicodemus, a ruler of the Jews. ... The same came to him by night, and said to him, “Rabbi, we know that you are a teacher come from God, for no one can do these signs that you do, unless God is with him.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+   "quote": "Nicodemus, who at first came to Jesus by night, also came bringing a mixture of myrrh and aloes, about a hundred Roman pounds."
+  }
+ },
+ "biblepeople-38": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ezra.json",
+   "quote": "Now in the first year of Cyrus king of Persia, ... Yahweh stirred up the spirit of Cyrus king of Persia, ... “Cyrus king of Persia says, ... and let him go up to Jerusalem,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ezra.json",
+   "quote": "Also Cyrus the king brought out the vessels of Yahweh’s house, which Nebuchadnezzar had brought out of Jerusalem, and had put in the house of his gods; ... All the vessels of gold and of silver were five thousand four hundred. Sheshbazzar brought all these up when the captives were brought up from Babylon to Jerusalem."
+  }
+ },
+ "biblepeople-39": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "Moses was content to dwell with the man. He gave Moses Zipporah, his daughter."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+   "quote": "and lived in the land of Midian, and he sat down by a well. ... Now the priest of Midian had seven daughters."
+  }
+ },
+ "biblepeople-40": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Ahab called Obadiah, who was over the household. (Now Obadiah feared Yahweh greatly; ... for when Jezebel cut off Yahweh’s prophets, Obadiah took one hundred prophets, and hid them by fifty in a cave, and fed them with bread and water.)"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+   "quote": "Ahab called Obadiah, who was over the household. (Now Obadiah feared Yahweh greatly; ... for when Jezebel cut off Yahweh’s prophets, Obadiah took one hundred prophets, and hid them by fifty in a cave, and fed them with bread and water.)"
+  }
+ },
+ "biblepeople-41": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/philemon.json",
+   "quote": "I beg you for my child, whom I have become the father of in my chains, Onesimus, ... who once was useless to you, but now is useful to you and to me. ... I am sending him back. Therefore receive him, that is, my own heart,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/philemon.json",
+   "quote": "no longer as a slave, but more than a slave, a beloved brother ... But if he has wronged you at all or owes you anything, put that to my account. ... I, Paul, write this with my own hand: I will repay it"
+  }
+ },
+ "biblepeople-42": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "But a certain man named Ananias, with Sapphira, ... and kept back part of the price, ... fell down and died. ... She fell down immediately at his feet and died."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "fell down and died. ... About three hours later, ... Peter answered her, ... But Peter asked her, ... She fell down immediately at his feet and died. The young men came in and found her dead,"
+  }
+ },
+ "biblepeople-43": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "When Peter knocked at the door of the gate, a servant girl named Rhoda came to answer."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "When she recognized Peter’s voice, she didn’t open the gate for joy, but ran in, and reported that Peter was standing in front of the gate."
+  }
+ },
+ "biblepeople-44": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json",
+   "quote": "having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois, and your mother Eunice, and, I am persuaded, in you also."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json",
+   "quote": "having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois, and your mother Eunice, and, I am persuaded, in you also."
+  }
+ },
+ "biblepeople-45": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "Jephthah vowed a vow to Yahweh, ... who did with her according to his vow which he had vowed."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+   "quote": "Jephthah came to Mizpah to his house; and behold, his daughter came out to meet him with tambourines and with dances. She was his only child. Besides her he had neither son nor daughter."
+  }
+ },
+ "biblepeople-46": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+   "quote": "They lifted up their voices and wept again; then Orpah kissed her mother-in-law, but Ruth stayed with her. ... She said, “Behold, your sister-in-law has gone back to her people and to her god. Follow your sister-in-law.”"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+   "quote": "They lifted up their voices and wept again; then Orpah kissed her mother-in-law, but Ruth stayed with her."
+  }
+ },
+ "biblepeople-47": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "Simon by name, who used to practice sorcery in the city and amazed the people of Samaria, ... Now when Simon saw that the Holy Spirit was given through the laying on of the apostles’ hands, he offered them money, ... “Give me also this power,"
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+   "quote": "But Peter said to him, “May your silver perish with you, because you thought you could obtain the gift of God with money!"
+  }
+ },
+ "biblepeople-48": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "David arose and went, he and his men, and killed two hundred men of the Philistines. Then David brought their foreskins, and they gave them in full number to the king, that he might be the king’s son-in-law. Then Saul gave him Michal his daughter as wife."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+   "quote": "So Michal let David down through the window. He went away, fled, and escaped. ... Michal took the teraphim, and laid it in the bed, and put a pillow of goats’ hair at its head, and covered it with clothes."
+  }
+ },
+ "biblepeople-49": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "that Vashti may never again come before King Ahasuerus; ... The king loved Esther more than all the women, ... so that he set the royal crown on her head, and made her queen instead of Vashti."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+   "quote": "to bring Vashti the queen before the king with the royal crown, to show the people and the princes her beauty; for she was beautiful. ... But the queen Vashti refused to come at the king’s commandment by the eunuchs. Therefore the king was very angry, and his anger burned in him."
+  }
+ },
+ "biblepeople-50": {
+  "answer": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "Behold, there was a man in Jerusalem whose name was Simeon. This man was righteous and devout, looking for the consolation of Israel, and the Holy Spirit was on him. ... It had been revealed to him by the Holy Spirit that he should not see death before he had seen the Lord’s Christ."
+  },
+  "why": {
+   "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+   "quote": "He came in the Spirit into the temple. When the parents brought in the child, Jesus, that they might do concerning him according to the custom of the law, ... then he received him into his arms, and blessed God, and said,"
+  }
+ }
+}

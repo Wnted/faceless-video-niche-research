@@ -4,7 +4,7 @@ import learn
 
 # One theme per episode, no episode number, nothing about what other people score. {p} = points (the last
 # round counts double), {g} = 80% of them; in QUIZ_MIX, without points, {g} = 80% of {n}.
-QUIZ = {"easyhard": "{theme} Quiz: {n} Questions and Answers, Easy to Hard",  # default; true: the rounds follow quiz_theme.CURVE
+QUIZ = {"easyhard": "{theme} Quiz: {n} Questions and Answers{span}",  # default. {span} = EASY_HARD: true, the rounds follow quiz_theme.CURVE
         "canyou": "{theme} Quiz: Can You Score {g} of {p} Points?",
         "howmuch": "How Much Do You Know About {about}? {n} Question Quiz"}
 # The old mixed episode (the bank has no unused theme left, or the long arm). It keeps the questions' source difficulty, so it
@@ -29,9 +29,12 @@ def avoid_free(text: str) -> bool:
     return not any(a in str(text).lower() for a in AVOID)
 
 
+EASY_HARD = ", Easy to Hard"  # themes with their own curve (an all-hard episode) pass another span
+
+
 def pick(templates: dict, rng, channel: str, **kw) -> tuple:
     """(arm key, title <= 100 chars). Fail soft: any error gives the default (first) template."""
-    keys = list(templates)
+    keys = list(templates); kw.setdefault("span", EASY_HARD)
     if "about" in kw: kw["about"] = kw["about"].replace(" And ", " and ").replace(" Tv", " TV")  # callers use str.title()
     try:
         key = learn.choose({"lt_title": keys}, rng, channel=channel)["lt_title"]

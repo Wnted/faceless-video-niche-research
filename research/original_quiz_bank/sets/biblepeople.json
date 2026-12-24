@@ -1,0 +1,869 @@
+[
+ {
+  "id": "biblepeople-01",
+  "theme": "The Bible: Characters",
+  "q": "Who explained the dreams of a cupbearer and a baker in prison?",
+  "options": [
+   "Elijah",
+   "Isaac",
+   "Joseph",
+   "Moses"
+  ],
+  "answer": "Joseph",
+  "difficulty": 1,
+  "why": "The cupbearer went back to his job and forgot all about him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-02",
+  "theme": "The Bible: Characters",
+  "q": "Who led Israel into the Promised Land after Moses died?",
+  "options": [
+   "Aaron",
+   "Gideon",
+   "Joshua",
+   "Samuel"
+  ],
+  "answer": "Joshua",
+  "difficulty": 1,
+  "why": "The manna stopped coming once the people had eaten food grown there.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-03",
+  "theme": "The Bible: Characters",
+  "q": "Whose blessing did Jacob steal by dressing up as him?",
+  "options": [
+   "Abel's",
+   "Esau's",
+   "Joseph's",
+   "Laban's"
+  ],
+  "answer": "Esau's",
+  "difficulty": 1,
+  "why": "Goat skins on his hands convinced their blind father that he was the hairy twin.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-04",
+  "theme": "The Bible: Characters",
+  "q": "Who was the husband of Mary, the mother of Jesus?",
+  "options": [
+   "Joseph",
+   "Peter",
+   "Simeon",
+   "Zebedee"
+  ],
+  "answer": "Joseph",
+  "difficulty": 1,
+  "why": "An angel told him in a dream not to be afraid to marry her.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-05",
+  "theme": "The Bible: Characters",
+  "q": "Which angel told Mary that she would have a son?",
+  "options": [
+   "Gabriel",
+   "Michael",
+   "Raphael",
+   "Uriel"
+  ],
+  "answer": "Gabriel",
+  "difficulty": 1,
+  "why": "Shortly before, he had told an old priest that his wife would have John.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-06",
+  "theme": "The Bible: Characters",
+  "q": "Who sat and listened to Jesus while Martha did the work?",
+  "options": [
+   "Hannah",
+   "Lydia",
+   "Mary",
+   "Rebekah"
+  ],
+  "answer": "Mary",
+  "difficulty": 1,
+  "why": "Martha complained, but Jesus said her sister had chosen the good part.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-07",
+  "theme": "The Bible: Characters",
+  "q": "Who mistook the risen Jesus for the gardener?",
+  "options": [
+   "Doubting Thomas",
+   "Martha",
+   "Mary Magdalene",
+   "Pontius Pilate"
+  ],
+  "answer": "Mary Magdalene",
+  "difficulty": 1,
+  "why": "She knew who he was the moment he said her name.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-08",
+  "theme": "The Bible: Characters",
+  "q": "Which son of David became king after him?",
+  "options": [
+   "Absalom",
+   "Amnon",
+   "Jonathan",
+   "Solomon"
+  ],
+  "answer": "Solomon",
+  "difficulty": 1,
+  "why": "His mother and the prophet Nathan reminded the old king of his promise.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-09",
+  "theme": "The Bible: Characters",
+  "q": "Who lost his children, his animals and his health in a test?",
+  "options": [
+   "Amos",
+   "Isaac",
+   "Job",
+   "Jonah"
+  ],
+  "answer": "Job",
+  "difficulty": 1,
+  "why": "In the end he owned fourteen thousand sheep, twice as many as before.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/job.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-10",
+  "theme": "The Bible: Characters",
+  "q": "Who was the brother of the disciple Andrew?",
+  "options": [
+   "Judas",
+   "Matthew",
+   "Paul",
+   "Peter"
+  ],
+  "answer": "Peter",
+  "difficulty": 1,
+  "why": "Andrew heard about Jesus first and then went to fetch his brother.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false,
+  "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json"
+ },
+ {
+  "id": "biblepeople-11",
+  "theme": "The Bible: Characters",
+  "q": "Who cut off a man's ear with a sword in John's Gospel?",
+  "options": [
+   "John",
+   "Judas",
+   "Peter",
+   "Pilate"
+  ],
+  "answer": "Peter",
+  "difficulty": 1,
+  "why": "In Luke, Jesus touches the ear of the wounded man and heals him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false,
+  "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json"
+ },
+ {
+  "id": "biblepeople-12",
+  "theme": "The Bible: Characters",
+  "q": "What was Abraham's name before God changed it?",
+  "options": [
+   "Aaron",
+   "Abram",
+   "Adam",
+   "Israel"
+  ],
+  "answer": "Abram",
+  "difficulty": 1,
+  "why": "He was ninety-nine years old when he was given the new one.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-13",
+  "theme": "The Bible: Characters",
+  "q": "Who challenged the prophets of Baal to a contest of fire?",
+  "options": [
+   "Elijah",
+   "Jonah",
+   "Moses",
+   "Samuel"
+  ],
+  "answer": "Elijah",
+  "difficulty": 1,
+  "why": "He had his own altar soaked with water before the flames came down.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-14",
+  "theme": "The Bible: Characters",
+  "q": "Which nephew of Abraham lived in Sodom?",
+  "options": [
+   "Boaz",
+   "Esau",
+   "Laban",
+   "Lot"
+  ],
+  "answer": "Lot",
+  "difficulty": 1,
+  "why": "He waited too long to leave, so angels took his family by the hand.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-15",
+  "theme": "The Bible: Characters",
+  "q": "Who wrote the letters to the Romans and the Corinthians?",
+  "options": [
+   "Matthew",
+   "Paul",
+   "Peter",
+   "Stephen"
+  ],
+  "answer": "Paul",
+  "difficulty": 1,
+  "why": "A helper named Tertius wrote down the one to the Romans for him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/romans.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-16",
+  "theme": "The Bible: Characters",
+  "q": "Who was the father of the twins Jacob and Esau?",
+  "options": [
+   "Abraham",
+   "Isaac",
+   "Laban",
+   "Lot"
+  ],
+  "answer": "Isaac",
+  "difficulty": 1,
+  "why": "He was sixty years old when they were born.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-17",
+  "theme": "The Bible: Characters",
+  "q": "Who washed his hands in front of the crowd at Jesus's trial?",
+  "options": [
+   "Caesar",
+   "Herod",
+   "Judas",
+   "Pilate"
+  ],
+  "answer": "Pilate",
+  "difficulty": 1,
+  "why": "His wife had just sent word of a dream that troubled her.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-18",
+  "theme": "The Bible: Characters",
+  "q": "Which king threw a spear at David?",
+  "options": [
+   "Ahab",
+   "Pharaoh",
+   "Saul",
+   "Solomon"
+  ],
+  "answer": "Saul",
+  "difficulty": 1,
+  "why": "He was jealous because women sang that David had struck down far more enemies.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-19",
+  "theme": "The Bible: Characters",
+  "q": "Which brother of James left his fishing boat to follow Jesus?",
+  "options": [
+   "Andrew",
+   "John",
+   "Philip",
+   "Thomas"
+  ],
+  "answer": "John",
+  "difficulty": 2,
+  "why": "Jesus gave the two of them a nickname that means Sons of Thunder.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-20",
+  "theme": "The Bible: Characters",
+  "q": "Which ruler had John the Baptist beheaded?",
+  "options": [
+   "Caesar Augustus",
+   "Herod",
+   "Nero",
+   "Pilate"
+  ],
+  "answer": "Herod",
+  "difficulty": 2,
+  "why": "He had promised a girl anything she wanted after she danced at his birthday party.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-21",
+  "theme": "The Bible: Characters",
+  "q": "Who asked Pilate for the body of Jesus?",
+  "options": [
+   "Joseph of Arimathea",
+   "Mary Magdalene",
+   "Simon Peter",
+   "Simon of Cyrene"
+  ],
+  "answer": "Joseph of Arimathea",
+  "difficulty": 2,
+  "why": "He was a rich man, and he laid the body in his own new tomb.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-22",
+  "theme": "The Bible: Characters",
+  "q": "Who was the father of King David?",
+  "options": [
+   "Jesse",
+   "Jonathan",
+   "Nathan",
+   "Saul"
+  ],
+  "answer": "Jesse",
+  "difficulty": 2,
+  "why": "He had eight sons, and he sent David to the army camp with bread and cheese.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-23",
+  "theme": "The Bible: Characters",
+  "q": "Who picked up the cloak that fell from Elijah?",
+  "options": [
+   "Elisabeth",
+   "Elisha",
+   "Isaiah",
+   "Obadiah"
+  ],
+  "answer": "Elisha",
+  "difficulty": 2,
+  "why": "He had been plowing with oxen when Elijah first threw it over him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false,
+  "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json"
+ },
+ {
+  "id": "biblepeople-24",
+  "theme": "The Bible: Characters",
+  "q": "Who raised the orphan Esther as his own daughter?",
+  "options": [
+   "Ezra",
+   "Haman",
+   "Mordecai",
+   "Nehemiah"
+  ],
+  "answer": "Mordecai",
+  "difficulty": 2,
+  "why": "He was her cousin, and he sat at the king's gate every day.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-25",
+  "theme": "The Bible: Characters",
+  "q": "Who plotted to destroy all the Jews in the Book of Esther?",
+  "options": [
+   "Darius",
+   "Goliath",
+   "Haman",
+   "Mordecai"
+  ],
+  "answer": "Haman",
+  "difficulty": 2,
+  "why": "He was hanged on the very gallows he had made for his enemy.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-26",
+  "theme": "The Bible: Characters",
+  "q": "Who was stoned to death while Saul guarded the coats?",
+  "options": [
+   "Barnabas",
+   "Philip",
+   "Stephen",
+   "Timothy"
+  ],
+  "answer": "Stephen",
+  "difficulty": 2,
+  "why": "His last words were a prayer that his killers would be forgiven.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-27",
+  "theme": "The Bible: Characters",
+  "q": "Who sang hymns in prison with Paul before an earthquake?",
+  "options": [
+   "Luke",
+   "Silas",
+   "Timothy",
+   "Titus"
+  ],
+  "answer": "Silas",
+  "difficulty": 2,
+  "why": "All the doors flew open, yet the jailer found every prisoner still there.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-28",
+  "theme": "The Bible: Characters",
+  "q": "Which landowner married Ruth?",
+  "options": [
+   "Boaz",
+   "Gideon",
+   "Jesse",
+   "Nabal"
+  ],
+  "answer": "Boaz",
+  "difficulty": 2,
+  "why": "Their son Obed became the grandfather of King David.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-29",
+  "theme": "The Bible: Characters",
+  "q": "Who saved her rude husband, Nabal, by bringing David food?",
+  "options": [
+   "Abigail",
+   "Deborah",
+   "Delilah",
+   "Michal"
+  ],
+  "answer": "Abigail",
+  "difficulty": 2,
+  "why": "She loaded two hundred loaves and five sheep on donkeys without telling him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-30",
+  "theme": "The Bible: Characters",
+  "q": "Which priest did the boy Samuel help?",
+  "options": [
+   "Aaron",
+   "Caiaphas",
+   "Eli",
+   "Melchizedek"
+  ],
+  "answer": "Eli",
+  "difficulty": 2,
+  "why": "Samuel ran to him three times one night, sure that the old man had called.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-31",
+  "theme": "The Bible: Characters",
+  "q": "Which spy urged Israel to go up and take Canaan at once?",
+  "options": [
+   "Barak",
+   "Caleb",
+   "Korah",
+   "Reuben"
+  ],
+  "answer": "Caleb",
+  "difficulty": 2,
+  "why": "At eighty-five, he said he was as strong as he had been on that mission.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false,
+  "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json"
+ },
+ {
+  "id": "biblepeople-32",
+  "theme": "The Bible: Characters",
+  "q": "Which friend of Paul was a doctor?",
+  "options": [
+   "Luke",
+   "Mark",
+   "Silas",
+   "Titus"
+  ],
+  "answer": "Luke",
+  "difficulty": 2,
+  "why": "Paul once wrote that he was the only one with him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/colossians.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false,
+  "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json"
+ },
+ {
+  "id": "biblepeople-33",
+  "theme": "The Bible: Characters",
+  "q": "What was the name of a blind beggar Jesus healed near Jericho?",
+  "options": [
+   "Bartimaeus",
+   "Lazarus",
+   "Nicodemus",
+   "Zacchaeus"
+  ],
+  "answer": "Bartimaeus",
+  "difficulty": 2,
+  "why": "He threw off his cloak and jumped up when he heard Jesus was calling him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-34",
+  "theme": "The Bible: Characters",
+  "q": "Which king gave the order to put Daniel in the lions' den?",
+  "options": [
+   "Belshazzar",
+   "Cyrus",
+   "Darius",
+   "Nebuchadnezzar"
+  ],
+  "answer": "Darius",
+  "difficulty": 2,
+  "why": "He couldn't sleep that night and hurried to the den at dawn.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Nebuchadnezzar"
+ },
+ {
+  "id": "biblepeople-35",
+  "theme": "The Bible: Characters",
+  "q": "Who left Rome with her husband, Aquila, and met Paul in Corinth?",
+  "options": [
+   "Lydia",
+   "Martha",
+   "Phoebe",
+   "Priscilla"
+  ],
+  "answer": "Priscilla",
+  "difficulty": 2,
+  "why": "Paul stayed with the couple because all three of them made tents.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-36",
+  "theme": "The Bible: Characters",
+  "q": "Who was the brother of Ham and Japheth?",
+  "options": [
+   "Cain",
+   "Levi",
+   "Seth",
+   "Shem"
+  ],
+  "answer": "Shem",
+  "difficulty": 2,
+  "why": "Genesis later traces the family line of Abraham back to him.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-37",
+  "theme": "The Bible: Characters",
+  "q": "Which Pharisee visited Jesus at night?",
+  "options": [
+   "Barabbas",
+   "Caiaphas",
+   "Gamaliel",
+   "Nicodemus"
+  ],
+  "answer": "Nicodemus",
+  "difficulty": 2,
+  "why": "He later brought a heavy load of myrrh and aloes to the burial.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-38",
+  "theme": "The Bible: Characters",
+  "q": "Which Persian king let the Jews go home to rebuild the Temple?",
+  "options": [
+   "Cyrus",
+   "Darius",
+   "Nebuchadnezzar",
+   "Xerxes"
+  ],
+  "answer": "Cyrus",
+  "difficulty": 2,
+  "why": "He gave back thousands of gold and silver vessels that had been taken from it.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ezra.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-39",
+  "theme": "The Bible: Characters",
+  "q": "Who was the wife of Moses?",
+  "options": [
+   "Leah",
+   "Miriam",
+   "Rahab",
+   "Zipporah"
+  ],
+  "answer": "Zipporah",
+  "difficulty": 3,
+  "why": "He met her and her six sisters at a well in Midian.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Miriam"
+ },
+ {
+  "id": "biblepeople-40",
+  "theme": "The Bible: Characters",
+  "q": "Who hid a hundred prophets in caves to save their lives?",
+  "options": [
+   "Elijah",
+   "Elisha",
+   "Jeremiah",
+   "Obadiah"
+  ],
+  "answer": "Obadiah",
+  "difficulty": 3,
+  "why": "He was in charge of King Ahab's household, while Ahab's own wife was killing them.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Elijah"
+ },
+ {
+  "id": "biblepeople-41",
+  "theme": "The Bible: Characters",
+  "q": "Which slave did Paul send back to his master, Philemon?",
+  "options": [
+   "Epaphras",
+   "Onesimus",
+   "Timothy",
+   "Tychicus"
+  ],
+  "answer": "Onesimus",
+  "difficulty": 3,
+  "why": "Paul asked for him to be welcomed as a dear brother and offered to pay his debts.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/philemon.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Timothy"
+ },
+ {
+  "id": "biblepeople-42",
+  "theme": "The Bible: Characters",
+  "q": "Which couple died after lying about the price of their land?",
+  "options": [
+   "Ahab and Jezebel",
+   "Ananias and Sapphira",
+   "Aquila and Priscilla",
+   "Joachim and Anna"
+  ],
+  "answer": "Ananias and Sapphira",
+  "difficulty": 3,
+  "why": "They fell down dead about three hours apart, each after talking to Peter.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Aquila and Priscilla"
+ },
+ {
+  "id": "biblepeople-43",
+  "theme": "The Bible: Characters",
+  "q": "Which servant girl left Peter standing outside at the gate?",
+  "options": [
+   "Damaris",
+   "Phoebe",
+   "Rhoda",
+   "Tabitha"
+  ],
+  "answer": "Rhoda",
+  "difficulty": 3,
+  "why": "She knew his voice and was so happy that she ran inside without opening.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": false
+ },
+ {
+  "id": "biblepeople-44",
+  "theme": "The Bible: Characters",
+  "q": "What was the name of Timothy's grandmother?",
+  "options": [
+   "Claudia",
+   "Dorcas",
+   "Eunice",
+   "Lois"
+  ],
+  "answer": "Lois",
+  "difficulty": 3,
+  "why": "Paul wrote that she had a sincere faith, and so did Timothy's mother, Eunice.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Eunice"
+ },
+ {
+  "id": "biblepeople-45",
+  "theme": "The Bible: Characters",
+  "q": "Whose vow to God cost him his only daughter?",
+  "options": [
+   "Eli's",
+   "Gideon's",
+   "Jephthah's",
+   "Samson's"
+  ],
+  "answer": "Jephthah's",
+  "difficulty": 3,
+  "why": "She came out to greet him with tambourines and dancing after his victory.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Gideon's"
+ },
+ {
+  "id": "biblepeople-46",
+  "theme": "The Bible: Characters",
+  "q": "Which daughter-in-law of Naomi went back to Moab?",
+  "options": [
+   "Hannah",
+   "Orpah",
+   "Ruth",
+   "Vashti"
+  ],
+  "answer": "Orpah",
+  "difficulty": 3,
+  "why": "She cried and kissed Naomi goodbye, but her sister-in-law would not let go.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Ruth"
+ },
+ {
+  "id": "biblepeople-47",
+  "theme": "The Bible: Characters",
+  "q": "Which sorcerer offered the apostles money for their power?",
+  "options": [
+   "Balaam",
+   "Demetrius",
+   "Elymas",
+   "Simon"
+  ],
+  "answer": "Simon",
+  "difficulty": 3,
+  "why": "Peter told him sharply that God's gift could not be bought.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Elymas"
+ },
+ {
+  "id": "biblepeople-48",
+  "theme": "The Bible: Characters",
+  "q": "Which daughter of King Saul married David?",
+  "options": [
+   "Abigail",
+   "Abishag",
+   "Bathsheba",
+   "Michal"
+  ],
+  "answer": "Michal",
+  "difficulty": 3,
+  "why": "She let him down through a window at night and put a figure in his bed.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Abigail"
+ },
+ {
+  "id": "biblepeople-49",
+  "theme": "The Bible: Characters",
+  "q": "Which queen lost her crown before Esther took her place?",
+  "options": [
+   "Athaliah",
+   "Candace",
+   "Jezebel",
+   "Vashti"
+  ],
+  "answer": "Vashti",
+  "difficulty": 3,
+  "why": "She had refused to be shown off to the guests at the king's banquet.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Jezebel"
+ },
+ {
+  "id": "biblepeople-50",
+  "theme": "The Bible: Characters",
+  "q": "Who was promised he would see the Christ before he died?",
+  "options": [
+   "Gamaliel",
+   "Nathanael",
+   "Simeon",
+   "Zacharias"
+  ],
+  "answer": "Simeon",
+  "difficulty": 3,
+  "why": "He took the baby Jesus in his arms in the Temple and thanked God.",
+  "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "checked": "2026-12-24",
+  "hard_to_guess": true,
+  "common_wrong": "Zacharias"
+ }
+]

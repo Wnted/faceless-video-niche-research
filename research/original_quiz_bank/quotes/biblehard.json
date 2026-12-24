@@ -1,0 +1,602 @@
+{
+ "biblehard-01": {
+  "answer": {
+   "result": "found",
+   "hash": "02b645599eef",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "507277d54b5c",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-02": {
+  "answer": {
+   "result": "found",
+   "hash": "5af0030b790c",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b23fba24b3f4",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-03": {
+  "answer": {
+   "result": "found",
+   "hash": "6389959f3d79",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c8ded8a86981",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-04": {
+  "answer": {
+   "result": "found",
+   "hash": "25f4ded4484b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "25f4ded4484b",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-05": {
+  "answer": {
+   "result": "found",
+   "hash": "f14f702154c4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f14f702154c4",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-06": {
+  "answer": {
+   "result": "found",
+   "hash": "3ad35e1fafe6",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "cd187bb3730a",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-07": {
+  "answer": {
+   "result": "found",
+   "hash": "079a7f1eb57b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dde9c53f3745",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-08": {
+  "answer": {
+   "result": "found",
+   "hash": "b24d70310d31",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "32bdf1b42a40",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-09": {
+  "answer": {
+   "result": "found",
+   "hash": "ec5819d5a32c",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "323d10824f52",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-10": {
+  "answer": {
+   "result": "found",
+   "hash": "4c5b368b0d56",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "570e267498be",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-11": {
+  "answer": {
+   "result": "found",
+   "hash": "8148f717b669",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "174052a963c8",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-12": {
+  "answer": {
+   "result": "found",
+   "hash": "4999c92769f0",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e40d56af9f82",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-13": {
+  "answer": {
+   "result": "found",
+   "hash": "74802638644c",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "00b2b23f0255",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-14": {
+  "answer": {
+   "result": "found",
+   "hash": "9751b2e25743",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "68c17dfd06b3",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-15": {
+  "answer": {
+   "result": "found",
+   "hash": "3a5fa485653b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "ab4306383a74",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-16": {
+  "answer": {
+   "result": "found",
+   "hash": "29aa7c2091e1",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "99d5742a4cc3",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-17": {
+  "answer": {
+   "result": "found",
+   "hash": "2eca8f7a0efc",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "2eca8f7a0efc",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-18": {
+  "answer": {
+   "result": "found",
+   "hash": "0edd41b6a09a",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "178d2f1775a8",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-19": {
+  "answer": {
+   "result": "found",
+   "hash": "021dda5e7ac4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "3eaacb0ac77a",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-20": {
+  "answer": {
+   "result": "found",
+   "hash": "6f364c388051",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f429ca08bcb1",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-21": {
+  "answer": {
+   "result": "found",
+   "hash": "f1b64f0633bb",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fbdf1caa9e76",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-22": {
+  "answer": {
+   "result": "found",
+   "hash": "9db5a3867513",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "161bfc364b92",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-23": {
+  "answer": {
+   "result": "found",
+   "hash": "31fd0e1307d1",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "5d709e038aad",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-24": {
+  "answer": {
+   "result": "found",
+   "hash": "b9c08a393121",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b9c08a393121",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-25": {
+  "answer": {
+   "result": "found",
+   "hash": "e64f9bc675c6",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "e1e9c658342e",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-26": {
+  "answer": {
+   "result": "found",
+   "hash": "66a316b34faa",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "3696cfc819f9",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-27": {
+  "answer": {
+   "result": "found",
+   "hash": "08d0fbe60ba4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "933c43dd657a",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-28": {
+  "answer": {
+   "result": "found",
+   "hash": "50c498d688af",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f4208e085b28",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-29": {
+  "answer": {
+   "result": "found",
+   "hash": "b3d205b5253e",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "d14deb18bab6",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-30": {
+  "answer": {
+   "result": "found",
+   "hash": "07c8847d7a0f",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "971a78c56fb9",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-31": {
+  "answer": {
+   "result": "found",
+   "hash": "2f168de3ebbd",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9ffa50793133",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-32": {
+  "answer": {
+   "result": "found",
+   "hash": "e0433a11fda4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "fe441523e07f",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-33": {
+  "answer": {
+   "result": "found",
+   "hash": "5bfb04cb44b0",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "8bd2e515774e",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-34": {
+  "answer": {
+   "result": "found",
+   "hash": "dea01d1b7e8a",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "f0b38449ea45",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-35": {
+  "answer": {
+   "result": "found",
+   "hash": "ce4af7d2d2a4",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "d86555c3fe3d",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-36": {
+  "answer": {
+   "result": "found",
+   "hash": "f7a53f236a0f",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "3ad8ad3baf77",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-37": {
+  "answer": {
+   "result": "found",
+   "hash": "8b250b9ebf94",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "a9470a1a0944",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-38": {
+  "answer": {
+   "result": "found",
+   "hash": "9e063be50ce6",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "b424f8a62ba2",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-39": {
+  "answer": {
+   "result": "found",
+   "hash": "3c850997cee3",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "4848ca4d2171",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-40": {
+  "answer": {
+   "result": "found",
+   "hash": "338e3e08f2e0",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "9c3b22ff9574",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-41": {
+  "answer": {
+   "result": "found",
+   "hash": "527137422b97",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "527137422b97",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-42": {
+  "answer": {
+   "result": "found",
+   "hash": "480368d4112d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "28fde6a3f5bc",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-43": {
+  "answer": {
+   "result": "found",
+   "hash": "3cfcfa992c1d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "3cfcfa992c1d",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-44": {
+  "answer": {
+   "result": "found",
+   "hash": "5e62cfc3c5c3",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "c838fcf48fa9",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-45": {
+  "answer": {
+   "result": "found",
+   "hash": "fa654d6b7237",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "3b9197932dd8",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-46": {
+  "answer": {
+   "result": "found",
+   "hash": "dd8c08a4e40b",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "dd8c08a4e40b",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-47": {
+  "answer": {
+   "result": "found",
+   "hash": "3a68ad9f8133",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "0ccf53bad044",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-48": {
+  "answer": {
+   "result": "found",
+   "hash": "c6e3a5b54282",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "931999e1bafb",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-49": {
+  "answer": {
+   "result": "found",
+   "hash": "f638b99fcfc7",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "d616e3845147",
+   "date": "2026-12-24"
+  }
+ },
+ "biblehard-50": {
+  "answer": {
+   "result": "found",
+   "hash": "059017b9cd1d",
+   "date": "2026-12-24"
+  },
+  "why": {
+   "result": "found",
+   "hash": "1a5d8fd69085",
+   "date": "2026-12-24"
+  }
+ }
+}

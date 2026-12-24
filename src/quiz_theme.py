@@ -24,14 +24,23 @@ LIMIT = 840         # 14 min: past it the easy questions lose their why, then qu
 MIN_Q = 45
 # How a theme is written: adj in titles and speech ("Animal Quiz", "50 animal questions"), thumb = the words on the thumbnail,
 # about = "questions about ...", low = adj inside a sentence when it is not simply lower case. ORDER is the publishing order (the theme with a full set left that comes first).
-# Order = publishing order, by measured demand: docs/longform-demand-2026-12-24.md
+# Order = publishing order, by measured demand: docs/longform-demand-2026-12-24.md. The Bible comes back three times with new questions, never
+# twice in a row: two other themes stand between two Bible episodes at least.
+# Only for an episode that is not "easy to hard": curve = its own rows for CURVE, level = that in the description, span = the end of the title.
+WEB = dict(tag="biblequiz", checked="the World English Bible and the King James Version")  # sources() would name the server that holds the text
 INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),
         "Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about="animals"),
+        "The Bible: Easy Mix": dict(slug="bibleeasy", adj="Easy Bible", thumb="Easy Bible Quiz", about="famous Bible stories", low="easy Bible",
+                                    span="", level="most of them easy", curve=[(9, 1, 0), (8, 2, 0), (7, 3, 0), (6, 4, 0), (4, 6, 0)], **WEB),
         "World Geography": dict(slug="geography", adj="World Geography", thumb="World Quiz", about="world geography"),
         "The Human Body": dict(slug="body", adj="Human Body", thumb="Human Body Quiz", about="the human body"),
+        "The Bible: Characters": dict(slug="biblepeople", adj="Bible Character", thumb="Bible Character Quiz", about="Bible characters",
+                                      low="Bible character", **WEB),
         "Space": dict(slug="space", adj="Space", thumb="Space Quiz", about="space"),
         "Food and Drink": dict(slug="food", adj="Food and Drink", thumb="Food Quiz", about="food and drink"),
         "Sports": dict(slug="sports", adj="Sports", thumb="Sports Quiz", about="sports"),
+        "The Bible: Hard": dict(slug="biblehard", adj="Hard Bible", thumb="Hard Bible Quiz", about="small Bible details", low="hard Bible",
+                                span="", level="from medium to hard", curve=[(0, 9, 1), (0, 7, 3), (0, 5, 5), (0, 3, 7), (0, 1, 9)], **WEB),
         "Movies and TV": dict(slug="screen", adj="Movie and TV", thumb="Movie & TV Quiz", about="movies and TV", low="movie and TV"),
         "Music": dict(slug="music", adj="Music", thumb="Music Quiz", about="music"),
         "History's Strange Moments": dict(slug="history", adj="Strange History", thumb="Strange History Quiz", about="strange history"),
@@ -52,11 +61,12 @@ NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "
 
 
 # ---------------- choosing the questions ----------------
-def curve(n_rounds, per):
-    """[(easy, medium, hard)] per round: CURVE itself for 5 x 10, else its shape at the asked size (test renders)."""
+def curve(n_rounds, per, theme=None):
+    """[(easy, medium, hard)] per round: the theme's curve itself for 5 x 10, else its shape at the asked size (test renders)."""
+    base = info(theme).get("curve", CURVE)
     out = []
     for i in range(n_rounds):
-        row = CURVE[round(i * (len(CURVE) - 1) / max(1, n_rounds - 1))]
+        row = base[round(i * (len(base) - 1) / max(1, n_rounds - 1))]
         exact = [x * per / 10 for x in row]; cnt = [int(x) for x in exact]
         for j in sorted(range(3), key=lambda j: cnt[j] - exact[j])[: per - sum(cnt)]: cnt[j] += 1
         out.append(tuple(cnt))
@@ -69,8 +79,8 @@ def modes(n_rounds):
 
 def next_themes(used=None, n_rounds=5, per=10):
     """Themes with enough unused questions for a whole episode, in publishing order (new ones in the bank come last)."""
-    need = [sum(c) for c in zip(*curve(n_rounds, per))]; pool = Q.theme_pool(used)
-    ok = [t for t, qs in pool.items() if all(sum(q["difficulty"] == d for q in qs) >= k for d, k in zip(CDS, need))]
+    pool = Q.theme_pool(used); need = {t: [sum(c) for c in zip(*curve(n_rounds, per, t))] for t in pool}
+    ok = [t for t, qs in pool.items() if all(sum(q["difficulty"] == d for q in qs) >= k for d, k in zip(CDS, need[t]))]
     return sorted(ok, key=lambda t: ORDER.index(t) if t in ORDER else len(ORDER))
 
 
@@ -83,7 +93,7 @@ def pick_rounds(theme, rng, n_rounds=5, per=10, used=None):
     left = {d: [] for d in CDS}
     for q in Q.theme_pool(used).get(theme, []): left[q["difficulty"]].append(q)
     for v in left.values(): rng.shuffle(v)
-    plan, mds, got = curve(n_rounds, per), modes(n_rounds), {}
+    plan, mds, got = curve(n_rounds, per, theme), modes(n_rounds), {}
     for i in sorted(range(n_rounds), key=lambda i: mds[i] not in ("judge", "late")):  # these two cannot take "which of these"
         got[i] = []
         for d, k in zip(CDS, plan[i]):
@@ -521,12 +531,14 @@ def sources(rounds, most=5):
 
 
 def description(rounds, theme, chapters, ts):
-    n = sum(len(r["qs"]) for r in rounds); about = info(theme)["about"]; src = sources(rounds)
+    inf = info(theme); n = sum(len(r["qs"]) for r in rounds); about = inf["about"]; src = sources(rounds)
+    proof = f"in {inf['checked']}" if inf.get("checked") else f"against published pages, including {', '.join(src)}" if src else ""
+    tag = inf.get("tag") or inf["adj"].replace(" ", "").lower() + "quiz"
     credit = {"animals": "\nThumbnail photo: NASA/KSC.", "space": "\nThumbnail photo: NASA/JPL/Space Science Institute.",
               "geography": "\nThumbnail photo: NASA/NOAA/GSFC."}.get(info(theme)["slug"], "")
-    return (f"{n} questions about {about} in {len(rounds)} rounds, from easy to hard: {', '.join(r['name'] for r in rounds)}. "
+    return (f"{n} questions about {about} in {len(rounds)} rounds, {inf.get('level', 'from easy to hard')}: {', '.join(r['name'] for r in rounds)}. "
             f"You get 3 to 6 seconds for each one, then the answer and a fact about it. Keep score (up to {points(rounds)} points) and comment your total!\n\n"
             "Chapters:\n" + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nNew quiz every week. Subscribe so you don't miss it."
-            + (f"\n\nWe wrote these questions ourselves and checked the answers against published pages, including {', '.join(src)}." if src else "")
-            + credit + f"\n\n#quiz #trivia #{info(theme)['adj'].replace(' ', '').lower()}quiz #triviaquiz #quizwithanswers")
+            + (f"\n\nWe wrote these questions ourselves and checked the answers {proof}." if proof else "")
+            + credit + f"\n\n#quiz #trivia #{tag} #triviaquiz #quizwithanswers")
