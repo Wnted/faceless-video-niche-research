@@ -15,6 +15,7 @@ Only by hand: longform-quiz.yml with special = pub (longform_quiz.py --special p
 CLI: python src/pub_quiz.py        episodes left per round and in all
 """
 import datetime as dt, functools, json, os, random, re, subprocess, sys
+from collections import Counter
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -42,11 +43,11 @@ ROUNDS = [
     dict(key="quick", name="Quick Start", pts=1, rule="FOUR ANSWERS, A SHORT CLOCK", say="", ep=11, cols=((28, 74, 196), (12, 30, 96))),
     dict(key="emoji", name="Emoji Code", pts=1, rule="THE PICTURES SPELL ONE ANSWER", ep=12, cols=((255, 214, 74), (255, 150, 84)),
          say="Round two is Emoji Code. No more facts for a while. Read the pictures together and they spell one answer."),
-    dict(key="odd", name="Odd One Out", pts=1, rule="THREE BELONG TOGETHER, ONE DOES NOT", ep=10, cols=((0, 128, 122), (0, 62, 78)),
+    dict(key="odd", name="Odd One Out", pts=1, rule="THREE BELONG TOGETHER, ONE DOES NOT", ep=12, cols=((0, 128, 122), (0, 62, 78)),
          say="Round three, Odd One Out. You get four pictures. Three belong together, and you point at the one that doesn't."),
-    dict(key="truth", name="True or False", pts=1, rule="ONE CLAIM, TWO WAYS TO GO", ep=10, cols=((22, 138, 82), (196, 44, 56)),
+    dict(key="truth", name="True or False", pts=1, rule="ONE CLAIM, TWO WAYS TO GO", ep=12, cols=((22, 138, 82), (196, 44, 56)),
          say="Round four, True or False. I make a claim. You decide if you believe me."),
-    dict(key="final", name="Beat the Choices", pts=3, rule="3 POINTS BEFORE THE CHOICES SHOW, 1 POINT AFTER", ep=7, cols=((16, 16, 24), (4, 4, 8)),
+    dict(key="final", name="Beat the Choices", pts=3, rule="3 POINTS BEFORE THE CHOICES SHOW, 1 POINT AFTER", ep=8, cols=((16, 16, 24), (4, 4, 8)),
          say="Last round, and the hardest one. Say your answer before the choices show up and it's worth three points. "
              "With the choices on screen, only one.")]
 SCORE_SAY = ["That was round one. How many of the {p} did you get?",
@@ -55,9 +56,9 @@ SCORE_SAY = ["That was round one. How many of the {p} did you get?",
              "That's the last claim. How many did you call right, out of {p}? Write down your total, because the final can still turn it around."]
 SCORE_TOP = ["ROUND ONE DONE", "CODES CRACKED?", "GOOD EYE?", "FOOLED YOU?"]
 CLOCK = {"quick": {"easy": 3.0, "medium": 4.0, "hard": 5.0}, "emoji": {"easy": 4.0, "medium": 5.0, "hard": 6.0},
-         "odd": {"easy": 4.0, "medium": 5.0, "hard": 7.0}, "truth": {"easy": 3.0, "medium": 3.0, "hard": 3.0},
-         "final": {"easy": 5.0, "medium": 5.0, "hard": 5.0}}
-OPEN = 6.0                       # final: seconds to answer before the choices show
+         "odd": {"easy": 5.0, "medium": 6.0, "hard": 7.0}, "truth": {"easy": 4.0, "medium": 4.0, "hard": 4.0},
+         "final": {"easy": 6.0, "medium": 6.0, "hard": 6.0}}
+OPEN = 8.0                       # final: seconds to answer before the choices show
 ASK = {"food": "Which food?", "sport": "Which sport?", "job": "Which job?", "book": "Which book?", "saying": "Which saying?", "animal": "Which animal?"}
 WHERE = {"africa": "Africa", "europe": "Europe", "south-america": "South America", "north-america": "North America", "south-asia": "Asia",
          "east-n-southeast-asia": "Asia", "central-asia": "Asia", "middle-east": "the Middle East", "australia-oceania": "Oceania"}
@@ -129,11 +130,13 @@ def level_mix(rows, n):
     return dict(zip(LEVELS, out))
 
 
-def take(rows, n, rng, clash=lambda r: ()):
-    """n rows, easy to hard, no two of them with a shared clash word (an answer, a flag). Raises when the bank cannot."""
-    want = level_mix(rows, n)
+def take(rows, n, rng, clash=lambda r: (), scarce=False):
+    """n rows, easy to hard, no two of them with a shared clash word (an answer, a flag). Raises when the bank cannot.
+    Rows that clash with many others go first, or the last episode would be left with nothing but those."""
+    want = level_mix(rows, n); shared = Counter(w for r in rows for w in set(clash(r))) if scarce else {}
     for _ in range(60):
         mix = rng.sample(rows, len(rows)); got, seen = [], set()
+        if scarce: mix.sort(key=lambda r: -max(shared[w] for w in clash(r)))
         for strict in (True, False):
             for r in mix:
                 if len(got) == n: break
@@ -156,11 +159,11 @@ def spread(rows, key):
 def pick(rng, per=None, used=None, bank_used=None):
     """[{**round, rows}] for one episode. per: at most that many rows a round (test renders)."""
     p = pools(used, bank_used); out = []; n = {r["key"]: min(per or 99, r["ep"]) for r in ROUNDS}
-    quick = spread(take(p["quick"], n["quick"], rng), "theme")
+    quick = spread(max((take(p["quick"], n["quick"], rng) for _ in range(8)), key=lambda rows: len({r["theme"] for r in rows})), "theme")
     emoji = take(p["emoji"], n["emoji"], rng, lambda r: r["options"])  # no answer is a wrong choice in another puzzle
     k = (n["odd"] + 1) // 2; odd = []
     for kind, m in (("emoji", k), ("flag", n["odd"] - k)):
-        odd += take([r for r in p["odd"] if r["kind"] == kind], m, rng, lambda r: r["items"] if r["kind"] == "flag" else [r["answer"]])
+        odd += take([r for r in p["odd"] if r["kind"] == kind], m, rng, lambda r: r["items"] if r["kind"] == "flag" else [r["answer"]], scarce=True)
     k = (n["truth"] + 1) // 2; truth = [r for v, m in ((True, k), (False, n["truth"] - k)) for r in take([x for x in p["truth"] if x["true"] is v], m, rng)]
     rng.shuffle(truth); truth.sort(key=lambda r: LEVELS.index(r["difficulty"]))
     final = spread(take(p["final"], n["final"], rng), "theme")
@@ -489,7 +492,7 @@ def timeline(rounds, voice, tts):
         key = rd["key"]
         if k:
             clips.append((t, tone([523, 659, 784], 0.8, 5, 0.25))); end = say(SCORE_SAY[min(k - 1, 3)].format(p=len(rounds[k - 1]["rows"]) * rounds[k - 1]["pts"]), t + 0.45)
-            du = max(6.0, end - t + 1.6); segs.append((t, du, "score", k - 1)); t += du
+            du = max(8.0, end - t + 1.6); segs.append((t, du, "score", k - 1)); t += du
             chapters.append((t, f"Round {k + 1}: {rd['name']}")); clips.append((t, whoosh(0.4))); du = say(rd["say"], t + 0.4) + 0.6 - t; segs.append((t, du, "bridge", k)); t += du
         else: chapters.append((0.0, f"Round 1: {rd['name']}"))
         for r in rd["rows"]:

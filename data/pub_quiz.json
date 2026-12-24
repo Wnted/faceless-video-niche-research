@@ -301,6 +301,66 @@
    "id": "everyday-03",
    "true": false,
    "say": "Kleenex tissues were first sold for cleaning eyeglasses."
+  },
+  {
+   "id": "history-30",
+   "true": true,
+   "say": "Polish soldiers in World War Two enlisted a bear."
+  },
+  {
+   "id": "history-12",
+   "true": true,
+   "say": "Athletes at the ancient Greek Olympics usually wore nothing at all."
+  },
+  {
+   "id": "screen-32",
+   "true": true,
+   "say": "SpongeBob's creator once taught marine biology."
+  },
+  {
+   "id": "inventions-05",
+   "true": true,
+   "say": "The Popsicle was invented by accident by a young boy."
+  },
+  {
+   "id": "everyday-04",
+   "true": true,
+   "say": "The first Mr. Potato Head kits came without a body."
+  },
+  {
+   "id": "music-32",
+   "true": true,
+   "say": "The Happy Birthday tune started out as a good morning song."
+  },
+  {
+   "id": "history-16",
+   "true": false,
+   "say": "The Great Fire of London started in a candle shop."
+  },
+  {
+   "id": "screen-20",
+   "true": false,
+   "say": "The idea for Chewbacca came from a gorilla suit."
+  },
+  {
+   "id": "music-02",
+   "true": false,
+   "say": "The band AC/DC comes from Ireland."
+  },
+  {
+   "id": "inventions-12",
+   "true": false,
+   "say": "Play-Doh's dough was first sold to clean windows."
+  },
+  {
+   "id": "everyday-17",
+   "true": false,
+   "say": "The shiny reflectors in the road are named after the owl."
+  },
+  {
+   "id": "everyday-11",
+   "true": false,
+   "say": "The first jigsaw puzzles showed castles."
   }
  ],
  "odd_pictures": [
@@ -543,6 +603,54 @@
    "why": "It's a mammal. The other three are fish.",
    "hint": "Think of the animal group.",
    "source": ["https://en.wikipedia.org/wiki/Whale", "https://en.wikipedia.org/wiki/Shark", "https://en.wikipedia.org/wiki/Pufferfish"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["🍌", "🍇", "🍉", "🌭"],
+   "odd": "Hot dog",
+   "why": "The other three are fruits.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Banana", "https://en.wikipedia.org/wiki/Grape", "https://en.wikipedia.org/wiki/Watermelon"]
+  },
+  {
+   "level": "easy",
+   "emoji": ["⛵", "🚢", "🚤", "🚁"],
+   "odd": "Helicopter",
+   "why": "The other three travel on water.",
+   "hint": "",
+   "source": ["https://en.wikipedia.org/wiki/Boat", "https://en.wikipedia.org/wiki/Helicopter"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🦅", "🦆", "🦉", "🐧"],
+   "odd": "Penguin",
+   "why": "It can't fly. The other three can.",
+   "hint": "Think of how they move.",
+   "source": ["https://en.wikipedia.org/wiki/Penguin"]
+  },
+  {
+   "level": "medium",
+   "emoji": ["🧊", "⛄", "❄️", "💎"],
+   "odd": "Diamond",
+   "why": "The other three are frozen water.",
+   "hint": "Imagine a hot day.",
+   "source": ["https://en.wikipedia.org/wiki/Snow", "https://en.wikipedia.org/wiki/Diamond"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🥜", "🫘", "🫛", "🌰"],
+   "odd": "Chestnut",
+   "why": "It's a true nut. The other three are legumes.",
+   "hint": "Think of the plant family.",
+   "source": ["https://en.wikipedia.org/wiki/Legume", "https://en.wikipedia.org/wiki/Peanut", "https://en.wikipedia.org/wiki/Chestnut"]
+  },
+  {
+   "level": "hard",
+   "emoji": ["🐎", "🦓", "🦏", "🦛"],
+   "odd": "Hippo",
+   "why": "The other three have an odd number of toes on each foot.",
+   "hint": "Count the toes.",
+   "source": ["https://en.wikipedia.org/wiki/Odd-toed_ungulate", "https://en.wikipedia.org/wiki/Hippopotamus"]
   }
  ],
  "odd_flags": [
@@ -725,6 +833,42 @@
    "place": "Oceania",
    "flags": ["nr", "mh", "ki"],
    "odd": "ag"
+  },
+  {
+   "level": "easy",
+   "place": "the Middle East",
+   "flags": ["sa", "lb", "om"],
+   "odd": "no"
+  },
+  {
+   "level": "easy",
+   "place": "Europe",
+   "flags": ["ua", "va", "by"],
+   "odd": "kr"
+  },
+  {
+   "level": "medium",
+   "place": "Africa",
+   "flags": ["bf", "cf", "er"],
+   "odd": "ec"
+  },
+  {
+   "level": "medium",
+   "place": "Asia",
+   "flags": ["kz", "af", "tl"],
+   "odd": "cu"
+  },
+  {
+   "level": "hard",
+   "place": "Central America",
+   "flags": ["gt", "hn", "ni"],
+   "odd": "sl"
+  },
+  {
+   "level": "hard",
+   "place": "Africa",
+   "flags": ["km", "gq", "ss"],
+   "odd": "gy"
   }
  ]
 }

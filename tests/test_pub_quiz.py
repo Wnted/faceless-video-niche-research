@@ -40,7 +40,7 @@ def test_statements_follow_their_checked_question():
         stem = lambda t: {w[:4] for w in re.findall(r"[a-z0-9]{3,}", t.lower()) if w not in ("the", "that", "was", "for", "and", "from", "with", "its", "his")}
         said = stem(s["say"]); right = stem(q["answer"]) & said; wrong = [o for o in q["options"] if o != q["answer"] and stem(o) and stem(o) <= said]
         if not s["true"]: assert wrong, f"{s['id']}: a false claim uses one of the wrong answers"
-        elif not {"screen-26", "music-38", "everyday-20", "inventions-28", "history-20"} & {s["id"]}: assert right, s  # those five say the answer in other words
+        elif not {"screen-26", "music-38", "everyday-20", "inventions-28", "history-20", "screen-32"} & {s["id"]}: assert right, s  # those six say the answer in other words
     for i in P.bank()["skip"]: assert i in bank
 
 
@@ -56,7 +56,7 @@ def test_odd_one_out_rows_have_one_answer():
         cont = lambda c: re.sub("the Caribbean|Central America", "America", P.region(c))
         for c in r["flags"] + [r["odd"]]:
             for t in master[c]["lookalikes"]: assert cont(t) == cont(c), f"{c} looks like {t} from another continent"
-    assert len({f for r in p["odd_flags"] for f in r["flags"]}) == 90  # no flag belongs to two rows
+    assert len({f for r in p["odd_flags"] for f in r["flags"]}) == 108  # no flag belongs to two rows
 
 
 @need_emoji
@@ -91,7 +91,7 @@ def test_rounds_get_harder_and_mix_their_material():
         for k, rows in rounds.items():
             lv = [P.LEVELS.index(r["difficulty"]) for r in rows]; assert lv == sorted(lv), k
         assert {r["difficulty"] for r in rounds["final"]} == {"hard"} and "hard" not in {r["difficulty"] for r in rounds["quick"]}
-        assert sum(r["true"] for r in rounds["truth"]) == 5 and [r["kind"] for r in rounds["odd"]].count("flag") == 5
+        assert sum(r["true"] for r in rounds["truth"]) == 6 and [r["kind"] for r in rounds["odd"]].count("flag") == 6
         assert len({r["theme"] for r in rounds["quick"]}) >= 4 and len({r["cat"] for r in rounds["emoji"]}) >= 4
         answers = {r["answer"] for r in rounds["emoji"]}
         for r in rounds["emoji"]: assert r["show"][r["right"]] == r["answer"] and answers & set(r["options"]) == {r["answer"]}
@@ -115,7 +115,7 @@ def test_timeline_starts_with_question_one_and_the_third_game_comes_before_viewe
     ts = [c[0] for c in chapters]; assert ts[0] == 0 and all(b - a >= 10 for a, b in zip(ts, ts[1:] + [total]))
     kinds = [s[2] for s in segs]; assert kinds.count("score") == kinds.count("bridge") == 4 and kinds[-1] == "outro"
     for k, s in enumerate(segs):
-        if s[2] == "score": assert segs[k - 1][2] == "end" and segs[k + 1][2] == "bridge" and s[1] >= 6 and segs[k + 1][1] <= 14
+        if s[2] == "score": assert segs[k - 1][2] == "end" and segs[k + 1][2] == "bridge" and s[1] >= 8 and segs[k + 1][1] <= 14
 
 
 def test_points_and_the_open_question_window():
