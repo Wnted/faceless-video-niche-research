@@ -19,6 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import render as R
 import clip_source as CS
 import render_failures as RF
+import visual_gate
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "scripts/facts/queue"  # default channel queue (kept for check_scripts.py)
@@ -43,7 +44,7 @@ def next_script(channel="facts", now=None, skip=()):
     """(path, script) for the next Short: 1) a timely script whose window is open, 2) a follow-up of a recent hit
     (no follow-up, of a recent or an old hit, within FOLLOW_GAP uploads of the last one), 3) facts only: the topic bucket furthest below its TOPIC_MIX weight, 4) file order
     (or the script's "order" number, see queue_order). Expired or not-yet-due
-    scripts are never returned, nor (facts) a script without a second fact check, nor one of `skip` (failed in this run).
+    scripts are never returned, nor (facts) a script without a second fact check or with drawings nobody scored (visual_gate.py), nor one of `skip` (failed in this run).
     A script whose render failed in an earlier run rests (render_failures.py), unless nothing else is left."""
     now = now or dt.datetime.now(dt.timezone.utc)
     files = [f for f in sorted((ROOT / "scripts" / channel / "queue").glob("*.json")) if f not in skip]
@@ -55,9 +56,13 @@ def next_script(channel="facts", now=None, skip=()):
     if unchecked:
         print(f"skipped, no second fact check: {', '.join(unchecked)}", file=sys.stderr)
         scripts = [fs for fs in scripts if fs[0].name not in unchecked]
+    held = {f.name: why for f, sc in scripts if channel == "facts" and (why := visual_gate.hold(sc))}
+    if held:
+        print("skipped, " + "; ".join(f"{n}: {w}" for n, w in held.items()), file=sys.stderr)
+        scripts = [fs for fs in scripts if fs[0].name not in held]
     if not scripts:
         raise SystemExit(f"{channel} queue empty - weekly Claude writer must refill scripts/{channel}/queue"
-                         + (f" ({len(files) - len(unchecked)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check)" if files else ""))
+                         + (f" ({len(files) - len(unchecked) - len(held)} scripts are outside their post_from/post_until window, {len(unchecked)} wait for a second fact check, {len(held)} for a look at their drawings)" if files else ""))
     ends = {f.name: _utc(sc.get("post_until")) for f, sc in scripts}
     rest = {k for k, v in RF.failed_renders(ROOT, channel).items() if RF.resting(v, now, ends.get(k))}
     if rest: print(f"skipped, the render failed before: {', '.join(sorted(rest))}", file=sys.stderr)

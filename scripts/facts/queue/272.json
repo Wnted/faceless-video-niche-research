@@ -53,11 +53,11 @@
    "text": "So in a person of 70 kilos, about 63 kilos came from stars, and 7 kilos from the Big Bang.",
    "visual": "person standing on scale",
    "clips": [
+    "card:272-stars",
+    "card:272-stars@2",
     "pb:177206",
-    "pb:192937",
-    "pb:204926"
-   ],
-   "label": "63 KG STARS"
+    "pb:192937"
+   ]
   }
  ],
  "insight": {
@@ -105,5 +105,33 @@
   "changed_pass_1": [
    "share by weight calculated instead of 'most of your weight'"
   ]
+ },
+ "cards": {
+  "272-stars": {
+   "card": "share",
+   "unit": "KG",
+   "parts": [
+    {
+     "name": "from stars",
+     "num": 63
+    },
+    {
+     "name": "Big Bang",
+     "num": 7,
+     "color": "cyan"
+    }
+   ],
+   "label": {
+    "num": 63,
+    "unit": "KG",
+    "sub": "of 70 came from stars"
+   }
+  }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "b05edd1674b8"
  }
 }

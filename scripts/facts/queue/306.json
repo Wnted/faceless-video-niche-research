@@ -16,11 +16,11 @@
    "text": "Sunlight needs 8 minutes and 20 seconds to get here. Until then, the sky stays blue.",
    "visual": "blue sky sun",
    "clips": [
+    "card:306-sunlight",
+    "card:306-sunlight@2",
     "pb:4753",
-    "pb:156138",
-    "pb:6350"
-   ],
-   "label": "8 MINUTES"
+    "pb:156138"
+   ]
   },
   {
    "text": "Then day turns to night. Within three seconds the Moon goes dark too, because it only reflects sunlight. Jupiter keeps shining for over an hour.",
@@ -57,11 +57,11 @@
    "text": "But ice is a good lid. After a thousand years, it would be only about 1,700 feet thick, and the average ocean is 12,000 feet deep.",
    "visual": "under ice ocean water",
    "clips": [
+    "card:306-ice",
+    "card:306-ice@2",
     "pb:213424",
-    "pb:213351",
-    "pb:10862"
-   ],
-   "label": "ICE: 1,700 FT"
+    "pb:213351"
+   ]
   },
   {
    "text": "And down there, some microbes live on chemicals from the hot rock. They might never know the Sun went out.",
@@ -161,5 +161,56 @@
    "line 6: 'And down there, some microbes live on heat and chemicals from the rock. They might never know the Sun went out.' -> 'And down there, some microbes live on chemicals from the hot rock. They might never know the Sun went out.'"
   ]
  },
- "order": 265.5
+ "order": 265.5,
+ "cards": {
+  "306-sunlight": {
+   "card": "distance",
+   "from": {
+    "name": "Sun",
+    "look": "sun"
+   },
+   "to": {
+    "name": "Earth",
+    "look": "earth"
+   },
+   "num": 93,
+   "label": {
+    "count": true,
+    "unit": "MILLION MILES",
+    "sub": "8 minutes 20 seconds for light"
+   }
+  },
+  "306-ice": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "FEET",
+   "items": [
+    {
+     "name": "Ice",
+     "num": 1700,
+     "color": "cyan"
+    },
+    {
+     "name": "Average ocean",
+     "num": 12000,
+     "color": [
+      84,
+      150,
+      246
+     ]
+    }
+   ],
+   "label": {
+    "num": 1700,
+    "unit": "FEET",
+    "sub": "of ice after 1,000 years"
+   }
+  }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "4d136b852cb4"
+ }
 }
