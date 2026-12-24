@@ -81,6 +81,20 @@ class PhoneCheck(unittest.TestCase):
               for t in (4 / 30 + 0.4, 4 / 30 + 0.6, 4 / 30 + 0.8)]
         self.assertEqual(C.check_frames([R.A.compose(sc.bg.frame(p.T), sc.frame(p)) for p in ps]), [])
 
+    def test_confetti_beside_a_word(self):
+        """Seen in rendered trivia: beside a word that stands on the middle, different flying pieces are in one place three frames running."""
+        q = dict(q="Who painted the ceiling of the Sistine Chapel in Rome, a work that took him four years?", options=["Jupiter", "Saturn", "Neptune", "Uranus"], answer="Uranus", difficulty="hard")
+        sc = TS.Trivia(R.QTHEMES["ocean"], np.random.default_rng(1))
+        ps = [R.P(kind="reveal", i=2, n=4, q=q, lt=f / 30, T=f / 30, cd=3.0, hook="", hook_until=2, words=[], opts_at=0, lead=0, last=False, closing_text="", ask=None, think=4.0, qd=2.0) for f in range(1, 80, 6)]
+        ims = [R.A.compose(sc.bg.frame(p.T), sc.frame(p)) for p in ps]
+        self.assertIn("off?", {k for j in range(len(ims) - 2) for k, _ in C.look([C.edges(i) for i in ims[j:j + 3]])})  # it is that case
+        self.assertEqual(C.check_frames(ims), [])
+
+    def test_a_small_thing_that_stays_is_refused(self):
+        """As small as confetti, but it stands there: the block is off the middle. A bigger one is refused at once, as before."""
+        small, big = page(*FULL, (190, 700, 226, 730)), page(*FULL, (190, 700, 236, 790))
+        self.assertEqual(kinds([small] * C.LONG), {"off"}); self.assertEqual(kinds([page(*FULL)] * 3 + [small] * C.LONG), {"off"}); self.assertEqual(kinds([big] * C.SPAN), {"off"})
+
     def test_boxes_for_3d(self):
         self.assertEqual(C.check_boxes({"main subject": (300, 500, 780, 1300), "title": (200, 240, 880, 400)}), [])
         self.assertEqual(len(C.check_boxes({"main subject": (300, 500, 900, 1300), "title": (200, 100, 880, 300)})), 3)
