@@ -9,7 +9,7 @@
    "format": "flags"
   },
   "views": 1141,
-  "reward": 5.597,
+  "reward": 5.6,
   "avg_s": 40.0,
   "avg_pct": 57.2,
   "engaged": 234,
@@ -25,7 +25,7 @@
    "format": "flags"
   },
   "views": 789,
-  "reward": 5.052,
+  "reward": 5.054,
   "avg_s": 35.0,
   "avg_pct": 54.4,
   "engaged": 166,
@@ -42,7 +42,7 @@
    "format": "trivia"
   },
   "views": 491,
-  "reward": 5.374,
+  "reward": 5.377,
   "avg_s": 41.0,
   "avg_pct": 58.1,
   "engaged": 175,
@@ -59,7 +59,7 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.779,
+  "reward": 2.78,
   "avg_s": 20.0,
   "avg_pct": 26.6,
   "engaged": 46,
@@ -173,9 +173,9 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.561,
+  "reward": 5.556,
   "avg_s": 39.0,
-  "avg_pct": 55.1,
+  "avg_pct": 55.0,
   "engaged": 330,
   "eng_share": 0.289
  },
@@ -204,7 +204,7 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.742,
+  "reward": 5.744,
   "avg_s": 28.0,
   "avg_pct": 47.5,
   "engaged": 518,
@@ -298,14 +298,14 @@
    "first_clip": null
   },
   "title": "Only True Bible Readers Pass This \ud83d\udcdd",
-  "views": 1163,
+  "views": 1171,
   "views_24h": 1100,
   "eng_24h": [
    12,
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.497,
+  "reward": 6.5,
   "avg_s": 37.0,
   "avg_pct": 60.3,
   "engaged": 478,
@@ -331,7 +331,7 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9",
-  "views": 1116,
+  "views": 1113,
   "views_24h": 1108,
   "eng_24h": [
    11,
@@ -365,7 +365,7 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14",
-  "views": 1147,
+  "views": 1149,
   "views_24h": 1143,
   "eng_24h": [
    7,
@@ -401,7 +401,7 @@
    "first_clip": null
   },
   "title": "Can You Get 10/10 On This Animal Quiz? \ud83d\udcdd",
-  "views": 1108,
+  "views": 1137,
   "views_24h": 1103,
   "eng_24h": [
    15,
@@ -430,7 +430,7 @@
    "first_clip": null
   },
   "title": "Find the odd flag! Find the odd flag \ud83d\udea9",
-  "views": 1108,
+  "views": 1151,
   "views_24h": 1101,
   "eng_24h": [
    4,
@@ -458,7 +458,14 @@
    "theme_format": "grape",
    "first_clip": null
   },
-  "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25"
+  "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
+  "views": 680,
+  "views_24h": 680,
+  "eng_24h": [
+   1,
+   0
+  ],
+  "age_24h": 36.8
  },
  {
   "id": "a3JV0XbkyW4",
@@ -482,7 +489,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd"
+  "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
+  "views": 876,
+  "views_24h": 876,
+  "eng_24h": [
+   4,
+   1
+  ],
+  "age_24h": 30.6
  },
  {
   "id": "JAHMTIKSFdU",
