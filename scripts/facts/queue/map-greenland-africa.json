@@ -292,14 +292,49 @@
     5
    ],
    "checked": "opened"
+  },
+  {
+   "name": "University of Tennessee Geography (The Conversation): Mercator shows Greenland nearly the size of Africa, Africa is about 14 times larger",
+   "url": "https://geography.utk.edu/jack-swab-derek-alderman-in-the-conversation-world-maps-get-africas-size-wrong-cartographers-explain-why-fixing-it-matters/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Harvard Gazette, Correcting the world map (Africa about 14 times larger than Greenland; Mercator made for navigation)",
+   "url": "https://news.harvard.edu/gazette/story/2026/10/correcting-the-world-map/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Geoscience Australia, Area of Australia (7,688,287 square km)",
+   "url": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "Greenland's 2.17 million square km is the World Factbook figure (2,166,086) as listed by Wikipedia; ESA only says more than 2 million.",
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "writer run 51626428030, second session",
   "changed": [
+   "The Greenland area of 2.17 million square km had no opened page (the CIA World Factbook is offline); the 'about fourteen times' now rests on University of Tennessee and Harvard Gazette, and Africa 30.34 / 14 = 2.17 agrees",
+   "Geoscience Australia added for 'more than three times' (7.69 / 2.17 = 3.5)"
+  ],
+  "note": "Greenland's 2.17 million square km is the World Factbook figure (2,166,086) as listed by Wikipedia; ESA only says more than 2 million.",
+  "pass1_changed": [
    "hook picture: the wall map with its oversized Greenland, no longer a globe that shows the true size"
   ]
  }
