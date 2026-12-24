@@ -34,14 +34,14 @@ REFRESH_CALLS = 3  # units a day kept for older Shorts, so the medians stay true
 RETRY_DAYS = 14  # a channel that was looked at and refused is not paid for again before that
 EXAMPLES = ("KpIaB5jsZe0 pwa8RDRpiEo 0vEmfVG3SWw IvtBSfEWkIE pIe9VzSO_zE -WU9TYg0210 zPZJkaxme0c ROu2x-yKfgc bGOvqR8Q6hQ "
             "iEwq8Jee0FI gCGnqixxNIA LIFefwugizA TRUkQ1wbV2E IeQ-zgcPlGQ exlJnSDeGxk fVBnlaGtYX4 q2bTA3miiu4").split()
-QUERIES = [  # Monday .. Sunday
-    ("3D animation story", "why explained 3D animation"),
-    ("true story animated", "how it works 3D animation"),
-    ("what happens if 3D animation", "animated history story"),
-    ("3D animated short story twist", "why are they designed like this animation"),
-    ("blender animation story", "secret trick restaurant 3D animation"),
-    ("the man who true story 3D animation", "how was it made ancient 3D animation"),
-    ("survival story 3D animation", "cartoon explains why"),
+QUERIES = [  # Monday .. Sunday. Short ones: "3D animated short story twist #shorts" gave 57 results with a handful over 10,000 views
+    ("3d animation story", "how it works animation"),
+    ("true story animated", "why explained 3d animation"),
+    ("what happens if 3d animation", "animated story"),
+    ("3d animation facts", "why animation"),
+    ("blender animation story", "3d animation explained"),
+    ("history animated", "3d animation how"),
+    ("survival story animation", "cartoon explains"),
 ]
 # the look: said in the title, the description, the tags or the channel's own text
 STYLE = re.compile(r"(?i)\b3d\b|3danimat|blender|animat(ed|ion)|cartoon|\bcgi\b|unreal engine|motion ?graphics?|stick ?figure|stickman")
@@ -172,7 +172,7 @@ def scroll(state, api, now, explain=lambda *a: None):
     after = (now - dt.timedelta(days=SEED_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ")
     state["queries"] = list(QUERIES[now.weekday()][:SEARCHES_PER_DAY])
     for q in state["queries"]:
-        s = api.get("search", part="id", q=q + " #shorts", type="video", videoDuration="short", order="viewCount", publishedAfter=after,
+        s = api.get("search", part="id", q=q, type="video", videoDuration="short", order="viewCount", publishedAfter=after,
                     maxResults=50, regionCode="US", relevanceLanguage="en")
         for i in s.get("items", []):
             if i.get("id", {}).get("videoId"): found.setdefault(i["id"]["videoId"], q)
@@ -205,8 +205,9 @@ def scroll(state, api, now, explain=lambda *a: None):
     room = max(0, (api.left() - must - 1) // 2)
     looked = {}
     if new and room:
-        for c in api.many("channels", new[:min(room, 50)], part=CH_PARTS):
-            ch = {"from": "search", "since": today, "videos": {}}; set_channel(ch, c)
+        for x in api.many("channels", new[:min(room, 50)], part=CH_PARTS):
+            c, ch = x["id"], {"from": "search", "since": today, "videos": {}}
+            set_channel(ch, x)
             take(ch, api.many("videos", read_list(api, ch), part=V_PARTS), now)
             why = vet(ch, now)
             explain("channel", why or "NEW SEED", ch["name"], ch["subs"], [r["t"][:60] for r in list(ch["videos"].values())[:6]])
