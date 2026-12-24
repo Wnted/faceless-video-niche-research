@@ -78,7 +78,7 @@ HOSTS = ("nasa.gov", "esa.int", "usgs.gov", "noaa.gov", "stsci.edu", "hubblesite
 # The one-hour episodes (001 to 009): the numbers they were written to. Their pictures are named for what they show, so nothing may go to stock search.
 ONE_HOUR = {"words": (8000, 11000), "minutes": (50, 85), "sources": 12, "visuals": (4, 40), "chapter_words": 200, "pinned": 1.0}
 TWO_HOUR = {"words": WORDS, "minutes": MINUTES, "sources": MIN_SOURCES, "visuals": (6, 10), "chapter_words": 300, "pinned": PINNED_MIN}
-ONE_HOUR_HOSTS = ("en.wikipedia.org",)
+ONE_HOUR_HOSTS = ("en.wikipedia.org", "images.metmuseum.org")
 ONE_HOUR_ALSO = ("014",)  # numbered after the two-hour ones, but history: one hour long and shown with historical art
 
 UNITS = "zero two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " \

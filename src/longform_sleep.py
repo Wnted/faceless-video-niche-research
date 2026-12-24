@@ -21,7 +21,7 @@ an episode without that file is never uploaded on its own (stock search put a so
 Writes out/sleep-<stamp>.mp4/.jpg/.json for upload_youtube.py; state/longform_sleep.json keeps the made list.
 --test: 2 chapters, no state.  --episode ID: that episode, used or not (with --unused: only if it was never uploaded).  --min-sec / --max-sec: length window of the mix.
 """
-import argparse, datetime as dt, json, random, re, subprocess, sys, tempfile, time, zlib
+import argparse, collections, datetime as dt, json, random, re, subprocess, sys, tempfile, time, zlib
 from pathlib import Path
 import numpy as np
 
@@ -149,7 +149,9 @@ class Clips:
     A NASA clip may also carry "frame": {} (how the picture is laid out: "crop" [x0, y0, x1, y1] as shares of the picture, "fit" pad or
     cover, "focus", "grow", see nasa_media.frame_picture, and "lift", a gamma over 1 for a dim picture that GRADE would turn black), so a
     planet on a black sky stays whole and visible; "concept": true (puts the
-    "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video."""
+    "Artist's concept" plate on it); and "video": true with "start" and "sec" for an approved stretch of a NASA video.
+    pd:<museum>-<object>-<crop> = a public domain picture from a museum's open access collection: laid out like a NASA still, with its
+    collection, accession number, licence and object page on the clip; the description says that the pictures are historical art."""
     WAIT_MAX = 900  # seconds
 
     def __init__(self, episode, tmp, search=None):
@@ -183,20 +185,16 @@ class Clips:
     def fetch(self, cid):
         out = self.dir / (re.sub(r"\W", "_", cid) + ".mp4")
         if out.exists(): return out
-        url = self.clips[cid]["url"]
-        for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
-            r = self.get(u)
-            if r.ok: break
-        r.raise_for_status()
+        content = self.download(cid)
         m = self.clips[cid]
         if m.get("video"):
             import nasa_media as N
-            raw = out.with_suffix(".src.mp4"); raw.write_bytes(r.content)
+            raw = out.with_suffix(".src.mp4"); raw.write_bytes(content)
             N.video_clip(raw, out, m["sec"], True, {"start": m.get("start", 0), "length": m["sec"], "focus": m.get("frame", {}).get("focus"),
                                                     "is_artist_concept": bool(m.get("concept"))})
             raw.unlink(missing_ok=True)
-        elif cid.startswith("nasa:"):  # a still: 20 s of video, build() adds the slow zoom
-            jpg = out.with_suffix(".jpg"); jpg.write_bytes(r.content)
+        elif cid.startswith(("nasa:", "pd:")):  # a still: 20 s of video, build() adds the slow zoom
+            jpg = out.with_suffix(".jpg"); jpg.write_bytes(content)
             from PIL import Image
             w = Image.open(jpg).width
             if w < 600: raise RuntimeError(f"only {w} px wide")
@@ -206,9 +204,19 @@ class Clips:
             else: how = ["-loop", "1", "-t", "20", "-i", str(jpg), "-vf", fill, "-r", "30", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16"]
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *how, str(out)], check=True)
         else:
-            out.write_bytes(r.content)
+            out.write_bytes(content)
         if facts._probe_ok(out): return out
         out.unlink(missing_ok=True); raise RuntimeError("not a playable video")
+
+    def download(self, cid):
+        url = self.clips[cid]["url"]; kept = self.dir / f"museum_{zlib.crc32(url.encode())}"  # several approved crops can come from one museum file
+        if kept.exists(): return kept.read_bytes()
+        for u in dict.fromkeys(url.replace("~large.", f"~{size}.") for size in ("large", "orig", "medium")):  # NASA has no ~large for smaller pictures
+            r = self.get(u)
+            if r.ok: break
+        r.raise_for_status()
+        if cid.startswith("pd:"): kept.write_bytes(r.content)
+        return r.content
 
     def lay_out(self, jpg, m):
         """Writes the picture back as one 1920x1080 frame, laid out as the pin file says and with the concept plate if it needs one."""
@@ -267,7 +275,15 @@ class Clips:
         by = sorted({self.clips[i].get("by", "") for i in ids if i.startswith("nasa:")} - {""})
         return "\n".join(([f"Stock video: {' and '.join(stock)}."] if stock else []) +
                          (["Space images from NASA's image library. Some are artist's concepts, not photographs. " + (self.note + " " if self.note else "") + "No endorsement implied. "
-                           "Credits: " + "; ".join(by) + "."] if by else []))
+                           "Credits: " + "; ".join(by) + "."] if by else []) + self.credit_museums(ids))
+
+    def credit_museums(self, ids):
+        """pd: = a public domain picture from a museum's open access collection. The film must say that old art is old art."""
+        used = {self.clips[i]["page"]: self.clips[i] for i in ids if i.startswith("pd:")}
+        if not used: return []
+        by = [b for b, _ in collections.Counter(m["by"] for m in used.values() if m["by"] != "Unknown maker").most_common()]
+        return ["The pictures are historical art: paintings, prints, drawings, photographs and objects, not images of the day described. " + (self.note + " " if self.note else "") +
+                f"All are in the public domain, from the open access collections of {' and '.join(sorted({m['collection'] for m in used.values()}))}. By " + "; ".join(by) + "."]
 
 
 def stamp_of(sec):

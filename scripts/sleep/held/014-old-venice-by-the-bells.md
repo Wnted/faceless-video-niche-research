@@ -3,8 +3,8 @@ order: 16
 not_before: 2027-01-22
 title: Daily Life in Old Venice, Bell by Bell | {length} History Documentary for Sleep
 alt_title: A Day and a Night in Venice at Carnival Time | {length} History Documentary for Sleep
-thumb_text: BELL BY BELL
-thumb_subject: gondola
+thumb_text: OLD VENICE
+thumb_subject: masquerader
 intro: Tonight we are going to Venice, in the winter of seventeen fifty-one. The streets there are made of water, and the hours are kept by five bells in a tall brick tower. We will stay for one night and one day, and nothing will be asked of you.
 intro_visual: evening over the domes of Venice
 tags: Venice, daily life in history, history for sleep, sleep documentary, Venetian carnival, gondola, bedtime history, Canaletto, eighteenth century
@@ -117,7 +117,7 @@ visuals: walkers in the winter dark
 There have been laws about all this for a very long time. In the twelve hundreds, the Great Council had to forbid people in masks from throwing eggs at each other. They were rather elegant eggs. The shells were filled with rose water, and young men tossed them at their friends, or toward a balcony, at a girl they admired.
 
 visuals: players and little stages
-Tonight there is music under the arches. Four street players stand in a ring, and a small dog in a ruff goes round and round on its hind legs. An artist named Gaetano Zompini is drawing people like these, at about this very time. We will meet him again when it is light. For now the crowd drifts, and murmurs, and glows a little, white face beside white face, like moths around the lamps.
+Tonight there is music under the arches. Three men are singing and playing, and a boy goes round with a hat. A little farther on, a man with a pipe and a drum has two small dogs, who stand up and dance. An artist named Gaetano Zompini is drawing people like these, at about this very time. We will meet him again when it is light. For now the crowd drifts, and murmurs, and glows a little, white face beside white face, like moths around the lamps.
 
 
 ## Four Small Rooms
@@ -271,10 +271,10 @@ visuals: a water carrier of Venice
 The whole square is really a cup, then, and the houses are standing round its rim. An iron lid is kept over the opening, so that nothing falls in, neither a cat nor a child. In a dry spell the wells run low, and boats bring fresh water across from the rivers of the mainland. Today there is no need. It rained last week, or so we shall suppose.
 
 visuals: people meeting in a small square
-In the morning, women come here with copper buckets. The buckets knock together, a round, sleepy note, and it can be heard in every kitchen around. This is where a street learns its news. Who came home at dawn, still in his mask? Whose daughter is to be married? The rope runs over the stone, in the same groove it has always run in, and a full bucket comes up, trembling, with a piece of the sky in it.
+Not every house has a well of its own. In one print of this time, a young woman has come from the wellhead with a yoke on her shoulder and a bucket at each end of it, and she has stopped to let a boy drink. The verse beneath her says that the water is sweet, and as clear as a mirror. All morning the rope runs over the stone, in the same groove it has always run in, and another bucket comes up, trembling, with a piece of the sky in it.
 
 visuals: a street of steps and washing
-They greet each other as they come and go. One of the old Venetian greetings is s'ciao, which means your servant, or, more plainly, I am at your service. It will be worn smooth by use, like the edge of the well. In the end it will be only one short, friendly sound, ciao, and people will say it on the other side of the earth.
+This is where a street learns its news, and people greet each other as they come and go. One of the old Venetian greetings is s'ciao, which means your servant, or, more plainly, I am at your service. It will be worn smooth by use, like the edge of the well. In the end it will be only one short, friendly sound, ciao, and people will say it on the other side of the earth.
 
 
 ## The House of a Thousand Hammers
@@ -322,19 +322,19 @@ visuals: street sellers drawn by Zompini
 Follow any narrow street away from the market, and the voices follow you. Much of what a household needs comes walking past the door. Gaetano Zompini began to draw these people in about seventeen fifty. He was a painter from the mainland, fifty years old, and he had painted saints and ancient heroes without anybody becoming very excited. Now he turned to men with baskets.
 
 visuals: the chimney sweep
-Look, here is a chimney sweep, with his long rope and his bundle of twigs, and a small boy behind him. They have walked a long way together this morning. The sweep looks tired, and the boy looks sooty. They are both looking up.
+Look, here is the chimney sweep, the very first plate in the book. He is bent under a pole much longer than himself, with a great round brush at the end of it. Under every picture there are a few lines of verse, in the speech of Venice. The sweep says that he wears himself out by day and by night, so that the city will be clean and safe.
 
-visuals: draper, basket seller and peep show
-Here is a man selling cloth from door to door, with the bolt over his shoulder and a measuring stick in his hand. Here is a woman with a hot pan, cooking something for people who cannot wait. And here is a box on legs, with a little window in the side. For a small coin a child may put one eye to it, and see another city.
+visuals: knife grinder and peep show
+Here is a knife grinder, with his wheel on a barrow and a boy to help him turn it. He walks about all day, he says, and now and then he shouts. Here is a man sitting on the ground in the middle of a broken chair. He has come all the way from Cadore, up in the mountains, to put new straw in the seats of Venice. And here is a big box on legs, and a small boy on a stool, looking in. The showman calls it the New World. It costs one coin for each head.
 
 visuals: hot food in the street
-If it is a cook you have stopped for, and it is carnival, then the answer is fritole. They are round lumps of dough with raisins and pine nuts, dropped into hot oil until they are brown. They belong to this season and to no other. You are given them in your hand, much too hot, and you have to stand in the street, breathing in and out, being happy.
+In one picture there is a cloud of smoke, and in the middle of it sits a cook with a very large pan. This is the seller of fritole. They are round lumps of dough with raisins in them, dropped into hot oil until they are brown, and carnival is their season. You are given them in your hand, much too hot, and you have to stand in the street, breathing in and out, being happy.
 
 visuals: street musicians and dogs
-Zompini's drawings became a book in seventeen fifty-three. The rich had always had their faces painted, and now, for once, somebody had taken the same care over a sweep and a seller of baskets. The people in it have no names. But you can see how one of them shifts the weight from a sore shoulder. You feel you would know him again.
+Zompini's drawings became a book in seventeen fifty-three. The rich had always had their faces painted, and now, for once, somebody had taken the same care over a sweep and a mender of chairs. The people in it have no names. But you can see how one of them shifts the weight from a sore shoulder. You feel you would know him again.
 
 visuals: women and children at the door
-Slowly the calling moves on. It turns a corner, and grows thin, and turns another. Somewhere above us a window is pushed open, and a basket comes down on a string, and waits, turning a little, and goes up again with something in it.
+Slowly the calling moves on. A boat stops at a water door, and bundles of firewood are handed in. A fish seller holds out his flat basket at the foot of some steps, and a cat looks round the edge of a skirt. The voices turn a corner, and grow thin, and turn another. Somewhere above us a window is pushed open, and a basket comes down on a string, and waits, turning a little, and goes up again with something in it.
 
 
 ## The Bell That Trots
@@ -391,7 +391,7 @@ visuals: glassblowers at their benches
 The glassmakers live well, but on a string. They may not leave the island without permission. In return, they have honors that other craftsmen can only dream about. A glassmaker's daughter can marry a nobleman, and her children will be noble. And in the hot part of summer the furnaces are let go out, and nobody blows any glass at all.
 
 visuals: glass on a dark table
-In winter, though, it must be the best place in the lagoon. There is a boy whose whole task is to carry finished pieces to the cooling oven, one at a time. He walks as you would walk with a sleeping bird. All along the shelf stand the cups and bowls and little bottles, and each of them has a very small window in its side, where it has caught the light of the door.
+In winter, though, it must be the best place in the lagoon. There is a boy whose whole task is to carry finished pieces to the cooling oven, one at a time. He walks as you would walk with a sleeping bird. All along the shelf stand the cups and bowls and little bottles, and each of them has a very small window in its side, where it has caught the light of the door. Before long a seller will carry them through Venice in two deep baskets, and call out what they are.
 
 
 ## Needle and Pastel
