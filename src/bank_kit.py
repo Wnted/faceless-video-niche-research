@@ -131,7 +131,7 @@ def sheet(w, h, m, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, curl=0.0, n=14, uv
 import bank_looks as LK
 BROW = {"man": "#2a1a10", "clerk": "#4a372a", "lawyer": "#6d6660", "junior": "#7a4a22", "judge": "#8f8c88"}
 LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0), "shoes04": dict(val=.12)}, "lawyer": {"male_elegantsuit01": dict(d="suit_lawyer.png")}, "junior": {"male_elegantsuit01": dict(d="suit_junior.png")}, "judge": {"male_elegantsuit01": dict(d="suit_judge.png")}}
-SKIN = {"man": dict(red=.55, bag=.55, beard=.50, tint=(1, .97, .94), val=.86), "clerk": dict(red=.35, bag=.50, beard=0, tint=(1, .98, .96), val=.92), "lawyer": dict(red=.80, bag=.40, beard=.22, tint=(1, .95, .92), val=.88), "junior": dict(red=.55, bag=.25, beard=.05, tint=(1, .98, .97), val=.92), "judge": dict(red=.35, bag=.45, beard=0, tint=(1, .98, .97), val=.92)}
+SKIN = {"man": dict(red=.60, bag=.65, beard=.85, tint=(1, .97, .94), val=.86), "clerk": dict(red=.35, bag=.50, beard=0, tint=(1, .98, .96), val=.92), "lawyer": dict(red=.80, bag=.40, beard=.22, tint=(1, .95, .92), val=.88), "junior": dict(red=.55, bag=.25, beard=.05, tint=(1, .98, .97), val=.92), "judge": dict(red=.35, bag=.45, beard=0, tint=(1, .98, .97), val=.92)}
 
 def skin(name):
     """Skin with pores, blotches, red nose and cheeks, tired eyes and beard shadow. The detail sits in the resting body, so it moves with the face."""

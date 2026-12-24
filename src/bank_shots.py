@@ -51,10 +51,10 @@ def shot(f): S[f.__name__] = f; return f
 
 
 # ---------------------------------------------------------------- his flat
-def desk(lamp_on=True, glow="#8fb8e6", mon=True):
+def desk(lamp_on=True, glow="#8fb8e6", mon=True, kb=True):
     flat(); dim("#0d1420", .35); mo = mon and monitor(loc=(.17, -.84, .76), rot=PI + .12, glow=glow, s=3.2)
     if lamp_on: lamp(loc=(.56, -.52, .76), at=(-.55, -.05, 0), power=22)
-    keyboard(loc=(0, -.55, .762)); mug(loc=(-.42, -.50, .76)); stack(None, (-.62, -.78, .76), 9, 3); area((-1.1, .3, 2.1), (0, 0, 1.2), 14, .8, "#5f8fe0"); area((.1, -.80, 1.12), (0, 0, 1.15), 3.4, .34, "#a9ccff"); return mo
+    kb and keyboard(loc=(0, -.55, .762)); mug(loc=(-.42, -.50, .76)); stack(None, (-.62, -.78, .76), 9, 3); area((-1.1, .3, 2.1), (0, 0, 1.2), 14, .8, "#5f8fe0"); area((.1, -.80, 1.12), (0, 0, 1.15), 3.4, .34, "#a9ccff"); return mo
 
 @shot
 def rewrite():
@@ -64,7 +64,7 @@ def rewrite():
     area((-.35, .25, .30), (0, 0, 0), 4.6, .16, "#ffd9a2"); area((.4, -.1, .4), (0, 0, 0), 2.6, .3, "#8fb0f0"); c = cam(60)
     def up(q, t):
         x = .30 + .70 * lin(t, 0, .16); on = t >= .36; st.hide_render = a.hide_render = on; st.scale = (x, 1, 1); st.location.x = -.085 * (1 - x); b.hide_render = not on; g = lin(t, .36, .46); b.location.z = z + .10 * (1 - g) ** 2; sh = max(0, 1 - abs(t - .47) / .16) if t > .44 else 0
-        aim(c, mix((-.035, -.215, .235), (.012, -.165, .215), ez(q)), (.0 + .002 * sh * math.sin(t * 95), .008 + .002 * sh * math.sin(t * 70), 0), roll=mix(-7, 2, ez(q)), fstop=9, focus=(0, .005, 0))
+        aim(c, mix((-.035, -.250, .285), (.012, -.205, .262), ez(q)), (.0 + .002 * sh * math.sin(t * 95), .008 + .002 * sh * math.sin(t * 70), 0), roll=mix(-7, 2, ez(q)), fstop=9, focus=(0, .005, 0))
     return up
 
 @shot
@@ -73,9 +73,9 @@ def signed():
     dim("#1b2222", .5); box(3, 3, .04, wood("#3b2314", .35), (0, 0, -.021), bev=0); contract(rows=[("INTEREST", "0%", "#8c1610"), ("FEES", "0", "#8c1610"), ("LIMIT", "NONE", "#8c1610")], signed=1)
     st = stamp(); se = seal(None, (.055, -.098, .0022), .03); f = Figure("clerk", loc=(.03, .56, -1.02), turn=0, hair=False); area((-.5, .3, .6), (0, 0, 0), 9, .4, "#ffe2b8"); area((.7, -.2, .5), (0, 0, 0), 4, .4, "#8fb7ff"); c = cam(55)
     def up(q, t):
-        h0 = .36; z = .15 * (1 - lin(q, h0 - .16, h0) ** 2) if q < h0 else .17 * ph(q, h0 + .20, h0 + .52); y = .10 * ph(q, h0 + .20, h0 + .6); st.location = (.055, -.098 + y, .003 + z); se.scale = (1, 1, 1) if q >= h0 else (.001,) * 3
+        h0 = .36; z = .13 * (1 - lin(q, h0 - .16, h0) ** 2) if q < h0 else .075 * ph(q, h0 + .20, h0 + .52); y = .085 * ph(q, h0 + .20, h0 + .6); st.location = (.055, -.098 + y, .003 + z); se.scale = (1, 1, 1) if q >= h0 else (.001,) * 3
         grip(f, Vector((.055, -.098 + y, z + .068)), FIST, dict(to=(.5, 0, .9)), pose=body(t, 40, 10)); s = hit(q, h0, .2)
-        aim(c, (-.10 + .005 * s * math.sin(t * 90), -.44, .34 + .007 * s * math.sin(t * 77)), (.030, -.065, .045), focus=(.05, -.1, .01), fstop=5.6, lens=48 + 6 * ez(q))
+        aim(c, (-.10 + .005 * s * math.sin(t * 90), -.48, .36 + .007 * s * math.sin(t * 77)), (.035, -.070, .030), focus=(.05, -.1, .01), fstop=5.6, lens=46 + 4 * ez(q))
     return up
 
 @shot
@@ -236,7 +236,7 @@ def cut():
 @shot
 def double():
     """Twelve bundles: the fine twice."""
-    cash_table(); pl = pile(12, 2); o = [cash(None, i) for i in range(12)]; c = cam(35)
+    cash_table(); pl = pile(12, 2); o = [cash(None, i) for i in range(12)]; c = cam(46)
     def up(q, t):
         for i, (x, y, z, r) in enumerate(pl): h = 0 if i < 6 else drop(q, .16 + .015 * (i - 6), 1.0, .20); o[i].location = (x, y, z + h); o[i].rotation_euler = (h * .3, h * .2, r + h * .4)
         s = hit(q, .24, .25); aim(c, (mix(-.26, -.22, q), mix(-.80, -.70, q), .44 + .012 * s * math.sin(t * 80)), (.012, 0, .03), roll=2)
@@ -269,7 +269,7 @@ def mails():
     e = envelope(c="#ddd6c2", face="TO: THE BANK"); f = Figure("man", "court", loc=(.40, -.10, 0), turn=212); spot((-1.6, -1.6, 4), (0, .5, 1.3), 420, 50, "#ffb56a", r=.12); area((2.4, -1.5, 2.6), (.2, 0, 1.4), 60, 1, "#6f9cf0"); sn = snow(130, (-1.6, -.9, .2), (1.6, .9, 3.2), r=.0042); sn2 = snow(420, (-7, 1.5, 0), (7, 9, 8), seed=4, r=.014); c = cam(46)
     def up(q, t):
         sn(t); sn2(t); k = ph(q, .12, .60); y = mix(.10, .50, k); e.location = (0, y, 1.41); e.rotation_euler = (0, 0, PI / 2); e.hide_render = False
-        l = Vector((.02, min(y, .47) - .075, 1.412)); grip(f, l, dict(to=f.L((.06, .1, 1.45)), pole=f.L((.9, .1, 1.0)), dir=f.Ld((-.25, .95, -.05)), palm=f.Ld((.1, .1, -1)), curl=[.15, .22, .25, .30, .35], thumb=.75), dict(to=(-.27, -.05, .86)), sd="L", pose=body(t, 6, 6, 8), face=fmix("sly", {"mouth-corner-puller": .5}, k), gaze=(0, 6)); aim(c, mix((-1.25, -1.35, 1.62), (-1.05, -1.05, 1.60), ez(q)), (.20, .18, 1.38), roll=-2, fstop=2.4, focus=(.15, .1, 1.45))
+        l = Vector((.02, min(y, .47) - .075, 1.412)); grip(f, l, dict(to=f.L((.06, .1, 1.45)), pole=f.L((.9, .1, 1.0)), dir=f.Ld((-.25, .95, -.05)), palm=f.Ld((.1, .1, -1)), curl=[.15, .22, .25, .30, .35], thumb=.75), dict(to=(-.27, -.05, .86)), sd="L", pose=body(t, 6, 6, 8), face=fmix("sly", {"mouth-corner-puller": .5}, k), gaze=(0, 6)); aim(c, mix((-1.25, -1.35, 1.62), (-1.05, -1.05, 1.60), ez(q)), (.10, .24, 1.36), roll=-2, fstop=2.4, focus=(.15, .1, 1.45))
     return up
 
 
@@ -296,7 +296,7 @@ def unread():
 @shot
 def card_lands():
     """He tips the bank's envelope, the card slides out on the desk."""
-    desk(mon=False); k = card(); e = empty((0, -.33, .905), (math.radians(30), 0, 0)); en = envelope(e, w=.20, h=.105); f = Figure("man", loc=(0, .06, SZ - .02)); c = cam(48); spot((.5, -.4, 1.5), (0, -.5, .80), 16, 40, "#ffe0b0"); area((0, -1.2, 1.3), (0, -.4, .9), 4, .4, "#dfe9ff")
+    desk(mon=False, kb=False); k = card(); e = empty((0, -.33, .905), (math.radians(30), 0, 0)); en = envelope(e, w=.20, h=.105); f = Figure("man", loc=(0, .06, SZ - .02)); c = cam(48); spot((.5, -.4, 1.5), (0, -.5, .80), 16, 40, "#ffe0b0"); area((0, -1.2, 1.3), (0, -.4, .9), 4, .4, "#dfe9ff")
     def up(q, t):
         x = lin(q, .10, .30); y = lin(q, .30, .42); a, b, d_ = Vector((0, -.335, .897)), Vector((0, -.425, .845)), Vector((-.01, -.50, .7865)); k.location = a.lerp(b, x * x) if q < .30 else b.lerp(d_, y); k.rotation_euler = (math.radians(30) * (1 - y), 0, .12 * y); g = ph(q, .42, .62); tilt = 30 + 6 * math.sin(t * 16) * (q < .3); e.rotation_euler = (math.radians(mix(tilt, 8, ph(q, .5, .8))), 0, 0)
         f.pose(body(t, 14, 16, 0, 0, True), {sd: dict(to=(s_ * .150, -.235, 1.385 + .01), pole=(s_ * .6, .1, 1.0), dir=(-s_ * .25, -.95, -.05), palm=(-s_ * .9, 0, -.35), curl=.40, thumb=.55) for sd, s_ in (("L", 1), ("R", -1))}, blink(fmix("focus", {"eyebrows-left-up": .9, "eyebrows-right-up": .8, "mouth-corner-puller": .35, "eye-left-opened-up": .3, "eye-right-opened-up": .3}, g), t, (.95,)), (0, 20)); aim(c, mix((.20, -1.46, 1.36), (.10, -1.24, 1.26), ez(q)), (0, -.15, 1.00), roll=4)
@@ -344,12 +344,12 @@ def across(his=(0, -1.30), bank=(.0, .12)):
 @shot
 def slide():
     """He pushes his contract over the table to the bank's lawyers."""
-    m, l, g = across(); d = contract(rows=HISROWS, signed=2); fo = FOLDER(); c = cam(44)
+    m, l, g = across(); d = contract(rows=HISROWS, signed=2); fo = FOLDER(); c = cam(41)
     def up(q, t):
         k = ph(q, .16, .62); y = mix(-.90, -.46, k); d["root"].location = (.0, y, .7865); d["root"].rotation_euler = (0, 0, PI + .06); w = (.03, y - .17, .806)
         m.pose(body(t, mix(8, 24, k), mix(8, 2, k)), {"R": dict(to=m.L(w), pole=m.L((.7, -1.5, 1.1)), dir=m.Ld((-.1, 1, -.10)), palm=(0, 0, -1), curl=.08), "L": dict(to=(.27, -.05, .86))}, fmix("none", "smug", ph(q, .5, .8)), (0, mix(18, -2, ph(q, .5, .7))))
         l.pose(body(t, 4, mix(0, 16, ph(q, .35, .7))), STAND, fmix("smug", "hm", ph(q, .5, .8)), (0, mix(0, 16, ph(q, .35, .7)))); g.pose(body(t, 0, 4, -8, 0, ph_=2), {"L": dict(to=(.10, -.20, 1.10), dir=(-.9, -.3, .1), palm=(0, 1, 0), curl=.5), "R": STAND["R"]}, FACES["smug"], (-10, 6)); fo.location = tuple(g._m() @ Vector((.02, -.215, 1.16))); fo.rotation_euler = (.1, .08, g.root.rotation_euler.z)
-        aim(c, mix((2.75, -2.55, 1.72), (2.35, -2.25, 1.66), ez(q)), (0, -.52, 1.22), roll=-2)
+        aim(c, mix((2.75, -2.55, 1.72), (2.35, -2.25, 1.66), ez(q)), (0, -.62, 1.22), roll=-2)
     return up
 
 @shot
@@ -413,7 +413,7 @@ def page():
 
 @shot
 def clause():
-    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO"); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(37)
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO"); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(47)
     def up(q, t): k = ph(q, .18, .45); hl.scale = (max(.001, k), 1, 1); hl.location = (-.096 * (1 - k), .297 * .13, .0008); aim(c, mix((-.05, -.24, .40), (.0, -.13, .335), ez(q)), mix((0, .035, 0), (0, .032, 0), ez(q)), roll=mix(6, -2, q), fstop=8, focus=(0, .04, 0))
     return up
 
@@ -427,7 +427,7 @@ def bill():
         a = [.0, W(0, 0) + .10, W(3) - .02, W(3) + .10]; tt = W(7) - .01; bt = W(8) - .01
         for g, x in zip(rows, a): u = lin(q, x, x + .05); g.scale = (1, 1, 1) if q >= x or x == 0 else (.001,) * 3; g.location = (0, 0, .05 * (1 - u) ** 2 if x else 0)
         ln.scale = (max(.001, lin(q, tt - .05, tt)), 1, 1); u = lin(q, bt, bt + .05); T_.scale = (1, 1, 1) if q >= bt else (.001,) * 3; T_.location = (0, 0, .08 * (1 - u) ** 2); s = hit(q, bt + .05, .12); v = ph(q, tt - .08, bt + .06)
-        aim(c, mix(mix((-.03, -.10, .33), (.02, -.05, .29), lin(q, 0, tt)), (-.015, -.19, .235 - .02 * lin(q, bt, 1)), v), (0 + .003 * s * math.sin(t * 90), mix(.050, -.048, v) + .003 * s * math.sin(t * 73), 0), roll=mix(4, -4, v), fstop=9, focus=(0, mix(.05, -.05, v), 0))
+        aim(c, mix(mix((-.03, -.10, .52), (.01, -.05, .475), lin(q, 0, tt)), (-.012, -.21, .365 - .03 * lin(q, bt, 1)), v), (0 + .003 * s * math.sin(t * 90), mix(.050, -.048, v) + .003 * s * math.sin(t * 73), 0), roll=mix(4, -4, v), fstop=9, focus=(0, mix(.05, -.05, v), 0))
     return up
 
 @shot
@@ -543,7 +543,7 @@ def plan(words):
     return [{"shot": c[0], "f0": a, "f1": b, "q": [round((w[1] * FPS - a) / (b - a), 3) for w in ws if a - 2 <= w[1] * FPS < b - 1]} for c, a, b in zip(CUTS, f, f[1:])]
 
 # The picture moved up (part of its height) and the lens widened, so that what matters stays over the captions and the app's own text
-FRAME = {"hero": (.05, 1), "unread": (.13, 1), "advert": (.06, 1), "scanner_": (.20, .74), "creative": (.12, 1), "signs": (.08, 1), "office_": (.13, 1), "card_lands": (.18, .80), "overdue": (.05, 1), "kill": (.24, .85), "slide": (.12, 1), "judge_": (.17, 1), "wall": (.10, 1), "evidence": (.17, 1), "dropped": (.12, 1), "theend": (.06, 1), "newcard": (.18, 1)}
+FRAME = {"hero": (.10, 1), "unread": (.13, 1), "rewrite": (.07, 1), "signed": (.10, 1), "realize": (.09, 1), "signature": (.10, 1), "bill": (.12, 1), "clause": (.06, 1), "mails": (.05, 1), "double": (.04, 1), "advert": (.06, 1), "scanner_": (.20, .74), "creative": (.12, 1), "signs": (.08, 1), "office_": (.13, 1), "card_lands": (.22, .84), "overdue": (.05, 1), "kill": (.24, .85), "slide": (.12, 1), "judge_": (.17, 1), "wall": (.10, 1), "evidence": (.17, 1), "dropped": (.12, 1), "theend": (.06, 1), "newcard": (.18, 1)}
 
 def render(pl, ks, out, scale, samples, only=()):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); by = {}

@@ -60,7 +60,7 @@ class Strands:
         if name == "man": w *= 1 - .45 * np.exp(-((az - 38) / 14) ** 2) * (el < 72)
         if name == "lawyer": w *= 1 - .75 * np.clip((el - 62) / 18, 0, 1) * (d[:, 1] > -.05)
         ti, bc = scatter(b, T, w, q["n"], rng); X = (b[T[ti]] * bc[..., None]).sum(1); N_ = unit(np.cross(b[T[ti, 1]] - b[T[ti, 0]], b[T[ti, 2]] - b[T[ti, 0]])); N_ *= np.sign((N_ * (X - c)).sum(1, keepdims=True))
-        bvh = BVHTree.FromPolygons(b.tolist(), T.tolist()); K = 9; ng = 420 if q["mess"] > .4 else 700; gi = rng.choice(len(X), ng, replace=False); own = np.argmin(((X[:, None] - X[gi][None]) ** 2).sum(-1), 1) if len(X) * ng < 2e7 else None
+        bvh = BVHTree.FromPolygons(b.tolist(), T.tolist()); K = 9; ng = 420 if q["mess"] > .4 else 700; gi = rng.choice(len(X), ng, replace=False); own = np.concatenate([np.argmin(((c_[:, None] - X[gi][None]) ** 2).sum(-1), 1) for c_ in np.array_split(X, 12)])
         L = q["len"] * rng.uniform(.72, 1.1, len(X)); gn = rng.normal(0, 1, (ng, 3)); near = np.clip((el[T[ti]].mean(1) - line[T[ti]].mean(1)) / 26, 0, 1); azx = az[T[ti]].mean(1)
         if name in ("man", "junior", "lawyer"): L *= np.where(azx > 70, .30 + .70 * near, 1)   # short at the sides and the neck
         bun = c + np.array([0, .088, .012])
