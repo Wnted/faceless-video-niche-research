@@ -31,6 +31,7 @@ WARNING = re.compile(r"account (?:has been |is |was )?(?:temporarily |permanentl
 CAPTCHA = "#captcha-verify-container-main-page, .captcha-verify-container, #captcha-verify-image, .captcha_verify_container"
 
 
+PAUSE_UNTIL = "2026-12-27T12:00"   # the account looks limited (0 views, follows do not stick): scheduled runs leave TikTok alone until then. "" = no pause
 FAILKEY = "v3:"   # raise after a fix, so a video that failed on the old code gets new tries
 
 
@@ -379,6 +380,10 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 1 and time.strftime("%Y-%m-%dT%H:%M") < PAUSE_UNTIL:
+        DATA.mkdir(parents=True, exist_ok=True)
+        log("paused until " + PAUSE_UNTIL)
+        sys.exit(0)
     rc = main()
     if len(sys.argv) == 1 and rc in (0, 1):   # the scheduled run: also bring the profile up to date, once
         import look, profile_page, saved, watch
