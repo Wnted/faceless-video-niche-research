@@ -133,6 +133,14 @@ def test_a_question_with_an_unchecked_word_is_refused(tmp_path, monkeypatch, cap
     assert C.voice_errors("space", [{"id": "space-01"}, "x"]) == []  # a broken row is reported by the other checks
 
 
+def test_merge_never_drops_a_published_set(tmp_path, monkeypatch, capsys):
+    bank = tmp_path / "bank.json"; C.save(bank, [ITEM]); before = bank.read_bytes(); monkeypatch.setattr(C, "BANK", bank)
+    monkeypatch.setattr(C, "SHORT", tmp_path / "short.json"); monkeypatch.setattr(C, "WORK", tmp_path)
+    C.save(tmp_path / "sets" / "space.json", [{**ITEM, "why": "The Vexiqqa knocked it over."}])
+    assert C.main(["merge"]) == 1 and bank.read_bytes() == before and not (tmp_path / "short.json").exists()
+    assert "nothing written" in capsys.readouterr().out
+
+
 def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(C, "voice_errors", lambda *a: [])  # the fake questions are made of invented words
     monkeypatch.setattr(C, "WORK", tmp_path); monkeypatch.setattr(C, "BANK", tmp_path / "bank.json"); monkeypatch.setattr(C, "ROOT", tmp_path)
@@ -151,7 +159,10 @@ def test_gate_holds_back_a_set_until_its_sources_are_opened(tmp_path, monkeypatc
     assert any("space: in the bank but" in m for m in C.shipped_errors(sneaked))
     swapped = copy.deepcopy(bank); swapped[0]["answer"] = next(o for o in swapped[0]["options"] if o != swapped[0]["answer"])
     assert any("differs from the set files" in m for m in C.shipped_errors(swapped))
+    monkeypatch.setattr(C, "voice_errors", lambda s, items: ["odd word"] * (s == "space"))  # a new set with an unchecked word: held back and exit 1
     monkeypatch.setattr(C, "WAIVED", {"space": "owner, 2026-12-22"})
+    assert C.main(["merge"]) == 1 and len(C.load(tmp_path / "bank.json")) == 250
+    monkeypatch.setattr(C, "voice_errors", lambda *a: [])
     assert C.main(["merge"]) == 0 and len(C.load(tmp_path / "bank.json")) == 300
 
 

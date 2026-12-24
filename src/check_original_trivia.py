@@ -46,7 +46,8 @@ Commands (python src/check_original_trivia.py ...):
                                "url", "evidence": what the page says, "note"}}
   status                       what each set still needs
   merge                        every set that passes the full rule -> data/original_trivia.json (and the second six's short lines
-                               -> data/quiz_why_short.json), lists the ones held back
+                               -> data/quiz_why_short.json), lists the ones held back. Exits 1 and writes nothing when a published
+                               set would drop out; also exits 1 when a new set is held back with an unchecked word
   check                        the first six set files together + the shipped bank: schema, sizes, balance, duplicates, overlap
   final [--allow-excerpts]     check + every gate of all twelve sets + flag hints = the acceptance test
   flags                        check data/flag_hints.json; flags --todo prints a skeleton of the flags that need a line
@@ -762,13 +763,16 @@ def main(argv):
         first = lambda s: [] if s in shipped or s in SETS_1 else overlap_errors(sets[s]) + fit_errors(s, sets[s])
         held = {s: b for s in THEMES if (b := set_blockers(s, sets[s]) or first(s))}
         for s, b in held.items(): print(f"HELD BACK {s}: {len(b)} open, first: {b[0]}")
+        if lost := sorted(shipped & set(held)):
+            print(f"nothing written: this would drop published questions ({' '.join(lost)}); fix the points above first"); return 1
         ready = [s for s in THEMES if s not in held]
         items = arrange([it for s in ready for it in sets[s]])
         if show("merge", *bank_errors(items, ready)): return 1
         if any(s in SETS_2 for s in ready):
             rows = merged_short(ready)
             SHORT.write_text("{\n" + ",\n".join(f" {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in rows.items()) + "\n}\n", encoding="utf-8")
-        save(BANK, items); print(f"wrote {BANK.relative_to(ROOT)}: {len(items)} questions, sets: {' '.join(ready) or 'none'}"); return 0
+        save(BANK, items); print(f"wrote {BANK.relative_to(ROOT)}: {len(items)} questions, sets: {' '.join(ready) or 'none'}")
+        return show("spoken words of the held back sets", [m for s in held for m in voice_errors(s, sets[s])])
     if cmd == "flags":
         if "--todo" in args:
             names, look = flag_names(), lookalikes(); have = load(HINTS, {}).get("flags", {})
