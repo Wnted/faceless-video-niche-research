@@ -225,7 +225,7 @@ def _():
     for x, c in ((-1.05, "teal"), (1.05, "orange")): box((.42, .3, .5), mat(c, .6), None, (x, .95, .91), .02); box((.3, .31, .15), mat("white", .8), None, (x, .945, .95), .005)
     f = [fig("grandma", (-.36, -.10, 0), PI - .15), fig("you", (.36, -.08, 0), PI + .15), fig("clerk", (1.0, .25, .3), PI * .25)]
     def look(u, s):
-        q = u - .63; sg.location.z = 1.42 + 1.3 * drop(q / .12, .10) if q < .12 else 1.42; sg.rotation_euler = (0, .20 * math.exp(-max(0, q) * 9) * math.sin(max(0, q) * 40), 0)
+        q = u - .63; sg.location.z = 1.42 + 2.4 * drop(q / .12, .10) if q < .12 else 1.42; sg.rotation_euler = (0, .20 * math.exp(-max(0, q) * 9) * math.sin(max(0, q) * 40), 0)
         for i, d in enumerate(f[:2]): d["root"].location.z = .10 + .06 * math.sin(s * 1.3 + i * 2); d["root"].rotation_euler.y = .16 * math.sin(s + i * 2); flail(d, s, .3); d["head"].rotation_euler = (-.1, 0, .25 * math.sin(s * 2 + i))
         f[2]["root"].location = (2, 2, -9)
         return (.0, -2.9 + .8 * smooth(u), 1.15), (0, .5, .76 + .06 * u), 40
@@ -306,7 +306,7 @@ def _():
     g = fig("grandpa", (-.22, .15, 0), .12); r, roll = receipt(g["root"], (0, -.34, .40), "THE SUN", "2.99"); gm = fig("grandma", (.72, .75, 0), -.4)
     def look(u, s):
         rays.rotation_euler = (0, s * .5, 0); reach(g, 1.25, 1.25, -.12, -.12); g["brows"](0, 1); g["mouth"](.045, .014); roll(.3 + .6 * smooth(s, .1, 1.3), s, -.385); g["head"].rotation_euler = (.10 - .1 * u, 0, .15 * math.sin(s * 2)); gm["brows"](-.6, 1.2); gm["mouth"](.03, .012 + .02 * smooth(u, .5, .8)); gm["head"].rotation_euler = (0, 0, .5); reach(gm, .3, 1.9 * smooth(u, .45, .7), .1, .1)
-        return (.12, -3.1 + .3 * smooth(u), 1.10), (.14, 0, .74 - .03 * u), 40
+        return (.12, -3.1 + .3 * smooth(u), 1.10), (.14, 0, .58 - .03 * u), 38
     return look
 
 
@@ -610,7 +610,7 @@ def giant(y0=-3.4, z=-3.55, k=6.2, who="you"):
 
 def kitchen_out():
     """The kitchen beyond the open door."""
-    box((40, .2, 30), mat((.62, .44, .26), .9), None, (0, -17, 4)); box((40, .3, 5), mat("teal", .7), None, (0, -16.7, -3)); box((40, .5, .5), mat("wood", .6), None, (0, -16.6, -.4)); box((6, .2, 6), mat((.55, .8, 1.0), .5, emit=.9), None, (-6.5, -16.8, 5.5)); box((3.4, .2, 1.5), M("rose", .8), None, (5, -16.8, 5.5)); d = empty(None, (2.75, -2.6, 0)); box((5.5, .7, 9), mat("white", .4), d, (-2.75, -.36, 1.5), .10); box((5.0, .2, 8.5), M("ice", .5), d, (-2.75, .02, 1.5), .05); return d
+    box((40, .2, 30), mat("mint", .9), None, (0, -17, 4)); box((40, .3, 5), mat("teal", .7), None, (0, -16.7, -3)); box((40, .5, .5), mat("wood", .6), None, (0, -16.6, -.4)); box((6, .2, 6), mat("white", .5), None, (-6.3, -16.8, 5.0), .05); [box((2.4, .1, 2.4), mat((.35, .68, 1.0), .5, emit=.25), None, (-6.3 + 1.4 * x, -16.66, 5.0 + 1.4 * z)) for x in (-1, 1) for z in (-1, 1)]; box((5.4, 1.0, .25), mat("wood", .6), None, (5.6, -16.4, 3.6)); [cyl(.55, 1.3, mat(c, .5), None, (4.0 + 1.6 * i, -16.4, 4.4), seg=24) for i, c in enumerate(("red", "yellow", "purple"))]; d = empty(None, (2.75, -2.6, 0)); box((5.5, .7, 9), mat("white", .4), d, (-2.75, -.36, 1.5), .10); box((5.0, .2, 8.5), M("ice", .5), d, (-2.75, .02, 1.5), .05); return d
 
 
 @shot("forty_times", COLD, rot=(-.6, .1, .2))
@@ -678,7 +678,7 @@ def _():
         lamp(1); c["armR"].rotation_euler = (-1.9 + .1 * math.sin(s * 8), .55 + .35 * math.sin(s * 8), 0); reach(c, 1.0 + .1 * math.sin(s * 3)); sh = smooth(s, .9, 1.1); c["brows"](-.7 * sh, 1.2 * sh); c["mouth"](.03, .008 + .03 * sh); c["head"].rotation_euler = (-.05, .08 * math.sin(s * 5) * (1 - sh), .2 * (1 - sh))
         for o, z, i in bb: o.location.z = z + .015 * math.sin(s * 3 + i)
         for i, o in enumerate(fl): q = (s * .5 + i / 6) % 1; o.location = (-.6 + .24 * i + .06 * math.sin(q * 8), -.2, .75 + .95 * q); o.scale = (.6 + .6 * ((i * .37) % 1),) * 3
-        return (.15, -2.9 + .4 * smooth(u), 1.05), (.02, 0, .62), 41
+        return (.15, -2.9 + .4 * smooth(u), 1.05), (.02, 0, .74), 40
     return look
 
 
@@ -696,7 +696,7 @@ def _():
     room("cream", d=2.4, h=6, w=9); ct = box((9, 2.2, 1.2), mat("wood", .55), None, (0, .7, -.6), .03); 
     for x in range(-6, 7):
         for z in range(6): box((.70, .03, .52), mat("white" if (x + z) % 2 else C["mint"], .4), None, (x * .73, 2.38, .35 + .55 * z), .02)
-    kt = empty(None, (1.05, 1.35, 0)); ball(.55, mat("red", .25, spec=.8), kt, (0, 0, .5), scale=(1, 1, 1.05)); cyl(.10, .4, mat("red", .3), kt, (-.55, 0, .62), r2=.06).rotation_euler = (0, -.8, 0); ball(.08, mat("black", .4), kt, (0, 0, 1.12)); c = fig("colin", (-.35, .35, .30), .5); sp = cyl(.32, .30, mat("yellow", .5), None, (-.35, .35, .15), seg=30, bevel=.03); mg = empty(c["armR"], (.01, -.05, -.24)); cn = cyl(.035, .24, mat("red", .4), mg, (0, 0, -.10), seg=24, r2=.12); cn.rotation_euler = (PI, 0, 0); f = [fig(w, p, a) for w, p, a in (("ping", (.42, -.55, 0), PI - .6), ("sock", (.05, -.85, 0), PI - .2), ("redman", (-.75, -.80, 0), PI + .5), ("greenman", (.85, -.95, 0), PI - .8), ("amberman", (-.38, -1.15, 0), PI + .2))]
+    kt = empty(None, (1.05, 1.35, 0)); ball(.55, mat("red", .25, spec=.8), kt, (0, 0, .5), scale=(1, 1, 1.05)); cyl(.10, .4, mat("red", .3), kt, (-.55, 0, .62), r2=.06).rotation_euler = (0, -.8, 0); ball(.08, mat("black", .4), kt, (0, 0, 1.12)); c = fig("colin", (-.35, .35, .62), .5); sp = cyl(.32, .62, mat("yellow", .5), None, (-.35, .35, .31), seg=30, bevel=.03); mg = empty(c["armR"], (.01, -.05, -.24)); cn = cyl(.035, .24, mat("red", .4), mg, (0, 0, -.10), seg=24, r2=.12); cn.rotation_euler = (PI, 0, 0); f = [fig(w, p, a) for w, p, a in (("ping", (.42, -.55, 0), PI - .6), ("sock", (.05, -.85, 0), PI - .2), ("redman", (-.75, -.80, 0), PI + .5), ("greenman", (.85, -.95, 0), PI - .8), ("amberman", (-.38, -1.15, 0), PI + .2))]
     def look(u, s):
         reach(c, .2, 1.62); c["armR"].rotation_euler = (-1.75, .30, 0); c["mouth"](.035, .010 + .035 * abs(math.sin(s * 10))); c["brows"](.9); c["armL"].rotation_euler = (-2.3 + .4 * math.sin(s * 9), .3, 0)
         for i, d in enumerate(f): x = smooth(u, .45, .6); d["armR"].rotation_euler = (-2.8 * x, -.1 - .1 * math.sin(s * 12 + i), 0); d["root"].location.z = .07 * abs(math.sin(s * 8 + i)) * x; d["head"].rotation_euler = (-.15, 0, .1 * math.sin(s * 3 + i))
@@ -740,7 +740,7 @@ def _():
     def look(u, s):
         for i, (d, l) in enumerate(zip(f, ls)):
             on = 1 - smooth(s, .35 + .25 * i, .42 + .25 * i); l.default_value = 1.3 * on + .02; q = 1 - on; reach(d, .1 + 1.35 * q, .1 + 1.35 * q, -.45 * q, -.45 * q); d["brows"](.8 * q); d["head"].rotation_euler = (0, .12 * math.sin(s * 3 + i), .4 * math.sin(s * 2 + 2 * i) * q); d["mouth"](.03, .005)
-        c1.location.x = 1.75 + .02 * math.sin(s * 40); return (.35 - .3 * u, -5.1 + .2 * u, 2.0), (0, .2, 1.55), 38
+        c1.location.x = 1.75 + .02 * math.sin(s * 40); return (.35 - .3 * u, -5.7 + .2 * u, 1.9), (0, .2, 1.36), 38
     return look
 
 
@@ -788,7 +788,7 @@ def _():
 def _():
     lamp = fridge(out=True); d = kitchen_out(); d.rotation_euler = (0, 0, 1.75); g = giant(); f = [fig(w, p, PI) for w, p in (("colin", (0, .75, 0)), ("ping", (-.62, .55, 0)), ("sock", (.62, .55, 0)))]
     def look(u, s):
-        lamp(1); g["root"].location.y = -4.6; g["head"].rotation_euler = (.10, 0, .42 * math.sin(s * 7.5)); g["brows"](.7); g["mouth"](.032, .006 + .018 * (s > .4)); 
+        lamp(1); g["root"].location.y = -4.6; g["root"].location.z = -3.05; g["head"].rotation_euler = (.10, 0, .42 * math.sin(s * 7.5)); g["brows"](.7); g["mouth"](.032, .006 + .018 * (s > .4)); 
         for i, c in enumerate(f): c["head"].rotation_euler = (-.22 + .45 * smooth(u, .65, .85), 0, 0); reach(c, .1, .1)
         return (.0, 3.8, 1.1), (0, 0, .82), 30
     return look

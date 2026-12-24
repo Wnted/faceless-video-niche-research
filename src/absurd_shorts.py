@@ -159,8 +159,10 @@ def make(a, seed, made, made_p, path, s):
 def listen(video, s, out):
     """Speech-to-text of the finished video next to the script, word by word. A machine check: no person listens here."""
     from faster_whisper import WhisperModel
-    import difflib
-    seg, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(video), word_timestamps=True, condition_on_previous_text=False, vad_filter=False); ws = [w for x in seg for w in x.words]
+    import difflib, subprocess
+    import numpy as np
+    pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)  # decoded here: faster-whisper's own reader breaks on newer PyAV
+    seg, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(pcm, word_timestamps=True, condition_on_previous_text=False, vad_filter=False); ws = [w for x in seg for w in x.words]
     norm = lambda t: re.sub(r"[^a-z0-9 ]", "", t.lower().replace("-", " ")).split(); want, got = norm(" ".join(l["text"] for l in s["lines"])), norm(" ".join(w.word for w in ws)); m = difflib.SequenceMatcher(None, want, got, autojunk=False); diff = [f"{' '.join(want[a:b]) or '-'} -> {' '.join(got[c:d]) or '-'}" for op, a, b, c, d in m.get_opcodes() if op != "equal"]
     text = f"{s['id']} words that match: {sum(x.size for x in m.get_matching_blocks())} of {len(want)}\nheard: {' '.join(w.word.strip() for w in ws)}\ndifferences:\n" + "\n".join(diff) + "\ntimes: " + " ".join(f"{w.start:.2f}:{w.word.strip()}" for w in ws) + "\n"; (Path(out) / f"{s['id']}-heard.txt").write_text(text); print(text)
 
