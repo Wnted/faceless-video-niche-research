@@ -244,11 +244,6 @@
   "caption": "AS08-13-2329 (Dec. 1968) --- The Earth rising is about five degrees above the lunar horizon in this black and white telephoto view photographed from the Apollo 8 spacecraft near 110 degrees east longitude. The horizon, about 570 kilometers (350 statute miles) from the spacecraft, is near the eastern limb of the Moon as viewed from Earth. On Earth, 240,000 statute miles away, the sunset terminator crosses Africa. The South Pole is in the white area near the left end of the terminator. North and South America are under clouds.",
   "creator": "JSC"
  },
- "KSC-as11-44-6549": {
-  "title": "KSC-as11-44-6549",
-  "caption": "JOHNSON SPACE CENTER, HOUSTON, TEXAS - A view of the Earth appears over the lunar horizon as the Apollo 11 Command Module comes into view of the Moon before astronauts Neil Armstrong and Edwin Aldrin Jr. leave in the Lunar Module, Eagle, to become the first men to walk on the Moon's surface.",
-  "creator": "KSC"
- },
  "iss071e067226_stk": {
   "title": "iss071e067226_stk",
   "caption": "iss071e067226_stk (5/8/2024) --- NASA astronaut Matt Dominick aboard space station captured this waxing lunar crescent illuminated by the Sun. The rest of the Moon dimly glows by earthshine when sunlight reflects off Earth onto the Moon. Scientists track the Earth’s brightness, or albedo, via this phenomenon. This photo also shows a cross-section of Earth’s atmospheric layers, including the orange troposphere nearest to the surface and the thicker, light-blue stratosphere above that.",
@@ -978,11 +973,6 @@
   "title": "Ganymede",
   "caption": "Ganymede",
   "creator": "NASA/JPL"
- },
- "GSFC_20171208_Archive_e000276": {
-  "title": "Hubble Captures Vivid Auroras in Jupiter’s Atmosphere",
-  "caption": "Astronomers are using the NASA/ESA Hubble Space Telescope to study auroras — stunning light shows in a planet’s atmosphere — on the poles of the largest planet in the solar system, Jupiter. This observation program is supported by measurements made by NASA’s Juno spacecraft, currently on its way to Jupiter. Jupiter, the largest planet in the solar system, is best known for its colorful storms, the most famous being the Great Red Spot. Now astronomers have focused on another beautiful feature of the planet, using Hubble's ultraviolet capabilities. The extraordinary vivid glows shown in the new observations are known as auroras. They are created when high-energy particles enter a planet’s atmosphere near its magnetic poles and collide with atoms of gas. As well as producing beautiful images, this program aims to determine how various components of Jupiter’s auroras respond to different conditions in the solar wind, a stream of charged particles ejected from the sun. This observation program is perfectly timed as NASA’s Juno spacecraft is currently in the solar wind near Jupiter and will enter the orbit of the planet in early July 2016. While Hubble is observing and measuring the auroras on Jupiter, Juno is measuring the properties of the solar wind itself; a perfect collaboration between a telescope and a space probe. “These auroras are very dramatic and among the most active I have ever seen”, said Jonathan Nichols from the University of Leicester, U.K., and principal investigator of the study. “It almost seems as if Jupiter is throwing a firework party for the imminent arrival of Juno.” Read more: go.nasa.gov/294QswK Credits: NASA, ESA, and J. Nichols (University of Leicester)",
-  "creator": "GSFC"
  },
  "PIA02286": {
   "title": "Ganymede Varied Terrain",
@@ -2160,11 +2150,6 @@
   "caption": "The northern and southern hemispheres of Titan are seen in these polar stereographic maps, assembled in 2015 using the best-available images of the giant Saturnian moon from NASA's Cassini mission. The images were taken by Cassini's imaging cameras using a spectral filter centered at 938 nanometers, allowing researchers to examine variations in albedo (or inherent brightness) across the surface of Titan. These maps utilize imaging data collected through Cassini's flyby on April 7, 2014, known as \"T100.\" Titan's north pole was not well illuminated early in Cassini's mission, because it was winter in the northern hemisphere when the spacecraft arrived at Saturn. Cassini has been better able to observe northern latitudes in more recent years due to seasonal changes in solar illumination. Compared to the previous version of Cassini's north polar map (see PIA11146), this map provides much more detail and fills in a large area of missing data. The imaging data in these maps complement Cassini synthetic aperture radar (SAR) mapping of Titan's north pole (see PIA17655). The uniform gray area in the northern hemisphere indicates a gap in the imaging coverage of Titan's surface, to date. The missing data will be imaged by Cassini during flybys on December 15, 2016 and March 5, 2017. Lakes are also seen in the southern hemisphere map, but they are much less common than in the north polar region. Only a lakes have been confirmed in the south. The dark, footprint-shaped feature at 180 degrees west is Ontario Lacus; a smaller lake named Crveno Lacus can be seen as a very dark spot just above Ontario. The dark-albedo area seen at the top of the southern hemisphere map (at 0 degrees west) is an area called Mezzoramia. Each map is centered on one of the poles, and surface coverage extends southward to 60 degrees latitude. Grid lines indicate latitude in 10-degree increments and longitude in 30-degree increments. The scale in the full-size versions of these maps is 4,600 feet (1,400 meters) per pixel. The mean radius of Titan used for projection of these maps is 1,600 miles (2,575 kilometers). http://photojournal.jpl.nasa.gov/catalog/PIA19657",
   "creator": "NASA/JPL-Caltech/Space Science Institute"
  },
- "PIA17655": {
-  "title": "Titan North",
-  "caption": "This colorized mosaic from NASA Cassini mission shows the most complete view yet of Titan northern land of lakes and seas. The liquid in Titan lakes and seas is mostly methane and ethane.",
-  "creator": "NASA/JPL-Caltech/ASI/USGS"
- },
  "PIA19051": {
   "title": "Perspective on Kraken Mare Shores",
   "caption": "This Cassini Synthetic Aperture Radar (SAR) image is presented as a perspective view and shows a landscape near the eastern shoreline of Kraken Mare, a hydrocarbon sea in Titan's north polar region. This image was processed using a technique for handling noise that results in clearer views that can be easier for researchers to interpret. The technique, called despeckling, also is useful for producing altimetry data and 3-D views called digital elevation maps. Scientists have used a technique called radargrammetry to determine the altitude of surface features in this view at a resolution of approximately half a mile, or 1 kilometer. The altimetry reveals that the area is smooth overall, with a maximum amplitude of 0.75 mile (1.2 kilometers) in height. The topography also shows that all observed channels flow downhill. The presence of what scientists call \"knickpoints\" -- locations on a river where a sharp change in slope occurs -- might indicate stratification in the bedrock, erosion mechanisms at work or a particular way the surface responds to runoff events, such as floods following large storms. One such knickpoint is visible just above the lower left corner, where an area of bright slopes is seen. The image was obtained during a flyby of Titan on April 10, 2007. A more traditional radar image of this area on Titan is seen in PIA19046. http://photojournal.jpl.nasa.gov/catalog/PIA19051",
@@ -2926,11 +2911,6 @@
   "caption": "P-34714 This image of the south polar terrain of Triton reveals about 50 dark plumes or 'wind streaks' on the icy surface. The plumes originate at very dark spots generally a few miles in diameter and some are more than 100 miles long. The spots which clearly mark the source of the dark material may be vents where gas has erupted from beneath the surface and carried dark particles into Triton's nitrogen atmosphere. Southwesterly winds then transported the erupted particles, which formed gradually thinning deposits to the northeast of most vents. It is possible that the eruptions have been driven by seasonal heating of very shallow subsurface deposits of volatiles, and the winds transporting particles similiarly may be seasonal winds. The polar terrain, upon which the dark streaks have been deposited, is a region of bright materials mottled with irregular, somewhat dark patches. The pattern of irregular patches suggests that they may correspond to lag deposits of moderately dark material that cap the bright ice over the polar terrain.",
   "photographer": "JPL"
  },
- "PIA14449": {
-  "title": "Triton Volcanic Plumes",
-  "caption": "Triton Volcanic Plumes",
-  "creator": "NASA/JPL"
- },
  "PIA12184": {
   "title": "Triton Volcanic Plains",
   "caption": "This view of the volcanic plains of Neptune moon Triton was produced using topographic maps derived from images acquired by NASA Voyager spacecraft during its August 1989 flyby, 20 years ago this week.",
@@ -3021,14 +3001,14 @@
   "caption": "Four images from New Horizons Long Range Reconnaissance Imager LORRI were combined with color data from the spacecraft Ralph instrument to create this enhanced color global view of Pluto.",
   "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
  },
- "PIA19967": {
-  "title": "Charon in Detail",
-  "caption": "High-resolution images of Charon were taken by the Long Range Reconnaissance Imager (LORRI) on NASA's New Horizons spacecraft, shortly before closest approach on July 14, 2015, and overlaid with enhanced color from the Ralph/Multispectral Visual Imaging Camera (MVIC). Charon's cratered uplands at the top are broken by series of canyons, and replaced on the bottom by the rolling plains of the informally named Vulcan Planum. The scene covers Charon's width of 754 miles (1,214 kilometers) and resolves details as small as 0.5 miles (0.8 kilometers). http://photojournal.jpl.nasa.gov/catalog/PIA19967",
-  "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
- },
  "PIA19965": {
   "title": "Flying over Charon",
   "caption": "Images from NASA New Horizons spacecraft were used to create a flyover video (PIA19965) of Pluto largest moon, Charon. The flight starts with the informally named Mordor dark region near Charon north pole. In the video, the camera then moves south to a vast chasm, descending from 1,100 miles (1,800 kilometers) to just 40 miles (60 kilometers) above the surface to fly through the canyon system. From there it's a turn to the south to view the plains and \"moat mountain,\" informally named Kubrick Mons, a prominent peak surrounded by a topographic depression. http://photojournal.jpl.nasa.gov/catalog/PIA19965",
+  "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
+ },
+ "PIA19967": {
+  "title": "Charon in Detail",
+  "caption": "High-resolution images of Charon were taken by the Long Range Reconnaissance Imager (LORRI) on NASA's New Horizons spacecraft, shortly before closest approach on July 14, 2015, and overlaid with enhanced color from the Ralph/Multispectral Visual Imaging Camera (MVIC). Charon's cratered uplands at the top are broken by series of canyons, and replaced on the bottom by the rolling plains of the informally named Vulcan Planum. The scene covers Charon's width of 754 miles (1,214 kilometers) and resolves details as small as 0.5 miles (0.8 kilometers). http://photojournal.jpl.nasa.gov/catalog/PIA19967",
   "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
  },
  "PIA21129": {

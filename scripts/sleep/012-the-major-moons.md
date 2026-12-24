@@ -33,9 +33,6 @@ sources:
 - Yuan et al. 2024, Atmosphere of Triton: https://arxiv.org/abs/2403.09464
 - NASA, Charon: https://science.nasa.gov/dwarf-planets/pluto/moons/charon/
 
-
-
-
 ## The Moon Outside the Window
 visuals: Moon outside the window at night America
 
