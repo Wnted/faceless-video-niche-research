@@ -560,10 +560,24 @@
    },
    {
     "name": "fence_kg",
-    "value": "200",
+    "value": "150",
     "unit": "kg",
     "source": "assumption",
     "quote": "the loose piece of fence in the picture"
+   },
+   {
+    "name": "farmer_kg",
+    "value": "80",
+    "unit": "kg",
+    "source": "assumption",
+    "quote": "the farmer, who holds on to the fence"
+   },
+   {
+    "name": "poop",
+    "value": "1",
+    "unit": "kg",
+    "source": "assumption",
+    "quote": "a round number for the story, a real cow pat can weigh more or less"
    }
   ],
   "steps": [
@@ -594,13 +608,8 @@
    },
    {
     "name": "spare",
-    "expr": "1 / lift",
-    "unit": "balloons per kilo dropped"
-   },
-   {
-    "name": "pat",
-    "expr": "1",
-    "unit": "kg, assumed for the joke"
+    "expr": "poop / lift",
+    "unit": "balloons too many once it is gone"
    },
    {
     "name": "hundred_g",
@@ -620,7 +629,12 @@
    {
     "name": "twenty_kg",
     "expr": "twenty * lift",
-    "unit": "kg lifted by 20,000 balloons, more than the fence"
+    "unit": "kg lifted by 20,000 balloons, more than fence and farmer together"
+   },
+   {
+    "name": "fence_and_farmer",
+    "expr": "fence_kg + farmer_kg",
+    "unit": "kg"
    }
   ],
   "says": [
@@ -680,6 +694,13 @@
     "phrase": "681 kilo",
     "value": "cow",
     "is": 681
+   },
+   {
+    "line": 8,
+    "phrase": "One kilo",
+    "value": "poop",
+    "is": 1,
+    "tol": 0
    }
   ]
  },
@@ -708,7 +729,7 @@
  "card_y": 1400,
  "bed": "bounce",
  "speed": 1.03,
- "note_line": 1,
+ "note_line": 7,
  "hook_shots": [
   {
    "view": "fly",
@@ -790,5 +811,6 @@
     }
    ]
   }
- }
+ },
+ "note_y": 440
 }

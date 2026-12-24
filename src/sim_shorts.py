@@ -29,8 +29,18 @@ def beats_of(script, durs):
     return out
 
 
-def plan(script, beats):
-    return {"scene": script["scene"], "fps": FPS, "total": beats[-1][1], "beats": beats, "counter": C.counter(script), "values": C.values(script), "shots": C.shots_of(script, beats)}
+def words_of(script, beats, parts=None):
+    """Per line the [start, end] in seconds of every written word. parts: the voice clips, so that a word after a breath starts where the voice does."""
+    out = []
+    for i, l in enumerate(C.lines_of(script)):
+        a, b = beats[i]; n = b - a - (FAST_GAP if i < len(beats) - 1 else .10); q = [[s / n, (s + d) / n] for s, d in silences(parts[i]) if d >= .07 and s > .1 and s + d < n - .1] if parts else []
+        out.append([[round(a + x * n, 4), round(a + y * n, 4)] for x, y in C.word_times(l["text"], l.get("say"), q)])
+    return out
+
+
+def plan(script, beats, parts=None):
+    words = words_of(script, beats, parts) if script.get("hook_shots") else None
+    return {"scene": script["scene"], "fps": FPS, "total": beats[-1][1], "beats": beats, "counter": C.counter(script), "values": C.values(script), "shots": C.shots_of(script, beats, words), **({"words": words} if words else {})}
 
 
 def rough_beats(script):
@@ -110,9 +120,19 @@ def note_png(text):
     return im
 
 
-def captions(script, beats):
-    """[(start, end, words, highlighted index)] from the facts Shorts' caption rules, timed by word length."""
+def captions(script, beats, words=None):
+    """[(start, end, words, highlighted index)] from the facts Shorts' caption rules, timed by word length. words (words_of): timed by the voice, and
+    no caption runs over the end of a sentence."""
     out = []
+    for i, l in enumerate(C.lines_of(script) if words else []):
+        if i == 0: continue
+        t = l["text"].split(); ends = [k + 1 for k, w in enumerate(t) if w[-1] in ".?!:" or k == len(t) - 1]; tm = [a for a, _ in words[i]] + [beats[i][1]]; tm[0] = beats[i][0]; k = 0
+        for a, b in zip([0] + ends, ends):
+            ch = F.big_chunks(t[a:b], 820)
+            if len(ch) > 1 and len(ch[-1]) == 1 and len(ch[-2]) == 3 and F.fits([ch[-2][-1]] + ch[-1], F.BIG_MIN, 820, True): ch[-1].insert(0, ch[-2].pop())  # no lonely last word
+            for c in ch:
+                for h in range(len(c)): out.append((tm[k], tm[k + 1], tuple(c), h)); k += 1
+    if words: return out
     for i, t in enumerate([script["hook"]] + [l["text"] for l in script["lines"]]):
         if i == 0: continue  # the question card already carries the hook
         ch = F.big_chunks(t.split(), 820); tot = sum(len(w) + 1 for c in ch for w in c); a, b = beats[i]; sp = b - a - ((FAST_GAP if script.get("hook_shots") else GAP) if i < len(beats) - 1 else .1); x = a
@@ -264,7 +284,7 @@ def prepare(script, tts, tmp, seed=7):
     tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
     parts = [tts(x.get("say") or x["text"], script["voice"]) for x in [{"text": script["hook"], "say": script.get("hook_say")}] + script["lines"]]
     fast = bool(script.get("hook_shots")); parts = [squeeze(x) for x in parts] if fast else parts
-    beats = beats_of(script, [len(x) / R.SR for x in parts]); pl = plan(script, beats)
+    beats = beats_of(script, [len(x) / R.SR for x in parts]); pl = plan(script, beats, parts)
     if fast:
         pl["audio"], rep = audio_fast(script, beats, parts, pl["shots"], tmp / "a.wav", seed); pl["report"] = rep; bad = C.pace(pl["shots"], rep["sounds"], pl["total"], C.spoken_words(script))
         if rep["longest_pause"] > C.PAUSE: bad.append(f"a pause of {rep['longest_pause']} s")
@@ -290,7 +310,7 @@ def finish(script, tmp, out_path, draft=False):
         cuts = find_cuts([fr / f"{k:05d}.jpg" for k in range(N)]) if pl.get("shots") else []; rep = pl.get("report") or {}; bad = C.pace(pl.get("shots"), rep.get("sounds", []), pl["total"], C.spoken_words(script), cuts)
         if bad: raise ValueError(f"{script['id']} breaks the pace rule: {'; '.join(bad)}")
         pace = {"shots": len(pl["shots"]), "cuts_seen": len(cuts), "longest_shot": round(max(x["end"] - x["start"] for x in pl["shots"]), 2), "sounds": len(rep["sounds"]), **{k: rep[k] for k in ("words_a_minute", "longest_pause", "bed_db")}}
-    caps = captions(script, pl["beats"])
+    caps = captions(script, pl["beats"], pl.get("words"))
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "23",
                            "-pix_fmt", "yuv420p", *pl["audio"], "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for j in range(N):
@@ -326,7 +346,7 @@ def description(s, credit="3D pictures made in Blender for this video."):
     show = lambda x: f"{x:,.0f}" if x == int(x) and 1000 <= abs(x) < 1e12 or 1000 <= abs(x) < 1e6 else f"{x:.6g}"
     said = lambda x: x["quote"] if x["source"] == "assumption" else f"source {src[s['sources'][x['source']]['url']][0]}" + (f"; {x['assumed']}" if x.get("assumed") else "")
     inp = [f"{x['name'].replace('_', ' ')} = {show(v[x['name']])} {x['unit']} ({'our assumption: ' if x['source'] == 'assumption' else ''}{said(x)})" for x in s["calc"]["inputs"]]
-    math_ = [f"{x['name'].replace('_', ' ')} = {x['expr'].replace('_', ' ').replace('**', '^')} = {show(v[x['name']])} {x['unit']}" for x in s["calc"]["steps"] if x["name"] not in ("million", "inches", "foot", "pat")]
+    math_ = [f"{x['name'].replace('_', ' ')} = {x['expr'].replace('_', ' ').replace('**', '^')} = {show(v[x['name']])} {x['unit']}" for x in s["calc"]["steps"] if x["name"] not in ("million", "inches", "foot")]
     return "\n\n".join([s["title"], s["claim"] + ".", "What goes in:\n" + "\n".join(inp), "The calculation:\n" + "\n".join(math_), "Sources:\n" + "\n".join(f"{n}. {name}: {u}" for u, (n, name) in src.items()),
                         s.get("true_scale", "") or "The picture is a cartoon, not to scale.", f"The voice is AI narration. {credit}", "#facts #whatif #shorts"]).replace("<", "").replace(">", "")
 
@@ -340,7 +360,7 @@ def main():
     if a.frames:
         b = rough_beats(s); pl = plan(s, b); d = out / a.id; shutil.rmtree(d, ignore_errors=True); d.mkdir(); (d / "plan.json").write_text(json.dumps(pl)); print("beats", b)
         fr = a.frames if "," in a.frames else ",".join(str(int(pl["total"] * FPS * (k + .5) / int(a.frames))) for k in range(int(a.frames)))
-        blender(d / "plan.json", d / "frames", fr, a.scale, a.samples); caps = captions(s, b); ims = []
+        blender(d / "plan.json", d / "frames", fr, a.scale, a.samples); caps = captions(s, b, pl.get("words")); ims = []
         for p in sorted((d / "frames").glob("0*.jpg")): im = overlay(Image.open(p).convert("RGB").resize((1080, 1920)), s, pl, caps, int(p.stem) / FPS, d); ims.append(im.resize((405, 720)))
         cols = min(5, len(ims)); sh = Image.new("RGB", (405 * cols, 720 * -(-len(ims) // cols)))
         for k, im in enumerate(ims): sh.paste(im, (405 * (k % cols), 720 * (k // cols)))

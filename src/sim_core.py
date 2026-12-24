@@ -9,7 +9,7 @@ check(script) recalculates all of it, so a wrong number in the text or on the co
 A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
 "sig" rounds the number the counter ends on, the way the voice says it. "wait": true keeps the counter away until it starts to run.
 A line's "tags" are short labels under the counter: [{"text", "at": [a, b]}], a and b = parts of the line. A number in one must be spoken in that line."""
-import ast, datetime, hashlib, json, math, operator, re
+import ast, datetime, difflib, hashlib, json, math, operator, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,21 +100,44 @@ def lines_of(script):
     return [{"text": script["hook"], "say": script.get("hook_say"), "shots": script.get("hook_shots") or [], "sfx": []}] + script["lines"]
 
 
-def word_at(text, at):
-    """Where in a line something happens, 0..1. at = a number, or words of the line: they start there (measured in letters)."""
+def word_times(text, say=None, stops=()):
+    """[[start, end]] of every written word as parts of the spoken line. Measured in letters of what is really said ("Twenty-six hundred", not
+    "2,600"), with room for the breath after a full stop. stops = [[start, end]] of the silences found in the voice, as parts of the line: the
+    breath that lies nearest to one is moved onto it."""
+    said, T = (say or text).split(), text.split(); plain = lambda w: re.sub(r"[^a-z0-9]", "", w.lower()); w = lambda x: (4 if re.fullmatch(r"[B-HJ-Z]\W*", x) else len(x)) + 1
+    rest = lambda x: 3 if x[-1] in ".?!:" else 1 if x[-1] == "," else 0; at, t = [], 0
+    for x in said: at.append([t, t + w(x)]); t += w(x) + rest(x)
+    total = t - rest(said[-1]); at = [[a / total, b / total] for a, b in at]; old, new, left = [0.0], [0.0], [list(q) for q in stops]
+    for k, x in enumerate(said[:-1]):
+        if not rest(x) or not left: continue
+        q = min(left, key=lambda q: abs((q[0] + q[1]) / 2 - (at[k][1] + at[k + 1][0]) / 2))
+        if abs(q[0] - at[k][1]) < .16 and q[0] > new[-1]: old += [at[k][1], at[k + 1][0]]; new += q; left = [z for z in left if z[0] > q[0]]
+    old.append(1.0); new.append(1.0)
+    def move(x): i = max(j for j in range(len(old) - 1) if old[j] <= x + 1e-9); return new[i] + (x - old[i]) / max(1e-9, old[i + 1] - old[i]) * (new[i + 1] - new[i])
+    at = [[move(a), move(b)] for a, b in at]; out = [None] * len(T)
+    for op, a, b, c, d in difflib.SequenceMatcher(None, [plain(x) for x in T], [plain(x) for x in said], False).get_opcodes():
+        if op == "equal": out[a:b] = at[c:d]; continue
+        s = at[c][0] if c < len(at) else 1.0; e = at[d - 1][1] if d > c else s; n = sum(w(x) for x in T[a:b]); z = 0
+        for k in range(a, b): out[k] = [s + (e - s) * z / n, s + (e - s) * (z + w(T[k])) / n]; z += w(T[k])
+    return out
+
+
+def word_at(text, at, say=None, times=None):
+    """Where in a line something happens, 0..1. at = a number, or words of the line: they start there, as they are spoken."""
     if not isinstance(at, str): return float(at)
     k = text.lower().find(at.lower())
     if k < 0: raise ValueError(f"{at!r} is not in the line {text!r}")
-    return k / len(text)
+    return (times or word_times(text, say))[len((text[:k] + "x").split()) - 1][0]
 
 
-def shots_of(script, beats):
+def shots_of(script, beats, words=None):
     """[{"view", "line", "start", "end", "sfx": [[second, name, volume]]}] of the whole video from the "shots" of every line.
-    A shot: {"view": the picture in the scene, "at": 0..1 or words of the line, "sfx": [[seconds after the cut, name, volume]]}."""
+    A shot: {"view": the picture in the scene, "at": 0..1 or words of the line, "sfx": [[seconds after the cut, name, volume]]}.
+    words: per line the seconds of its words (sim_shorts.words_of), when the voice exists."""
     out = []
     for i, l in enumerate(lines_of(script)):
-        a, b = beats[i]
-        for x in l.get("shots") or []: s = a + word_at(l["text"], x.get("at", 0)) * (b - a); out.append({**{k: v for k, v in x.items() if k not in ("at", "sfx")}, "line": i, "start": round(s, 4), "sfx": [[round(s + e[0], 3), e[1], e[2] if len(e) > 2 else .3] for e in x.get("sfx") or []]})
+        a, b = beats[i]; tm = words and [[(x - a) / (b - a), (y - a) / (b - a)] for x, y in words[i]]
+        for x in l.get("shots") or []: s = a + word_at(l["text"], x.get("at", 0), l.get("say"), tm) * (b - a); out.append({**{k: v for k, v in x.items() if k not in ("at", "sfx")}, "line": i, "start": round(s, 4), "sfx": [[round(s + e[0], 3), e[1], e[2] if len(e) > 2 else .3] for e in x.get("sfx") or []]})
     for x, y in zip(out, out[1:] + [{"start": beats[-1][1]}]): x["end"] = y["start"]
     return out
 
@@ -265,12 +288,13 @@ def render_key(s):
 
 
 def ready_error(s, folder=None):
-    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when,
+    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when, "pace": what finish() measured,
     "heard": {"how": "speech-to-text" or "person", "by", "date", "sha256": the file that was heard, "misheard": [...]}}."""
     r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
     if not r.get("file") or not f.is_file(): return "no finished video"
     if r.get("key") != render_key(s): return "the script changed after the render"
     if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
+    if s.get("hook_shots") and not (r.get("pace") or {}).get("cuts_seen"): return "the pace was not measured in the finished video (an animatic?)"
     if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
     h = r.get("heard")
     if not isinstance(h, dict) or h.get("how") not in ("speech-to-text", "person") or not str(h.get("by") or "").split(", no person")[0].strip(" ,"): return "no listening check of the video"

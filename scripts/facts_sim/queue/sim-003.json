@@ -338,6 +338,11 @@
        0,
        "ding",
        0.28
+      ],
+      [
+       0.5,
+       "gasp",
+       0.25
       ]
      ]
     },
@@ -517,7 +522,7 @@
     "quote": "everyone rises one foot, our rule for the question"
    },
    {
-    "name": "rhode",
+    "name": "rhode_island_land",
     "value": "2678",
     "unit": "square km",
     "source": 5,
@@ -571,8 +576,8 @@
    },
    {
     "name": "density",
-    "expr": "people / (rhode * 1000000)",
-    "unit": "people per square metre, lakes and bays counted as dry"
+    "expr": "people / (rhode_island_land * 1000000)",
+    "unit": "people per square metre of land, the water of the state left out"
    },
    {
     "name": "air_time",

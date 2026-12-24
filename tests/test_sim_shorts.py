@@ -92,7 +92,7 @@ def test_tiny_numbers_are_written_out():
 def ready(s, folder):
     """s with a finished video in folder that somebody looked at."""
     folder.mkdir(parents=True, exist_ok=True); f = folder / f"{s['id']}.mp4"; f.write_bytes(s["id"].encode())
-    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester",
+    return s | {"render": {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "key": C.render_key(s), "seconds": 26.0, "looked": "tester", "pace": {"cuts_seen": 20},
                          "heard": {"how": "person", "by": "tester", "date": "2026-12-24", "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}}}
 
 
@@ -129,6 +129,7 @@ def test_only_the_video_somebody_looked_at_is_posted(tmp_path):
     assert C.ready_error(s) is None and C.pick([], on, q)
     for bad in ({"render": None}, {"note": "NEW NOTE"}, {"voice": "bf_emma"}, {"render": s["render"] | {"looked": ""}}, {"render": s["render"] | {"heard": ""}}, {"render": s["render"] | {"heard": "Jacob"}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"how": "speech-to-text", "by": ", no person listened"}}}, {"render": s["render"] | {"heard": s["render"]["heard"] | {"sha256": "0"}}}, {"card_y": 500}, {"render": s["render"] | {"sha256": "0"}}):
         p.write_text(json.dumps(s | bad)); assert C.ready_error(s | bad) and C.pick([], on, q) is None
+    bare = s | {"render": {k: v for k, v in s["render"].items() if k != "pace"}}; p.write_text(json.dumps(bare)); assert "pace" in C.ready_error(bare) and C.pick([], on, q) is None   # an animatic
     p.write_text(json.dumps(s)); (tmp_path / "ready/sim-001.mp4").write_bytes(b"other"); assert C.pick([], on, q) is None
 
 
@@ -256,9 +257,24 @@ def test_a_step_that_stands_twice_is_an_error():
 
 
 def test_word_at_and_shots_follow_the_words():
-    assert C.word_at("One. Two three", "two") == pytest.approx(5 / 14) and C.word_at("x", .5) == .5
+    assert C.word_at("One. Two three", "two") == pytest.approx(8 / 18) and C.word_at("x", .5) == .5
     with pytest.raises(ValueError): C.word_at("One", "two")
     assert "is not in the line" in _bad(lambda s: s["lines"][0]["shots"][1].update(at="nowhere")) and "has no shot" in _bad(lambda s: s["lines"][0].update(shots=[])) and "note_line" in _bad(lambda s: s.pop("note_line"))
+
+
+def test_words_are_timed_by_what_is_said(monkeypatch):
+    """"2,600" is short on paper and long in the voice; a word after a breath starts where the voice does; no caption runs over a full stop."""
+    import sim_shorts as M
+    w = C.word_times("Fill the living room: 2,600.", "Fill the living room. Twenty-six hundred."); assert len(w) == 5 and w[4][0] < .57 and w[4][1] == pytest.approx(1) and all(a[1] <= b[0] + 1e-9 for a, b in zip(w, w[1:]))
+    w = C.word_times("350 tonnes of TNT.", "Three hundred fifty tonnes of T N T."); assert .35 < w[1][0] < .55 and w[3][0] < .85
+    w = C.word_times("Then we land. 350 tonnes.", "Then we land. Three hundred fifty tonnes.", [[.28, .33], [.9, .95]]); assert w[2][1] == pytest.approx(.28) and w[3][0] == pytest.approx(.33)
+    for s in (SCRIPTS[k] for k in FAST):
+        b = M.rough_beats(s); caps = M.captions(s, b, M.words_of(s, b)); assert all(x[1] == pytest.approx(y[0]) for x, y in zip(caps, caps[1:])) and caps[-1][1] == b[-1][1]
+        assert [c[2][c[3]] for c in caps] == " ".join(l["text"] for l in s["lines"]).split() and not any(w[-1] in ".?!:" for c in caps for w in c[2][:-1])
+
+
+def test_the_cow_lifts_what_the_picture_shows():
+    v = C.values(COW); assert v["hundred_g"] >= v["bell_g"] and v["room_kg"] > v["dog_kg"] and v["twenty_kg"] > v["fence_and_farmer"]
 
 
 def test_long_pauses_are_cut_and_cuts_are_seen_in_the_pictures(tmp_path):
