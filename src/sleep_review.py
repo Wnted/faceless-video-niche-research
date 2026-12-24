@@ -3,8 +3,6 @@
 python src/sleep_review.py candidates 002-how-stars-live-and-die --out out
     Per search term of the episode: preview stills from Pexels, Pixabay and the NASA image library on numbered sheets
     (cand-NN.jpg) + candidates.json. --only "=term;term" searches those terms instead, stock clips only. Approved picks go to scripts/sleep/clips/<episode>.json (see longform_sleep.Clips).
-python src/sleep_review.py candidates 003 --only "@met:roman oil lamp;com:Alma-Tadema baths" --out out
-    Public domain museum pictures for those searches (src/museum_media.py) on museum-NN.jpg, rights and sources in candidates.json.
 python src/sleep_review.py candidates 002-how-stars-live-and-die --only pins --out out
     The clips already pinned for the episode: downloads each one the way the render does and puts its frame on pins-NN.jpg,
     with the search terms it stands for; lists the pins that no longer download. Shows every clip, the 20 s contact sheet does not.
@@ -138,36 +136,6 @@ def candidates(episode, out, n=10, only=""):
     print(len(qs), "search terms,", sum(map(len, res.values())), "candidates")
 
 
-def museum(specs, out, n=18):
-    """--only "@met:roman oil lamp;com:Alma-Tadema baths": public domain pictures (museum_media.py), 24 to a sheet with title, maker and date."""
-    import museum_media as M
-    out.mkdir(parents=True, exist_ok=True); res = {}
-    for q in specs:
-        try: res[q] = M.search(q, n)
-        except Exception as e: res[q] = []; print(f"{q!r} failed: {type(e).__name__} {str(e)[:120]}", flush=True)
-    (out / "candidates.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
-    uniq = list({c["id"]: (c, q) for q, cs in reversed(res.items()) for c in reversed(cs)}.values())[::-1]; tw, th, cols, per = 330, 230, 6, 30
-
-    def load(cq):
-        c = cq[0]
-        for wait in (3, 15, 45, 0):
-            try:
-                r = requests.get(c["thumb"], timeout=60, headers=M.HEAD); r.raise_for_status(); return Image.open(io.BytesIO(r.content)).convert("RGB")
-            except Exception as e: err = str(e)[:80]; time.sleep(wait)
-        print("no still for", c["id"], err, flush=True)
-    for s in range(0, len(uniq), per):
-        part = uniq[s:s + per]; im = Image.new("RGB", (tw * cols, math.ceil(len(part) / cols) * (th + 46)), (60, 60, 60)); d = ImageDraw.Draw(im)
-        with ThreadPoolExecutor(3) as ex:
-            for i, ((c, q), p) in enumerate(zip(part, ex.map(load, part))):
-                x, y = i % cols * tw, i // cols * (th + 46)
-                if p: p.thumbnail((tw - 4, th)); im.paste(p, (x + (tw - p.width) // 2, y))
-                d.text((x + 3, y + th + 1), f"{c['id']}  {c['date'][:26]}", fill=(200, 255, 200), font=_font(13))
-                d.text((x + 3, y + th + 15), c["title"][:50], fill=(255, 220, 0), font=_font(12))
-                d.text((x + 3, y + th + 29), c["by"][:50], fill=(220, 220, 220), font=_font(12))
-        im.save(out / f"museum-{s // per:02d}.jpg", quality=82)
-    print(len(specs), "searches,", len(uniq), "pictures")
-
-
 def pins(episode, out):
     import tempfile, longform_sleep as L
     ep = L.load_episode(next(L.SLEEP_DIR.glob(f"{episode}*.md"))); c = L.Clips(ep["id"], tempfile.mkdtemp())
@@ -240,6 +208,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["candidates", "review"]); ap.add_argument("target")
     ap.add_argument("--out", default="out"); ap.add_argument("--only", default=""); a = ap.parse_args()
     if a.cmd == "candidates" and a.only == "pins": pins(a.target, Path(a.out))
-    elif a.cmd == "candidates" and a.only.startswith("@"): museum([x.strip() for x in a.only[1:].split(";") if x.strip()], Path(a.out))
     elif a.cmd == "candidates": candidates(a.target, Path(a.out), only=a.only)
     else: review(Path(a.target))
