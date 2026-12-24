@@ -3176,7 +3176,7 @@
      "difficulty": "medium",
      "img": {
       "flag": "ar",
-      "fake": "shade"
+      "fake": "swap"
      },
      "wrong": "REAL"
     }
