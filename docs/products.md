@@ -20,7 +20,7 @@ No new titles before the first one has sold.
 
 ## The book
 - `products/book2_text/part*.md` is the only text source; the video scripts are not touched. Format in fact_book2.py's docstring.
-- Every source line ends in `| o` (its PubMed record was opened) or `| m` (only matched in search results). This is not printed.
+- Every source line ends in `| o`: the source was opened and the passage that supports the story was read. This is not printed. `products/book2_text/sources.json` lists, per reference, the address that was opened and what happened to each of the 143 original references (opened, replaced or cut, with the reason).
 - Two covers are built: `cover.pdf` (tunnel through the Earth, chosen) and `cover-b.pdf` (zipper on a night sky). Side by side at
   160 px: `cover-compare-160.png`. The tunnel won because its title and picture both stay readable at that size and it shows a story from the book.
 - Price $9.99: the lowest price with the 60% royalty.

@@ -6,7 +6,8 @@ references after every story, index. Launch day 2027-07-11; until then this buil
 Run: python products/fact_book2.py -> products/out/fact-book-2/{interior,cover,cover-b}.pdf, info.json, cover-compare-160.png
 
 Text format: "# Part", "> part intro", "@@ id | Title", "@index a; b", paragraphs, "## heading", "{fig name}",
-"@refs" then "- reference | o" (o = record opened at PubMed, m = matched in search results only; not printed).
+"@refs" then "- reference | o" (o = the source was opened and the passage that supports the story was read; not printed). What was opened, and what
+happened to every reference of the first edition, is in products/book2_text/sources.json.
 *word* is italic and [1] is a reference mark.
 """
 import itertools, json, re, sys, unicodedata
@@ -269,7 +270,9 @@ FRONT = ("Before you start",
           "doing. The last retells famous experiments and says what became of them, because several of the best known have "
           "not aged well.",
           "The small numbers in the text point to the sources at the end of each story. Where researchers disagree, or a "
-          "study was small, the story says so. Good tales about inventors tend to improve each time they are told. Many "
+          "study was small, the story says so. Every source was opened and read for this book in December 2026. For "
+          "older studies that is often a summary, a later paper or an encyclopedia article that describes them, and "
+          "then that is what is listed. Good tales about inventors tend to improve each time they are told. Many "
           "of the ones here go back to the inventors themselves, so enjoy the details with a pinch of salt.",
           "The parts about health describe what happens in most people. They are not medical advice, and nothing in "
           "them should be tried as an experiment. If something worries you, ask a doctor."])

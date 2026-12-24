@@ -1,0 +1,2438 @@
+{
+ "part1": [
+  {
+   "story": "zipper",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Lemelson-MIT Program. Whitcomb Judson, inventor profile.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "JSTOR Daily, by Cynthia Green. How WWI Made the Zipper a Success.",
+     "status": "replaced",
+     "reason": "daily.jstor.org is refused here; the 24,000 and 10,000 figures had no other opened source and were cut"
+    },
+    {
+     "n": 3,
+     "reference": "Smithsonian Libraries, blog, May 3, 2010. The Up and Down History of the Zipper.",
+     "status": "replaced",
+     "reason": "blog.library.si.edu is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Lemelson-MIT Program. Whitcomb Judson, inventor profile.",
+     "opened": "https://lemelson.mit.edu/resources/whitcomb-judson",
+     "supports": "Judson's clasp locker of 1893, the World's Fair, the Goodrich galoshes"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Zipper.",
+     "opened": "https://en.wikipedia.org/wiki/Zipper",
+     "supports": "Howe 1851, Sundback 1906, patents of 1913 and 1917, four and ten to eleven fasteners an inch, jackets, children's clothes, 1937"
+    },
+    {
+     "n": 3,
+     "reference": "History.com. World War I inventions, from pilates to zippers.",
+     "opened": "https://www.history.com/articles/world-war-i-inventions-pilates-drones-kleenex",
+     "supports": "money belts as the first big order, flying suits"
+    }
+   ]
+  },
+  {
+   "story": "bubble-wrap",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. The Accidental Invention of Bubble Wrap.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Dillon, K. M. Popping sealed air-capsules to reduce stress. Psychological Reports 71 (1992): 243-246.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Taylor, K. A., Purser, K. C. and Baluch, B. Could popping air capsules affect state anxiety? Psychological Reports 75 (1994): 161-162.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. The Accidental Invention of Bubble Wrap.",
+     "opened": "https://www.smithsonianmag.com/innovation/accidental-invention-bubble-wrap-180971325/",
+     "supports": "1957, shower curtains, greenhouse, Sealed Air 1960, IBM 1401, newspaper"
+    },
+    {
+     "n": 2,
+     "reference": "Dillon, K. M. Popping sealed air-capsules to reduce stress. Psychological Reports 71 (1992): 243-246.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/1529063/",
+     "supports": "thirty students, more energized, less tired, calmer"
+    },
+    {
+     "n": 3,
+     "reference": "Taylor, K. A., Purser, K. C. and Baluch, B. Could popping air capsules affect state anxiety? Psychological Reports 75 (1994): 161-162.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/7984719/",
+     "supports": "five minutes of popping, control group less anxious"
+    }
+   ]
+  },
+  {
+   "story": "post-it",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Lemelson-MIT Program. Art Fry and Spencer Silver, inventor profile.",
+     "status": "replaced",
+     "reason": "lemelson.mit.edu refused this page"
+    },
+    {
+     "n": 2,
+     "reference": "Minnesota Historical Society, MNopedia. Post-it Notes.",
+     "status": "replaced",
+     "reason": "mnopedia is refused here; the Courtney and Merrill coating had no other opened source and was cut"
+    },
+    {
+     "n": 3,
+     "reference": "Museum of Modern Art, New York, collection object 1426.2000. Art Fry and Spencer Silver, Post-it Note.",
+     "status": "replaced",
+     "reason": "moma.org is refused here; the museum sentence and the 2026 Supreme Court sentence were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Post-it note.",
+     "opened": "https://en.wikipedia.org/wiki/Post-it_note",
+     "supports": "1968, solution without a problem, Fry's hymn book in 1974, Press 'n Peel in four cities in 1977, Boise, 90 percent, 1980"
+    },
+    {
+     "n": 2,
+     "reference": "History.com, This Day in History, April 6. Post-it Notes debut.",
+     "opened": "https://www.history.com/this-day-in-history/april-6/post-it-notes-debut",
+     "supports": "acrylic spheres touching at a few points; test marketing and launch"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Alan Amron.",
+     "opened": "https://en.wikipedia.org/wiki/Alan_Amron",
+     "supports": "claim of 1974, suits of 1997 and 2016 and how they ended"
+    }
+   ]
+  },
+  {
+   "story": "qr-code",
+   "original": [
+    {
+     "n": 1,
+     "reference": "IEEE Spectrum. How a Board Game and Skyscrapers Inspired the Development of the QR Code.",
+     "status": "replaced",
+     "reason": "spectrum.ieee.org is refused here; the three months and the lunch-break detail were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Keyence, Types of 2D Codes. What Is a QR Code?",
+     "status": "replaced",
+     "reason": "replaced by the opened Wikipedia article, which gives the same capacity and recovery figures"
+    },
+    {
+     "n": 3,
+     "reference": "Japan Patent Office, Japanese Inventions that Contributed to Innovation. QR Code (Denso Wave Incorporated).",
+     "status": "replaced",
+     "reason": "jpo.go.jp is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. QR code.",
+     "opened": "https://en.wikipedia.org/wiki/QR_code",
+     "supports": "Hara and Denso Wave 1994, several labels a box, Go, 1:1:3:1:1, 30 percent recovery, 177 by 177, 7,089 digits, free use"
+    }
+   ]
+  },
+  {
+   "story": "microwave",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Lemelson-MIT Program. Percy Spencer, inventor profile.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "IEEE Spectrum. A Brief History of the Microwave Oven.",
+     "status": "replaced",
+     "reason": "spectrum.ieee.org is refused here"
+    },
+    {
+     "n": 3,
+     "reference": "US Food and Drug Administration. Microwave Oven Radiation.",
+     "status": "replaced",
+     "reason": "fda.gov is refused here"
+    },
+    {
+     "n": 4,
+     "reference": "The Open University, OpenLearn. Measure the Speed of Light with Your Microwave.",
+     "status": "replaced",
+     "reason": "open.edu is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Lemelson-MIT Program. Percy Spencer, inventor profile.",
+     "opened": "https://lemelson.mit.edu/resources/percy-spencer",
+     "supports": "school left at twelve, Navy at eighteen, patent filed October 1945, Radarange 1947, size, weight, price"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Cavity magnetron.",
+     "opened": "https://en.wikipedia.org/wiki/Cavity_magnetron",
+     "supports": "British magnetron of 1940, its use in Allied radar"
+    },
+    {
+     "n": 3,
+     "reference": "Smithsonian Magazine. Hot Food, Fast: The Home Microwave Oven Turns 50.",
+     "opened": "https://www.smithsonianmag.com/innovation/hot-food-fast-home-microwave-oven-turns-50-180962545/",
+     "supports": "magnetron output from 17 to 2,600 a day"
+    },
+    {
+     "n": 4,
+     "reference": "History.com. The history of the microwave oven.",
+     "opened": "https://www.history.com/articles/microwave-oven-invention",
+     "supports": "candy bar around 1945, popcorn, egg, water cooling, Amana 1967 at $495"
+    },
+    {
+     "n": 5,
+     "reference": "Wikipedia. Microwave oven.",
+     "opened": "https://en.wikipedia.org/wiki/Microwave_oven",
+     "supports": "2.45 GHz, 12.2 cm, depth of heating, the inside-out myth, no radioactivity, turntable"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Speed of light.",
+     "opened": "https://en.wikipedia.org/wiki/Speed_of_light",
+     "supports": "measuring the speed with a microwave oven, half a wavelength, turntable removed"
+    },
+    {
+     "n": 7,
+     "reference": "Smithsonian Magazine. There's an Easy (And Tasty) Way to Measure the Speed of Light at Home.",
+     "opened": "https://www.smithsonianmag.com/smart-news/theres-easy-and-tasty-way-measure-speed-light-home-180952245/",
+     "supports": "chocolate, 294,000,000 meters per second"
+    }
+   ]
+  },
+  {
+   "story": "barcode",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. The History of the Bar Code.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Cut-the-Knot. Barcode encoding: the structure of the UPC symbol.",
+     "status": "replaced",
+     "reason": "cut-the-knot.org is refused here"
+    },
+    {
+     "n": 3,
+     "reference": "GS1. Marsh Holds Place of Honor in History of GS1 Barcode.",
+     "status": "replaced",
+     "reason": "gs1us.org is refused here; the sentences on slow stores and sales data were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. The History of the Bar Code.",
+     "opened": "https://www.smithsonianmag.com/innovation/history-bar-code-180956704/",
+     "supports": "the dean, Miami Beach, Morse, four fingers, 500-watt bulb, Cincinnati, Laurer, decision of 1973, Buchanan"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Norman Joseph Woodland.",
+     "opened": "https://en.wikipedia.org/wiki/Norman_Joseph_Woodland",
+     "supports": "sale to Philco in 1952 for $15,000, expiry in 1969, the grandfather's apartment"
+    },
+    {
+     "n": 3,
+     "reference": "History.com. The invention of the UPC barcode.",
+     "opened": "https://www.history.com/articles/upc-barcode-invention-ibm-laurer",
+     "supports": "smearing of circular codes, Laurer's straight bars"
+    },
+    {
+     "n": 4,
+     "reference": "Wikipedia. Universal Product Code.",
+     "opened": "https://en.wikipedia.org/wiki/Universal_Product_Code",
+     "supports": "ten-pack, June 26, 1974, 67 cents, check digit, mirrored halves"
+    }
+   ]
+  },
+  {
+   "story": "comet",
+   "original": [
+    {
+     "n": 1,
+     "reference": "US Federal Aviation Administration. Lessons Learned From Civil Aviation Accidents: de Havilland DH-106 Comet 1.",
+     "status": "replaced",
+     "reason": "faa.gov is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. BOAC Flight 781.",
+     "opened": "https://en.wikipedia.org/wiki/BOAC_Flight_781",
+     "supports": "the loss of January 10, 1954, the water tank, the antenna window in the roof"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. De Havilland Comet.",
+     "opened": "https://en.wikipedia.org/wiki/De_Havilland_Comet",
+     "supports": "about 3,000 simulated flights, escape hatch crack, punched rivets, the square window myth, thicker skin and new windows"
+    }
+   ]
+  },
+  {
+   "story": "soda-tab",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. How Popping Open a Can Became the Sound of Summer.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. How Popping Open a Can Became the Sound of Summer.",
+     "opened": "https://www.smithsonianmag.com/innovation/how-popping-open-a-can-became-the-sound-of-summer-180982527/",
+     "supports": "picnic of 1959, litter, Cudzik 1976, rivet and lever, the curator's remark"
+    }
+   ]
+  },
+  {
+   "story": "match",
+   "original": [
+    {
+     "n": 1,
+     "reference": "University of Bristol, School of Chemistry, student web project, 2001. Safety Matches.",
+     "status": "replaced",
+     "reason": "the Bristol student page did not hold up: it said that striking turns red phosphorus into white. The opened source describes a different reaction, and the text was corrected"
+    },
+    {
+     "n": 2,
+     "reference": "UK Treaty Series. International convention prohibiting the use of white phosphorus in matches, Berne, 1906.",
+     "status": "replaced",
+     "reason": "the treaty text could not be opened; the opened article gives the date and the ban"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wang, M., et al. White phosphorus munitions: pathophysiology, clinical management, and multidisciplinary perspectives. Frontiers in Public Health 13 (2025): 1632840.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12331754/",
+     "supports": "ignition point of around 30 degrees Celsius"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Phossy jaw.",
+     "opened": "https://en.wikipedia.org/wiki/Phossy_jaw",
+     "supports": "phosphorus vapor and the bones of the jaw, Berne Convention of 1906"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Match.",
+     "opened": "https://en.wikipedia.org/wiki/Match",
+     "supports": "any surface, Pasch 1844, the Lundström brothers, what is on the box and on the head, how striking lights it"
+    }
+   ]
+  },
+  {
+   "story": "windshield",
+   "original": [
+    {
+     "n": 1,
+     "reference": "McGill University, Office for Science and Society (mcgill.ca/oss). Article on Edouard Benedictus and the invention of laminated safety glass.",
+     "status": "replaced",
+     "reason": "mcgill.ca is refused here; the 1933 cellulose acetate step and the date 1939 had no opened source and were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Laminated glass.",
+     "opened": "https://en.wikipedia.org/wiki/Laminated_glass",
+     "supports": "flask of 1903, patent of 1909, two women, Triplex, gas masks, PVB in the 1930s"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Tempered glass.",
+     "opened": "https://en.wikipedia.org/wiki/Tempered_glass",
+     "supports": "surface in compression, small granular chunks"
+    }
+   ]
+  },
+  {
+   "story": "float-glass",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Pilkington (company history, pilkington.com). Invention of Float Glass.",
+     "status": "replaced",
+     "reason": "pilkington.com is refused here"
+    },
+    {
+     "n": 2,
+     "reference": "A Ribbon of Glass on a River of Tin. MRS Bulletin 31 (September 2006): 697.",
+     "status": "replaced",
+     "reason": "the MRS Bulletin page could not be opened; it was replaced and the glass temperature corrected from 1,000 to 1,100 degrees"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Float glass.",
+     "opened": "https://en.wikipedia.org/wiki/Float_glass",
+     "supports": "tin bath, nitrogen and hydrogen, 1,100 and 600 degrees"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Alastair Pilkington.",
+     "opened": "https://en.wikipedia.org/wiki/Alastair_Pilkington",
+     "supports": "1952, no relation, January 20, 1959, licenses"
+    }
+   ]
+  },
+  {
+   "story": "can-opener",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. Why the Can Opener Wasn't Invented Until Almost 50 Years After the Can.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. Why the Can Opener Wasn't Invented Until Almost 50 Years After the Can.",
+     "opened": "https://www.smithsonianmag.com/smart-news/why-can-opener-wasnt-invented-until-almost-50-years-after-can-180964590/",
+     "supports": "Durand, hammer and chisel, thick iron, Warner January 5, 1858, clerks, Lyman 1870"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Can opener.",
+     "opened": "https://en.wikipedia.org/wiki/Can_opener",
+     "supports": "first patents 1855 in England and 1858 in the United States, the second wheel of 1925"
+    }
+   ]
+  },
+  {
+   "story": "lighthouse",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Guinness World Records. First Fresnel lens in a lighthouse.",
+     "status": "replaced",
+     "reason": "guinnessworldrecords.com is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Fresnel lens.",
+     "opened": "https://en.wikipedia.org/wiki/Fresnel_lens",
+     "supports": "July 25, 1823, Cordouan, 2.54 meters, twenty miles, hand magnifiers, headsets"
+    }
+   ]
+  },
+  {
+   "story": "elevator",
+   "original": [
+    {
+     "n": 1,
+     "reference": "American Society of Mechanical Engineers. Elisha Graves Otis.",
+     "status": "replaced",
+     "reason": "asme.org is refused here"
+    },
+    {
+     "n": 2,
+     "reference": "Chicago Architecture Center, Buildings of Chicago. Monadnock Building.",
+     "status": "replaced",
+     "reason": "architecture.org is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. The First Passenger Elevator Was Built Four Years After the First Elevator Shaft.",
+     "opened": "https://www.smithsonianmag.com/smart-news/first-passenger-elevator-was-built-four-years-after-first-elevator-shaft-180962598/",
+     "supports": "the 1854 show, a few inches, All safe, the store of 1857"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Otis Worldwide.",
+     "opened": "https://en.wikipedia.org/wiki/Otis_Worldwide",
+     "supports": "a mechanism that locked the car in place when the hoisting rope failed (the drawing in the book is a simplified sketch of the idea, because no opened source describes the parts of the 1854 catch)"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Monadnock Building.",
+     "opened": "https://en.wikipedia.org/wiki/Monadnock_Building",
+     "supports": "walls six feet thick at the bottom, 1891 to 1893"
+    },
+    {
+     "n": 4,
+     "reference": "Wikipedia. Home Insurance Building.",
+     "opened": "https://en.wikipedia.org/wiki/Home_Insurance_Building",
+     "supports": "1885, status as first skyscraper disputed"
+    }
+   ]
+  },
+  {
+   "story": "pencil",
+   "original": [
+    {
+     "n": 1,
+     "reference": "British Library. The history of the pencil.",
+     "status": "replaced",
+     "reason": "bl.uk is refused here; the smuggling detail was replaced by the guarded mines"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Pencil.",
+     "opened": "https://en.wikipedia.org/wiki/Pencil",
+     "supports": "Borrowdale, about 1565, string and sheepskin, guarded mines, Conté 1795, Hardtmuth 1790, H and B"
+    }
+   ]
+  },
+  {
+   "story": "crumple",
+   "original": [
+    {
+     "n": 1,
+     "reference": "German Patent and Trade Mark Office (DPMA), poster gallery. Knautschzone (crumple zone), on German patent 854157.",
+     "status": "replaced",
+     "reason": "dpma.de is refused here; the date of the patent was corrected from the opened source"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Crumple zone.",
+     "opened": "https://en.wikipedia.org/wiki/Crumple_zone",
+     "supports": "patents of 1937 and 1952, three-part body, the rule that a safe car had to be rigid"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Béla Barényi.",
+     "opened": "https://en.wikipedia.org/wiki/B%C3%A9la_Bar%C3%A9nyi",
+     "supports": "first car body on the patent, 1959"
+    }
+   ]
+  },
+  {
+   "story": "velcro",
+   "original": [
+    {
+     "n": 1,
+     "reference": "American Physical Society, APS News, February 2004. This Month in Physics History: George de Mestral and Velcro.",
+     "status": "replaced",
+     "reason": "aps.org is refused here"
+    },
+    {
+     "n": 2,
+     "reference": "World Intellectual Property Organization. From a Mountain Walk to 2,100 Patents: The Velcro IP Story.",
+     "status": "replaced",
+     "reason": "wipo.int is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "History.com. Who Invented Velcro?",
+     "opened": "https://www.history.com/articles/velcro-invention",
+     "supports": "1941, hunting trip, burdock, microscope, loops trimmed into hooks, 1955, the name"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Hook-and-loop fastener.",
+     "opened": "https://en.wikipedia.org/wiki/Hook-and-loop_fastener",
+     "supports": "cotton, nylon set with heat, ten years, patent applied for in 1951 and granted in 1955"
+    }
+   ]
+  },
+  {
+   "story": "coffee-ring",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Deegan, R. D., et al. Capillary flow as the cause of ring stains from dried liquid drops. Nature 389 (1997): 827-829.",
+     "status": "replaced",
+     "reason": "nature.com is refused here; the finding was read in two later papers and in the article on the effect. The University of Chicago was not confirmed and was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Coffee ring effect.",
+     "opened": "https://en.wikipedia.org/wiki/Coffee_ring_effect",
+     "supports": "Deegan et al., Nature 389 (1997): 827-829, and what it showed"
+    },
+    {
+     "n": 2,
+     "reference": "Statistical analysis of the drying pattern of coffee. arXiv 2211.12132 (2022).",
+     "opened": "https://arxiv.org/pdf/2211.12132",
+     "supports": "Deegan's account: pinned contact line and outward flow that replaces what evaporates"
+    },
+    {
+     "n": 3,
+     "reference": "Yunker, P. J., Still, T. and Yodh, A. G., chapter on colloidal shape and the coffee ring. arXiv 1308.1874 (2013).",
+     "opened": "https://arxiv.org/pdf/1308.1874",
+     "supports": "the rim stays pinned; printing, genotyping and paint"
+    }
+   ]
+  },
+  {
+   "story": "grapes",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Khattak, H. K., Bianucci, P. and Slepkov, A. D. Linking plasma formation in grapes to microwave resonances of aqueous dimers. PNAS 116 (2019): 4000-4005.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Khattak, H. K., Bianucci, P. and Slepkov, A. D. Linking plasma formation in grapes to microwave resonances of aqueous dimers. PNAS 116 (2019): 4000-4005.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/30782800/",
+     "supports": "cut halves, whole grapes and gel beads, trapped waves, sodium and potassium"
+    }
+   ]
+  },
+  {
+   "story": "taipei",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Guinness World Records. Largest tuned mass damper.",
+     "status": "replaced",
+     "reason": "guinnessworldrecords.com is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Taipei 101.",
+     "opened": "https://en.wikipedia.org/wiki/Taipei_101",
+     "supports": "forty-one plates, 5.5 meters, floors 88 to 92, up to 40 percent, 1 meter on August 8, 2015"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Tuned mass damper.",
+     "opened": "https://en.wikipedia.org/wiki/Tuned_mass_damper",
+     "supports": "660 metric tons, how the device works"
+    }
+   ]
+  }
+ ],
+ "part2": [
+  {
+   "story": "earth-hole",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Scientific American. How Deep Is the Deepest Hole in the World?",
+     "status": "replaced",
+     "reason": "scientificamerican.com is refused here; the putty comparison was cut"
+    },
+    {
+     "n": 2,
+     "reference": "American Physical Society, APS News, September 2023. This Month in Physics History: Inge Lehmann and the Earth's inner core.",
+     "status": "replaced",
+     "reason": "aps.org is refused here"
+    },
+    {
+     "n": 3,
+     "reference": "Klotz, A. R. The gravity tunnel in a non-uniform Earth. American Journal of Physics 83 (2015): 231.",
+     "status": "opened",
+     "reason": "read in full on arXiv; the text now says 38 minutes, because the 11 seconds could not be found in the paper"
+    },
+    {
+     "n": 4,
+     "reference": "Cooper, P. W. Through the Earth in Forty Minutes. American Journal of Physics 34 (1966): 68.",
+     "status": "replaced",
+     "reason": "the journal page could not be opened; Cooper's paper is described in Klotz's paper and in the article on gravity trains"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Smithsonian Magazine. Ask Smithsonian: What's the Deepest Hole Ever Dug?",
+     "opened": "https://www.smithsonianmag.com/smart-news/ask-smithsonian-whats-deepest-hole-ever-dug-180954349/",
+     "supports": "plankton at four miles, 356 degrees, equipment, 1,800 miles of mantle"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Kola Superdeep Borehole.",
+     "opened": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+     "supports": "begun 1970, 12,262 meters in 1989, nine inches, 180 degrees, welded shut"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Earth's inner core.",
+     "opened": "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+     "supports": "Lehmann 1936 and the New Zealand earthquakes, 1,221 km radius, about 5,700 K, comparable to the Sun's surface"
+    },
+    {
+     "n": 4,
+     "reference": "Klotz, A. R. The gravity tunnel in a non-uniform Earth. arXiv 1308.1342 (2013), later in American Journal of Physics 83 (2015): 231.",
+     "opened": "https://arxiv.org/pdf/1308.1342",
+     "supports": "38 against 42 minutes, 1.09 g, 8 km a second, Cooper's paper of 1966"
+    },
+    {
+     "n": 5,
+     "reference": "Wikipedia. Gravity train.",
+     "opened": "https://en.wikipedia.org/wiki/Gravity_train",
+     "supports": "42.2 minutes for any straight tunnel, the low satellite"
+    }
+   ]
+  },
+  {
+   "story": "sky-blue",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Gibbs, P. Why is the sky blue? Usenet Physics FAQ, University of California, Riverside.",
+     "status": "replaced",
+     "reason": "math.ucr.edu is refused here; the claims about less violet in sunlight and absorption high up had no other opened source and were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Library of Congress, Headlines and Heroes blog, by Heather Thomas, March 2022. Krakatoa: Fire in the Skies.",
+     "status": "replaced",
+     "reason": "blogs.loc.gov is refused here"
+    },
+    {
+     "n": 3,
+     "reference": "NASA Jet Propulsion Laboratory. Sunset in Mars' Gale Crater, image from the Curiosity rover, 2015.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Gladstone, W. E. Studies on Homer and the Homeric Age. Oxford, 1858.",
+     "status": "replaced",
+     "reason": "read through the article on the book, which quotes its argument"
+    },
+    {
+     "n": 5,
+     "reference": "Einstein, A. Theorie der Opaleszenz (theory of opalescence). Annalen der Physik 33 (1910): 1275-1298.",
+     "status": "replaced",
+     "reason": "the 1910 paper is in German and was not opened; the sentence about Einstein was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Rayleigh scattering.",
+     "opened": "https://en.wikipedia.org/wiki/Rayleigh_scattering",
+     "supports": "Tyndall 1869, Rayleigh 1871 and 1899, fourth power, violet and the eye, sunsets"
+    },
+    {
+     "n": 2,
+     "reference": "NASA. Tour of the Electromagnetic Spectrum, third edition.",
+     "opened": "https://science.nasa.gov/wp-content/uploads/2023/08/tour-of-the-ems-tagged-v7-0.pdf",
+     "supports": "violet is scattered more than blue, eyes are more sensitive to blue; Newton's prism"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. 1883 eruption of Krakatoa.",
+     "opened": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa",
+     "supports": "fire engines called out in New York, Poughkeepsie and New Haven"
+    },
+    {
+     "n": 4,
+     "reference": "Wikipedia. The Scream.",
+     "opened": "https://en.wikipedia.org/wiki/The_Scream",
+     "supports": "the Krakatoa theory and the doubts"
+    },
+    {
+     "n": 5,
+     "reference": "NASA. Sunset in Mars' Gale Crater, image from the Curiosity rover, 2015.",
+     "opened": "https://science.nasa.gov/resource/sunset-in-mars-gale-crater/",
+     "supports": "April 15, 2015, why the blue passes through the dust"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Wine-dark sea (Homer).",
+     "opened": "https://en.wikipedia.org/wiki/Wine-dark_sea",
+     "supports": "Gladstone's book of 1858 and the wine-dark sea"
+    },
+    {
+     "n": 7,
+     "reference": "Wikipedia. Studies on Homer and the Homeric Age.",
+     "opened": "https://en.wikipedia.org/wiki/Studies_on_Homer_and_the_Homeric_Age",
+     "supports": "Gladstone's explanation: colors sorted by light and dark"
+    }
+   ]
+  },
+  {
+   "story": "moon",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Australian Institute of Marine Science (aims.gov.au). Corals.",
+     "status": "replaced",
+     "reason": "aims.gov.au could not be opened; the original paper on the discovery replaces it"
+    },
+    {
+     "n": 2,
+     "reference": "Dacke, M., et al. Insect orientation to polarized moonlight. Nature 424 (2003): 33.",
+     "status": "replaced",
+     "reason": "the 2003 record has no abstract to read; a 2011 paper by the same group states the finding"
+    },
+    {
+     "n": 3,
+     "reference": "NOAA National Ocean Service. Tides and Water Levels: What Causes Tides?",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Laskar, J., Joutel, F. and Robutel, P. Stabilization of the Earth's obliquity by the Moon. Nature 361 (1993): 615-617.",
+     "status": "replaced",
+     "reason": "nature.com is refused here; the result is stated in the opened NASA record"
+    },
+    {
+     "n": 5,
+     "reference": "Lissauer, J. J., Barnes, J. W. and Chambers, J. E. Obliquity variations of a moonless Earth. Icarus 217 (2012): 77-87.",
+     "status": "opened",
+     "reason": "the NASA record and abstract of the same study"
+    },
+    {
+     "n": 6,
+     "reference": "Williams, G. E. Geological constraints on the Precambrian history of Earth's rotation and the Moon's orbit. Reviews of Geophysics 38 (2000): 37-59.",
+     "status": "replaced",
+     "reason": "the review could not be opened; the same figures were read in the article"
+    },
+    {
+     "n": 7,
+     "reference": "NASA Goddard Space Flight Center, Eclipse Web Site (eclipse.gsfc.nasa.gov/SEhelp/ApolloLaser.html). On measuring the Moon's distance by laser.",
+     "status": "replaced",
+     "reason": "eclipse.gsfc.nasa.gov is refused here"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Apparent magnitude.",
+     "opened": "https://en.wikipedia.org/wiki/Apparent_magnitude",
+     "supports": "the Sun about 400,000 times as bright as the mean full Moon"
+    },
+    {
+     "n": 2,
+     "reference": "Harrison, P. L., et al. Mass spawning in tropical reef corals. Science 223 (1984): 1186-1189.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/17742935/",
+     "supports": "32 species, a few nights after late spring full moons, Great Barrier Reef"
+    },
+    {
+     "n": 3,
+     "reference": "Dacke, M., et al. How dim is dim? Precision of the celestial compass in moonlight and sunlight. Philosophical Transactions of the Royal Society B 366 (2011): 697-702.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/21282173/",
+     "supports": "polarized moonlight, not visible to humans, steers dung beetles"
+    },
+    {
+     "n": 4,
+     "reference": "NOAA National Ocean Service. Tides and Water Levels: What Causes Tides?",
+     "opened": "https://oceanservice.noaa.gov/education/tutorial_tides/tides02_cause.html",
+     "supports": "the Sun's tide-generating force is about half that of the Moon"
+    },
+    {
+     "n": 5,
+     "reference": "NASA Technical Reports Server. Rotation of a Moonless Earth (Lissauer, Barnes and Chambers).",
+     "opened": "https://ntrs.nasa.gov/citations/20140011208",
+     "supports": "22.1 to 24.5 degrees with the Moon, Laskar's 0 to 85 without, 20 to 25 degrees in extent, up to 4 billion years"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Tidal acceleration.",
+     "opened": "https://en.wikipedia.org/wiki/Tidal_acceleration",
+     "supports": "under 2 milliseconds a century, 21.9 hours 620 million years ago"
+    },
+    {
+     "n": 7,
+     "reference": "Wikipedia. Lunar Laser Ranging experiments.",
+     "opened": "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiments",
+     "supports": "3.8 centimeters a year, reflectors"
+    },
+    {
+     "n": 8,
+     "reference": "Wikipedia. Solar eclipse.",
+     "opened": "https://en.wikipedia.org/wiki/Solar_eclipse",
+     "supports": "400 times, corona, the end of total eclipses"
+    },
+    {
+     "n": 9,
+     "reference": "Wikipedia. Helium.",
+     "opened": "https://en.wikipedia.org/wiki/Helium",
+     "supports": "Janssen and the yellow line in the eclipse of 1868, found on Earth only later"
+    }
+   ]
+  }
+ ],
+ "part3": [
+  {
+   "story": "memory",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Bergman, E. T. and Roediger, H. L. Can Bartlett's repeated reproduction experiments be replicated? Memory & Cognition 27 (1999): 937-947.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Loftus, E. F. and Palmer, J. C. Reconstruction of automobile destruction. Journal of Verbal Learning and Verbal Behavior 13 (1974): 585-589.",
+     "status": "replaced",
+     "reason": "the 1974 paper could not be opened; a review that gives its numbers was. It reports the glass result as a doubling, so the counts of sixteen and seven were cut"
+    },
+    {
+     "n": 3,
+     "reference": "Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023): 818-830, doi 10.1080/09658211.2023.2198327. (The journal printed the paper twice by mistake and withdrew the other copy.)",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Wade, K. A., et al. A picture is worth a thousand lies: using false photographs to create false childhood memories. Psychonomic Bulletin & Review 9 (2002): 597-603.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "Innocence Project (innocenceproject.org). Case page: Ronald Cotton; and DNA Exonerations in the United States, 1989-2020.",
+     "status": "replaced",
+     "reason": "innocenceproject.org is refused here"
+    },
+    {
+     "n": 6,
+     "reference": "Nader, K., Schafe, G. E. and LeDoux, J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406 (2000): 722-726.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 7,
+     "reference": "Neisser, U. and Harsch, N. Phantom flashbulbs: false recollections of hearing the news about Challenger. In Affect and Accuracy in Recall, Cambridge University Press, 1992.",
+     "status": "replaced",
+     "reason": "the 1992 chapter could not be opened"
+    },
+    {
+     "n": 8,
+     "reference": "Schacter, D. L. and Addis, D. R. The cognitive neuroscience of constructive memory: remembering the past and imagining the future. Philosophical Transactions of the Royal Society B 362 (2007): 773-786.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Bergman, E. T. and Roediger, H. L. Can Bartlett's repeated reproduction experiments be replicated? Memory & Cognition 27 (1999): 937-947.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10586570/",
+     "supports": "what Bartlett reported in 1932 and the successful repeat"
+    },
+    {
+     "n": 2,
+     "reference": "Woodman, G. F. and Polyn, S. M. Visual memory. Attention, Perception, & Psychophysics 88 (2026).",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12929288/",
+     "supports": "Loftus and Palmer 1974: 32, 34 and 41 miles per hour, broken glass doubled, later doubts about replication"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Lost in the mall technique.",
+     "opened": "https://en.wikipedia.org/wiki/Lost_in_the_mall_technique",
+     "supports": "booklets with four stories, one invented, the elderly rescuer, about 25 percent"
+    },
+    {
+     "n": 4,
+     "reference": "Murphy, G., et al. Lost in the mall again: a preregistered replication and extension of Loftus & Pickrell (1995). Memory 31 (2023): 818-830.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/37017540/",
+     "supports": "35 percent against 25 percent"
+    },
+    {
+     "n": 5,
+     "reference": "Wade, K. A., et al. A picture is worth a thousand lies: using false photographs to create false childhood memories. Psychonomic Bulletin & Review 9 (2002): 597-603.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/12412902/",
+     "supports": "twenty people, three interviews, half"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Ronald Cotton.",
+     "opened": "https://en.wikipedia.org/wiki/Ronald_Cotton",
+     "supports": "the crime, the photographs, two trials, DNA in 1995, Bobby Poole, the friendship"
+    },
+    {
+     "n": 7,
+     "reference": "Schneider, T., et al. European exonerations: factors and frequencies of wrongful convictions in Europe. Forensic Science International: Synergy 13 (2026): 100710.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13330502/",
+     "supports": "Innocence Project: about 375 DNA exonerations, 69 percent with mistaken identification"
+    },
+    {
+     "n": 8,
+     "reference": "Nader, K., Schafe, G. E. and LeDoux, J. E. Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. Nature 406 (2000): 722-726.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10963596/",
+     "supports": "the drug works only after the reminder"
+    },
+    {
+     "n": 9,
+     "reference": "Wikipedia. Ulric Neisser.",
+     "opened": "https://en.wikipedia.org/wiki/Ulric_Neisser",
+     "supports": "Challenger questionnaire to freshmen, asked again three years later, errors and confidence"
+    },
+    {
+     "n": 10,
+     "reference": "Schacter, D. L. and Addis, D. R. The cognitive neuroscience of constructive memory: remembering the past and imagining the future. Philosophical Transactions of the Royal Society B 362 (2007): 773-786.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/17395575/",
+     "supports": "shared brain regions for past and future"
+    }
+   ]
+  },
+  {
+   "story": "no-sleep",
+   "original": [
+    {
+     "n": 1,
+     "reference": "NPR. Lessons from sleeplessness: the 60th anniversary of Randy Gardner's world record. January 28, 2024.",
+     "status": "replaced",
+     "reason": "npr.org is refused here; the science fair and the Paul Lowe episode had no other opened source and were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Williamson, A. M. and Feyer, A. M. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine 57 (2000): 649-655.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Rechtschaffen, A., et al. Physiological correlates of prolonged sleep deprivation in rats. Science 221 (1983): 182-184.",
+     "status": "opened",
+     "reason": "the abstract does not mention water or a disk, so the text now describes only what it states"
+    },
+    {
+     "n": 4,
+     "reference": "Everson, C. A., Bergmann, B. M. and Rechtschaffen, A. Sleep deprivation in the rat: III. Total sleep deprivation. Sleep 12 (1989): 13-21.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "Xie, L., et al. Sleep drives metabolite clearance from the adult brain. Science 342 (2013): 373-377.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 6,
+     "reference": "Shokri-Kojori, E., et al. Beta-amyloid accumulation in the human brain after one night of sleep deprivation. PNAS 115 (2018): 4483-4488.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 7,
+     "reference": "Yoo, S. S., et al. The human emotional brain without sleep: a prefrontal amygdala disconnect. Current Biology 17 (2007): R877-R878.",
+     "status": "replaced",
+     "reason": "the record has no abstract; the figures were read in the encyclopedia article that reports the study"
+    },
+    {
+     "n": 8,
+     "reference": "Guinness World Records, January 2023. What's the limit to how long a human can stay awake?",
+     "status": "replaced",
+     "reason": "guinnessworldrecords.com is refused here; Dement's remark about the stimulants was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Randy Gardner sleep deprivation experiment.",
+     "opened": "https://en.wikipedia.org/wiki/Randy_Gardner_sleep_deprivation_experiment",
+     "supports": "264.4 hours, 260-hour record, log, Dement and pinball, Ross's report, 14 hours 46 minutes, 10.5 hours, 1997, insomnia from about 2007"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Peter Tripp.",
+     "opened": "https://en.wikipedia.org/wiki/Peter_Tripp",
+     "supports": "1959, 201 hours, Times Square booth, March of Dimes, hallucinations, drugs for the last 66 hours"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Microsleep.",
+     "opened": "https://en.wikipedia.org/wiki/Microsleep",
+     "supports": "a few seconds, often unnoticed, danger when driving"
+    },
+    {
+     "n": 4,
+     "reference": "Williamson, A. M. and Feyer, A. M. Moderate sleep deprivation produces impairments in cognitive and motor performance equivalent to legally prescribed levels of alcohol intoxication. Occupational and Environmental Medicine 57 (2000): 649-655.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10984335/",
+     "supports": "39 people, 17 to 19 hours, 0.05 percent"
+    },
+    {
+     "n": 5,
+     "reference": "Rechtschaffen, A., et al. Physiological correlates of prolonged sleep deprivation in rats. Science 221 (1983): 182-184.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/6857280/",
+     "supports": "same stimuli for both rats, timed to the first"
+    },
+    {
+     "n": 6,
+     "reference": "Everson, C. A., Bergmann, B. M. and Rechtschaffen, A. Sleep deprivation in the rat: III. Total sleep deprivation. Sleep 12 (1989): 13-21.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/2928622/",
+     "supports": "ten rats, 11 to 32 days, no cause found, weight loss despite more food, healthy controls"
+    },
+    {
+     "n": 7,
+     "reference": "Wikipedia. Fatal insomnia.",
+     "opened": "https://en.wikipedia.org/wiki/Fatal_insomnia",
+     "supports": "inherited, rare, sleeplessness and death, damage to the thalamus"
+    },
+    {
+     "n": 8,
+     "reference": "Xie, L., et al. Sleep drives metabolite clearance from the adult brain. Science 342 (2013): 373-377.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/24136970/",
+     "supports": "mice, 60 percent more space, beta-amyloid"
+    },
+    {
+     "n": 9,
+     "reference": "Shokri-Kojori, E., et al. Beta-amyloid accumulation in the human brain after one night of sleep deprivation. PNAS 115 (2018): 4483-4488.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/29632177/",
+     "supports": "twenty healthy people, one night"
+    },
+    {
+     "n": 10,
+     "reference": "Wikipedia. Sleep and emotions.",
+     "opened": "https://en.wikipedia.org/wiki/Sleep_and_emotions",
+     "supports": "60 percent greater amygdala reaction to negative photographs after one night, weaker connection"
+    }
+   ]
+  },
+  {
+   "story": "time",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Hoagland, H. The physiological control of judgments of duration: evidence for a chemical clock. Journal of General Psychology 9 (1933): 267-287.",
+     "status": "replaced",
+     "reason": "the 1933 paper could not be opened and no opened source tells the story of his wife's fever; it was cut, and a review of all such experiments is cited"
+    },
+    {
+     "n": 2,
+     "reference": "Cabinet Magazine 30 (2008). Caveman: an interview with Michel Siffre, by Joshua Foer.",
+     "status": "replaced",
+     "reason": "cabinetmagazine.org is refused here; the dates of September 14 and August 20 were cut"
+    },
+    {
+     "n": 3,
+     "reference": "Stetson, C., Fiesta, M. P. and Eagleman, D. M. Does time really slow down during a frightening event? PLoS ONE 2 (2007): e1295.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Wittmann, M. and Lehnhoff, S. Age effects in perception of time. Psychological Reports 97 (2005): 921-935.",
+     "status": "opened",
+     "reason": "the sentence on the last week, month and year was not in the abstract and was cut"
+    },
+    {
+     "n": 5,
+     "reference": "Friedman, W. J. and Janssen, S. M. J. Aging and the speed of time. Acta Psychologica 134 (2010): 130-141.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wearden, J. H. and Penton-Voak, I. S. Feeling the heat: body temperature and the rate of subjective time, revisited. Quarterly Journal of Experimental Psychology B 48 (1995): 129-141.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/7597195/",
+     "supports": "review of studies from 1927 to 1993, faster subjective time at higher temperature"
+    },
+    {
+     "n": 2,
+     "reference": "Reddy, A. B. and Rey, G. Metabolic and nontranscriptional circadian clocks: eukaryotes. Annual Review of Biochemistry 83 (2014): 165-189.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4768355/",
+     "supports": "Siffre 1962, two months, lost sense of time, 24.5-hour rhythm"
+    },
+    {
+     "n": 3,
+     "reference": "Stetson, C., Fiesta, M. P. and Eagleman, D. M. Does time really slow down during a frightening event? PLoS ONE 2 (2007): e1295.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/18074019/",
+     "supports": "31 meters, backward, wrist display, 36 percent longer in memory"
+    },
+    {
+     "n": 4,
+     "reference": "Wittmann, M. and Lehnhoff, S. Age effects in perception of time. Psychological Reports 97 (2005): 921-935.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16512313/",
+     "supports": "499 people aged 14 to 94, at most 10 percent of the variance"
+    },
+    {
+     "n": 5,
+     "reference": "Friedman, W. J. and Janssen, S. M. J. Aging and the speed of time. Acta Psychologica 134 (2010): 130-141.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/20163781/",
+     "supports": "1,865 adults, small differences except for the last ten years, time pressure"
+    }
+   ]
+  },
+  {
+   "story": "cant-sleep",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Porkka-Heiskanen, T., et al. Adenosine: a mediator of the sleep-inducing effects of prolonged wakefulness. Science 276 (1997): 1265-1268.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Chang, A. M., et al. Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. PNAS 112 (2015): 1232-1237.",
+     "status": "opened",
+     "reason": "the ten minutes were not in the abstract and were cut"
+    },
+    {
+     "n": 3,
+     "reference": "Ekirch, A. R. Reflections on \"Have we lost sleep?\" Medical History 68 (2024): 254-262.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Haghayegh, S., et al. Before-bedtime passive body heating by warm shower or bath to improve sleep: a systematic review and meta-analysis. Sleep Medicine Reviews 46 (2019): 124-135.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "Scullin, M. K., et al. The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General 147 (2018): 139-146.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 6,
+     "reference": "Boyce, N. Have we lost sleep? A reconsideration of segmented sleep in early modern England. Medical History 67 (2023): 91-108.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Porkka-Heiskanen, T., et al. Adenosine: a mediator of the sleep-inducing effects of prolonged wakefulness. Science 276 (1997): 1265-1268.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/9157887/",
+     "supports": "adenosine in cats"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Caffeine.",
+     "opened": "https://en.wikipedia.org/wiki/Caffeine",
+     "supports": "blocks adenosine receptors, half-life of 3 to 7 hours in adults"
+    },
+    {
+     "n": 3,
+     "reference": "Zhang, Z., et al. Interpretable machine learning reveals hemispheric asymmetry of state switching in the suprachiasmatic nucleus. Patterns 7 (2026): 101617.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13576658/",
+     "supports": "about 20,000 neurons"
+    },
+    {
+     "n": 4,
+     "reference": "Chang, A. M., et al. Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness. PNAS 112 (2015): 1232-1237.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/25535358/",
+     "supports": "longer to fall asleep, less melatonin"
+    },
+    {
+     "n": 5,
+     "reference": "Ekirch, A. R. Reflections on \"Have we lost sleep?\" Medical History 68 (2024): 254-262.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/39268591/",
+     "supports": "first and second sleep defended"
+    },
+    {
+     "n": 6,
+     "reference": "Boyce, N. Have we lost sleep? A reconsideration of segmented sleep in early modern England. Medical History 67 (2023): 91-108.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/37525459/",
+     "supports": "the challenge"
+    },
+    {
+     "n": 7,
+     "reference": "Haghayegh, S., et al. Before-bedtime passive body heating by warm shower or bath to improve sleep: a systematic review and meta-analysis. Sleep Medicine Reviews 46 (2019): 124-135.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/31102877/",
+     "supports": "one to two hours before bed, ten minutes"
+    },
+    {
+     "n": 8,
+     "reference": "Scullin, M. K., et al. The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General 147 (2018): 139-146.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/29058942/",
+     "supports": "five minutes, to-do list against finished tasks"
+    },
+    {
+     "n": 9,
+     "reference": "Wikipedia. Insomnia.",
+     "opened": "https://en.wikipedia.org/wiki/Insomnia",
+     "supports": "getting up after about 20 minutes, no clocks"
+    },
+    {
+     "n": 10,
+     "reference": "Wikipedia. Cognitive behavioral therapy for insomnia.",
+     "opened": "https://en.wikipedia.org/wiki/Cognitive_behavioral_therapy_for_insomnia",
+     "supports": "first-line treatment without pills"
+    }
+   ]
+  },
+  {
+   "story": "breath",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Fowler, W. S. Breaking point of breath-holding. Journal of Applied Physiology 6 (1954): 539-545.",
+     "status": "replaced",
+     "reason": "the record has no abstract; the experiment was read in a later review, which is cited"
+    },
+    {
+     "n": 2,
+     "reference": "Godek, D. and Freeman, A. M. Physiology, Diving Reflex. StatPearls, 2022.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Ilardo, M. A., et al. Physiological and genetic adaptations to diving in sea nomads. Cell 173 (2018): 569-580.",
+     "status": "opened",
+     "reason": "the comparison with farmers and the figure of one half were not in the abstract and were cut"
+    },
+    {
+     "n": 4,
+     "reference": "Guinness World Records. Longest time breath held voluntarily underwater (male).",
+     "status": "replaced",
+     "reason": "guinnessworldrecords.com is refused here"
+    },
+    {
+     "n": 5,
+     "reference": "Boyd, C., et al. Fatal and nonfatal drowning outcomes related to dangerous underwater breath-holding behaviors: New York State, 1988-2011. Morbidity and Mortality Weekly Report 64 (2015): 518-521.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Breath-holding.",
+     "opened": "https://en.wikipedia.org/wiki/Breath-holding",
+     "supports": "carbon dioxide as the alarm, contractions of the diaphragm"
+    },
+    {
+     "n": 2,
+     "reference": "Banzett, R. B., Lansing, R. W. and Binks, A. P. Air hunger: a primal sensation and a primary element of dyspnea. Comprehensive Physiology 11 (2021): 1449-1483. (It describes Fowler, W. S., Breaking point of breath-holding, 1954.)",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10986303/",
+     "supports": "rebreathing in a closed space extends the breath-hold, confirmed by Fowler"
+    },
+    {
+     "n": 3,
+     "reference": "Godek, D. and Freeman, A. M. Physiology, Diving Reflex. StatPearls.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/30855833/",
+     "supports": "slower heart, narrowed vessels"
+    },
+    {
+     "n": 4,
+     "reference": "Wikipedia. Diving reflex.",
+     "opened": "https://en.wikipedia.org/wiki/Diving_reflex",
+     "supports": "cold water on the face, blood kept for the vital organs, spleen, stronger in diving animals"
+    },
+    {
+     "n": 5,
+     "reference": "Ilardo, M. A., et al. Physiological and genetic adaptations to diving in sea nomads. Cell 173 (2018): 569-580.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/29677510/",
+     "supports": "PDE10A and larger spleens"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Static apnea.",
+     "opened": "https://en.wikipedia.org/wiki/Static_apnea",
+     "supports": "29:03 on June 14, 2025, after oxygen; 11:35 on air"
+    },
+    {
+     "n": 7,
+     "reference": "Boyd, C., et al. Fatal and nonfatal drowning outcomes related to dangerous underwater breath-holding behaviors: New York State, 1988-2011. Morbidity and Mortality Weekly Report 64 (2015): 518-521.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/25996093/",
+     "supports": "two healthy men in 2011, hyperventilation, 16 cases"
+    }
+   ]
+  },
+  {
+   "story": "fasting",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Cummings, D. E., et al. A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans. Diabetes 50 (2001): 1714-1719.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Owen, O. E., et al. Brain metabolism during fasting. Journal of Clinical Investigation 46 (1967): 1589-1595.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Cahill, G. F. Fuel metabolism in starvation. Annual Review of Nutrition 26 (2006): 1-22.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Zauner, C., et al. Resting energy expenditure in short-term starvation is increased as a result of an increase in serum norepinephrine. American Journal of Clinical Nutrition 71 (2000): 1511-1515.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "de Cabo, R. and Mattson, M. P. Effects of intermittent fasting on health, aging, and disease. New England Journal of Medicine 381 (2019): 2541-2551.",
+     "status": "replaced",
+     "reason": "the record has no abstract; what the text says about fasting for weight and health was read in the article cited instead"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Glycogen.",
+     "opened": "https://en.wikipedia.org/wiki/Glycogen",
+     "supports": "the liver's store and how long it lasts, muscle glycogen stays in the muscle"
+    },
+    {
+     "n": 2,
+     "reference": "Cummings, D. E., et al. A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans. Diabetes 50 (2001): 1714-1719.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/11473029/",
+     "supports": "ten people, nearly twofold rise, lowest within an hour"
+    },
+    {
+     "n": 3,
+     "reference": "Owen, O. E., et al. Brain metabolism during fasting. Journal of Clinical Investigation 46 (1967): 1589-1595.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/6061736/",
+     "supports": "three obese patients, five to six weeks, ketones as the main fuel"
+    },
+    {
+     "n": 4,
+     "reference": "Cahill, G. F. Fuel metabolism in starvation. Annual Review of Nutrition 26 (2006): 1-22.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16848698/",
+     "supports": "ketones and the sparing of protein"
+    },
+    {
+     "n": 5,
+     "reference": "Wikipedia. Starvation.",
+     "opened": "https://en.wikipedia.org/wiki/Starvation",
+     "supports": "usually about two months without food"
+    },
+    {
+     "n": 6,
+     "reference": "Zauner, C., et al. Resting energy expenditure in short-term starvation is increased as a result of an increase in serum norepinephrine. American Journal of Clinical Nutrition 71 (2000): 1511-1515.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10837292/",
+     "supports": "eleven lean people, 84 hours, day three above day one"
+    },
+    {
+     "n": 7,
+     "reference": "Wikipedia. Intermittent fasting.",
+     "opened": "https://en.wikipedia.org/wiki/Intermittent_fasting",
+     "supports": "may help with weight loss, evidence preliminary, long-term effects not studied"
+    },
+    {
+     "n": 8,
+     "reference": "Daley, S. F. and Gillespie, E. Refeeding Syndrome. StatPearls (2026).",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/33232094/",
+     "supports": "potentially fatal shift of phosphate, potassium and magnesium when feeding restarts"
+    }
+   ]
+  },
+  {
+   "story": "fear",
+   "original": [
+    {
+     "n": 1,
+     "reference": "LeDoux, J. E. Emotion circuits in the brain. Annual Review of Neuroscience 23 (2000): 155-184.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Pessoa, L. and Adolphs, R. Emotion processing and the amygdala: from a \"low road\" to \"many roads\" of evaluating biological significance. Nature Reviews Neuroscience 11 (2010): 773-783.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Feinstein, J. S., et al. The human amygdala and the induction and experience of fear. Current Biology 21 (2011): 34-38.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Roelofs, K. Freeze for action: neurobiological mechanisms in animal and human freezing. Philosophical Transactions of the Royal Society B 372 (2017): 20160206.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "Milad, M. R. and Quirk, G. J. Fear extinction as a model for translational neuroscience: ten years of progress. Annual Review of Psychology 63 (2012): 129-151.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 6,
+     "reference": "Feinstein, J. S., et al. Fear and panic in humans with bilateral amygdala damage. Nature Neuroscience 16 (2013): 270-272.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "LeDoux, J. E. Emotion circuits in the brain. Annual Review of Neuroscience 23 (2000): 155-184.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10845062/",
+     "supports": "the amygdala and the routes to it"
+    },
+    {
+     "n": 2,
+     "reference": "Pessoa, L. and Adolphs, R. Emotion processing and the amygdala: from a \"low road\" to \"many roads\" of evaluating biological significance. Nature Reviews Neuroscience 11 (2010): 773-783.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/20959860/",
+     "supports": "the shortcut disputed"
+    },
+    {
+     "n": 3,
+     "reference": "Feinstein, J. S., et al. The human amygdala and the induction and experience of fear. Current Biology 21 (2011): 34-38.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/21167712/",
+     "supports": "S.M., snakes, spiders, haunted house, films"
+    },
+    {
+     "n": 4,
+     "reference": "Feinstein, J. S., et al. Fear and panic in humans with bilateral amygdala damage. Nature Neuroscience 16 (2013): 270-272.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/23377128/",
+     "supports": "three people, carbon dioxide, panic"
+    },
+    {
+     "n": 5,
+     "reference": "Wikipedia. Adrenaline.",
+     "opened": "https://en.wikipedia.org/wiki/Adrenaline",
+     "supports": "muscles, heart, airways, pupils, blood sugar"
+    },
+    {
+     "n": 6,
+     "reference": "Roelofs, K. Freeze for action: neurobiological mechanisms in animal and human freezing. Philosophical Transactions of the Royal Society B 372 (2017): 20160206.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/28242739/",
+     "supports": "freezing, less sway, slower heart"
+    },
+    {
+     "n": 7,
+     "reference": "Milad, M. R. and Quirk, G. J. Fear extinction as a model for translational neuroscience: ten years of progress. Annual Review of Psychology 63 (2012): 129-151.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/22129456/",
+     "supports": "extinction as new learning, exposure therapy"
+    }
+   ]
+  },
+  {
+   "story": "cold",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Castellani, J. W. and Young, A. J. Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Autonomic Neuroscience 196 (2016): 63-74.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "van Marken Lichtenbelt, W. D., et al. Cold-activated brown adipose tissue in healthy men. New England Journal of Medicine 360 (2009): 1500-1508.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Brown, D. J. A., et al. Accidental hypothermia. New England Journal of Medicine 367 (2012): 1930-1938.",
+     "status": "replaced",
+     "reason": "the record has no abstract; the same facts were read in the article on hypothermia, which cites it"
+    },
+    {
+     "n": 4,
+     "reference": "Rothschild, M. A. and Schneider, V. \"Terminal burrowing behaviour\": a phenomenon of lethal hypothermia. International Journal of Legal Medicine 107 (1995): 250-256.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2024 update. Wilderness & Environmental Medicine 35 (2024): 183-197.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Castellani, J. W. and Young, A. J. Human physiological responses to cold exposure: acute responses and acclimatization to prolonged exposure. Autonomic Neuroscience 196 (2016): 63-74.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/26924539/",
+     "supports": "narrowed vessels and shivering"
+    },
+    {
+     "n": 2,
+     "reference": "Wakabayashi, H., Sakaue, H. and Nishimura, T. Recent updates on cold adaptation in population and laboratory studies. Journal of Physiological Anthropology 44 (2025): 7.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11837704/",
+     "supports": "Lewis 1930, the hunting reaction"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Goose bumps.",
+     "opened": "https://en.wikipedia.org/wiki/Goose_bumps",
+     "supports": "the small muscles at the hairs, fur and trapped air"
+    },
+    {
+     "n": 4,
+     "reference": "Bardova, K., et al. Cold adaptation enhances sustained alternative thermogenic mechanisms to counteract obesity in mice. Molecular Metabolism 115 (2026): 102475.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13883546/",
+     "supports": "shivering raises energy use up to fivefold"
+    },
+    {
+     "n": 5,
+     "reference": "van Marken Lichtenbelt, W. D., et al. Cold-activated brown adipose tissue in healthy men. New England Journal of Medicine 360 (2009): 1500-1508.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/19357405/",
+     "supports": "24 men, all but one"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Hypothermia.",
+     "opened": "https://en.wikipedia.org/wiki/Hypothermia",
+     "supports": "35 and 28 degrees, stages, warm and dead, survival after more than six hours of CPR, alcohol"
+    },
+    {
+     "n": 7,
+     "reference": "Rothschild, M. A. and Schneider, V. \"Terminal burrowing behaviour\": a phenomenon of lethal hypothermia. International Journal of Legal Medicine 107 (1995): 250-256.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/7632602/",
+     "supports": "69 deaths, 25 percent, burrowing"
+    },
+    {
+     "n": 8,
+     "reference": "McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2024 update. Wilderness & Environmental Medicine 35 (2024): 183-197.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/38577729/",
+     "supports": "the expert guideline that sets the standard (abstract read)"
+    },
+    {
+     "n": 9,
+     "reference": "Wikipedia. Frostbite.",
+     "opened": "https://en.wikipedia.org/wiki/Frostbite",
+     "supports": "no rubbing, no thawing if it may freeze again"
+    }
+   ]
+  },
+  {
+   "story": "thirst",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Verbalis, J. G. Disorders of body water homeostasis. Best Practice & Research Clinical Endocrinology & Metabolism 17 (2003): 471-503.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Armstrong, L. E., et al. Mild dehydration affects mood in healthy young women. Journal of Nutrition 142 (2012): 382-388.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 3,
+     "reference": "Ganio, M. S., et al. Mild dehydration impairs cognitive performance and mood of men. British Journal of Nutrition 106 (2011): 1535-1543.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 4,
+     "reference": "Sawka, M. N., et al. American College of Sports Medicine position stand: exercise and fluid replacement. Medicine & Science in Sports & Exercise 39 (2007): 377-390.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 5,
+     "reference": "Zimmerman, C. A., et al. Thirst neurons anticipate the homeostatic consequences of eating and drinking. Nature 537 (2016): 680-684.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 6,
+     "reference": "Popkin, B. M., D'Anci, K. E. and Rosenberg, I. H. Water, hydration, and health. Nutrition Reviews 68 (2010): 439-458.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Verbalis, J. G. Disorders of body water homeostasis. Best Practice & Research Clinical Endocrinology & Metabolism 17 (2003): 471-503.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/14687585/",
+     "supports": "thirst and vasopressin"
+    },
+    {
+     "n": 2,
+     "reference": "Koshy, R. M. and Jamil, R. T. Physiology, Osmoreceptors. StatPearls (2023).",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/32491442/",
+     "supports": "specialized nerve cells steer thirst and vasopressin"
+    },
+    {
+     "n": 3,
+     "reference": "Popkin, B. M., D'Anci, K. E. and Rosenberg, I. H. Water, hydration, and health. Nutrition Reviews 68 (2010): 439-458.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/20646222/",
+     "supports": "only days without water, minimum urine volume, weaker thirst with age"
+    },
+    {
+     "n": 4,
+     "reference": "Armstrong, L. E., et al. Mild dehydration affects mood in healthy young women. Journal of Nutrition 142 (2012): 382-388.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/22190027/",
+     "supports": "twenty-five women, headache, fatigue, mood"
+    },
+    {
+     "n": 5,
+     "reference": "Ganio, M. S., et al. Mild dehydration impairs cognitive performance and mood of men. British Journal of Nutrition 106 (2011): 1535-1543.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/21736786/",
+     "supports": "twenty-six men, 1.59 percent, vigilance errors, tension, fatigue"
+    },
+    {
+     "n": 6,
+     "reference": "Sawka, M. N., et al. American College of Sports Medicine position stand: exercise and fluid replacement. Medicine & Science in Sports & Exercise 39 (2007): 377-390.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/17277604/",
+     "supports": "dehydration in the heat"
+    },
+    {
+     "n": 7,
+     "reference": "Wikipedia. Perspiration.",
+     "opened": "https://en.wikipedia.org/wiki/Perspiration",
+     "supports": "sweat of up to 2 to 4 liters an hour"
+    },
+    {
+     "n": 8,
+     "reference": "Zimmerman, C. A., et al. Thirst neurons anticipate the homeostatic consequences of eating and drinking. Nature 537 (2016): 680-684.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/27487211/",
+     "supports": "thirst cells in mice react to drinking itself"
+    },
+    {
+     "n": 9,
+     "reference": "Wikipedia. Drinking.",
+     "opened": "https://en.wikipedia.org/wiki/Drinking",
+     "supports": "eight glasses, no scientific evidence"
+    }
+   ]
+  }
+ ],
+ "part4": [
+  {
+   "story": "milgram",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Milgram, S. Behavioral study of obedience. Journal of Abnormal and Social Psychology 67 (1963): 371-378.",
+     "status": "replaced",
+     "reason": "the 1963 record has no abstract; its numbers were read in the article. The telephone figure and the note on doubters had no opened source and were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Haslam, N., Loughnan, S. and Perry, G. Meta-Milgram: an empirical synthesis of the obedience experiments. PLoS ONE 9 (2014): e93927.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Milgram experiment.",
+     "opened": "https://en.wikipedia.org/wiki/Milgram_experiment",
+     "supports": "forty men, 26 to the end, sweating and trembling, four of 40 when two peers refused"
+    },
+    {
+     "n": 2,
+     "reference": "Haslam, N., Loughnan, S. and Perry, G. Meta-Milgram: an empirical synthesis of the obedience experiments. PLoS ONE 9 (2014): e93927.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/24705407/",
+     "supports": "21 versions, 740 people, 43.6 percent"
+    }
+   ]
+  },
+  {
+   "story": "asch",
+   "original": [
+    {
+     "n": 1,
+     "reference": "EBSCO Research Starters. Asch conformity experiments.",
+     "status": "replaced",
+     "reason": "the EBSCO page could not be opened"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Asch conformity experiments.",
+     "opened": "https://en.wikipedia.org/wiki/Asch_conformity_experiments",
+     "supports": "74 percent at least once, about a third of critical trials, distortion of perception in a few, the effect of a partner"
+    },
+    {
+     "n": 2,
+     "reference": "Franzen, A. and Mader, S. The power of social influence: a replication and extension of the Asch experiment. PLoS ONE 18 (2023): e0294325.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/38019779/",
+     "supports": "error rate of 33 percent"
+    }
+   ]
+  },
+  {
+   "story": "mirror",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Mita, T. H., Dermer, M. and Knight, J. Reversed facial images and the mere-exposure hypothesis. Journal of Personality and Social Psychology 35 (1977): 597-601.",
+     "status": "replaced",
+     "reason": "the 1977 paper could not be opened; a later paper that reports it was. A 2023 study that partly disagrees was added, and the lens paragraph was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Swinkels, L. M. J., et al. Self-approach tendencies: relations with explicit and implicit self-evaluations. Frontiers in Psychology 10 (2019): 309.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6394373/",
+     "supports": "what Mita, Dermer and Knight found in 1977"
+    },
+    {
+     "n": 2,
+     "reference": "Al-Bitar, Z. B., et al. Perception of frontal facial images compared with their mirror images. Maxillofacial Plastic and Reconstructive Surgery 45 (2023): 29.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/37639033/",
+     "supports": "mirror version preferred for selfies, original preferred for photographs taken by a researcher"
+    }
+   ]
+  },
+  {
+   "story": "lie-detect",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Bond, C. F. and DePaulo, B. M. Accuracy of deception judgments. Personality and Social Psychology Review 10 (2006): 214-234.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "DePaulo, B. M., et al. Cues to deception. Psychological Bulletin 129 (2003): 74-118.",
+     "status": "opened",
+     "reason": "the abstract does not single out eye contact, so the sentence now speaks of the cues in general"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Bond, C. F. and DePaulo, B. M. Accuracy of deception judgments. Personality and Social Psychology Review 10 (2006): 214-234.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16859438/",
+     "supports": "206 documents, 24,483 judges, 54, 47 and 61 percent"
+    },
+    {
+     "n": 2,
+     "reference": "Mattes, K., Popova, V. and Evans, J. R. Deception detection in politics: can voters tell when politicians are lying? Political Behavior 45 (2023): 395-418.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8378529/",
+     "supports": "gaze as the commonest answer in 51 of 58 countries"
+    },
+    {
+     "n": 3,
+     "reference": "DePaulo, B. M., et al. Cues to deception. Psychological Bulletin 129 (2003): 74-118.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/12555795/",
+     "supports": "158 cues, most with weak links"
+    }
+   ]
+  },
+  {
+   "story": "pikachu",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Prasad, D. and Bainbridge, W. A. The visual Mandela effect as evidence for shared and specific false memories across people. Psychological Science 33 (2022): 1971-1988.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Pikachu.",
+     "opened": "https://en.wikipedia.org/wiki/Pikachu",
+     "supports": "yellow fur, black-tipped ears, lightning-bolt tail"
+    },
+    {
+     "n": 2,
+     "reference": "Prasad, D. and Bainbridge, W. A. The visual Mandela effect as evidence for shared and specific false memories across people. Psychological Science 33 (2022): 1971-1988.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/36219739/",
+     "supports": "shared false memories for icons, the monocle, no single explanation"
+    }
+   ]
+  },
+  {
+   "story": "blind-dreams",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Meaidi, A., et al. The sensory construction of dreams and nightmare frequency in congenitally blind and late blind individuals. Sleep Medicine 15 (2014): 586-595.",
+     "status": "opened",
+     "reason": "the abstract says fewer pictures, where the book said none; corrected. The figures of a quarter and 6 percent and the examples were not in it and were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Kang, J., et al. Mental imagery in dreams of congenitally blind people. Brain Sciences 13 (2023): 1394.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Meaidi, A., et al. The sensory construction of dreams and nightmare frequency in congenitally blind and late blind individuals. Sleep Medicine 15 (2014): 586-595.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/24709309/",
+     "supports": "11, 14 and 25 people, four weeks, fewer visual impressions, more nightmares"
+    },
+    {
+     "n": 2,
+     "reference": "Kang, J., et al. Mental imagery in dreams of congenitally blind people. Brain Sciences 13 (2023): 1394.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/37891763/",
+     "supports": "180 reports, seven people, some visual images"
+    }
+   ]
+  },
+  {
+   "story": "dunning-kruger",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Kruger, J. and Dunning, D. Unskilled and unaware of it: how difficulties in recognizing one's own incompetence lead to inflated self-assessments. Journal of Personality and Social Psychology 77 (1999): 1121-1134.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Gignac, G. E. and Zajenkowski, M. The Dunning-Kruger effect is (mostly) a statistical artefact. Intelligence 80 (2020): 101449.",
+     "status": "replaced",
+     "reason": "the 2020 paper could not be opened; the argument was read in the article, which sets out both sides"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Kruger, J. and Dunning, D. Unskilled and unaware of it: how difficulties in recognizing one's own incompetence lead to inflated self-assessments. Journal of Personality and Social Psychology 77 (1999): 1121-1134.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10626367/",
+     "supports": "humor, grammar and logic, 12th against 62nd percentile, effect of training"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Dunning-Kruger effect.",
+     "opened": "https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect",
+     "supports": "regression toward the mean and the better-than-average effect, the dispute"
+    }
+   ]
+  },
+  {
+   "story": "faces",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Todorov, A., et al. Inferences of competence from faces predict election outcomes. Science 308 (2005): 1623-1626.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Todorov, A., et al. Inferences of competence from faces predict election outcomes. Science 308 (2005): 1623-1626.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/15947187/",
+     "supports": "68.8 percent of Senate races in 2004, margin of victory, one second"
+    }
+   ]
+  },
+  {
+   "story": "spotlight",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222.",
+     "status": "opened",
+     "reason": "the figures of a half and a quarter and the name of the singer were not in the abstract and were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
+     "supports": "flattering and embarrassing shirts, overestimated observers, group discussion, insufficient adjustment"
+    }
+   ]
+  },
+  {
+   "story": "loss-aversion",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Brown, A. L., Imai, T., Vieider, F. M. and Camerer, C. F. Meta-analysis of empirical estimates of loss aversion. Journal of Economic Literature 62 (2024): 485-516.",
+     "status": "replaced",
+     "reason": "the 2024 review could not be opened. An opened paper reports it next to two later reviews that find a much smaller effect, and the story was rewritten to say so"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Yechiam, E. and Tarabeih, A. Mimicry without understanding: the origins of decision bias in large language models prompted with human behavior. PLoS ONE 21 (2026): e0364353.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13847355/",
+     "supports": "sums up the reviews: 1.96 from 150 articles, 1.31 from 17 studies, 1.07 for symmetric bets"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Loss aversion.",
+     "opened": "https://en.wikipedia.org/wiki/Loss_aversion",
+     "supports": "Kahneman and Tversky 1979, about twice, doubts for small amounts"
+    }
+   ]
+  },
+  {
+   "story": "liars",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Serota, K. B., Levine, T. R. and Boster, F. J. The prevalence of lying in America: three studies of self-reported lies. Human Communication Research 36 (2010): 2-25.",
+     "status": "replaced",
+     "reason": "the 2010 paper could not be opened; the average of 1.65 was not in the opened source and was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "DePaulo, B. M., et al. Lying in everyday life. Journal of Personality and Social Psychology 70 (1996): 979-995.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/8656340/",
+     "supports": "two lies a day for 77 students, one for 70 community members"
+    },
+    {
+     "n": 2,
+     "reference": "Elaad, E. and Gonen-Gal, Y. Face-to-face lying: gender and motivation to deceive. Frontiers in Psychology 13 (2022): 820923.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8982912/",
+     "supports": "Serota, Levine and Boster 2010: 1,000 adults, 60 percent none, 5 percent told almost half"
+    },
+    {
+     "n": 3,
+     "reference": "Decrop, R. and Docherty, M. Pants on fire: risks for and outcomes of atypical lying. Journal of Adolescence 97 (2025): 650-661.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11973859/",
+     "supports": "a small group tells most of the lies"
+    }
+   ]
+  },
+  {
+   "story": "gorilla",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Simons, D. J. and Chabris, C. F. Gorillas in our midst: sustained inattentional blindness for dynamic events. Perception 28 (1999): 1059-1074.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Simons, D. J. and Chabris, C. F. Gorillas in our midst: sustained inattentional blindness for dynamic events. Perception 28 (1999): 1059-1074.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/10694957/",
+     "supports": "the gorilla study"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Inattentional blindness.",
+     "opened": "https://en.wikipedia.org/wiki/Inattentional_blindness",
+     "supports": "about half missed it, Neisser in the 1970s, the clown on a unicycle"
+    }
+   ]
+  },
+  {
+   "story": "costly-placebo",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Waber, R. L., Shiv, B., Carmon, Z. and Ariely, D. Commercial features of placebo and therapeutic efficacy. JAMA 299 (2008): 1016-1017.",
+     "status": "replaced",
+     "reason": "the 2008 letter has no abstract; a review that reports its numbers was opened. The number of volunteers and the brochure were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Kim, J., Esteves, J. E. and Cerritelli, F. An active inference account of touch and verbal communication in therapy. Frontiers in Psychology 13 (2022): 828952.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9163786/",
+     "supports": "Waber et al., JAMA 2008: $2.50 and $0.10, 85.4 and 61.0 percent"
+    }
+   ]
+  },
+  {
+   "story": "stanford",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Le Texier, T. Debunking the Stanford Prison Experiment. American Psychologist 74 (2019): 823-839.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "Haslam, S. A., Reicher, S. D. and Van Bavel, J. J. Rethinking the nature of cruelty: the role of identity leadership in the Stanford Prison Experiment. American Psychologist 74 (2019): 809-822.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Le Texier, T. Debunking the Stanford Prison Experiment. American Psychologist 74 (2019): 823-839.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/31380664/",
+     "supports": "archive recordings and papers, guards told what was wanted"
+    },
+    {
+     "n": 2,
+     "reference": "Haslam, S. A., Reicher, S. D. and Van Bavel, J. J. Rethinking the nature of cruelty: the role of identity leadership in the Stanford Prison Experiment. American Psychologist 74 (2019): 809-822.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/31380665/",
+     "supports": "the recording of the warden and a guard"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Stanford prison experiment.",
+     "opened": "https://en.wikipedia.org/wiki/Stanford_prison_experiment",
+     "supports": "two weeks planned, six days, Jaffe asking a guard to be tough"
+    }
+   ]
+  },
+  {
+   "story": "dice",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Englich, B., Mussweiler, T. and Strack, F. Playing dice with criminal sentences: the influence of irrelevant anchors on experts' judicial decision making. Personality and Social Psychology Bulletin 32 (2006): 188-200.",
+     "status": "opened",
+     "reason": "the shoplifting case, the months and the loaded dice were not in the abstract and were cut, and the title was changed"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Englich, B., Mussweiler, T. and Strack, F. Playing dice with criminal sentences: the influence of irrelevant anchors on experts' judicial decision making. Personality and Social Psychology Bulletin 32 (2006): 188-200.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16382081/",
+     "supports": "dice, irrelevant source, random demand, no help from experience, arguments that fit the number"
+    }
+   ]
+  },
+  {
+   "story": "colds",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Prather, A. A., et al. Behaviorally assessed sleep and susceptibility to the common cold. Sleep 38 (2015): 1353-1359.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "NPR, September 1, 2015. Aim for at least 7 hours of sleep nightly to fend off a cold.",
+     "status": "replaced",
+     "reason": "npr.org is refused here; the 39 and 18 percent and the hotel had no opened source and were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Prather, A. A., et al. Behaviorally assessed sleep and susceptibility to the common cold. Sleep 38 (2015): 1353-1359.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/26118561/",
+     "supports": "164 people, a week of wrist actigraphy, quarantine, five days, odds ratios of 4.5 (1.08 to 18.69) and 4.24"
+    }
+   ]
+  },
+  {
+   "story": "bystander",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Darley, J. M. and Latané, B. Bystander intervention in emergencies: diffusion of responsibility. Journal of Personality and Social Psychology 8 (1968): 377-383.",
+     "status": "replaced",
+     "reason": "the 1968 record has no abstract; an article that retells the study with its numbers was opened. The trembling students were cut"
+    },
+    {
+     "n": 2,
+     "reference": "Philpot, R., et al. Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts. American Psychologist 75 (2020): 66-75.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Scott, E. S., Ross, D. A. and Fenstermacher, E. Stand by or stand up: exploring the biology of the bystander effect. Biological Psychiatry 90 (2021): e3-e5.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8692770/",
+     "supports": "Darley and Latané 1968: 85 and 31 percent"
+    },
+    {
+     "n": 2,
+     "reference": "Philpot, R., et al. Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts. American Psychologist 75 (2020): 66-75.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/31157529/",
+     "supports": "219 conflicts, three countries, nine in ten, more bystanders more help"
+    }
+   ]
+  },
+  {
+   "story": "wandering",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Killingsworth, M. A. and Gilbert, D. T. A wandering mind is an unhappy mind. Science 330 (2010): 932.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Killingsworth, M. A. and Gilbert, D. T. A wandering mind is an unhappy mind. Science 330 (2010): 932.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/21071660/",
+     "supports": "the app, wandering in nearly every activity, lower mood"
+    },
+    {
+     "n": 2,
+     "reference": "Umeda, A. and Ohtsuki, T. Self-compassion and mindfulness in relation to mind wandering. Frontiers in Psychology 16 (2025): 1687442.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12738346/",
+     "supports": "46.9 percent"
+    },
+    {
+     "n": 3,
+     "reference": "Girardeau, J. C., et al. Where is my mind? The link between mind wandering and prospective memory. Brain Sciences 12 (2022).",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9497275/",
+     "supports": "the exception, in both studies"
+    }
+   ]
+  },
+  {
+   "story": "rejection",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Eisenberger, N. I., Lieberman, M. D. and Williams, K. D. Does rejection hurt? An fMRI study of social exclusion. Science 302 (2003): 290-292.",
+     "status": "opened",
+     "reason": ""
+    },
+    {
+     "n": 2,
+     "reference": "DeWall, C. N., et al. Acetaminophen reduces social pain: behavioral and neural evidence. Psychological Science 21 (2010): 931-937.",
+     "status": "opened",
+     "reason": "the number of students was not in the abstract and was cut"
+    },
+    {
+     "n": 3,
+     "reference": "Woo, C. W., et al. Separate neural representations for physical pain and social rejection. Nature Communications 5 (2014): 5380.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Eisenberger, N. I., Lieberman, M. D. and Williams, K. D. Does rejection hurt? An fMRI study of social exclusion. Science 302 (2003): 290-292.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/14551436/",
+     "supports": "ball game, anterior cingulate, link with distress"
+    },
+    {
+     "n": 2,
+     "reference": "DeWall, C. N., et al. Acetaminophen reduces social pain: behavioral and neural evidence. Psychological Science 21 (2010): 931-937.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/20548058/",
+     "supports": "daily pill for three weeks, fewer reports of social pain"
+    },
+    {
+     "n": 3,
+     "reference": "Woo, C. W., et al. Separate neural representations for physical pain and social rejection. Nature Communications 5 (2014): 5380.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/25400102/",
+     "supports": "patterns can be told apart; other jobs of the region"
+    }
+   ]
+  },
+  {
+   "story": "horoscope",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Forer, B. R. The fallacy of personal validation: a classroom demonstration of gullibility. Journal of Abnormal and Social Psychology 44 (1949): 118-123.",
+     "status": "replaced",
+     "reason": "the 1949 record has no abstract; the experiment was read in two articles"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Barnum effect.",
+     "opened": "https://en.wikipedia.org/wiki/Barnum_effect",
+     "supports": "1948, 0 to 5, 4.30, newsstand astrology book, horoscopes, fortune tellers, personality tests"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Bertram Forer.",
+     "opened": "https://en.wikipedia.org/wiki/Bertram_Forer",
+     "supports": "4.26 in this article, about 4.3 in the other; repeats average about 4.2"
+    }
+   ]
+  },
+  {
+   "story": "bridge",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Dutton, D. G. and Aron, A. P. Some evidence for heightened sexual attraction under conditions of high anxiety. Journal of Personality and Social Psychology 30 (1974): 510-517.",
+     "status": "replaced",
+     "reason": "the 1974 record has no abstract; a paper that reanalyzes its numbers was opened"
+    },
+    {
+     "n": 2,
+     "reference": "Penn State, Psychology of Human Emotion (open textbook). Extension of Schachter and Singer: the bridge study and its limits.",
+     "status": "replaced",
+     "reason": "the Penn State page could not be opened; the sentence on heartbeats and critics was cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Capilano Suspension Bridge.",
+     "opened": "https://en.wikipedia.org/wiki/Capilano_Suspension_Bridge",
+     "supports": "140 meters long, 70 meters high"
+    },
+    {
+     "n": 2,
+     "reference": "Jamil, T., et al. Default \"Gunel and Dickey\" Bayes factors for contingency tables. Behavior Research Methods 49 (2017): 638-652.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5405059/",
+     "supports": "Dutton and Aron 1974, experiment 2: 9 of 18 against 2 of 16"
+    },
+    {
+     "n": 3,
+     "reference": "Wikipedia. Misattribution of arousal.",
+     "opened": "https://en.wikipedia.org/wiki/Misattribution_of_arousal",
+     "supports": "the bridge study and the idea behind it"
+    }
+   ]
+  },
+  {
+   "story": "foot-door",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Freedman, J. L. and Fraser, S. C. Compliance without pressure: the foot-in-the-door technique. Journal of Personality and Social Psychology 4 (1966): 195-202.",
+     "status": "replaced",
+     "reason": "the record has no abstract; the experiment and its figures were read in the article cited instead"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Foot-in-the-door technique.",
+     "opened": "https://en.wikipedia.org/wiki/Foot-in-the-door_technique",
+     "supports": "California, the two signs, 76 against 17 percent, self-perception"
+    }
+   ]
+  },
+  {
+   "story": "peak-end",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Kahneman, D., Fredrickson, B. L., Schreiber, C. A. and Redelmeier, D. A. When more pain is preferred to less: adding a better end. Psychological Science 4 (1993): 401-405.",
+     "status": "replaced",
+     "reason": "the 1993 paper could not be opened; a paper that describes the trials was"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Graham, M. and Naci, L. Well-being after severe brain injury: what counts as good recovery? Cambridge Quarterly of Healthcare Ethics 30 (2021): 613-622.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9177349/",
+     "supports": "Kahneman et al. 1993: 60 seconds at 14 degrees, 30 more at 15, majority repeats the long trial"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Peak-end rule.",
+     "opened": "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule",
+     "supports": "worst and final moments, examinations in 1996, duration neglect"
+    }
+   ]
+  },
+  {
+   "story": "testing",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Roediger, H. L. and Karpicke, J. D. Test-enhanced learning: taking memory tests improves long-term retention. Psychological Science 17 (2006): 249-255.",
+     "status": "opened",
+     "reason": "the figures of 60 and 40 percent were not in the abstract and were cut"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Roediger, H. L. and Karpicke, J. D. Test-enhanced learning: taking memory tests improves long-term retention. Psychological Science 17 (2006): 249-255.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+     "supports": "five minutes, two days, one week, no feedback, confidence"
+    }
+   ]
+  },
+  {
+   "story": "planning",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Buehler, R., Griffin, D. and Ross, M. Exploring the \"planning fallacy\": why people underestimate their task completion times. Journal of Personality and Social Psychology 67 (1994): 366-381.",
+     "status": "replaced",
+     "reason": "the 1994 paper could not be opened; the article gives its figures"
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Wikipedia. Planning fallacy.",
+     "opened": "https://en.wikipedia.org/wiki/Planning_fallacy",
+     "supports": "37 students, 33.9, 48.6 and 55.5 days, about 30 percent, past experience, outside observers"
+    }
+   ]
+  },
+  {
+   "story": "open-placebo",
+   "original": [
+    {
+     "n": 1,
+     "reference": "Kaptchuk, T. J., et al. Placebos without deception: a randomized controlled trial in irritable bowel syndrome. PLoS ONE 5 (2010): e15591.",
+     "status": "opened",
+     "reason": ""
+    }
+   ],
+   "now": [
+    {
+     "n": 1,
+     "reference": "Kaptchuk, T. J., et al. Placebos without deception: a randomized controlled trial in irritable bowel syndrome. PLoS ONE 5 (2010): e15591.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/21203519/",
+     "supports": "80 patients, 59 against 35 percent, what the patients were told"
+    }
+   ]
+  }
+ ]
+}
