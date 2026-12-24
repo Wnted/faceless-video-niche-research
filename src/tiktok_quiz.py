@@ -354,11 +354,13 @@ def sprites(q, L, lv, lt, think):
     rev = lt - think; done = rev >= 0; beat = lt / BEAT % 1; pulse = 1 + 0.035 * math.exp(-beat * 5); out = []
     for k, (im, x, y) in enumerate(L["pics"]):
         s = A.lerp(0.8, 1, A.ease_out_back(A.prog(lt, 0.02 * (k % 7) if lv else 0, 0.22), 2.2))
-        amp = 9 if q["kind"] == "emoji" else 3
+        amp = 9 if q["kind"] == "emoji" else 5
         dy = amp * math.sin(2 * math.pi * lt / (2 * BEAT) + k * 1.7); hit = 1 + 0.05 * math.exp(-rev * 7) if done and q["kind"] == "emoji" else 1
         if done and "pair" in L:  # the whole grid fades, also the place of the odd one: a hole there pulled the picture to one side
             out.append(A.Sprite(im, x, y, 1.0, 0.15 if rev > 0.08 else 0.5)); continue
-        out.append(A.Sprite(im, x, y + dy, s * (pulse if len(L["pics"]) < 17 else 1) * hit))
+        s *= (pulse if len(L["pics"]) < 17 else 1) * hit; y += dy
+        if q["kind"] == "emoji": y = max(y, Z.Y0 - 12 + im.height * s / 2)  # a tall one never jumps under the search field
+        out.append(A.Sprite(im, x, y, s))
     if done and "pair" in L:  # the odd tile jumps out of the grid, next to the right flag
         im, x, y = L["pics"][q["pos"]]; k = A.prog(rev, 0, 0.12); mid = (PIC[0] + PIC[1]) / 2
         if k < 1: out.append(A.Sprite(im, A.lerp(x, 304, k), A.lerp(y, mid, k), 1 + k * max(0, 440 / im.width - 1)))

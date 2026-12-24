@@ -251,6 +251,7 @@ class ListFillScene(R.Scene):
     ROW0, ROW_H, ROW_GAP = 668, 102, 12  # card 340-~650 (with picture), rows 668-1352, ring 1375-1585
     CARD_W, CARD_TOP, ROW_W, ROW_CX = 960, R.CARD_Y[0], 880, R.OPT_CX  # tiktok_scenes.py has its own
     CARD_VIS, CARD_LINES = 200, 1
+    ROW_PAD = 170                          # width of a row that is no answer text
 
     def make_layers(self, i, n, q):
         L = {"chip": R.pill(f"{i}/{n}", 44, self.acc)}
@@ -281,7 +282,7 @@ class ListFillScene(R.Scene):
             R.text_layer(im, (20 + 64, im.height / 2), str(k), R.font("Black", 56), fg)
             txt = ans.upper() if state == "done" else "?" if state == "now" else ""
             if txt:
-                d = ImageDraw.Draw(im); f, l = R.wrap(d, txt, "Black", 60, self.ROW_W - 170, 1, min_size=36)
+                d = ImageDraw.Draw(im); f, l = R.wrap(d, txt, "Black", 60, self.ROW_W - self.ROW_PAD, 1, min_size=36)
                 R.text_layer(im, (20 + 140, im.height / 2), l[0], f, fg, anchor="lm", shadow=3 if state == "done" else 0)
             return im
         return R.cached(("lfrow", k, state, ans, self.acc, self.ROW_W, self.ROW_H), make)
