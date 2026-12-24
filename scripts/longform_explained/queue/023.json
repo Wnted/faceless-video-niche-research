@@ -35,12 +35,12 @@
       "pb:46971"
      ],
      "hook_clips": [
-      "pb:126663",
       "pb:126662",
       "pb:145367",
       "pb:213648",
       "pb:170275",
-      "pb:21224"
+      "pb:21224",
+      "pb:83628"
      ]
     },
     {
@@ -248,7 +248,7 @@
      ]
     },
     {
-     "text": "But in a real emergency, nobody has ever had to use it.",
+     "text": "But so far, there has been no emergency in which anybody needed it.",
      "visual": "fire extinguisher wall",
      "visual2": "space station",
      "clips": [
@@ -624,9 +624,8 @@
     {
      "text": "It sounds like a story. But a space suit really has made this trip, all the way to the end.",
      "visual": "space suit museum",
-     "visual2": "storybook",
+     "visual2": "space suit",
      "clips": [
-      "pb:153962",
       "pb:137085",
       "pb:169017"
      ],
@@ -656,12 +655,11 @@
     },
     {
      "text": "For a while, it was a satellite of its own, in the shape of a person.",
-     "visual": "satellite orbit",
+     "visual": "astronaut floating",
      "visual2": "human silhouette",
      "clips": [
-      "pb:37713",
-      "pb:97979",
-      "pb:126662"
+      "pb:126662",
+      "pb:65103"
      ]
     },
     {
@@ -677,11 +675,11 @@
     {
      "text": "It takes about a mile of height from the station every month, and the station has to use engines to climb back up. A suit has no engines.",
      "visual": "rocket engine",
-     "visual2": "falling leaf",
+     "visual2": "space station docking",
      "clips": [
       "pb:10858",
       "pb:231918",
-      "pb:81023"
+      "pb:103691"
      ]
     },
     {
@@ -692,6 +690,73 @@
       "pb:51559",
       "pb:33194",
       "pb:301757"
+     ]
+    }
+   ]
+  },
+  {
+   "heading": "The bag that got away",
+   "lines": [
+    {
+     "text": "And things still slip away up there. In 2008, an astronaut was busy with a grease gun that had burst. While she wiped up the mess, a bag full of tools floated off.",
+     "visual": "astronaut spacewalk",
+     "visual2": "space station",
+     "clips": [
+      "pb:189455",
+      "pb:7",
+      "pb:222"
+     ],
+     "hook_clips": [
+      "pb:83628"
+     ]
+    },
+    {
+     "text": "In 2023, it happened again. Two astronauts were out on their first spacewalk, and a white tool bag got away from them. The cameras on the station spotted it outside.",
+     "visual": "space station",
+     "visual2": "astronaut spacewalk",
+     "clips": [
+      "pb:270022",
+      "pb:216981",
+      "pb:220"
+     ]
+    },
+    {
+     "text": "Nobody had to chase it. Mission control worked out its path, and the risk that it would come back and hit the station was low.",
+     "visual": "mission control",
+     "visual2": "earth from orbit",
+     "clips": [
+      "pb:103690",
+      "pb:231918",
+      "pb:18491"
+     ]
+    },
+    {
+     "text": "In the first days, it flew about one minute ahead of the station, and it was expected to get further ahead with time. What sinks is on a lower track, and the lower track is the faster one.",
+     "visual": "earth from orbit",
+     "visual2": "space station",
+     "clips": [
+      "pb:145367",
+      "pb:212499",
+      "pb:117427"
+     ]
+    },
+    {
+     "text": "The bag was bright enough that you could probably see it from the ground, with binoculars. You had to find the station first, and then look just ahead of it.",
+     "visual": "binoculars",
+     "visual2": "night sky stars",
+     "clips": [
+      "pb:169137",
+      "pb:285663",
+      "pb:83234"
+     ]
+    },
+    {
+     "text": "So that is how you might look from down here. A small white dot, close to a bright one, crossing the sky without a sound.",
+     "visual": "night sky stars",
+     "visual2": "milky way",
+     "clips": [
+      "pb:234080",
+      "pb:114820"
      ]
     }
    ]
@@ -714,12 +779,12 @@
     },
     {
      "text": "First there is the tether. Then the jetpack, which gives you a few slow tries, if you stay calm.",
-     "visual": "climbing rope",
-     "visual2": "calm water",
+     "visual": "astronaut tether",
+     "visual2": "astronaut spacewalk",
      "clips": [
       "pb:126663",
-      "pb:200657",
-      "pb:286278"
+      "pb:189455",
+      "pb:220"
      ]
     },
     {
@@ -738,7 +803,6 @@
      "visual2": "astronaut floating free",
      "clips": [
       "pb:5598",
-      "pb:97979",
       "pb:126662"
      ]
     },
@@ -795,7 +859,9 @@
   "Wikipedia, Orbital decay, https://en.wikipedia.org/wiki/Orbital_decay",
   "Smithsonian Magazine, The Spacewalk That Almost Killed Him, 2014, https://www.smithsonianmag.com/space/spacewalk-almost-killed-him-180950135/",
   "ESA, Testing astronaut jetpack, https://www.esa.int/ESA_Multimedia/Images/2015/03/Testing_astronaut_jetpack",
-  "History, Navy captain becomes the first human to perform an untethered space walk, https://www.history.com/this-day-in-history/first-human-satellite"
+  "History, Navy captain becomes the first human to perform an untethered space walk, https://www.history.com/this-day-in-history/first-human-satellite",
+  "Smithsonian Magazine, Astronauts Lost a Tool Bag During a Spacewalk, 2023, https://www.smithsonianmag.com/smart-news/astronauts-lost-a-tool-bag-during-a-spacewalk-and-you-can-see-it-floating-from-earth-180983259/",
+  "Wikipedia, STS-126, https://en.wikipedia.org/wiki/STS-126"
  ],
  "evidence": [
   {
@@ -890,7 +956,7 @@
    "calc": "3 February to 7 September 2006 = 216 days = 7 months"
   },
   {
-   "at": "9/4, 9/5, 9/6",
+   "at": "10/4, 10/5, 10/6",
    "url": "https://en.wikipedia.org/wiki/STS-41-B",
    "access": "opened"
   },
@@ -900,18 +966,36 @@
    "access": "opened"
   },
   {
-   "at": "9/5",
+   "at": "10/5",
    "url": "https://www.esa.int/ESA_Multimedia/Images/2015/03/Testing_astronaut_jetpack",
    "access": "opened"
   },
   {
-   "at": "9/5",
+   "at": "10/5",
    "url": "https://www.history.com/this-day-in-history/first-human-satellite",
    "access": "opened"
   },
   {
-   "at": "9/2",
+   "at": "10/2",
    "calc": "10 ft/s in the tank / 3 ft/s for one slow return = 3.3 tries"
+  },
+  {
+   "at": "9/1",
+   "url": "https://en.wikipedia.org/wiki/STS-126",
+   "access": "opened"
+  },
+  {
+   "at": "9/1 to 9/5",
+   "url": "https://www.smithsonianmag.com/smart-news/astronauts-lost-a-tool-bag-during-a-spacewalk-and-you-can-see-it-floating-from-earth-180983259/",
+   "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "calc": "our own reason, not in the article: it says one minute ahead now, two to four later. Getting further ahead means a shorter lap, and a shorter lap means a lower orbit"
+  },
+  {
+   "at": "9/6",
+   "calc": "our own comparison: a white space suit is larger than a tool bag"
   }
  ],
  "fact_check": {
@@ -925,9 +1009,11 @@
    "6/9: was \"Please do not count on it. This is the simple version, with a perfect circle and a perfectly straight push. A push that is a little bit forward ruins it.\"",
    "7/5: was \"What ends it is not hunger, and not the cold. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.\"",
    "8/7: was \"So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south of Australia, and burned up like a shooting star.\"",
-   "9/2: was \"First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.\"",
-   "9/6: was \"He looks lost in that picture. He was not. He had a big jetpack, full tanks, and a ship with a pilot waiting for him.\""
+   "10/2: was \"First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.\"",
+   "10/6: was \"He looks lost in that picture. He was not. He had a big jetpack, full tanks, and a ship with a pilot waiting for him.\"",
+   "3/9: was \"But in a real emergency, nobody has ever had to use it.\"",
+   "9/1 to 9/6: new chapter about the tool bags of 2008 and 2023, written after the review from the two pages above. They have had one check by the person who wrote them"
   ],
-  "note": "Every page in evidence opened again on 2026-12-24, plus the Smithsonian, ESA and History pages added below. McCandless: ESA says almost 100 m, History 320 feet, the STS-41-B article 98 m (322 ft); NASA's 50 to 60 m is only where one helmet photo was taken, so \"more than 300 feet\" stays. All orbit numbers done again from the matrix on the Clohessy-Wiltshire page: 888 ft up, 1,083 m behind after half a lap, 3.17 miles behind per lap on a forward push, 109 m seen from 1,083 m = 5.8 degrees. NASA has no page that says \"never\", so 1/1 says what we found. 9/2: three slow tries at 3 ft/s each fit in 10 ft/s. 9/6: \"full tanks\" cut, no source."
+  "note": "Every page in evidence opened again on 2026-12-24, plus the Smithsonian, ESA and History pages added below. McCandless: ESA says almost 100 m, History 320 feet, the STS-41-B article 98 m (322 ft); NASA's 50 to 60 m is only where one helmet photo was taken, so \"more than 300 feet\" stays. All orbit numbers done again from the matrix on the Clohessy-Wiltshire page: 888 ft up, 1,083 m behind after half a lap, 3.17 miles behind per lap on a forward push, 109 m seen from 1,083 m = 5.8 degrees. NASA has no page that says \"never\", so 1/1 says what we found. 10/2: three slow tries at 3 ft/s each fit in 10 ft/s. 10/6: \"full tanks\" cut, no source. 3/9 is now worded as on the SAFER page: \"So far, there has not been an emergency in which it was needed.\""
  }
 }
