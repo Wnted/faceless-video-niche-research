@@ -138,7 +138,7 @@ def overlay_fast(im, script, pl, caps, t, tmp):
     if r: c = once(("plate", r[2], r[0]), lambda: plate_fast(r[2], r[0])); im.paste(c, (0, 170), c)
     if len(_cache) > 60:
         for k in [k for k in _cache if k[0] == "plate"][:30]: del _cache[k]
-    if i == script["note_line"]: n = once("note", lambda: note_fast(script["note"])); im.paste(n, (0, 1450), n)
+    if i == script["note_line"]: n = once("note", lambda: note_fast(script["note"])); im.paste(n, (0, script.get("note_y", 1450)), n)
     for g in l.get("tags") or []:
         if g["at"][0] <= x <= g["at"][1]:
             s = (x - g["at"][0]) * (b - a)

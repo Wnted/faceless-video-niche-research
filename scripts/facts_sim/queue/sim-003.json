@@ -705,6 +705,7 @@
   "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
  },
  "card_y": 1400,
+ "note_y": 440,
  "bed": "focus",
  "speed": 0.94,
  "note_line": 3,

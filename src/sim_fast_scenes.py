@@ -62,8 +62,8 @@ def scene_cow():
     def tied(t): B.put(loose=[(-1.12 + .05 * osc(t, .6), .10, 2.95 + .04 * osc(t, .9))]); ST.draw([((-1.10, .12, 1.76), (-1.12 + .05 * osc(t, .6), .10, 2.95 - rb * 1.05 + .04 * osc(t, .9)))], .007)
     @S.view("one")
     def _(s, u, d):  # a balloon shoots up past the camera until its string is tight
-        farm(); sky(); cowdo(s, chew=s * 11, look=(.3, -.2), blink=blinks(s, 1.0)); k = min(1, s / .55); y = 2.95 - 1.7 * (1 - pop(k)); z = V3(-1.12, .10, y); B.put(loose=[z]); ST.draw([((-1.10, .12, 1.76), z - V3(0, 0, rb * 1.05))], .007)
-        return (-3.05 + .3 * u, -1.75 + .1 * u, 1.75 + .25 * u), (-1.05, .05, lerp(1.75, 2.25, smooth(u, 0, .6))), 30., .10 - .16 * u
+        farm(); sky(); cowdo(s, chew=s * 11, look=(.3, -.2), blink=blinks(s, 1.0)); k = min(1, s / .55); y = 2.56 - 1.3 * (1 - pop(k)); z = V3(-1.12, .10, y); B.put(loose=[z]); ST.draw([((-1.10, .12, 1.76), z - V3(0, 0, rb * 1.05))], .007)
+        return (-3.05 + .3 * u, -1.75 + .1 * u, 1.75 + .25 * u), (-1.05, .05, lerp(1.66, 1.93, smooth(u, 0, .6))), 32., .10 - .16 * u
 
     @S.view("chew")
     def _(s, u, d):
@@ -239,8 +239,8 @@ def scene_stairs():
 
     @S.view("feet")
     def _(s, u, d):  # shoes come at the lens, one step a second
-        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-7.6, -4.4, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
-        return at(q) + V3(1.35 - .25 * u, .90, .66), at(q) + V3(.02, -.05, .36 + .10 * u), 30., .10 - .16 * u
+        W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-7.6, -4.4, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2.1 + s
+        return at(q) + V3(1.35 - .25 * u, .90, .66), at(q) + V3(.02, -.05, .46 + .04 * u), 30., .10 - .16 * u
 
     @S.view("sandwich")
     def _(s, u, d):
@@ -301,7 +301,7 @@ def scene_stairs():
 
     @S.view("gap")
     def _(s, u, d):  # the missing steps light up one by one, he wobbles on the last real one
-        ahead(0.5); space((.42, .44, .60)); steps(-60, 1); S.show(big, MOON, (.3, 0, .3)); n = int(round(count(now(s)))); S.put(red, [tuple(at(k + 1)) for k in range(max(0, min(14, n)))]); wob = smooth(s, .1, .4); S.show(old, at(0) + V3(0, .06, 0), (-.16 * wob + .13 * osc(s, 1.5) * wob, 0, math.pi - .55)); pose(old, L=(1.4 * osc(s, 2.4), 1.3, 0), R=(1.4 * osc(s, 2.4, .5), 1.3, 0), legs=(.25 * osc(s, 2.4), -.25 * osc(s, 2.4)), head=(-.1, 0, -.35))
+        setattr(S.lamp, "rotation_euler", (.95, .75, .4)); space((.50, .52, .66)); steps(-60, 1); S.show(big, MOON, (.3, 0, .3)); n = int(round(count(now(s)))); S.put(red, [tuple(at(k + 1)) for k in range(max(0, min(14, n)))]); wob = smooth(s, .1, .4); S.show(old, at(0) + V3(0, .06, 0), (-.16 * wob + .13 * osc(s, 1.5) * wob, 0, math.pi - .55)); pose(old, L=(1.4 * osc(s, 2.4), 1.3, 0), R=(1.4 * osc(s, 2.4, .5), 1.3, 0), legs=(.25 * osc(s, 2.4), -.25 * osc(s, 2.4)), head=(-.1, 0, -.35))
         face(old, look=(.3, -.3 + .8 * u), wide=1.35, small=.65, brow=1, mouth=(1.05, 1.0), tilt=.5); c = chin(old); whisk(old, [c, c + V3(.14, -.05, -.30), c + V3(.22, -.20, -.70)] + [at(-1 - j) + V3(.30 * math.sin(j * .6) + .1, 0, .07) for j in range(0, 18)], r=.95); S.put(gone, burst(at(0) + V3(0, .25, -.1), s, 14, 1.6, .07, 3, .3, 6))
         q = smooth(u, .1, .9); return V3(2.0 + 2.6 * q, .9 - 2.0 * q, 1.15 + .35 * q), V3(0, .15 + 1.6 * q, .85 + .85 * q), 26., .06 - .10 * u
 
@@ -430,7 +430,7 @@ def scene_jump():
 
     @S.view("lace")
     def _(s, u, d):  # and Dave
-        dusk(); S.show(flat); crowd([(V3(-4.5 + .62 * (k % 15), 1.3 + .55 * (k // 15), 0), V3(0, 0, 1), .1, .95, False, .72) for k in range(75)]); look = smooth(s, .25, .4); S.show(dave, (0, 0, -.12), (0, 0, .15), 1.0); pose(dave, L=(-1.25 + .2 * osc(s, 5), -.1, 0), R=(-1.25 - .2 * osc(s, 5), -.1, 0), legs=(-1.0, .55), head=(.55 - .75 * look, 0, .25 * look), body=(.75, 0, 0)); face(dave, look=(-.3 * look, -.7 + .9 * look), wide=1 + .35 * look, small=1 - .25 * look, brow=.1 + .9 * look, mouth=(.8, .15 + .8 * look)); return V3(-.55 + .15 * u, -1.65 + .2 * u, .42), V3(.02, -.12, .42), 28., -.08
+        dusk(); S.show(flat); crowd([(V3(-4.5 + .62 * (k % 15), 1.3 + .55 * (k // 15), 0), V3(0, 0, 1), .1, .95, False, .72) for k in range(75)]); look = smooth(s, .25, .4); S.show(dave, (0, 0, -.12), (0, 0, .15), 1.0); pose(dave, L=(-1.25 + .2 * osc(s, 5), -.1, 0), R=(-1.25 - .2 * osc(s, 5), -.1, 0), legs=(-1.0, .55), head=(.55 - .75 * look, 0, .25 * look), body=(.75, 0, 0)); face(dave, look=(-.3 * look, -.7 + .9 * look), wide=1 + .35 * look, small=1 - .25 * look, brow=.1 + .9 * look, mouth=(.8, .15 + .8 * look)); return V3(-.55 + .15 * u, -1.75 + .2 * u, .42), V3(.02, -.12, .33), 28., -.08
 
     @S.view("under")
     def _(s, u, d):  # from the grass: a forest of legs goes up and leaves the sky

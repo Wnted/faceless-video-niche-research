@@ -258,7 +258,7 @@ def facts_key(s):
 
 def render_key(s):
     """Changes with everything a viewer sees or hears of the script, so an edited script needs a new render."""
-    seen = [s.get(k) for k in ("scene", "voice", "card_y", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines", *(k for k in ("hook_shots", "note_line", "bed", "speed") if k in s))] + [values(s)]
+    seen = [s.get(k) for k in ("scene", "voice", "card_y", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines", *(k for k in ("hook_shots", "note_line", "note_y", "bed", "speed") if k in s))] + [values(s)]
     return hashlib.sha1(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
 
 

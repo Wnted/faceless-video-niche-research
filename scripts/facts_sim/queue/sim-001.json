@@ -391,7 +391,7 @@
    ]
   },
   {
-   "text": "Past the house. Past a bird. Past a plane.",
+   "text": "Past the house. Past the bird. Past the plane.",
    "num": {
     "hide": true
    },
@@ -414,7 +414,7 @@
     },
     {
      "view": "bird",
-     "at": "Past a bird",
+     "at": "Past the bird",
      "sfx": [
       [
        0,
@@ -430,7 +430,7 @@
     },
     {
      "view": "plane",
-     "at": "Past a plane",
+     "at": "Past the plane",
      "sfx": [
       [
        0,
@@ -721,6 +721,26 @@
     "name": "twenty_kg",
     "expr": "twenty * lift",
     "unit": "kg lifted by 20,000 balloons, more than the fence"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
    }
   ],
   "says": [
@@ -836,9 +856,9 @@
      0.28
     ],
     [
-     0.25,
+     0.6,
      "moo",
-     0.26
+     0.15
     ]
    ]
   }
