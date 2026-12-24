@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import pytest
+import pytest, requests
 import scroller as sc
 import winners
 
@@ -168,6 +168,79 @@ def test_history_one_reading_a_day_and_forgets():
     assert sc.remember(h, state, NOW) == {"x": [["2026-12-23T05:00:00Z", 10], ["2026-12-24T05:00:00Z", 50]], "stale": [["2026-12-23T05:00:00Z", 7]]}
 
 
+def test_only_what_beats_its_own_channel_is_in_the_top():
+    row = lambda i, x, subs=5: {"id": i, "x_median": x, "subs": subs, "channel_id": i}
+    top, small = sc.top_lists([row("usual", 0.8), row("just", 1.9), row("two", 2.0, 10_000), row("young channel", None)])
+    assert [r["id"] for r in top] == ["two", "young channel"] and [r["id"] for r in small] == ["young channel"]
+
+
+def test_deleted_short_and_closed_channel_leave_the_list(world):
+    vs = channel("EX", 900_000) + channel("NEW", 300_000) + channel("SHUT", 300_000)
+    st, _, _ = world(vs, hits=["NEW0", "SHUT0"])
+    assert set(st["seeds"]) == {"EX", "NEW", "SHUT"}
+    real = Yt.get
+    class Gone(Yt):  # NEW0 is private but still in the uploads list; SHUT and EX no longer exist
+        def get(s, path, key=None, **p):
+            j = real(s, path, key, **p)
+            return {"items": [i for i in j["items"] if i.get("id") not in ("NEW0", "SHUT", "EX")]}
+    yt, api = Gone(vs), sc.Api("k"); winners.get = yt.get  # the fixture's monkeypatch puts the real one back
+    sc.scroll(st, api, NOW + dt.timedelta(days=1))
+    assert set(st["seeds"]) == {"EX", "NEW"} and st["refused"]["SHUT"]["why"] == "channel gone" and st["seeds"]["EX"]["videos"] == {}
+    assert "NEW0" not in st["seeds"]["NEW"]["videos"] and len(st["seeds"]["NEW"]["videos"]) == 7
+
+
+@pytest.mark.parametrize("silent", ["channels", "playlistItems", "videos"])
+def test_an_empty_answer_never_gives_old_numbers_a_new_date(world, silent):
+    vs = channel("EX", 900_000)
+    st, _, _ = world(vs)
+    yt = Yt(vs); winners.get = lambda path, **p: {"items": []} if path == silent else yt.get(path, **p)
+    with pytest.raises(RuntimeError, match="YouTube returned"): sc.scroll(st, sc.Api("k"), NOW + dt.timedelta(days=1))
+
+
+def test_failed_or_empty_search_is_said_and_the_rest_goes_on(world):
+    vs = channel("EX", 900_000)
+    st, _, _ = world(vs)
+    assert len(st["search_problems"]) == 2 and "no results" in st["search_problems"][0]
+    yt = Yt(vs)
+    def get(path, **p):
+        if path == "search": raise RuntimeError("quota exceeded for k3y")
+        return yt.get(path, **p)
+    winners.get, api = get, sc.Api("k3y")
+    sc.scroll(st, api, NOW)
+    assert api.units == 203 and "k3y" not in str(st["search_problems"]) and st["seeds"]["EX"]["videos"]["EX0"]["read"] == "2026-12-24"
+    md = sc.report(st, sc.fresh_rows(st, NOW, {}), NOW)
+    assert "a search failed or was empty" in md and "quota exceeded" in md
+
+
+def test_one_broken_connection_is_tried_again_and_counted(monkeypatch):
+    n = []
+    def get(path, **p):
+        n.append(path)
+        if len(n) == 1 or path == "search": raise requests.ConnectionError("cut")
+        return {"items": []}
+    monkeypatch.setattr(winners, "get", get)
+    api = sc.Api("k", 150)
+    assert api.get("videos", id="a") == {"items": []} and api.units == 2 and len(n) == 2
+    with pytest.raises(requests.ConnectionError): api.get("search", q="x")
+    assert len(n) == 3 and api.units == 102  # a search is never paid twice
+    one = sc.Api("k", 1); n.clear()
+    with pytest.raises(requests.ConnectionError): one.get("videos", id="a")
+    assert one.units == 1 and len(n) == 1
+
+
+def test_a_premiere_is_looked_at_again_a_long_video_is_not():
+    ch = {"videos": {}}
+    sc.take(ch, [vid("SOON", "A", 0, 0, sec=0), vid("LONG", "A", 9, 1, sec=600)], NOW)
+    assert ch == {"videos": {}, "not_short": ["LONG"]}
+
+
+def test_report_warns_when_the_list_is_old(tmp_path):
+    (tmp_path / "latest.json").write_text('{"date": "2026-12-24"}')
+    assert sc.freshness(dt.date(2026, 12, 26), tmp_path) == [] and "STALE" in sc.freshness(dt.date(2026, 12, 27), tmp_path)[0]
+    assert "never" in sc.freshness(dt.date(2026, 12, 27), tmp_path / "no")[0]
+    assert "scroller.freshness(now.date())" in (ROOT / "src" / "report.py").read_text(encoding="utf-8")
+
+
 def test_clean_for_markdown():
     s = sc.clean("Why [x](http://e.vil) | **bold** `c` <img src=x> @someone #shorts\n\u202eevil https://a.b/c")
     assert not re.search(r"[|\[\]<>`*@\n\u202e]|http|#", s) and s.startswith("Why x")
@@ -193,7 +266,7 @@ def test_whole_run_writes_the_files_and_a_failure_keeps_them(monkeypatch, tmp_pa
     monkeypatch.setattr(sc, "EXAMPLES", ["EX0", "GONE"])
     assert run(monkeypatch, tmp_path, Yt(vs).get) == 0
     out = capsys.readouterr().out
-    assert "only 3 fresh Shorts" in out and "no longer there: GONE" in out  # said out loud, not hidden
+    assert "only 1 fresh Shorts" in out and "no longer there: GONE" in out  # said out loud, not hidden
     md, latest = (tmp_path / "scroller.md").read_text(encoding="utf-8"), json.loads((tmp_path / "scroller" / "latest.json").read_text(encoding="utf-8"))
     assert latest["top"][0]["id"] == "EX0" and latest["units"] <= sc.BUDGET and latest["channels"][0]["flops"] == 1.0  # its hit is 2 days old
     assert "winners, not a normal result" in md and "Flop = under 10,000 views" in md and "| 100% |" in md
