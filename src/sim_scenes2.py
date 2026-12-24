@@ -61,11 +61,12 @@ def scene_mice():
     foot = cyl(1.5, HUB, mat("red", .5), None, (0, 0, HUB / 2), seg=4, r2=.12); foot.rotation_euler = (0, 0, math.pi / 4); cyl(.16, 2.0, mat((.85, .85, .88), .3), beam, seg=20).rotation_euler = (math.pi / 2, 0, 0)
     plate = cyl(1.95, .16, mat("teal", .5), beam, (-ARM, 0, .30), seg=48, bevel=.03); e = elephant(); e["root"].parent = beam; e["root"].location = (ARM, 0, .22)
     furs = [Copies(mouse_mesh(c), turned=True) for c in ((.42, .40, .40), (.62, .60, .58), (.40, .27, .17), (.85, .83, .80))]; N = 5200; pile = []; core = ball(1, mat((.36, .32, .30), .95), beam, (-ARM, 0, .38), seg=32)
+    for v in core.data.vertices: v.co.z = max(0.0, v.co.z)  # half a ball, or it shows under the tray
     for k in range(N): z = (k + .5) / N; a = k * 2.399963; q = math.sqrt(1 - z * z); pile.append((q * math.cos(a), q * math.sin(a), z, rng.uniform(0, 6.3), rng.uniform(.95, 1.06)))
     disc = [(1.5 * math.sqrt(rng.random()), rng.uniform(0, 6.3), rng.uniform(0, 6.3), rng.random()) for _ in range(60)]
     R_ = lambda n: (3 * n * V["mouse"] / 1000 / .60 / math.tau) ** (1 / 3)  # half a ball of n mice as dense as water, 60% packed
-    cheese = empty(); wedge = mat((1.0, .72, .10), .5); box((1.5, 1.2, .9), wedge, cheese, (0, 0, .45), .08); hole = mat((.80, .50, .04), .7)
-    for x, y, z, r in ((-.45, -.6, .55, .16), (.1, -.6, .30, .12), (.45, -.6, .62, .19), (-.2, -.1, .9, .17), (.35, .25, .9, .13), (-.75, .1, .5, .15)): ball(r, hole, cheese, (x, y, z), seg=14)
+    cheese = empty(); wedge = mat((1.0, .72, .10), .5); box((1.5, 1.2, .9), wedge, cheese, (0, 0, .45), .08); hole = mat((.62, .36, .02), .7)
+    for x, y, z, r in ((-.45, -.6, .55, .16), (.1, -.6, .30, .12), (.45, -.6, .62, .19), (-.2, -.1, .9, .17), (.35, .25, .9, .13), (-.75, .1, .5, .15)): ball(r, hole, cheese, (x, y, z), scale=(1, .12, 1) if y < -.5 else (1, 1, .12), seg=18)
     hay = cyl(.42, .62, mat((.78, .60, .16), .95), None, seg=28, bevel=.03)
 
     def heap(n, t, wave=0.0):
@@ -92,14 +93,14 @@ def scene_mice():
         e["head"].rotation_euler = (0, -.10 * hi, .12 * math.sin(s * 1.4))
         b4 = beat(4, t); drop = smooth(b4, .22, .34)
         cheese.location = (-ARM - .2, -3.1, 6 * (1 - drop) - (0 if i == 4 else 90)); cheese.scale = (1.16,) * 3; cheese.rotation_euler = (0, 0, .5); hay.location = (ARM - 1.6, -3.1, .31 + 6 * (1 - drop) - (0 if i == 4 else 90)); hay.scale = (.86,) * 3
-        base = ((-11.0, -15.5, 3.4), (.2, 0, 4.3), 36.); tray = beam.matrix_world @ Vector((-ARM, 0, .4))
-        if i == 0: return ((-11.0 + .25 * t, -15.5 + .25 * t, 3.4), base[1], 36.)
-        close = (tuple(tray + Vector((-3.0, -4.6, 1.8))), tuple(tray + Vector((.7, 0, .15))), 38.); wide = ((-7.0, -19.5, 4.2), (0, 0, 3.2), 36.)
+        base = ((-9.0, -18.5, 3.6), (-.35, 0, 4.2), 32.); tray = beam.matrix_world @ Vector((-ARM, 0, .4))
+        if i == 0: return ((-9.0 + .25 * t, -18.5 + .25 * t, 3.6), base[1], 32.)
+        close = (tuple(tray + Vector((-3.0, -4.6, 1.8))), tuple(tray + Vector((.7, 0, .15))), 38.); wide = ((-7.0, -21.5, 4.2), (0, 0, 3.2), 32.)
         if i == 1: return track([(T[1][0], close), (T[1][1], (tuple(tray + Vector((-3.4, -4.0, 1.7))), tuple(tray + Vector((1.2, 0, .1))), 36.))], t)
         if i == 2: return track([(T[2][0], (tuple(tray + Vector((-3.4, -4.0, 1.7))), tuple(tray + Vector((1.2, 0, .1))), 36.)), (T[2][1], wide)], t)
         if i == 3: return wide
-        if i == 4: return track([(T[4][0], wide), (T[4][1], ((-3.5, -19.0, 3.6), (0, 0, 3.0), 36.))], t)
-        return track([(T[5][0], ((-3.5, -19.0, 3.6), (0, 0, 3.0), 36.)), (T[5][0] + .92 * (T[5][1] - T[5][0]), base)], t)
+        if i == 4: return track([(T[4][0], wide), (T[4][1], ((-3.5, -21.5, 3.6), (0, 0, 3.0), 32.))], t)
+        return track([(T[5][0], ((-3.5, -21.5, 3.6), (0, 0, 3.0), 32.)), (T[5][0] + .92 * (T[5][1] - T[5][0]), base)], t)
     return apply
 
 
@@ -115,19 +116,19 @@ def scene_spoon():
             bm = bmesh.new(); r = R0 * q * .998; vs = [bm.verts.new((r * math.sin(x) * math.cos(a), r * math.sin(x) * math.sin(a), r * math.cos(x))) for x in (j / 64 * math.pi for j in range(65))]; bm.faces.new(vs); bmesh.ops.triangulate(bm, faces=bm.faces[:]); o = mesh_ob(bm, m, smooth_=False); o.location = n * (.006 * k)
     core = ball(R0 * .19, layers[-1][1], seg=40)
     shaft = cyl(.27, 1, mat((.015, .02, .05), .9), None, seg=28); rim = [mesh_ob(torus(.31, .05), mat((.30, .18, .09), .9), None, (0, 0, s * (R0 + .02))) for s in (1, -1)]
-    kid = person("orange"); kid["root"].rotation_euler = (0, 0, .3); W_ = 1.75
+    kid = person("orange"); kid["root"].rotation_euler = (0, 0, .3); W_ = 2.2
     def spoon():
-        e = empty(); s = mat((.80, .82, .88), .18, spec=.9); capsule(.030, .62, s, e, (0, 0, .30), 12, scale=(1, .6, 1)); ball(.13, s, e, (0, 0, -.10), scale=(.8, .30, 1.2), seg=18); return e
+        e = empty(); s = mat((.80, .82, .88), .18, spec=.9); capsule(.030, .56, s, e, (0, 0, .02), 12, scale=(1, .6, 1)); ball(.13, s, e, (0, 0, -.38), scale=(.8, .30, 1.2), seg=18); return e
     sp = spoon(); heap = [ball(1, mat((.42, .25, .12), .95), None, seg=24), ball(1, mat((.36, .21, .10), .95), None, seg=20)]; bits = Copies(join([ball(.055, mat((.45, .27, .13), .95), seg=8)])); penguin = person("black", "black", hair=(.02, .02, .025))
 
     def stand(d, z, up=1, x=-.62, turn=.35, s=W_):
         d["root"].location = (x, -.25, z); d["root"].rotation_euler = (0 if up > 0 else math.pi, 0, turn if up > 0 else turn); d["root"].scale = (s,) * 3
 
     def dig(t, z=R0):  # one scoop a second: down, up, over the shoulder
-        x = t % 1.0; low = smooth(x, 0, .3) * (1 - smooth(x, .35, .6)); thr = smooth(x, .5, .72) * (1 - smooth(x, .85, 1)); stand(kid, z, 1, -.72, 1.25); kid["body"].rotation_euler = (.55 * low, 0, 0); a = -1.1 + .55 * low - 1.2 * thr
+        x = t % 1.0; low = smooth(x, 0, .3) * (1 - smooth(x, .35, .6)); thr = smooth(x, .5, .72) * (1 - smooth(x, .85, 1)); stand(kid, z - .04, 1, -.85, 1.25); kid["body"].rotation_euler = (.55 * low, 0, 0); a = -1.1 + .55 * low - 1.2 * thr
         kid["armL"].rotation_euler = (a, .1, 0); kid["armR"].rotation_euler = (a, -.1, 0); bpy.context.view_layer.update(); h = kid["armL"].matrix_world @ Vector((.05, 0, -.20)); sp.location = h + Vector((.10, -.05, 0)); sp.rotation_euler = (0, -.75 - .5 * low + 1.7 * thr, 0); sp.scale = (1.5,) * 3; out = []
         if x > .55:
-            f = (x - .55) * 1.1
+            f = (x - .55) * 1.0
             for k in range(9): r = random.Random(k + int(t) * 31); out.append((sp.location.x + .2 + (1.0 + r.uniform(0, 1.2)) * f * 1.3, sp.location.y + r.uniform(-.5, .5) * f, sp.location.z + .4 + (1.8 + r.uniform(-.3, .5)) * f - 4.4 * f * f))
         bits.set(out)
 
@@ -138,21 +139,21 @@ def scene_spoon():
         heap[0].location = (1.35, .15, R0 - .22); heap[0].scale = (.75 * z, .62 * z, .85 * z); heap[1].location = (2.0, .35, R0 - .50); heap[1].scale = (.5 * z, .45 * z, .5 * z)
 
     def apply(t):
-        i = line_at(t); b = beat(i, t); base = ((-2.6, -21.5, 6.2), (0, 0, 1.75), 32.); near = ((-1.6, -8.2, 6.9), (.10, 0, 5.55), 36.); hide(penguin["root"]); kid["head"].rotation_euler = (.25, 0, 0); kid["legL"].rotation_euler = kid["legR"].rotation_euler = (0, 0, 0)
+        i = line_at(t); b = beat(i, t); base = ((-2.6, -21.5, 6.2), (0, 0, 2.15), 32.); near = ((-1.6, -9.4, 6.9), (.10, 0, 5.75), 36.); hide(penguin["root"]); kid["head"].rotation_euler = (.25, 0, 0); kid["legL"].rotation_euler = kid["legR"].rotation_euler = (0, 0, 0)
         if i == 0: hole(1); dirt(); dig(t + .62); return ((-2.6 + .3 * t, -21.5 + .4 * t, 6.2), base[1], 32.)
-        if i == 1: hole(.02 + .02 * b); dirt(.35 + .25 * b); dig(t - T[1][0]); return track([(T[1][0], near), (T[1][1], ((-1.2, -7.4, 6.8), (.10, 0, 5.5), 36.))], t)
+        if i == 1: hole(.02 + .02 * b); dirt(.35 + .25 * b); dig(t - T[1][0]); return track([(T[1][0], near), (T[1][1], ((-1.2, -8.6, 6.8), (.10, 0, 5.7), 36.))], t)
         if i == 2:
-            hole(.06); dirt(.6 + .4 * b); dig(t * 2.4); stand(kid, R0 - .95 * smooth(b, .1, .8), 1, -.02, 0); kid["root"].location.y = -.35; return track([(T[2][0], ((-1.2, -7.4, 6.8), (.10, 0, 5.5), 36.)), (T[2][1], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.))], t)
+            hole(.06); dirt(.6 + .4 * b); dig(t * 2.4); stand(kid, R0 - .95 * smooth(b, .1, .8), 1, -.02, 0); kid["root"].location.y = -.35; return track([(T[2][0], ((-1.2, -8.6, 6.8), (.10, 0, 5.7), 36.)), (T[2][1], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.))], t)
         if i == 3:
             q = smooth(b, .02, .80); bits.set([]); hole(max(.06, q)); dirt(); z = R0 - 2 * R0 * q; out = smooth(b, .80, .95)
             stand(kid, z - (1.0 if q < 1 else 0) * 0, 1 if q < 1 else -1, -.02 if q < 1 else -.02 - .7 * out, 0, W_ * lerp(.55, 1, out) if q > .05 else W_); kid["root"].location.y = -.45; kid["body"].rotation_euler = (0, 0, 0)
             if q >= 1: kid["root"].location.z = -R0 - .9 * math.sin(out * math.pi)
             for k, s in (("armL", 1), ("armR", -1)): kid[k].rotation_euler = (-1.2 + .8 * math.sin(t * 22), s * .2, 0) if q < 1 else (0, s * (.22 - 2.4 * out), 0)
-            sp.location = kid["root"].location + Vector((.25, -.2, .45 if q < 1 else -.9)); sp.rotation_euler = (0, .6 * math.sin(t * 20) * (q < 1), 0); sp.scale = (1.2,) * 3; return track([(T[3][0], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.)), (T[3][0] + .25 * (T[3][1] - T[3][0]), ((2.0, -22.5, 1.5), (0, 0, .2), 32.)), (T[3][1], ((2.4, -22.5, -1.0), (0, 0, .2), 32.))], t)
+            sp.location = kid["root"].location + Vector((.25, -.2, .45 if q < 1 else -.9)); sp.rotation_euler = (0, .6 * math.sin(t * 20) * (q < 1), 0); sp.scale = (1.2,) * 3; return track([(T[3][0], ((.6, -13.5, 6.4), (0, 0, 3.9), 34.)), (T[3][0] + .25 * (T[3][1] - T[3][0]), ((2.0, -22.5, 1.5), (0, 0, .2), 32.)), (T[3][1], ((2.4, -25.5, -1.4), (0, 0, -.75), 32.))], t)
         if i == 4 or b < .42:
             bits.set([]); hole(1); dirt(); stand(kid, -R0, -1, -.95, .5); kid["body"].rotation_euler = (0, 0, 0); q = min(1, count(t) / V["fall"]) if i == 4 else 1; z = -R0 * 1.0 * math.cos(math.pi * q)  # half a swing: slow at both ends, fast in the middle
             hold = i == 4 and b < .45; kid["armL"].rotation_euler = (-1.6 if hold else -.3, .3, 0); kid["armR"].rotation_euler = (0, -.22, 0); sp.location = (0, -.42, (-R0 - .75) if hold else z + (.55 * smooth(q, .94, 1))); sp.rotation_euler = (0, 0 if hold else q * 25, 0); sp.scale = (2.0,) * 3
-            kid["head"].rotation_euler = (.5 * smooth(b, .45, .6) if i == 4 else .5, 0, 0); return ((2.4, -22.5, -1.0), (0, 0, .2), 32.)
+            kid["head"].rotation_euler = (.5 * smooth(b, .45, .6) if i == 4 else .5, 0, 0); return ((2.4, -25.5, -1.4), (0, 0, -.75), 32.)
         x = smooth(b, .42, .98); hole(1); dirt(); dig(rest(t) + 5 + .62); return (vlerp((.8, -15.0, 6.6), base[0], x), vlerp((0, 0, 4.2), base[1], x), 32.)
     return apply
 
@@ -160,7 +161,7 @@ def scene_spoon():
 # ---------------------------------------------------------------- scene 9: one noodle around Earth
 def scene_noodle():
     V = P["values"]; T = P["beats"]; Sky((.08, .10, .42), (.98, .56, .42), .25, .9); sun((.75, -.45, .4), 3.9, reach=70); R0 = 4.0; globe = earth(R0, seg=128, tilt=(.35, 0, 2.2)); PHI = .52; F = Vector((math.sin(PHI), -math.cos(PHI), 0)); Z = Vector((0, 0, 1))
-    pasta = mat((1.0, .74, .26), .35, spec=.6); nood = link(bpy.data.objects.new("noodle", bpy.data.meshes.new("noodle"))); kid = person("orange"); S = 2.1; ball_ = ball(1.0, mat((.34, .13, .06), .8), None, (-7.6, 26, 9.6), scale=(1.7, 1.7, 1.6), seg=32); ball(1.0, mat((.75, .06, .02), .35), None, (-7.6, 25.5, 10.6), scale=(1.55, 1.5, .9), seg=28)
+    pasta = mat((1.0, .74, .26), .35, spec=.6); nood = link(bpy.data.objects.new("noodle", bpy.data.meshes.new("noodle"))); kid = person("orange"); S = 2.1; ball_ = ball(1.0, mat((.34, .13, .06), .8), None, (-7.4, 26, 6.0), scale=(1.7, 1.7, 1.6), seg=32); ball(1.0, mat((.75, .06, .02), .35), None, (-7.4, 25.5, 7.0), scale=(1.55, 1.5, .9), seg=28)
     puffs = [cloud((x, y, z), .55, k) for k, (x, y, z) in enumerate(((-4.6, 1.5, 3.4), (4.9, 1.0, 1.6), (-4.8, 0, -2.4), (4.4, .5, -3.6)))]
     # the sharing shot, far away: a crowd, everybody with a fork and one tiny piece
     G0 = Vector((600, 0, 0)); cyl(80, 1, mat((.95, .62, .30), .9), None, G0 + Vector((0, 0, -.5)), seg=64); crowd = [Copies(crowd_mesh(c), turned=True) for c in SHIRTS]; spots = []; rng = random.Random(3)
@@ -189,7 +190,7 @@ def scene_noodle():
         me.update()
 
     def apply(t):
-        i = line_at(t); b = beat(i, t); share = i == 4 or (i == 5 and b < .40); s = t if i == 0 else rest(t); base = ((.6, -17.2, 6.6), (0, 0, 2.0), 32.); fat = 0.0; frac = 1.0
+        i = line_at(t); b = beat(i, t); share = i == 4 or (i == 5 and b < .40); s = t if i == 0 else rest(t); base = ((.6, -17.2, 6.6), (0, 0, 2.6), 32.); fat = 0.0; frac = 1.0
         kid["root"].location = (0, 0, R0 - .02); kid["root"].rotation_euler = (0, 0, PHI); chew = 1 + .05 * math.sin(s * 15); kid["root"].scale = (S,) * 3; kid["head"].scale = (chew, chew, 2 - chew); kid["head"].rotation_euler = (.08 + .03 * math.sin(s * 15), 0, 0)
         for k, z in (("armL", .5), ("armR", -.5)): kid[k].rotation_euler = (-1.35 + .10 * math.sin(s * 15), z, 0)
         globe.rotation_euler = (.35, 0, 2.2 + .10 * s)
@@ -221,10 +222,10 @@ def scene_popcorn():
     box((.12, Y / 2 - DY / 2 + .35, H), wall, None, (X / 2 + .06, Y / 2 - (Y / 2 - DY / 2 + .35) / 2, H / 2)); y0 = Y / 2 - (Y / 2 - DY / 2 + .35); box((.12, y0 - DY + Y / 2, H), wall, None, (X / 2 + .06, (y0 - DY - Y / 2) / 2, H / 2)) if y0 - DY > -Y / 2 else None
     box((.12, DY, H - 1.75), wall, None, (X / 2 + .06, y0 - DY / 2, 1.75 + (H - 1.75) / 2)); door = empty(None, (X / 2 + .10, y0, 0)); box((.06, DY, 1.72), mat("red", .5), door, (0, -DY / 2, .86), .02); ball(.05, mat("yellow", .2), door, (.07, -DY + .12, .85), seg=12)
     for z in (H,): box((X + .5, .2, .10), trim, None, (0, Y / 2 + .06, z + .05), .02); box((.2, Y + .2, .10), trim, None, (-X / 2 - .06, 0, z + .05), .02); box((.2, Y + .2, .10), trim, None, (X / 2 + .06, 0, z + .05), .02)
-    glass = box((X, .02, H), mat((.80, .92, 1.0), .05, alpha=.06, spec=.8), None, (0, -Y / 2 - .02, H / 2)); box((1.1, .06, .95), mat((.98, .90, .55), .4, emit=.5), None, (.9, Y / 2 - .02, 1.55)); box((1.2, .08, .06), trim, None, (.9, Y / 2 - .04, 1.55)); box((.06, .08, 1.0), trim, None, (.9, Y / 2 - .04, 1.55)); ball(.30, mat("yellow", .5, emit=.6), None, (-.55, Y / 2 - .03, 1.85), scale=(1, .1, 1), seg=24)
+    glass = box((X, .02, H), mat((.80, .92, 1.0), .05, alpha=.06, spec=.8), None, (0, -Y / 2 - .02, H / 2)); box((1.1, .06, .95), mat((.45, .55, .95), .4, emit=.2), None, (.9, Y / 2 - .02, 1.55)); box((1.2, .08, .06), trim, None, (.9, Y / 2 - .04, 1.55)); box((.06, .08, 1.0), trim, None, (.9, Y / 2 - .04, 1.55)); ball(.30, mat("yellow", .5, emit=.6), None, (-.55, Y / 2 - .03, 1.85), scale=(1, .1, 1), seg=24)
     bed = empty(None, (-1.05, .55, 0)); box((1.1, 1.8, .28), mat("wood", .7), bed, (0, 0, .16), .03); box((1.04, 1.7, .16), mat("white", .9), bed, (0, 0, .36), .05); box((1.08, 1.15, .10), mat("purple", .9), bed, (0, -.30, .42), .04); box((.7, .34, .13), mat("white", .9), bed, (0, .66, .47), .05); box((1.1, .08, .75), mat("wood", .7), bed, (0, .92, .40), .03)
     box((.5, .5, .5), mat("teal", .7), None, (1.45, .95, .25), .03); cyl(.05, .3, mat("white"), None, (1.45, .95, .65), seg=12); cyl(.20, .22, mat("yellow", .6, emit=.4), None, (1.45, .95, .86), seg=20, r2=.12); cyl(.85, .02, mat("pink", .9), None, (.55, -.35, .012), seg=40)
-    cream, butter = mat((1.0, .93, .74), .85), mat((1.0, .80, .36), .8)
+    cream, butter = mat((.90, .80, .58), .9), mat((.92, .66, .22), .85)
     def pop(seed, r=.062):
         q = random.Random(seed); o = [ball(r * .62, butter if k % 3 == 0 else cream, None, (q.uniform(-1, 1) * r * .62, q.uniform(-1, 1) * r * .62, q.uniform(-1, 1) * r * .55), seg=8) for k in range(6)]; o.append(ball(r * .26, mat((.45, .22, .05), .6), None, (0, 0, -r * .5), seg=6)); return join(o, "pop")
     corn = [Copies(pop(k), turned=True) for k in range(4)]; D = .098; nx, ny, nz = int(X / D), int(Y / D), int(3.0 / D); cells = [[(-X / 2 + (a + .5) * X / nx + rng.uniform(-.03, .03), -Y / 2 + (c + .5) * Y / ny + rng.uniform(-.03, .03), rng.uniform(-.03, .03), Euler((rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6))).to_matrix().to_4x4()) for a in range(nx)] for c in range(ny)]
@@ -240,7 +241,7 @@ def scene_popcorn():
                 for a in range(nx):
                     x, y, z, M = cells[c][a]; h = top(x, y, lvl, mound)
                     for k in (range(int(h / D) + 1) if c < 2 else range(max(0, int(h / D) - 1), int(h / D) + 1)):
-                        zz = min(h, (k + .5) * D + z); G[(a + c * 3 + k) % 4].append(Matrix.Translation((x, y, max(.05, zz))) @ M)
+                        zz = min(h, (k + .5) * D + z); w = k * 2.4 + a * 1.7; G[(a + c * 3 + k * 7) % 4].append(Matrix.Translation((x + .045 * math.sin(w), y + .03 * math.cos(w * 1.3), max(.05, zz + .03 * math.sin(w * 2.1)))) @ M @ Matrix.Rotation(w, 4, "X"))
         if spill > 0:
             for k, (x, u, y, M) in enumerate(SPILL):
                 if u > spill * 1.6: continue
@@ -255,8 +256,8 @@ def scene_popcorn():
     def apply(t):
         i = line_at(t); b = beat(i, t); s = t if i == 0 else rest(t); base = ((3.6, -10.6, 4.3), (.42, 0, 1.70), 37.); lvl, mound, spill, fall, open_ = 0.0, 0.0, 0.0, 0.0, 0.0
         if i == 0: lvl, mound, spill, open_ = FULL, 1, 1, 1
-        if i == 1: fall = .10 + .5 * b; lvl = .10 * b
-        if i == 2: lvl = lerp(.10, .5, min(1, count(t) / V["million"])); fall = 1
+        if i == 1: fall = .10 + .5 * b
+        if i == 2: lvl = .5 * min(1, count(t) / V["million"]); fall = 1
         if i == 3: lvl = lerp(.5, FULL, min(1, (count(t) - V["million"]) / (V["pieces"] - V["million"]))); mound = smooth(b, .4, .8); fall = 1 - smooth(b, .72, .82)
         if i == 4: lvl, mound = FULL, 1
         if i == 5: open_ = smooth(b, .40, .52); spill = smooth(b, .44, .90); lvl, mound = FULL, 1
@@ -280,7 +281,7 @@ def scene_cloud():
     def big(seed):  # a round friendly cloud, about 5.4 m wide
         q = random.Random(seed); e = empty()
         for x, z, r in ((-1.9, .75, .85), (-1.0, 1.0, 1.15), (.1, 1.25, 1.45), (1.15, 1.0, 1.15), (2.0, .75, .85), (-.6, 2.0, 1.0), (.75, 2.1, 1.05), (0, .6, 1.2)): ball(r, fluff, e, (x + q.uniform(-.1, .1), q.uniform(-.15, .15), z), scale=(1, .85, .82), seg=32)
-        eyes(e, (.05, -1.10, 1.45), .17, .42, look=(0, -1, 0)); m = ball(.13, mat("black", .4), e, (.05, -1.16, 1.02), scale=(1.5, .4, .8), seg=16); return e, m
+        eyes(e, (.05, -1.20, 1.50), .20, .44, look=(0, -1, 0)); m = ball(.13, mat("black", .4), e, (.05, -1.24, 1.05), scale=(1.5, .4, .8), seg=16); return e, m
     (c1, m1), (c2, m2) = big(1), big(2)
     sc = empty(); body = box((3.6, 2.6, .34), mat("red", .4), sc, (0, 0, .22), .12); plate = box((3.3, 2.3, .12), mat("white", .5), sc, (0, .05, .46), .05); dial = empty(sc, (0, -1.32, .62)); dial.rotation_euler = (-.62, 0, 0); cyl(.62, .12, mat("white", .3), dial, seg=48).rotation_euler = (math.pi / 2, 0, 0); mesh_ob(torus(.62, .06), mat("red", .4), dial, (0, -.06, 0)).rotation_euler = (math.pi / 2, 0, 0)
     for k in range(12): a = k * math.tau / 12; box((.03, .02, .12), mat("black"), dial, (.50 * math.sin(a), -.075, .50 * math.cos(a))).rotation_euler = (0, a, 0)
@@ -291,7 +292,7 @@ def scene_cloud():
         for c in range(-9 - r // 3, 10 + r // 3): spots.append((c * 3.3 + (r % 2) * 1.6 + rng.uniform(-.5, .5), 6.5 + r * 2.1 + rng.uniform(-.4, .4), rng.uniform(-.5, .5) + (math.pi if rng.random() < .4 else 0)))
     spots = spots[:int(round(V["cows"]))]
     # the glass cube of one cubic metre
-    Q = Vector((500, 0, 0)); cyl(60, 1, mat((.95, .72, .30), .9), None, Q + Vector((0, 0, -.5)), seg=64); fog = box((1, 1, 1), mat((.93, .96, 1.0), .9, alpha=.28), None, Q + Vector((0, 0, .75))); frame_box(1.0, .035).location = Q + Vector((0, 0, .25)); box((1.3, 1.3, .24), mat("teal", .6), None, Q + Vector((0, 0, .12)), .04); drop = ball(.045, mat((.03, .35, .95), .08, spec=.9), None, seg=20); dk = person("teal"); dk["root"].rotation_euler = (0, 0, .5)
+    Q = Vector((500, 0, 0)); cyl(60, 1, mat((.95, .72, .30), .9), None, Q + Vector((0, 0, -.5)), seg=64); fog = box((1, 1, 1), mat((.93, .96, 1.0), .9, alpha=.13), None, Q + Vector((0, 0, .75))); frame_box(1.0, .035).location = Q + Vector((0, 0, .25)); box((1.3, 1.3, .24), mat("teal", .6), None, Q + Vector((0, 0, .12)), .04); drop = ball(.06, mat((.03, .35, .95), .08, spec=.9), None, seg=20); dk = person("teal"); dk["root"].rotation_euler = (0, 0, .5)
     # the wide shot: the cloud one kilometer across above a village (1 unit = 100 m, houses drawn too big)
     U = Vector((1500, 0, 0)); cyl(400, 1, mat((.20, .46, .11), .95), None, U + Vector((0, 0, -.5)), seg=64); huge = empty(None, U + Vector((0, 0, 9)))
     for x, y, z, r in ((-3.2, 0, 1.6, 2.2), (-1.4, .5, 2.4, 2.9), (1.0, 0, 2.8, 3.2), (3.2, .4, 1.8, 2.3), (0, -1.2, 1.4, 2.6), (-2.0, -1.0, 1.0, 1.9), (2.2, -1.2, 1.2, 2.0), (.2, .8, 5.0, 2.3), (-1.6, .4, 4.3, 1.8)): ball(r, fluff, huge, (x, y, z), seg=32)
@@ -338,7 +339,7 @@ def scene_ants():
         for x in (-.48, .48):
             for y in (-1.0, 1.0): box((.09, .09, .20), wood, b, (x, y, .10), .01)
         q = ball(1, mat("blue", .9), b, (0, -.28, .46), scale=(.53, .74, .22), seg=36); box((1.08, 1.36, .10), mat("blue", .9), b, (0, -.30, .47), .05); box((1.09, .20, .04), mat("yellow", .9), b, (0, .32, .52), .015); return b
-    bed = make_bed(); pillow = box((.72, .42, .15), mat("white", .95), None, bevel=.06); kid = person("orange", seg=20); kid["root"].parent = bed; kid["root"].rotation_euler = (-math.pi / 2, 0, 0); kid["root"].rotation_euler = (math.pi / 2, 0, math.pi); kid["root"].location = (0, -.36, .56); kid["root"].scale = (1.05,) * 3
+    bed = make_bed(); pillow = box((.72, .42, .15), mat("white", .95), None, bevel=.06); kid = person("orange", seg=20); kid["root"].parent = bed; kid["root"].rotation_euler = (-math.pi / 2, 0, 0); kid["root"].location = (0, -.36, .56); kid["root"].scale = (1.05,) * 3
     for o in kid["objs"]:
         if o.parent == kid["head"] and tuple(o.data.materials)[0] == mat("black", .2): o.scale = (1.6, 1, .22)  # eyes shut
     zz = []
@@ -381,7 +382,7 @@ def scene_ants():
         bed.rotation_euler = (0, 0, 0); o = B
         if i == 1:
             bed.location = B; pillow.location = B + Vector((0, .70, .52)); q = 1 - smooth(b, 0, .30); a = C0 + Vector((.35 * q - .05, 0, 0)); ants[int(t * 14) % 2].set([put(a, 0, 3.0)]); ants[1 - int(t * 14) % 2].set([]); g = smooth(b, .15, .35); leaf.location = a + Vector((-.17, 0, .36 + .02 * math.sin(t * 9))); leaf.rotation_euler = (.12 * math.sin(t * 5), -.35, .25); leaf.scale = (.30, .022, .21); veins.location = leaf.location + Vector((0, -.022, 0)); veins.rotation_euler = leaf.rotation_euler; veins.scale = (1.9, 1, 1.2)
-            return track([(T[1][0], (tuple(C0 + Vector((-.5, -1.75, .55))), tuple(C0 + Vector((-.05, 0, .26))), 40.)), (T[1][1], (tuple(C0 + Vector((-.25, -1.35, .42))), tuple(C0 + Vector((-.08, 0, .26))), 40.))], t)
+            return track([(T[1][0], (tuple(C0 + Vector((-.5, -2.1, .60))), tuple(C0 + Vector((-.02, 0, .22))), 40.)), (T[1][1], (tuple(C0 + Vector((-.25, -1.75, .46))), tuple(C0 + Vector((-.12, 0, .22))), 40.))], t)
         lift = 0.0
         if i == 2: G = [[], []]; come = smooth(b, .05, .95); n = int(len(out_) * come)
         if i == 2:

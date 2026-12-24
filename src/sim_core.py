@@ -107,6 +107,13 @@ def number_in(phrase):
     return None if cur is None and not total else total + (cur or 0)
 
 
+def in_quote(value, quote):
+    """True when the quote states the value: one of its numbers is the value, or the value moved by whole powers of ten (12,756 kilometers = 12756000 m)."""
+    nums = {float(x.replace(",", "")) for x in _NUM.findall(quote)}
+    want = {calc(value, {})} | {float(n.value) for n in ast.walk(ast.parse(str(value), mode="eval")) if isinstance(n, ast.Constant)}  # "365.25 * 86400": the quote gives the days
+    return any(n > 0 and w > 0 and abs((k := math.log10(w / n)) - round(k)) < 1e-9 for n in nums for w in want)
+
+
 def check(s, final=True):
     """List of errors. final: also asks for the second fact check that a queued script needs before it may post."""
     e, n = [], len(s.get("lines") or [])
@@ -129,6 +136,11 @@ def check(s, final=True):
         if src == "assumption": continue
         if not isinstance(src, int) or not 0 <= src < len(s["sources"]): e.append(f"input {x['name']}: source must be an index or 'assumption'"); continue
         if s["sources"][src].get("checked") != "opened": e.append(f"input {x['name']}: its source was not opened")
+        try: said_so = in_quote(x["value"], str(x.get("quote")))
+        except Exception: said_so = False
+        if not said_so: e.append(f"input {x['name']}: the quote does not state {x['value']}")
+    used = {x.get("source") for x in s["calc"]["inputs"]}
+    e += [f"source {k} ({x.get('name')}) backs no number" for k, x in enumerate(s["sources"]) if k not in used]
     for x in s["sources"]:
         if not re.match(r"https://\S+$", str(x.get("url"))) or not x.get("name"): e.append("source needs a name and an https url")
     covered, parts = {}, dict(enumerate(text)) | {k: s[k] for k in ("title", "hook_text", "claim", "note")}
@@ -164,13 +176,15 @@ def render_key(s):
 
 def ready_error(s, folder=None):
     """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when,
-    "heard": who listened to it and when}."""
+    "heard": {"how": "speech-to-text" or "person", "by", "date", "sha256": the file that was heard, "misheard": [...]}}."""
     r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
     if not r.get("file") or not f.is_file(): return "no finished video"
     if r.get("key") != render_key(s): return "the script changed after the render"
     if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
     if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
-    if not str(r.get("heard") or "").strip(): return "nobody listened to the video"
+    h = r.get("heard")
+    if not isinstance(h, dict) or h.get("how") not in ("speech-to-text", "person") or not str(h.get("by") or "").strip(): return "no listening check of the video"
+    if h.get("sha256") != r["sha256"]: return "the listening check is of another video file"
     return None
 
 
@@ -181,14 +195,35 @@ def switch():
     return d if isinstance(d, dict) else {"on": False}
 
 
-def pick(made, cfg=None, queue=None, folder=None):
+def heard_record(report, sha, day):
+    """What the listening check leaves in the script. report = one file of tools/sim_listen.py (speech-to-text), or the name of a person who listened.
+    Raises when the report is of another file, or when a model missed so many words that it says nothing about the sound."""
+    if not isinstance(report, dict): return {"how": "person", "by": str(report), "date": day, "sha256": sha}
+    if report.get("sha256") != sha: raise ValueError("the report is of another video file")
+    for m in report["models"]:
+        if m["words"] - m["misheard_words"] < .9 * m["words"]: raise ValueError(f"{m['name']} did not understand a tenth of the words")
+    return {"how": "speech-to-text", "by": " and ".join(m["name"] for m in report["models"]) + ", no person listened", "date": day, "sha256": sha,
+            "misheard": [{"model": m["name"], **x} for m in report["models"] for x in m["misheard"]]}
+
+
+FIRST = 6  # the size of the test. More than that only while the written rule says CONTINUE
+def past_views():
+    try: return json.loads((ROOT / "state" / "videos_facts.json").read_text(encoding="utf-8"))
+    except Exception: return []
+
+
+def pick(made, cfg=None, queue=None, folder=None, videos=None):
     """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
     Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
-    a second fact check that passes check() and a finished video that a person looked at."""
+    a second fact check that passes check() and a finished video that was looked at. The rule of docs/sim-shorts.md holds by itself: STOP ends the
+    test, and after the first six nothing is posted until it says CONTINUE. videos = state/videos_facts.json."""
     cfg = cfg or switch()
     if cfg.get("on") is not True: return None
     fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
     if fmts.count("sim") >= int(cfg.get("max", 6)): return None
+    if "sim" in fmts:
+        word, why = verdict(past_views() if videos is None else videos)
+        if word == "STOP" or fmts.count("sim") >= FIRST and word != "CONTINUE": print(f"no simulated Short, the rule says {word}: {why}"); return None
     since = next((i for i, f in enumerate(reversed(fmts)) if f == "sim"), None)
     if since is not None and since < int(cfg.get("gap", 4)): return None
     for p in sorted(Path(queue or QUEUE).glob("*.json")):
@@ -224,11 +259,11 @@ def verdict(videos):
 if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation; --verdict: the continue / stop rule
     import sys
     if "--verdict" in sys.argv: print(*verdict(json.loads((ROOT / "state/videos_facts.json").read_text(encoding="utf-8"))), sep=": "); sys.exit()
-    if sys.argv[1:2] in (["--checked"], ["--heard"]):  # --checked sim-001 "name": second fact check done; --heard sim-001 "name": sound is fine
+    if sys.argv[1:2] in (["--checked"], ["--heard"]):  # --checked sim-001 "name": second fact check done; --heard sim-001 heard.json (tools/sim_listen.py) or "name of the person who listened"
         p = QUEUE / f"{sys.argv[2]}.json"; s = json.loads(p.read_text(encoding="utf-8")); who, day = sys.argv[3].strip(), datetime.date.today().isoformat(); er = check(s, final=False)
         if er or not who: sys.exit("; ".join(er) or "a name is needed")
         if sys.argv[1] == "--checked": s["fact_check"] = {"date": day, "pass": 2, "by": who, "key": facts_key(s)}
-        else: s["render"]["heard"] = f"{who}, {day}"
+        else: s["render"]["heard"] = heard_record(json.loads(Path(who).read_text(encoding="utf-8")) if who.endswith(".json") else who, s["render"]["sha256"], day)
         p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"); print(p.name, "saved"); sys.exit()
     bad = 0
     for p in sorted(QUEUE.glob("*.json")):
