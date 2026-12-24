@@ -42,7 +42,7 @@ All six were rendered in run 51478218405 and are in ready/. Longest wait for one
 Honest verdict on the frames: a clean, consistent toy look, not cheap, and the last frame runs into the first. It is simple cartoon 3D, not realistic 3D. Best first: the cow (sim-001), the stairs (sim-002) and the jump (sim-003). Weakest: the opening of the box (sim-005) is an empty field, the sea (sim-004) looks like a pool, and the grey Moon that opens sim-006 is plain. Nobody has listened to the sound yet, only its loudness was measured (-14.3 to -15.6 LUFS).
 
 ## Turn it on
-1. **Second fact check.** Someone who did not write the scripts opens the sources, repeats the calculations and runs `python src/sim_core.py --checked sim-001 "name"`. That also stores a fingerprint of the text, sources and calculation: any later edit of them needs a new check. Open the table in PMC3408371 itself (62.0 kg, World row): one reviewer could only see it in a search result. Until this is done a script is skipped, also with the switch on.
+1. **Second fact check.** Someone who did not write the scripts opens the sources, repeats the calculations and runs `python src/sim_core.py --checked sim-001 "name"`. That also stores a fingerprint of the text, sources and calculation: any later edit of them needs a new check. The body weight table (World row, 4630 million adults, 62.0 kg) opens through the NCBI service: efetch.fcgi?db=pmc&id=3408371. Until this is done a script is skipped, also with the switch on.
 2. **Listen** to all six and save it with `--heard` (see above).
 3. Set `"on": true` in data/sim_shorts.json. `gap` = other Shorts between two simulated ones, `max` = size of the test.
 
