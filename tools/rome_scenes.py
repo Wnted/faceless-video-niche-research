@@ -877,7 +877,7 @@ def pepper_route():
     for s in ("27.8,42.6 29,41.3 31.3,41.2 35,42 38,41 41.5,41.6 41.3,43 38,44.5 36.5,45.3 34,44.5 32.8,45.6 33,47 30.5,47 28.6,44", "49.3,37.3 53.9,37 53.6,39.8 53,42 51,44.6 52,46.8 48,46.8 47,44.5 48.6,41.8 49.5,40.2 48.9,38.6"): o += path(D(s), C["water"], **land)
     o += path(D("31,31.4 31.2,30 30.8,28 31.8,26.4 32.8,26 32.9,24 31.3,21.8 30.5,19.6 32,18.9 33.7,19.4 33.9,17.6 32.5,15.6 32.3,12 31.6,9 31.6,3", ""), stroke=C["water"], stroke_width=13, stroke_linejoin="round")
     o += path(D("76,10.1 70,9.8 62,10.6 54,12.9 48,12.7 43.4,12.4 41.6,15.6 39.4,19 37.6,21.9 35.6,23.9 32.8,26 31.8,26.4 30.8,28 31.2,30 29.9,31.3 26,33.6 20.5,35.5 16.2,37.3 15.6,38.3 13.6,40 12.2,41.8", ""), stroke=C["red"], stroke_width=9, stroke_dasharray="3 20", stroke_linecap="round", stroke_linejoin="round")
-    for n, a, b, dx, dy, k in (("Rome", 12.2, 41.8, -22, -18, "end"), ("Alexandria", 29.9, 31.2, -24, 46, "end"), ("India", 76, 10.1, 6, -130, "middle")): x, y = P(f"{a},{b}")[0]; o += circ(x, y, 15, C["red"]) + text(x + dx, y + dy, n, 50, anchor=k)
+    for n, a, b, dx, dy, k in (("Rome", 12.2, 41.8, -24, 16, "end"), ("Alexandria", 29.9, 31.2, -24, 46, "end"), ("India", 76, 10.1, 6, -130, "middle")): x, y = P(f"{a},{b}")[0]; o += circ(x, y, 15, C["red"]) + text(x + dx, y + dy, n, 50, anchor=k)
     return o + "".join(text(*P(f"{a},{b}")[0], n, z, C["teal2"], font_style="italic") for n, a, b, z in (("Arabian Sea", 63, 14.5, 46), ("Nile", 27.6, 21.5, 44), ("Mediterranean", 17.2, 33.7, 30))) + text(0, 0, "Red Sea", 40, C["teal2"], font_style="italic", transform="translate(905 655) rotate(58)")
 
 
