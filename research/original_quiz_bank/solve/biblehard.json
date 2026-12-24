@@ -1,0 +1,502 @@
+{
+ "biblehard-01": {
+  "pick": "20",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "63c080001a97",
+  "date": "2026-12-24",
+  "q": "For how many pieces of silver was Joseph sold?"
+ },
+ "biblehard-02": {
+  "pick": "Quail",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b60ceed3f39a",
+  "date": "2026-12-24",
+  "q": "Which birds covered the camp in the desert one evening?"
+ },
+ "biblehard-03": {
+  "pick": "Cedar",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "59c88b908fe8",
+  "date": "2026-12-24",
+  "q": "Which wood from Lebanon did Solomon order for the Temple?"
+ },
+ "biblehard-04": {
+  "pick": "120",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d48c7e51b454",
+  "date": "2026-12-24",
+  "q": "How old was Moses when he died?"
+ },
+ "biblehard-05": {
+  "pick": "A ram",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "016e89946ca9",
+  "date": "2026-12-24",
+  "q": "What did Abraham sacrifice in place of his son?"
+ },
+ "biblehard-06": {
+  "pick": "Two cherubim",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d34ee7dbc015",
+  "date": "2026-12-24",
+  "q": "What stood on the lid of the Ark of the Covenant?"
+ },
+ "biblehard-07": {
+  "pick": "12",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4d03a4956e0a",
+  "date": "2026-12-24",
+  "q": "How many men did Moses send to scout out Canaan?"
+ },
+ "biblehard-08": {
+  "pick": "A donkey's jawbone",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4a6849612c14",
+  "date": "2026-12-24",
+  "q": "What did Samson use to strike down a thousand men?"
+ },
+ "biblehard-09": {
+  "pick": "Thrown from a window",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c5b05d2c75fd",
+  "date": "2026-12-24",
+  "q": "How did Queen Jezebel die?"
+ },
+ "biblehard-10": {
+  "pick": "Grass",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d09a1b00f73d",
+  "date": "2026-12-24",
+  "q": "What did King Nebuchadnezzar eat after losing his mind?"
+ },
+ "biblehard-11": {
+  "pick": "Vegetables",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "3edaf875daed",
+  "date": "2026-12-24",
+  "q": "What did Daniel ask to eat instead of the king's food?"
+ },
+ "biblehard-12": {
+  "pick": "The Temple curtain",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c2d8cc76dae0",
+  "date": "2026-12-24",
+  "q": "What tore in two when Jesus died?"
+ },
+ "biblehard-13": {
+  "pick": "Emmaus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "67f65ae33ec3",
+  "date": "2026-12-24",
+  "q": "To which village were two disciples walking when Jesus joined them?"
+ },
+ "biblehard-14": {
+  "pick": "A fig tree",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "02db57c0b2f1",
+  "date": "2026-12-24",
+  "q": "Which kind of tree withered after Jesus spoke to it?"
+ },
+ "biblehard-15": {
+  "pick": "Pigs",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d903f30a81f9",
+  "date": "2026-12-24",
+  "q": "Into which animals did Jesus send a legion of unclean spirits?"
+ },
+ "biblehard-16": {
+  "pick": "Tongues of fire",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c5305d2fa39e",
+  "date": "2026-12-24",
+  "q": "What seemed to sit on each believer at Pentecost?"
+ },
+ "biblehard-17": {
+  "pick": "Athens",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ba38a908dd02",
+  "date": "2026-12-24",
+  "q": "In which city did Paul find an altar to an unknown god?"
+ },
+ "biblehard-18": {
+  "pick": "7",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "39d3bdd9476c",
+  "date": "2026-12-24",
+  "q": "To how many churches in Asia is Revelation addressed?"
+ },
+ "biblehard-19": {
+  "pick": "Camels",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "34a443f521b1",
+  "date": "2026-12-24",
+  "q": "Which thirsty animals did Rebekah draw water for?"
+ },
+ "biblehard-20": {
+  "pick": "A piece of his robe",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f49b7dc6ac71",
+  "date": "2026-12-24",
+  "q": "What did David secretly cut from King Saul in a cave?"
+ },
+ "biblehard-21": {
+  "pick": "Benjamin's",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f289514bb83e",
+  "date": "2026-12-24",
+  "q": "In whose sack was Joseph's silver cup found?"
+ },
+ "biblehard-22": {
+  "pick": "100",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "896b9e84bd85",
+  "date": "2026-12-24",
+  "q": "How old was Abraham when his son Isaac was born?"
+ },
+ "biblehard-23": {
+  "pick": "A vineyard",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "30ec171e1025",
+  "date": "2026-12-24",
+  "q": "What did Noah plant after the flood?"
+ },
+ "biblehard-24": {
+  "pick": "A basket",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f3005341d3ba",
+  "date": "2026-12-24",
+  "q": "In what did Paul escape over the wall of Damascus?"
+ },
+ "biblehard-25": {
+  "pick": "A strong east wind",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "fe87ad13095a",
+  "date": "2026-12-24",
+  "q": "What pushed back the sea all night before Israel crossed?"
+ },
+ "biblehard-26": {
+  "pick": "Josiah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f58f5b25973b",
+  "date": "2026-12-24",
+  "q": "Under which king was the lost Book of the Law found?"
+ },
+ "biblehard-27": {
+  "pick": "Enoch",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e1b2f8b35212",
+  "date": "2026-12-24",
+  "q": "Who walked with God until God took him, in Genesis?"
+ },
+ "biblehard-28": {
+  "pick": "Nimrod",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "cd240861b0cb",
+  "date": "2026-12-24",
+  "q": "Whom does Genesis call a mighty hunter?"
+ },
+ "biblehard-29": {
+  "pick": "Nathanael",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5850c4d0dfce",
+  "date": "2026-12-24",
+  "q": "Which disciple had Jesus seen under a fig tree?"
+ },
+ "biblehard-30": {
+  "pick": "Almonds",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "567b2c6b3a2b",
+  "date": "2026-12-24",
+  "q": "What grew on Aaron's staff overnight?"
+ },
+ "biblehard-31": {
+  "pick": "Torches",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b30e2ebdf43d",
+  "date": "2026-12-24",
+  "q": "What did Gideon's men hide inside empty jars?"
+ },
+ "biblehard-32": {
+  "pick": "An ax head",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "675a4721b2f6",
+  "date": "2026-12-24",
+  "q": "What did Elisha make float in the Jordan?"
+ },
+ "biblehard-33": {
+  "pick": "Bears",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2188cc0c9353",
+  "date": "2026-12-24",
+  "q": "Which animals attacked a group that made fun of Elisha?"
+ },
+ "biblehard-34": {
+  "pick": "A shadow",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "9db30d08d1e5",
+  "date": "2026-12-24",
+  "q": "What moved backward as a sign for King Hezekiah?"
+ },
+ "biblehard-35": {
+  "pick": "Iron and clay",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b568c07f6faa",
+  "date": "2026-12-24",
+  "q": "What were the feet of Nebuchadnezzar's dream statue made of?"
+ },
+ "biblehard-36": {
+  "pick": "A worm",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5f6d264ce5b6",
+  "date": "2026-12-24",
+  "q": "What destroyed the plant that gave Jonah shade?"
+ },
+ "biblehard-37": {
+  "pick": "3",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b73e026018f0",
+  "date": "2026-12-24",
+  "q": "In how many languages was the sign on Jesus's cross?"
+ },
+ "biblehard-38": {
+  "pick": "3,000",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4a415b3ce407",
+  "date": "2026-12-24",
+  "q": "About how many people were baptized on the day of Pentecost?"
+ },
+ "biblehard-39": {
+  "pick": "Antioch",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "368b8fd4ee42",
+  "date": "2026-12-24",
+  "q": "In which city were the disciples first called Christians?"
+ },
+ "biblehard-40": {
+  "pick": "Isaiah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "6c9e35647e8c",
+  "date": "2026-12-24",
+  "q": "Which prophet was the Ethiopian official reading in his chariot?"
+ },
+ "biblehard-41": {
+  "pick": "Pearls",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "cd1d0f623d30",
+  "date": "2026-12-24",
+  "q": "What are the gates of the holy city made of in Revelation?"
+ },
+ "biblehard-42": {
+  "pick": "Her father's idols",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b0aa5d1d3578",
+  "date": "2026-12-24",
+  "q": "What did Rachel hide in her camel's saddle?"
+ },
+ "biblehard-43": {
+  "pick": "Iron",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "7ba67af5005d",
+  "date": "2026-12-24",
+  "q": "What was the bed of the giant King Og made of?"
+ },
+ "biblehard-44": {
+  "pick": "Uzzah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "a21c13f1d8ec",
+  "date": "2026-12-24",
+  "q": "Who died after reaching out to steady the ark of God?"
+ },
+ "biblehard-45": {
+  "pick": "6",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "415c96a10f0e",
+  "date": "2026-12-24",
+  "q": "How many stone jars of water did Jesus turn into wine?"
+ },
+ "biblehard-46": {
+  "pick": "153",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "70067319685d",
+  "date": "2026-12-24",
+  "q": "How many fish were in Peter's net at the end of John?"
+ },
+ "biblehard-47": {
+  "pick": "Jacob's",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "54308f55d459",
+  "date": "2026-12-24",
+  "q": "Whose well did Jesus rest beside in Samaria?"
+ },
+ "biblehard-48": {
+  "pick": "700",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "6cd1cfd0d83a",
+  "date": "2026-12-24",
+  "q": "How many wives did King Solomon have, according to First Kings?"
+ },
+ "biblehard-49": {
+  "pick": "Ur",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "602dfd436872",
+  "date": "2026-12-24",
+  "q": "Which city did Abraham's family leave to go to Canaan?"
+ },
+ "biblehard-50": {
+  "pick": "Sackcloth",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "a28afb4df9df",
+  "date": "2026-12-24",
+  "q": "What did the king of Nineveh order people and animals to wear?"
+ }
+}
