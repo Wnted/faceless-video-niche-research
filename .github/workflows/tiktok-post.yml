@@ -34,7 +34,7 @@ jobs:
           [ -n "$TAG" ] || TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
           mkdir -p out; gh release download "$TAG" -D out -p '*.mp4' -p 'tiktok_caption.txt'
           MP4=$(cd out && ls *.mp4 | head -1)
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          command -v ffmpeg >/dev/null || { bash scripts/apt_install.sh ffmpeg; }
           jq -n --arg f "$MP4" --rawfile c out/tiktok_caption.txt '{file: $f, tiktok_caption: $c}' > out/post.json
           echo "posting $TAG ($MP4)"
       - name: Send to TikTok

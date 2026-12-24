@@ -64,13 +64,23 @@ def token_lines(now=None):
 
 
 def thumb_lines(now=None):
-    """Long-forms of the last days whose custom thumbnail YouTube refused (upload_youtube.py stores the answer)."""
+    """Long-forms of the last days whose custom thumbnail YouTube refused (upload_youtube.py stores the answer) or may never have been set (a lost quiz)."""
     now = now or dt.datetime.now(dt.timezone.utc); L = []
     for ch in LIVE:
         for v in _json(f"state/videos_{ch}_long.json", []):
             if v.get("thumb_error") and not v.get("thumb_set") and (now - dt.datetime.fromisoformat(v["published"])).days < THUMB_DAYS:
                 L.append(f"- **No custom thumbnail on https://youtu.be/{v['id']}** ({ch}): {v['thumb_error'][:120]}")
+            elif v.get("thumb_check") and not v.get("thumb_set") and (now - dt.datetime.fromisoformat(v["published"])).days < THUMB_DAYS:
+                L.append(f"- **Look at the thumbnail of https://youtu.be/{v['id']}** ({ch}): the run that uploaded it died, perhaps before the custom thumbnail was set")
     return L
+
+
+def render_lines(now=None):
+    """Queued Shorts scripts that cannot be rendered (render_failures.py). Editing the file puts a script back in line."""
+    import render_failures as RF
+    return [f"- **Script {ch}/{k} could not be rendered** ({v['n']}x, last {v['at'][:16]}): {v['error'][:120]}. "
+            + ("Skipped until it is edited" if v["n"] >= 2 else f"Skipped for {RF.FAIL_REST_H} h (less when its posting window ends sooner), then one more try")
+            for ch in LIVE[1:] for k, v in RF.failed_renders(ROOT, ch).items()]
 
 
 CHAPTER = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2}) \S", re.M)
@@ -184,7 +194,7 @@ def failed_runs():
 
 def section():
     out = ["", "## Health", ""]
-    for fn in (missed_lines, token_lines, thumb_lines, live_lines, failed_runs, queue_lines):
+    for fn in (missed_lines, token_lines, thumb_lines, render_lines, live_lines, failed_runs, queue_lines):
         try:
             got = fn(); out += got + [""] if got else []
         except Exception as e: out += [f"_{fn.__name__} failed: {str(e)[:150]}_", ""]
