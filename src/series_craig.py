@@ -37,7 +37,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     speckle(G, 0).mesh(sh, h, root, "legs")
     # shirt
     cloth = mat(None, .66, feel="cloth", scale=3.2, amount=.8); S = Clay(SHIRT); S.add(rbox(Z(0, .004, .205), (.075, .064, .088), .058, (0, 0, 0), .12)); S.cut(half(Z(0, 0, .128), (0, 0, -1)), k=.002)
-    for q in (-1, 1): S.add(cap(Z(q * .050, .004, .262), Z(q * .104, -.012, .236), .030, .034), k=.018); S.cut(both(half(Z(q * .110, -.014, .232), (q * .9, -.1, -.35)), half(Z(q * .06, 0, .2), (q, 0, 0))), "#a9a9a2", k=.0015)
+    for q in (-1, 1): S.add(cap(Z(q * .050, .004, .262), Z(q * .104, -.012, .236), .030, .034), k=.018); S.cut(both(half(Z(q * .110, -.014, .232), (q * .9, -.1, -.35)), half(Z(q * .06, 0, .2), (q, 0, 0))), "#4e4d49", k=.0015)
     base = Clay(SHIRT); base.ops = list(S.ops); S.add(path([V(0, base.front(0, z), z) for z in np.linspace(.026, .165, 9)], .0035), k=.003)
     y = base.front(.040, .108); S.add(rbox((.040, y, .108), (.019, .0025, .020), .002, (0, 0, .42)), k=.0015).add(rbox((.040, y - .0008, .125), (.0195, .003, .003), .002, (0, 0, .42)), k=.0008)
     S.tint(ell((.034, y, .090), (.008, .02, .010)), "#27408F", .006, .85)   # the pen has leaked and nobody has told him
@@ -56,7 +56,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         yb = float(base.front(0, .070)) - .007; L.mesh(mat(None, .5, feel="cloth", scale=4), .0011, up, "lanyard"); bd = empty((0, yb - .004, .076), (-.08, .10, 0), up); box((.012, .004, .014), mat("#cfd4da", .2, metal=1), (0, 0, -.001), parent=bd, bev=.001)
         box((.080, .004, .100), mat("#ffffff" if badge == "name" else "#c9ccd0", .35, coat=.5), (0, 0, -.056), parent=bd, bev=.004)
         if badge == "name":
-            box((.080, .0045, .020), mat(PINK, .35, coat=.5), (0, -.0004, -.0162), parent=bd, bev=.002); ink = mat("#14131f", .6); text("CRAI", .0290, ink, (-.0105, -.0032, -.058), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0250, ink, (.0285, -.0032, -.0545), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
+            box((.080, .0045, .020), mat(PINK, .35, coat=.5), (0, -.0004, -.0162), parent=bd, bev=.002); ink = mat("#14131f", .6); text("CRAI", .0270, ink, (-.0120, -.0032, -.058), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0240, ink, (.0250, -.0032, -.0545), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
     # head: a real lobster's front end, with a beak between the eyes and a groove across the back of it
     HS = 1.22; he = empty(Z(0, -.004, .362), [math.radians(k) for k in head_e], up, HS); H = Clay(SHELL); H.add(ell((0, .004, .008), (.082, .074, .058))).add(ell((0, -.016, -.024), (.070, .058, .034)), k=.02).add(cap((0, .006, -.03), (0, .006, -.070), .042), CREAM, k=.01)
     H.add(path([(0, .060, .048), (0, .010, .062), (0, -.040, .060)], [.004, .010, .012], .01), k=.012).add(path([(0, -.034, .058), (0, -.080, .066), (0, -.112, .084)], [.0135, .0080, .0022], .004), k=.010)
@@ -95,7 +95,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         C.cut(free(lambda P, f=flat_, loc=loc, zz=zz, w=w, hh=hh: (lambda z: np.maximum(f(P) - .022 * w * np.clip((z - zz) / (hh * .4), 0, 1) - .0008, zz + .004 - z))(loc(P)[:, 2]), o - .25, o + .25), SPOT, k=.003)   # above it the two fingers part
         for i in range(3): z = hh * (.75 + .075 * i); C.add(ell(g(-q * w * (.085 - .02 * i + (.045 if i % 2 else 0)), -w * .10, z), w * (.032 if fat else .045)), CREAM, k=.002)
         for i in range(4 if fat else 0): C.add(cap(g(q * w * .40, 0, hh * (.40 + .12 * i)), g(q * w * (.50 - .03 * i), -.004, hh * (.43 + .12 * i)), .008, .003), k=.006)   # knobs along the outer edge
-        C.tint(free(lambda P, loc=loc, hh=hh: loc(P)[:, 2] - hh * .16, *anything), CREAM, hh * .25, .50); C.tint(free(lambda P, loc=loc, hh=hh: hh * (.86 if blush else 1) - loc(P)[:, 2], *anything), "#D9583B" if blush else "#1E3F54", hh * (.30 if blush else .5), blush or .7); C.add(ell(o, .0195 if fat else .0155), RUST, k=.004); speckle(C, 0)
+        C.tint(free(lambda P, loc=loc, hh=hh: loc(P)[:, 2] - hh * .16, *anything), CREAM, hh * .25, .50); C.tint(free(lambda P, loc=loc, hh=hh: hh * (.86 if blush else 1) - loc(P)[:, 2], *anything), "#D9583B" if blush else "#1E3F54", hh * (.30 if blush else .5), blush or .7); C.add(ell(o, .0195 if fat else .0190), RUST, k=.004); speckle(C, 0)
         C.mesh(sh, h * (1.1 if fat else 1), up, "claw"); bh = .0125 if fat else .009
         Clay(BAND).add(free(lambda P, wf=whole.field, loc=loc, zz=zz, bh=bh: np.sqrt(np.maximum(np.abs(wf(P) - .0030) - .0012, 0) ** 2 + np.maximum(np.abs(loc(P)[:, 2] - zz) - bh, 0) ** 2) - .0014, o + d * zz - .09, o + d * zz + .09)).mesh(mat(None, .42, sss=.15, radius=.004), .0012, up, "band")   # lies tight on the claw
     # the tiny arms that do all the fine work; each hand is its own shape, so the fingers never melt together
@@ -143,7 +143,7 @@ def ripples(loc, at, power, c="#aef5e6", angle=70):   # light that has been thro
 def yvonne(at, turn=0, pose=None, face=None, h=.005, ladle=None):
     """46, head chef: plum scarf tied at the back over dark hair, gold hoops, black jacket with the sleeves up, plum apron."""
     PLUM = "#6B2A5C"
-    sp = dict(w=.275, h=.315, d=.285, skin="#C48A66", jaw=.76, jaw_z=-.36, jaw_h=.54, chin=.30, cheek=.36, nose=(.0215, .036, -.15), nose_w=1.05, eye=(.43, .08, .0345), brow=("#2a1a12", .0052, 1.05), brow_z=1.50, lip="#9A3348", lip_t=.0115, mouth=(-.52, .072), liner=.0034, shadow="#7d4a4c", ear=.058, hc=1.70, sh=(.195, 1.43, .070), chest=(.195, .135), belly=(.185, .140), hip=(.20, .92), arm=(.30, .27), armr=(.058, .050, .037), leg=(.105, .075, .055), neck=(.056, .10), top="#23222a", sleeve=.46, bottom="#33363f", shoe="#1a1a1a", hand=.185, foot=.28, feet=.12, age=.55, iris="#4a3218", blush_a=.26, sleeve_r=(.074, .064), cuff="#2f2e38")
+    sp = dict(w=.275, h=.315, d=.285, skin="#C48A66", jaw=.76, jaw_z=-.36, jaw_h=.54, chin=.30, cheek=.36, nose=(.0215, .036, -.15), nose_w=1.05, eye=(.43, .08, .0345), brow=("#2a1a12", .0052, 1.05), brow_z=1.50, lip="#9A3348", lip_t=.0115, mouth=(-.52, .072), liner=.0034, shadow="#7d4a4c", ear=.058, hc=1.70, sh=(.195, 1.43, .070), chest=(.195, .135), belly=(.185, .140), hip=(.20, .92), arm=(.30, .27), armr=(.058, .050, .037), leg=(.105, .075, .055), neck=(.056, .10), top="#23222a", sleeve=.46, bottom="#33363f", shoe="#1a1a1a", hand=.185, foot=.28, feet=.12, age=.78, iris="#4a3218", blush_a=.26, sleeve_r=(.074, .064), cuff="#2f2e38")
     def body(T, s, Z):
         T.add(ell(Z((0, 0, 1.27)), (.180, .115, .21))).add(ell(Z((0, -.005, 1.06)), (.165, .130, .17)), k=.08).add(ell(Z((0, .0, .93)), (.205, .150, .12)), k=.06).add(cap(Z((-.185, 0, 1.415)), Z((.185, 0, 1.415)), .066), k=.06)
         for q in (-1, 1): T.add(ell(Z((q * .078, -.075, 1.235)), (.082, .080, .080)), k=.035)
@@ -153,10 +153,10 @@ def yvonne(at, turn=0, pose=None, face=None, h=.005, ladle=None):
         A.add(free(lambda P: np.max([np.abs(b.field(P) - .008) - .005, P[:, 1] + .02, np.abs(P[:, 0]) - np.interp(P[:, 2], (wst - .06, wst, top), (.30, .19, .115)), P[:, 2] - top], 0), (-.3, -.35, -.1), (.3, 0, .50))); A.mesh(cloth, .004, r["up"], "apron")
         K = Clay("#4A1C40"); K.add(free(lambda P: np.max([np.abs(b.field(P) - .013) - .006, np.abs(P[:, 2] - wst) - .022], 0), (-.3, -.3, wst - .04), (.3, .3, wst + .04))); K.mesh(cloth, .004, r["up"], "apron band")
         S = Clay(PLUM).add(rbox((0, -.085, .66), (.200, .100, .30), .06, (0, 0, 0), .05)); folds(S, .006, .11, 6).mesh(cloth, .005, r["root"], "skirt")
-        tubes([(bez([V(q * .086, b.front(q * .086, top - .03) - .007, top - .03), V(q * .086, b.front(q * .086, top + .04) - .008, top + .04), Z((q * .075, .03, 1.50))], 10), .009, "#4A1C40") for q in (-1, 1)], mat(None, .6), 8, r["up"])
-        s, hd, f = r["s"], r["head"], r["base"]; a, c = s["w"] / 2, s["h"] / 2; edge = lambda P: .070 - .36 * (P[:, 1] + .13) - P[:, 2]   # edge of the scarf: over the forehead, down to the neck behind
+        tubes([(bez([V(q * .086, b.front(q * .086, top - .03) - .007, top - .03), V(q * .086, b.front(q * .086, top + .04) - .008, top + .04), V(q * .086, b.front(q * .086, top + .085) - .008, top + .085), Z((q * .084, -.050, 1.476)), Z((q * .080, .0, 1.490)), Z((q * .072, .060, 1.465))], 18), .009, "#4A1C40") for q in (-1, 1)], mat(None, .6), 8, r["up"])
+        s, hd, f = r["s"], r["head"], r["base"]; a, c = s["w"] / 2, s["h"] / 2; edge = lambda P: .084 - .36 * (P[:, 1] + .13) - P[:, 2]   # edge of the scarf: over the forehead, down to the neck behind
         HR = Clay("#241712"); HR.add(free(lambda P: np.max([f.field(P) - .009, edge(P) - .115, -(P[:, 1] + .030 + .9 * np.clip(.02 - P[:, 2], 0, .1) * -.5), -P[:, 2] - .135], 0), (-.2, -.06, -.2), (.2, .2, .15))); HR.add(ell((0, .160, -.085), (.062, .050, .052)), k=.02)
-        HR.tint(free(lambda P: np.abs(((P[:, 0] * 14 + P[:, 2] * 5) % 1) - .5) - .07, *anything), "#8d857c", .05, .7).mesh(mat(None, .5, feel="hair"), .003, hd, "hair")
+        HR.tint(free(lambda P: np.abs(((P[:, 0] * 14 + P[:, 2] * 5) % 1) - .5) - .16, *anything), "#a39c93", .05, .85).mesh(mat(None, .5, feel="hair"), .003, hd, "hair")
         W = Clay(PLUM); W.add(free(lambda P: np.maximum(f.field(P) - .015, edge(P)), (-.2, -.2, -.12), (.2, .2, .22))); W.add(free(lambda P: np.maximum(np.abs(f.field(P) - .012) - .009, np.abs(edge(P) + .014) - .015), (-.2, -.2, -.12), (.2, .2, .2)), "#4A1C40", k=.004)
         W.add(ell((0, .172, -.022), (.026, .022, .020)), "#4A1C40", k=.008)
         for q in (-1, 1): W.add(path([(q * .010, .178, -.026), (q * .040, .196, -.070), (q * .050, .190, -.130)], [.012, .020, .010], .01), "#4A1C40", k=.006)
@@ -201,7 +201,7 @@ def frame_():
     ambient("#2c5560", .22)
     craig(stalks=((-.14, -.08, 1), (.20, -.08, 1)), gaze=((12, 4), (9, 4)), lids=(44, -60), blush=.7, turn=-3, lean=(3, 0, 0), claws=dict(L=((-.150, -.050, .165), (-.16, -.05, 1)), R=((.146, -.050, .085), (.16, -.05, 1))), hands=dict(L=((-.028, -.116, .212), (1, -.1, -.3), "flat", (.42, -.10, .9)), R=((.028, -.116, .212), (-1, -.1, -.3), "flat", (-.42, -.10, .9))),
           feel=(((.128, -.070, .004), (.150, -.064, .034), (.176, -.040, .100), (.186, -.020, .200), (.160, .0, .300)), ((.108, -.064, .076), (.118, -.050, .130), (.106, -.030, .190), (.124, -.010, .238), (.175, .010, .252))))
-    tank(); st = kitchen(.6); box((.34, .34, .13), mat("#1b1d22", .4, metal=.6), (.36, 1.26, .075)); pot((.36, 1.26, .17), st, .20, .37); steam((.36, 1.26, .54), 14, a=.32); area((.75, .95, .75), (.36, 1.26, .45), 16, .3, "#ffd9b0"); water(.738, 2.4, 1.0, .15)
+    tank(); st = kitchen(.6); box((.34, .34, .13), mat("#1b1d22", .4, metal=.6), (.36, 1.26, .075)); pot((.36, 1.26, .17), st, .20, .37); steam((.36, 1.26, .54), 14, a=.18); area((.75, .95, .75), (.36, 1.26, .45), 16, .3, "#ffd9b0"); water(.738, 2.4, 1.0, .15)
     yvonne((-.325, 1.90, -.90), 14, dict(head=(8, 0, 0)), dict(up=26, lo=-34, gaze=(12, -10), brow=(-.003, -7), smile=-.10))
     sign("NOBODY\nLEAVES HERE", .200, .076, "#d8bd88", "#1c1524", (.010, .16, .652), (.06, -.05, 0), font="PermanentMarker.ttf", size=.034, thick=.004, line=.80); tubes([(np.array([(x, .16, .69), (x * .9, .16, .80)]), .0013, "#e8e2d0") for x in (-.08, .08)], mat(None, .6))
     # the customer's finger on the glass
@@ -221,10 +221,10 @@ def back(): room(); craig(turn=180); camera((0, -2.2, .36), (0, 0, .325), 100); 
 
 
 FEELINGS = dict(
-    honoured=dict(stalks=((-.12, .10, 1), (.12, .10, 1)), lids=(46, -60), gaze=(0, 8), feel="up", blush=.9, lean=(-6, 0, 0), head_e=(-5, 0, 0), claws=dict(L=((-.150, -.030, .160), (-.20, -.05, -1)), R=((.182, -.050, .285), (-.42, -.30, 1))), hands=dict(L=((-.030, -.100, .225), (.2, 1, 0), "flat", (.95, .1, .35)), R=((.050, -.085, .165), (0, 1, 0), "relax", (-.5, 0, -1)))),
+    honoured=dict(stalks=((-.12, .10, 1), (.12, .10, 1)), lids=(46, -60), gaze=(0, 8), feel="up", blush=.9, lean=(-6, 0, 0), head_e=(-5, 0, 0), claws=dict(L=((-.158, -.030, .212), (-.32, -.05, -1)), R=((.182, -.050, .285), (-.42, -.30, 1))), hands=dict(L=((-.030, -.100, .225), (.2, 1, 0), "flat", (.95, .1, .35)), R=((.050, -.085, .165), (0, 1, 0), "relax", (-.5, 0, -1)))),
     networking=dict(stalks="lean", lids=(20, -50), gaze=((8, 2), (8, 2)), feel="fwd", turn=16, lean=(12, 0, 0), head_e=(0, 9, 0), mouth=(.010, 0), skew=.12, hands=dict(R=((.050, -.150, .180), (-1, 0, 0), "flat", (.15, -1, .15)))),
     thinking=dict(stalks=((-.10, .05, 1), (.72, -.45, .42)), lids=((40, -50), (6, -40)), gaze=((-12, 14), (-14, 10)), feel=("rest", "up"), head_e=(0, 10, 0), wide=.7, skew=-.10, hands=dict(L=((-.018, -.110, .262), (0, 1, 0), "point", (.1, -.1, 1)))),
-    fired=dict(stalks="droop", lids=(10, -50), roll=(-24, -24), gaze=(0, -14), feel="droop", head_e=(14, 0, 0), lean=(8, 0, 0), mouth=(.0, -.45), claws=dict(L=((-.150, -.060, .150), (-.35, -.35, -1)), R=((.150, -.060, .150), (.35, -.35, -1))), hands=dict(L=((-.030, -.115, .175), (.6, .6, 0), "hold", (.3, -.1, -.9)), R=((.030, -.115, .175), (-.6, .6, 0), "hold", (-.3, -.1, -.9)))),
+    fired=dict(stalks="droop", lids=(10, -50), roll=(-24, -24), gaze=(0, -14), feel="droop", head_e=(14, 0, 0), lean=(8, 0, 0), mouth=(.0, -.45), claws=dict(L=((-.150, -.060, .168), (-.60, -.45, -.62)), R=((.150, -.060, .160), (.60, -.40, -.72))), hands=dict(L=((-.030, -.115, .175), (.6, .6, 0), "hold", (.3, -.1, -.9)), R=((.030, -.115, .175), (-.6, .6, 0), "hold", (-.3, -.1, -.9)))),
     cooked=dict(stalks=((-.40, -.25, 1), (.40, -.25, 1)), lids=(88, -88), gaze=(0, 0), feel="stiff", mouth=(.026, 0), wide=.62, head_e=(-4, 0, 0), claws=dict(L=((-.170, -.030, .260), (-.55, -.05, 1)), R=((.165, -.030, .265), (.60, -.05, 1))), hands=dict(L=((-.070, -.110, .240), (.2, -1, 0), "open", (-.4, -.2, 1)), R=((.070, -.110, .240), (-.2, -1, 0), "open", (.4, -.2, 1)))))
 def feel(n): room(); craig(**FEELINGS[n]); camera((0, -1.9, .40), (0, 0, .378), 86); return 540, 540, {}
 def friend():
