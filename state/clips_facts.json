@@ -242,5 +242,483 @@
    }
   ],
   "first": "pb:48635"
+ },
+ {
+  "id": "longform_explained-20261224-200146",
+  "script": null,
+  "created": "2026-12-24T20:01:46+00:00",
+  "clips": [
+   {
+    "part": "p0",
+    "spec": "pb:729",
+    "how": "pinned",
+    "line": "It's late.",
+    "t": 0.0,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-729/",
+    "shows": "sleep, man, adult, bed, bedroom, pillow, rest, lying, night, dark, window, light, silhouet"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:68135",
+    "how": "pinned",
+    "line": "From the moment you woke up this morning, a chemical called adenosine has been piling up in your brain.",
+    "t": 16.35,
+    "creator": "ninosouza",
+    "url": "https://pixabay.com/videos/id-68135/",
+    "shows": "alarm clock, analog clock, time, hour hand, minute hand, second hand, morning, wake-up, be"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:143567",
+    "how": "pinned",
+    "line": "Every hour you stay awake, there is a little more of it.",
+    "t": 24.94,
+    "creator": "Ahsan-Ashraf",
+    "url": "https://pixabay.com/videos/id-143567/",
+    "shows": "brain, neuron, synapse, neural-network, nerve-cell, neuroscience, nervous-system, brain-ac"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:217508",
+    "how": "pinned",
+    "line": "Scientists first showed this in cats.",
+    "t": 34.73,
+    "creator": "xBriantcx",
+    "url": "https://pixabay.com/videos/id-217508/",
+    "shows": "cat, domestic-cat, feline, pet, mammal, animal, gray, white, green-eyes, whiskers, portrai"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:44647",
+    "how": "pinned",
+    "line": "Adenosine is thought to be a big part of what sleep scientists call sleep pressure.",
+    "t": 45.44,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-44647/",
+    "shows": "woman, yawn, yawning, sleepy, tired, fatigue, sleep, face, portrait, mouth, hand, covering"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:8897",
+    "how": "pinned",
+    "line": "Your body has a second force pushing you toward sleep at night, your clock, and we will get to it next.",
+    "t": 56.27,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-8897/",
+    "shows": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, f"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:31673",
+    "how": "pinned",
+    "line": "But think back to your afternoon.",
+    "t": 74.98,
+    "creator": "kelvinreislavras",
+    "url": "https://pixabay.com/videos/id-31673/",
+    "shows": "coffee, coffee cup, black coffee, pouring, glass carafe, carafe, saucer, beverage, caffein"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:3595",
+    "how": "pinned",
+    "line": "And caffeine leaves slowly.",
+    "t": 92.61,
+    "creator": "Life-Of-Vids",
+    "url": "https://pixabay.com/videos/id-3595/",
+    "shows": "coffee, mug, steam, hot-drink, beverage, cup, book, wooden-table, sunlight, morning, cozy,"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:257265",
+    "how": "pinned",
+    "line": "Alcohol plays a similar trick.",
+    "t": 116.84,
+    "creator": "choxyltd",
+    "url": "https://pixabay.com/videos/id-257265/",
+    "shows": "wine, rosé wine, pouring, pour, bottle, wine glass, beverage, alcohol, liquid, hand, close"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:159049",
+    "how": "pinned",
+    "line": "The clock behind your eyes.",
+    "t": 0.0,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-159049/",
+    "shows": "brain, neuron, neural network, synapse, neural activity, neuroscience, cognition, intellig"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:6050",
+    "how": "pinned",
+    "line": "It is your master clock.",
+    "t": 13.7,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-6050/",
+    "shows": "clock, gear, cogwheel, clock face, clock hand, mechanism, time, rotation, rust, rusty, ant"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:199039",
+    "how": "pinned",
+    "line": "It learns the time of day from special cells in your eyes that do very little to help you see.",
+    "t": 25.28,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-199039/",
+    "shows": "eye, iris, pupil, eyeball, human eye, close-up, macro, vision, sight, anatomy, ophthalmolo"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:210592",
+    "how": "pinned",
+    "line": "When the light fades in the evening, the clock tells a small gland in the middle of your brain to release melatonin.",
+    "t": 38.11,
+    "creator": "NTbk",
+    "url": "https://pixabay.com/videos/id-210592/",
+    "shows": "sunset, twilight, aerial-view, drone, city, cityscape, river, water, cloud, sky, horizon, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:131432",
+    "how": "pinned",
+    "line": "This is also why jet lag feels so strange.",
+    "t": 55.58,
+    "creator": "ucuzucuyorum",
+    "url": "https://pixabay.com/videos/id-131432/",
+    "shows": "airport, airplane, aircraft, runway, taxiway, airport-terminal, aviation, night, taxiing, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:61704",
+    "how": "pinned",
+    "line": "Now picture the last hour before you got into bed.",
+    "t": 68.04,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-61704/",
+    "shows": "woman, smartphone, mobile phone, blanket, sofa, home, night, indoors, relaxing, browsing, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:201968",
+    "how": "pinned",
+    "line": "Probably in front of a bright screen.",
+    "t": 74.42,
+    "creator": "Visual_Laurence",
+    "url": "https://pixabay.com/videos/id-201968/",
+    "shows": "living-room, interior, cozy, sofa, blanket, tea, teapot, cup, saucer, cookie, tray, book, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:169445",
+    "how": "pinned",
+    "line": "In another study, when people read on a glowing screen before bed, they released less melatonin and took longer to fall asleep than when they read a paper book.",
+    "t": 91.68,
+    "creator": "magicmore",
+    "url": "https://pixabay.com/videos/id-169445/",
+    "shows": "smartphone, mobile phone, cellphone, hand, finger, touchscreen, scrolling, tapping, photo "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:282995",
+    "how": "pinned",
+    "line": "And morning daylight pulls the other way.",
+    "t": 111.07,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-282995/",
+    "shows": "man, walking, hiking, forest, woodland, trail, path, winter, frost, mist, fog, sunlight, s"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:61290",
+    "how": "pinned",
+    "line": "Why your mind starts racing.",
+    "t": 0.0,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-61290/",
+    "shows": "man, bald, beard, mustache, portrait, face, headshot, thoughtful, serious, contemplative, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:11722",
+    "how": "pinned",
+    "line": "All day, noise and tasks kept your brain busy.",
+    "t": 14.29,
+    "creator": "Iconikmg",
+    "url": "https://pixabay.com/videos/id-11722/",
+    "shows": "rain, raindrop, window, glass, water, dripping, streak, night, streetlight, bokeh, blur, r"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:54825",
+    "how": "pinned",
+    "line": "When it senses a threat, it releases stress hormones like cortisol and adrenaline, your heart beats a little faster, and your muscles tighten.",
+    "t": 29.08,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-54825/",
+    "shows": "heartbeat, pulse, monitor, electrocardiogram, ECG, medical, health, signal, rhythm, heart,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:59686",
+    "how": "pinned",
+    "line": "That is the opposite of what sleep needs.",
+    "t": 40.75,
+    "creator": "FuriousPhoenixAU",
+    "url": "https://pixabay.com/videos/id-59686/",
+    "shows": "nervousness, anxiety, fidgeting, hand, businessman, suit, white shirt, black trousers, sea"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:215751",
+    "how": "pinned",
+    "line": "Scientists who study insomnia call this hyperarousal.",
+    "t": 49.42,
+    "creator": "G3Remote",
+    "url": "https://pixabay.com/videos/id-215751/",
+    "shows": "man, office, businessman, laptop, typing, computer, paperwork, document, desk, desk lamp, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:40797",
+    "how": "pinned",
+    "line": "Some people feel it as a heavy chest.",
+    "t": 61.34,
+    "creator": "yogobunny",
+    "url": "https://pixabay.com/videos/id-40797/",
+    "shows": "man, silhouette, window, city, night, cityscape, skyscraper, city-traffic, light, reflecti"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:362117",
+    "how": "pinned",
+    "line": "Then comes the cruel part.",
+    "t": 71.93,
+    "creator": "Grafiii",
+    "url": "https://pixabay.com/videos/id-362117/",
+    "shows": "analog clock, wall clock, time, clock face, clock hand, hour hand, minute hand, second han"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:6714",
+    "how": "pinned",
+    "line": "And the more nights this happens, the more your brain links your bed with being awake.",
+    "t": 88.49,
+    "creator": "tv84",
+    "url": "https://pixabay.com/videos/id-6714/",
+    "shows": "door, open-door, doorway, light, bright-light, darkness, wooden-door, interior, threshold,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:206173",
+    "how": "pinned",
+    "line": "And if you do lose the night, your brain's alarm center gets jumpier.",
+    "t": 99.92,
+    "creator": "TiagoLevi351",
+    "url": "https://pixabay.com/videos/id-206173/",
+    "shows": "brain, human brain, brain anatomy, neuroscience, cognition, thought, mind, memory, intelli"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:224421",
+    "how": "pinned",
+    "line": "Why you wake up at 3 am.",
+    "t": 0.0,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-224421/",
+    "shows": "alarm clock, analog, red, clock, time, clock hand, minute hand, wake-up, bedside, bed, pil"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:107663",
+    "how": "pinned",
+    "line": "Here is something most people never hear.",
+    "t": 14.73,
+    "creator": "RaniRamli",
+    "url": "https://pixabay.com/videos/id-107663/",
+    "shows": "moon, moonlight, reflection, ocean, sea, water, night, blue, sky, cloud, wave, horizon, se"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:63560",
+    "how": "pinned",
+    "line": "A night is usually four or five of those cycles, and between them, your brain rises close to the surface.",
+    "t": 25.11,
+    "creator": "Jackdrafahl",
+    "url": "https://pixabay.com/videos/id-63560/",
+    "shows": "underwater, ocean, sea, water, wave, sunlight, sunbeam, light-ray, surface, ripple, blue, "
+   },
+   {
+    "part": "p3",
+    "spec": "pb:151295",
+    "how": "pinned",
+    "line": "Short spells of being awake are normal.",
+    "t": 34.39,
+    "creator": "ghasoub",
+    "url": "https://pixabay.com/videos/id-151295/",
+    "shows": "woman, sleep, bed, bedroom, pillow, duvet, blanket, morning, lying down, turning over, fac"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:121914",
+    "how": "pinned",
+    "line": "Your deepest sleep comes mostly in the first half of the night.",
+    "t": 51.13,
+    "creator": "jodywhiteley",
+    "url": "https://pixabay.com/videos/id-121914/",
+    "shows": "woman, sleep, bed, mattress, meadow, night, full-moon, moonlight, star, cloud, bird, fanta"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:61298",
+    "how": "pinned",
+    "line": "The trouble starts when you check the time, do the math on how many hours are left, and start to worry.",
+    "t": 62.22,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-61298/",
+    "shows": "man, smartphone, mobile-phone, portrait, close-up, bald, beard, adult, male, expression, f"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:107189",
+    "how": "pinned",
+    "line": "Historian Roger Ekirch collected more than five hundred old references to sleeping in two parts, a first sleep and a second sleep, with about an hour of waking in between.",
+    "t": 70.19,
+    "creator": "Placidplace",
+    "url": "https://pixabay.com/videos/id-107189/",
+    "shows": "writing, quill, parchment, candle, inkwell, scroll, book, pocket watch, chain, hand, calli"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:141825",
+    "how": "pinned",
+    "line": "People prayed, talked, or simply lay there and rested.",
+    "t": 84.89,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-141825/",
+    "shows": "candle, flame, wick, red candle, burning, candlelight, fire, light, glow, flicker, dark ba"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:10339",
+    "how": "pinned",
+    "line": "And the hours before dawn are when your body temperature is at its lowest.",
+    "t": 97.84,
+    "creator": "5239640",
+    "url": "https://pixabay.com/videos/id-10339/",
+    "shows": "Milky Way, star, night sky, mountain, lake, reflection, time-lapse, galaxy, astronomy, nig"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:10862",
+    "how": "pinned",
+    "line": "So waking in the night is not proof that something is broken.",
+    "t": 109.89,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-10862/",
+    "shows": "underwater, ocean, water, surface, sunlight, sunbeam, light-ray, wave, kelp, seaweed, mari"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:363408",
+    "how": "pinned",
+    "line": "What actually helps.",
+    "t": 0.0,
+    "creator": "u_xw7yvkis2r",
+    "url": "https://pixabay.com/videos/id-363408/",
+    "shows": "bed, bedroom, unmade bed, white bedding, duvet, pillow, mattress, blanket, linen, sleep, r"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:120483",
+    "how": "pinned",
+    "line": "That fits the standard advice for a bedroom.",
+    "t": 15.38,
+    "creator": "jodywhiteley",
+    "url": "https://pixabay.com/videos/id-120483/",
+    "shows": "bedroom, bed, cityscape, night, window, city skyline, modern, interior, apartment, sleep, "
+   },
+   {
+    "part": "p4",
+    "spec": "pb:116119",
+    "how": "pinned",
+    "line": "Strangely, a warm bath or shower one to two hours before bed helps too.",
+    "t": 22.24,
+    "creator": "zephylwer0",
+    "url": "https://pixabay.com/videos/id-116119/",
+    "shows": "shower, showerhead, water, droplet, falling, slow-motion, close-up, bathroom, tile, blue, "
+   },
+   {
+    "part": "p4",
+    "spec": "pb:41146",
+    "how": "pinned",
+    "line": "If tomorrow keeps circling in your head, write a short to do list before bed.",
+    "t": 35.08,
+    "creator": "MonitorFantasma",
+    "url": "https://pixabay.com/videos/id-41146/",
+    "shows": "notebook, handwriting, writing, journal, manuscript, paper, page, cursive, pen, ink, calli"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:34499",
+    "how": "pinned",
+    "line": "Turn the clock away from you.",
+    "t": 49.05,
+    "creator": "kostkarubika005",
+    "url": "https://pixabay.com/videos/id-34499/",
+    "shows": "alarm clock, clock, time, hour, minute hand, second hand, morning, wake-up, bedside, table"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:44082",
+    "how": "pinned",
+    "line": "Keep your phone out of reach, or at least out of sight.",
+    "t": 61.42,
+    "creator": "aghyadnajjar",
+    "url": "https://pixabay.com/videos/id-44082/",
+    "shows": "smartphone, mobile phone, charging, battery, charging cable, power, plug, hand, connection"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:111281",
+    "how": "pinned",
+    "line": "If you have been lying awake for what feels like twenty minutes, sleep doctors say get up.",
+    "t": 73.07,
+    "creator": "AttilaPergel",
+    "url": "https://pixabay.com/videos/id-111281/",
+    "shows": "antique book, old book, reading, page-turning, hand, candle, candlelight, flame, compass, "
+   },
+   {
+    "part": "p4",
+    "spec": "pb:83880",
+    "how": "pinned",
+    "line": "Keep the same wake up time every morning, even after a bad night.",
+    "t": 93.28,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-83880/",
+    "shows": "sunrise, forest, tree, fog, mist, sunbeam, dawn, woodland, landscape, nature, sunlight, si"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:169951",
+    "how": "pinned",
+    "line": "And remember what is happening right now.",
+    "t": 105.1,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-169951/",
+    "shows": "star, night sky, Milky Way, mountain, mountain range, silhouette, cloud, dusk, nightscape,"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:42966",
+    "how": "pinned",
+    "line": "You do not have to do anything else tonight.",
+    "t": 114.61,
+    "creator": "MaxMedyk",
+    "url": "https://pixabay.com/videos/id-42966/",
+    "shows": "sleep, sleeping, man, bed, pillow, duvet, bedroom, rest, night, tired, peaceful, comfort, "
+   }
+  ],
+  "first": "pb:729"
  }
 ]
