@@ -6,7 +6,7 @@ Cheap to render: the page (paper, questions, highlight version) is drawn once; t
 n + 1 cached base pages; per frame only the current row's highlight, the writing, the ring, the score and the pen are
 pasted. Audio reuses render.master_audio (voice chain, sidechain-ducked bed, 2-pass loudnorm).
 """
-import json, math, random, re, subprocess, tempfile, time
+import contextlib, json, math, random, re, subprocess, tempfile, time
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
@@ -25,6 +25,7 @@ ROW_Y0, ROW_H = 352, 123
 PAPER_COL, INK, BLUE_INK, RED_INK = (253, 251, 245), (22, 27, 52), (28, 70, 190), (214, 36, 36)
 RULE, MARGIN, HILITE = (186, 208, 236), (240, 150, 150), (255, 233, 64)
 TITLE_CX, SCORE_X0 = 458, 725  # title centre; left edge of the printed "SCORE:" (right-aligned at 835)
+ANS_MAXW, LINE_X1, RING_D = 800, 820, 124  # widest hand-written answer, end of the dotted line, size of the countdown ring
 TITLE_W = 700  # widest title line: ends left of the red counter circle (x 826, 819 at its pop)
 NUM_X, Q_X, Q_MAXW, ANS_X, TICK_X = 92, 140, 740, 172, 972  # question text ends by x 880 (ring / tick column)
 # v1.1 (fake-viewer panel): think time by difficulty (easy rows go fast, the slow part is where it is hard)
@@ -79,6 +80,23 @@ GEO = {10: Rows(), 7: Rows(h=175, q_px=64, q_min=44, q_y=52, q2_px=46, q2_min=38
                            letter_px=80, letter_y=48, ans_y=134, ans_k=1.15, line_y=164, mid=88, pic_k=1.35,
                            stamp_dy=130, stamp_rot=4, stamp_text=100, img_stamp_dy=134,
                            think=(("easy", 2.8), ("medium", 4.0), ("hard", 4.6)))}
+
+
+# The sheet for TikTok (make_video --pace tiktok): 7 rows on a narrow paper that stands on the middle between the cut-off edge and the icons, the title
+# in big letters above it, no score circle, pictures above the answer line instead of beside it. phone_sheet() puts these numbers in place of the ones above for one render; the YouTube sheet never sees them.
+PHONE = None
+PHONE_SHEET = dict(
+    PHONE=dict(title_y=(236, 374), margin=84, note=(540, 312), pen_x=1130), PAPER=(192, 386, 888, 1574), ROW_Y0=393, NUM_X=234, Q_X=290, Q_MAXW=474, ANS_X=300, TICK_X=828,
+    ANS_MAXW=462, LINE_X1=764, RING_D=104, IMG_RIGHT=764, EMOJI_MAXW=250, FLAG_BOX=(170, 104),
+    GEO={**GEO, 7: Rows(h=168, q_px=52, q_min=44, q_y=46, q2_px=44, q2_min=34, q2_y=28, num_px=54, num_y=48, tag_px=24, tag_y=102, letter_px=60, letter_y=48,
+                 ans_y=128, ans_k=1.1, line_y=158, mid=84, pic_k=0.92, think=GEO[7].think)})
+
+
+@contextlib.contextmanager
+def phone_sheet():
+    g = globals(); old = {k: g[k] for k in PHONE_SHEET}; g.update(PHONE_SHEET)
+    try: yield
+    finally: g.update(old)
 
 
 def geo(n): return GEO.get(n, GEO[10])
@@ -197,7 +215,7 @@ def q_maxw(q, n=N_Q):
 def ans_maxw(q, n=N_Q):
     """Widest the hand-written answer may be: 800, or up to the picture (24 px gap)."""
     pic = row_img(q, n)
-    return 800 if pic is None else img_x(pic) - 24 - ANS_X
+    return ANS_MAXW if pic is None or PHONE else img_x(pic) - 24 - ANS_X
 
 
 def say_answer(q):
@@ -213,6 +231,13 @@ def say_answer(q):
 
 
 # ---------------- static art ----------------
+def phone_title(im, title):
+    """The title above the narrow paper, on the wood, as wide as the phone shows."""
+    y0, y1 = PHONE["title_y"]; t = R.text_img(title.upper(), "Black", 78, stroke=8, stroke_fill=(24, 14, 8), max_w=920, max_lines=2, min_size=44, balance=True)
+    if t.height > y1 - y0: t = t.resize((round(t.width * (y1 - y0) / t.height), y1 - y0), Image.LANCZOS)
+    im.paste(t, (W // 2 - t.width // 2, (y0 + y1 - t.height) // 2), t)
+
+
 def desk():
     """Warm wooden desk: smooth vertical gradient + soft blurred grain (no sharp edges in the UI zone)."""
     y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
@@ -250,20 +275,22 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
             d.rounded_rectangle((x0 + 22, y + 6, x1 - 22, y + g.h - 6), 14, fill=HILITE)
     for j in range(len(qs) + 1):  # ruled lines
         d.line((x0 + 20, row_y(j, n) - 1, x1 - 20, row_y(j, n) - 1), fill=RULE, width=3)
-    d.line((x0 + 92, y0 + 22, x0 + 92, y1 - 22), fill=MARGIN, width=3)
-    # title (2 lines max, left of the score circle)
-    f, lines = R.wrap(d, title.upper(), "Black", 62, TITLE_W, 2, min_size=44)
-    ty = 232 - (len(lines) - 1) * f.size * 0.58
-    for k, ln in enumerate(lines):
-        d.text((TITLE_CX, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
-    page.title_bottom = int(ty + (len(lines) - 1) * f.size * 1.12 + f.size * 0.5)
-    page.title_w = int(d.textlength(lines[-1], font=f))
-    if len(lines) == 1:
-        d.text((88, 318), "Name:", font=R.font("Bold", 30), fill=(110, 116, 140), anchor="lm")
-        d.line((180, 330, 560, 330), fill=(170, 176, 196), width=3)
-    d.text((835, 318), "SCORE:", font=R.font("Black", 26), fill=(110, 116, 140), anchor="rm")
-    d.line((845, 330, 930, 330), fill=(170, 176, 196), width=3)
-    d.text((938, 318), f"/{n if n in GEO else N_Q}", font=R.font("Black", 26), fill=(110, 116, 140), anchor="lm")
+    mx = x0 + (PHONE["margin"] if PHONE else 92); d.line((mx, y0 + 22, mx, y1 - 22), fill=MARGIN, width=3)
+    if PHONE: phone_title(im, title); page.title_bottom, page.title_w = ROW_Y0, 0
+    else:
+        # title (2 lines max, left of the score circle)
+        f, lines = R.wrap(d, title.upper(), "Black", 62, TITLE_W, 2, min_size=44)
+        ty = 232 - (len(lines) - 1) * f.size * 0.58
+        for k, ln in enumerate(lines):
+            d.text((TITLE_CX, ty + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
+        page.title_bottom = int(ty + (len(lines) - 1) * f.size * 1.12 + f.size * 0.5)
+        page.title_w = int(d.textlength(lines[-1], font=f))
+        if len(lines) == 1:
+            d.text((88, 318), "Name:", font=R.font("Bold", 30), fill=(110, 116, 140), anchor="lm")
+            d.line((180, 330, 560, 330), fill=(170, 176, 196), width=3)
+        d.text((835, 318), "SCORE:", font=R.font("Black", 26), fill=(110, 116, 140), anchor="rm")
+        d.line((845, 330, 930, 330), fill=(170, 176, 196), width=3)
+        d.text((938, 318), f"/{n if n in GEO else N_Q}", font=R.font("Black", 26), fill=(110, 116, 140), anchor="lm")
     for j, q in enumerate(qs):
         y = row_y(j, n)
         d.text((NUM_X, y + g.num_y), f"{j + 1}.", font=R.font("Black", g.num_px), fill=RED_INK if j == len(qs) - 1 else INK, anchor="mm")
@@ -273,18 +300,18 @@ def page(title, qs, highlight=False, loop="off"):  # sets page.title_bottom (y) 
             d.text((NUM_X - 4, y + g.tag_y), tag, font=R.font("Black", g.tag_px), fill=col, anchor="mm")
         pic = row_img(q, n)
         if pic is not None:
-            im.paste(pic, (img_x(pic), y + (g.h - pic.height) // 2), pic)
+            im.paste(pic, (img_x(pic), y + (8 + (96 - pic.height) // 2 if PHONE else (g.h - pic.height) // 2)), pic)
         maxw = stamp_qmax(n) if stamped and pic is None else q_maxw(q, n)
         if q.get("letters"): draw_letters(d, q["q"], y, maxw, g)
         else: draw_question(d, q["q"], y, maxw, g)
-        for x in range(ANS_X - 8, 820 if pic is None else img_x(pic) - 30, 22):  # dotted answer line
+        for x in range(ANS_X - 8, LINE_X1 if pic is None or PHONE else img_x(pic) - 30, 22):  # dotted answer line
             d.line((x, y + g.line_y, x + 11, y + g.line_y), fill=(150, 156, 178), width=3)
     return im
 
 
 def draw_question(d, text, y, max_w, g):
     """The printed question on one line, or on two where that keeps it big (Rows.q2_px)."""
-    small = g.q2_min if g.q2_px and max_w < 500 else g.q_min  # beside a picture: "Name the movie." stays on one line
+    small = g.q2_min if g.q2_px and max_w < 500 and not PHONE else g.q_min  # beside a picture: "Name the movie." stays on one line
     f = fit_font(d, text, "Bold", g.q_px, max_w, small)
     if g.q2_px and d.textlength(text, font=f) > max_w:
         f, lines = R.wrap(d, text, "Bold", g.q2_px, max_w, 2, min_size=g.q2_min)
@@ -453,20 +480,20 @@ def pen():
     return im, shadow, tx, ty
 
 
-def sticky(text, sub=TIERS[N_Q], w=800, h=236):
+def sticky(text, sub=TIERS[N_Q], w=800, h=236, lines_max=2):
     """Yellow sticky note (end card) that lands over the title block, so all 10 answers stay visible."""
     def make():
         im = Image.new("RGBA", (w + 50, h + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         sh = Image.new("L", im.size, 0); ImageDraw.Draw(sh).rectangle((26, 30, w + 26, h + 26), fill=110)
         im.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(10)))
         d.rectangle((14, 14, w + 14, h + 14), fill=(255, 224, 70, 255))
-        f, lines = R.wrap(d, text, "Black", 56, w - 60, 2, min_size=40)
+        f, lines = R.wrap(d, text, "Black", 56, w - 60, lines_max, min_size=40 if lines_max > 1 else 36)
         y = 14 + 70 - (len(lines) - 1) * f.size * 0.58
         for k, ln in enumerate(lines): d.text((w / 2 + 14, y + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
         fs = fit_font(d, sub, "Bold", 30, w - 50, 22)
         d.text((w / 2 + 14, h - 18), sub, font=fs, fill=RED_INK, anchor="mm")
         return im.rotate(-3, resample=Image.BICUBIC, expand=True)
-    return R.cached(("ws_sticky", text, sub), make)
+    return R.cached(("ws_sticky", text, sub, w, h, lines_max), make)
 
 
 def scribble(dur, seed):
@@ -636,7 +663,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
 
     # v1.1 (panel): while the viewer thinks, the pen waits at the right paper edge (barrel off-screen), so it never
     # covers the question, ring, ticks or score; it only comes in to write.
-    def pen_rest(j): return (1052, row_y(j, n) + g.h - 7)
+    def pen_rest(j): return (PHONE["pen_x"] if PHONE else 1052, row_y(j, n) + g.h - 7)
     def write_tip(j, what, k):
         im, x = pieces[j][what]
         return (x + 10 + k * im.width * 0.92, row_y(j, n) + g.ans_y + (0 if what == "strike" else 8))
@@ -679,7 +706,8 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
             if cw > 2: img.paste(hi.crop((x0, y0 + 2, x0 + cw, y0 + g.h - 2)), (x0, y0 + 2))  # highlighter sweep
         else:
             img = bases[n].copy()
-        if T < 0.9:  # title underline draws itself on the first question
+        if PHONE: pass  # the title stands on the wood, not on the paper: no underline
+        elif T < 0.9:  # title underline draws itself on the first question
             cw = int(ul.width * A.ease_out_cubic(A.prog(T, 0.15, 0.6)))
             if cw > 2: c = ul.crop((0, 0, cw, ul.height)); img.paste(c, (ux, uy), c)
         else:
@@ -694,21 +722,21 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                 c = tick.crop((0, 0, max(2, int(tick.width * tk)), tick.height))
                 img.paste(c, (TICK_X - tick.width // 2, row_y(j, n) + g.mid - tick.height // 2), c)
             if lt < 0.25:  # the ring shrinks away as the pen comes in
-                top.append(A.Sprite(ring(0.0, None), TICK_X, row_y(j, n) + g.mid, scale=max(0.05, 1 - lt / 0.25)))
+                top.append(A.Sprite(ring(0.0, None, RING_D), TICK_X, row_y(j, n) + g.mid, scale=max(0.05, 1 - lt / 0.25)))
         if kind == "q":
             j = sg["i"]; frac = 1 - A.prog(lt, 0, sg["dur"]); left = sg["dur"] - lt
             secs = max(1, math.ceil(left - 1e-6))
             pop = A.ease_out_back(A.prog(lt, 0.05, 0.25))
             beat = left % 1.0  # pulse on every tick (ticks land on whole seconds before the reveal)
             pulse = 1 + 0.12 * max(0.0, 1 - (1 - beat) / 0.15) if lt >= sg["cd_from"] and left < 3.2 else 1.0
-            top.append(A.Sprite(ring(frac, secs), TICK_X + (A.shake(lt, 3, 14) if left < 1.0 else 0), row_y(j, n) + g.mid,
+            top.append(A.Sprite(ring(frac, secs, RING_D), TICK_X + (A.shake(lt, 3, 14) if left < 1.0 else 0), row_y(j, n) + g.mid,
                                 scale=max(0.05, pop * pulse)))
         # red circle: question counter, "?/10" at the end (the viewer's own score)
         cur = f"Q{sg['i'] + 1}" if kind in ("q", "reveal") else "?"
         sc_pop = 1.0
         if kind == "q": sc_pop = 1 + 0.06 * (1 - A.ease_out_cubic(A.prog(lt, 0, 0.3)))
         if kind == "end": sc_pop = 1 + 0.25 * math.sin(math.pi * A.prog(lt, 0.0, 0.5))
-        sprites = [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
+        sprites = [] if PHONE else [A.Sprite(score_img(cur, n), 930, 212, scale=sc_pop)]
         if srow is not None:  # real_test stamp, pulses as the pen arrives on row 10
             sp = 1.0
             if kind == "q" and sg["i"] == srow: sp = 1 + 0.15 * math.sin(math.pi * A.prog(lt, *STAMP_PULSE))
@@ -726,7 +754,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                 if s_ > 0.02: sprites.append(A.Sprite(sticky(R.CTA_TEXT, sub=CTA_SUB), 455, 228, scale=s_))
             else:
                 s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
-                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q])), 455, 228, scale=s_))
+                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q]), 760, 150, 1), *PHONE["note"], scale=s_) if PHONE else A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q])), 455, 228, scale=s_))
         return A.compose(img, sprites + top)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",

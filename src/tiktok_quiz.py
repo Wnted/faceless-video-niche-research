@@ -3,16 +3,18 @@
 Why: the first quiz posted on TikTok kept people for 3.8 of 22.9 s, they left before the first answer (24 Dec 2026, one post, 60 views).
 Here the first answer comes at 2.0 s, seven levels run on one 150 bpm beat (14 bars, 22.4 s) and the last answer falls in the final second.
 Every round is 8 beats: think, then the answer. A round ends in a circle that opens on the next one; the last circle opens on level 1, so the
-loop has no seam. Nothing important stands behind TikTok's own buttons: x > 930 below y 880, and everything below y 1440 (SAFE).
+loop has no seam. Everything stands on the middle of the phone and in the part TikTok leaves free (phone_zones.py): the pictures fill the wide part
+above the icon column, the words, the clock and the level row stand under them. phone_check.py refuses a video that breaks this.
 YouTube Shorts do not use this file; state/ of the A/B tests is not touched (only state/recent_tiktok_quiz.json, the rounds shown lately).
 """
 import datetime as dt, functools, json, math, random, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import anim as A
 import flags as F
+import phone_zones as Z
 import quiz_bank as B
 import quiz_formats as QF
 import render as R
@@ -26,9 +28,11 @@ BEAT, BEATS, N = 0.4, 8, 7                 # 150 bpm, 8 beats a round, 7 rounds
 ROUND = BEAT * BEATS
 TOTAL = ROUND * N                          # 22.4 s
 THINK = [5 * BEAT] + [6 * BEAT] * (N - 1)  # seconds to the answer: 2.0, then 2.4
-SAFE = dict(right=930, right_from=880, bottom=1440)
-CX = 495                                   # middle of the part left of TikTok's buttons
-PIC = (290, 880)                           # the pictures fill this band, the full width
+CX = Z.CX
+PIC = (Z.Y0 + 6, Z.WIDE[3] - 10)           # the pictures fill the part above the icons; room for the beat (they grow a little) and the shadow
+COL_W = 684                                # words, clock and level row: the widest that stands on the middle beside the icon column
+BAR_Y = 1476                               # middle of the level row, just above the name and the caption
+WORDS_Y1 = 1384                            # the words end here, the level row starts
 LEVELS = ["EASY", "WARM", "TRICKY", "HARD", "BRUTAL", "INSANE", "IMPOSSIBLE"]
 COLS = [(16, 158, 84), (0, 143, 173), (37, 99, 235), (217, 119, 6), (225, 76, 20), (200, 24, 60), (92, 22, 150)]
 HOOK, HOOK_SAY = "CAN YOU REACH LEVEL 7?", "Can you reach level seven?"
@@ -232,7 +236,9 @@ def background(level, T): a, b = _solid(level); return Image.composite(b, a, _ra
 def word_img(ans, shown, done, hot=()):
     """The answer as letter tiles; `shown` letters are open, `hot` ones just opened."""
     def make():
-        ls = lines_of(ans); n = max(map(len, ls)); tw = min(118 if len(ls) == 1 else 92, (SAFE["right"] - 60) // n); th = int(tw * 1.22); gap = 8
+        ls = lines_of(ans); ws = ans.upper().split()
+        if len(ls) == 1 and len(ans) > 9 and len(ws) > 1: ls = min(([" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))), key=lambda o: max(map(len, o)))  # bigger letters
+        n = max(map(len, ls)); tw = min(118 if len(ls) == 1 else 92, COL_W // n); th = min(int(tw * 1.5), 128 if len(ls) == 1 else 100); gap = 8
         im = Image.new("RGBA", (tw * n + 8, (th + 12) * len(ls) + 10), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = R.font("Black", int(tw * 0.86)); k = 0
         for j, l in enumerate(ls):
             x0 = (im.width - tw * len(l)) / 2
@@ -248,23 +254,50 @@ def word_img(ans, shown, done, hot=()):
     return R.cached(("ttword", ans, tuple(sorted(shown)), done, tuple(sorted(hot))), make)
 
 
-def txt(s, size, fill=(255, 255, 255), max_w=850, lines=1): return R.text_img(s, "Black", size, fill=fill, stroke=8, stroke_fill=(10, 8, 24), max_w=max_w, max_lines=lines, min_size=40)
+def txt(s, size, fill=(255, 255, 255), lines=1):
+    """Outlined text on one line, or broken into two where that makes it bigger; never wider than COL_W, never a word cut in two."""
+    def make():
+        ws = s.split(); d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        def fits(ls): return max([z for z in range(40, size + 1, 2) if max(d.textlength(l, font=R.font("Black", z)) for l in ls) <= COL_W - 20] or [36])
+        z, ls = max(((fits(o), o) for o in [[s]] + ([[" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))] if lines > 1 else [])), key=lambda x: (x[0], -max(map(len, x[1]))))
+        f = R.font("Black", z); lh = int(z * 1.04); im = Image.new("RGBA", (COL_W + 40, lh * len(ls) + z), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for k, l in enumerate(ls): d.text((im.width / 2, 12 + k * lh), l, font=f, fill=fill, anchor="ma", stroke_width=8, stroke_fill=(10, 8, 24))
+        return im.crop(im.getbbox())
+    return R.cached(("tttxt", s, size, fill, lines), make)
 
 
 def level_bar(lv, done):
     """EASY ... IMPOSSIBLE: seven steps, the open ones coloured, the current one white until it is answered."""
     def make():
-        im = Image.new("RGBA", (980, 130), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = 980 / N
-        d.rounded_rectangle((0, 58, 979, 122), 32, fill=(0, 0, 0, 150))
+        im = Image.new("RGBA", (COL_W, 156), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = COL_W / N
+        d.rounded_rectangle((0, 62, COL_W - 1, 155), 46, fill=(0, 0, 0, 150))
         for k in range(N):
             fill = R.lighten(COLS[k], 0.25) if k < lv or (k == lv and done) else (255, 255, 255) if k == lv else (255, 255, 255, 45)
-            d.rounded_rectangle((k * w + 7, 65, (k + 1) * w - 7, 115), 24, fill=fill)
-            d.text((k * w + w / 2, 90), str(k + 1), font=R.font("Black", 38), fill=R.INK if k == lv and not done else (255, 255, 255), anchor="mm")
-        f = R.font("Black", 40); kw = dict(font=f, stroke_width=5, stroke_fill=(10, 8, 24))
-        d.text((8, 24), "EASY", fill=(190, 255, 200), anchor="lm", **kw)
-        d.text((972, 24), "IMPOSSIBLE", fill=(255, 150, 160), anchor="rm", **kw)
+            d.rounded_rectangle((k * w + 7, 69, (k + 1) * w - 7, 148), 32, fill=fill)
+            d.text((k * w + w / 2, 109), str(k + 1), font=R.font("Black", 52), fill=R.INK if k == lv and not done else (255, 255, 255), anchor="mm")
+        f = R.font("Black", 44); kw = dict(font=f, stroke_width=5, stroke_fill=(10, 8, 24))
+        d.text((8, 28), "EASY", fill=(190, 255, 200), anchor="lm", **kw)
+        d.text((COL_W - 8, 28), "IMPOSSIBLE", fill=(255, 150, 160), anchor="rm", **kw)
         return im
     return R.cached(("ttbar", lv, done), make)
+
+
+def clock(w, col):
+    def make():
+        im = Image.new("RGBA", (COL_W, 38), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((0, 0, COL_W - 1, 37), 19, fill=(0, 0, 0, 140)); d.rounded_rectangle((5, 5, max(33, w - 6), 32), 14, fill=col); return im
+    return R.cached(("ttclock", w, col), make)
+
+
+def stack(make, y0, y1, gap=18):
+    """Things under each other from y0 to y1, on the middle: [(image, y)]. make(k) gives [(image, how high it looks)] with the text at k times its full
+    size; the largest k that fits is taken (0 = only what has to be there) and what is left over goes evenly between the things."""
+    for k in (1, 0.94, 0.88, 0.82, 0.76, 0.7, 0.64, 0.58, 0.52, 0):
+        its = make(k); free = y1 - y0 - sum(h for _, h in its)
+        if free >= gap * len(its): break
+    g = max(0, free) / len(its); y = y0 + g / 2; out = []
+    for im, h in its: out.append((im, y + h / 2)); y += h + g
+    return out
 
 
 def tile(img, w, h, border=6):
@@ -274,70 +307,79 @@ def tile(img, w, h, border=6):
     im.paste(img.convert("RGB").resize((w, h), Image.LANCZOS), (border, border), R.rr_mask(w, h, r)); return im
 
 
+def sticker(e, b=8):
+    """An emoji with a white edge like the flags have: a pale one (steam, ice, a ghost) stands out from the light rays as well."""
+    m = Image.new("L", (e.width + 4 * b, e.height + 4 * b + 12), 0); m.paste(e.getchannel("A").point(lambda v: 255 * (v > 60)), (2 * b, 2 * b))
+    m = m.filter(ImageFilter.MaxFilter(2 * b + 1)).filter(ImageFilter.GaussianBlur(1.2)); o = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    sh = Image.new("L", m.size, 0); sh.paste(m, (0, 12)); o.paste((0, 0, 0, 120), (0, 0), sh); o.paste((255, 255, 255, 255), (0, 0), m); o.alpha_composite(e, (2 * b, 2 * b)); return o
+
+
 def layers(q):
     """The pictures of one round: [(image, x, y)] and, for flags, the zoomed answer."""
     mid = (PIC[0] + PIC[1]) / 2
     if q["kind"] == "emoji":
-        n = len(q["emoji"]); size = {2: 490, 3: 400, 4: 300}[n]
-        at = {2: [(280, mid - 30), (800, mid + 30)], 3: [(215, 480), (540, 690), (865, 480)], 4: [(300, 435), (780, 435), (300, 745), (780, 745)]}[n]
-        ims = []
-        for c in q["emoji"]:
-            e = QF.emoji_img(c, size); o = Image.new("RGBA", (e.width + 24, e.height + 30), (0, 0, 0, 0))
-            o.paste((0, 0, 0, 110), (12, 24), e.getchannel("A")); o.alpha_composite(e, (12, 6)); ims.append(o)
-        return {"pics": [(i, x, y) for i, (x, y) in zip(ims, at)]}
-    g = q["grid"]; gap = 14; b = 5 if g < 4 else 3
-    th = min((PIC[1] - PIC[0] - gap * (g - 1)) // g - 2 * b, int(((1010 - gap * (g - 1)) / g - 2 * b) / 1.5)); tw = int(th * 1.5)
+        n = len(q["emoji"]); size = {2: 456, 3: 350, 4: 318}[n]; gap = 26
+        ims = [QF.emoji_img(c, size) for c in q["emoji"]]; pics = []; y = mid if n == 2 else PIC[0] + size / 2 + 12
+        for r in (ims[:2], ims[2:]):  # two in a row, each row on the middle; the third one or the second pair stands lower
+            x = CX - (sum(i.width for i in r) + gap * (len(r) - 1)) / 2
+            for k, e in enumerate(r):
+                pics.append((sticker(e), x + e.width / 2, y + ((-26, 26)[k] if n == 2 else 0))); x += e.width + gap
+            y += size + 26
+        return {"pics": pics, "low": {2: PIC[1], 3: PIC[0] + 2 * size + 46, 4: PIC[0] + 2 * size + 46}[n]}
+    g = q["grid"]; gap = 12; b = 5 if g < 4 else 3
+    th = min((PIC[1] - PIC[0] - gap * (g - 1)) // g - 2 * b, int(((Z.WIDE[2] - Z.WIDE[0] - gap * (g - 1)) / g - 2 * b) / 1.5)); tw = int(th * 1.5)
     px, py = tw + 2 * b + gap, th + 2 * b + gap; pics = []; made = {}
     for k, c in enumerate(q["tiles"]):
         key = "odd" if k == q["pos"] else c
         if key not in made: made[key] = tile(q["img"] if key == "odd" else F.load(c, (tw, th)), tw, th, b)
         pics.append((made[key], W / 2 + (k % g - (g - 1) / 2) * px, mid + (k // g - (g - 1) / 2) * py))
     real = F.load(q["tiles"][q["pos"]] if q["kind"] == "fakeflag" else q["tiles"][0 if q["pos"] else 1], (450, 300))
-    pair = Image.new("RGBA", (1000, 440), (0, 0, 0, 0))
-    for x, im, name, col in ((0, q["img"], "FAKE" if q["kind"] == "fakeflag" else "ODD", RED), (510, real, "REAL" if q["kind"] == "fakeflag" else "THE REST", GREEN)):
-        pair.alpha_composite(tile(im, 462, 308, 12), (x, 60)); p = R.pill(name, 50, col, (255, 255, 255)); pair.alpha_composite(p, (int(x + 243 - p.width / 2), 5))
-    return {"pics": pics, "pair": pair}
+    pair = Image.new("RGBA", (926, 440), (0, 0, 0, 0))
+    for x, im, name, col in ((0, q["img"], "FAKE" if q["kind"] == "fakeflag" else "ODD", RED), (472, real, "REAL" if q["kind"] == "fakeflag" else "THE REST", GREEN)):
+        pair.alpha_composite(tile(im, 430, 287, 12), (x, 60)); p = R.pill(name, 50, col, (255, 255, 255)); pair.alpha_composite(p, (int(x + 227 - p.width / 2), 5))
+    return {"pics": pics, "pair": pair, "low": PIC[1]}
 
 
 def sprites(q, L, lv, lt, think):
     """Everything on top of the background at `lt` seconds into round `lv`."""
-    rev = lt - think; done = rev >= 0; beat = lt / BEAT % 1; pulse = 1 + 0.045 * math.exp(-beat * 5); out = []
+    rev = lt - think; done = rev >= 0; beat = lt / BEAT % 1; pulse = 1 + 0.035 * math.exp(-beat * 5); out = []
     for k, (im, x, y) in enumerate(L["pics"]):
         s = A.lerp(0.8, 1, A.ease_out_back(A.prog(lt, 0.02 * (k % 7) if lv else 0, 0.22), 2.2))
         amp = 9 if q["kind"] == "emoji" else 3
-        dy = amp * math.sin(2 * math.pi * lt / (2 * BEAT) + k * 1.7); hit = 1 + 0.14 * math.exp(-rev * 7) if done and q["kind"] == "emoji" else 1
-        if done and "pair" in L:
-            if k == q["pos"]: continue
+        dy = amp * math.sin(2 * math.pi * lt / (2 * BEAT) + k * 1.7); hit = 1 + 0.05 * math.exp(-rev * 7) if done and q["kind"] == "emoji" else 1
+        if done and "pair" in L:  # the whole grid fades, also the place of the odd one: a hole there pulled the picture to one side
             out.append(A.Sprite(im, x, y, 1.0, 0.3 if rev > 0.08 else 0.6)); continue
         out.append(A.Sprite(im, x, y + dy, s * (pulse if len(L["pics"]) < 17 else 1) * hit))
     if done and "pair" in L:  # the odd tile jumps out of the grid, next to the right flag
         im, x, y = L["pics"][q["pos"]]; k = A.prog(rev, 0, 0.12); mid = (PIC[0] + PIC[1]) / 2
-        if k < 1: out.append(A.Sprite(im, A.lerp(x, 290, k), A.lerp(y, mid, k), 1 + k * max(0, 480 / im.width - 1)))
-        else: out.append(A.Sprite(L["pair"], W / 2, mid, A.lerp(1.12, 1, A.ease_out_cubic(A.prog(rev, 0.12, 0.15))) * pulse))
-    out.append(A.Sprite(level_bar(lv, done), W / 2, 215, 1 + (0.05 * math.exp(-rev * 6) if done else 0)))
-    if not done:  # the clock
-        w = int(870 * (1 - lt / think) / 6) * 6; col = YEL if lt < think - 2 * BEAT else RED
-        def bar():
-            im = Image.new("RGBA", (870, 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-            d.rounded_rectangle((0, 0, 869, 33), 17, fill=(0, 0, 0, 140)); d.rounded_rectangle((5, 5, max(29, w - 6), 28), 12, fill=col); return im
-        if w > 28: out.append(A.Sprite(R.cached(("ttclock", w, col), bar), CX, 925))
-    pop = A.lerp(0.75, 1, A.ease_out_back(A.prog(lt, 0, 0.2), 2)); y0 = 1050
+        if k < 1: out.append(A.Sprite(im, A.lerp(x, 304, k), A.lerp(y, mid, k), 1 + k * max(0, 440 / im.width - 1)))
+        else: out.append(A.Sprite(L["pair"], W / 2, mid, A.lerp(1.04, 1, A.ease_out_cubic(A.prog(rev, 0.12, 0.15))) * pulse))
+    out.append(A.Sprite(level_bar(lv, done), CX, BAR_Y, 1 + (0.015 * math.exp(-rev * 6) if done else 0)))
     if done: out += R.confetti(rev, CX, 1000, seed=lv * 13, n=26 if lv < N - 1 else 60)  # behind the words
+    if not done:
+        w = int(COL_W * (1 - lt / think) / 6) * 6
+        if w > 28: out.append(A.Sprite(clock(w, YEL if lt < think - 2 * BEAT else RED), CX, L["low"] + 38))
+    pop = A.lerp(0.75, 1, A.ease_out_back(A.prog(lt, 0, 0.2), 2)); punch = 1 + 0.2 * math.exp(-rev * 8) if done else pop
+    fit = lambda im, k: A.Sprite(im, 0, 0, min(k, max(1.0, (COL_W + 12) / im.width)))  # never into the icon column, not even for one beat
+    end = lv == N - 1 and done
+    def under(k):  # what stands below the word or the question
+        if lv == 0 or end: return [txt(HOOK if lv == 0 else ASK.upper(), max(48, int(100 * k)), YEL, lines=2 if k > 0.75 else 1)]
+        if not k: return []  # the level row says it as well
+        return [txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", int(92 * k))]
     if q["kind"] == "emoji":
         b = lt / BEAT; shown = {k for at, k in q["hints"] if b >= at}; hot = {k for at, k in q["hints"] if at <= b < at + 0.8 and at}
-        im = word_img(q["answer"], () if done else shown, done, () if done else hot)
-        top = 968; out.append(A.Sprite(im, CX, top + 74 + im.height / 2, 1 + 0.16 * math.exp(-rev * 8) if done else pop))
-        out.append(A.Sprite(R.pill(q["cat"].upper(), 50, (255, 255, 255)), CX, top + 32, pop)); low = top + 74 + im.height + 60
+        word = word_img(q["answer"], () if done else shown, done, () if done else hot); cat = R.pill(q["cat"].upper(), 60 if len(q["emoji"]) == 2 else 50, (255, 255, 255))
+        make = lambda k: [(cat, cat.height - 40)] * (not end or len(q["emoji"]) == 2) + [(word, word.height)] + [(i, i.height) for i in under(k)]; grow = {id(word): punch}
     else:
-        im = txt(q["why"].upper() if done else q["head"].upper(), 108 if done else 92, YEL if done else (255, 255, 255), lines=1)
-        out.append(A.Sprite(im, CX, y0, 1 + 0.2 * math.exp(-rev * 8) if done else pop)); low = y0 + im.height / 2 + 75
-    note = q.get("note") if done else None
-    if note: out.append(A.Sprite(txt(note.upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))  # what was wrong with the fake
-    if lv == 0 and not note: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1290, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
-    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2 if low < 1250 and not note else 1), CX, 1330 if note else max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
-    elif not note: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
+        def make(k):
+            if not done: ims = [txt(q["head"].upper(), int(190 * k), lines=2)]
+            else: ims = [txt(q["why"].upper(), int(190 * k), YEL, lines=2)] + ([txt(q["note"].upper(), int(100 * k), lines=2 if not end else 1)] if q.get("note") else [])
+            grow.clear(); grow.update({id(i): punch for i in ims}); return [(i, i.height) for i in ims + (under(k) if not (done and q.get("note")) or end else [])]
+        grow = {}
+    for im, y in stack(make, L["low"] + 62, WORDS_Y1):
+        sp = fit(im, grow.get(id(im), pop)); out.append(A.Sprite(im, CX, y, sp.scale))
     if done:
-        k = 9 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]
+        k = 5 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]
     return out
 
 
@@ -469,15 +511,19 @@ def meta(fmt):
 
 
 def make(a, seed, rng):
-    """make_video.py --pace tiktok: out/quiz-<time>.mp4 and .json. For posting by hand, so nothing goes into state/made.json (A/B tests)."""
-    import make_video as M
-    if a.channel != "quiz" or a.format not in FORMATS: raise SystemExit(f"--pace tiktok needs --channel quiz and --format {' | '.join(FORMATS)}")
+    """make_video.py --pace tiktok: out/quiz-<time>.mp4 and .json. For posting by hand, so nothing goes into state/made.json (A/B tests).
+    The finished video is looked at (phone_check.py): one that puts something under TikTok's buttons is refused."""
+    import make_video as M, phone_check, tiktok_scenes as TS
+    if a.channel != "quiz" or a.format not in FORMATS + TS.FORMATS: raise SystemExit(f"--pace tiktok needs --channel quiz and --format {' | '.join(FORMATS + TS.FORMATS)}")
     forced = dict(x.split("=", 1) for x in a.arm); voice = forced.get("voice") or rng.choice(M.VOICES)
     out = ROOT / a.out; out.mkdir(exist_ok=True); mp4 = out / f"quiz-{dt.datetime.now(dt.timezone.utc):%Y%m%d-%H%M}.mp4"
-    dur, rounds = build(a.format, voice, mp4, M.tts_factory(), seed)
-    title, desc, cap, tags = meta(a.format)
+    if a.format in FORMATS:
+        dur, rounds = build(a.format, voice, mp4, M.tts_factory(), seed); title, desc, cap, tags = meta(a.format)
+        questions, answers, arms, render_s = [q["q"] for q in rounds], [q["answer"] for q in rounds], {}, build.last_render_s
+    else:
+        dur, title, desc, cap, tags, questions, answers, arms = TS.build(a.format, a, voice, mp4, M.tts_factory(), seed, rng); render_s = R.build.last_render_s
+    phone_check.refuse(mp4)
     mp4.with_suffix(".json").write_text(json.dumps({
         "file": mp4.name, "title": title, "description": desc, "tiktok_caption": cap, "tags": tags, "seed": seed, "duration": round(dur, 1),
-        "arms": {"format": a.format, "pace": "tiktok", "voice": voice}, "render_s": build.last_render_s,
-        "questions": [q["q"] for q in rounds], "answers": [q["answer"] for q in rounds]}, indent=2))
+        "arms": {**arms, "format": a.format, "pace": "tiktok", "voice": voice}, "render_s": render_s, "questions": questions, "answers": answers}, indent=2))
     print(json.dumps({"video": str(mp4), "duration": round(dur, 1), "title": title}))

@@ -249,61 +249,63 @@ class ListFillScene(R.Scene):
     """One screen: prompt card + numbered list that fills in green (easy -> hard). The list does not slide between rounds."""
     fmt, karaoke, opts_after_audio, slide_between = "listfill", False, False, False
     ROW0, ROW_H, ROW_GAP = 668, 102, 12  # card 340-~650 (with picture), rows 668-1352, ring 1375-1585
+    CARD_W, CARD_TOP, ROW_W, ROW_CX = 960, R.CARD_Y[0], 880, R.OPT_CX  # tiktok_scenes.py has its own
+    CARD_VIS, CARD_LINES = 200, 1
 
     def make_layers(self, i, n, q):
         L = {"chip": R.pill(f"{i}/{n}", 44, self.acc)}
         def card():
-            w = 960; d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+            w = self.CARD_W; d = ImageDraw.Draw(Image.new("RGB", (8, 8)))
             head = f"GUESS THE {n} {q['thing'].upper()}"; fh = R.font("Black", 44)
             while d.textlength(head, font=fh) > w - 80 and fh.size > 30: fh = R.font("Black", fh.size - 2)
-            vis = listfill_visual(q, 200)  # picture of what is asked (parent animal / the country's flag)
+            vis = listfill_visual(q, self.CARD_VIS)  # picture of what is asked (parent animal / the country's flag)
             tx0 = 40 + (vis.width + 30 if vis is not None else 0)
-            fq, ql = R.wrap(d, q["q"], "Black", 84, w - tx0 - 40, 1, min_size=52)
-            body_h = max(int(fq.size * 1.15), vis.height if vis is not None else 0)
+            fq, ql = R.wrap(d, q["q"], "Black", 84, w - tx0 - 40, self.CARD_LINES, min_size=52)
+            body_h = max(int(fq.size * 1.15) * len(ql), vis.height if vis is not None else 0)
             h = 26 + fh.size + 16 + body_h + 30
             im = R.panel(w, h, (255, 255, 255), radius=40, grad=False, outline=None, shadow=0.55, sdy=12)
             R.text_layer(im, (im.width / 2, 20 + 26 + fh.size / 2), head, fh, (70, 76, 110))
             by = 20 + 26 + fh.size + 16 + body_h / 2
             if vis is not None: im.alpha_composite(vis, (20 + 40, int(by - vis.height / 2)))
-            R.text_layer(im, (20 + (tx0 + w - 40) / 2, by), ql[0], fq, R.INK)
+            for j, l in enumerate(ql): R.text_layer(im, (20 + (tx0 + w - 40) / 2, by + (j - (len(ql) - 1) / 2) * int(fq.size * 1.15)), l, fq, R.INK)
             return im
-        L["card"] = R.cached(("lfcard", q["q"], q["thing"], n), card)
+        L["card"] = R.cached(("lfcard", q["q"], q["thing"], n, self.CARD_W), card)
         return L
 
     def row(self, k, state, ans=""):
         def make():
             col = {"done": R.GREEN, "now": (255, 255, 255), "next": (34, 38, 70)}[state]
-            im = R.panel(880, self.ROW_H, col, radius=30, grad=state != "next",
+            im = R.panel(self.ROW_W, self.ROW_H, col, radius=30, grad=state != "next",
                          outline=(self.acc + (255,)) if state == "now" else (255, 255, 255, 40), ow=6 if state == "now" else 3)
             fg = R.INK if state == "now" else (255, 255, 255) if state == "done" else (150, 155, 185)
             R.text_layer(im, (20 + 64, im.height / 2), str(k), R.font("Black", 56), fg)
             txt = ans.upper() if state == "done" else "?" if state == "now" else ""
             if txt:
-                d = ImageDraw.Draw(im); f, l = R.wrap(d, txt, "Black", 60, 880 - 170, 1, min_size=36)
+                d = ImageDraw.Draw(im); f, l = R.wrap(d, txt, "Black", 60, self.ROW_W - 170, 1, min_size=36)
                 R.text_layer(im, (20 + 140, im.height / 2), l[0], f, fg, anchor="lm", shadow=3 if state == "done" else 0)
             return im
-        return R.cached(("lfrow", k, state, ans, self.acc), make)
+        return R.cached(("lfrow", k, state, ans, self.acc, self.ROW_W, self.ROW_H), make)
 
     def body(self, p, L):
         cs = 1.0
         if p.kind == "q": cs = A.lerp(0.9 if p.i > 1 else 1.08, 1.0, A.ease_out_back(A.prog(p.lt, 0, 0.22)))
         elif p.kind == "count": cs = 1.0 + 0.0075 * (1 - math.cos(2 * math.pi * p.T / 1.6))
-        out = [A.Sprite(L["card"], R.W / 2, R.CARD_Y[0] + L["card"].height / 2 - 20, cs)]
+        out = [A.Sprite(L["card"], R.W / 2, self.CARD_TOP + L["card"].height / 2 - 20, cs)]
         for k in range(1, p.n + 1):
             y = self.ROW0 + (k - 1) * (self.ROW_H + self.ROW_GAP) + self.ROW_H / 2
-            if k < p.i: out.append(A.Sprite(self.row(k, "done", self.answers[k - 1]), R.OPT_CX, y)); continue
-            if k > p.i: out.append(A.Sprite(self.row(k, "next"), R.OPT_CX, y)); continue
+            if k < p.i: out.append(A.Sprite(self.row(k, "done", self.answers[k - 1]), self.ROW_CX, y)); continue
+            if k > p.i: out.append(A.Sprite(self.row(k, "next"), self.ROW_CX, y)); continue
             if p.kind == "reveal" and p.lt >= 0.15:
                 lt = p.lt - 0.15
                 s = 1 + 0.08 * A.ease_out_cubic(A.prog(lt, 0, 0.12)) - 0.08 * A.ease_out_cubic(A.prog(lt, 0.12, 0.15))
                 img = self.row(k, "done", self.answers[k - 1])
-                out.append(A.Sprite(R.glow(img, R.GREEN, 22), R.OPT_CX, y, s, 0.6))
-                out.append(A.Sprite(img, R.OPT_CX, y, s))
-                out.append(A.Sprite(R.check_icon(90), R.OPT_CX + 440 * s - 70, y, A.lerp(2, 1, A.ease_out_cubic(A.prog(lt, 0, 0.15)))))
-                out += R.confetti(lt, R.OPT_CX, y, seed=k * 5, n=26, dur=0.9)
+                out.append(A.Sprite(R.glow(img, R.GREEN, 22), self.ROW_CX, y, s, 0.6))
+                out.append(A.Sprite(img, self.ROW_CX, y, s))
+                out.append(A.Sprite(R.check_icon(90), self.ROW_CX + self.ROW_W / 2 * s - 70, y, A.lerp(2, 1, A.ease_out_cubic(A.prog(lt, 0, 0.15)))))
+                out += R.confetti(lt, self.ROW_CX, y, seed=k * 5, n=26, dur=0.9)
             else:
                 pulse = 1.0 + (0.02 * math.sin(p.T * 6) if p.kind == "count" else 0)
-                out.append(A.Sprite(self.row(k, "now"), R.OPT_CX, y, pulse))
+                out.append(A.Sprite(self.row(k, "now"), self.ROW_CX, y, pulse))
         return out
 
     def reveal_extra(self, p, L): return []

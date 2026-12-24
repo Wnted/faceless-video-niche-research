@@ -154,7 +154,7 @@ def main():
     ap.add_argument("--tries", type=int, default=3, help="facts / motivation: how many scripts to try when a render fails (smoke test: 1, so it turns red)")
     ap.add_argument("--arm", action="append", default=[], metavar="DIM=VALUE",
                     help="quiz: force an A/B arm, e.g. --arm voice=af_bella --arm count=4 (smoke tests / reviews)")
-    ap.add_argument("--pace", choices=["std", "tiktok"], default="std", help="quiz emoji / flags / fakeflag: tiktok = seven fast levels in 22 s for TikTok (tiktok_quiz.py)")
+    ap.add_argument("--pace", choices=["std", "tiktok"], default="std", help="quiz: tiktok = laid out for the TikTok app and checked for it; emoji / flags / fakeflag: seven fast levels in 22 s (tiktok_quiz.py), trivia / listfill / worksheet: tiktok_scenes.py")
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(1 << 30)
     rng = random.Random(seed)
