@@ -2,6 +2,7 @@ name: absurd-voice
 # Speaks a fast absurd story with a cast of scripts/absurd/voice/casts.json (src/absurd_voice.py), four machines. Uploads nothing: the takes go to the branch
 # in "to" (overwritten each time, never merged), from where the chosen ones are copied with: python src/absurd_voice.py keep
 on:
+  push: {branches: [sprint/absurd-energy-voices], paths: [bakeoff/speak-story.txt]}
   workflow_dispatch:
     inputs:
       id: {description: story, default: abs-001, type: string}
