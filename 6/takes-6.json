@@ -1,0 +1,480 @@
+{
+ "name": "cartoon",
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "line": 6,
+   "who": "N",
+   "text": "And the SOUP left.",
+   "take": 4,
+   "heard": "And the soup left.",
+   "words": [
+    [
+     "And",
+     0,
+     0.3
+    ],
+    [
+     "the",
+     0.3,
+     0.5
+    ],
+    [
+     "soup",
+     0.5,
+     0.8
+    ],
+    [
+     "left.",
+     0.8,
+     1.2
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.46,
+   "long": 1.01,
+   "clip": 0.0,
+   "sure": 0.83,
+   "pitch_hz": 145.4,
+   "range_st": 22.2,
+   "spread_st": 7.38,
+   "loud_db": 8.0,
+   "same": null,
+   "score": 13.25,
+   "all": [
+    {
+     "take": 0,
+     "heard": "And the stoop left. Ah!",
+     "words": [
+      [
+       "And",
+       0,
+       0.22
+      ],
+      [
+       "the",
+       0.22,
+       0.34
+      ],
+      [
+       "stoop",
+       0.34,
+       0.58
+      ],
+      [
+       "left.",
+       0.58,
+       0.9
+      ],
+      [
+       "Ah!",
+       1.16,
+       1.32
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.45,
+     "long": 1.0,
+     "clip": 0.0,
+     "sure": 0.68,
+     "pitch_hz": 109.9,
+     "range_st": 10.7,
+     "spread_st": 3.82,
+     "loud_db": 8.3,
+     "same": null,
+     "score": 9.15
+    },
+    {
+     "take": 1,
+     "heard": "and the soup left and",
+     "words": [
+      [
+       "and",
+       0,
+       0.12
+      ],
+      [
+       "the",
+       0.12,
+       0.22
+      ],
+      [
+       "soup",
+       0.22,
+       0.54
+      ],
+      [
+       "left",
+       0.54,
+       0.94
+      ],
+      [
+       "and",
+       0.94,
+       1.6
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 1.92,
+     "long": 1.32,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 72.1,
+     "range_st": 8.0,
+     "spread_st": 2.97,
+     "loud_db": 8.2,
+     "same": null,
+     "score": 9.11
+    },
+    {
+     "take": 2,
+     "heard": "And the soup left, left!",
+     "words": [
+      [
+       "And",
+       0,
+       0.26
+      ],
+      [
+       "the",
+       0.26,
+       0.36
+      ],
+      [
+       "soup",
+       0.36,
+       0.56
+      ],
+      [
+       "left,",
+       0.56,
+       0.9
+      ],
+      [
+       "left!",
+       1.36,
+       1.52
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 1.83,
+     "long": 1.26,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 96.8,
+     "range_st": 10.2,
+     "spread_st": 3.71,
+     "loud_db": 8.8,
+     "same": null,
+     "score": 10.05
+    },
+    {
+     "take": 3,
+     "heard": "And this is up left.",
+     "words": [
+      [
+       "And",
+       0,
+       0.14
+      ],
+      [
+       "this",
+       0.14,
+       0.26
+      ],
+      [
+       "is",
+       0.26,
+       0.38
+      ],
+      [
+       "up",
+       0.38,
+       0.44
+      ],
+      [
+       "left.",
+       0.44,
+       0.7
+      ]
+     ],
+     "match": 0.44,
+     "seconds": 0.93,
+     "long": 0.64,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 207.6,
+     "range_st": 15.8,
+     "spread_st": 5.76,
+     "loud_db": 9.4,
+     "same": null,
+     "score": 8.07
+    },
+    {
+     "take": 4,
+     "heard": "And the soup left.",
+     "words": [
+      [
+       "And",
+       0,
+       0.3
+      ],
+      [
+       "the",
+       0.3,
+       0.5
+      ],
+      [
+       "soup",
+       0.5,
+       0.8
+      ],
+      [
+       "left.",
+       0.8,
+       1.2
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.46,
+     "long": 1.01,
+     "clip": 0.0,
+     "sure": 0.83,
+     "pitch_hz": 145.4,
+     "range_st": 22.2,
+     "spread_st": 7.38,
+     "loud_db": 8.0,
+     "same": null,
+     "score": 13.25
+    }
+   ]
+  },
+  {
+   "line": 14,
+   "who": "N",
+   "text": "So the GARDEN left!",
+   "take": 1,
+   "heard": "So the garden left.",
+   "words": [
+    [
+     "So",
+     0,
+     0.26
+    ],
+    [
+     "the",
+     0.26,
+     0.4
+    ],
+    [
+     "garden",
+     0.4,
+     0.84
+    ],
+    [
+     "left.",
+     0.84,
+     1.24
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.48,
+   "long": 0.98,
+   "clip": 0.0,
+   "sure": 0.91,
+   "pitch_hz": 199.9,
+   "range_st": 19.0,
+   "spread_st": 5.73,
+   "loud_db": 7.3,
+   "same": 0.81,
+   "score": 13.33,
+   "all": [
+    {
+     "take": 0,
+     "heard": "So the garden left",
+     "words": [
+      [
+       "So",
+       0,
+       0.18
+      ],
+      [
+       "the",
+       0.18,
+       0.32
+      ],
+      [
+       "garden",
+       0.32,
+       0.66
+      ],
+      [
+       "left",
+       0.66,
+       1.1
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.37,
+     "long": 0.91,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 173.0,
+     "range_st": 6.1,
+     "spread_st": 2.01,
+     "loud_db": 7.7,
+     "same": 0.71,
+     "score": 12.87
+    },
+    {
+     "take": 1,
+     "heard": "So the garden left.",
+     "words": [
+      [
+       "So",
+       0,
+       0.26
+      ],
+      [
+       "the",
+       0.26,
+       0.4
+      ],
+      [
+       "garden",
+       0.4,
+       0.84
+      ],
+      [
+       "left.",
+       0.84,
+       1.24
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.48,
+     "long": 0.98,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 199.9,
+     "range_st": 19.0,
+     "spread_st": 5.73,
+     "loud_db": 7.3,
+     "same": 0.81,
+     "score": 13.33
+    },
+    {
+     "take": 2,
+     "heard": "So the garden left.",
+     "words": [
+      [
+       "So",
+       0,
+       0.18
+      ],
+      [
+       "the",
+       0.18,
+       0.32
+      ],
+      [
+       "garden",
+       0.32,
+       0.64
+      ],
+      [
+       "left.",
+       0.64,
+       1.04
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.25,
+     "long": 0.82,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 115.8,
+     "range_st": 1.4,
+     "spread_st": 0.52,
+     "loud_db": 7.0,
+     "same": 0.77,
+     "score": 12.65
+    },
+    {
+     "take": 3,
+     "heard": "So the garden left.",
+     "words": [
+      [
+       "So",
+       0,
+       0.3
+      ],
+      [
+       "the",
+       0.3,
+       0.42
+      ],
+      [
+       "garden",
+       0.42,
+       0.82
+      ],
+      [
+       "left.",
+       0.82,
+       1.24
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.51,
+     "long": 1.0,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 219.9,
+     "range_st": 16.3,
+     "spread_st": 5.96,
+     "loud_db": 8.9,
+     "same": 0.76,
+     "score": 13.28
+    },
+    {
+     "take": 4,
+     "heard": "So the garden left.",
+     "words": [
+      [
+       "So",
+       0,
+       0.24
+      ],
+      [
+       "the",
+       0.24,
+       0.36
+      ],
+      [
+       "garden",
+       0.36,
+       0.74
+      ],
+      [
+       "left.",
+       0.74,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.46,
+     "long": 0.96,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 161.0,
+     "range_st": 4.3,
+     "spread_st": 1.38,
+     "loud_db": 9.2,
+     "same": 0.76,
+     "score": 12.47
+    }
+   ]
+  }
+ ]
+}

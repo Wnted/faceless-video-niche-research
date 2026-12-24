@@ -1,0 +1,944 @@
+{
+ "name": "cartoon",
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "line": 3,
+   "who": "N",
+   "text": "She got four fifty back.",
+   "take": 2,
+   "heard": "She got 450 back.",
+   "words": [
+    [
+     "She",
+     0,
+     0.14
+    ],
+    [
+     "got",
+     0.14,
+     0.3
+    ],
+    [
+     "450",
+     0.3,
+     0.7
+    ],
+    [
+     "back.",
+     0.7,
+     1.16
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.36,
+   "long": 0.73,
+   "clip": 0.0,
+   "sure": 0.83,
+   "pitch_hz": 108.1,
+   "range_st": 3.6,
+   "spread_st": 1.34,
+   "loud_db": 10.4,
+   "same": null,
+   "score": 12.61,
+   "all": [
+    {
+     "take": 0,
+     "heard": "She got 450 back.",
+     "words": [
+      [
+       "She",
+       0,
+       0.2
+      ],
+      [
+       "got",
+       0.2,
+       0.38
+      ],
+      [
+       "450",
+       0.38,
+       0.92
+      ],
+      [
+       "back.",
+       0.92,
+       1.62
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.69,
+     "long": 1.45,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 339.2,
+     "range_st": 26.5,
+     "spread_st": 10.69,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 8.18
+    },
+    {
+     "take": 1,
+     "heard": "She got 450 back.",
+     "words": [
+      [
+       "She",
+       0,
+       0.24
+      ],
+      [
+       "got",
+       0.24,
+       0.34
+      ],
+      [
+       "450",
+       0.34,
+       0.66
+      ],
+      [
+       "back.",
+       0.66,
+       0.98
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.06,
+     "long": 0.57,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 12.51
+    },
+    {
+     "take": 2,
+     "heard": "She got 450 back.",
+     "words": [
+      [
+       "She",
+       0,
+       0.14
+      ],
+      [
+       "got",
+       0.14,
+       0.3
+      ],
+      [
+       "450",
+       0.3,
+       0.7
+      ],
+      [
+       "back.",
+       0.7,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.36,
+     "long": 0.73,
+     "clip": 0.0,
+     "sure": 0.83,
+     "pitch_hz": 108.1,
+     "range_st": 3.6,
+     "spread_st": 1.34,
+     "loud_db": 10.4,
+     "same": null,
+     "score": 12.61
+    },
+    {
+     "take": 3,
+     "heard": "She got 450 back.",
+     "words": [
+      [
+       "She",
+       0,
+       0.18
+      ],
+      [
+       "got",
+       0.18,
+       0.32
+      ],
+      [
+       "450",
+       0.32,
+       0.78
+      ],
+      [
+       "back.",
+       0.78,
+       1.52
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.52,
+     "long": 1.36,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 94.6,
+     "range_st": 8.3,
+     "spread_st": 2.78,
+     "loud_db": 8.2,
+     "same": null,
+     "score": 8.22
+    },
+    {
+     "take": 4,
+     "heard": "She got 450 back.",
+     "words": [
+      [
+       "She",
+       0,
+       0.2
+      ],
+      [
+       "got",
+       0.2,
+       0.36
+      ],
+      [
+       "450",
+       0.36,
+       0.8
+      ],
+      [
+       "back.",
+       0.8,
+       1.34
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.67,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 110.6,
+     "range_st": 11.5,
+     "spread_st": 3.81,
+     "loud_db": 8.6,
+     "same": null,
+     "score": 12.2
+    }
+   ]
+  },
+  {
+   "line": 11,
+   "who": "N",
+   "text": "The cat landed on its feet...",
+   "take": 3,
+   "heard": "The cat landed on its feet.",
+   "words": [
+    [
+     "The",
+     0,
+     0.12
+    ],
+    [
+     "cat",
+     0.12,
+     0.38
+    ],
+    [
+     "landed",
+     0.38,
+     0.66
+    ],
+    [
+     "on",
+     0.66,
+     0.86
+    ],
+    [
+     "its",
+     0.86,
+     1.04
+    ],
+    [
+     "feet.",
+     1.04,
+     1.24
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.37,
+   "long": 0.63,
+   "clip": 0.0,
+   "sure": 0.95,
+   "pitch_hz": 112.5,
+   "range_st": 9.8,
+   "spread_st": 3.66,
+   "loud_db": 5.9,
+   "same": 0.8,
+   "score": 13.55,
+   "all": [
+    {
+     "take": 0,
+     "heard": "The cat landed on its feet.",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cat",
+       0.14,
+       0.4
+      ],
+      [
+       "landed",
+       0.4,
+       0.72
+      ],
+      [
+       "on",
+       0.72,
+       0.92
+      ],
+      [
+       "its",
+       0.92,
+       1.08
+      ],
+      [
+       "feet.",
+       1.08,
+       1.38
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.71,
+     "long": 0.78,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 104.4,
+     "range_st": 4.6,
+     "spread_st": 1.9,
+     "loud_db": 8.3,
+     "same": 0.79,
+     "score": 13.23
+    },
+    {
+     "take": 1,
+     "heard": "The cat landed on its feet.",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cat",
+       0.14,
+       0.36
+      ],
+      [
+       "landed",
+       0.36,
+       0.6
+      ],
+      [
+       "on",
+       0.6,
+       0.8
+      ],
+      [
+       "its",
+       0.8,
+       0.94
+      ],
+      [
+       "feet.",
+       0.94,
+       1.18
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.32,
+     "long": 0.61,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 81.4,
+     "range_st": 6.5,
+     "spread_st": 2.26,
+     "loud_db": 7.7,
+     "same": 0.78,
+     "score": 13.35
+    },
+    {
+     "take": 2,
+     "heard": "The cat landed on its feet.",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cat",
+       0.14,
+       0.38
+      ],
+      [
+       "landed",
+       0.38,
+       0.64
+      ],
+      [
+       "on",
+       0.64,
+       0.82
+      ],
+      [
+       "its",
+       0.82,
+       0.98
+      ],
+      [
+       "feet.",
+       0.98,
+       1.22
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.43,
+     "long": 0.65,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 112.5,
+     "range_st": 3.4,
+     "spread_st": 1.4,
+     "loud_db": 6.8,
+     "same": 0.77,
+     "score": 13.05
+    },
+    {
+     "take": 3,
+     "heard": "The cat landed on its feet.",
+     "words": [
+      [
+       "The",
+       0,
+       0.12
+      ],
+      [
+       "cat",
+       0.12,
+       0.38
+      ],
+      [
+       "landed",
+       0.38,
+       0.66
+      ],
+      [
+       "on",
+       0.66,
+       0.86
+      ],
+      [
+       "its",
+       0.86,
+       1.04
+      ],
+      [
+       "feet.",
+       1.04,
+       1.24
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.37,
+     "long": 0.63,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 112.5,
+     "range_st": 9.8,
+     "spread_st": 3.66,
+     "loud_db": 5.9,
+     "same": 0.8,
+     "score": 13.55
+    },
+    {
+     "take": 4,
+     "heard": "The cat landed on its feet.",
+     "words": [
+      [
+       "The",
+       0,
+       0.16
+      ],
+      [
+       "cat",
+       0.16,
+       0.4
+      ],
+      [
+       "landed",
+       0.4,
+       0.66
+      ],
+      [
+       "on",
+       0.66,
+       0.84
+      ],
+      [
+       "its",
+       0.84,
+       1.0
+      ],
+      [
+       "feet.",
+       1.0,
+       1.26
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.42,
+     "long": 0.65,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 95.7,
+     "range_st": 5.0,
+     "spread_st": 1.57,
+     "loud_db": 6.7,
+     "same": 0.8,
+     "score": 13.19
+    }
+   ]
+  },
+  {
+   "line": 19,
+   "who": "G",
+   "text": "GIMME that!",
+   "take": 2,
+   "heard": "Give me that.",
+   "words": [
+    [
+     "Give",
+     0,
+     0.4
+    ],
+    [
+     "me",
+     0.4,
+     0.56
+    ],
+    [
+     "that.",
+     0.56,
+     0.86
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.13,
+   "long": 1.15,
+   "clip": 0.0,
+   "sure": 0.66,
+   "pitch_hz": 291.8,
+   "range_st": 15.8,
+   "spread_st": 5.59,
+   "loud_db": 7.2,
+   "same": null,
+   "score": 11.88,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Anyway, like that.",
+     "words": [
+      [
+       "Anyway,",
+       0,
+       0.36
+      ],
+      [
+       "like",
+       0.78,
+       0.78
+      ],
+      [
+       "that.",
+       0.78,
+       1.18
+      ]
+     ],
+     "match": 0.33,
+     "seconds": 1.47,
+     "long": 1.49,
+     "clip": 0.0,
+     "sure": 0.47,
+     "pitch_hz": 231.6,
+     "range_st": 17.4,
+     "spread_st": 6.09,
+     "loud_db": 8.2,
+     "same": null,
+     "score": 2.62
+    },
+    {
+     "take": 1,
+     "heard": "Take what I got made, DAT!",
+     "words": [
+      [
+       "Take",
+       0,
+       0.12
+      ],
+      [
+       "what",
+       0.12,
+       0.26
+      ],
+      [
+       "I",
+       0.26,
+       0.34
+      ],
+      [
+       "got",
+       0.34,
+       0.42
+      ],
+      [
+       "made,",
+       0.42,
+       0.62
+      ],
+      [
+       "DAT!",
+       1.0,
+       1.14
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.38,
+     "long": 1.4,
+     "clip": 0.0,
+     "sure": 0.52,
+     "pitch_hz": 200.5,
+     "range_st": 12.2,
+     "spread_st": 4.47,
+     "loud_db": 7.9,
+     "same": null,
+     "score": -0.34
+    },
+    {
+     "take": 2,
+     "heard": "Give me that.",
+     "words": [
+      [
+       "Give",
+       0,
+       0.4
+      ],
+      [
+       "me",
+       0.4,
+       0.56
+      ],
+      [
+       "that.",
+       0.56,
+       0.86
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.13,
+     "long": 1.15,
+     "clip": 0.0,
+     "sure": 0.66,
+     "pitch_hz": 291.8,
+     "range_st": 15.8,
+     "spread_st": 5.59,
+     "loud_db": 7.2,
+     "same": null,
+     "score": 11.88
+    },
+    {
+     "take": 3,
+     "heard": "It's gonna put you in the table, aye!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.18
+      ],
+      [
+       "gonna",
+       0.18,
+       0.24
+      ],
+      [
+       "put",
+       0.24,
+       0.36
+      ],
+      [
+       "you",
+       0.36,
+       0.46
+      ],
+      [
+       "in",
+       0.46,
+       0.56
+      ],
+      [
+       "the",
+       0.56,
+       0.6
+      ],
+      [
+       "table,",
+       0.6,
+       0.76
+      ],
+      [
+       "aye!",
+       1.0,
+       1.08
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.14,
+     "long": 1.16,
+     "clip": 0.0,
+     "sure": 0.63,
+     "pitch_hz": 272.3,
+     "range_st": 1.8,
+     "spread_st": 0.6,
+     "loud_db": 5.1,
+     "same": null,
+     "score": 0.38
+    },
+    {
+     "take": 4,
+     "heard": "Hey, I think I got me that.",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.14
+      ],
+      [
+       "I",
+       0.2,
+       0.22
+      ],
+      [
+       "think",
+       0.22,
+       0.34
+      ],
+      [
+       "I",
+       0.34,
+       0.5
+      ],
+      [
+       "got",
+       0.5,
+       0.5
+      ],
+      [
+       "me",
+       0.5,
+       0.64
+      ],
+      [
+       "that.",
+       0.64,
+       0.92
+      ]
+     ],
+     "match": 0.4,
+     "seconds": 1.23,
+     "long": 1.25,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 257.2,
+     "range_st": 13.1,
+     "spread_st": 5.31,
+     "loud_db": 8.0,
+     "same": null,
+     "score": 5.19
+    }
+   ]
+  },
+  {
+   "line": 27,
+   "who": "P",
+   "text": "Two ninety-nine.",
+   "take": 0,
+   "heard": "299",
+   "words": [
+    [
+     "299",
+     0,
+     1.0
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.77,
+   "long": 1.34,
+   "clip": 0.0,
+   "sure": 0.77,
+   "pitch_hz": 126.3,
+   "range_st": 18.9,
+   "spread_st": 6.43,
+   "loud_db": 7.7,
+   "same": null,
+   "score": 13.2,
+   "all": [
+    {
+     "take": 0,
+     "heard": "299",
+     "words": [
+      [
+       "299",
+       0,
+       1.0
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.77,
+     "long": 1.34,
+     "clip": 0.0,
+     "sure": 0.77,
+     "pitch_hz": 126.3,
+     "range_st": 18.9,
+     "spread_st": 6.43,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 13.2
+    },
+    {
+     "take": 1,
+     "heard": "Oh, oh, 99.",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.2
+      ],
+      [
+       "oh,",
+       0.36,
+       0.42
+      ],
+      [
+       "99.",
+       0.6,
+       1.08
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.55,
+     "long": 1.18,
+     "clip": 0.0,
+     "sure": 0.41,
+     "pitch_hz": 105.6,
+     "range_st": 8.7,
+     "spread_st": 2.69,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 2.19
+    },
+    {
+     "take": 2,
+     "heard": "All right, $2 .99.",
+     "words": [
+      [
+       "All",
+       0,
+       0
+      ],
+      [
+       "right,",
+       0,
+       0.36
+      ],
+      [
+       "$2",
+       0.7,
+       0.78
+      ],
+      [
+       ".99.",
+       0.78,
+       1.4
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 1.87,
+     "long": 1.42,
+     "clip": 0.0,
+     "sure": 0.62,
+     "pitch_hz": 81.0,
+     "range_st": 9.7,
+     "spread_st": 3.01,
+     "loud_db": 7.1,
+     "same": null,
+     "score": 9.38
+    },
+    {
+     "take": 3,
+     "heard": "299.",
+     "words": [
+      [
+       "299.",
+       0,
+       0.54
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.84,
+     "long": 1.4,
+     "clip": 0.0,
+     "sure": 0.65,
+     "pitch_hz": 118.9,
+     "range_st": 11.8,
+     "spread_st": 4.41,
+     "loud_db": 7.9,
+     "same": null,
+     "score": 12.29
+    },
+    {
+     "take": 4,
+     "heard": "2 .99",
+     "words": [
+      [
+       "2",
+       0,
+       0.36
+      ],
+      [
+       ".99",
+       0.36,
+       1.08
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.39,
+     "long": 1.06,
+     "clip": 0.0,
+     "sure": 0.56,
+     "pitch_hz": 92.5,
+     "range_st": 18.3,
+     "spread_st": 6.09,
+     "loud_db": 6.5,
+     "same": null,
+     "score": 13.16
+    }
+   ]
+  }
+ ]
+}
