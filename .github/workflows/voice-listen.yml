@@ -8,7 +8,6 @@ on:
 permissions: {contents: read, actions: read}
 jobs:
   videos:
-    if: '51465166052' != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env: {CASES: "1"}
@@ -25,7 +24,6 @@ jobs:
         if: always()
         with: {name: voice-listen, path: voice-listen.tsv, retention-days: 30}
   words:
-    if: 'sisera' != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env: {WORDS: "sisera"}
