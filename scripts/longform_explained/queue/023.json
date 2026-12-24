@@ -1,6 +1,6 @@
 {
  "id": "023",
- "order": 28,
+ "order": 15,
  "title": "What Happens If an Astronaut Drifts Away From the Space Station?",
  "topic": "space and earth science",
  "pattern": "what_if",
@@ -8,7 +8,7 @@
  "thumb_text": "93 MINUTES LATER",
  "thumb_subject": "astronaut",
  "alt_title": "An Astronaut Lets Go of the Space Station. Where Do They End Up?",
- "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
+ "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have eight and a half hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
  "description": "What would happen if an astronaut came loose from the International Space Station? We go through it step by step: why the station cannot come after you, the small jetpack that NASA puts on spacewalkers, why you should not simply fly straight home later on, how the laws of orbits could carry you back after 93 minutes, and what happened to a real empty space suit that was pushed out in 2006.",
  "tags": [
   "astronaut lost in space",
@@ -26,12 +26,12 @@
    "heading": "The first second",
    "lines": [
     {
-     "text": "Let us get one thing out of the way. This has never happened. No astronaut has ever floated off and been lost.",
+     "text": "Let us get one thing out of the way. We found no case of an astronaut who floated off and was lost.",
      "visual": "astronaut spacewalk",
      "visual2": "space station"
     },
     {
-     "text": "They wear tethers, and they move along the outside of the station from one hold to the next.",
+     "text": "They wear tethers, and they move from one hold to the next. A veteran of seven spacewalks remembered just one person who was ever completely unhooked by mistake, for a few seconds.",
      "visual": "astronaut handrail",
      "visual2": "climbing carabiner"
     },
@@ -281,7 +281,7 @@
      "visual2": "crooked arrow"
     },
     {
-     "text": "And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.",
+     "text": "Please do not count on it. This is the simple version, with a perfect circle, no trace of air and a perfectly straight push. A push that is a little bit forward ruins it.",
      "visual": "crossing roads aerial",
      "visual2": "earth orbit animation"
     },
@@ -316,7 +316,7 @@
      "visual2": "breathing fog glass"
     },
     {
-     "text": "What ends it is not hunger, and not the cold. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.",
+     "text": "What runs out first is not food. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.",
      "visual": "oxygen mask",
      "visual2": "air filter"
     },
@@ -361,7 +361,7 @@
      "visual2": "falling leaf"
     },
     {
-     "text": "So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south of Australia, and burned up like a shooting star.",
+     "text": "So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south west of Australia, and burned up like a shooting star.",
      "visual": "shooting star",
      "visual2": "southern ocean"
     }
@@ -376,7 +376,7 @@
      "visual2": "astronaut floating"
     },
     {
-     "text": "First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.",
+     "text": "First there is the tether. Then the jetpack, which gives you a few slow tries, if you stay calm.",
      "visual": "climbing rope",
      "visual2": "calm water"
     },
@@ -396,7 +396,7 @@
      "visual2": "astronaut jetpack"
     },
     {
-     "text": "He looks lost in that picture. He was not. He had a big jetpack, full tanks, and a ship with a pilot waiting for him.",
+     "text": "He looks lost in that picture. He was not. He had a big jetpack, and a ship with a pilot that could come and get him.",
      "visual": "space shuttle orbit",
      "visual2": "pilot cockpit"
     },
@@ -425,7 +425,10 @@
   "Wikipedia, SuitSat-1, https://en.wikipedia.org/wiki/SuitSat-1",
   "Wikipedia, STS-41-B, https://en.wikipedia.org/wiki/STS-41-B",
   "Wikipedia, Primary life support system, https://en.wikipedia.org/wiki/Primary_life_support_system",
-  "Wikipedia, Orbital decay, https://en.wikipedia.org/wiki/Orbital_decay"
+  "Wikipedia, Orbital decay, https://en.wikipedia.org/wiki/Orbital_decay",
+  "Smithsonian Magazine, The Spacewalk That Almost Killed Him, 2014, https://www.smithsonianmag.com/space/spacewalk-almost-killed-him-180950135/",
+  "ESA, Testing astronaut jetpack, https://www.esa.int/ESA_Multimedia/Images/2015/03/Testing_astronaut_jetpack",
+  "History, Navy captain becomes the first human to perform an untethered space walk, https://www.history.com/this-day-in-history/first-human-satellite"
  ],
  "evidence": [
   {
@@ -523,11 +526,41 @@
    "at": "9/4, 9/5, 9/6",
    "url": "https://en.wikipedia.org/wiki/STS-41-B",
    "access": "opened"
+  },
+  {
+   "at": "1/1, 1/2",
+   "url": "https://www.smithsonianmag.com/space/spacewalk-almost-killed-him-180950135/",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "url": "https://www.esa.int/ESA_Multimedia/Images/2015/03/Testing_astronaut_jetpack",
+   "access": "opened"
+  },
+  {
+   "at": "9/5",
+   "url": "https://www.history.com/this-day-in-history/first-human-satellite",
+   "access": "opened"
+  },
+  {
+   "at": "9/2",
+   "calc": "10 ft/s in the tank / 3 ft/s for one slow return = 3.3 tries"
   }
  ],
  "fact_check": {
   "date": "2026-12-24",
-  "pass": 1,
-  "note": "Written 2026-12-24. Every URL in evidence was opened and the passage read (the 1994 flight test as an abstract). The orbit numbers are our own, from the matrix on the Clohessy-Wiltshire page: do them again. Look hardest at: 1/1 (\"has never happened\": the opened page says only that SAFER was never needed in an emergency), 1/2 (tethers and holds: common knowledge, only the use of tethers is in an opened page), 2/2, 2/4 (the abstract: the Orbiter would maneuver to the crew member), 7/4 (fans: PLSS page; \"the fan is in the PLSS page), 7/5 (what ends it), 9/6 (tanks and pilot)."
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "hook: was \"You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.\"",
+   "1/1: was \"Let us get one thing out of the way. This has never happened. No astronaut has ever floated off and been lost.\"",
+   "1/2: was \"They wear tethers, and they move along the outside of the station from one hold to the next.\"",
+   "6/10: was \"And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.\"",
+   "7/5: was \"What ends it is not hunger, and not the cold. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.\"",
+   "8/7: was \"So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south of Australia, and burned up like a shooting star.\"",
+   "9/2: was \"First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.\"",
+   "9/6: was \"He looks lost in that picture. He was not. He had a big jetpack, full tanks, and a ship with a pilot waiting for him.\""
+  ],
+  "note": "Every page in evidence opened again on 2026-12-24, plus the Smithsonian, ESA and History pages added below. McCandless: ESA says almost 100 m, History 320 feet, the STS-41-B article 98 m (322 ft); NASA's 50 to 60 m is only where one helmet photo was taken, so \"more than 300 feet\" stays. All orbit numbers done again from the matrix on the Clohessy-Wiltshire page: 888 ft up, 1,083 m behind after half a lap, 3.17 miles behind per lap on a forward push, 109 m seen from 1,083 m = 5.8 degrees. NASA has no page that says \"never\", so 1/1 says what we found. 9/2: three slow tries at 3 ft/s each fit in 10 ft/s. 9/6: \"full tanks\" cut, no source."
  }
 }
