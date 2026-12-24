@@ -1,0 +1,562 @@
+{
+ "name": "comedian",
+ "engine": "qwen-design",
+ "lines": [
+  {
+   "line": 4,
+   "who": "G",
+   "text": "HEY! Come BACK here!",
+   "take": 3,
+   "heard": "Hey, come back here!",
+   "words": [
+    [
+     "Hey,",
+     0,
+     0.16
+    ],
+    [
+     "come",
+     0.38,
+     0.48
+    ],
+    [
+     "back",
+     0.48,
+     0.8
+    ],
+    [
+     "here!",
+     0.8,
+     1.2
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.36,
+   "long": 0.86,
+   "clip": 0.0,
+   "sure": 0.94,
+   "pitch_hz": 544.6,
+   "range_st": 3.9,
+   "spread_st": 1.48,
+   "loud_db": 9.3,
+   "same": 0.51,
+   "score": 11.65,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Hey come back here",
+     "words": [
+      [
+       "Hey",
+       0,
+       0.38
+      ],
+      [
+       "come",
+       0.38,
+       1.0
+      ],
+      [
+       "back",
+       1.0,
+       1.38
+      ],
+      [
+       "here",
+       1.38,
+       1.82
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.93,
+     "long": 1.22,
+     "clip": 0.0,
+     "sure": 0.75,
+     "pitch_hz": 577.0,
+     "range_st": 11.5,
+     "spread_st": 3.67,
+     "loud_db": 8.0,
+     "same": 0.47,
+     "score": 9.13
+    },
+    {
+     "take": 1,
+     "heard": "Hey, come back here",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.36
+      ],
+      [
+       "come",
+       0.42,
+       0.76
+      ],
+      [
+       "back",
+       0.76,
+       1.04
+      ],
+      [
+       "here",
+       1.04,
+       1.28
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.65,
+     "long": 1.04,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 444.9,
+     "range_st": 3.2,
+     "spread_st": 0.81,
+     "loud_db": 8.2,
+     "same": 0.65,
+     "score": 11.0
+    },
+    {
+     "take": 2,
+     "heard": "Hey, come back here",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.38
+      ],
+      [
+       "come",
+       0.48,
+       0.82
+      ],
+      [
+       "back",
+       0.82,
+       1.1
+      ],
+      [
+       "here",
+       1.1,
+       1.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.71,
+     "long": 1.08,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 602.5,
+     "range_st": 11.7,
+     "spread_st": 3.4,
+     "loud_db": 6.0,
+     "same": 0.5,
+     "score": 10.67
+    },
+    {
+     "take": 3,
+     "heard": "Hey, come back here!",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.16
+      ],
+      [
+       "come",
+       0.38,
+       0.48
+      ],
+      [
+       "back",
+       0.48,
+       0.8
+      ],
+      [
+       "here!",
+       0.8,
+       1.2
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.36,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 544.6,
+     "range_st": 3.9,
+     "spread_st": 1.48,
+     "loud_db": 9.3,
+     "same": 0.51,
+     "score": 11.65
+    },
+    {
+     "take": 4,
+     "heard": "Hey, come back here!",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.36
+      ],
+      [
+       "come",
+       0.56,
+       0.8
+      ],
+      [
+       "back",
+       0.8,
+       1.06
+      ],
+      [
+       "here!",
+       1.06,
+       1.54
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.82,
+     "long": 1.15,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 413.9,
+     "range_st": 12.6,
+     "spread_st": 3.9,
+     "loud_db": 7.5,
+     "same": 0.56,
+     "score": 10.34
+    }
+   ]
+  },
+  {
+   "line": 12,
+   "who": "N",
+   "text": "on THURSDAY!",
+   "take": 0,
+   "heard": "on Thursday!",
+   "words": [
+    [
+     "on",
+     0,
+     0.34
+    ],
+    [
+     "Thursday!",
+     0.34,
+     0.84
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.27,
+   "long": 1.21,
+   "clip": 0.0,
+   "sure": 0.75,
+   "pitch_hz": 387.3,
+   "range_st": 6.3,
+   "spread_st": 2.14,
+   "loud_db": 8.3,
+   "same": 0.6,
+   "score": 12.14,
+   "all": [
+    {
+     "take": 0,
+     "heard": "on Thursday!",
+     "words": [
+      [
+       "on",
+       0,
+       0.34
+      ],
+      [
+       "Thursday!",
+       0.34,
+       0.84
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.27,
+     "long": 1.21,
+     "clip": 0.0,
+     "sure": 0.75,
+     "pitch_hz": 387.3,
+     "range_st": 6.3,
+     "spread_st": 2.14,
+     "loud_db": 8.3,
+     "same": 0.6,
+     "score": 12.14
+    },
+    {
+     "take": 1,
+     "heard": "On Thursday!",
+     "words": [
+      [
+       "On",
+       0,
+       0.3
+      ],
+      [
+       "Thursday!",
+       0.3,
+       0.88
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.25,
+     "long": 1.19,
+     "clip": 0.0,
+     "sure": 0.66,
+     "pitch_hz": 343.1,
+     "range_st": 6.0,
+     "spread_st": 2.37,
+     "loud_db": 9.2,
+     "same": 0.6,
+     "score": 11.92
+    },
+    {
+     "take": 2,
+     "heard": "ON THURSDAY!",
+     "words": [
+      [
+       "ON",
+       0,
+       0.24
+      ],
+      [
+       "THURSDAY!",
+       0.24,
+       1.06
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.23,
+     "long": 1.17,
+     "clip": 0.0,
+     "sure": 0.54,
+     "pitch_hz": 457.9,
+     "range_st": 4.9,
+     "spread_st": 1.5,
+     "loud_db": 8.1,
+     "same": 0.65,
+     "score": 11.78
+    },
+    {
+     "take": 3,
+     "heard": "on THURSDAY!",
+     "words": [
+      [
+       "on",
+       0,
+       0.16
+      ],
+      [
+       "THURSDAY!",
+       0.16,
+       0.86
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.02,
+     "long": 0.97,
+     "clip": 0.0,
+     "sure": 0.67,
+     "pitch_hz": 398.7,
+     "range_st": 8.3,
+     "spread_st": 3.13,
+     "loud_db": 6.1,
+     "same": 0.5,
+     "score": 11.41
+    },
+    {
+     "take": 4,
+     "heard": "On Thursday!",
+     "words": [
+      [
+       "On",
+       0,
+       0.46
+      ],
+      [
+       "Thursday!",
+       0.46,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.75,
+     "long": 1.67,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 281.9,
+     "range_st": 12.1,
+     "spread_st": 4.56,
+     "loud_db": 6.8,
+     "same": 0.54,
+     "score": 10.16
+    }
+   ]
+  },
+  {
+   "line": 20,
+   "who": "N",
+   "text": "Uh oh...",
+   "take": 1,
+   "heard": "Uh -oh!",
+   "words": [
+    [
+     "Uh",
+     0,
+     0.28
+    ],
+    [
+     "-oh!",
+     0.28,
+     0.54
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 0.76,
+   "long": 0.97,
+   "clip": 0.0,
+   "sure": 0.7,
+   "pitch_hz": 270.7,
+   "range_st": 18.7,
+   "spread_st": 8.12,
+   "loud_db": 4.5,
+   "same": 0.51,
+   "score": 12.15,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Uh -oh.",
+     "words": [
+      [
+       "Uh",
+       0,
+       0.26
+      ],
+      [
+       "-oh.",
+       0.26,
+       0.52
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.84,
+     "long": 1.07,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 618.4,
+     "range_st": 4.8,
+     "spread_st": 2.01,
+     "loud_db": 8.4,
+     "same": 0.48,
+     "score": 11.19
+    },
+    {
+     "take": 1,
+     "heard": "Uh -oh!",
+     "words": [
+      [
+       "Uh",
+       0,
+       0.28
+      ],
+      [
+       "-oh!",
+       0.28,
+       0.54
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.76,
+     "long": 0.97,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 270.7,
+     "range_st": 18.7,
+     "spread_st": 8.12,
+     "loud_db": 4.5,
+     "same": 0.51,
+     "score": 12.15
+    },
+    {
+     "take": 2,
+     "heard": "Uh -oh.",
+     "words": [
+      [
+       "Uh",
+       0,
+       0.14
+      ],
+      [
+       "-oh.",
+       0.14,
+       0.34
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.69,
+     "long": 0.88,
+     "clip": 0.0,
+     "sure": 0.73,
+     "pitch_hz": 204.6,
+     "range_st": 7.8,
+     "spread_st": 3.43,
+     "loud_db": 8.1,
+     "same": 0.53,
+     "score": 11.79
+    },
+    {
+     "take": 3,
+     "heard": "Oh!",
+     "words": [
+      [
+       "Oh!",
+       0,
+       0.28
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 0.96,
+     "long": 1.23,
+     "clip": 0.0,
+     "sure": 0.5,
+     "pitch_hz": 552.5,
+     "range_st": 6.4,
+     "spread_st": 2.02,
+     "loud_db": 9.3,
+     "same": 0.58,
+     "score": 7.77
+    },
+    {
+     "take": 4,
+     "heard": "Uh -oh!",
+     "words": [
+      [
+       "Uh",
+       0,
+       0.2
+      ],
+      [
+       "-oh!",
+       0.2,
+       0.5
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.65,
+     "long": 0.83,
+     "clip": 0.0,
+     "sure": 0.76,
+     "pitch_hz": 223.7,
+     "range_st": 6.6,
+     "spread_st": 2.58,
+     "loud_db": 7.4,
+     "same": 0.5,
+     "score": 11.54
+    }
+   ]
+  }
+ ]
+}

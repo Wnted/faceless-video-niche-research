@@ -1,0 +1,894 @@
+{
+ "name": "cartoon",
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "line": 2,
+   "who": "C",
+   "text": "For WHAT?!",
+   "take": 2,
+   "heard": "For what?",
+   "words": [
+    [
+     "For",
+     0,
+     0.34
+    ],
+    [
+     "what?",
+     0.34,
+     0.64
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 0.85,
+   "long": 0.93,
+   "clip": 0.0,
+   "sure": 0.85,
+   "pitch_hz": 0,
+   "range_st": 0.0,
+   "spread_st": 0.0,
+   "loud_db": 8.4,
+   "same": null,
+   "score": 12.54,
+   "all": [
+    {
+     "take": 0,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.36
+      ],
+      [
+       "what?",
+       0.36,
+       0.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.96,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 8.9,
+     "same": null,
+     "score": 12.09
+    },
+    {
+     "take": 1,
+     "heard": "For WHA Mile -Second Buyer",
+     "words": [
+      [
+       "For",
+       0,
+       0.28
+      ],
+      [
+       "WHA",
+       0.28,
+       1.58
+      ],
+      [
+       "Mile",
+       1.58,
+       1.94
+      ],
+      [
+       "-Second",
+       1.94,
+       2.38
+      ],
+      [
+       "Buyer",
+       2.38,
+       2.92
+      ]
+     ],
+     "match": 0.29,
+     "seconds": 2.95,
+     "long": 3.22,
+     "clip": 0.0,
+     "sure": 0.59,
+     "pitch_hz": 154.2,
+     "range_st": 15.5,
+     "spread_st": 5.22,
+     "loud_db": 5.8,
+     "same": null,
+     "score": -11.57
+    },
+    {
+     "take": 2,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.34
+      ],
+      [
+       "what?",
+       0.34,
+       0.64
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.85,
+     "long": 0.93,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 8.4,
+     "same": null,
+     "score": 12.54
+    },
+    {
+     "take": 3,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.66
+      ],
+      [
+       "what?",
+       0.66,
+       1.3
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.63,
+     "long": 1.78,
+     "clip": 0.0,
+     "sure": 0.58,
+     "pitch_hz": 147.6,
+     "range_st": 13.4,
+     "spread_st": 5.24,
+     "loud_db": 6.3,
+     "same": null,
+     "score": 8.01
+    },
+    {
+     "take": 4,
+     "heard": "For what? WHA",
+     "words": [
+      [
+       "For",
+       0,
+       0.28
+      ],
+      [
+       "what?",
+       0.28,
+       0.86
+      ],
+      [
+       "WHA",
+       1.96,
+       2.38
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 2.5,
+     "long": 2.73,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 152.8,
+     "range_st": 22.7,
+     "spread_st": 6.92,
+     "loud_db": 7.5,
+     "same": null,
+     "score": -1.52
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "who": "N",
+   "text": "Our match is in SPACE!",
+   "take": 3,
+   "heard": "Our match is in space!",
+   "words": [
+    [
+     "Our",
+     0,
+     0.18
+    ],
+    [
+     "match",
+     0.18,
+     0.38
+    ],
+    [
+     "is",
+     0.38,
+     0.56
+    ],
+    [
+     "in",
+     0.56,
+     0.72
+    ],
+    [
+     "space!",
+     0.72,
+     1.16
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.54,
+   "long": 0.9,
+   "clip": 0.0,
+   "sure": 0.85,
+   "pitch_hz": 122.0,
+   "range_st": 19.1,
+   "spread_st": 5.78,
+   "loud_db": 6.4,
+   "same": null,
+   "score": 13.88,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Our match is in space!",
+     "words": [
+      [
+       "Our",
+       0,
+       0.18
+      ],
+      [
+       "match",
+       0.18,
+       0.44
+      ],
+      [
+       "is",
+       0.44,
+       0.68
+      ],
+      [
+       "in",
+       0.68,
+       0.88
+      ],
+      [
+       "space!",
+       0.88,
+       1.44
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.79,
+     "long": 1.04,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 114.5,
+     "range_st": 3.8,
+     "spread_st": 1.11,
+     "loud_db": 8.0,
+     "same": null,
+     "score": 12.66
+    },
+    {
+     "take": 1,
+     "heard": "or matches in space!",
+     "words": [
+      [
+       "or",
+       0,
+       0.12
+      ],
+      [
+       "matches",
+       0.12,
+       0.5
+      ],
+      [
+       "in",
+       0.5,
+       0.7
+      ],
+      [
+       "space!",
+       0.7,
+       1.14
+      ]
+     ],
+     "match": 0.44,
+     "seconds": 1.56,
+     "long": 0.91,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 288.5,
+     "range_st": 12.6,
+     "spread_st": 4.38,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 7.65
+    },
+    {
+     "take": 2,
+     "heard": "Our match is in space",
+     "words": [
+      [
+       "Our",
+       0,
+       0.28
+      ],
+      [
+       "match",
+       0.28,
+       0.58
+      ],
+      [
+       "is",
+       0.58,
+       0.74
+      ],
+      [
+       "in",
+       0.74,
+       0.9
+      ],
+      [
+       "space",
+       0.9,
+       1.28
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.56,
+     "long": 0.91,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 237.0,
+     "range_st": 11.5,
+     "spread_st": 3.68,
+     "loud_db": 7.1,
+     "same": null,
+     "score": 13.49
+    },
+    {
+     "take": 3,
+     "heard": "Our match is in space!",
+     "words": [
+      [
+       "Our",
+       0,
+       0.18
+      ],
+      [
+       "match",
+       0.18,
+       0.38
+      ],
+      [
+       "is",
+       0.38,
+       0.56
+      ],
+      [
+       "in",
+       0.56,
+       0.72
+      ],
+      [
+       "space!",
+       0.72,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.54,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 122.0,
+     "range_st": 19.1,
+     "spread_st": 5.78,
+     "loud_db": 6.4,
+     "same": null,
+     "score": 13.88
+    },
+    {
+     "take": 4,
+     "heard": "Our match is in space!",
+     "words": [
+      [
+       "Our",
+       0,
+       0.16
+      ],
+      [
+       "match",
+       0.16,
+       0.42
+      ],
+      [
+       "is",
+       0.42,
+       0.58
+      ],
+      [
+       "in",
+       0.58,
+       0.72
+      ],
+      [
+       "space!",
+       0.72,
+       1.12
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.43,
+     "long": 0.83,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 107.4,
+     "range_st": 7.6,
+     "spread_st": 2.29,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 13.16
+    }
+   ]
+  },
+  {
+   "line": 18,
+   "who": "K",
+   "text": "Nobody can LEAVE!",
+   "take": 2,
+   "heard": "Nobody can leave.",
+   "words": [
+    [
+     "Nobody",
+     0,
+     0.4
+    ],
+    [
+     "can",
+     0.4,
+     0.74
+    ],
+    [
+     "leave.",
+     0.74,
+     1.14
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.41,
+   "long": 1.02,
+   "clip": 0.0,
+   "sure": 0.94,
+   "pitch_hz": 141.0,
+   "range_st": 16.1,
+   "spread_st": 4.99,
+   "loud_db": 7.3,
+   "same": null,
+   "score": 14.15,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Nobody can leave.",
+     "words": [
+      [
+       "Nobody",
+       0,
+       0.36
+      ],
+      [
+       "can",
+       0.36,
+       0.72
+      ],
+      [
+       "leave.",
+       0.72,
+       1.18
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.42,
+     "long": 1.03,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 173.6,
+     "range_st": 13.6,
+     "spread_st": 4.8,
+     "loud_db": 7.0,
+     "same": null,
+     "score": 13.95
+    },
+    {
+     "take": 1,
+     "heard": "Nobody can leave",
+     "words": [
+      [
+       "Nobody",
+       0,
+       0.28
+      ],
+      [
+       "can",
+       0.28,
+       0.74
+      ],
+      [
+       "leave",
+       0.74,
+       1.28
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.58,
+     "long": 1.14,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 141.8,
+     "range_st": 17.1,
+     "spread_st": 5.38,
+     "loud_db": 8.8,
+     "same": null,
+     "score": 13.68
+    },
+    {
+     "take": 2,
+     "heard": "Nobody can leave.",
+     "words": [
+      [
+       "Nobody",
+       0,
+       0.4
+      ],
+      [
+       "can",
+       0.4,
+       0.74
+      ],
+      [
+       "leave.",
+       0.74,
+       1.14
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.41,
+     "long": 1.02,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 141.0,
+     "range_st": 16.1,
+     "spread_st": 4.99,
+     "loud_db": 7.3,
+     "same": null,
+     "score": 14.15
+    },
+    {
+     "take": 3,
+     "heard": "Nobody can leave!",
+     "words": [
+      [
+       "Nobody",
+       0,
+       0.34
+      ],
+      [
+       "can",
+       0.34,
+       0.8
+      ],
+      [
+       "leave!",
+       0.8,
+       1.4
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.68,
+     "long": 1.21,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 136.1,
+     "range_st": 27.4,
+     "spread_st": 9.54,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 14.04
+    },
+    {
+     "take": 4,
+     "heard": "Nobody can. Leave.",
+     "words": [
+      [
+       "Nobody",
+       0,
+       0.6
+      ],
+      [
+       "can.",
+       0.6,
+       1.06
+      ],
+      [
+       "Leave.",
+       1.64,
+       1.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.23,
+     "long": 1.61,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 165.7,
+     "range_st": 18.1,
+     "spread_st": 5.93,
+     "loud_db": 6.9,
+     "same": null,
+     "score": 12.85
+    }
+   ]
+  },
+  {
+   "line": 26,
+   "who": "G",
+   "text": "How much did you get?",
+   "take": 3,
+   "heard": "How much did you get?",
+   "words": [
+    [
+     "How",
+     0,
+     0.14
+    ],
+    [
+     "much",
+     0.14,
+     0.28
+    ],
+    [
+     "did",
+     0.28,
+     0.5
+    ],
+    [
+     "you",
+     0.5,
+     0.6
+    ],
+    [
+     "get?",
+     0.6,
+     0.86
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.12,
+   "long": 0.68,
+   "clip": 0.0,
+   "sure": 0.92,
+   "pitch_hz": 210.0,
+   "range_st": 11.7,
+   "spread_st": 4.13,
+   "loud_db": 7.2,
+   "same": null,
+   "score": 13.71,
+   "all": [
+    {
+     "take": 0,
+     "heard": "How much did you get?",
+     "words": [
+      [
+       "How",
+       0,
+       0.58
+      ],
+      [
+       "much",
+       0.58,
+       0.76
+      ],
+      [
+       "did",
+       0.76,
+       1.0
+      ],
+      [
+       "you",
+       1.0,
+       1.12
+      ],
+      [
+       "get?",
+       1.12,
+       1.36
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.64,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 233.0,
+     "range_st": 6.9,
+     "spread_st": 2.52,
+     "loud_db": 9.3,
+     "same": null,
+     "score": 12.52
+    },
+    {
+     "take": 1,
+     "heard": "Much did you get?",
+     "words": [
+      [
+       "Much",
+       0,
+       0.22
+      ],
+      [
+       "did",
+       0.22,
+       0.44
+      ],
+      [
+       "you",
+       0.44,
+       0.56
+      ],
+      [
+       "get?",
+       0.56,
+       0.84
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 1.12,
+     "long": 0.68,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 237.0,
+     "range_st": 7.4,
+     "spread_st": 2.68,
+     "loud_db": 8.1,
+     "same": null,
+     "score": 12.07
+    },
+    {
+     "take": 2,
+     "heard": "How much did you get?",
+     "words": [
+      [
+       "How",
+       0.22,
+       0.72
+      ],
+      [
+       "much",
+       0.72,
+       0.86
+      ],
+      [
+       "did",
+       0.86,
+       1.06
+      ],
+      [
+       "you",
+       1.06,
+       1.16
+      ],
+      [
+       "get?",
+       1.16,
+       1.46
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.83,
+     "long": 1.11,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 270.7,
+     "range_st": 4.2,
+     "spread_st": 1.4,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 11.45
+    },
+    {
+     "take": 3,
+     "heard": "How much did you get?",
+     "words": [
+      [
+       "How",
+       0,
+       0.14
+      ],
+      [
+       "much",
+       0.14,
+       0.28
+      ],
+      [
+       "did",
+       0.28,
+       0.5
+      ],
+      [
+       "you",
+       0.5,
+       0.6
+      ],
+      [
+       "get?",
+       0.6,
+       0.86
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.12,
+     "long": 0.68,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 210.0,
+     "range_st": 11.7,
+     "spread_st": 4.13,
+     "loud_db": 7.2,
+     "same": null,
+     "score": 13.71
+    },
+    {
+     "take": 4,
+     "heard": "How much did you get?",
+     "words": [
+      [
+       "How",
+       0,
+       0
+      ],
+      [
+       "much",
+       0,
+       0.28
+      ],
+      [
+       "did",
+       0.28,
+       0.5
+      ],
+      [
+       "you",
+       0.5,
+       0.64
+      ],
+      [
+       "get?",
+       0.64,
+       0.88
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.2,
+     "long": 0.73,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 211.8,
+     "range_st": 7.7,
+     "spread_st": 2.36,
+     "loud_db": 7.0,
+     "same": null,
+     "score": 13.19
+    }
+   ]
+  }
+ ]
+}

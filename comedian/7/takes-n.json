@@ -1,0 +1,712 @@
+{
+ "name": "comedian",
+ "engine": "qwen-design",
+ "lines": [
+  {
+   "line": 7,
+   "who": "N",
+   "text": "So Grandpa went AFTER it!",
+   "take": 2,
+   "heard": "So Grandpa went after it!",
+   "words": [
+    [
+     "So",
+     0,
+     0.16
+    ],
+    [
+     "Grandpa",
+     0.16,
+     0.6
+    ],
+    [
+     "went",
+     0.6,
+     0.76
+    ],
+    [
+     "after",
+     0.76,
+     1.06
+    ],
+    [
+     "it!",
+     1.06,
+     1.34
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.45,
+   "long": 0.76,
+   "clip": 0.0,
+   "sure": 0.9,
+   "pitch_hz": 336.2,
+   "range_st": 13.7,
+   "spread_st": 4.63,
+   "loud_db": 8.6,
+   "same": 0.64,
+   "score": 13.43,
+   "all": [
+    {
+     "take": 0,
+     "heard": "So grandpa went after it",
+     "words": [
+      [
+       "So",
+       0,
+       0.22
+      ],
+      [
+       "grandpa",
+       0.22,
+       0.64
+      ],
+      [
+       "went",
+       0.64,
+       0.8
+      ],
+      [
+       "after",
+       0.8,
+       1.14
+      ],
+      [
+       "it",
+       1.14,
+       1.5
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.52,
+     "long": 0.79,
+     "clip": 0.0,
+     "sure": 0.93,
+     "pitch_hz": 254.8,
+     "range_st": 6.6,
+     "spread_st": 2.18,
+     "loud_db": 8.5,
+     "same": 0.64,
+     "score": 12.86
+    },
+    {
+     "take": 1,
+     "heard": "So Grandpa went after it!",
+     "words": [
+      [
+       "So",
+       0,
+       0.14
+      ],
+      [
+       "Grandpa",
+       0.14,
+       0.52
+      ],
+      [
+       "went",
+       0.52,
+       0.7
+      ],
+      [
+       "after",
+       0.7,
+       1.02
+      ],
+      [
+       "it!",
+       1.02,
+       1.26
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.36,
+     "long": 0.71,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 360.3,
+     "range_st": 6.9,
+     "spread_st": 2.42,
+     "loud_db": 7.8,
+     "same": 0.58,
+     "score": 12.45
+    },
+    {
+     "take": 2,
+     "heard": "So Grandpa went after it!",
+     "words": [
+      [
+       "So",
+       0,
+       0.16
+      ],
+      [
+       "Grandpa",
+       0.16,
+       0.6
+      ],
+      [
+       "went",
+       0.6,
+       0.76
+      ],
+      [
+       "after",
+       0.76,
+       1.06
+      ],
+      [
+       "it!",
+       1.06,
+       1.34
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.45,
+     "long": 0.76,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 336.2,
+     "range_st": 13.7,
+     "spread_st": 4.63,
+     "loud_db": 8.6,
+     "same": 0.64,
+     "score": 13.43
+    },
+    {
+     "take": 3,
+     "heard": "So grandpa went after it",
+     "words": [
+      [
+       "So",
+       0,
+       0.28
+      ],
+      [
+       "grandpa",
+       0.28,
+       0.84
+      ],
+      [
+       "went",
+       0.84,
+       1.14
+      ],
+      [
+       "after",
+       1.14,
+       1.46
+      ],
+      [
+       "it",
+       1.46,
+       1.92
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.99,
+     "long": 1.04,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 417.5,
+     "range_st": 7.2,
+     "spread_st": 2.58,
+     "loud_db": 8.3,
+     "same": 0.61,
+     "score": 11.79
+    },
+    {
+     "take": 4,
+     "heard": "So Grandpa went after it!",
+     "words": [
+      [
+       "So",
+       0,
+       0.36
+      ],
+      [
+       "Grandpa",
+       0.36,
+       0.82
+      ],
+      [
+       "went",
+       0.82,
+       1.02
+      ],
+      [
+       "after",
+       1.02,
+       1.5
+      ],
+      [
+       "it!",
+       1.5,
+       1.88
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.0,
+     "long": 1.04,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 387.3,
+     "range_st": 4.5,
+     "spread_st": 1.55,
+     "loud_db": 9.0,
+     "same": 0.62,
+     "score": 11.61
+    }
+   ]
+  },
+  {
+   "line": 15,
+   "who": "G",
+   "text": "FINE! I'll buy it BACK!",
+   "take": 1,
+   "heard": "Fine! I'll buy it back!",
+   "words": [
+    [
+     "Fine!",
+     0,
+     0.42
+    ],
+    [
+     "I'll",
+     0.72,
+     0.82
+    ],
+    [
+     "buy",
+     0.82,
+     0.96
+    ],
+    [
+     "it",
+     0.96,
+     1.1
+    ],
+    [
+     "back!",
+     1.1,
+     1.38
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.69,
+   "long": 0.95,
+   "clip": 0.0,
+   "sure": 0.97,
+   "pitch_hz": 452.7,
+   "range_st": 14.1,
+   "spread_st": 4.99,
+   "loud_db": 10.0,
+   "same": 0.6,
+   "score": 13.42,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Fine I'll bite back",
+     "words": [
+      [
+       "Fine",
+       0,
+       0.4
+      ],
+      [
+       "I'll",
+       0.4,
+       0.94
+      ],
+      [
+       "bite",
+       0.94,
+       1.18
+      ],
+      [
+       "back",
+       1.18,
+       1.7
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.88,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 431.0,
+     "range_st": 22.1,
+     "spread_st": 8.27,
+     "loud_db": 10.4,
+     "same": 0.49,
+     "score": 8.86
+    },
+    {
+     "take": 1,
+     "heard": "Fine! I'll buy it back!",
+     "words": [
+      [
+       "Fine!",
+       0,
+       0.42
+      ],
+      [
+       "I'll",
+       0.72,
+       0.82
+      ],
+      [
+       "buy",
+       0.82,
+       0.96
+      ],
+      [
+       "it",
+       0.96,
+       1.1
+      ],
+      [
+       "back!",
+       1.1,
+       1.38
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.69,
+     "long": 0.95,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 452.7,
+     "range_st": 14.1,
+     "spread_st": 4.99,
+     "loud_db": 10.0,
+     "same": 0.6,
+     "score": 13.42
+    },
+    {
+     "take": 2,
+     "heard": "Fine! I'll buy it back!",
+     "words": [
+      [
+       "Fine!",
+       0,
+       0.38
+      ],
+      [
+       "I'll",
+       0.62,
+       0.72
+      ],
+      [
+       "buy",
+       0.72,
+       0.88
+      ],
+      [
+       "it",
+       0.88,
+       1.06
+      ],
+      [
+       "back!",
+       1.06,
+       1.4
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.67,
+     "long": 0.94,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 432.2,
+     "range_st": 3.1,
+     "spread_st": 0.99,
+     "loud_db": 8.1,
+     "same": 0.43,
+     "score": 11.37
+    },
+    {
+     "take": 3,
+     "heard": "Fine, I'll buy it back!",
+     "words": [
+      [
+       "Fine,",
+       0.08,
+       0.4
+      ],
+      [
+       "I'll",
+       0.54,
+       0.64
+      ],
+      [
+       "buy",
+       0.64,
+       0.8
+      ],
+      [
+       "it",
+       0.8,
+       0.96
+      ],
+      [
+       "back!",
+       0.96,
+       1.28
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.57,
+     "long": 0.88,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 357.2,
+     "range_st": 5.4,
+     "spread_st": 1.93,
+     "loud_db": 9.2,
+     "same": 0.49,
+     "score": 11.93
+    },
+    {
+     "take": 4,
+     "heard": "Fine I'll buy it back",
+     "words": [
+      [
+       "Fine",
+       0,
+       0.36
+      ],
+      [
+       "I'll",
+       0.36,
+       0.84
+      ],
+      [
+       "buy",
+       0.84,
+       1.04
+      ],
+      [
+       "it",
+       1.04,
+       1.2
+      ],
+      [
+       "back",
+       1.2,
+       1.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.83,
+     "long": 1.03,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 404.5,
+     "range_st": 11.2,
+     "spread_st": 3.6,
+     "loud_db": 8.0,
+     "same": 0.58,
+     "score": 12.43
+    }
+   ]
+  },
+  {
+   "line": 23,
+   "who": "N",
+   "text": "Including the SOUP.",
+   "take": 4,
+   "heard": "...including the soup.",
+   "words": [
+    [
+     "...including",
+     0,
+     0.54
+    ],
+    [
+     "the",
+     0.54,
+     0.84
+    ],
+    [
+     "soup.",
+     0.84,
+     1.22
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.48,
+   "long": 0.98,
+   "clip": 0.0,
+   "sure": 0.8,
+   "pitch_hz": 107.8,
+   "range_st": 9.7,
+   "spread_st": 2.57,
+   "loud_db": 8.4,
+   "same": 0.64,
+   "score": 12.81,
+   "all": [
+    {
+     "take": 0,
+     "heard": "including the soup.",
+     "words": [
+      [
+       "including",
+       0,
+       0.44
+      ],
+      [
+       "the",
+       0.44,
+       0.72
+      ],
+      [
+       "soup.",
+       0.72,
+       1.06
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.38,
+     "long": 0.91,
+     "clip": 0.0,
+     "sure": 0.77,
+     "pitch_hz": 170.6,
+     "range_st": 11.5,
+     "spread_st": 3.82,
+     "loud_db": 6.6,
+     "same": 0.62,
+     "score": 12.69
+    },
+    {
+     "take": 1,
+     "heard": "Including the soup.",
+     "words": [
+      [
+       "Including",
+       0,
+       0.4
+      ],
+      [
+       "the",
+       0.4,
+       0.62
+      ],
+      [
+       "soup.",
+       0.62,
+       0.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.2,
+     "long": 0.79,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 166.2,
+     "range_st": 7.1,
+     "spread_st": 2.64,
+     "loud_db": 6.6,
+     "same": 0.6,
+     "score": 12.3
+    },
+    {
+     "take": 2,
+     "heard": "Including the soup.",
+     "words": [
+      [
+       "Including",
+       0,
+       0.54
+      ],
+      [
+       "the",
+       0.54,
+       0.78
+      ],
+      [
+       "soup.",
+       0.78,
+       1.06
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.32,
+     "long": 0.87,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 192.5,
+     "range_st": 7.3,
+     "spread_st": 2.43,
+     "loud_db": 7.5,
+     "same": 0.66,
+     "score": 12.7
+    },
+    {
+     "take": 3,
+     "heard": "including the soup.",
+     "words": [
+      [
+       "including",
+       0,
+       0.54
+      ],
+      [
+       "the",
+       0.54,
+       0.94
+      ],
+      [
+       "soup.",
+       0.94,
+       1.34
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.6,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 221.2,
+     "range_st": 11.2,
+     "spread_st": 3.81,
+     "loud_db": 6.4,
+     "same": 0.58,
+     "score": 12.17
+    },
+    {
+     "take": 4,
+     "heard": "...including the soup.",
+     "words": [
+      [
+       "...including",
+       0,
+       0.54
+      ],
+      [
+       "the",
+       0.54,
+       0.84
+      ],
+      [
+       "soup.",
+       0.84,
+       1.22
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.48,
+     "long": 0.98,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 107.8,
+     "range_st": 9.7,
+     "spread_st": 2.57,
+     "loud_db": 8.4,
+     "same": 0.64,
+     "score": 12.81
+    }
+   ]
+  }
+ ]
+}

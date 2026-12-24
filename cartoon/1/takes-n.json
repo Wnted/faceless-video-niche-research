@@ -1,0 +1,864 @@
+{
+ "name": "cartoon",
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "line": 1,
+   "who": "G",
+   "text": "I want a REFUND!",
+   "take": 1,
+   "heard": "I want a refund!",
+   "words": [
+    [
+     "I",
+     0,
+     0.18
+    ],
+    [
+     "want",
+     0.18,
+     0.32
+    ],
+    [
+     "a",
+     0.32,
+     0.5
+    ],
+    [
+     "refund!",
+     0.5,
+     0.92
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.3,
+   "long": 0.99,
+   "clip": 0.0,
+   "sure": 0.92,
+   "pitch_hz": 360.4,
+   "range_st": 19.1,
+   "spread_st": 6.24,
+   "loud_db": 5.9,
+   "same": null,
+   "score": 14.04,
+   "all": [
+    {
+     "take": 0,
+     "heard": "on to REFUND!",
+     "words": [
+      [
+       "on",
+       0,
+       0.26
+      ],
+      [
+       "to",
+       0.26,
+       0.46
+      ],
+      [
+       "REFUND!",
+       0.46,
+       1.34
+      ]
+     ],
+     "match": 0.29,
+     "seconds": 1.43,
+     "long": 1.09,
+     "clip": 0.0,
+     "sure": 0.55,
+     "pitch_hz": 268.4,
+     "range_st": 13.2,
+     "spread_st": 4.4,
+     "loud_db": 7.4,
+     "same": null,
+     "score": 5.3
+    },
+    {
+     "take": 1,
+     "heard": "I want a refund!",
+     "words": [
+      [
+       "I",
+       0,
+       0.18
+      ],
+      [
+       "want",
+       0.18,
+       0.32
+      ],
+      [
+       "a",
+       0.32,
+       0.5
+      ],
+      [
+       "refund!",
+       0.5,
+       0.92
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.3,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 360.4,
+     "range_st": 19.1,
+     "spread_st": 6.24,
+     "loud_db": 5.9,
+     "same": null,
+     "score": 14.04
+    },
+    {
+     "take": 2,
+     "heard": "I want a refund.",
+     "words": [
+      [
+       "I",
+       0,
+       0.2
+      ],
+      [
+       "want",
+       0.2,
+       0.4
+      ],
+      [
+       "a",
+       0.4,
+       0.58
+      ],
+      [
+       "refund.",
+       0.58,
+       1.1
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.51,
+     "long": 1.15,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 250.4,
+     "range_st": 20.0,
+     "spread_st": 5.78,
+     "loud_db": 7.2,
+     "same": null,
+     "score": 13.27
+    },
+    {
+     "take": 3,
+     "heard": "Want a refund?",
+     "words": [
+      [
+       "Want",
+       0,
+       0.26
+      ],
+      [
+       "a",
+       0.26,
+       0.42
+      ],
+      [
+       "refund?",
+       0.42,
+       0.84
+      ]
+     ],
+     "match": 0.86,
+     "seconds": 1.18,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 263.0,
+     "range_st": 12.6,
+     "spread_st": 4.07,
+     "loud_db": 6.4,
+     "same": null,
+     "score": 11.8
+    },
+    {
+     "take": 4,
+     "heard": "or the Wanta Refund.",
+     "words": [
+      [
+       "or",
+       0,
+       0.14
+      ],
+      [
+       "the",
+       0.14,
+       0.26
+      ],
+      [
+       "Wanta",
+       0.26,
+       0.66
+      ],
+      [
+       "Refund.",
+       0.66,
+       1.42
+      ]
+     ],
+     "match": 0.25,
+     "seconds": 1.6,
+     "long": 1.22,
+     "clip": 0.0,
+     "sure": 0.55,
+     "pitch_hz": 287.7,
+     "range_st": 12.2,
+     "spread_st": 3.6,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 4.08
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "who": "W",
+   "text": "I feel AMAZING!",
+   "take": 0,
+   "heard": "I feel amazing.",
+   "words": [
+    [
+     "I",
+     0,
+     0.18
+    ],
+    [
+     "feel",
+     0.18,
+     0.44
+    ],
+    [
+     "amazing.",
+     0.44,
+     1.3
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.46,
+   "long": 1.17,
+   "clip": 0.0,
+   "sure": 0.79,
+   "pitch_hz": 191.4,
+   "range_st": 18.8,
+   "spread_st": 7.25,
+   "loud_db": 7.6,
+   "same": null,
+   "score": 13.79,
+   "all": [
+    {
+     "take": 0,
+     "heard": "I feel amazing.",
+     "words": [
+      [
+       "I",
+       0,
+       0.18
+      ],
+      [
+       "feel",
+       0.18,
+       0.44
+      ],
+      [
+       "amazing.",
+       0.44,
+       1.3
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.46,
+     "long": 1.17,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 191.4,
+     "range_st": 18.8,
+     "spread_st": 7.25,
+     "loud_db": 7.6,
+     "same": null,
+     "score": 13.79
+    },
+    {
+     "take": 1,
+     "heard": "I feel A -amazing!",
+     "words": [
+      [
+       "I",
+       0,
+       0.18
+      ],
+      [
+       "feel",
+       0.18,
+       0.36
+      ],
+      [
+       "A",
+       0.36,
+       0.68
+      ],
+      [
+       "-amazing!",
+       0.68,
+       1.18
+      ]
+     ],
+     "match": 0.86,
+     "seconds": 1.36,
+     "long": 1.09,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 119.2,
+     "range_st": 30.6,
+     "spread_st": 10.32,
+     "loud_db": 6.1,
+     "same": null,
+     "score": 12.32
+    },
+    {
+     "take": 2,
+     "heard": "I feel I'm zing",
+     "words": [
+      [
+       "I",
+       0,
+       0.1
+      ],
+      [
+       "feel",
+       0.1,
+       0.38
+      ],
+      [
+       "I'm",
+       0.38,
+       1.08
+      ],
+      [
+       "zing",
+       1.08,
+       1.72
+      ]
+     ],
+     "match": 0.57,
+     "seconds": 1.81,
+     "long": 1.45,
+     "clip": 0.0,
+     "sure": 0.64,
+     "pitch_hz": 127.8,
+     "range_st": 22.0,
+     "spread_st": 8.64,
+     "loud_db": 6.9,
+     "same": null,
+     "score": 8.81
+    },
+    {
+     "take": 3,
+     "heard": "I feel A -amazing!",
+     "words": [
+      [
+       "I",
+       0,
+       0.16
+      ],
+      [
+       "feel",
+       0.16,
+       0.42
+      ],
+      [
+       "A",
+       0.42,
+       0.84
+      ],
+      [
+       "-amazing!",
+       0.84,
+       1.56
+      ]
+     ],
+     "match": 0.86,
+     "seconds": 1.84,
+     "long": 1.47,
+     "clip": 0.0,
+     "sure": 0.77,
+     "pitch_hz": 233.0,
+     "range_st": 19.1,
+     "spread_st": 5.83,
+     "loud_db": 4.6,
+     "same": null,
+     "score": 11.82
+    },
+    {
+     "take": 4,
+     "heard": "I feel a -m -a -zing!",
+     "words": [
+      [
+       "I",
+       0,
+       0.28
+      ],
+      [
+       "feel",
+       0.28,
+       0.6
+      ],
+      [
+       "a",
+       0.6,
+       1.0
+      ],
+      [
+       "-m",
+       1.0,
+       1.2
+      ],
+      [
+       "-a",
+       1.2,
+       1.64
+      ],
+      [
+       "-zing!",
+       1.64,
+       1.98
+      ]
+     ],
+     "match": 0.44,
+     "seconds": 2.19,
+     "long": 1.75,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 241.2,
+     "range_st": 28.1,
+     "spread_st": 9.62,
+     "loud_db": 5.7,
+     "same": null,
+     "score": 6.26
+    }
+   ]
+  },
+  {
+   "line": 17,
+   "who": "K",
+   "text": "Hi! I'm KEVIN!",
+   "take": 3,
+   "heard": "Hi, I'm Kevin.",
+   "words": [
+    [
+     "Hi,",
+     0,
+     0.32
+    ],
+    [
+     "I'm",
+     0.46,
+     0.94
+    ],
+    [
+     "Kevin.",
+     0.94,
+     1.28
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.52,
+   "long": 1.28,
+   "clip": 0.0,
+   "sure": 0.95,
+   "pitch_hz": 173.5,
+   "range_st": 18.2,
+   "spread_st": 6.2,
+   "loud_db": 8.7,
+   "same": null,
+   "score": 14.25,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Hi, I'm Kevin",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.34
+      ],
+      [
+       "I'm",
+       0.4,
+       0.94
+      ],
+      [
+       "Kevin",
+       0.94,
+       1.38
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.68,
+     "long": 1.42,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 162.8,
+     "range_st": 9.1,
+     "spread_st": 3.14,
+     "loud_db": 8.1,
+     "same": null,
+     "score": 13.62
+    },
+    {
+     "take": 1,
+     "heard": "Hi, I'm Kevin.",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.42
+      ],
+      [
+       "I'm",
+       0.64,
+       1.2
+      ],
+      [
+       "Kevin.",
+       1.2,
+       1.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.02,
+     "long": 1.71,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 192.5,
+     "range_st": 20.8,
+     "spread_st": 6.61,
+     "loud_db": 8.1,
+     "same": null,
+     "score": 13.03
+    },
+    {
+     "take": 2,
+     "heard": "Oh, I'm Kevin.",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.32
+      ],
+      [
+       "I'm",
+       0.6,
+       1.06
+      ],
+      [
+       "Kevin.",
+       1.06,
+       1.54
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.98,
+     "long": 1.67,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 214.9,
+     "range_st": 25.8,
+     "spread_st": 7.45,
+     "loud_db": 7.8,
+     "same": null,
+     "score": 10.05
+    },
+    {
+     "take": 3,
+     "heard": "Hi, I'm Kevin.",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.32
+      ],
+      [
+       "I'm",
+       0.46,
+       0.94
+      ],
+      [
+       "Kevin.",
+       0.94,
+       1.28
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.52,
+     "long": 1.28,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 173.5,
+     "range_st": 18.2,
+     "spread_st": 6.2,
+     "loud_db": 8.7,
+     "same": null,
+     "score": 14.25
+    },
+    {
+     "take": 4,
+     "heard": "Oh, I'm Kevin!",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.3
+      ],
+      [
+       "I'm",
+       0.54,
+       1.04
+      ],
+      [
+       "Kevin!",
+       1.04,
+       1.44
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.86,
+     "long": 1.57,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 192.0,
+     "range_st": 25.8,
+     "spread_st": 8.27,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 10.39
+    }
+   ]
+  },
+  {
+   "line": 25,
+   "who": "G",
+   "text": "Grandpa, NOOO!",
+   "take": 0,
+   "heard": "To grandpa no",
+   "words": [
+    [
+     "To",
+     0,
+     0.18
+    ],
+    [
+     "grandpa",
+     0.18,
+     0.7
+    ],
+    [
+     "no",
+     0.7,
+     1.28
+    ]
+   ],
+   "match": 0.8,
+   "seconds": 1.94,
+   "long": 1.64,
+   "clip": 0.0,
+   "sure": 0.45,
+   "pitch_hz": 281.9,
+   "range_st": 16.7,
+   "spread_st": 6.26,
+   "loud_db": 7.0,
+   "same": 0.63,
+   "score": 9.68,
+   "all": [
+    {
+     "take": 0,
+     "heard": "To grandpa no",
+     "words": [
+      [
+       "To",
+       0,
+       0.18
+      ],
+      [
+       "grandpa",
+       0.18,
+       0.7
+      ],
+      [
+       "no",
+       0.7,
+       1.28
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.94,
+     "long": 1.64,
+     "clip": 0.0,
+     "sure": 0.45,
+     "pitch_hz": 281.9,
+     "range_st": 16.7,
+     "spread_st": 6.26,
+     "loud_db": 7.0,
+     "same": 0.63,
+     "score": 9.68
+    },
+    {
+     "take": 1,
+     "heard": "Kiss me behind, Pa. No!",
+     "words": [
+      [
+       "Kiss",
+       0,
+       0.14
+      ],
+      [
+       "me",
+       0.14,
+       0.28
+      ],
+      [
+       "behind,",
+       0.28,
+       0.54
+      ],
+      [
+       "Pa.",
+       0.92,
+       0.92
+      ],
+      [
+       "No!",
+       1.46,
+       1.9
+      ]
+     ],
+     "match": 0.29,
+     "seconds": 2.2,
+     "long": 1.86,
+     "clip": 0.0,
+     "sure": 0.56,
+     "pitch_hz": 391.8,
+     "range_st": 19.4,
+     "spread_st": 7.28,
+     "loud_db": 7.8,
+     "same": 0.74,
+     "score": 4.11
+    },
+    {
+     "take": 2,
+     "heard": "Thank you very much, and I",
+     "words": [
+      [
+       "Thank",
+       0,
+       0.18
+      ],
+      [
+       "you",
+       0.18,
+       0.26
+      ],
+      [
+       "very",
+       0.26,
+       0.4
+      ],
+      [
+       "much,",
+       0.4,
+       0.86
+      ],
+      [
+       "and",
+       1.06,
+       1.22
+      ],
+      [
+       "I",
+       1.22,
+       1.58
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.73,
+     "long": 1.46,
+     "clip": 0.0,
+     "sure": 0.53,
+     "pitch_hz": 386.2,
+     "range_st": 18.4,
+     "spread_st": 6.09,
+     "loud_db": 6.4,
+     "same": 0.63,
+     "score": 2.53
+    },
+    {
+     "take": 3,
+     "heard": "You're going to go",
+     "words": [
+      [
+       "You're",
+       0,
+       0.28
+      ],
+      [
+       "going",
+       0.28,
+       0.38
+      ],
+      [
+       "to",
+       0.38,
+       0.54
+      ],
+      [
+       "go",
+       0.54,
+       0.84
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 2.43,
+     "long": 2.05,
+     "clip": 0.0,
+     "sure": 0.5,
+     "pitch_hz": 316.4,
+     "range_st": 15.0,
+     "spread_st": 5.54,
+     "loud_db": 5.7,
+     "same": 0.66,
+     "score": -0.81
+    },
+    {
+     "take": 4,
+     "heard": "in",
+     "words": [
+      [
+       "in",
+       2.82,
+       4.22
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 3.74,
+     "long": 3.16,
+     "clip": 0.0,
+     "sure": 0.21,
+     "pitch_hz": 295.2,
+     "range_st": 22.4,
+     "spread_st": 7.16,
+     "loud_db": 6.7,
+     "same": 0.67,
+     "score": -8.92
+    }
+   ]
+  }
+ ]
+}
