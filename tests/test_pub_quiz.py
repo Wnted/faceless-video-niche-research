@@ -214,11 +214,12 @@ def test_anything_asked_for_wins_and_a_closing_season_goes_first(monkeypatch):
 
 def test_the_calendar_to_the_end_of_february():
     sys.path.insert(0, str(ROOT / "tools")); import quiz_calendar as C
-    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 2, 28), late=9.6); kinds = {f"{s['date']:%m-%d}": s["kind"] for s in slots}
+    state = ROOT / "tests" / "fixtures" / "quiz_state_1224"  # the state of 24 December: the live one moves on with every video
+    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 2, 28), late=9.6, state=state); kinds = {f"{s['date']:%m-%d}": s["kind"] for s in slots}
     assert len(slots) == 19 and all(s["videos"] == 1 for s in slots) and kinds["12-26"] == "theme bible"
     assert [d for d, k in kinds.items() if k == "pub"] == ["12-30", "01-13", "01-27", "02-10", "02-24"]
-    assert {"superbowl-2027", "valentines-2027", "stpatricks-2027"} <= set(kinds.values()) and C.repeats(slots) == []
-    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 1, 13), fail=("2026-12-30",)); kinds = [s["kind"] for s in slots]
+    assert {"superbowl-2027", "valentines-2027", "stpatricks-2027"} <= set(kinds.values()) and not [r for r in C.repeats(C.past(state) + slots) if r[2] >= slots[0]["date"]]
+    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 1, 13), fail=("2026-12-30",), state=state); kinds = [s["kind"] for s in slots]
     assert kinds[1] == "theme animals" and slots[1]["videos"] == 1 and "::warning::pub quiz failed" in slots[1]["log"] and kinds[-1] == "pub"
 
 
