@@ -36,7 +36,15 @@ A new story needs a new shot function for every shot. That is the cost of this f
 - **What the upload adds:** like every Short, the affiliate line and the line to the newest long video. On a facts channel that puts links to sourced videos next to "Nothing in this video is true".
 
 ## State on 2026-12-24
-@@STATE@@
+abs-001 and abs-002 come from run 51568037818, abs-004 from run 51575654718, all in full size. After the first full render of the shadow story these were fixed: faces that came through the closed lift doors, a dentist hidden behind his chair, a hammer that pointed away from the sign, the boy standing in the road next to the bus. Speech-to-text hears every word of all three; the only differences are figures and spelling (450 for four fifty, 5g, neighbor). **No person has listened yet.** Changed after the two reviews: things float in the first frame of abs-001, the coins fly away, the shelf label is free, the egg shows that it is a film, the antivirus works until five, nobody runs on a road.
+
+| Story | Length | Shots | Words | Builder's opinion, not a test with viewers |
+|---|---|---|---|---|
+| abs-001 Grandma Returned Gravity | 49.5 s | 21 | 123 | Most jokes per second and a strong end |
+| abs-002 Our Internet Is a Chicken | 45.8 s | 20 | 116 | Clearest first second. The family eats the chicken at the end: funny for a teenager, sad for a small child |
+| abs-004 My Shadow Got a Better Job | 50.5 s | 20 | 119 | Most original picture and the best last line. The duck, giraffe and cow part is slower than the rest |
+
+The captions stay two thirds down instead of in the middle: the faces are in the middle.
 
 ## Turn it on
 1. The lead looks at the video and decides. A person listens to it. Put the file in scripts/absurd/ready/, copy `<id>-render.json` into the script as `render`, then `python src/absurd_core.py --looked abs-001 "name"`, `--heard abs-001 "name"` and `--approved abs-001 "name"`. Without all three it is never posted. The repository is public, so a file in ready/ can be seen by anyone.
