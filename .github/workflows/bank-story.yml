@@ -1,5 +1,5 @@
 name: bank-story
-# The 3D Short of the bank contract (src/bank_*.py). Started by a push that changes scripts/bank/run.json on its own branch. Never uploads anything: results are run artifacts.
+# The 3D Short of the bank contract (src/bank_*.py). Started by a push that changes scripts/bank/run.json on its own branch. Never uploads anything: results are run artifacts and a private draft release for review.
 # run.json: stage voice | look | full, scale, samples, only (shot names), frames_from (an earlier run whose frames are used again)
 on:
   push:
@@ -69,3 +69,19 @@ jobs:
           python src/bank_finish.py --work work --frames frames --out out; ffmpeg -y -loglevel error -i out/bank-story.mp4 -vn -ac 1 work/voice.wav; python src/bank_align.py work; cp work/heard.txt out/heard.txt
       - uses: actions/upload-artifact@v4
         with: {name: video, path: out, retention-days: 30}
+  review:   # like absurd-shorts: a private draft release with everything to look at, never published. Delete it after the review
+    needs: [plan, frames, video]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    permissions: {contents: write, actions: read}
+    steps:
+      - if: needs.plan.outputs.stage != 'full'
+        uses: actions/download-artifact@v4
+        with: {pattern: "*", path: out, merge-multiple: true}
+      - if: needs.plan.outputs.stage == 'full'
+        uses: actions/download-artifact@v4
+        with: {name: video, path: out}
+      - env: {GH_TOKEN: "${{ github.token }}", STAGE: "${{ needs.plan.outputs.stage }}"}
+        run: |
+          if [ "$STAGE" = look ]; then tar czf look.tgz -C out .; rm -r out; mkdir out; mv look.tgz out/; fi
+          gh release create "bank-story-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Bank story for review ($STAGE)" --notes "Draft for review, never published. Delete when done."

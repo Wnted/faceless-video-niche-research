@@ -49,7 +49,7 @@
    "shoes03"
   ],
   "judge.": [
-   "bob02",
+   "ponytail01",
    "eyebrow010",
    "HighPolyEyes",
    "eyelashes02",
@@ -114,9 +114,6 @@
   },
   "eyebrow004": {
    "diffuse": "eyebrow004_diffuse.png"
-  },
-  "bob02": {
-   "diffuse": "bob02_diffuse.png"
   },
   "eyebrow010": {
    "diffuse": "eyebrow010_diffuse.png"
@@ -226,12 +223,6 @@
    "author": "Manuel Bastioni"
   },
   "eyebrows/eyebrow004": {
-   "homepage": "http://www.makehuman.org/",
-   "copyright": "(c) MakeHuman.org 2001-2015",
-   "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
-   "author": "Manuel Bastioni"
-  },
-  "hair/bob02": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",

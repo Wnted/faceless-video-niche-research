@@ -40,10 +40,10 @@ def shot(f): S[f.__name__] = f; return f
 
 
 # ---------------------------------------------------------------- his flat
-def desk(lamp_on=True, glow="#8fb8e6"):
-    flat(); dim("#0d1420", .35); mo = monitor(loc=(.10, -.84, .76), rot=PI + .12, glow=glow, s=3.2)
+def desk(lamp_on=True, glow="#8fb8e6", mon=True):
+    flat(); dim("#0d1420", .35); mo = mon and monitor(loc=(.17, -.84, .76), rot=PI + .12, glow=glow, s=3.2)
     if lamp_on: lamp(loc=(.56, -.52, .76), at=(-.55, -.05, 0), power=22)
-    keyboard(loc=(0, -.55, .762)); mug(loc=(-.42, -.50, .76)); stack(None, (-.62, -.78, .76), 9, 3); area((-1.1, .3, 2.1), (0, 0, 1.2), 14, .8, "#5f8fe0"); area((.1, -.80, 1.12), (0, 0, 1.15), 5.5, .34, "#a9ccff"); return mo
+    keyboard(loc=(0, -.55, .762)); mug(loc=(-.42, -.50, .76)); stack(None, (-.62, -.78, .76), 9, 3); area((-1.1, .3, 2.1), (0, 0, 1.2), 14, .8, "#5f8fe0"); area((.1, -.80, 1.12), (0, 0, 1.15), 3.4, .34, "#a9ccff"); return mo
 
 @shot
 def hook():
@@ -81,7 +81,7 @@ def block():
 @shot
 def letter():
     dim("#0c1018", .5); box(4, 4, .04, wood("#3a2416", .42), (0, 0, -.02), bev=0); mt = mat("#4a4238", 1, bump=1, scale=220); box(.70, .42, .015, mt, (0, .16, .008)); box(1.05, .06, 2.1, wood("#2f1d13", .5), (0, .46, 1.05)); box(.30, .012, .05, mat("#9a7a3a", .3, 1), (0, .424, .62)); box(.25, .02, .025, mat("#000000", 1), (0, .421, .62), bev=0); box(4, .1, .12, mat("#8d8a80", .6), (0, .47, .06), bev=.01)
-    e = envelope(); f = Figure("man", loc=(.32, -.16, 0), turn=200); area((0, .3, .0), (0, -1, 0), 1.5, .8, "#ffcf95", .02); area((-1.4, -1.2, 1.6), (0, .1, 0), 40, .8, "#ffc27a"); area((1.6, .2, 1.4), (0, 0, 0), 16, .8, "#6f9be8"); c = cam(40)
+    e = envelope(); f = Figure("man", loc=(.32, -.16, 0), turn=200); area((0, .3, .0), (0, -1, 0), 1.5, .8, "#ffcf95", .02); area((-1.0, -1.0, 1.4), (0, .1, 0), 60, .6, "#ffd3a0"); area((1.6, .2, 1.4), (0, 0, 0), 16, .8, "#6f9be8"); c = cam(40)
     def up(q, t):
         k = lin(q, 0, .40); z = mix(.62, .02, k * k); e.location = (.01, mix(.40, .10, ph(k, 0, .8)), z if k < 1 else .017 + .02 * max(0, math.sin((q - .4) * 26)) * math.exp(-(q - .4) * 9)); e.rotation_euler = (mix(1.0, 0, k) * (k < 1), .5 * math.sin(k * 3.14), .35 * k)
         f.pose(body(t)); aim(c, mix((-.40, -1.15, .80), (-.26, -.88, .62), ez(q)), (.05, .06, mix(.22, .09, ez(q * 1.6))), fstop=5.6, focus=(0, .1, .03))
@@ -120,7 +120,7 @@ def bin_():
 
 @shot
 def scanner_():
-    dim("#0a0e16", .35); flat(); s = scanner(loc=(0, -.62, .76)); f = Figure("man", loc=(0, .02, -.12)); area((-.8, -.1, 1.9), (0, -.6, .8), 12, .3, "#ffb877"); area((1.1, .5, 1.6), (0, -.1, 1.3), 26, .4, "#5b8df0"); l = area((0, -.62, .845), (0, -.3, 2), .01, .22, "#c9f3ff"); c = cam(36)
+    dim("#0a0e16", .35); flat(); s = scanner(loc=(0, -.62, .76)); f = Figure("man", loc=(0, .02, -.12)); area((-.8, -1.5, 1.7), (0, -.6, .8), 20, .4, "#ffcb98"); area((1.1, .5, 1.6), (0, -.1, 1.3), 26, .4, "#5b8df0"); l = area((0, -.62, .845), (0, -.3, 2), .01, .22, "#c9f3ff"); c = cam(36)
     def up(q, t):
         o = ph(q, .18, .7); s["lid"].rotation_euler = (math.radians(-0 - 62 * o) * -1, 0, 0); s["bar"].location = (0, mix(-.13, .17, .5 + .5 * math.sin(t * 5)), .0735); l.data.energy = 9 * o
         f.pose(body(t, 24, 14, 0, 0), {"L": rest("L", .23, -.36, .93, curl=.3), "R": rest("R", .23, -.36, .93, curl=.3)}, blink(fmix("focus", "grin", o), t, (1.2,)), (0, 16)); aim(c, mix((-.16, -1.62, .86), (-.10, -1.42, .92), ez(q)), (0, -.3, 1.10), roll=-2)
@@ -173,7 +173,7 @@ def fine():
     dim("#17233d", .6); st = mat("#7c7a72", .85, bump=.15, scale=12, var=.1); box(30, 20, .2, mat("#aeb9ca", .9, bump=.5, scale=2), (0, -6, -.1), bev=0); box(9, 2, 7, st, (0, 2, 3.5), bev=.05); [box(6 - .5 * i, .5, .18, st, (0, .55 - .35 * (2 - i) + .1, .09 + .18 * i), bev=.02) for i in range(3)]
     for x in (-2.3, -1.15, 1.15, 2.3): lathe([(.30, .5), (.30, .62), (.235, .68), (.20, 4.3), (.27, 4.4), (.27, 4.5)], st, (x, .55, 0)); box(.66, .66, .16, st, (x, .55, .56), bev=.02); box(.62, .62, .14, st, (x, .55, 4.55), bev=.02)
     box(6, 1.3, .5, st, (0, .55, 4.87), bev=.03); text("BANK", .5, mat("#c79a3e", .3, 1), (0, -.13, 4.86), (PI / 2, 0, 0), ext=.03, f=BLACK); d = wood("#2c1810", .35); box(1.5, .1, 2.9, d, (0, .98, 1.95)); [box(.55, .05, 1.1, wood("#3a2115", .35), (x, .92, z), bev=.03) for x in (-.36, .36) for z in (1.3, 2.6)]; [cyl(.03, .5, mat("#b98f3c", .25, 1), (x, .86, 1.9)) for x in (-.08, .08)]
-    e = empty(); box(.86, .012, 1.12, paper("#e4ddc6"), parent=e, bev=0); r = mat("#a9140d", .7, emit=.1); z = -.0075; text("FINE", .24, r, (0, z, .33), (PI / 2, 0, 0), e, BLACK); text("$90,000", .175, ink(), (0, z, .04), (PI / 2, 0, 0), e, BLACK); text("each time the Bank\nbreaks the rules", .07, ink(), (0, z, -.28), (PI / 2, 0, 0), e, SERIFB)
+    e = empty(); box(.86, .012, 1.12, paper("#e4ddc6"), parent=e, bev=0); r = mat("#a9140d", .7, emit=.1); z = -.0075; e.scale = (1.35, 1, 1.35); text("FINE", .24, r, (0, z, .33), (PI / 2, 0, 0), e, BLACK); text("$90,000", .175, ink(), (0, z, .04), (PI / 2, 0, 0), e, BLACK); text("each time the Bank\nbreaks the rules", .07, ink(), (0, z, -.28), (PI / 2, 0, 0), e, SERIFB)
     spot((-2.5, -4, 5), (0, 1, 2.2), 1500, 60, "#ffb56a", r=.2); spot((4, -5, 7), (0, 1, 3), 1200, 60, "#7ba4f0", r=.4); [point((x, .1, 1.0), 30, "#ffb56a") for x in (-1.7, 1.7)]; sn = snow(260, (-4, -6, 0), (4, .1, 6), r=.011); c = cam(42)
     def up(q, t): sn(t); k = lin(q, .25, .38); e.location = (.02, mix(-4.0, .82, k * k), mix(1.6, 2.15, k)); e.rotation_euler = (0, mix(-1.2, .07, k), 0); s = hit(q, .38, .15); x = ph(q, .42, .8); aim(c, mix((-.7 + .02 * s * math.sin(t * 80), -8.2, 1.3), (-.15, -2.5, 1.95), x), mix((0, .5, 2.75), (0, .8, 2.0), x), roll=mix(-3, 1, x))
     return up
@@ -205,7 +205,7 @@ def cut():
     f = Figure("clerk", loc=(.1, -.62, -1.16), turn=180); area((-.5, -.3, .6), (0, 0, 0), 9, .5, "#ffd9b0"); area((.5, .5, .5), (0, 0, 0), 7, .5, "#9dbcff"); c = cam(60)
     def up(q, t):
         k = ph(q, .30, .46); op = mix(17, 1, k); s["root"].location = (.0, mix(-.105, -.06, ph(q, 0, .4)), .0045); s["a"].rotation_euler = (0, 0, math.radians(op)); s["b"].rotation_euler = (0, 0, math.radians(-op)); g = ph(q, .44, .62); fall = max(0, q - .5); a.location = (.012 * g, 0, -.0004 - fall * .16); b.location = (-.012 * g, 0, -.0004 - fall * .16); a.rotation_euler = (0, .5 * g, -.25 * g); b.rotation_euler = (0, -.5 * g, .25 * g)
-        l = Vector((-(0 - .1), -(-.17 + .62), 1.16 + .03)); f.pose(body(t, 30, 10), {"R": dict(to=(l.x - .01, l.y + .10, l.z + .01), pole=(-.7, 0, .9), dir=(.1, -1, -.1), palm=(1, 0, -.2), curl=.7), "L": dict(to=(.5, 0, .9))}); aim(c, mix((-.07, -.27, .34), (-.05, -.21, .27), ez(q)), (0, -.02, 0), fstop=11, focus=(0, 0, 0), roll=-5)
+        f.pose(body(t, 30, 10), {"R": dict(to=f.L((.0, s["root"].location.y - .155, .022)), pole=(-.7, 0, .9), dir=(0, -1, -.12), palm=(.9, 0, -.4), curl=.62), "L": dict(to=(.5, 0, .9))}); aim(c, mix((-.07, -.27, .34), (-.05, -.21, .27), ez(q)), (0, -.02, 0), fstop=11, focus=(0, 0, 0), roll=-5)
     return up
 
 @shot
@@ -236,7 +236,7 @@ def mails():
 
 # ---------------------------------------------------------------- the bank
 def towers(): [stack(None, (x, y, .76), n, i, dz=.007) for i, (x, y, n) in enumerate(((-.52, -.62, 62), (.50, -.60, 74), (-.76, -.48, 95), (.76, -.42, 88), (.40, -.90, 30), (-.40, -.92, 24)))]
-def office_light(k=1): dim("#18211f", .55); area((-.9, -.4, 2.7), (-.5, -.4, 0), 70 * k, .3, "#dcffe6", 1.3); area((.9, -.4, 2.7), (.5, -.4, 0), 70 * k, .3, "#dcffe6", 1.3); area((-.5, -2.2, 1.7), (0, 0, 1.2), 14, .8, "#ffe6c4")
+def office_light(k=1): k *= .62; dim("#18211f", .4); area((-.9, -.4, 2.7), (-.5, -.4, 0), 70 * k, .3, "#dcffe6", 1.3); area((.9, -.4, 2.7), (.5, -.4, 0), 70 * k, .3, "#dcffe6", 1.3); area((-.7, -2.0, 1.8), (0, 0, 1.1), 13, .6, "#ffd9ac")
 
 @shot
 def office_():
@@ -255,7 +255,7 @@ def unread():
 
 @shot
 def card_lands():
-    desk(); k = card(); f = Figure("man", loc=(0, .12, SZ - .02)); c = cam(48); spot((.5, -.2, 1.5), (0, -.5, .78), 14, 40, "#ffe0b0")
+    desk(mon=False); k = card(); f = Figure("man", loc=(0, .12, SZ - .02)); c = cam(48); spot((.5, -.2, 1.5), (0, -.5, .78), 14, 40, "#ffe0b0")
     def up(q, t):
         x = lin(q, .0, .30); k.location = mix((.05, -.95, 1.25), (-.02, -.40, .786), x * x) if q < .3 else (-.02, -.40, .7865); k.rotation_euler = (mix(5.5, .0, x), 0, mix(1, .16, x)); g = ph(q, .34, .6); f.pose(body(t, mix(6, 16, g), mix(8, 10, g), 0, 0, True), {"L": rest("L", .27, -.42, 1.27), "R": rest("R", .27, -.42, 1.27)}, blink(fmix("shock", "grin", ph(q, .55, .85)), t, (.95,)), (0, 18)); aim(c, mix((.18, -1.42, 1.26), (.10, -1.22, 1.16), ez(q)), (0, -.15, 1.00), roll=4)
     return up
@@ -274,11 +274,11 @@ def kill():
     dim("#131a19", .5); office_light(.6); m = mat("#3a3d3f", .4, bump=.04, scale=500); box(3, 3, .04, mat("#8a8676", .5), (0, 0, -.02), bev=0); box(.40, .24, .20, m, (0, 0, .10), bev=.02); box(.42, .26, .05, mat("#22252a", .35), (0, 0, .225), bev=.012); box(.24, .014, .004, mat("#000000", 1), (0, 0, .2505), bev=0); box(.02, .02, .004, mat("#d0261a", .4, emit=5), (.17, -.08, .251), bev=0); k = card(); cut_ = box(.2, .2, .2, None, (0, 0, .35), bev=0); cut_.hide_render = cut_.hide_viewport = True
     for ch in k.children:
         if ch.type == "MESH": b = ch.modifiers.new("c", "BOOLEAN"); b.object, b.operation, b.solver = cut_, "INTERSECT", "EXACT"
-    box(.26, .004, .018, mat("#000000", 1), (0, -.1205, .13), bev=0); st = [box(.0036, .0008, .075, mat("#24508f", .35, emit=.05), (0, 0, 0), bev=0) for i in range(19)]; f = Figure("clerk", loc=(-.02, .52, -.98)); spot((-.5, -.6, 1.1), (0, 0, .25), 26, 40, "#ffe2b8"); c = cam(52)
+    box(.26, .004, .018, mat("#000000", 1), (0, -.1205, .13), bev=0); st = [box(.0036, .0008, .075, mat("#24508f", .35, emit=.05), (0, 0, 0), bev=0) for i in range(19)]; f = Figure("clerk", loc=(-.02, .52, -.86)); spot((-.5, -.6, 1.1), (0, 0, .25), 26, 40, "#ffe2b8"); c = cam(52)
     def up(q, t):
         x = lin(q, .12, .72); z = mix(.315, .19, x) + .0015 * math.sin(t * 110) * (0 < x < 1); k.location = (.001 * math.sin(t * 90), 0, z); k.rotation_euler = (PI / 2, 0, PI / 2 * 0)
-        for i, o in enumerate(st): y = max(0, x * 1.2 - .1 - .02 * (i * 7 % 5)); o.location = ((i - 9) * .0052 * (1 + .5 * y), -.128 - .012 * y, .15 - .075 * y); o.rotation_euler = (-.22 * y, .10 * y * math.sin(i * 5), 0); o.hide_render = y <= 0
-        f.pose(body(t, 14, 18), {"R": dict(to=f.L((-.02, .075, max(z, .262) + .125)), pole=(-.6, 0, 1.2), dir=(.12, -.72, -.70), palm=(.6, -.35, -.5), curl=.6), "L": dict(to=(.4, 0, .95))}, FACES["dead"], (0, 14)); aim(c, mix((-.40, -1.35, .62), (-.30, -1.12, .56), ez(q)), (0, .12, .36), roll=-4)
+        for i, o in enumerate(st): y = max(0, x * 1.2 - .1 - .02 * (i * 7 % 5)); o.location = ((i - 9) * .0052 * (1 + .5 * y), -.128 - .012 * y, .15 - .075 * y); o.rotation_euler = (-.22 * y, .025 * y * math.sin(i * 5), 0); o.hide_render = y <= 0
+        f.pose(body(t, 14, 18), {"R": dict(to=f.L((-.02, .075, max(z, .262) + .125)), pole=(-.6, 0, 1.2), dir=(.12, -.72, -.70), palm=(.6, -.35, -.5), curl=.6), "L": dict(to=(.4, 0, .95))}, FACES["dead"], (0, 14)); aim(c, mix((-.40, -1.42, .66), (-.30, -1.20, .60), ez(q)), (0, .12, .42), roll=-4)
     return up
 
 
@@ -343,7 +343,7 @@ def door():
 
 @shot
 def page():
-    dim("#100e0c", .35); box(6, .1, 5, mat("#3e372d", .9, var=.2), (0, 1.6, 2), bev=0); f = Figure("man", "court", loc=(0, 0, 0)); d = contract(signed=0); d2 = contract(rows=[("CANCEL ME", "$180,000", "#8c1610")], title="PAGE TWO"); area((-1.0, -1.0, 2.0), (0, -.1, 1.65), 13, .4, "#ffd6a8"); area((1.1, .7, 2.0), (0, 0, 1.6), 30, .4, "#6d97ee"); l = area((0, -.5, 1.28), (0, -.1, 1.6), 1, .2, "#fff0d0"); c = cam(68)
+    dim("#100e0c", .35); box(6, .1, 5, mat("#3e372d", .9, var=.2), (0, 1.6, 2), bev=0); f = Figure("man", "court", loc=(0, 0, 0)); d = contract(signed=0); d2 = contract(rows=[("CANCEL ME", "$180,000", "#8c1610")], title="PAGE TWO"); area((-1.0, -1.0, 2.0), (0, -.1, 1.70), 7, .4, "#ffd6a8"); area((1.1, .7, 2.0), (0, 0, 1.6), 30, .4, "#6d97ee"); l = area((0, -.5, 1.28), (0, -.1, 1.6), 1, .2, "#fff0d0"); c = cam(68)
     def up(q, t):
         k = ph(q, .22, .55); base = Vector((0, -.34, 1.31)); d2["root"].location = base; d2["root"].rotation_euler = (math.radians(32), 0, PI); d["root"].location = base + Vector((mix(0, .13, k), -.004 - .05 * math.sin(k * 3.1), .005 + .05 * math.sin(k * 3.1))); d["root"].rotation_euler = (math.radians(32), 2.4 * k, PI); d["root"].scale = (1, 1, 1) if k < .97 else (.001,) * 3; l.data.energy = .7 * k
         f.pose(body(t, 5, 17, 0, 0), {"R": dict(to=(-.13, -.22, 1.27), pole=(-.6, .1, .9), dir=(.1, -.85, .45), palm=(.9, 0, .5), curl=.5), "L": dict(to=mix((.13, -.22, 1.27), (.19, -.26, 1.33), k), pole=(.6, .1, .9), dir=(-.1, -.85, .45), palm=(-.9, 0, .5), curl=.45)}, fmix("hm", "sly", ph(q, .55, .8)), (mix(9, -9, ph(q, .55, .85)), 17)); aim(c, mix((-.16, -1.45, 1.60), (-.08, -1.05, 1.60), ez(q)), (0, -.08, 1.50), fstop=3.5, focus=(0, -.13, 1.6))
@@ -351,7 +351,7 @@ def page():
 
 @shot
 def clause():
-    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO"); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(56)
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO"); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(37)
     def up(q, t): k = ph(q, .18, .45); hl.scale = (max(.001, k), 1, 1); hl.location = (-.096 * (1 - k), .297 * .13, .0008); aim(c, mix((-.05, -.24, .40), (.0, -.13, .335), ez(q)), mix((0, .035, 0), (0, .032, 0), ez(q)), roll=mix(6, -2, q), fstop=8, focus=(0, .04, 0))
     return up
 
@@ -363,11 +363,11 @@ def lookup():
 
 @shot
 def flip():
-    bench_side(); L = [Figure(n, loc=(x, .25 + y, 0), turn=t_) for n, x, y, t_ in (("lawyer", -.32, 0, 6), ("junior", .36, .12, -8))]; m = Figure("man", "court", loc=(-.42, -1.62, 0), turn=205); d = contract(rows=[("YOU OWE ME", "$$$", "#a5140e")], signed=2); area((-1.6, -1.6, 2.4), (0, 0, 1.4), 70, .8, "#ffd9ac"); c = cam(38)
+    bench_side(); L = [Figure(n, loc=(x, .25 + y, 0), turn=t_) for n, x, y, t_ in (("lawyer", -.32, 0, 6), ("junior", .36, .12, -8))]; m = Figure("man", "court", loc=(-.30, -1.62, 0), turn=196); d = contract(rows=[("YOU OWE ME", "$$$", "#a5140e")], signed=2); area((-1.6, -1.6, 2.4), (0, 0, 1.4), 70, .8, "#ffd9ac"); c = cam(38)
     def up(q, t):
         k = lin(q, .16, .34) ** 2; s = hit(q, .34, .2); w = mix((-.02, -1.12, 1.55), (.02, -.86, .85), k); l = m.L(w); d["root"].location = (w[0] + .02, w[1] + .16, w[2] - .05 if k < 1 else .7875); d["root"].rotation_euler = (mix(-.8, 0, k), 0, PI); m.pose(body(t, 16 * k, 0), {"R": dict(to=l, pole=(-.8, .1, 1.1), dir=(.1, -1, mix(.4, -.1, k)), palm=(0, 0, -1), curl=.1), "L": dict(to=(.27, -.05, .86))}); j = ph(q, .34, .42)
         for i, f in enumerate(L): f.pose(body(t, -9 * j, -4 * j, 0, 0, ph_=i), {"L": dict(to=mix((.27, -.05, .86), (.22, -.24, 1.30), j), pole=(.6, .1, 1.0), dir=(-.1, -.4, 1), palm=(0, -1, 0), curl=.2), "R": dict(to=mix((-.27, -.05, .86), (-.22, -.24, 1.26), j), pole=(-.6, .1, 1.0), dir=(.1, -.4, 1), palm=(0, -1, 0), curl=.2)}, fmix("smug", "shock", j), (0, 6))
-        aim(c, (.62 + .012 * s * math.sin(t * 80), mix(-3.1, -2.8, ez(q)), 1.75 + .012 * s * math.sin(t * 66)), (.02, -.3, 1.28), roll=3)
+        aim(c, (.42 + .012 * s * math.sin(t * 80), mix(-3.1, -2.8, ez(q)), 1.75 + .012 * s * math.sin(t * 66)), (-.06, -.3, 1.28), roll=3)
     return up
 
 @shot
@@ -403,7 +403,7 @@ def bars():
 @shot
 def evidence():
     dim("#07090d", .2); box(5, .1, 4, mat("#3c4340", .95, bump=.2, scale=9), (0, 1.6, 1.5), bev=0); box(1.3, .9, .04, mat("#6f7470", .35, .8, bump=.05, scale=90), (0, 0, .74), bev=.01); s = scanner(loc=(0, 0, .76), rot=.42, open_=-16); area((.0, .05, .86), (0, -.5, .8), 1.2, .2, "#a8ecff"); tg = plate(.13, .072, .0008, .004, paper("#d8b45c"), (-.03, -.285, .795), (1.15, 0, .30)); tg.scale = (1, 1, 1); text("EVIDENCE", .0205, ink("#8c1610"), (0, .012, .001), parent=tg, f=BLACK); text("A", .028, ink(), (0, -.016, .001), parent=tg, f=BLACK); h = empty((0, 0, 2.1)); lathe([(.03, .10), (.05, .08), (.19, -.05), (.185, -.05), (.045, .07), (0, .08)], mat("#1e2a26", .4, .5), parent=h); lathe([(0, -.06), (.03, -.04), (.03, 0), (0, .03)], emis("#ffe2b0", 60), parent=h, n=20); tube([(0, 0, .1), (0, 0, 1.4)], .006, mat("#0a0a0a", .8), h); l = spot((0, 0, 2.02), (0, 0, .7), 260, 78, "#ffdca4", r=.03); area((1.6, 1.0, 1.4), (0, 0, .8), 14, .5, "#5f8ae0"); c = cam(44)
-    def up(q, t): a = .06 * math.sin(t * 2.4); h.location = (a, 0, 2.1); l.location = (a, 0, 2.02); l.rotation_euler = (0, -a * .8, 0); aim(c, mix((-.48, -1.75, 1.55), (-.30, -1.25, 1.32), ez(q)), (0, 0, mix(1.02, .88, ez(q))), roll=-2)
+    def up(q, t): a = .06 * math.sin(t * 2.4); h.location = (a, 0, 2.1); l.location = (a, 0, 2.02); l.rotation_euler = (0, -a * .8, 0); aim(c, mix((-.42, -1.55, 1.50), (-.26, -1.08, 1.26), ez(q)), (0, 0, mix(1.02, .88, ez(q))), roll=-2)
     return up
 
 @shot
@@ -417,7 +417,7 @@ def dropped():
 
 @shot
 def empty_chair():
-    court(); court_light(.75); g = gavel(); g.location = (.35, 2.72, 1.446); g.rotation_euler = (0, 0, .7); box(.62, .12, .9, mat("#4a1712", .5, coat=.2), (0, 3.86, 2.0), bev=.05); q0 = np.random.default_rng(2); v = q0.uniform((-1.6, 1.2, 1.4), (1.6, 3.4, 3.2), (140, 3)); du = mesh("dust", np.repeat(v, 4, 0) + np.tile([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], (140, 1)) * .0025, [tuple(range(k * 4, k * 4 + 4)) for k in range(140)], emis("#ffdca8", .8), smooth=False); area((-1.5, 1.2, 3.4), (0, 3.6, 1.8), 50, .4, "#ffd6a0"); c = cam(42)
+    court(); court_light(.75); g = gavel(); g.location = (.35, 2.72, 1.446); g.rotation_euler = (0, 0, .7); box(.74, .10, 1.06, wood("#32180d"), (0, 3.88, 2.0), bev=.05); box(.60, .12, .90, mat("#5a1a14", .42, coat=.3, bump=.12, scale=90), (0, 3.85, 2.0), bev=.055); [cyl(.013, .02, mat("#b98f3c", .3, 1), (x, 3.79, z), (PI / 2, 0, 0)) for x in (-.19, 0, .19) for z in (1.75, 2.0, 2.25)]; [box(.07, .40, .06, wood("#32180d"), (x, 3.68, 1.66), bev=.02) for x in (-.36, .36)]; q0 = np.random.default_rng(2); v = q0.uniform((-1.6, 1.2, 1.4), (1.6, 3.4, 3.2), (140, 3)); du = mesh("dust", np.repeat(v, 4, 0) + np.tile([(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], (140, 1)) * .0025, [tuple(range(k * 4, k * 4 + 4)) for k in range(140)], emis("#ffdca8", .8), smooth=False); area((-1.5, 1.2, 3.4), (0, 3.6, 1.8), 50, .4, "#ffd6a0"); c = cam(42)
     def up(q, t): du.location = (.03 * t, 0, -.03 * t); aim(c, mix((-.7, -.35, 1.95), (-.45, .45, 1.85), ez(q)), (.02, 3.3, 1.84), roll=1)
     return up
 
@@ -447,14 +447,18 @@ def debit():
 
 @shot
 def readers():
-    office(); office_light(); d = contract(title="NEW AGREEMENT"); d["root"].location = (0, -.50, .785); d["root"].rotation_euler = (math.radians(6), 0, PI); fs = [Figure("clerk", loc=(0, 0, SZ + .02)), Figure("lawyer", loc=(-.46, .30, -.16), turn=22), Figure("junior", loc=(.46, .30, -.20), turn=-22)]; gl = [glass(None, .047) for _ in range(3)]; area((-.5, -1.9, 1.7), (0, 0, 1.2), 22, .6, "#ffe2b8"); spot((0, -.9, 2.2), (0, -.45, .78), 60, 40, "#fff3d8"); c = cam(44); pos = ((0.0, -.47, 1.02), (-.20, -.42, 1.10), (.20, -.42, 1.06))
-    bs = [lathe([(0, 0), (.047, 0), (.047, .001), (0, .001)], mat("#dfe9f2", .02, trans=1), parent=g) for g in gl]
+    """Everybody at the bank reads. The lens really bends the light, so her eye is as big as it looks."""
+    office(); office_light(); d = contract(title="NEW AGREEMENT"); d["root"].location = (0, -.62, .785); d["root"].rotation_euler = (math.radians(6), 0, PI); fs = [Figure("clerk", loc=(0, 0, SZ + .02)), Figure("lawyer", loc=(-.44, .22, -.14), turn=20), Figure("junior", loc=(.44, .22, -.20), turn=-20)]; gl = [glass(None, .052) for _ in range(3)]; area((-.5, -1.9, 1.7), (0, 0, 1.2), 16, .6, "#ffe2b8"); spot((0, -.9, 2.2), (0, -.5, .78), 40, 40, "#fff3d8"); c = cam(52)
     def up(q, t):
-        for i, (f, g, p) in enumerate(zip(fs, gl, pos)):
-            w = (p[0] + .03 * math.sin(t * 1.7 + i * 2), p[1], p[2] - .06 + .01 * math.sin(t * 2.3 + i)); g.location = w; g.rotation_euler = (.35, 0, PI * (0) + (.9, .5, -.5)[i]); a = f.root.rotation_euler[2]; r = Vector(w) - Vector(f.root.location); hx = Vector((math.sin((.9, .5, -.5)[i]) * .15, -math.cos((.9, .5, -.5)[i]) * .13, -.03)); r = r + hx; l = (r.x * math.cos(-a) - r.y * math.sin(-a) - .03, r.x * math.sin(-a) + r.y * math.cos(-a) + .08, r.z)
-            f.pose(body(t, (18, 34, 32)[i], (22, 12, 12)[i], 0, (0, 6, -6)[i], i == 0, ph_=i), {"R": dict(to=l, pole=(-.6, .1, .9), dir=(.3, -.95, .1), palm=(.7, 0, -.7), curl=.75), "L": rest("L", .16, -.38, 1.27 if i == 0 else .97)}, blink(FACES["focus"], t, (.8 + i * .5,)), (12 * math.sin(t * 2.6 + i), 20))
-        aim(c, mix((.12, -2.05, 1.62), (.02, -1.45, 1.38), ez(q)), (0, -.15, 1.06), roll=mix(2, -1, q))
+        for i, (f, g) in enumerate(zip(fs, gl)):
+            ps = body(t, (6, 26, 26)[i], (10, 8, 8)[i], (0, 6, -6)[i], (4, 6, -6)[i], i == 0, ph_=i); fc = blink({**FACES["focus"], "eye-right-slit": 0, "eye-right-opened-up": .9} if i == 0 else FACES["focus"], t, (1.0 + i * .45,)); gz = (8 * math.sin(t * 3.1 + i), 10); L = rest("L", .16, -.38, 1.27 if i == 0 else .95); f.pose(ps, {"L": L}, fc, gz)
+            v = np.array([p.co for p in f.obs["HighPolyEyes"].data.vertices]); e = f._m() @ Vector(v[v[:, 0] < v[:, 0].mean()].mean(0)); k = ph(q, .0, .28) if i == 0 else 1
+            if i == 0: w = e + Vector((.004 + .006 * math.sin(t * 2), -mix(.30, .105, k), mix(-.12, .0, k))); g.rotation_euler = (PI / 2, 0, 0); hd = w + Vector((0, .0, -.165)); dr, pm = (.15, -.35, .9), (.7, -.6, -.2)
+            else: w = e + Vector((.02 * math.sin(t * 1.7 + i), -.20, -.16 + .01 * math.sin(t * 2.3))); g.rotation_euler = (PI / 2 - .75, 0, 0); hd = w + Vector((0, -.11, -.125)); dr, pm = (.15, -.2, .9), (.7, -.6, -.2)
+            g.location = w; hd = hd + Vector((-.045, .055, -.045)); f.pose(ps, {"R": dict(to=f.L(hd), pole=(-.7, .0, .8 if i else 1.0), dir=dr, palm=pm, curl=.72), "L": L}, fc, gz)
+        aim(c, mix((.10, -2.05, 1.40), (-.03, -1.30, 1.27), ez(q)), (-.01, -.12, 1.08), roll=mix(2, -1, q))
     return up
+
 
 @shot
 def theend():
