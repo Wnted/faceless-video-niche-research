@@ -3319,10 +3319,10 @@
    "page": "https://www.metmuseum.org/art/collection/search/438024",
    "frame": {
     "crop": [
-     0.07,
-     0,
-     0.93,
-     0.7282
+     0.09,
+     0.03,
+     0.91,
+     0.7243
     ],
     "lift": 1.5
    }
