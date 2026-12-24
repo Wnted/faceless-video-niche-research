@@ -11708,7 +11708,7 @@
   ],
   "answer": "Mordecai",
   "difficulty": 2,
-  "why": "He was her cousin, and he sat at the king's gate every day.",
+  "why": "He was her cousin, and he sat at the king's gate.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
   "checked": "2026-12-24",
   "hard_to_guess": false
@@ -12023,7 +12023,7 @@
   ],
   "answer": "Ananias and Sapphira",
   "difficulty": 3,
-  "why": "They fell down dead about three hours apart, each after talking to Peter.",
+  "why": "They fell down dead about three hours apart, each after Peter confronted them.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
   "checked": "2026-12-24",
   "hard_to_guess": true,
