@@ -276,12 +276,12 @@
      "visual2": "hand grabbing"
     },
     {
-     "text": "Please do not count on it. This is the simple version, with a perfect circle and a perfectly straight push. A push that is a little bit forward ruins it.",
+     "text": "Please do not count on it. This is the simple version, with a perfect circle, no trace of air and a perfectly straight push. A push that is a little bit forward ruins it.",
      "visual": "warning sign",
      "visual2": "crooked arrow"
     },
     {
-     "text": "Please do not count on it. This is the simple version, with a perfect circle, no trace of air and a perfectly straight push. A push that is a little bit forward ruins it.",
+     "text": "And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.",
      "visual": "crossing roads aerial",
      "visual2": "earth orbit animation"
     },
@@ -555,7 +555,7 @@
    "hook: was \"You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have about eight hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.\"",
    "1/1: was \"Let us get one thing out of the way. This has never happened. No astronaut has ever floated off and been lost.\"",
    "1/2: was \"They wear tethers, and they move along the outside of the station from one hold to the next.\"",
-   "6/10: was \"And if you were pushed out to the side, you would not even wait that long. Your path crosses the station's path again after only half a lap.\"",
+   "6/9: was \"Please do not count on it. This is the simple version, with a perfect circle and a perfectly straight push. A push that is a little bit forward ruins it.\"",
    "7/5: was \"What ends it is not hunger, and not the cold. The suit has to clean the air you breathe out and give you new oxygen. When that stops, you do not have long.\"",
    "8/7: was \"So the empty suit sank, lap after lap, for seven months. On the seventh of September 2006, it came down over the ocean south of Australia, and burned up like a shooting star.\"",
    "9/2: was \"First there is the tether. Then the jetpack, which gives you one good try, or maybe two, if you stay calm.\"",
