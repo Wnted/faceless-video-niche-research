@@ -176,7 +176,7 @@ It is often said that the Comet had square windows. They were closer to squares 
 @index soda can tab =tab; Fraze, Ermal; Cudzik, Daniel
 For decades a drink can was a sealed drum, and you needed a pointed opener to get in. In 1959 Ermal Fraze, an engineer in Ohio, went on a picnic without one. He went home and designed a lid with its own opener attached.[1]
 
-That is how the tale is usually told. A Smithsonian curator has complained that it makes Fraze sound lucky, when in fact he was a professional who solved a hard metalworking problem. A lid has to be strong enough to hold pressure and weak enough, along one scored line, to be torn by a finger.
+That is how the tale is usually told. A Smithsonian curator has complained that it makes Fraze sound lucky, when in fact he was a professional who solved a hard metalworking problem. A lid has to be strong enough to hold pressure and weak enough, along one scored line, to be torn by a finger.[1]
 
 His pull tab was a success and then a nuisance. The whole tab came off in your hand, people dropped it, and beaches filled up with sharp little curls of metal.
 

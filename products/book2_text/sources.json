@@ -787,7 +787,7 @@
     {
      "n": 6,
      "reference": "Wikipedia. Wine-dark sea (Homer).",
-     "opened": "https://en.wikipedia.org/wiki/Wine-dark_sea",
+     "opened": "https://en.wikipedia.org/wiki/Wine-dark_sea_(Homer)",
      "supports": "Gladstone's book of 1858 and the wine-dark sea"
     },
     {
@@ -898,6 +898,12 @@
      "reference": "Wikipedia. Helium.",
      "opened": "https://en.wikipedia.org/wiki/Helium",
      "supports": "Janssen and the yellow line in the eclipse of 1868, found on Earth only later"
+    },
+    {
+     "n": 10,
+     "reference": "Wikipedia. Eddington experiment.",
+     "opened": "https://en.wikipedia.org/wiki/Eddington_experiment",
+     "supports": "photographs of stars near the eclipsed Sun in 1919"
     }
    ]
   }
@@ -1973,7 +1979,7 @@
      "n": 1,
      "reference": "Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222.",
      "status": "opened",
-     "reason": "the figures of a half and a quarter and the name of the singer were not in the abstract and were cut"
+     "reason": "the abstract gives the finding without figures; the half, the 20 percent and the singer were read in the article that is now cited beside it"
     }
    ],
    "now": [
@@ -1982,6 +1988,12 @@
      "reference": "Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/10707330/",
      "supports": "flattering and embarrassing shirts, overestimated observers, group discussion, insufficient adjustment"
+    },
+    {
+     "n": 2,
+     "reference": "Wikipedia. Thomas Gilovich.",
+     "opened": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
+     "supports": "the Barry Manilow shirt, half guessed, closer to 20 percent real"
     }
    ]
   },

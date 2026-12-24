@@ -8,7 +8,7 @@ Suppose there were a straight tunnel from your front door through the center of 
 The answer is about forty minutes. To see where it comes from, it helps to know what you would be falling through.
 
 ## As deep as anyone has gone
-The deepest hole ever drilled is on the Kola Peninsula in northwestern Russia. Soviet scientists began it in 1970 and reached 12,262 meters, about seven and a half miles, in 1989. It is only nine inches wide. About four miles down the drillers found microscopic fossils of plankton. Near the bottom the rock was at about 180 degrees Celsius (356 Fahrenheit), far hotter than expected, and the heat beat the equipment.[1] Work stopped in the 1990s, and the hole is now welded shut.[2]
+The deepest hole ever drilled is on the Kola Peninsula in northwestern Russia. Soviet scientists began it in 1970 and reached 12,262 meters, about seven and a half miles, in 1989. It is only nine inches wide. About four miles down the drillers found microscopic fossils of plankton. Near the bottom the rock was at about 180 degrees Celsius (356 Fahrenheit), far hotter than expected, too hot for the equipment to go on.[1] Work stopped in the 1990s, and the hole is now welded shut.[2]
 
 All that effort covered about 0.2 percent of the distance to the center of the Earth.
 
@@ -31,7 +31,7 @@ Forty-two minutes is also how long a satellite skimming the ground would need to
 On a planet of even density the tunnel does not even need to go through the center. Dig a straight one from London to Paris, or from New York to Tokyo, and let a train roll down it without an engine. The trip takes 42 minutes in every case. A longer tunnel is steeper, so the train goes faster by just enough to make up the difference.[5]
 
 ## Why nobody will ever do it
-With air in the tunnel, you would never fall faster than a skydiver, and you would end up drifting to a stop at the center. The Earth's spin would push you against the wall unless you dug from pole to pole. The rock would flow shut and the heat would finish the job. And unless you live in one of a few favored places, such as Spain, which has New Zealand on its far side, you would come out at the bottom of an ocean.
+With air in the tunnel, you would never fall faster than a skydiver, and you would end up drifting to a stop at the center. The Earth's spin would push you against the wall unless you dug from pole to pole. And long before you got anywhere near the center, the heat and the weight of the rock would have closed the tunnel.
 @refs
 - Smithsonian Magazine. Ask Smithsonian: What's the Deepest Hole Ever Dug? | o
 - Wikipedia. Kola Superdeep Borehole. | o
@@ -103,7 +103,7 @@ Tides rub against the sea floor and against coastlines, and the friction slows t
 The spin that the Earth loses goes to the Moon, which moves a little farther off. Apollo astronauts left reflectors on its surface, and laser pulses bounced off them show that it is receding by 3.8 centimeters, or an inch and a half, every year.[7]
 
 ## The perfect fit
-The Sun is about 400 times wider than the Moon and about 400 times farther away. From the ground the two look the same size, and that is why a total eclipse can cover the Sun's disk almost exactly and leave its faint outer atmosphere showing.[8] An eclipse in 1868 gave one of the first signs of helium, an element nobody had yet found on Earth.[9] In 1919 photographs of stars near an eclipsed Sun supported Einstein's theory of gravity.
+The Sun is about 400 times wider than the Moon and about 400 times farther away. From the ground the two look the same size, and that is why a total eclipse can cover the Sun's disk almost exactly and leave its faint outer atmosphere showing.[8] An eclipse in 1868 gave one of the first signs of helium, an element nobody had yet found on Earth.[9] In 1919 photographs of stars near an eclipsed Sun supported Einstein's theory of gravity.[10]
 
 The fit is temporary. As the Moon drifts away it will look smaller, and in the very distant future it will no longer cover the Sun.[8] We happen to live while it does.
 @refs
@@ -116,3 +116,4 @@ The fit is temporary. As the Moon drifts away it will look smaller, and in the v
 - Wikipedia. Lunar Laser Ranging experiments. | o
 - Wikipedia. Solar eclipse. | o
 - Wikipedia. Helium. | o
+- Wikipedia. Eddington experiment. | o

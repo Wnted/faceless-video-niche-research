@@ -56,7 +56,7 @@ Part of the trouble is that we look for the wrong things. In a survey of fifty-e
 @index Pikachu; Monopoly man; Mandela effect =same wrong version
 Picture Pikachu, the yellow character from the Pokémon games. What color is the tip of its tail?
 
-If you said black, you have plenty of company and you are mistaken. The tail is yellow to the tip. The black tips are on the ears.[1]
+If you said black, you have plenty of company and you are mistaken. The tail is yellow. The black tips are on the ears.[1]
 
 In 2022 Deepasri Prasad and Wilma Bainbridge, at the University of Chicago, tested people's memory of well-known characters and logos. For several of them, people consistently picked the same wrong version.[2] Many remember the Monopoly man with a monocle, which he does not have.
 
@@ -95,21 +95,22 @@ Nobody was told who had won. Even so, the face judged more competent belonged to
 
 It would be too much to say that the face decided the election. Parties may choose confident-looking candidates for the races they expect to win, and experienced politicians may have better photographers. But voters who know little about the candidates have to go on something, and a face is on every poster.
 
-The uncomfortable part is how little a face tells us. We agree with one another quickly about who looks capable, and that agreement is a poor guide to who really is.
+The uncomfortable part is how little a face tells us. We agree with one another quickly about who looks capable, and nothing in the study says that we are right.
 @refs
 - Todorov, A., et al. Inferences of competence from faces predict election outcomes. Science 308 (2005): 1623-1626. | o
 
 @@ spotlight | The Embarrassing T-Shirt
 @index spotlight effect; Gilovich, Thomas
-A student is asked to put on a T-shirt with an embarrassing picture on it, a large portrait of a singer who is nobody's idea of cool. He is sent into a room full of other students. Then he is called back out and asked how many of them could say who was on his shirt.
+A student is asked to put on a T-shirt with a large picture of the singer Barry Manilow, who was at that moment nobody's idea of cool. He is sent into a room full of strangers. Then he is called back out and asked how many of them could say who was on his shirt.
 
-Students in this position guessed far too high. Most of the people in the room had not taken it in.[1]
+Students in this position guessed about half. The real figure was closer to one in five.[1][2]
 
 Thomas Gilovich and his colleagues called it the spotlight effect. You are at the center of your own world, so you know every detail of the stain on your sleeve. Everyone else is at the center of theirs, and they are wondering about their own sleeves. You try to allow for this, but you do not adjust nearly enough.
 
 It works for triumphs as well as for disasters. When the shirt showed someone the students admired, they overestimated the audience in the same way, and people in a group discussion thought that their remarks, good and bad, had stood out more than they had. Hardly anyone noticed. On most days that is good news.
 @refs
 - Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222. | o
+- Wikipedia. Thomas Gilovich. | o
 
 @@ loss-aversion | Why Losing Hurts More
 @index loss aversion; Kahneman, Daniel
