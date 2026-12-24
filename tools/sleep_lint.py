@@ -1,10 +1,10 @@
-"""Checks the 2-hour written sleep episodes (scripts/sleep/010+) before anyone renders them.
+"""Checks the written sleep episodes (2 hours: scripts/sleep/010+, one hour: 001 to 009) before anyone renders them.
 
     python tools/sleep_lint.py 010                 # one episode: script + source table + repetition
     python tools/sleep_lint.py --draft 010         # while writing: length and chapter count only warn, table gaps are counted
     python tools/sleep_lint.py --missing 010       # list every number, date and superlative without a row
     python tools/sleep_lint.py --stub 010          # same, printed as ready-to-fill TSV rows (append to the table, then fill)
-    python tools/sleep_lint.py --final             # every 010+ episode, plus the second checker's log
+    python tools/sleep_lint.py --final             # every 010+ episode and every checked 001-009, plus the second checker's log
     python tools/sleep_lint.py --final --allow-excerpts   # accept rows read only as search excerpts (said loudly)
 Exit 0 = pass, 1 = errors, 2 = bad arguments.
 
@@ -45,6 +45,9 @@ CAPTIONS  scripts/sleep/sources/<nnn-slug>.captions.json, NASA's own record of e
 CHECK LOG  scripts/sleep/sources/<nnn-slug>.checks.tsv, written only by the second checker, one line per check, newest last
     claim_id, checker, result (confirmed | fixed | removed | unresolved), quote (as it stands now), before (old wording
     if fixed), note (what the source said). If a quote changes later, its check no longer counts.
+ONE HOUR  Episodes 001 to 009 are the older one-hour format. They get the ONE_HOUR numbers below, may cite Wikipedia pages, and
+    their visuals may be plain names ("open sea swell"), but then every single one needs a pinned clip. All else is the same.
+    --final checks them as soon as they have a second-check log.
 """
 import argparse, csv, json, random, re, sys, zlib
 from collections import Counter, defaultdict
@@ -72,6 +75,11 @@ HOSTS = ("nasa.gov", "esa.int", "usgs.gov", "noaa.gov", "stsci.edu", "hubblesite
          "iop.org", "aanda.org", "wiley.com", "sciencedirect.com", "springer.com", "annualreviews.org", "pnas.org",
          "oup.com", "aps.org", "harvard.edu", "nih.gov", "royalsociety.org", "rmg.co.uk", "planetary.org", "nobelprize.org")
 
+# The one-hour episodes (001 to 009): the numbers they were written to. Their pictures are named for what they show, so nothing may go to stock search.
+ONE_HOUR = {"words": (8000, 11000), "minutes": (50, 85), "sources": 12, "visuals": (4, 40), "chapter_words": 200, "pinned": 1.0}
+TWO_HOUR = {"words": WORDS, "minutes": MINUTES, "sources": MIN_SOURCES, "visuals": (6, 10), "chapter_words": 300, "pinned": PINNED_MIN}
+ONE_HOUR_HOSTS = ("en.wikipedia.org",)
+
 UNITS = "zero two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " \
         "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion " \
         "hundreds thousands millions billions trillions dozen dozens half twice double triple quarter quarters thirds"
@@ -97,6 +105,14 @@ BANNED = ["you will never believe", "you won't believe", "get comfortable and re
           "did you know", "subscribe", "in this video", "delve", "tapestry", "it is important to note"]
 ABBR = re.compile(r"\b(?:Dr|Mr|Mrs|St|vs|etc|approx|No)\.|\b(?:[A-Za-z]\.){2,}|\b(?:km|mph|kg|AU)\b")
 GENERIC = {"space", "stars", "night sky", "galaxy", "planet", "planets", "universe", "outer space", "moon", "sun", "nebula"}
+
+
+def one_hour(ep):
+    return ep["id"][:3] < "010"
+
+
+def limits(ep):
+    return ONE_HOUR if one_hour(ep) else TWO_HOUR
 
 
 def norm(s):
@@ -204,9 +220,9 @@ def uncovered(ep, rows):
     return out
 
 
-def good_host(url):
+def good_host(url, extra=()):
     p = urlparse(url); h = (p.hostname or "").lower()
-    return p.scheme == "https" and len(p.path + p.query) > 1 and (any(h == x or h.endswith("." + x) for x in HOSTS)
+    return p.scheme == "https" and len(p.path + p.query) > 1 and (h in extra or any(h == x or h.endswith("." + x) for x in HOSTS)
                                     or h.endswith((".edu", ".gov", ".ac.uk")))
 
 
@@ -220,9 +236,9 @@ def unpinned(ep, sleep_dir):
 def lint_pins(ep, sleep_dir, err):
     """The upload gate: a script the picker can see must have its pictures chosen by hand."""
     total = sum(len(c["visuals"] or []) for c in ep["chapters"]); left = unpinned(ep, sleep_dir)
-    done = 1 - len(left) / max(1, total)
-    if ep["path"].parent.name != "held" and done < PINNED_MIN:
-        err(f"only {done:.0%} of its visuals are pinned (need {PINNED_MIN:.0%}), so the picker would upload stock-search pictures: move it to scripts/sleep/held")
+    done, need = 1 - len(left) / max(1, total), limits(ep)["pinned"]
+    if ep["path"].parent.name != "held" and done < need:
+        err(f"only {done:.0%} of its visuals are pinned (need {need:.0%}), so the picker would upload stock-search pictures: move it to scripts/sleep/held")
     return f"pictures {done:.0%} pinned" + (", held back from upload" if ep["path"].parent.name == "held" else "")
 
 
@@ -290,7 +306,8 @@ def lint_opened(ep, rows, err):
 
 
 def lint_script(ep, err, warn, soft):
-    h = ep["head"]
+    h, lim, old_format = ep["head"], limits(ep), one_hour(ep)
+    hosts = ONE_HOUR_HOSTS if old_format else ()
     if not ep["h1"]: err("no '# Title' line")
     for n, ln in ep["stray"]: err(f"line {n}: not a 'key: value' header line: {ln[:60]}")
     for k in FIELDS:
@@ -308,24 +325,25 @@ def lint_script(ep, err, warn, soft):
     if h.get("intro") and not 2 <= len(sentences(h["intro"])) <= 4: err("intro needs 2 to 4 sentences")
     if h.get("tags") and len(h["tags"].split(",")) < 5: err("tags: at least five")
     urls = re.findall(r"https?://[^\s;]+", h.get("sources", ""))
-    if len(set(urls)) < MIN_SOURCES: soft(f"sources: {len(set(urls))} different links, need {MIN_SOURCES}")
+    if len(set(urls)) < lim["sources"]: soft(f"sources: {len(set(urls))} different links, need {lim['sources']}")
     if len(h.get("sources", "")) > 2600: err("sources over 2600 characters (YouTube descriptions hold 5000 in all)")
     for u in urls:
-        if not good_host(u): err(f"sources: not an exact page on a reputable host: {u}")
+        if not good_host(u, hosts): err(f"sources: not an exact page on a reputable host: {u}")
     n, m = nwords(ep), minutes(ep)
-    if not WORDS[0] <= n <= WORDS[1]: soft(f"{n} words, need {WORDS[0]} to {WORDS[1]}")
-    if not MINUTES[0] <= m <= MINUTES[1]: soft(f"about {m:.0f} min, need {MINUTES[0]} to {MINUTES[1]} (estimate for voice {voice_of(ep)})")
+    (w0, w1), (m0, m1), (v0, v1) = lim["words"], lim["minutes"], lim["visuals"]
+    if not w0 <= n <= w1: soft(f"{n} words, need {w0} to {w1}")
+    if not m0 <= m <= m1: soft(f"about {m:.0f} min, need {m0} to {m1} (estimate for voice {voice_of(ep)})")
     if len(ep["chapters"]) < MIN_CHAPTERS: soft(f"{len(ep['chapters'])} chapters, need {MIN_CHAPTERS}")
     for t, k in Counter(c["title"].lower() for c in ep["chapters"]).items():
         if k > 1: err(f"chapter title used {k} times: {t}")
     for c in ep["chapters"]:
         w, v = f"chapter {c['n']} ({c['title']})", c["visuals"] or []
-        if not 6 <= len(v) <= 10: err(f"{w}: {len(v)} visuals, need 6 to 10")
-        if len(set(x.lower() for x in v)) < len(v): err(f"{w}: a visual is listed twice")
+        if not v0 <= len(v) <= v1: err(f"{w}: {len(v)} visuals, need {v0} to {v1}")
+        if len(set(x.lower() for x in v)) < len(v) and not old_format: err(f"{w}: a visual is listed twice")
         for x in v:
-            if x.lower() in GENERIC or len(x.split()) < 2 or not re.search(r"[A-Z]", x):
+            if x.lower() in GENERIC or not old_format and (len(x.split()) < 2 or not re.search(r"[A-Z]", x)):
                 err(f"{w}: visual names no specific subject (needs 2+ words and a proper name): {x}")
-        if sum(len(p.split()) for p in c["paras"]) < 300: soft(f"{w}: under 300 words")
+        if sum(len(p.split()) for p in c["paras"]) < lim["chapter_words"]: soft(f"{w}: under {lim['chapter_words']} words")
     for ch, text in spoken(ep) + [(0, h.get(k, "").split("|")[0].strip()) for k in ("title", "alt_title", "thumb_text")] + [(0, ep["h1"])]:
         at = f"chapter {ch}" if ch else "intro / header"
         for m_ in re.finditer(r"[\u2010-\u2015\u2212]|--|\s-\s|-\s|\s-", text): err(f"{at}: dash in: ...{text[max(0, m_.start() - 30):m_.end() + 30]!r}")
@@ -390,7 +408,7 @@ def old_scripts(root):
 
 
 def lint_sources(ep, rows, err, soft, allow_excerpts, final):
-    text = dict(spoken(ep)); pre = ep["id"][:3]
+    text = dict(spoken(ep)); pre = ep["id"][:3]; hosts = ONE_HOUR_HOSTS if one_hour(ep) else ()
     head = " ".join([ep["h1"]] + [ep["head"].get(k, "") for k in ("title", "alt_title", "thumb_text")])
     for i, n in Counter(r["claim_id"] for r in rows).items():
         if n > 1: err(f"claim_id used {n} times: {i}")
@@ -405,7 +423,7 @@ def lint_sources(ep, rows, err, soft, allow_excerpts, final):
         if r["kind"] not in KINDS: err(f"{w}: kind must be one of {sorted(KINDS)}")
         if len(r["evidence"].split()) < 3: err(f"{w}: evidence is empty or too short")
         if r["kind"] == "narrative": continue
-        if not r["source_title"] or not good_host(r["url"]): err(f"{w}: needs a source title and an exact https page on a reputable host: {r['url'][:80]}")
+        if not r["source_title"] or not good_host(r["url"], hosts): err(f"{w}: needs a source title and an exact https page on a reputable host: {r['url'][:80]}")
         if r["evidence"] == r["quote"]: err(f"{w}: evidence repeats the script instead of the source")
         if r["access"] not in ("opened", "excerpt", "unverified"): err(f"{w}: access must be opened, excerpt or unverified")
         elif r["access"] == "unverified": soft(f"{w}: unverified, find a source or drop the claim")
@@ -448,7 +466,8 @@ def main(argv=None, root=ROOT):
     a = ap.parse_args(argv)
     home = root / "scripts/sleep"
     files = sorted([*home.glob("[0-9][0-9][0-9]-*.md"), *(home / "held").glob("[0-9][0-9][0-9]-*.md")], key=lambda p: p.name)
-    pick = [p for p in files if (p.stem[:3] in a.ids or p.stem in a.ids if a.ids else p.stem[:3] >= "010")]
+    checked = lambda p: (home / "sources" / f"{p.stem}.checks.tsv").exists()
+    pick = [p for p in files if (p.stem[:3] in a.ids or p.stem in a.ids if a.ids else p.stem[:3] >= "010" or a.final and checked(p))]
     if not pick or any(not any(i in (p.stem, p.stem[:3]) for p in pick) for i in a.ids):
         print("no such episode in scripts/sleep:", " ".join(a.ids) or "010+"); return 2
     eps = {p: parse(p) for p in files}

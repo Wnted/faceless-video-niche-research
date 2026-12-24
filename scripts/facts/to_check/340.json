@@ -1,0 +1,93 @@
+{
+ "id": "340",
+ "topic": "the human body and everyday science",
+ "title": "Do You Have This Muscle in Your Arm?",
+ "hook": "About one in five people is missing a forearm muscle.",
+ "hook_text": "MISSING A MUSCLE",
+ "pattern": "hidden_story",
+ "hook_visual": "forearm wrist close up",
+ "claim": "About one in five people does not have the palmaris longus muscle",
+ "lines": [
+  {
+   "text": "Check yours. Touch your thumb to your little finger and bend your wrist. If a thin cord pops up in the middle, you have it.",
+   "visual": "hand thumb touching little finger",
+   "visual2": "wrist tendon close up",
+   "label": "THUMB TO PINKY",
+   "clips": [
+    "pb:130395",
+    "pb:219228",
+    "pb:183449"
+   ],
+   "needs_visual": "No free clip shows it: thumb on little finger with the wrist bent and the cord showing"
+  },
+  {
+   "text": "It's called the palmaris longus. No cord? You probably never noticed, because people without it grip just as hard.",
+   "visual": "hand grip",
+   "visual2": "person looking at hand",
+   "label": "PALMARIS LONGUS",
+   "clips": [
+    "pb:16909",
+    "pb:189589",
+    "pb:46284"
+   ]
+  },
+  {
+   "text": "It does so little that surgeons often borrow its tendon to repair other parts of the arm.",
+   "visual": "surgeon operating",
+   "clips": [
+    "pb:378726",
+    "pb:52094",
+    "pb:177206"
+   ]
+  },
+  {
+   "text": "In a class of thirty, that's about six people on average. But it varies a lot around the world, so check the wrist next to you.",
+   "visual": "classroom students hands",
+   "visual2": "friends comparing hands",
+   "label": "6 IN 30",
+   "clips": [
+    "pb:296169",
+    "pb:106698",
+    "pb:4782"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Pooled rate in 26 studies: 20.25%. 30 people x 0.2025 = 6. The same review gives 4.5% for East Asians and 41.7% for Arab Middle Eastern people, so six is only an average."
+ },
+ "question": {
+  "text": "Does your cord show up?",
+  "a": "Yes",
+  "b": "No"
+ },
+ "sources": [
+  {
+   "name": "Clinical prevalence of palmaris longus agenesis: a systematic review and meta-analysis (Clinical Anatomy, 2013)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23825029/",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon (StatPearls, 2023)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30137801/",
+   "lines": [
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ },
+ "hook_clips": [
+  "pb:38079"
+ ]
+}
