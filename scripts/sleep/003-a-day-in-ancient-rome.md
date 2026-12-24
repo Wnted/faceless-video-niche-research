@@ -328,7 +328,7 @@ On nearly everything there was garum, a salty sauce made by leaving fish to ferm
 
 The wine was mixed with water. Drinking it without water was thought to be a barbarian custom. There is a big bowl for the mixing, and a small jug, and someone who knows how strong it ought to be tonight.
 
-Then nothing much happens, and that is the point of it. Dinner could be a slow business, lasting from late afternoon until late at night. There might be music played on the lyre, the flute or the pipes, or somebody would read something. The guests lean on one elbow and talk. The painted garden on the wall goes from green to grey, and it is not easy anymore to say where the painted birds are.
+Then nothing much happens, and that is the point of it. Dinner could be a slow business, lasting from late afternoon until late at night. There might be music played on the lyre or the flute, or somebody would read something. The guests lean on one elbow and talk. The painted garden on the wall goes from green to grey, and it is not easy anymore to say where the painted birds are.
 
 The people who carry the dishes in and out are slaves, and they have been on their feet since before the rooster. They will eat later, in the kitchen. It is right to remember them, because this whole evening rests on their hands.
 
