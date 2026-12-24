@@ -25,12 +25,14 @@ def test_fake_flags_never_turn_on_a_tint():
         assert sorted(kinds) == ["mirror", "missing", "swap", "vflip"], (seed, kinds)
 
 
-def test_a_fake_flag_is_not_the_flag_of_poland(monkeypatch):
-    """Indonesia upside down is Poland's real flag, a bit redder: the pixel check let it through."""
-    monkeypatch.setattr(F, "NAMES", {c: F.NAMES[c] for c in ("id", "sg", "mc", "jp", "us", "br", "ke", "se", "gb", "in", "za", "cl", "pk", "gr", "tr", "ch")})
-    for seed in range(8):
-        for q in QF.fakeflag_questions(3, random.Random(seed)):
-            assert q["answer"] not in ("Indonesia", "Singapore", "Monaco") or q["kind"] not in ("vflip", "swap"), (seed, q["answer"], q["kind"])
+def test_no_fake_flag_that_is_real_or_that_nobody_can_see(monkeypatch):
+    """The pixel check let through: Indonesia upside down (Poland, a bit redder), Iceland swapped (Norway), the Philippines upside
+    down (its flag in time of war), and a turned Union Jack, where only the thin red diagonals move."""
+    monkeypatch.setattr(F, "NAMES", {c: F.NAMES[c] for c in ("id", "sg", "mc", "is", "no", "ph", "gb", "us", "br", "ke", "in", "za", "cl", "pk", "gr", "tr")})
+    code = {v: c for c, v in F.NAMES.items()}; unfair = QF.UNFAIR_FAKES | F.TOO_HARD
+    assert {("is", "swap"), ("ph", "vflip"), ("id", "swap"), ("gb", "mirror")} <= unfair
+    seen = {(code[q["answer"]], q["kind"]) for seed in range(12) for q in QF.fakeflag_questions(3, random.Random(seed))}
+    assert len(seen) > 8 and not seen & unfair, seen & unfair
 
 
 def test_opposites_never_open_on_a_swapped_prefix():

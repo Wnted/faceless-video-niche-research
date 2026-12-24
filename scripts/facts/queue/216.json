@@ -56,7 +56,6 @@
    "label": "88 HOURS LOST",
    "clips": [
     "pb:151295",
-    "pb:729",
     "pb:151297"
    ]
   },
@@ -65,8 +64,10 @@
    "visual": "man waking up in the morning",
    "label": "9 HOURS",
    "clips": [
-    "pb:729"
-   ]
+    "pb:729",
+    "pb:202743"
+   ],
+   "visual2": "man walking at sunrise"
   }
  ],
  "insight": {
@@ -110,8 +111,7 @@
    "name": "The Disputable Costs of Sleeping (Biology (Basel), 2025)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12024767/",
    "lines": [
-    3,
-    6
+    3
    ],
    "checked": "opened"
   },
@@ -142,7 +142,8 @@
    "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
    "changed": [
     "hook in plain words; the alcohol line now follows it directly instead of coming third, with 'considered intoxicated in most states' from the same page",
-    "last line: 'your body never pays back every lost hour' (our remark) replaced by the recovery on the opened page: 14 h 40, 10 h 30 and 9 h on three days, 'fully recovered'"
+    "last line: 'your body never pays back every lost hour' (our remark) replaced by the recovery on the opened page: 14 h 40, 10 h 30 and 9 h on three days, 'fully recovered'",
+    "last line rests on PMC9138988 alone: PMC12024767 counts the recovery sleep differently (complete after two days), found in the review"
    ]
   }
  },

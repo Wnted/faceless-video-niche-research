@@ -1,9 +1,9 @@
 {
  "id": "214",
  "topic": "everyday objects and technology",
- "title": "Why the Brooklyn Bridge Was Built by Telescope",
+ "title": "Why the Brooklyn Bridge's Builder Needed a Telescope",
  "hook": "The man who built the Brooklyn Bridge watched it rise through a telescope.",
- "hook_text": "BUILT BY TELESCOPE",
+ "hook_text": "WATCHED BY TELESCOPE",
  "pattern": "fix_chain",
  "hook_visual": "brooklyn bridge",
  "claim": "Chief engineer Washington Roebling, partly paralyzed by the bends, watched the Brooklyn Bridge being built through a telescope",
