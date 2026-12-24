@@ -32,6 +32,7 @@ CX = Z.CX
 PIC = (Z.Y0 + 6, Z.WIDE[3] - 10)           # the pictures fill the part above the icons; room for the beat (they grow a little) and the shadow
 COL_W = 684                                # words, clock and level row: the widest that stands on the middle beside the icon column
 BAR_Y = 1476                               # middle of the level row, just above the name and the caption
+SAFE = dict(right=930, right_from=880, bottom=1440)  # an older guess, only for the captions of absurd_beat.py; measured on a phone: phone_zones.py
 WORDS_Y1 = 1384                            # the words end here, the level row starts
 LEVELS = ["EASY", "WARM", "TRICKY", "HARD", "BRUTAL", "INSANE", "IMPOSSIBLE"]
 COLS = [(16, 158, 84), (0, 143, 173), (37, 99, 235), (217, 119, 6), (225, 76, 20), (200, 24, 60), (92, 22, 150)]
