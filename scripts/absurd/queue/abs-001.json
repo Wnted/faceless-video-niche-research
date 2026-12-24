@@ -1,8 +1,9 @@
 {
  "id": "abs-001",
  "title": "Grandma Returned Gravity",
- "voice": "bf_emma",
+ "voice": "cast",
  "seed": 1,
+ "bpm": 160,
  "tags": [
   "absurd",
   "3d animation",
@@ -10,554 +11,1154 @@
   "gravity",
   "grandma"
  ],
+ "music": [
+  [
+   0,
+   2
+  ],
+  [
+   8,
+   3
+  ],
+  [
+   38,
+   1
+  ],
+  [
+   42,
+   3
+  ],
+  [
+   55,
+   4
+  ],
+  [
+   67,
+   0
+  ],
+  [
+   76,
+   2
+  ],
+  [
+   84.5,
+   4
+  ],
+  [
+   87.5,
+   0
+  ]
+ ],
  "lines": [
   {
-   "text": "My grandmother found the receipt for gravity.",
+   "who": "N",
+   "text": "Grandma found the receipt for GRAVITY!",
+   "beats": 5,
    "shots": [
     [
-     "receipt_gravity",
+     "en_receipt",
      0
+    ],
+    [
+     "en_shock",
+     0.4,
+     "whip",
+     "lines"
     ]
    ],
    "sfx": [
     [
      0,
-     "whoosh",
-     0.18
+     "zip_up",
+     0.35
     ],
-    [
-     0.12,
-     "meow",
-     0.2
-    ],
-    [
-     0.3,
-     "rise",
-     0.16
-    ],
-    [
-     0.55,
-     "pop2",
-     0.2
-    ]
-   ],
-   "cap": 1500
-  },
-  {
-   "text": "So she returned it.",
-   "shots": [
-    [
-     "return_counter",
-     0
-    ]
-   ],
-   "sfx": [
     [
      0.02,
-     "whoosh",
-     0.2
-    ],
-    [
-     0.34,
-     "thud",
-     0.5
-    ],
-    [
-     0.4,
-     "bell",
-     0.16
-    ],
-    [
-     0.55,
-     "rise",
-     0.16
-    ]
-   ],
-   "hold": 1.15
-  },
-  {
-   "text": "The shop gave her four fifty. It flew away.",
-   "shots": [
-    [
-     "four_fifty",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "register",
-     0.3
-    ],
-    [
-     0.3,
-     "coins",
-     0.2
-    ],
-    [
-     0.62,
-     "rise",
-     0.18
-    ]
-   ],
-   "hold": 0.2
-  },
-  {
-   "text": "Walking the dog got harder.",
-   "shots": [
-    [
-     "dog_kite",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.1,
-     "bark",
-     0.26
-    ],
-    [
-     0.6,
-     "rise",
-     0.14
-    ]
-   ],
-   "hold": 0.25
-  },
-  {
-   "text": "At lunch, the soup left.",
-   "shots": [
-    [
-     "soup_leaves",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.1,
-     "bubbles",
-     0.26
-    ],
-    [
-     0.6,
-     "rise",
-     0.12
-    ]
-   ],
-   "hold": 0.3
-  },
-  {
-   "text": "Grandpa went after it.",
-   "shots": [
-    [
-     "ceiling_lunch",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.25,
-     "slurp",
-     0.26
-    ],
-    [
-     0.72,
-     "slurp",
-     0.26
-    ]
-   ],
-   "hold": 0.35
-  },
-  {
-   "text": "Our football match has no result.",
-   "shots": [
-    [
-     "match_up",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "rise",
-     0.2
-    ]
-   ]
-  },
-  {
-   "text": "Nobody came down for the second half.",
-   "shots": [
-    [
-     "second_half",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.05,
-     "whoosh",
-     0.14
-    ]
-   ]
-  },
-  {
-   "text": "The cow weighs nothing now. She told everyone.",
-   "shots": [
-    [
-     "cow_scale",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.05,
-     "tick",
-     0.2
-    ],
-    [
-     0.15,
-     "tick",
-     0.2
-    ],
-    [
-     0.25,
-     "tick",
-     0.2
-    ],
-    [
-     0.35,
-     "tick",
-     0.2
-    ],
-    [
-     0.45,
-     "bell",
-     0.18
-    ],
-    [
-     0.62,
-     "moo",
-     0.3
-    ]
-   ],
-   "hold": 0.35
-  },
-  {
-   "text": "And the cat still landed on its feet.",
-   "shots": [
-    [
-     "cat_monday",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.15,
-     "meow",
-     0.24
-    ]
-   ]
-  },
-  {
-   "text": "On Thursday.",
-   "shots": [
-    [
-     "cat_thursday",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.4,
-     "thud",
-     0.2
-    ],
-    [
-     0.5,
-     "meow",
-     0.2
-    ]
-   ],
-   "hold": 0.55
-  },
-  {
-   "text": "We tied the house down.",
-   "shots": [
-    [
-     "house_tied",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "creak",
-     0.24
-    ],
-    [
-     0.5,
-     "creak",
-     0.2
-    ]
-   ],
-   "hold": 0.2
-  },
-  {
-   "text": "The garden left without us.",
-   "shots": [
-    [
-     "garden_leaves",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "thud",
-     0.3
-    ],
-    [
-     0.2,
-     "rise",
-     0.16
-    ]
-   ],
-   "hold": 0.3
-  },
-  {
-   "text": "So we went back to buy it again. It was sold.",
-   "shots": [
-    [
-     "sold",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.05,
-     "creak",
-     0.12
-    ],
-    [
-     0.8,
-     "stamp",
-     0.3
-    ]
-   ],
-   "hold": 0.2
-  },
-  {
-   "text": "To Kevin. Next door.",
-   "shots": [
-    [
-     "kevin_has_it",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "whoosh",
-     0.25
-    ],
-    [
-     0.25,
-     "thud",
-     0.2
-    ],
-    [
-     0.4,
-     "moo",
-     0.22
-    ],
-    [
-     0.52,
-     "thud",
-     0.2
-    ],
-    [
-     0.66,
-     "boing",
-     0.2
-    ]
-   ],
-   "hold": 0.45
-  },
-  {
-   "text": "Kevin has great parties now. Nobody can leave.",
-   "shots": [
-    [
-     "kevin_party",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.05,
-     "pop1",
-     0.2
-    ],
-    [
-     0.12,
-     "pop3",
-     0.2
-    ],
-    [
-     0.5,
-     "boing",
-     0.24
-    ]
-   ],
-   "hold": 0.2
-  },
-  {
-   "text": "So Grandma bought it back. For four sixty.",
-   "shots": [
-    [
-     "buy_back",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0.35,
-     "coins",
-     0.22
-    ],
-    [
-     0.72,
-     "register",
-     0.3
-    ]
-   ]
-  },
-  {
-   "text": "And everything came down at once.",
-   "shots": [
-    [
-     "all_down",
-     0
-    ]
-   ],
-   "sfx": [
-    [
-     0,
-     "fall",
-     0.24
-    ],
-    [
-     0.14,
-     "moo",
-     0.2
-    ],
-    [
-     0.26,
-     "thud",
-     0.42
-    ],
-    [
-     0.36,
-     "thud",
-     0.36
-    ],
-    [
-     0.44,
-     "squawk",
-     0.2
-    ],
-    [
-     0.52,
-     "thud",
-     0.42
-    ],
-    [
-     0.64,
-     "impact",
-     0.3
-    ],
-    [
-     0.76,
      "thud",
      0.4
     ],
     [
-     0.88,
-     "boing",
-     0.22
+     0.35,
+     "meow",
+     0.35
     ],
     [
-     1.36,
-     "meow",
-     0.24
+     0.72,
+     "whip",
+     0.5
+    ],
+    [
+     0.76,
+     "boing",
+     0.35
+    ],
+    [
+     1.0,
+     "rise",
+     0.3
+    ],
+    [
+     1.25,
+     "squawk",
+     0.3
     ]
    ],
-   "hold": 1.0
+   "hot": "gravity",
+   "cap": 1520
   },
   {
-   "text": "Including the soup.",
+   "who": "G",
+   "text": "I want a REFUND!",
+   "beats": 3,
    "shots": [
     [
-     "soup_back",
+     "en_slam",
      0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.3
+    ],
+    [
+     0.28,
+     "slam",
+     0.8
+    ],
+    [
+     0.36,
+     "bell",
+     0.35
+    ],
+    [
+     0.55,
+     "rise",
+     0.35
+    ],
+    [
+     0.7,
+     "coins",
+     0.2
+    ]
+   ],
+   "hot": "refund"
+  },
+  {
+   "who": "C",
+   "text": "For WHAT?!",
+   "beats": 2,
+   "shots": [
+    [
+     "en_what",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.45
+    ],
+    [
+     0.04,
+     "squeak",
+     0.4
+    ],
+    [
+     0.18,
+     "rise",
+     0.35
+    ]
+   ],
+   "hot": "what"
+  },
+  {
+   "who": "N",
+   "text": "She got four fifty back.",
+   "beats": 3,
+   "shots": [
+    [
+     "en_cash",
+     0,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "register",
+     0.55
+    ],
+    [
+     0.22,
+     "coins",
+     0.45
+    ],
+    [
+     0.7,
+     "coins",
+     0.3
+    ]
+   ],
+   "hot": "four fifty"
+  },
+  {
+   "who": "G",
+   "text": "HEY! Come BACK here!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_hey",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.45
+    ],
+    [
+     0.1,
+     "rise",
+     0.4
+    ],
+    [
+     0.45,
+     "squeak",
+     0.25
+    ],
+    [
+     0.8,
+     "squeak",
+     0.25
+    ]
+   ],
+   "hot": "back"
+  },
+  {
+   "who": "N",
+   "text": "Then the DOG left.",
+   "beats": 3,
+   "shots": [
+    [
+     "en_dog",
+     0,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "boing",
+     0.4
+    ],
+    [
+     0.12,
+     "bark",
+     0.5
+    ],
+    [
+     0.55,
+     "rise",
+     0.35
+    ],
+    [
+     0.7,
+     "cluck",
+     0.25
+    ]
+   ],
+   "hot": "dog"
+  },
+  {
+   "who": "N",
+   "text": "And the SOUP left.",
+   "beats": 3,
+   "shots": [
+    [
+     "en_soup",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.4
+    ],
+    [
+     0.05,
+     "bubbles",
+     0.55
+    ],
+    [
+     0.4,
+     "meow",
+     0.25
+    ],
+    [
+     0.6,
+     "rise",
+     0.3
+    ]
+   ],
+   "hot": "soup"
+  },
+  {
+   "who": "N",
+   "text": "So Grandpa went AFTER it!",
+   "beats": 4,
+   "shots": [
+    [
+     "en_swim",
+     0
+    ],
+    [
+     "en_slurp",
+     0.5,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "creak",
+     0.2
+    ],
+    [
+     0.15,
+     "boing",
+     0.55
+    ],
+    [
+     0.2,
+     "zip_up",
+     0.4
+    ],
+    [
+     0.72,
+     "whip",
+     0.35
+    ],
+    [
+     0.78,
+     "slurp",
+     0.7
+    ],
+    [
+     1.3,
+     "pop1",
+     0.55
+    ]
+   ],
+   "hot": "after"
+  },
+  {
+   "who": "N",
+   "text": "The COW weighs NOTHING!",
+   "beats": 4,
+   "shots": [
+    [
+     "en_scale",
+     0,
+     "whip"
+    ],
+    [
+     "en_cowface",
+     0.72,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.4
+    ],
+    [
+     0.1,
+     "tick",
+     0.4
+    ],
+    [
+     0.2,
+     "tick",
+     0.4
+    ],
+    [
+     0.3,
+     "tick",
+     0.4
+    ],
+    [
+     0.4,
+     "tick",
+     0.4
+    ],
+    [
+     0.56,
+     "bell",
+     0.4
+    ],
+    [
+     0.62,
+     "boing",
+     0.5
+    ],
+    [
+     0.66,
+     "rise",
+     0.5
+    ],
+    [
+     1.05,
+     "whip",
+     0.4
+    ]
+   ],
+   "hot": "cow nothing"
+  },
+  {
+   "who": "W",
+   "text": "I feel AMAZING!",
+   "beats": 4,
+   "shots": [
+    [
+     "en_cowface2",
+     0
+    ],
+    [
+     "en_cowfly",
+     0.42,
+     "lines"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "moo",
+     0.35
+    ],
+    [
+     0.6,
+     "whip",
+     0.35
+    ],
+    [
+     0.66,
+     "fall",
+     0.25
+    ],
+    [
+     0.9,
+     "cluck",
+     0.25
+    ],
+    [
+     1.1,
+     "rise",
+     0.3
+    ]
+   ],
+   "hot": "amazing"
+  },
+  {
+   "who": "N",
+   "text": "Our football match is in SPACE!",
+   "beats": 4,
+   "shots": [
+    [
+     "en_match",
+     0,
+     "whip"
+    ],
+    [
+     "en_space",
+     0.5,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.4
+    ],
+    [
+     0.04,
+     "thud",
+     0.5
+    ],
+    [
+     0.1,
+     "rise",
+     0.45
+    ],
+    [
+     0.74,
+     "impact",
+     0.5
+    ],
+    [
+     0.8,
+     "horn",
+     0.25
+    ],
+    [
+     1.1,
+     "moo",
+     0.3
+    ]
+   ],
+   "hot": "space"
+  },
+  {
+   "who": "N",
+   "text": "The cat landed on its feet...",
+   "beats": 4,
+   "shots": [
+    [
+     "en_cat",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "pop2",
+     0.35
+    ],
+    [
+     0.5,
+     "tick",
+     0.45
+    ],
+    [
+     1.0,
+     "tick",
+     0.45
+    ]
+   ]
+  },
+  {
+   "who": "N",
+   "text": "on THURSDAY!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_thursday",
+     0,
+     "flash"
     ]
    ],
    "sfx": [
     [
      0.0,
      "fall",
-     0.18
+     0.2
     ],
     [
-     0.22,
-     "splash",
-     0.5
+     0.13,
+     "slam",
+     0.8
+    ],
+    [
+     0.16,
+     "splat",
+     0.4
+    ],
+    [
+     0.5,
+     "thud",
+     0.2
+    ],
+    [
+     0.72,
+     "meow",
+     0.45
     ]
    ],
-   "hold": 0.75
+   "hot": "thursday"
   },
   {
-   "text": "Then Grandpa found the receipt for the sun.",
+   "who": "N",
+   "text": "We tied the HOUSE down!",
+   "beats": 3,
    "shots": [
     [
-     "receipt_sun",
-     0
+     "en_house",
+     0,
+     "whip"
     ]
    ],
    "sfx": [
     [
      0,
-     "whoosh",
-     0.18
+     "whip",
+     0.4
+    ],
+    [
+     0.05,
+     "creak",
+     0.5
+    ],
+    [
+     0.37,
+     "thud",
+     0.45
+    ],
+    [
+     0.5,
+     "creak",
+     0.4
+    ],
+    [
+     0.74,
+     "thud",
+     0.45
+    ],
+    [
+     0.85,
+     "squawk",
+     0.25
+    ]
+   ],
+   "hot": "house"
+  },
+  {
+   "who": "N",
+   "text": "So the GARDEN left!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_garden",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.03,
+     "slam",
+     0.6
+    ],
+    [
+     0.1,
+     "rise",
+     0.45
+    ],
+    [
+     0.5,
+     "shiver",
+     0.25
     ],
     [
      0.7,
-     "pop2",
-     0.2
+     "creak",
+     0.25
     ]
    ],
-   "hold": 0.1
+   "hot": "garden"
   },
   {
-   "text": "",
+   "who": "G",
+   "text": "FINE! I'll buy it BACK!",
+   "beats": 4,
    "shots": [
     [
-     "lights_out",
+     "en_fine",
+     0,
+     "whip"
+    ],
+    [
+     "en_super",
+     0.48,
+     "lines"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.45
+    ],
+    [
+     0.05,
+     "drill",
+     0.18
+    ],
+    [
+     0.66,
+     "whip",
+     0.5
+    ],
+    [
+     0.72,
+     "zip_up",
+     0.45
+    ],
+    [
+     1.0,
+     "moo",
+     0.3
+    ]
+   ],
+   "hot": "fine back"
+  },
+  {
+   "who": "C",
+   "text": "It's SOLD!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_sold",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.0,
+     "whip",
+     0.3
+    ],
+    [
+     0.16,
+     "slam",
+     0.85
+    ],
+    [
+     0.2,
+     "stamp",
+     0.4
+    ],
+    [
+     0.35,
+     "squeak",
+     0.4
+    ],
+    [
+     0.7,
+     "quack_horn",
+     0.3
+    ]
+   ],
+   "hot": "sold"
+  },
+  {
+   "who": "K",
+   "text": "Hiii! I'm KEVIN!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_kevin",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.45
+    ],
+    [
+     0.35,
+     "thud",
+     0.5
+    ],
+    [
+     0.45,
+     "moo",
+     0.4
+    ],
+    [
+     0.55,
+     "thud",
+     0.5
+    ],
+    [
+     0.62,
+     "horn",
+     0.3
+    ],
+    [
+     0.75,
+     "boing",
+     0.35
+    ],
+    [
+     0.85,
+     "bark",
+     0.3
+    ]
+   ],
+   "hot": "kevin"
+  },
+  {
+   "who": "K",
+   "text": "Nobody can LEAVE my party!",
+   "beats": 4,
+   "shots": [
+    [
+     "en_party",
+     0,
+     "whip"
+    ],
+    [
+     "en_stuck",
+     0.5,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.35
+    ],
+    [
+     0.05,
+     "pop1",
+     0.4
+    ],
+    [
+     0.15,
+     "pop3",
+     0.4
+    ],
+    [
+     0.25,
+     "pop4",
+     0.4
+    ],
+    [
+     0.75,
+     "steps",
+     0.35
+    ],
+    [
+     1.12,
+     "slam",
+     0.55
+    ],
+    [
+     1.16,
+     "boing",
+     0.45
+    ]
+   ],
+   "hot": "leave"
+  },
+  {
+   "who": "G",
+   "text": "GIMME that!",
+   "beats": 2,
+   "shots": [
+    [
+     "en_snatch",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "riser",
+     0.5
+    ],
+    [
+     0,
+     "whip",
+     0.45
+    ],
+    [
+     0.05,
+     "creak",
+     0.35
+    ],
+    [
+     0.33,
+     "pop1",
+     0.6
+    ],
+    [
+     0.35,
+     "boing",
+     0.5
+    ]
+   ],
+   "hot": "gimme"
+  },
+  {
+   "who": "N",
+   "text": "Uh oh...",
+   "beats": 4,
+   "shots": [
+    [
+     "en_uhoh",
      0
     ]
    ],
    "sfx": [
     [
      0,
-     "register",
-     0.34
+     "tapestop",
+     0.5
+    ],
+    [
+     0.95,
+     "squeak",
+     0.18
+    ]
+   ],
+   "wait": 0.55
+  },
+  {
+   "who": "W",
+   "text": "MOOOO!",
+   "beats": 2,
+   "shots": [
+    [
+     "en_falling",
+     0,
+     "lines"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "fall",
+     0.6
+    ],
+    [
+     0.02,
+     "moo",
+     0.3
+    ]
+   ],
+   "hot": "moooo"
+  },
+  {
+   "who": "",
+   "text": "",
+   "beats": 3,
+   "shots": [
+    [
+     "en_crash",
+     0,
+     "flash"
+    ]
+   ],
+   "sfx": [
+    [
+     0.08,
+     "slam",
+     1.0
+    ],
+    [
+     0.3,
+     "horn",
+     0.35
+    ],
+    [
+     0.36,
+     "slam",
+     0.6
+    ],
+    [
+     0.5,
+     "squawk",
+     0.4
+    ],
+    [
+     0.56,
+     "impact",
+     0.45
+    ],
+    [
+     0.75,
+     "thud",
+     0.7
+    ],
+    [
+     0.9,
+     "boing",
+     0.4
+    ],
+    [
+     1.0,
+     "coins",
+     0.3
+    ]
+   ]
+  },
+  {
+   "who": "N",
+   "text": "Including the SOUP.",
+   "beats": 3.5,
+   "shots": [
+    [
+     "en_soupback",
+     0,
+     "whip"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.35
+    ],
+    [
+     0.05,
+     "fall",
+     0.35
+    ],
+    [
+     0.28,
+     "splat",
+     0.95
+    ],
+    [
+     0.32,
+     "splash",
+     0.5
+    ],
+    [
+     0.95,
+     "squeak",
+     0.25
+    ]
+   ],
+   "hot": "soup"
+  },
+  {
+   "who": "P",
+   "text": "Ooh! A receipt for the SUN!",
+   "beats": 5,
+   "shots": [
+    [
+     "en_sun",
+     0,
+     "whip"
+    ],
+    [
+     "en_sunface",
+     0.56,
+     "lines"
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.4
+    ],
+    [
+     0.03,
+     "zip_up",
+     0.35
+    ],
+    [
+     0.4,
+     "squeak",
+     0.3
+    ],
+    [
+     1.05,
+     "riser",
+     0.45
+    ]
+   ],
+   "hot": "sun"
+  },
+  {
+   "who": "G",
+   "text": "Grandpa, NOOO!",
+   "beats": 3,
+   "shots": [
+    [
+     "en_no",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "whip",
+     0.4
+    ],
+    [
+     0.1,
+     "fall",
+     0.3
+    ]
+   ],
+   "hot": "nooo"
+  },
+  {
+   "who": "G",
+   "text": "How much did you get?",
+   "beats": 4.5,
+   "shots": [
+    [
+     "en_dark",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0,
+     "switch",
+     0.8
     ],
     [
      0.02,
      "powerdown",
-     0.34
+     0.55
+    ],
+    [
+     0.12,
+     "pop2",
+     0.3
+    ],
+    [
+     0.24,
+     "pop2",
+     0.3
     ]
    ],
-   "hold": 2.1
+   "wait": 0.62
+  },
+  {
+   "who": "P",
+   "text": "Two ninety-nine.",
+   "beats": 4,
+   "shots": [
+    [
+     "en_dark2",
+     0
+    ]
+   ],
+   "sfx": [
+    [
+     0.75,
+     "pop4",
+     0.4
+    ],
+    [
+     1.05,
+     "register",
+     0.6
+    ]
+   ],
+   "hot": "ninety-nine",
+   "wait": 0.12
   }
  ]
 }
