@@ -128,30 +128,47 @@ def sheet(w, h, m, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, curl=0.0, n=14, uv
 
 
 # ------------------------------------------------------------ people
-HAIR = {"man": "#2a1a10", "clerk": "#5b4334", "lawyer": "#6d6660", "junior": "#7a4a22", "judge": "#a9a6a2"}
-LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0), "shoes04": dict(val=.12)}, "lawyer": {"male_elegantsuit01": dict(tint="#a9b4d0", val=1.6)}, "junior": {"male_elegantsuit01": dict(tint="#c8c4bc", val=2.2)}, "judge": {"male_elegantsuit01": dict(val=.6)}}
+import bank_looks as LK
+BROW = {"man": "#2a1a10", "clerk": "#4a372a", "lawyer": "#6d6660", "junior": "#7a4a22", "judge": "#8f8c88"}
+LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0), "shoes04": dict(val=.12)}, "lawyer": {"male_elegantsuit01": dict(d="suit_lawyer.png")}, "junior": {"male_elegantsuit01": dict(d="suit_junior.png")}, "judge": {"male_elegantsuit01": dict(d="suit_judge.png")}}
+SKIN = {"man": dict(red=.55, bag=.55, beard=.50, tint=(1, .97, .94), val=.86), "clerk": dict(red=.35, bag=.50, beard=0, tint=(1, .98, .96), val=.92), "lawyer": dict(red=.80, bag=.40, beard=.22, tint=(1, .95, .92), val=.88), "junior": dict(red=.55, bag=.25, beard=.05, tint=(1, .98, .97), val=.92), "judge": dict(red=.35, bag=.45, beard=0, tint=(1, .98, .97), val=.92)}
+
+def skin(name):
+    """Skin with pores, blotches, red nose and cheeks, tired eyes and beard shadow. The detail sits in the resting body, so it moves with the face."""
+    q = SKIN[name]; n = N(bpy.data.materials.new("skin")); at = lambda s: n("ShaderNodeAttribute", _attribute_name=s); rest = at("rest").outputs["Vector"]; mk = n("ShaderNodeSeparateColor", i0=at("mask").outputs["Color"]).outputs; m = lambda op, a, b=0.0, c=0.0: n("ShaderNodeMath", _operation=op, i0=a, i1=b, i2=c).outputs[0]
+    def mx(kind, f, a, b): o = n("ShaderNodeMix", _data_type="RGBA", _blend_type=kind); [n.t.links.new(v, o.inputs[i]) if isinstance(v, bpy.types.NodeSocket) else setattr(o.inputs[i], "default_value", v if i == 0 else rgba(v)) for i, v in ((0, f), (6, a), (7, b))]; return o.outputs[2]
+    noi = lambda s, d=4.0: n("ShaderNodeTexNoise", Vector=rest, Scale=float(s), Detail=d, Roughness=.6).outputs[0]
+    c = n("ShaderNodeHueSaturation", Color=n("ShaderNodeTexImage", _image=img(TEX / f"skin_{name}.png"), _interpolation="Cubic").outputs[0], Saturation=.98, Value=q["val"]).outputs[0]; c = mx("MULTIPLY", 1.0, c, q["tint"])
+    bl = noi(38); c = mx("MULTIPLY", m("MULTIPLY", m("SUBTRACT", bl, .42), 1.6), c, (.93, .70, .64)); fine = noi(420, 2.0); c = mx("MULTIPLY", m("MULTIPLY", m("SUBTRACT", fine, .5), 1.8), c, (.78, .60, .54))
+    sp = n("ShaderNodeTexVoronoi", Vector=rest, Scale=150.0); f = m("MULTIPLY", m("LESS_THAN", sp.outputs["Distance"], .11), m("GREATER_THAN", n("ShaderNodeSeparateColor", i0=sp.outputs["Color"]).outputs[0], .90)); c = mx("MULTIPLY", m("MULTIPLY", f, .5), c, (.55, .34, .25))   # a few spots
+    c = mx("MULTIPLY", m("MULTIPLY", mk[0], q["red"]), c, (.98, .50, .43)); c = mx("MULTIPLY", m("MULTIPLY", mk[2], q["bag"]), c, (.66, .46, .52))
+    if q["beard"]: gr = m("ADD", m("MULTIPLY", noi(900, 1.0), 1.1), .1); c = mx("MULTIPLY", m("MULTIPLY", m("MULTIPLY", mk[1], q["beard"]), gr), c, (.34, .33, .36))
+    po = n("ShaderNodeTexVoronoi", Vector=rest, Scale=620.0).outputs["Distance"]; h = m("ADD", m("MULTIPLY", po, .55), m("MULTIPLY", noi(210, 5.0), .9)); b1 = n("ShaderNodeBump", Height=h, Strength=.42, Distance=.0009).outputs[0]
+    b = n("ShaderNodeBsdfPrincipled", Base__Color=c, Roughness=m("ADD", .36, m("MULTIPLY", noi(90), .28)), Normal=b1, Specular__IOR__Level=.42); b.inputs["Subsurface Weight"].default_value = .8; b.inputs["Subsurface Radius"].default_value = (1, .36, .20); b.inputs["Subsurface Scale"].default_value = .0024; return n.out(b.outputs[0])
 
 class Figure:
     """A person in the scene. pose(...) writes the points of this frame."""
-    def __init__(s, name, dress="", loc=(0, 0, 0), turn=0, hidden=()):
-        s.p = P.Person(name, dress); s.root = empty(loc, (0, 0, math.radians(turn))); s.obs = {}; tex = P.META["tex"]; V = s.p.verts()
-        skin = texmat("skin", f"skin_{name}.png", rough=.46, sss=1, bump=.12, scale=900, sat=1.05, val=.92 if name != "judge" else .95, spec=.4)
-        s.obs["body"] = mesh("body", V["body"], s.p.f, skin, s.p.uv, parent=s.root)
+    def __init__(s, name, dress="", loc=(0, 0, 0), turn=0, hidden=(), hair=True):
+        s.p = P.Person(name, dress); s.root = empty(loc, (0, 0, math.radians(turn))); s.obs = {}; tex = P.META["tex"]; V = s.p.verts(); s.name = name
+        o = s.obs["body"] = mesh("body", V["body"], s.p.f, skin(name), s.p.uv, parent=s.root); k = LK.marks(s.p, V); a = o.data.attributes.new("rest", "FLOAT_VECTOR", "POINT"); a.data.foreach_set("vector", V["body"].astype(np.float32).ravel()); mk = LK.masks(name, V["body"], k); a = o.data.attributes.new("mask", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", mk.astype(np.float32).ravel())
         for part in s.p.parts:
-            if part in hidden: continue
-            t = tex.get(part, {}); d = t.get("diffuse"); lk = LOOK.get(name, {}).get(part, {})
-            if part == "HighPolyEyes": m = texmat("eye", f"eye_{name}.png", rough=.08, spec=.6, coat=1, val=.95, alpha=True)
-            elif part.startswith(("short", "bob", "pony")): m = texmat("hair", d, rough=.62, alpha=True, gray=HAIR[name], spec=.28, aniso=.5)
-            elif part.startswith("eyebrow"): m = texmat("brow", d, rough=.7, alpha=True, gray=tuple(x * .5 for x in col(HAIR[name])))
+            if part in hidden or part.startswith(("short", "bob", "pony")): continue
+            t = tex.get(part, {}); d = t.get("diffuse"); lk = dict(LOOK.get(name, {}).get(part, {})); d = lk.pop("d", d)
+            if part == "HighPolyEyes": m = texmat("eye", f"eye_{name}.png", rough=.06, spec=.6, coat=1, val=.62, sat=.8, alpha=True)
+            elif part.startswith("eyebrow"): m = texmat("brow", d, rough=.7, alpha=True, gray=tuple(x * .5 for x in col(BROW[name])))
             elif part.startswith("eyel"): m = texmat("lash", d, rough=.7, alpha=True)
-            elif part.startswith(("Teeth", "tongue")): m = texmat(part, d, rough=.2, val=.85, coat=.3)
+            elif part.startswith(("Teeth", "tongue")): m = texmat(part, d, rough=.2, val=.7, coat=.3)
             elif part.startswith("shoes"): m = texmat(part, d, t.get("normal"), rough=.35, **lk)
-            else: m = texmat(part, d, t.get("normal"), rough=.85, bump=.25, scale=700, sheen=.15, alpha="cut", spec=.25, **lk)
+            else: m = texmat(part, d, t.get("normal"), rough=.85, bump=.5, scale=900, sheen=.15, alpha="cut", spec=.25, **lk)
             q = lambda k: P.D[f"p.{part}.{k}"]; s.obs[part] = mesh(part, V[part], q("f"), m, q("uv"), parent=s.root)
-        for k in ["body"] + [x for x in s.obs if x.startswith(("male", "female", "short", "bob", "pony", "shoes"))]: u = s.obs[k].modifiers.new("sub", "SUBSURF"); u.levels = u.render_levels = 1
+            if name == "judge" and part.startswith("male"): sd = s.obs[part].modifiers.new("robe", "DISPLACE"); sd.strength, sd.mid_level = .016, 0
+        for k_ in ["body"] + [x for x in s.obs if x.startswith(("male", "female", "shoes"))]: u = s.obs[k_].modifiers.new("sub", "SUBSURF"); u.levels = u.render_levels = 1
+        s.hair = LK.Strands(name, s.p, V, s.root, k) if hair else None
     def pose(s, pose=None, arms=None, face=None, gaze=(0, 0)):
-        for k, v in s.p.verts(pose, arms, face, gaze).items():
+        V = s.p.verts(pose, arms, face, gaze)
+        for k, v in V.items():
             if k in s.obs: me = s.obs[k].data; me.vertices.foreach_set("co", v.astype(np.float32).ravel()); me.update()
+        if s.hair: s.hair.follow(V)
     def L(s, w): return tuple(s._m().inverted() @ Vector(w))   # a point of the room, seen from the figure
     def Ld(s, d): return tuple(s._m().to_3x3().inverted() @ Vector(d))
     def _m(s): return Matrix.Translation(s.root.location) @ s.root.rotation_euler.to_matrix().to_4x4()

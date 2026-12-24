@@ -1,9 +1,9 @@
-"""Voice of the bank story: Kokoro am_fenrir at speed .88, played 1.3 times faster with the pitch rising along (see Voices.md in the vault), and the time of every word.
+"""Voice of the bank story: Kokoro am_fenrir at his own pitch: SPEED is the reading speed of the model, nothing is played faster (the listener found the raised pitch too high), and the time of every word.
   python src/bank_voice.py work/   -> voice.wav (48 kHz, mono) and words.json"""
 import json, re, sys, wave
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parent.parent; SPEED, UP, GAP, SR = .88, 1.3, .12, 48000
+ROOT = Path(__file__).resolve().parent.parent; SPEED, UP, GAP, SR = 1.25, 1.0, .12, 48000
 
 def main(out):
     from kokoro_onnx import Kokoro
