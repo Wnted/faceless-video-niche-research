@@ -130,7 +130,7 @@ def scanner_():
 def scanlight():
     dim("#06090f", .3); flat(); f = Figure("man", loc=(0, 0, -.42)); l = area((0, -.42, .98), (0, -.05, 1.2), 1, .5, "#b4ecff", .05); area((.9, .4, 1.7), (0, 0, 1.2), 14, .4, "#466fc4"); area((-.9, .1, 1.5), (0, 0, 1.2), 6, .3, "#ff9d55"); area((-.3, -1.4, 1.5), (0, 0, 1.2), 2.2, .5, "#9fd0ff"); c = cam(58)
     def up(q, t):
-        x = mix(-.42, .42, lin(q, .05, .95)); l.location = (x, -.46, .96); l.data.energy = 3.6; l.rotation_euler = (Vector((x * .2, -.1, 1.25)) - Vector(l.location)).to_track_quat("-Z", "Y").to_euler()
+        x = mix(-.42, .42, lin(q, .05, .95)); l.location = (x, -.46, .96); l.data.energy = 2.2; l.rotation_euler = (Vector((x * .2, -.1, 1.25)) - Vector(l.location)).to_track_quat("-Z", "Y").to_euler()
         f.pose(body(t, 16, 10), {"L": rest("L", .3, -.2, .9), "R": rest("R", .3, -.2, .9)}, blink(fmix("focus", "sly", ph(q, .4, .7)), t, (1.3,)), (x * 40, 12)); aim(c, (0.03, -1.38, 1.02 + .04 * q), (0, -.1, 1.14), roll=2)
     return up
 
@@ -213,15 +213,20 @@ def double():
     """Eighteen bundles: the fine twice."""
     cash_table(); pl = pile(18, 2); o = [cash(None, i) for i in range(18)]; c = cam(48)
     def up(q, t):
-        for i, (x, y, z, r) in enumerate(pl): h = 0 if i < 9 else drop(q, .30 + .012 * (i - 9), 1.0, .22); o[i].location = (x, y, z + h); o[i].rotation_euler = (h * .3, h * .2, r + h * .4)
-        s = hit(q, .40, .25); aim(c, (mix(-.26, -.20, q), mix(-.72, -.60, q), .40 + .012 * s * math.sin(t * 80)), (0, 0, .03), roll=2)
+        for i, (x, y, z, r) in enumerate(pl): h = 0 if i < 9 else drop(q, .16 + .012 * (i - 9), 1.0, .20); o[i].location = (x, y, z + h); o[i].rotation_euler = (h * .3, h * .2, r + h * .4)
+        s = hit(q, .24, .25); aim(c, (mix(-.26, -.22, q), mix(-.80, -.70, q), .44 + .012 * s * math.sin(t * 80)), (0, 0, .03), roll=2)
     return up
 
 @shot
-def prints():
-    desk(False); p = printer(loc=(-.28, -.56, .76)); d = contract(rows=[("INTEREST", "0%", "#8c1610"), ("FEES", "0", "#8c1610"), ("LIMIT", "NONE", "#8c1610")]); d["root"].scale = (1, 1, 1); f = Figure("man", loc=(-.1, .10, SZ)); area((-1.0, -1.2, 1.5), (-.28, -.7, .9), 11, .3, "#ffca90"); c = cam(48)
+def signs():
+    """The pen writes his line. Nobody's real signature: it is a random wave."""
+    dim("#0e1420", .5); box(3, 3, .04, wood("#4d2f1c", .35), (0, 0, -.021), bev=0); contract(rows=[("INTEREST", "0%", "#8c1610"), ("FEES", "0", "#8c1610"), ("LIMIT", "NONE", "#8c1610")]); g = empty(); n = 24; at = Vector((-.0504, -.1084, .0014)); sc = [scribble(g, tuple(at), .055, "#12236b", 3, part=(i + 1) / n) for i in range(n)]
+    pen = empty(); cyl(.0042, .115, mat("#14181f", .25, coat=1), (0, 0, .072), parent=pen); lathe([(.0004, 0), (.0042, .015)], mat("#c9a24a", .25, 1), parent=pen); cyl(.0046, .004, mat("#c9a24a", .25, 1), (0, 0, .085), parent=pen); f = Figure("man", loc=(.34, -.46, -1.06), turn=-125); area((-.5, .3, .5), (0, 0, 0), 7, .3, "#ffd2a0"); area((.3, .5, .5), (0, -.1, 0), 5, .3, "#8fb0ff"); c = cam(58)
     def up(q, t):
-        k = lin(q, .0, .85) + .012 * math.sin(t * 40); d["root"].location = (-.28, mix(-.555, -.80, k), mix(.885, .862, k)); d["root"].rotation_euler = (math.radians(-8), 0, PI); f.pose(body(t, 16, 14, -12, 0, True), {"L": rest("L", .22, -.3, 1.27), "R": rest("R", .34, -.28, 1.27)}, blink(FACES["sly"], t, (.8,)), (-6, 16)); aim(c, mix((-.60, -1.50, 1.32), (-.50, -1.34, 1.25), ez(q)), (-.24, -.55, .97), roll=3)
+        k = lin(q, .05, .9); i = min(n - 1, int(k * n))
+        for j, o in enumerate(sc): o.hide_render = j != i or q < .05
+        p = at + Vector(((k - .5) * .055, .008 * math.sin(k * 40), 0)); pen.location = p; pen.rotation_euler = (math.radians(-14), math.radians(38), 0); h = p + Vector((.105, -.022, .062))
+        f.pose(body(t, 30, 6), {"R": dict(to=f.L(h), pole=f.L((.7, .1, .1)), dir=f.Ld((-1, .12, -.42)), palm=f.Ld((-.1, .55, -.8)), curl=[.35, .55, .75, .85, .9]), "L": dict(to=(.5, 0, .9))}); aim(c, mix((-.20, -.34, .27), (-.14, -.30, .22), ez(q)), (-.02, -.085, .01), roll=-5, fstop=9, focus=(-.03, -.1, .01))
     return up
 
 @shot
@@ -325,12 +330,14 @@ def judge_():
 
 @shot
 def pays():
-    bench_side(); f = Figure("man", "court", loc=(0, .06, 0)); L = [Figure(n, loc=(x, 1.35, 0), turn=t_) for n, x, t_ in (("lawyer", -.42, 10), ("junior", .38, -8))]; b = [cash(None, i) for i in range(1)]; note = [box(.156, .066, .0006, mat("#8b9c80", .85), (0, 0, 0), bev=0) for _ in range(6)]; [text("100", .02, ink("#24402a"), (0, 0, .0005), parent=n, f=BLACK) for n in note]; b[0].location = (0, 0, -9); coins = [cyl(.0125, .002, mat("#b9a46a", .3, 1), (0, 0, -9), bev=0) for _ in range(5)]; area((-1.2, -2.0, 2.0), (0, 0, 1.3), 50, .7, "#ffd9ac"); c = cam(42)
+    bench_side(); f = Figure("man", "court", loc=(0, .06, 0)); L = [Figure(n, loc=(x, 1.35, 0), turn=t_) for n, x, t_ in (("lawyer", -.42, 10), ("junior", .38, -8))]; b = [cash(None, i) for i in range(1)]; note = [box(.156, .066, .0006, mat("#8b9c80", .85), (0, 0, 0), bev=0) for _ in range(5)]; [(box(.148, .058, .0002, mat("#a9b99c", .85), (0, 0, .0004), parent=n, bev=0), cyl(.019, .0002, mat("#6f8566", .85), (0, 0, .0006), parent=n, bev=0), [text("100", .017, ink("#24402a"), (x, y, .0008), parent=n, f=BLACK) for x, y in ((-.052, .015), (.052, -.015))]) for n in note]; b[0].location = (0, 0, -9); coins = [cyl(.0125, .002, mat("#b9a46a", .3, 1), (0, 0, -9), bev=0) for _ in range(5)]; area((-1.2, -2.0, 2.0), (0, 0, 1.3), 50, .7, "#ffd9ac"); c = cam(42)
     def up(q, t):
         n = q * 7.5
-        for i, o in enumerate(note): k = cl(n - i); o.location = mix((-.14, -.30, 1.02), (-.02 + .034 * i, -.62, .7875 + .001 * i), ez(k)); o.rotation_euler = (0, 0, -.35 + .12 * i); o.hide_render = k <= 0
+        for i, o in enumerate(note): k = cl(n - i); o.location = mix((-.14, -.30, 1.02), (-.02 + .034 * i, -.62, .7875 + .001 * i), ez(k)); o.rotation_euler = (0, 0, -.35 + .12 * i); o.location.z -= 9 * (k <= 0)
         for i, o in enumerate(coins): h = drop(q, .78 + .035 * i, .28, .12); o.location = (-.17 + .026 * i, -.70 - .012 * (i % 2), .788 + h); o.hide_render = q < .62
-        p = n % 1 if n < 6 else 0; h = mix((-.16, -.22, 1.03), (-.05, -.42, .86), math.sin(p * PI)); f.pose(body(t, 14, 16, 0, 0), {"R": dict(to=h, pole=(-.7, .1, 1.0), dir=(.3, -.9, -.35), palm=(.2, 0, -1), curl=.45), "L": dict(to=(.15, -.30, 1.02), pole=(.7, .1, .9), dir=(-.5, -.8, .1), palm=(0, .1, 1), curl=.5)}, blink(FACES["smug"], t, (1.0, 2.1)), (-6, 18)); [g.pose(body(t, 4, 4, -8 * s, 0, ph_=s), {"L": dict(to=(.2, -.16, 1.18), pole=(.6, .1, 1.0), dir=(-1, 0, .1), palm=(0, 1, 0), curl=.4), "R": dict(to=(-.2, -.18, 1.12), pole=(-.6, .1, 1.0), dir=(1, 0, .1), palm=(0, 1, 0), curl=.4)}, FACES["angry"], (0, 6)) for g, s in zip(L, (-1, 1))]; aim(c, mix((.42, -2.35, 1.72), (.32, -2.05, 1.62), ez(q)), (.0, -.1, 1.20), roll=2, fstop=4, focus=(0, 0, 1.4))
+        p = n % 1 if n < 5 else 0; h = mix((-.16, -.22, 1.03), (-.05, -.42, .86), math.sin(p * PI)); f.pose(body(t, 14, 16, 0, 0), {"R": dict(to=h, pole=(-.7, .1, 1.0), dir=(.3, -.9, -.35), palm=(.2, 0, -1), curl=.45), "L": dict(to=(.15, -.30, 1.02), pole=(.7, .1, .9), dir=(-.5, -.8, .1), palm=(0, .1, 1), curl=.5)}, blink(FACES["smug"], t, (1.0, 2.1)), (-6, 18)); [g.pose(body(t, 4, 4, -8 * s, 0, ph_=s), {"L": dict(to=(.2, -.16, 1.18), pole=(.6, .1, 1.0), dir=(-1, 0, .1), palm=(0, 1, 0), curl=.4), "R": dict(to=(-.2, -.18, 1.12), pole=(-.6, .1, 1.0), dir=(1, 0, .1), palm=(0, 1, 0), curl=.4)}, FACES["angry"], (0, 6)) for g, s in zip(L, (-1, 1))]; near = q >= W(8) - .012; x = lin(q, W(8), 1)
+        if near: aim(c, mix((-.30, -1.42, 1.22), (-.20, -1.26, 1.12), ez(x)), (-.01, -.60, .84), roll=-4, fstop=5, focus=(0, -.62, .79))
+        else: aim(c, mix((.42, -2.35, 1.72), (.32, -2.05, 1.62), ez(q)), (.0, -.1, 1.20), roll=2, fstop=4, focus=(0, 0, 1.4))
     return up
 
 @shot
@@ -387,11 +394,11 @@ def tweet():
     for i in range(46):
         x, y, h, w = q0.uniform(-26, 26), q0.uniform(24, 60), q0.uniform(6, 26), q0.uniform(3, 5); box(w, 3, h, d, (x, y, h / 2 - 10), bev=0); v = [(x + (a - 3) * w / 7, y - 1.52, b * 1.1 - 9.4) for a in range(7) for b in range(int(h / 1.1)) if q0.random() < .33]
         if v: mesh("li", [(p[0] + sx * .14, p[1], p[2] + sz * .22) for p in v for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [tuple(range(k * 4, k * 4 + 4)) for k in range(len(v))], emis(q0.choice(("#ffc37a", "#ffdca8", "#9fc3ff")), 1.6), smooth=False)
-    [box(.06, .08, 4, mat("#15171b", .4, .6), (x, 1.5, 1.5), bev=0) for x in (-.75, .75)]; f = Figure("lawyer", loc=(.30, -.62, 0), turn=180); po = empty((-.03, -.13, 1.50), (math.radians(80), 0, 0)); plate(.078, .158, .009, .010, mat("#090a0c", .2, coat=1), (0, 0, 0), parent=po); plate(.071, .144, .0004, .004, emis("#10161f", 1), (0, 0, .009), parent=po, bev=0); wh, rd, z = emis("#eef3f8", 1.1), emis("#ff5a43", 1.7), .0098
+    [box(.06, .08, 4, mat("#15171b", .4, .6), (x, 1.5, 1.5), bev=0) for x in (-.75, .75)]; f = Figure("lawyer", loc=(.30, -.56, 0), turn=180); po = empty((-.03, -.165, 1.50), (math.radians(80), 0, 0)); plate(.078, .158, .009, .010, mat("#090a0c", .2, coat=1), (0, 0, 0), parent=po); plate(.071, .144, .0004, .004, emis("#10161f", 1), (0, 0, .009), parent=po, bev=0); wh, rd, z = emis("#eef3f8", 1.1), emis("#ff5a43", 1.7), .0098
     plate(.064, .092, .0003, .005, emis("#1d2733", 1), (0, .010, z), parent=po, bev=0); cyl(.0050, .0004, emis("#3e8edb", 1.2), (-.0245, .046, z + .0004), parent=po, bev=0); text("the bank's founder", .0056, wh, (-.017, .046, z + .0006), parent=po, f=SANS, align="LEFT"); text("NOT", .0118, wh, (0, .032, z + .0006), parent=po, f=BLACK); text("24 MILLION", .0100, wh, (0, .020, z + .0006), parent=po, f=BLACK); e2 = text("4 YEARS", .0150, rd, (0, .003, z + .0006), parent=po, f=BLACK); e3 = text("FOR FRAUD", .0100, rd, (0, -.0125, z + .0006), parent=po, f=BLACK); text("shortened, amount in rubles", .0036, emis("#8a97a6", 1), (0, -.0285, z + .0004), parent=po, f=SANS)
     area((-.03, -.30, 1.62), (.05, -.2, 1.35), 1.0, .1, "#a8ccff"); area((-1.6, -1.2, 2.3), (0, -.2, 1.4), 14, .5, "#ffc490"); area((1.4, .6, 2.3), (.2, -.4, 1.5), 30, .6, "#5c86dc"); c = cam(58)
     def up(q, t):
-        f.pose(body(t, 0, 10, 12, 0), {"L": dict(to=f.L((-.045, -.215, 1.375)), pole=f.L((-.5, -.5, 1.0)), dir=f.Ld((.12, .45, .9)), palm=f.Ld((.25, .9, -.3)), curl=[.75, .55, .55, .55, .55]), "R": dict(to=(-.27, -.05, .86))}); e2.hide_render = q < W(7); e3.hide_render = q < W(12); aim(c, mix((-.12, -.98, 1.60), (-.05, -.66, 1.535), ez(q)), mix((-.01, -.13, 1.47), (-.03, -.13, 1.488), ez(q)), roll=-3, fstop=6.3, focus=(-.03, -.13, 1.5))
+        f.pose(body(t, 0, 10, 12, 0), {"L": dict(to=f.L((-.040, -.095, 1.350)), pole=f.L((-.5, -.5, 1.0)), dir=f.Ld((.28, .12, .95)), palm=f.Ld((.15, -.97, .1)), curl=[.55, .42, .42, .42, .42]), "R": dict(to=(-.27, -.05, .86))}); e2.hide_render = q < W(7); e3.hide_render = q < W(8); aim(c, mix((-.12, -.98, 1.60), (-.05, -.66, 1.535), ez(q)), mix((-.01, -.13, 1.47), (-.03, -.13, 1.488), ez(q)), roll=-3, fstop=6.3, focus=(-.03, -.165, 1.5))
     return up
 
 @shot
@@ -442,13 +449,13 @@ def newcard():
 @shot
 def debit():
     dim("#10141b", .5); box(3, 3, .04, mat("#8a8676", .5), (0, 0, -.021), bev=0); k = card(None, "DEBIT", "#d9d6cc", "#2c4d8f"); a = area((-.3, .2, .3), (0, 0, 0), 2.6, .12, "#ffe0b0"); area((.3, -.2, .3), (0, 0, 0), 2.2, .2, "#8fb0ff"); c = cam(60)
-    def up(q, t): a.location = (mix(-.35, .25, ez(q)), .2, .28); x = ez(q); aim(c, mix((-.05, -.18, .15), (.022, -.10, .105), x), mix((0, 0, 0), (.018, -.012, 0), x), roll=mix(-9, 4, x), fstop=11, focus=(.015, -.01, 0))
+    def up(q, t): a.location = (mix(-.35, .25, ez(q)), .2, .28); x = ez(q); aim(c, mix((-.03, -.24, .21), (.012, -.155, .165), x), mix((.004, -.006, 0), (.010, -.010, 0), x), roll=mix(-8, 3, x), fstop=11, focus=(.015, -.01, 0))
     return up
 
 @shot
 def readers():
     """Everybody at the bank reads. The lens really bends the light, so her eye is as big as it looks."""
-    office(); office_light(); d = contract(title="NEW AGREEMENT"); d["root"].location = (0, -.62, .785); d["root"].rotation_euler = (math.radians(6), 0, PI); fs = [Figure("clerk", loc=(0, 0, SZ + .02)), Figure("lawyer", loc=(-.44, .22, -.14), turn=20), Figure("junior", loc=(.44, .22, -.20), turn=-20)]; gl = [glass(None, .052) for _ in range(3)]; area((-.5, -1.9, 1.7), (0, 0, 1.2), 16, .6, "#ffe2b8"); spot((0, -.9, 2.2), (0, -.5, .78), 40, 40, "#fff3d8"); c = cam(52)
+    office(); office_light(); d = contract(title="NEW AGREEMENT"); d["root"].location = (0, -.62, .785); d["root"].rotation_euler = (math.radians(6), 0, PI); fs = [Figure("clerk", loc=(0, 0, SZ + .02)), Figure("lawyer", loc=(-.33, .30, -.10), turn=14), Figure("junior", loc=(.33, .30, -.16), turn=-14)]; gl = [glass(None, .052) for _ in range(3)]; area((-.5, -1.9, 1.7), (0, 0, 1.2), 16, .6, "#ffe2b8"); spot((0, -.9, 2.2), (0, -.5, .78), 40, 40, "#fff3d8"); c = cam(52)
     def up(q, t):
         for i, (f, g) in enumerate(zip(fs, gl)):
             ps = body(t, (6, 26, 26)[i], (10, 8, 8)[i], (0, 6, -6)[i], (4, 6, -6)[i], i == 0, ph_=i); fc = blink({**FACES["focus"], "eye-right-slit": 0, "eye-right-opened-up": .9} if i == 0 else FACES["focus"], t, (1.0 + i * .45,)); gz = (8 * math.sin(t * 3.1 + i), 10); L = rest("L", .16, -.38, 1.27 if i == 0 else .95); f.pose(ps, {"L": L}, fc, gz)
@@ -456,7 +463,7 @@ def readers():
             if i == 0: w = e + Vector((.004 + .006 * math.sin(t * 2), -mix(.30, .105, k), mix(-.12, .0, k))); g.rotation_euler = (PI / 2, 0, 0); hd = w + Vector((0, .0, -.165)); dr, pm = (.15, -.35, .9), (.7, -.6, -.2)
             else: w = e + Vector((.02 * math.sin(t * 1.7 + i), -.20, -.16 + .01 * math.sin(t * 2.3))); g.rotation_euler = (PI / 2 - .75, 0, 0); hd = w + Vector((0, -.11, -.125)); dr, pm = (.15, -.2, .9), (.7, -.6, -.2)
             g.location = w; hd = hd + Vector((-.045, .055, -.045)); f.pose(ps, {"R": dict(to=f.L(hd), pole=(-.7, .0, .8 if i else 1.0), dir=dr, palm=pm, curl=.72), "L": L}, fc, gz)
-        aim(c, mix((.10, -2.05, 1.40), (-.03, -1.30, 1.27), ez(q)), (-.01, -.12, 1.08), roll=mix(2, -1, q))
+        aim(c, mix((.10, -2.35, 1.42), (-.03, -1.62, 1.32), ez(q)), (-.01, -.12, 1.12), roll=mix(2, -1, q))
     return up
 
 
@@ -470,9 +477,9 @@ def theend():
 
 
 # (line, word) where each shot begins
-CUTS = [("hook", 0, 0), ("signed", 0, 6), ("block", 1, 0), ("letter", 1, 2), ("advert", 2, 0), ("tiny", 2, 9), ("bin_", 3, 0), ("scanner_", 3, 6), ("scanlight", 4, 0), ("terms", 5, 0), ("creative", 6, 0), ("fine", 6, 4), ("cash9", 6, 11), ("cut", 7, 0), ("double", 7, 5), ("prints", 8, 0),
-        ("mails", 8, 3), ("office_", 9, 0), ("unread", 9, 8), ("card_lands", 10, 0), ("overdue", 11, 0), ("kill", 11, 7), ("court_", 11, 13), ("slap", 12, 0), ("realize", 12, 7), ("signature", 12, 9), ("judge_", 13, 0), ("pays", 14, 0), ("door", 15, 0), ("page", 16, 0), ("clause", 17, 0), ("lookup", 17, 6),
-        ("flip", 18, 0), ("wall", 18, 6), ("tweet", 19, 0), ("bars", 20, 0), ("evidence", 20, 2), ("dropped", 21, 0), ("empty_chair", 21, 7), ("secret", 21, 15), ("newcard", 22, 0), ("debit", 23, 0), ("theend", 24, 0), ("readers", 24, 4)]
+CUTS = [("hook", 0, 0), ("signed", 0, 6), ("block", 1, 0), ("letter", 1, 2), ("advert", 2, 0), ("tiny", 2, 9), ("bin_", 3, 0), ("scanner_", 3, 6), ("scanlight", 4, 0), ("terms", 5, 0), ("creative", 6, 0), ("fine", 6, 4), ("cash9", 6, 11), ("cut", 7, 0), ("double", 7, 5), ("signs", 8, 0),
+        ("mails", 8, 4), ("office_", 9, 0), ("unread", 9, 8), ("card_lands", 10, 0), ("overdue", 11, 0), ("kill", 11, 7), ("court_", 11, 13), ("slap", 12, 0), ("realize", 12, 6), ("signature", 12, 9), ("judge_", 13, 0), ("pays", 14, 0), ("door", 15, 0), ("page", 16, 0), ("clause", 17, 0), ("lookup", 17, 6),
+        ("flip", 18, 0), ("wall", 18, 6), ("tweet", 19, 0), ("bars", 19, 10), ("evidence", 20, 2), ("dropped", 21, 0), ("empty_chair", 21, 7), ("secret", 21, 15), ("newcard", 22, 0), ("debit", 23, 0), ("theend", 24, 0), ("readers", 24, 4)]
 
 def plan(words):
     L = words["lines"]; at = [0.0 if i == 0 else L[l]["words"][w][1] - .03 for i, (_n, l, w) in enumerate(CUTS)]; end = words["total"]; f = [round(a * FPS) for a in at] + [round(end * FPS)]

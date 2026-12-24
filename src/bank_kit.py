@@ -81,7 +81,7 @@ def texmat(name, diffuse, normal=None, rough=.6, alpha=False, tint=(1, 1, 1), sa
         if bump: no = n("ShaderNodeTexNoise", Vector=n("ShaderNodeTexCoord").outputs["UV"], Scale=scale, Detail=4.0); bb = n("ShaderNodeBump", Height=no.outputs[0], Strength=bump, Distance=.002); nn and n.t.links.new(nn, bb.inputs["Normal"]); nn = bb.outputs[0]
         kw["Normal"] = nn
     b = n("ShaderNodeBsdfPrincipled", Base__Color=c, Roughness=rough, Specular__IOR__Level=spec, Coat__Weight=coat, Sheen__Weight=sheen, **kw)
-    if sss: b.inputs["Subsurface Weight"].default_value = sss; b.inputs["Subsurface Radius"].default_value = (1, .35, .2); b.inputs["Subsurface Scale"].default_value = .008
+    if sss: b.inputs["Subsurface Weight"].default_value = sss; b.inputs["Subsurface Radius"].default_value = (.8, .42, .30); b.inputs["Subsurface Scale"].default_value = .0045
     if aniso: b.inputs["Anisotropic"].default_value = aniso
     sh = b.outputs[0]
     if alpha: a = n("ShaderNodeMath", _operation="GREATER_THAN" if alpha == "cut" else "MULTIPLY"); n.t.links.new(t.outputs[1], a.inputs[0]); a.inputs[1].default_value = .35 if alpha == "cut" else 1; n.t.links.new(a.outputs[0], b.inputs["Alpha"])
