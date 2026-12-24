@@ -240,7 +240,7 @@ def scene_stairs():
     @S.view("feet")
     def _(s, u, d):  # shoes come at the lens, one step a second
         W.set(*DAY, amb=(.62, .66, .70)); ahead(0.45); S.show(field); S.show(home, (-6, -6, 0)); S.show(air_, (0, -60, 0)); steps(0, 40); k = 2 + s * 1.0 + .25; p = climb(hero, k, .9, lift=.10); pose(hero, L=(.3 * osc(s, .5), 0, 0), R=(-.6, .1, 0), legs=(hero["legL"].rotation_euler.x, hero["legR"].rotation_euler.x)); face(hero, mouth=(1.2, .2)); q = 2 + 1.0 * u + .25
-        return at(q) + V3(1.25 - .25 * u, .80, .62), at(q) + V3(.02, -.05, .22 + .12 * u), 27., .10 - .16 * u
+        return at(q) + V3(1.35 - .25 * u, .90, .66), at(q) + V3(.02, -.05, .36 + .10 * u), 30., .10 - .16 * u
 
     @S.view("sandwich")
     def _(s, u, d):
@@ -417,6 +417,13 @@ def scene_jump():
         S.show(flat); crowd([(V3(-4.5 + .62 * (k % 15) + .1 * math.sin(k), 1.5 + .55 * (k // 15), h), V3(0, 0, 1), .15 * math.sin(k), .95, armsup, 1 - .3 * crouch) for k in range(105)])
         for k, a in enumerate(five): S.show(a, (-1.5 + .75 * k, .15 * (k % 2), h - .10 * crouch), (0, 0, 0), (1, 1, 1 - .10 * crouch)); pose(a, L=(-.9 * crouch if not armsup else 0, 2.5 * armsup + .3 * crouch, 0), R=(-.9 * crouch if not armsup else 0, 2.5 * armsup + .3 * crouch, 0), legs=(-.55 * crouch, -.55 * crouch), head=(-.05, 0, 0), body=(.45 * crouch, 0, 0)); face(a, look=(0, .1), brow=-.9 * crouch, mouth=(1.0, .15 + .8 * armsup), wide=1 + .2 * armsup, blink=0)
 
+    @S.view("dial")
+    def _(s, u, d):  # the dial comes off and flies past the lens, three of them look down after it
+        W.set((.95, .55, .30), (1.0, .82, .55), 0, .9, .45); S.show(foot, (0, 0, -1.55)); S.show(pan, (0, 0, -1.27)); S.show(isle, (0, 0, -.40)); n = V3(0, 0, 1); crowd([(V3(x, y, -.40), n, .4 * math.sin(k * 1.7), .56, True, 1) for k, (x, y) in enumerate(spots)]); f = max(0, s - .12)
+        S.show(dial, (.2 + .5 * f, -2.75 - 9.5 * f * f - 1.2 * f, -4.1 + 3.4 * f - 5.5 * f * f), (-1.1 * f, 2.0 * f, .5 * f), 1.15); needle.rotation_euler = (0, 2.45 + 9 * s, 0); S.put(dust, burst((.1, -2.9, -3.6), s - .10, 22, 6, .15, 4)); j = shake(s, .10, .16)
+        for k, (a, x) in enumerate(((five[0], -1.35), (five[2], .05), (five[1], 1.45))): g = max(0, s - .72) if k == 1 else 0; S.show(a, (x, -5.05 - 1.6 * g, -1.13 + 1.2 * g - 9 * g * g), (.22 + .10 * smooth(s, .2, .5) + 2.4 * g, 0, .10 * osc(s, 1.2, k * .3)), 2.0); pose(a, L=(-.2, 1.2 + .5 * osc(s, 2.6, k * .3), 0), R=(-.2, 1.2 - .5 * osc(s, 2.6, k * .3), 0), head=(.35, 0, 0)); face(a, look=(.1, -.45), wide=1.3, small=.75, brow=1, mouth=(1.1, .8))
+        return V3(1.6 - .9 * u, -13.0 + 1.2 * u, -.4) + j, V3(.1, -3.5, -.95) + j, 23., -.08 + .10 * u
+
     @S.view("squat")
     def _(s, u, d):  # down the line, everybody ducks
         dusk(); rank(smooth(s, .05, .5) + .05 * osc(s, 9) * (s > .5)); return V3(-2.3 + 2.0 * u, -1.35, .62), V3(-.3 + 1.0 * u, .2, .58), 26., .12 - .10 * u
@@ -442,6 +449,10 @@ def scene_jump():
     @S.view("flyaway")
     def _(s, u, d):  # the wrong guess, played out: Earth shoots past the Moon at the camera
         W.set((.004, .006, .03), (.05, .03, .16), 1.0, .8, .5, amb=(.45, .45, .62)); q = smooth(u, .10, 1.0) ** 1.6; p = V3(-1.2, 15, -1.6).lerp(V3(1.9, -4.6, 1.5), q); S.show(pal, p, (.35 * osc(s, 1.1), 2.2 * q - .3, .25 * osc(s, 1.3))); faces(ge, gm, (.3 * osc(s, 2.5), .3), 1.30, .6, 0, (1.0, .9 + .35 * osc(s, 5))); S.show(mo, (-1.55, 1.8, 1.3), (0, .1 * osc(s, .8), -.25 + .9 * q), 1.1); faces(me, mm, (lerp(.6, 1.0, q), -.4 + .8 * q), 1.25, .7, 0, (.8, .5 + .6 * q)); S.put(wind, streaks((0, 4, 0), s, 40, 34, 2.2, 6, 3, (0, -1, 0), 30, .03)); return V3(0, -7.6, .2), V3(0, 0, .15), 26., .18 * u
+
+    @S.view("strain")
+    def _(s, u, d):  # it pushes with all it has, then gives up, and the Moon has seen everything
+        W.set((.004, .006, .03), (.05, .03, .16), 1.0, .8, .5, amb=(.45, .45, .62)); p = 1 - smooth(u, .55, .68); S.show(pal, (.035 * osc(s, 15) * p, 0, .10 * p - .12 * (1 - p)), (0, .05 * osc(s, 13) * p, .12), (1 + .05 * p, 1, 1 - .06 * p)); faces(ge, gm, (.3, .7 * p - .8 * (1 - p)), 1.25 - .15 * u, .62 + .38 * u, .10 + .32 * (1 - p), (1.35 * p + .7 * (1 - p), .22 + .5 * (1 - p))); S.show(mo, (1.75, 1.2, 2.0), (0, 0, -.5), .7); faces(me, mm, (-.8, -.7), 1.1, .9, .42, (.8, .12)); return V3(-.7 + .5 * u, -5.6 + .4 * u, .1), V3(.32, 0, .15), 29., -.08 + .12 * u
 
     @S.view("nope")
     def _(s, u, d):  # it has not moved at all
