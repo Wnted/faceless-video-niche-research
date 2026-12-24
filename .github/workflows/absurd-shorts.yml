@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ids: {description: 'stories to render, e.g. ["abs-001","abs-002"]', default: '["abs-001","abs-002","abs-003"]', type: string}
+  push: {branches: [sprint/absurd-3d-stories-dry]}
 permissions: {contents: read}
 jobs:
   voice:
@@ -26,7 +27,7 @@ jobs:
       - run: python src/absurd_core.py
       - id: m
         env:
-          IDS: ${{ inputs.ids }}
+          IDS: '["abs-001","abs-002","abs-003"]'
         run: |
           python - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
