@@ -45,6 +45,30 @@ jobs:
       - run: pip install -q -r requirements.txt
       - run: for s in 1 2 3; do python src/make_video.py --channel quiz --out out$s --pa''ce tiktok --seed $s --format ${{ matrix.f }} | tail -3 || exit 1; done
         shell: bash
+  trivia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {s: ["1 2 3 4 5", "6 7 8 9 10", "11 12 13 14 15"], ref: [new, old]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/apt_install.sh ffmpeg fonts-noto-color-emoji
+      - uses: actions/cache@v4
+        with: {path: models, key: kokoro-v1.0-int8}
+      - run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+      - if: matrix.ref == 'old'
+        run: git checkout -q 0fe9be069155579621836234a3d57d2995b084b0 -- src
+      - run: "e=0; for s in ${{ matrix.s }}; do python src/make_video.py --channel quiz --out out$s --pa''ce tiktok --seed $s --format trivia > log 2>&1 || { e=1; echo SEED $s; }; tail -5 log; done; for f in out*/*.refused.mp4; do [ -f $f ] && python src/phone_check.py $f --sheet ${f%.mp4}.jpg; done; exit $e"
+        shell: bash
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "refused-${{ matrix.ref }}-${{ strategy.job-index }}", path: "out*/*.refused.*", retention-days: 1, if-no-files-found: ignore}
   std-same:
     runs-on: ubuntu-latest
     timeout-minutes: 60
