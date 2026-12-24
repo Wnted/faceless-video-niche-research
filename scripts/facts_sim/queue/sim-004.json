@@ -249,9 +249,10 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "simulated-whatif-shorts builder (writer)"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
+  "key": "60fe47399f304a59"
  },
  "render": {
   "file": "sim-004.mp4",

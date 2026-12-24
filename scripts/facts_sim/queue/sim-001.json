@@ -226,9 +226,10 @@
  ],
  "true_scale": "The balloon cloud is drawn to scale: 56,000 balls of 28 cm, loosely packed, next to a 2.5 m cow.",
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "simulated-whatif-shorts builder (writer)"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
+  "key": "a213624918adf651"
  },
  "render": {
   "file": "sim-001.mp4",
