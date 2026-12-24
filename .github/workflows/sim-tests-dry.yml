@@ -1,0 +1,16 @@
+name: sim-tests-dry
+# dry branch only: the whole test suite. Never merged.
+on: {push: {branches: [sprint/simulated-whatif-shorts-dry]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/apt_install.sh ffmpeg fonts-noto-color-emoji libfribidi0 libraqm0
+      - run: pip install -q -r requirements.txt pytest pyyaml pytest-xdist
+      - run: python -m pytest tests -q -n 4 --maxfail=30
