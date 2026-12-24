@@ -99,7 +99,7 @@ def pools(used=None, bank_used=None):
     qs = {q["id"]: q for t in DONORS for q in theme.get(t, []) if q["id"] not in bank()["skip"]}
     said = {s["id"] for s in bank()["statements"]}; out = {}
     out["quick"] = [dict(q, key=i) for i, q in qs.items() if i not in said and q["difficulty"] != "hard"]
-    out["truth"] = [dict(qs[s["id"]], key=s["id"], claim=s["say"], true=s["true"]) for s in bank()["statements"] if s["id"] in qs]
+    out["truth"] = [dict(qs[s["id"]], key=s["id"], claim=s["say"], true=s["true"], tell=s.get("tell", ""), label=s.get("label", "")) for s in bank()["statements"] if s["id"] in qs]
     out["final"] = [dict(q, key=i) for i, q in qs.items() if q["difficulty"] == "hard" and not OPEN_BAD.search(q["q"])]
     import quiz_formats as QF
     out["emoji"] = [dict(key=f"emoji:{c}:{a}", cat=c, emoji=em, answer=a, difficulty=d, options=[a] + list(w)) for c, em, a, d, w in QF.pack_puzzles()]
@@ -156,8 +156,23 @@ def spread(rows, key):
     return out
 
 
+def same_subject(rounds):
+    """How many pairs of questions on one subject ("apart" in the bank) this episode holds."""
+    keys = {r["key"] for rd in rounds for r in rd["rows"]}; return sum(set(pair) <= keys for pair in bank()["apart"])
+
+
 def pick(rng, per=None, used=None, bank_used=None):
-    """[{**round, rows}] for one episode. per: at most that many rows a round (test renders)."""
+    """[{**round, rows}] for one episode, drawn again while two questions share a subject (at most 60 times, then the best draw)."""
+    best = None
+    for _ in range(60):
+        got = draw_rounds(rng, per, used, bank_used); n = same_subject(got)
+        if best is None or n < best[0]: best = (n, got)
+        if not n: break
+    return best[1]
+
+
+def draw_rounds(rng, per=None, used=None, bank_used=None):
+    """One draw of all five rounds. per: at most that many rows a round (test renders)."""
     p = pools(used, bank_used); out = []; n = {r["key"]: min(per or 99, r["ep"]) for r in ROUNDS}
     quick = spread(max((take(p["quick"], n["quick"], rng) for _ in range(8)), key=lambda rows: len({r["theme"] for r in rows})), "theme")
     emoji = take(p["emoji"], n["emoji"], rng, lambda r: r["options"])  # no answer is a wrong choice in another puzzle
@@ -264,11 +279,13 @@ class Scene:
 
     # ---- the pieces of a question. state: "ask", "on" (choices there) or "end" (answer)
     def fact(self, i, text, y=968, h=150, label=None):
-        w = 1720; im = shape(w, h, 36, (255, 255, 255)); d = ImageDraw.Draw(im); x = 60
+        w, rows = 1720, 2; room = w - 84 - (ImageDraw.Draw(Image.new("L", (8, 8))).textlength(label, font=font("Black", 46)) + 78 if label else 0)
+        if fit_lines(text, "Bold", 50, room, h - 20, 2)[0].size < 50: y, h, rows = 944, 198, 3  # a long line behind a long label: a taller strip, not smaller letters
+        im = shape(w, h, 36, (255, 255, 255)); d = ImageDraw.Draw(im); x = 60
         if label:
             f = font("Black", 46); tw = d.textlength(label, font=f); d.rounded_rectangle((44, 16 + h / 2 - 42, 44 + tw + 60, 16 + h / 2 + 42), 26, fill=GOLD)
             d.text((44 + 30 + tw / 2, 16 + h / 2), label, font=f, fill=INK, anchor="mm"); x = 44 + tw + 60 + 34
-        f, lines = fit_lines(text, "Bold", 50, w + 16 - x - 40, h - 20, 2); lines = balanced(text, f, w + 16 - x - 40, len(lines))
+        f, lines = fit_lines(text, "Bold", 50, w + 16 - x - 40, h - 20, rows); lines = balanced(text, f, w + 16 - x - 40, len(lines))
         for k, l in enumerate(lines): d.text((x, 16 + h / 2 + (k - (len(lines) - 1) / 2) * f.size * 1.16), l, font=f, fill=INK, anchor="lm")
         return self.sp(im, W / 2, y, "fact", i)
 
@@ -318,20 +335,23 @@ class Scene:
             if p is None: raise RuntimeError(f"no colour emoji for {x!r}: install fonts-noto-color-emoji")
             c.alpha_composite(p, ((c.width - p.width) // 2, 16 + 40 + (300 - p.height) // 2)); cy = 16 + 420
             if hit: d.rounded_rectangle((36, cy - 62, c.width - 36, cy + 62), 28, fill=GREEN); text_box(c, (50, cy - 60, c.width - 50, cy + 60), r["answer"], "Black", 52, (255, 255, 255), 2, 28)
-            elif r["kind"] == "flag" and end: text_box(c, (40, cy - 60, c.width - 40, cy + 60), flags()[x]["name"], "Black", 52, INK, 2, 28)
+            elif end: text_box(c, (40, cy - 60, c.width - 40, cy + 60), flags()[x]["name"] if r["kind"] == "flag" else bank()["picture_names"][x.replace("\ufe0f", "")], "Black", 52, INK, 2, 28)
             elif not end:
                 d.ellipse((c.width / 2 - 46, cy - 46, c.width / 2 + 46, cy + 46), fill=GOLD); d.text((c.width / 2, cy + 1), "ABCD"[k], font=font("Black", 54), fill=INK, anchor="mm")
             out.append(self.sp(c, 60 + 213 + k * 458, 330 + 250, "opt", i, k, end))
         return out
 
     def truth(self, i, end):
-        """One claim over two halves of the screen; at the end the wrong half goes dark."""
+        """One claim over two halves of the screen; at the end the wrong half goes dark and the right one gets a green tick."""
         r = self.flat[i - 1][1]; im = shape(1560, 350, 50, (255, 255, 255)); text_box(im, (80, 40, 1512, 342), f"\u201c{r['claim'].replace(chr(34), chr(39))}\u201d", "Black", 82, INK, 3, 46)
         out = [self.sp(im, W / 2, 350, "card", i)]
         for k, (t, col) in enumerate((("TRUE", (12, 104, 58)), ("FALSE", (150, 24, 38)))):
             off = end and k != r["right"]; w, h = 760, 260; c = shape(w, h, 60, (58, 60, 74) if off else col, GOLD if end and not off else (255, 255, 255) if not off else None)
             d = ImageDraw.Draw(c); f = font("Black", 124); ink = (130, 132, 146) if off else (255, 255, 255); tw = d.textlength(t, font=f); x0 = 16 + (w - tw - 150) / 2; cy = 16 + h // 2
             (tick if k == 0 else cross)(d, x0 + 46, cy, 46 if k == 0 else 38, ink, 20); d.text((x0 + 150, cy), t, font=f, fill=ink, anchor="lm")
+            if end and not off:  # the same green tick as in the other rounds: a correct FALSE is red with a cross of its own
+                big = Image.new("RGBA", (c.width + 80, c.height + 80), (0, 0, 0, 0)); big.alpha_composite(c, (40, 40)); c = big; d = ImageDraw.Draw(c); x, y = c.width - 96, 96
+                d.ellipse((x - 74, y - 74, x + 74, y + 74), fill=(255, 255, 255)); d.ellipse((x - 62, y - 62, x + 62, y + 62), fill=GREEN); tick(d, x, y, 32, (255, 255, 255), 16)
             out.append(self.sp(c, W / 4 + k * W / 2, 690, "opt", i, k, end))
         return out
 
@@ -368,7 +388,7 @@ class Scene:
             if key == "truth": s.scale -= 0.02
             sp.append(s); t = f"Keep score: {len(self.rounds)} rounds, {self.n} questions, {total_points(self.rounds)} points" if rules else self.line(i)
             if t:
-                e = A.ease_out_cubic(A.prog(lt, 0.15, 0.35)); f = self.keep(("fact", i, rules), lambda: self.fact(i, t, label="SCORE" if rules else {"odd": "WHY", "truth": None if r.get("true") else r["answer"].upper()}.get(key, "FACT") if key in ("quick", "final", "odd", "truth") else None))
+                e = A.ease_out_cubic(A.prog(lt, 0.15, 0.35)); f = self.keep(("fact", i, rules), lambda: self.fact(i, t, label="SCORE" if rules else {"odd": "WHY", "truth": None if r.get("true") else (r.get("label") or r["answer"]).upper()}.get(key, "FACT") if key in ("quick", "final", "odd", "truth") else None))
                 f = f.moved(0, (1 - e) * 80); f.key = f.key + (rules,); f.alpha = e; sp.append(f)
         return A.compose(bg, sp)
 
@@ -472,13 +492,13 @@ def ask_line(key, r):
     return r["ask"] if key == "odd" else r["q"]
 
 
-def say_line(key, r, last=False):
-    """What the voice says at the reveal. The fact is only spoken where a short checked line exists, in round one never."""
+def say_line(key, r):
+    """What the voice says at the reveal. True or False: a true claim gets its why line, a false one what is right instead (the why line
+    is on screen). The final: the fact only where a short checked line exists. Round one: the answer alone."""
     a = r["answer"].rstrip(".")
-    if key == "truth": a = "True." if r["true"] else f"False. {'It was ' if re.match(r'(a|an|the) ', a, re.I) else ''}{a[0].lower() + a[1:] if re.match(r'(A|An|The) ', a) else a}."
-    elif key == "odd": return f"{a}. {r['why']}"
-    else: a += "!" if key == "emoji" else "."
-    return a + (" " + r["why_short"] if r.get("why_short") and key in ("truth", "final") else "")
+    if key == "truth": return f"True. {r.get('why_short') or r['why']}" if r["true"] else f"False. {r['tell']}"
+    if key == "odd": return f"{a}. {r['why']}"
+    return a + ("!" if key == "emoji" else ".") + (" " + r["why_short"] if r.get("why_short") and key == "final" else "")
 
 
 def timeline(rounds, voice, tts):
@@ -512,7 +532,7 @@ def timeline(rounds, voice, tts):
                 du = say(f"One point if you had it. Keep score: {len(rounds)} rounds, and every round is a different game.", t) + 0.35 - t
                 segs.append((t, du, "rules", i)); t += du
     chapters.append((t, "Final score"))
-    end = say(f"That's it. Add up your {len(rounds)} rounds. How many did you get, out of {tot}?", t + 0.4)
+    end = say(f"That's it. The final was worth up to {len(rounds[-1]['rows']) * rounds[-1]['pts']} points. Add up your {len(rounds)} rounds. How many did you get, out of {tot}?", t + 0.4)
     a = tts("Tell us your total in the comments, and which round was your best.", voice)
     du = max(20.0, end - t + 0.6 + len(a) / SR + 0.6); clips.append((t + du - 0.6 - len(a) / SR, a)); segs.append((t, du, "outro", None)); t += du
     return segs, clips, chapters, t

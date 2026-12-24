@@ -59,6 +59,7 @@ jobs:
         env: {SPECIAL: "${{ inputs.special || 'auto' }}", THEME: "${{ inputs.theme || 'auto' }}"}
         run: |
           if [ "$TEST" = "true" ]; then python src/longform_quiz.py --out out --rounds 2 --per-round 3 --min-sec 0 --special "$SPECIAL" --theme "$THEME"
+            if [ "$GITHUB_EVENT_NAME" = "push" ]; then python src/longform_quiz.py --out out --special pub --per-round 1; fi   # its files start this run too
           else python src/longform_quiz.py --out out --special "$SPECIAL" --theme "$THEME"; fi
       - name: Keep test render
         if: env.TEST == 'true' || env.DRY == 'true'

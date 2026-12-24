@@ -49,6 +49,10 @@ def test_odd_one_out_rows_have_one_answer():
     for r in p["odd_pictures"]:
         assert len(r["emoji"]) == 4 == len(set(r["emoji"])) and r["level"] in P.LEVELS and r["why"].endswith(".") and r["source"]
         assert r["level"] == "easy" or r["hint"], "a harder row says what to think of, so that a second answer does not fit as well"
+    names = p["picture_names"]; shown = lambda e: names[e.replace("\ufe0f", "")]
+    for r in p["odd_pictures"]:  # the picture that gets the green mark (the last one) is the one the answer names
+        assert shown(r["emoji"][3]) == r["odd"] and len({shown(e) for e in r["emoji"]}) == 4, r
+    assert {e.replace("\ufe0f", "") for r in p["odd_pictures"] for e in r["emoji"]} == set(names)
     master = P.flags()
     for r in p["odd_flags"]:
         assert [P.region(c) for c in r["flags"]] == [r["place"]] * 3 and P.region(r["odd"]) != r["place"], r
@@ -63,6 +67,12 @@ def test_odd_one_out_rows_have_one_answer():
 def test_every_picture_has_a_colour_glyph():
     for r in P.bank()["odd_pictures"]: assert all(QF.emoji_ok(e.replace("\ufe0f", "")) for e in r["emoji"]), r
     assert all(QF.emoji_ok(r["emoji"]) for r in P.pools(set(), set())["emoji"])
+
+
+def test_no_two_questions_on_one_subject_in_an_episode():
+    bank = {q["id"] for q in Q.load_original()}
+    for pair in P.bank()["apart"]: assert len(set(pair)) == 2 and set(pair) <= bank
+    for nr in range(1, 9): assert P.same_subject(episode(nr)) == 0
 
 
 def test_six_episodes_without_a_repeat():
@@ -129,9 +139,20 @@ def test_points_and_the_open_question_window():
 
 
 def test_spoken_reveals():
-    row = dict(answer="A penguin", true=False, why="w"); assert P.say_line("truth", row) == "False. It was a penguin."
-    assert P.say_line("truth", dict(answer="88", true=False)) == "False. 88."
-    assert P.say_line("truth", dict(answer="Emus", true=True, why_short="Birds won.")) == "True. Birds won."
+    row = dict(answer="A penguin", true=False, why="w", tell="It was a penguin."); assert P.say_line("truth", row) == "False. It was a penguin."
+    assert P.say_line("truth", dict(answer="Emus", true=True, why="They ran.")) == "True. They ran."
+    assert P.say_line("truth", dict(answer="Emus", true=True, why="They ran.", why_short="Birds won.")) == "True. Birds won."
+    for r in P.pools(set(), set())["truth"]:  # a whole sentence with the bank's answer in it
+        if r["true"]: assert not r["tell"]; continue
+        words = lambda t: {w[:4] for w in re.findall(r"[a-z0-9]{2,}", t.lower())}
+        assert re.match(r"(It|He|They)\b.*\.$", r["tell"]) and words(r["tell"]) & (words(r["answer"]) - {"the", "his"}) or r["key"] == "screen-20", r["key"]
+
+
+def test_every_spoken_word_was_checked_for_the_voice():
+    import voice_check as V
+    p = P.pools(set(), set())
+    for key in ("truth", "odd", "final", "quick"):
+        for r in p[key]: assert not V.unknown(P.ask_line(key, r) + " " + P.say_line(key, r)), r["key"]
 
 
 @need_emoji
