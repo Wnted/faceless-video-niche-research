@@ -1,0 +1,637 @@
+{
+ "name": "design",
+ "engine": "qwen-design",
+ "lines": [
+  {
+   "line": 5,
+   "who": "N",
+   "text": "Then the DOG left.",
+   "take": 0,
+   "heard": "Then the dog left!",
+   "words": [
+    [
+     "Then",
+     0,
+     0.24
+    ],
+    [
+     "the",
+     0.24,
+     0.4
+    ],
+    [
+     "dog",
+     0.4,
+     0.74
+    ],
+    [
+     "left!",
+     0.74,
+     1.16
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.44,
+   "long": 0.99,
+   "clip": 0.0,
+   "sure": 0.93,
+   "pitch_hz": 538.4,
+   "range_st": 8.7,
+   "spread_st": 3.02,
+   "loud_db": 8.8,
+   "same": 0.75,
+   "score": 12.97,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Then the dog left!",
+     "words": [
+      [
+       "Then",
+       0,
+       0.24
+      ],
+      [
+       "the",
+       0.24,
+       0.4
+      ],
+      [
+       "dog",
+       0.4,
+       0.74
+      ],
+      [
+       "left!",
+       0.74,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.44,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.93,
+     "pitch_hz": 538.4,
+     "range_st": 8.7,
+     "spread_st": 3.02,
+     "loud_db": 8.8,
+     "same": 0.75,
+     "score": 12.97
+    },
+    {
+     "take": 1,
+     "heard": "Let the dog laugh!",
+     "words": [
+      [
+       "Let",
+       0,
+       0.2
+      ],
+      [
+       "the",
+       0.2,
+       0.38
+      ],
+      [
+       "dog",
+       0.38,
+       0.64
+      ],
+      [
+       "laugh!",
+       0.64,
+       1.0
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.29,
+     "long": 0.89,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 544.6,
+     "range_st": 10.4,
+     "spread_st": 3.18,
+     "loud_db": 6.9,
+     "same": 0.74,
+     "score": 8.01
+    },
+    {
+     "take": 2,
+     "heard": "Then the tide left!",
+     "words": [
+      [
+       "Then",
+       0,
+       0.26
+      ],
+      [
+       "the",
+       0.26,
+       0.5
+      ],
+      [
+       "tide",
+       0.5,
+       0.86
+      ],
+      [
+       "left!",
+       0.86,
+       1.48
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 1.76,
+     "long": 1.21,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 748.2,
+     "range_st": 2.2,
+     "spread_st": 0.88,
+     "loud_db": 9.0,
+     "same": 0.66,
+     "score": 7.81
+    },
+    {
+     "take": 3,
+     "heard": "And the dog left egg left!",
+     "words": [
+      [
+       "And",
+       0,
+       0.28
+      ],
+      [
+       "the",
+       0.28,
+       0.48
+      ],
+      [
+       "dog",
+       0.48,
+       0.8
+      ],
+      [
+       "left",
+       0.8,
+       1.12
+      ],
+      [
+       "egg",
+       1.12,
+       1.52
+      ],
+      [
+       "left!",
+       1.52,
+       1.96
+      ]
+     ],
+     "match": 0.6,
+     "seconds": 2.24,
+     "long": 1.54,
+     "clip": 0.0,
+     "sure": 0.6,
+     "pitch_hz": 557.3,
+     "range_st": 9.9,
+     "spread_st": 3.28,
+     "loud_db": 7.7,
+     "same": 0.74,
+     "score": 4.76
+    },
+    {
+     "take": 4,
+     "heard": "Then the dog left!",
+     "words": [
+      [
+       "Then",
+       0,
+       0.18
+      ],
+      [
+       "the",
+       0.18,
+       0.32
+      ],
+      [
+       "dog",
+       0.32,
+       0.62
+      ],
+      [
+       "left!",
+       0.62,
+       1.04
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.36,
+     "long": 0.94,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 450.1,
+     "range_st": 10.9,
+     "spread_st": 3.52,
+     "loud_db": 8.7,
+     "same": 0.67,
+     "score": 12.93
+    }
+   ]
+  },
+  {
+   "line": 13,
+   "who": "N",
+   "text": "We tied the HOUSE down!",
+   "take": 4,
+   "heard": "We tied the house down!",
+   "words": [
+    [
+     "We",
+     0,
+     0.16
+    ],
+    [
+     "tied",
+     0.16,
+     0.52
+    ],
+    [
+     "the",
+     0.52,
+     0.76
+    ],
+    [
+     "house",
+     0.76,
+     0.94
+    ],
+    [
+     "down!",
+     0.94,
+     1.34
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.51,
+   "long": 0.85,
+   "clip": 0.0,
+   "sure": 0.9,
+   "pitch_hz": 547.7,
+   "range_st": 20.9,
+   "spread_st": 6.82,
+   "loud_db": 8.0,
+   "same": 0.81,
+   "score": 13.21,
+   "all": [
+    {
+     "take": 0,
+     "heard": "We tied the house down!",
+     "words": [
+      [
+       "We",
+       0,
+       0.22
+      ],
+      [
+       "tied",
+       0.22,
+       0.66
+      ],
+      [
+       "the",
+       0.66,
+       0.92
+      ],
+      [
+       "house",
+       0.92,
+       1.26
+      ],
+      [
+       "down!",
+       1.26,
+       1.82
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.0,
+     "long": 1.12,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 557.3,
+     "range_st": 4.6,
+     "spread_st": 1.46,
+     "loud_db": 9.9,
+     "same": 0.82,
+     "score": 10.28
+    },
+    {
+     "take": 1,
+     "heard": "We tied the house down!",
+     "words": [
+      [
+       "We",
+       0,
+       0.12
+      ],
+      [
+       "tied",
+       0.12,
+       0.44
+      ],
+      [
+       "the",
+       0.44,
+       0.68
+      ],
+      [
+       "house",
+       0.68,
+       0.86
+      ],
+      [
+       "down!",
+       0.86,
+       1.36
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.55,
+     "long": 0.87,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 638.4,
+     "range_st": 8.3,
+     "spread_st": 2.27,
+     "loud_db": 7.0,
+     "same": 0.8,
+     "score": 12.24
+    },
+    {
+     "take": 2,
+     "heard": "We tied their house down!",
+     "words": [
+      [
+       "We",
+       0,
+       0.2
+      ],
+      [
+       "tied",
+       0.2,
+       0.5
+      ],
+      [
+       "their",
+       0.5,
+       0.74
+      ],
+      [
+       "house",
+       0.74,
+       1.04
+      ],
+      [
+       "down!",
+       1.04,
+       1.58
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.9,
+     "long": 1.07,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 647.6,
+     "range_st": 8.7,
+     "spread_st": 2.89,
+     "loud_db": 8.8,
+     "same": 0.67,
+     "score": 8.54
+    },
+    {
+     "take": 3,
+     "heard": "We tied the hose down!",
+     "words": [
+      [
+       "We",
+       0,
+       0.16
+      ],
+      [
+       "tied",
+       0.16,
+       0.44
+      ],
+      [
+       "the",
+       0.44,
+       0.7
+      ],
+      [
+       "hose",
+       0.7,
+       0.94
+      ],
+      [
+       "down!",
+       0.94,
+       1.54
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.76,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.65,
+     "pitch_hz": 634.7,
+     "range_st": 8.5,
+     "spread_st": 3.12,
+     "loud_db": 7.4,
+     "same": 0.75,
+     "score": 8.81
+    },
+    {
+     "take": 4,
+     "heard": "We tied the house down!",
+     "words": [
+      [
+       "We",
+       0,
+       0.16
+      ],
+      [
+       "tied",
+       0.16,
+       0.52
+      ],
+      [
+       "the",
+       0.52,
+       0.76
+      ],
+      [
+       "house",
+       0.76,
+       0.94
+      ],
+      [
+       "down!",
+       0.94,
+       1.34
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.51,
+     "long": 0.85,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 547.7,
+     "range_st": 20.9,
+     "spread_st": 6.82,
+     "loud_db": 8.0,
+     "same": 0.81,
+     "score": 13.21
+    }
+   ]
+  },
+  {
+   "line": 21,
+   "who": "W",
+   "text": "MOOOO!",
+   "take": 1,
+   "heard": "Moo!",
+   "words": [
+    [
+     "Moo!",
+     0,
+     0.82
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.15,
+   "long": 1.77,
+   "clip": 0.0,
+   "sure": 0.34,
+   "pitch_hz": 460.6,
+   "range_st": 1.7,
+   "spread_st": 0.62,
+   "loud_db": 5.7,
+   "same": 0.47,
+   "score": 7.9,
+   "all": [
+    {
+     "take": 0,
+     "heard": "No!",
+     "words": [
+      [
+       "No!",
+       0,
+       0.7
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.68,
+     "long": 2.58,
+     "clip": 0.0,
+     "sure": 0.5,
+     "pitch_hz": 415.1,
+     "range_st": 5.7,
+     "spread_st": 1.71,
+     "loud_db": 6.5,
+     "same": 0.48,
+     "score": -7.02
+    },
+    {
+     "take": 1,
+     "heard": "Moo!",
+     "words": [
+      [
+       "Moo!",
+       0,
+       0.82
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.15,
+     "long": 1.77,
+     "clip": 0.0,
+     "sure": 0.34,
+     "pitch_hz": 460.6,
+     "range_st": 1.7,
+     "spread_st": 0.62,
+     "loud_db": 5.7,
+     "same": 0.47,
+     "score": 7.9
+    },
+    {
+     "take": 2,
+     "heard": "Wooooo!",
+     "words": [
+      [
+       "Wooooo!",
+       0,
+       2.08
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 2.02,
+     "long": 3.11,
+     "clip": 0.0,
+     "sure": 0.32,
+     "pitch_hz": 698.1,
+     "range_st": 1.6,
+     "spread_st": 0.61,
+     "loud_db": 4.0,
+     "same": 0.5,
+     "score": -11.59
+    },
+    {
+     "take": 3,
+     "heard": "Whoo",
+     "words": [
+      [
+       "Whoo",
+       0,
+       0.86
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.09,
+     "long": 1.68,
+     "clip": 0.0,
+     "sure": 0.52,
+     "pitch_hz": 538.3,
+     "range_st": 21.5,
+     "spread_st": 7.59,
+     "loud_db": 8.6,
+     "same": 0.57,
+     "score": 0.97
+    },
+    {
+     "take": 4,
+     "heard": "No",
+     "words": [
+      [
+       "No",
+       0,
+       0.64
+      ]
+     ],
+     "match": 0.0,
+     "seconds": 1.6,
+     "long": 2.46,
+     "clip": 0.0,
+     "sure": 0.2,
+     "pitch_hz": 442.3,
+     "range_st": 3.1,
+     "spread_st": 0.96,
+     "loud_db": 4.6,
+     "same": 0.59,
+     "score": -6.58
+    }
+   ]
+  }
+ ]
+}

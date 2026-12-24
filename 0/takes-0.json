@@ -1,0 +1,979 @@
+{
+ "name": "design",
+ "engine": "qwen-design",
+ "lines": [
+  {
+   "line": 0,
+   "who": "N",
+   "text": "Grandma found the receipt for GRAVITY!",
+   "take": 4,
+   "heard": "Grandma found the receipt for gravity!",
+   "words": [
+    [
+     "Grandma",
+     0,
+     0.54
+    ],
+    [
+     "found",
+     0.54,
+     0.8
+    ],
+    [
+     "the",
+     0.8,
+     0.98
+    ],
+    [
+     "receipt",
+     0.98,
+     1.26
+    ],
+    [
+     "for",
+     1.26,
+     1.54
+    ],
+    [
+     "gravity!",
+     1.54,
+     1.94
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.4,
+   "long": 0.86,
+   "clip": 0.0,
+   "sure": 0.89,
+   "pitch_hz": 517.0,
+   "range_st": 10.4,
+   "spread_st": 3.1,
+   "loud_db": 7.5,
+   "same": 0.82,
+   "score": 12.87,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Grandma fell in the receipt for gravity!",
+     "words": [
+      [
+       "Grandma",
+       0,
+       0.46
+      ],
+      [
+       "fell",
+       0.46,
+       0.66
+      ],
+      [
+       "in",
+       0.66,
+       0.76
+      ],
+      [
+       "the",
+       0.76,
+       0.82
+      ],
+      [
+       "receipt",
+       0.82,
+       1.04
+      ],
+      [
+       "for",
+       1.04,
+       1.3
+      ],
+      [
+       "gravity!",
+       1.3,
+       1.74
+      ]
+     ],
+     "match": 0.77,
+     "seconds": 2.1,
+     "long": 0.75,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 600.8,
+     "range_st": 6.5,
+     "spread_st": 1.92,
+     "loud_db": 6.7,
+     "same": 0.79,
+     "score": 10.87
+    },
+    {
+     "take": 1,
+     "heard": "Grandma found the receipt for gravity!",
+     "words": [
+      [
+       "Grandma",
+       0,
+       0.46
+      ],
+      [
+       "found",
+       0.46,
+       0.7
+      ],
+      [
+       "the",
+       0.7,
+       0.86
+      ],
+      [
+       "receipt",
+       0.86,
+       1.18
+      ],
+      [
+       "for",
+       1.18,
+       1.52
+      ],
+      [
+       "gravity!",
+       1.52,
+       2.02
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.61,
+     "long": 0.94,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 523.0,
+     "range_st": 6.0,
+     "spread_st": 1.67,
+     "loud_db": 7.7,
+     "same": 0.79,
+     "score": 12.11
+    },
+    {
+     "take": 2,
+     "heard": "Grandma found the receipt for gravity!",
+     "words": [
+      [
+       "Grandma",
+       0,
+       0.52
+      ],
+      [
+       "found",
+       0.52,
+       0.78
+      ],
+      [
+       "the",
+       0.78,
+       0.98
+      ],
+      [
+       "receipt",
+       0.98,
+       1.34
+      ],
+      [
+       "for",
+       1.34,
+       1.68
+      ],
+      [
+       "gravity!",
+       1.68,
+       2.24
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.93,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 577.0,
+     "range_st": 11.4,
+     "spread_st": 3.61,
+     "loud_db": 8.1,
+     "same": 0.82,
+     "score": 11.61
+    },
+    {
+     "take": 3,
+     "heard": "Grandma found the receipt for gravity!",
+     "words": [
+      [
+       "Grandma",
+       0,
+       0.46
+      ],
+      [
+       "found",
+       0.46,
+       0.66
+      ],
+      [
+       "the",
+       0.66,
+       0.8
+      ],
+      [
+       "receipt",
+       0.8,
+       1.08
+      ],
+      [
+       "for",
+       1.08,
+       1.38
+      ],
+      [
+       "gravity!",
+       1.38,
+       1.94
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.48,
+     "long": 0.89,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 573.7,
+     "range_st": 9.8,
+     "spread_st": 3.08,
+     "loud_db": 7.3,
+     "same": 0.75,
+     "score": 12.75
+    },
+    {
+     "take": 4,
+     "heard": "Grandma found the receipt for gravity!",
+     "words": [
+      [
+       "Grandma",
+       0,
+       0.54
+      ],
+      [
+       "found",
+       0.54,
+       0.8
+      ],
+      [
+       "the",
+       0.8,
+       0.98
+      ],
+      [
+       "receipt",
+       0.98,
+       1.26
+      ],
+      [
+       "for",
+       1.26,
+       1.54
+      ],
+      [
+       "gravity!",
+       1.54,
+       1.94
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.4,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 517.0,
+     "range_st": 10.4,
+     "spread_st": 3.1,
+     "loud_db": 7.5,
+     "same": 0.82,
+     "score": 12.87
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "who": "N",
+   "text": "The COW weighs NOTHING!",
+   "take": 0,
+   "heard": "The cow weighs nothing!",
+   "words": [
+    [
+     "The",
+     0,
+     0.14
+    ],
+    [
+     "cow",
+     0.14,
+     0.4
+    ],
+    [
+     "weighs",
+     0.4,
+     0.68
+    ],
+    [
+     "nothing!",
+     0.68,
+     1.16
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.59,
+   "long": 0.89,
+   "clip": 0.0,
+   "sure": 0.85,
+   "pitch_hz": 515.5,
+   "range_st": 17.3,
+   "spread_st": 4.72,
+   "loud_db": 8.1,
+   "same": 0.82,
+   "score": 13.97,
+   "all": [
+    {
+     "take": 0,
+     "heard": "The cow weighs nothing!",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cow",
+       0.14,
+       0.4
+      ],
+      [
+       "weighs",
+       0.4,
+       0.68
+      ],
+      [
+       "nothing!",
+       0.68,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.59,
+     "long": 0.89,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 515.5,
+     "range_st": 17.3,
+     "spread_st": 4.72,
+     "loud_db": 8.1,
+     "same": 0.82,
+     "score": 13.97
+    },
+    {
+     "take": 1,
+     "heard": "But the cow weighs nothing!",
+     "words": [
+      [
+       "But",
+       0,
+       0.12
+      ],
+      [
+       "the",
+       0.12,
+       0.28
+      ],
+      [
+       "cow",
+       0.28,
+       0.58
+      ],
+      [
+       "weighs",
+       0.58,
+       0.82
+      ],
+      [
+       "nothing!",
+       0.82,
+       1.38
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 1.76,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 570.3,
+     "range_st": 12.8,
+     "spread_st": 3.73,
+     "loud_db": 9.0,
+     "same": 0.87,
+     "score": 12.41
+    },
+    {
+     "take": 2,
+     "heard": "The cow weighs nothing!",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cow",
+       0.14,
+       0.52
+      ],
+      [
+       "weighs",
+       0.52,
+       0.78
+      ],
+      [
+       "nothing!",
+       0.78,
+       1.36
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.74,
+     "long": 0.98,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 524.5,
+     "range_st": 7.4,
+     "spread_st": 2.23,
+     "loud_db": 7.7,
+     "same": 0.82,
+     "score": 13.1
+    },
+    {
+     "take": 3,
+     "heard": "The cowie's nothing!",
+     "words": [
+      [
+       "The",
+       0,
+       0.16
+      ],
+      [
+       "cowie's",
+       0.16,
+       0.94
+      ],
+      [
+       "nothing!",
+       0.94,
+       1.3
+      ]
+     ],
+     "match": 0.57,
+     "seconds": 1.73,
+     "long": 0.97,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 597.3,
+     "range_st": 8.5,
+     "spread_st": 2.11,
+     "loud_db": 6.9,
+     "same": 0.88,
+     "score": 8.59
+    },
+    {
+     "take": 4,
+     "heard": "The cow weighs nothing!",
+     "words": [
+      [
+       "The",
+       0,
+       0.14
+      ],
+      [
+       "cow",
+       0.14,
+       0.44
+      ],
+      [
+       "weighs",
+       0.44,
+       0.66
+      ],
+      [
+       "nothing!",
+       0.66,
+       1.2
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.6,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 514.0,
+     "range_st": 7.1,
+     "spread_st": 2.02,
+     "loud_db": 6.4,
+     "same": 0.84,
+     "score": 13.01
+    }
+   ]
+  },
+  {
+   "line": 16,
+   "who": "C",
+   "text": "It's SOLD!",
+   "take": 3,
+   "heard": "It's sold!",
+   "words": [
+    [
+     "It's",
+     0,
+     0.32
+    ],
+    [
+     "sold!",
+     0.32,
+     0.72
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.1,
+   "long": 1.2,
+   "clip": 0.0,
+   "sure": 0.91,
+   "pitch_hz": 377.4,
+   "range_st": 15.1,
+   "spread_st": 4.54,
+   "loud_db": 11.3,
+   "same": 0.63,
+   "score": 13.54,
+   "all": [
+    {
+     "take": 0,
+     "heard": "It's sold!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.26
+      ],
+      [
+       "sold!",
+       0.26,
+       0.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.83,
+     "long": 0.91,
+     "clip": 0.0,
+     "sure": 0.77,
+     "pitch_hz": 444.9,
+     "range_st": 5.7,
+     "spread_st": 1.96,
+     "loud_db": 8.5,
+     "same": 0.61,
+     "score": 12.2
+    },
+    {
+     "take": 1,
+     "heard": "It's sold!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.26
+      ],
+      [
+       "sold!",
+       0.26,
+       0.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.88,
+     "long": 0.96,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 373.2,
+     "range_st": 18.3,
+     "spread_st": 6.75,
+     "loud_db": 7.5,
+     "same": 0.55,
+     "score": 12.99
+    },
+    {
+     "take": 2,
+     "heard": "It's sold!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.26
+      ],
+      [
+       "sold!",
+       0.26,
+       0.56
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.74,
+     "long": 0.81,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 396.4,
+     "range_st": 1.1,
+     "spread_st": 0.45,
+     "loud_db": 7.5,
+     "same": 0.59,
+     "score": 11.97
+    },
+    {
+     "take": 3,
+     "heard": "It's sold!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.32
+      ],
+      [
+       "sold!",
+       0.32,
+       0.72
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.1,
+     "long": 1.2,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 377.4,
+     "range_st": 15.1,
+     "spread_st": 4.54,
+     "loud_db": 11.3,
+     "same": 0.63,
+     "score": 13.54
+    },
+    {
+     "take": 4,
+     "heard": "It's sold!",
+     "words": [
+      [
+       "It's",
+       0,
+       0.26
+      ],
+      [
+       "sold!",
+       0.26,
+       0.64
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.88,
+     "long": 0.96,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 361.4,
+     "range_st": 18.9,
+     "spread_st": 7.19,
+     "loud_db": 9.4,
+     "same": 0.61,
+     "score": 13.23
+    }
+   ]
+  },
+  {
+   "line": 24,
+   "who": "P",
+   "text": "Ooh! A receipt for the SUN!",
+   "take": 4,
+   "heard": "Oooh, a receipt for the sun!",
+   "words": [
+    [
+     "Oooh,",
+     0,
+     1.08
+    ],
+    [
+     "a",
+     1.08,
+     1.22
+    ],
+    [
+     "receipt",
+     1.22,
+     1.58
+    ],
+    [
+     "for",
+     1.58,
+     1.9
+    ],
+    [
+     "the",
+     1.9,
+     2.06
+    ],
+    [
+     "sun!",
+     2.06,
+     2.52
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 3.02,
+   "long": 1.47,
+   "clip": 0.0,
+   "sure": 0.89,
+   "pitch_hz": 219.9,
+   "range_st": 23.8,
+   "spread_st": 7.6,
+   "loud_db": 7.9,
+   "same": 0.67,
+   "score": 11.47,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Ooh, a receipt for the sun!",
+     "words": [
+      [
+       "Ooh,",
+       0,
+       0.84
+      ],
+      [
+       "a",
+       1.0,
+       1.18
+      ],
+      [
+       "receipt",
+       1.18,
+       1.6
+      ],
+      [
+       "for",
+       1.6,
+       1.92
+      ],
+      [
+       "the",
+       1.92,
+       2.08
+      ],
+      [
+       "sun!",
+       2.08,
+       2.56
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 3.01,
+     "long": 1.47,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 258.5,
+     "range_st": 16.6,
+     "spread_st": 4.56,
+     "loud_db": 7.4,
+     "same": 0.63,
+     "score": 11.26
+    },
+    {
+     "take": 1,
+     "heard": "Whoo! A receipt for the sun!",
+     "words": [
+      [
+       "Whoo!",
+       0,
+       0.82
+      ],
+      [
+       "A",
+       1.28,
+       1.58
+      ],
+      [
+       "receipt",
+       1.58,
+       2.0
+      ],
+      [
+       "for",
+       2.0,
+       2.3
+      ],
+      [
+       "the",
+       2.3,
+       2.46
+      ],
+      [
+       "sun!",
+       2.46,
+       2.86
+      ]
+     ],
+     "match": 0.83,
+     "seconds": 3.19,
+     "long": 1.56,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 351.1,
+     "range_st": 18.5,
+     "spread_st": 6.53,
+     "loud_db": 7.4,
+     "same": 0.65,
+     "score": 9.19
+    },
+    {
+     "take": 2,
+     "heard": "Oooh! A receipt for the sun!",
+     "words": [
+      [
+       "Oooh!",
+       0,
+       1.12
+      ],
+      [
+       "A",
+       1.12,
+       1.22
+      ],
+      [
+       "receipt",
+       1.22,
+       1.68
+      ],
+      [
+       "for",
+       1.68,
+       2.04
+      ],
+      [
+       "the",
+       2.04,
+       2.24
+      ],
+      [
+       "sun!",
+       2.24,
+       2.78
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 3.36,
+     "long": 1.64,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 389.6,
+     "range_st": 37.9,
+     "spread_st": 12.61,
+     "loud_db": 7.0,
+     "same": 0.75,
+     "score": 10.87
+    },
+    {
+     "take": 3,
+     "heard": "Woohoo! A receipt for the sun!",
+     "words": [
+      [
+       "Woohoo!",
+       0,
+       0.82
+      ],
+      [
+       "A",
+       1.22,
+       1.32
+      ],
+      [
+       "receipt",
+       1.32,
+       1.72
+      ],
+      [
+       "for",
+       1.72,
+       2.02
+      ],
+      [
+       "the",
+       2.02,
+       2.18
+      ],
+      [
+       "sun!",
+       2.18,
+       2.58
+      ]
+     ],
+     "match": 0.83,
+     "seconds": 2.91,
+     "long": 1.42,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 157.3,
+     "range_st": 27.5,
+     "spread_st": 9.1,
+     "loud_db": 7.9,
+     "same": 0.7,
+     "score": 10.32
+    },
+    {
+     "take": 4,
+     "heard": "Oooh, a receipt for the sun!",
+     "words": [
+      [
+       "Oooh,",
+       0,
+       1.08
+      ],
+      [
+       "a",
+       1.08,
+       1.22
+      ],
+      [
+       "receipt",
+       1.22,
+       1.58
+      ],
+      [
+       "for",
+       1.58,
+       1.9
+      ],
+      [
+       "the",
+       1.9,
+       2.06
+      ],
+      [
+       "sun!",
+       2.06,
+       2.52
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 3.02,
+     "long": 1.47,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 219.9,
+     "range_st": 23.8,
+     "spread_st": 7.6,
+     "loud_db": 7.9,
+     "same": 0.67,
+     "score": 11.47
+    }
+   ]
+  }
+ ]
+}
