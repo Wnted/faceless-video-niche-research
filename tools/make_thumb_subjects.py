@@ -477,12 +477,18 @@ def microwave():
 
 
 def plate():
-    """An empty plate with a fork and a knife, seen from above."""
+    """An empty plate with a fork and a knife, seen from above. The plate is a clock: hour marks and two hands (ten past ten)."""
     china, steel, blue = mat("c", (0.90, 0.90, 0.88), .22), mat("s", (0.80, 0.80, 0.84), .22, 1.0), mat("b", (0.04, 0.16, 0.45), .3)
-    lathe(china, [(.01, .02), (1.25, .02), (1.42, .10), (1.95, .30), (2.02, .30), (2.02, .24), (1.45, 0), (.01, -.05)]); ring(blue, 1.88, .035, (0, 0, .29)); ring(blue, 1.36, .02, (0, 0, .075))
+    lathe(china, [(0, .02), (1.25, .02), (1.42, .10), (1.95, .30), (2.02, .30), (2.02, .24), (1.45, 0), (.01, -.05)]); ring(blue, 1.88, .035, (0, 0, .29)); ring(blue, 1.36, .02, (0, 0, .075))
+    ink, red = mat("i", (.02, .025, .05), .4), mat("r", (.75, .02, .02), .35)  # the clock
+    for k in range(12):
+        a = math.radians(30 * k); r0 = 1.42 if k % 3 else 1.26; rod(ink, (r0 * math.sin(a), r0 * math.cos(a), .33), (1.74 * math.sin(a), 1.74 * math.cos(a), .33), .035 if k % 3 else .07)
+    for deg, ln, th in ((305, .92, .10), (60, 1.36, .07)):
+        a = math.radians(deg); rod(ink, (-.22 * math.sin(a), -.22 * math.cos(a), .42), (ln * math.sin(a), ln * math.cos(a), .42), th, th * .6)
+    ball(red, 1, (0, 0, .46), (.17, .17, .10), seg=48)
     x = -2.72  # fork: four tines, a neck and a handle
     for k in range(4): rod(steel, (x - .27 + .18 * k, .70, .16), (x - .27 + .18 * k, 1.75, .16), .055, .035, 12)
-    ball(steel, 1, (x, .62, .16), (.34, .34, .06), seg=48); rod(steel, (x, .45, .16), (x, -.35, .16), .07, .075); ball(steel, 1, (x, -1.15, .16), (.15, .95, .07), seg=48)
+    ball(steel, 1, (x, .60, .16), (.33, .40, .12), seg=48); rod(steel, (x, .45, .16), (x, -.35, .16), .07, .075); ball(steel, 1, (x, -1.15, .16), (.15, .95, .07), seg=48)
     x = 2.72; bm = bmesh.new(); me = bpy.data.meshes.new("k")  # knife: a flat blade with a round tip
     side = [(-.17, -.1), (-.19, 1.2), (-.10, 1.62), (.05, 1.78), (.16, 1.70), (.17, -.1)]
     lo, hi = ([bm.verts.new((x + a, b, z)) for a, b in side] for z in (.12, .18)); bm.faces.new(lo[::-1]); bm.faces.new(hi)

@@ -10,7 +10,7 @@ They show the thing, they are not measured copies.
 - `lighthouse`, `clock` (three o'clock), `colosseum` (with the high wall standing on one side, as today), `loaf`
 - `tree` (winter, spring, summer and autumn in one crown), `voyager` (white dish, instrument arm, generators, antennas)
 - `zipper`, `anglerfish`, `sun`, `moons` (a grey, a yellow and a cracked white moon)
-- `eye` (bloodshot), `hourglass`, `microwave` (a modern one), `plate` (empty, with fork and knife), `snake`, `cold_hand` (red palm, blue fingers
+- `eye` (bloodshot), `hourglass`, `microwave` (a modern one), `plate` (empty, with fork and knife, hour marks and clock hands), `snake`, `cold_hand` (red palm, blue fingers
   with frost: the colours show the idea, not a real skin colour), `tap`, `helmet` (made up, no agency's helmet or badge), `prism`,
   `movie_camera`, `voyager_away` (the same model from another side)
 - `eclipse`: computed in the same file, not a photo; the streamers are random

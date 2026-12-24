@@ -7,7 +7,7 @@
   "alt_title": "What Really Happens to Your Body After 24 Hours Without Food?",
   "hook": "About a day after your last bite, your body does something you never notice. Its store of ready sugar runs low, and it switches to another fuel. On the way there you get hungry, and then, strangely, less hungry again. Here is the whole fast, hour by hour, from the moment you put down your fork.",
   "hook_text": "NO FOOD FOR 24 HOURS",
-  "thumb_text": "FUEL SWITCH",
+  "thumb_text": "24 HOURS EMPTY",
   "thumb_subject": "plate",
   "description": "What your body does when you stop eating, hour by hour: blood sugar and insulin after the meal, the sugar store in your liver that lasts about a day, why hunger comes in waves, and the ketones that feed your brain from day two. Also what fasting cannot do, and who should talk to a doctor first. This is general information, not medical advice.",
   "tags": [
@@ -38,10 +38,13 @@
             "pb:21617"
           ],
           "hook_clips": [
+            "pb:8897",
+            "pb:47452",
             "pb:168342",
-            "pb:204490"
+            "pb:98036"
           ],
-          "visual2": "blood sugar test"
+          "visual2": "blood sugar test",
+          "hook_cuts": true
         },
         {
           "text": "Your blood sugar rises, and your pancreas answers by releasing insulin, a hormone that tells your cells to take that sugar in.",

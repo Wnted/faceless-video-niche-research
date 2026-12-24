@@ -186,7 +186,8 @@
       "nasa:JPL-20210816-MSLf-0001-2160",
       "nasa:PIA00254",
       "nasa:PIA08113"
-     ]
+     ],
+     "hook_cuts": true
     },
     {
      "text": "The last thing he remembered was the spit on his tongue starting to bubble.",
