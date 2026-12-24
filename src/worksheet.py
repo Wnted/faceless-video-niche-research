@@ -86,7 +86,7 @@ GEO = {10: Rows(), 7: Rows(h=175, q_px=64, q_min=44, q_y=52, q2_px=46, q2_min=38
 # in big letters above it, no score circle, pictures above the answer line instead of beside it. phone_sheet() puts these numbers in place of the ones above for one render; the YouTube sheet never sees them.
 PHONE = None
 PHONE_SHEET = dict(
-    PHONE=dict(title_y=(236, 374), margin=84, note=(551, 315), pen_x=1130), PAPER=(192, 386, 888, 1574), ROW_Y0=393, NUM_X=234, Q_X=290, Q_MAXW=474, ANS_X=300, TICK_X=828,
+    PHONE=dict(title_y=(236, 374), margin=84, note=(551, 315), pen=240, pen_x=1130), PAPER=(192, 386, 888, 1574), ROW_Y0=393, NUM_X=234, Q_X=290, Q_MAXW=474, ANS_X=300, TICK_X=828,
     ANS_MAXW=462, LINE_X1=764, RING_D=104, IMG_RIGHT=764, EMOJI_MAXW=250, FLAG_BOX=(170, 104),
     GEO={**GEO, 7: Rows(h=168, q_px=52, q_min=44, q_y=46, q2_px=44, q2_min=34, q2_y=28, num_px=54, num_y=48, tag_px=24, tag_y=102, letter_px=60, letter_y=48,
                  ans_y=128, ans_k=1.1, line_y=158, mid=84, pic_k=0.92, think=GEO[7].think)})
@@ -461,7 +461,7 @@ def ring(frac, secs=None, d=124):
 
 def pen():
     """Pen sprite pointing down-left; returns (img, tip_x, tip_y) in sprite pixels, plus a soft shadow image."""
-    L, wid, ang = 430, 40, math.radians(58)
+    L, wid, ang = PHONE["pen"] if PHONE else 430, 40, math.radians(58)
     ux, uy = math.cos(ang), -math.sin(ang); nx, ny = -uy, ux
     pad = 30; tx, ty = pad, pad + L * math.sin(ang)
     cw, ch = int(L * math.cos(ang) + 2 * pad + wid), int(L * math.sin(ang) + 2 * pad + wid)

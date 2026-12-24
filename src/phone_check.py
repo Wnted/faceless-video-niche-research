@@ -62,11 +62,12 @@ def look(ms):
     """Problems [(kind, text)] of SPAN following edge masks."""
     out = []; still = ms[0]
     for m in ms[1:]: still = still & _wide(m)
+    near = _wide(still)
     for name, (x0, y0, x1, y1) in Z.COVERED.items():
         x0, y0, x1, y1 = x0 + SLACK * (x0 > 0), y0 + SLACK * (y0 > 0), x1 - SLACK * (x1 < Z.W), y1 - SLACK * (y1 < Z.H)
-        n = int(still[y0 // 2:y1 // 2, x0 // 2:x1 // 2].sum())
+        at = (slice(y0 // 2, y1 // 2), slice(x0 // 2, x1 // 2)); n = min(int((m[at] & near[at]).sum()) for m in [still] + ms[1:])  # in the zone in every frame, not only near it
         if n > MIN_PX:
-            ys, xs = np.nonzero(still[y0 // 2:y1 // 2, x0 // 2:x1 // 2])
+            ys, xs = np.nonzero(still[at])
             out.append(("covered", f"something stands under TikTok's {name}, around x {x0 + 2 * int(np.median(xs))}, y {y0 + 2 * int(np.median(ys))}"))
     aside = lambda bs, y0, y1, sign: any(b[1] < y1 and b[3] > y0 and sign * ((b[0] + b[2]) / 2 - Z.CX) > OFF for b in bs)
     ends = [blocks(ms[0]), blocks(ms[-1])]
