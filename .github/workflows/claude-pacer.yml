@@ -1,5 +1,6 @@
 name: claude-pacer
-# Spends Jacob's Claude Max usage on the revenue backlog, one item per run, with no Claude scheduled task and no PC needed.
+# READS the Claude usage every hour and prints it against the 95% line. It works only when started with a named task (since 24 Dec 2026:
+# the backlog is mostly long videos, which are paused, and one chat now does the pacing with pace.py in the private vault).
 # Needs repo secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`). Without it every run skips.
 # Pace: change the cron below (more runs = more usage). Pause: Actions > claude-pacer > ... > Disable workflow.
 on:
@@ -20,10 +21,10 @@ jobs:
         id: tok
         run: if [ -n "$T" ]; then echo ok=1 >> $GITHUB_OUTPUT; else echo "No CLAUDE_CODE_OAUTH_TOKEN secret, skipping."; fi
         env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}"}
-      - name: Pace (weekly usage vs 85% line)
+      - name: Pace (weekly usage vs 95% line)
         id: pace
         if: steps.tok.outputs.ok
-        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' && inputs.paced != 'true' }}"}
+        env: {T: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", FORCE: "${{ github.event_name == 'workflow_dispatch' && inputs.task != '' }}"}
         run: |
           curl -sS -m 20 https://api.anthropic.com/api/oauth/usage -H "Authorization: Bearer $T" -H "anthropic-beta: oauth-2025-04-20" -o u.json || true
           # fallback: a 1-token Haiku call returns the subscription's unified rate-limit headers (7d/5h utilization + reset)
@@ -55,14 +56,13 @@ jobs:
                   five = float(h.get(pre + "5h-utilization") or 0) * 100
                   reset = d.datetime.fromtimestamp(int(float(h[pre + "7d-reset"])), d.timezone.utc)
               now = d.datetime.now(d.timezone.utc)
-              elapsed = 1 - (reset - now).total_seconds() / (7 * 86400)
-              target = 85 * min(max(elapsed, 0), 1)
+              begin = max(reset - d.timedelta(days=7), d.datetime(2026, 12, 24, 13, 37, tzinfo=d.timezone.utc))  # free full reset on 24 Dec: that week starts then
+              target = 95 * min(max((now - begin) / (reset - begin), 0), 1)
               gap = target - used
-              night = 23 <= now.hour or now.hour < 7   # local night
-              items = 0 if gap <= 0 or (five >= 90 and not night) else min(6, max(1, round(gap / 1.5)))
-              print(f"weekly {used}% target {target:.1f}% gap {gap:.1f} 5h {five}% -> items {items}")
+              items = 0
+              print(f"weekly {used}% target {target:.1f}% gap {gap:.1f} 5h {five}% weekreset {reset:%Y-%m-%dT%H:%MZ}")
           except Exception as e:
-              print("usage unknown:", e); items = 1
+              print("usage unknown:", e); items = 0
           if os.environ.get("FORCE") == "true": items = max(items, 1)
           out.write(f"items={items}\n"); out.write(f"work={'1' if items else ''}\n")
           PY

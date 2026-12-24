@@ -5,11 +5,11 @@
   "topic": "the human body",
   "title": "What Happens to Your Body When You Fast, Hour by Hour",
   "alt_title": "What Really Happens to Your Body After 24 Hours Without Food?",
-  "hook": "Your last meal was hours ago. Your stomach growls, your mind drifts toward food, and you wonder what is happening inside you. Here is every step your body takes as the hours pass, hour by hour.",
+  "hook": "About a day after your last bite, your body does something you never notice. Its store of ready sugar runs low, and it switches to another fuel. On the way there you get hungry, and then, strangely, less hungry again. Here is the whole fast, hour by hour, from the moment you put down your fork.",
   "hook_text": "NO FOOD FOR 24 HOURS",
-  "thumb_text": "FUEL SWITCH",
+  "thumb_text": "24 HOURS EMPTY",
   "thumb_subject": "plate",
-  "description": "What your body does when you stop eating: blood sugar, insulin, glycogen running out around a day, hunger waves driven by ghrelin, ketones fueling the brain, and who should talk to a doctor first.",
+  "description": "What your body does when you stop eating, hour by hour: blood sugar and insulin after the meal, the sugar store in your liver that lasts about a day, why hunger comes in waves, and the ketones that feed your brain from day two. Also what fasting cannot do, and who should talk to a doctor first. This is general information, not medical advice.",
   "tags": [
     "fasting",
     "human body",
@@ -28,20 +28,23 @@
   ],
   "chapters": [
     {
-      "heading": "The first hours",
+      "heading": "Hours zero to six",
       "lines": [
         {
-          "text": "Let's go back to the moment you put down your fork. Your last meal is being digested, and sugar from it is flowing into your blood.",
+          "text": "Hour zero. Your last meal is being digested, and sugar from it is flowing into your blood.",
           "visual": "empty plate on table",
           "clips": [
             "pb:233024",
             "pb:21617"
           ],
           "hook_clips": [
+            "pb:8897",
+            "pb:47452",
             "pb:168342",
-            "pb:204490"
+            "pb:98036"
           ],
-          "visual2": "blood sugar test"
+          "visual2": "blood sugar test",
+          "hook_cuts": true
         },
         {
           "text": "Your blood sugar rises, and your pancreas answers by releasing insulin, a hormone that tells your cells to take that sugar in.",
@@ -62,31 +65,22 @@
           "visual2": "glucose molecule"
         },
         {
-          "text": "Whatever is left over can be turned into fat. For these first few hours, your body is in building and storing mode.",
+          "text": "Whatever is left over can be turned into fat. For these first few hours, your body is storing.",
           "visual": "fat cells",
           "clips": [
-            "pb:152831",
+            "pb:197209",
             "pb:220476"
           ],
           "visual2": "kitchen table meal"
         },
         {
-          "text": "About three to five hours after eating, the meal is mostly absorbed. Scientists call this the post absorptive state.",
+          "text": "Somewhere between hour three and hour five, the meal is mostly absorbed. Your blood sugar drifts back down, and insulin falls with it. This is where the fast truly begins.",
           "visual": "clock ticking",
           "clips": [
             "pb:21222",
             "pb:202770"
           ],
           "visual2": "empty plate"
-        },
-        {
-          "text": "Your blood sugar drifts back down, and insulin falls with it. This is the quiet turning point where the fast truly begins.",
-          "visual": "slow motion clock",
-          "clips": [
-            "pb:50803",
-            "pb:199001"
-          ],
-          "visual2": "calm morning"
         },
         {
           "text": "A second hormone steps forward. It is called glucagon, and it does the opposite of insulin.",
@@ -107,7 +101,7 @@
           "visual2": "blood flow"
         },
         {
-          "text": "This is a careful balance. Your body works hard to keep your blood sugar in a narrow range, even when you are not eating.",
+          "text": "Your body works hard to keep your blood sugar in a narrow range, even when you are not eating.",
           "visual": "balance scale",
           "clips": [
             "pb:106703",
@@ -127,10 +121,10 @@
       ]
     },
     {
-      "heading": "Hunger comes in waves",
+      "heading": "The hunger wave",
       "lines": [
         {
-          "text": "Somewhere in this stretch, you feel it. A rumble, a hollow feeling, a thought of food.",
+          "text": "Then you feel it. A rumble, a hollow feeling, a thought of food.",
           "visual": "stomach rumble",
           "clips": [
             "pb:122368",
@@ -221,10 +215,10 @@
       ]
     },
     {
-      "heading": "The first day",
+      "heading": "Hours twelve to twenty four",
       "lines": [
         {
-          "text": "As the hours stretch on, say twelve to eighteen hours after your last meal, your insulin is low and your liver is the main supplier of sugar.",
+          "text": "Hour twelve to eighteen. Your insulin is low, and your liver is the main supplier of sugar.",
           "visual": "sunset window",
           "clips": [
             "pb:8897",
@@ -287,7 +281,7 @@
           "visual2": "molecule animation"
         },
         {
-          "text": "Around the end of the first day, the liver's glycogen is largely used up. That is the moment people often call the switch.",
+          "text": "Around hour twenty four, the liver's glycogen is largely used up. This is the moment people often call the switch.",
           "visual": "sunrise morning",
           "clips": [
             "pb:28975",
@@ -305,7 +299,7 @@
           "visual2": "cold hands blanket"
         },
         {
-          "text": "Your body is not panicking. It is simply moving from one fuel to another, as it has done for as long as humans have existed.",
+          "text": "But nothing has gone wrong. Your body is moving from one fuel to another, as it has done for as long as humans have existed.",
           "visual": "calm sunrise",
           "clips": [
             "pb:262215",
@@ -316,10 +310,10 @@
       ]
     },
     {
-      "heading": "Ketones arrive",
+      "heading": "Day two and after",
       "lines": [
         {
-          "text": "Now the fat that is flooding into your liver is turned into something new. Small molecules called ketones.",
+          "text": "Day two. The fat that is flooding into your liver is turned into something new. Small molecules called ketones.",
           "visual": "molecule model",
           "clips": [
             "pb:47452",
@@ -328,7 +322,7 @@
           "visual2": "liver cells"
         },
         {
-          "text": "Ketones are made from fat, and your brain can burn them. This is one of the cleverest tricks your body has.",
+          "text": "Ketones are made from fat, and your brain can burn them. So the one organ that could not use your fat now gets it in another form.",
           "visual": "brain energy",
           "clips": [
             "pb:362487",
@@ -364,7 +358,7 @@
           "visual2": "sparing protein"
         },
         {
-          "text": "This helped humans survive famines and long winters. It is a feature, not a flaw.",
+          "text": "This is what helped humans get through famines and long winters.",
           "visual": "winter forest",
           "clips": [
             "pb:192649",
@@ -497,10 +491,10 @@
       ]
     },
     {
-      "heading": "Eating again",
+      "heading": "The first bite",
       "lines": [
         {
-          "text": "Now picture the end of the fast. You take the first bite, and your senses wake up.",
+          "text": "Now the end of the fast. You take the first bite.",
           "visual": "first bite",
           "clips": [
             "pb:233024",
@@ -536,7 +530,7 @@
           "visual2": "hormone molecule"
         },
         {
-          "text": "The cycle you just followed, feast, fast, feast, is the rhythm your body has run for as long as people have been alive.",
+          "text": "Feast, fast, feast. Your body has run on that rhythm for as long as people have been alive.",
           "visual": "ancient hunters",
           "clips": [
             "pb:204006",
@@ -545,7 +539,7 @@
           "visual2": "sunrise horizon"
         },
         {
-          "text": "Every hour of it was a handoff, from sugar to glycogen, from glycogen to fat, from fat to ketones, each one smooth and quiet.",
+          "text": "And every hour of it was a handoff. From sugar to glycogen, from glycogen to fat, from fat to ketones.",
           "visual": "relay race",
           "clips": [
             "pb:2119",
@@ -554,16 +548,7 @@
           "visual2": "calm sunrise"
         },
         {
-          "text": "You never had to think about any of it. Your body just knew.",
-          "visual": "sleeping person",
-          "clips": [
-            "pb:729",
-            "pb:33194"
-          ],
-          "visual2": "calm sea"
-        },
-        {
-          "text": "So the next time your stomach growls, you will know what it is. A small wave, a message from an old and clever system.",
+          "text": "So the next time your stomach growls, remember the wave. It rises, it peaks, and it passes, even if you eat nothing.",
           "visual": "stomach growl",
           "clips": [
             "pb:122368",
@@ -572,7 +557,7 @@
           "visual2": "ocean waves"
         },
         {
-          "text": "Wave goes up, wave goes down. And your body, all along, is looking after you.",
+          "text": "When does your hunger wave come? In the morning, at noon, or late at night? Tell me in the comments.",
           "visual": "waves calm",
           "clips": [
             "pb:22183",
