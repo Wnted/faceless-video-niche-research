@@ -4,7 +4,7 @@
     python tools/make_thumb_subjects.py pack <out dir> [name,name]    crop to the object, save as WebP in assets/thumb_subjects
 
 Models, all built here from basic shapes: lighthouse, clock (three o'clock), colosseum, loaf, tree (four seasons), voyager, zipper,
-anglerfish, sun, eye, hourglass, microwave, plate, snake, cold_hand, tap, helmet, prism, movie_camera, voyager_away. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
+anglerfish, sun, eye, hourglass, microwave, plate, snake, cold_hand, tap, helmet, prism, movie_camera, voyager_away, adrift. The Moon and the cut-open Earth are the models of src/blender_scenes.py. "pack" also makes moon_gone (the
 Moon breaking up into squares) and eclipse (computed: a black disc in the light of the corona) plus black_hole and saturn (frames of our own shots in assets/space) and copies quiz/ emoji if <out dir>/quiz has them (lungs, octopus: <out dir>/emoji).
 Sources of every file: assets/thumb_subjects/SOURCES.md. Blender 4.0 (Ubuntu 24.04), Cycles on the CPU: 1 to 3 minutes each.
 """
@@ -573,6 +573,30 @@ def helmet():
     light((-5, -7, 6), 1100, 2.5, (1, .95, .88)); light((6, -2, 3), 700, 2, (.35, .6, 1)); light((-6, 5, 2), 500, 2, (.45, .65, 1)); light((3, -9, -4), 500, 5, (.9, .35, .15)); camera((-3.6, -13, 1.2), (0, 0, .05), 80)
 
 
+def adrift():
+    """An astronaut from the side and a little behind, tumbling, arms and legs out, with a snapped tether: no face, only a gold visor."""
+    white, grey, gold = mat("w", (0.88, 0.88, 0.87), .5, bump=.25, scale=5), mat("g", (0.30, 0.31, 0.34), .45, .5), mat("v", (1.0, 0.48, 0.05), .1, .85, emit=.12)
+    red, line, end = mat("r", (0.75, 0.03, 0.03), .4), mat("t", (1.0, 0.42, 0.02), .45, emit=.25), mat("e", (1.0, 0.85, 0.35), .4, emit=1.5)
+    have = set(bpy.data.objects); root = bpy.data.objects.new("a", None); bpy.context.collection.objects.link(root)
+    def limb(pts, r):
+        for (a, b), (r0, r1) in zip(zip(pts, pts[1:]), zip(r, r[1:])): rod(white, a, b, r0, r1, 40); ball(white, r1, b)
+        ball(white, r[0], pts[0])
+    ball(white, 1, (0, 0, 0), (.86, .66, 1.05)); ball(white, 1, (0, 0, -.72), (.76, .62, .55)); box(white, (1.30, .72, 1.75), (0, .82, .18), bevel=.16); box(grey, (1.08, .12, .55), (0, 1.20, .45), bevel=.05); box(grey, (.62, .26, .42), (0, -.66, .10), bevel=.07)
+    ball(white, .80, (0, -.04, 1.55)); ball(gold, 1, (0, -.24, 1.56), (.68, .66, .58)); ring(grey, .56, .09, (0, 0, .98))
+    for s in (-1, 1):
+        limb([(s * .74, 0, .62), (s * 1.42, -.42, .72 + s * .35), (s * 1.92, -1.02, 1.05 + s * .75)], (.34, .30, .24)); ball(grey, 1, (s * 2.03, -1.16, 1.16 + s * .85), (.27, .27, .30))
+        limb([(s * .40, 0, -.92), (s * .66, -.62 - s * .25, -1.85), (s * .84, .02 - s * .35, -2.72)], (.44, .36, .31)); ball(grey, 1, (s * .88, -.16 - s * .35, -2.98), (.34, .50, .24))
+        a = Vector((s * .74, 0, .62)); b = Vector((s * 1.42, -.42, .72 + s * .35)); m = a.lerp(b, .55); o = cyl(red, .345, .10, m); o.rotation_euler = (b - a).to_track_quat("Z", "Y").to_euler()
+    for o in set(bpy.data.objects) - have - {root}: o.parent = root
+    root.rotation_euler = (math.radians(-14), math.radians(34), math.radians(30)); root.location = (.5, 0, 0)
+    pts = [(.2, -.75, -.45), (-.7, -1.4, -1.1), (-1.5, -1.2, -.6), (-1.7, -.9, -1.6), (-2.5, -.9, -2.0), (-2.5, -.9, -1.1), (-3.1, -.9, -.9)]  # the tether, loose
+    cu = bpy.data.curves.new("c", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .075; cu.bevel_resolution = 6; cu.use_fill_caps = True; sp = cu.splines.new("NURBS"); sp.points.add(len(pts) - 1); sp.use_endpoint_u = True; sp.order_u = 4
+    for q, c in zip(sp.points, pts): q.co = (*c, 1)
+    o = bpy.data.objects.new("c", cu); bpy.context.collection.objects.link(o); cu.materials.append(line)
+    for d in ((-.34, 0, .20), (-.40, 0, -.02), (-.30, 0, -.22)): rod(end, (-3.07, -.9, -.9), (-3.07 + d[0], -.9, -.9 + d[2]), .035, .012, 8)
+    light((-5, -7, 6), 1100, 2.5, (1, .95, .88)); light((6, -2, 3), 800, 2, (.35, .6, 1)); light((-6, 5, 2), 600, 2, (.45, .65, 1)); light((3, -9, -4), 260, 5); camera((0, -16, .8), (-.45, 0, .1), 68)
+
+
 def prism():
     """White light goes into a glass prism and comes out as a rainbow."""
     ang = lambda k: 2 * math.pi * k / 3 + math.pi / 2; T = [(1.7 * math.cos(ang(k)), 1.7 * math.sin(ang(k))) for k in range(3)]
@@ -615,7 +639,7 @@ def voyager_away():
     light((-7, -5, -2), 500, 3, (.45, .40, 1.0)); light((0, -9, 7), 700, 4)
 
 
-MODELS = dict(eye=eye, hourglass=hourglass, microwave=microwave, plate=plate, snake=snake, cold_hand=cold_hand, tap=tap, helmet=helmet, prism=prism, movie_camera=movie_camera,
+MODELS = dict(eye=eye, adrift=adrift, hourglass=hourglass, microwave=microwave, plate=plate, snake=snake, cold_hand=cold_hand, tap=tap, helmet=helmet, prism=prism, movie_camera=movie_camera,
               voyager_away=voyager_away, moon=moon, moons=moons, earth_core=earth_core, sun=sun, lighthouse=lighthouse, clock=clock, colosseum=colosseum, loaf=loaf, tree=tree, voyager=voyager, zipper=zipper, anglerfish=anglerfish)
 
 

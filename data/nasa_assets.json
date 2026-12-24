@@ -3338,6 +3338,44 @@
    "h": 1920,
    "is_artist_concept": false,
    "group": "Uranus and Neptune"
+  },
+  "s84-27017": {
+   "title": "INFLIGHT (CREW ACTIVITY) - STS-11/41B",
+   "shows": "Astronaut Bruce McCandless flying free with the big jetpack above the Earth, February 1984",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S84-27017 (7 Feb. 1984) --- Astronaut Bruce McCandless II, one of two 41-B mission specialist, participating in a historical Extravehicular Activity (EVA), is a few meters away from the cabin of the Earth-orbiting space shuttle Challenger in this 70mm frame. This EVA represented the first use of a nitrogen-propelled, hand-controlled device called the Manned Maneuvering Unit (MMU), which allows for much greater mobility than that afforded previous spacewalkers who had to use restrictive tethers. Robert L. Stewart, mission specialist, later tried out the MMU McCandless is using here. The two of them tested another similar unit two days later. Inside the spacecraft were astronauts Vance D. Brand, commander; Robert L. Gibson, pilot; and Ronald E. McNair, mission specialist. Photo credit: NASA",
+   "file": "https://images-assets.nasa.gov/image/s84-27017/s84-27017~large.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 1905,
+   "h": 1920,
+   "is_artist_concept": false,
+   "group": "Spacewalks",
+   "people_ok_because": "only an astronaut in a closed space suit, dark visor down, no face; shown where the script talks about this very photo",
+   "focus": [
+    0.5,
+    0.3
+   ]
+  },
+  "S84-27031": {
+   "title": "Views of the extravehicular activity during STS 41-B",
+   "shows": "A tiny astronaut (Bruce McCandless) alone in the black above the Earth, without a line, February 1984",
+   "credit": "NASA",
+   "center": "JSC",
+   "caption": "S84-27031 (7 Feb 1984) --- Astronaut Bruce McCandless II, 41-B mission specialist, reaches a maximum distance from the Challenger before reversing direction his manned maneuvering unit (MMU) and returning to the Challenger. A fellow crewmember inside the vehicle's cabin took this photograph with a 70mm camera. The untethered EVA marked the first such experience for astronauts.",
+   "file": "https://images-assets.nasa.gov/image/S84-27031/S84-27031~large.jpg",
+   "media_type": "image",
+   "orientation": "square",
+   "w": 1920,
+   "h": 1920,
+   "is_artist_concept": false,
+   "group": "Spacewalks",
+   "people_ok_because": "only an astronaut in a closed space suit, dark visor down, no face; shown where the script talks about this very photo",
+   "focus": [
+    0.5,
+    0.28
+   ]
   }
  }
 }

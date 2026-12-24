@@ -6,7 +6,7 @@
  "pattern": "what_if",
  "hook_text": "THE TETHER IS GONE",
  "thumb_text": "93 MINUTES LATER",
- "thumb_subject": "astronaut",
+ "thumb_subject": "adrift",
  "alt_title": "An Astronaut Lets Go of the Space Station. Where Do They End Up?",
  "hook": "You are outside the space station, and your tether is gone. You are drifting away at the speed of a slow crawl, and nobody can come and get you. You have eight and a half hours of air at best, a backpack with 24 tiny jets, and one strange piece of luck. In orbit, what drifts away sometimes comes back.",
  "description": "What would happen if an astronaut came loose from the International Space Station? We go through it step by step: why the station cannot come after you, the small jetpack that NASA puts on spacewalkers, why you should not simply fly straight home later on, how the laws of orbits could carry you back after 93 minutes, and what happened to a real empty space suit that was pushed out in 2006.",
@@ -804,7 +804,7 @@
      "visual": "old photograph",
      "visual2": "astronaut floating free",
      "clips": [
-      "pb:5598",
+      "nasa:S84-27031", "pb:5598",
       "pb:126662",
       "pb:73425"
      ]
@@ -814,7 +814,7 @@
      "visual": "space shuttle orbit",
      "visual2": "astronaut jetpack",
      "clips": [
-      "pb:4",
+      "nasa:s84-27017", "pb:4",
       "pb:46971",
       "pb:65103"
      ]

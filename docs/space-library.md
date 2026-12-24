@@ -18,7 +18,7 @@ Drawings made by our own code, not photos. Never call them footage.
 
 ## NASA pictures
 
-191 assets (39 videos, 27 artist concepts). Artist concepts get the words "Artist's concept" on screen and in the description by themselves.
+193 assets (39 videos, 27 artist concepts). Artist concepts get the words "Artist's concept" on screen and in the description by themselves.
 
 ### Sun (10)
 
@@ -335,3 +335,10 @@ Drawings made by our own code, not photos. Never call them footage.
 | Spec | Shows | Credit |
 |---|---|---|
 | `nasa:jsc2022e045240` | People in orange pressure suits behind the round window of a vacuum chamber at Johnson, a suit test in June 2017 (landscape) | NASA / Radislav Sinyak |
+
+### Spacewalks (2)
+
+| Spec | Shows | Credit |
+|---|---|---|
+| `nasa:s84-27017` | Astronaut Bruce McCandless flying free with the big jetpack above the Earth, February 1984 (square) | NASA |
+| `nasa:S84-27031` | A tiny astronaut (Bruce McCandless) alone in the black above the Earth, without a line, February 1984 (square) | NASA |
