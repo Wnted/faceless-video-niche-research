@@ -192,7 +192,10 @@ def test_off_unless_asked_for():
     d = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
     for k in range(400): assert LQ.season_due(d + dt.timedelta(days=k), []) != "pub"
     wf = (ROOT / ".github/workflows/longform-quiz.yml").read_text(encoding="utf-8")
-    assert re.search(r"special: \{.*pub \(five-round.*default: 'auto'", wf) and "--special pub" not in wf
+    assert re.search(r"special: \{.*pub \(five-round.*default: 'auto'", wf)
+    by_push = [l for l in wf.splitlines() if "--special pub" in l]  # only the smoke render of a push, and a push never uploads or saves state
+    assert len(by_push) == 1 and 'if [ "$GITHUB_EVENT_NAME" = "push" ]' in by_push[0] and "--per-round 1" in by_push[0]
+    assert "TEST: ${{ github.event_name == 'push'" in wf and wf.count("if: env.TEST != 'true' && env.DRY != 'true'") == 2
     assert not [f.name for f in (ROOT / "src").glob("*.py") if f.name not in ("pub_quiz.py", "longform_quiz.py") and "pub_quiz" in f.read_text(encoding="utf-8")]
 
 
