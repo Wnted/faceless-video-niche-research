@@ -59,6 +59,13 @@ class PhoneCheck(unittest.TestCase):
         self.assertEqual(kinds(flying), set())  # confetti is no text
         with self.assertRaises(ValueError): C.check_frames([])
 
+    def test_passing_through_is_not_standing_there(self):
+        """A pen that flies off over the icon column is no text under it; the same thing standing still there is refused."""
+        at = lambda x: page(*FULL, (x, 1000, x + 60, 1100))
+        self.assertIn("covered", kinds([at(930)] * 4))
+        self.assertIn("covered", kinds([at(930), at(934), at(938), at(942)]))  # a slow drift is still standing there
+        self.assertNotIn("covered", kinds([at(820), at(940), at(1090), at(1200)]))
+
     def test_boxes_for_3d(self):
         self.assertEqual(C.check_boxes({"main subject": (300, 500, 780, 1300), "title": (200, 240, 880, 400)}), [])
         self.assertEqual(len(C.check_boxes({"main subject": (300, 500, 900, 1300), "title": (200, 100, 880, 300)})), 3)
