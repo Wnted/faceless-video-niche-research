@@ -1,7 +1,7 @@
 {
  "parts": {
   "man.": [
-   "short02",
+   "short04",
    "eyebrow009",
    "HighPolyEyes",
    "eyelashes02",
@@ -10,17 +10,17 @@
    "male_casualsuit06"
   ],
   "man.court": [
-   "short02",
+   "short04",
    "eyebrow009",
    "HighPolyEyes",
    "eyelashes02",
    "Teeth_Base",
    "tongue01",
-   "male_casualsuit03",
+   "male_casualsuit05",
    "shoes01"
   ],
   "clerk.": [
-   "bob01",
+   "ponytail01",
    "eyebrow005",
    "HighPolyEyes",
    "eyelashes02",
@@ -29,7 +29,7 @@
    "female_elegantsuit01"
   ],
   "lawyer.": [
-   "short04",
+   "short02",
    "eyebrow008",
    "HighPolyEyes",
    "eyelashes02",
@@ -39,7 +39,7 @@
    "shoes03"
   ],
   "junior.": [
-   "short03",
+   "short01",
    "eyebrow004",
    "HighPolyEyes",
    "eyelashes02",
@@ -49,7 +49,7 @@
    "shoes03"
   ],
   "judge.": [
-   "short01",
+   "bob02",
    "eyebrow010",
    "HighPolyEyes",
    "eyelashes02",
@@ -59,8 +59,8 @@
   ]
  },
  "tex": {
-  "short02": {
-   "diffuse": "short02_diffuse.png"
+  "short04": {
+   "diffuse": "short04_diffuse.png"
   },
   "eyebrow009": {
    "diffuse": "eyebrow009_diffuse.png"
@@ -79,16 +79,16 @@
    "diffuse": "male_casualsuit06_diffuse.png",
    "normal": "male_casualsuit06_normal.png"
   },
-  "male_casualsuit03": {
-   "diffuse": "male_casualsuit03_diffuse.png",
-   "normal": "male_casualsuit03_normal.png"
+  "male_casualsuit05": {
+   "diffuse": "male_casualsuit05_diffuse.png",
+   "normal": "male_casualsuit05_normal.png"
   },
   "shoes01": {
    "diffuse": "shoes01_diffuse.png",
    "normal": "shoes01_normal.png"
   },
-  "bob01": {
-   "diffuse": "bob01_diffuse.png"
+  "ponytail01": {
+   "diffuse": "ponytail01_diffuse.png"
   },
   "eyebrow005": {
    "diffuse": "eyebrow005_diffuse.png"
@@ -97,8 +97,8 @@
    "diffuse": "female_elegantsuit01_diffuse.png",
    "normal": "female_elegantsuit01_normal.png"
   },
-  "short04": {
-   "diffuse": "short04_diffuse.png"
+  "short02": {
+   "diffuse": "short02_diffuse.png"
   },
   "eyebrow008": {
    "diffuse": "eyebrow008_diffuse.png"
@@ -109,25 +109,25 @@
   "shoes03": {
    "diffuse": "shoes03_diffuse.png"
   },
-  "short03": {
-   "diffuse": "short03_diffuse.png"
+  "short01": {
+   "diffuse": "short01_diffuse.png"
   },
   "eyebrow004": {
    "diffuse": "eyebrow004_diffuse.png"
   },
-  "short01": {
-   "diffuse": "short01_diffuse.png"
+  "bob02": {
+   "diffuse": "bob02_diffuse.png"
   },
   "eyebrow010": {
    "diffuse": "eyebrow010_diffuse.png"
   }
  },
  "source_licence": {
-  "hair/short02": {
+  "hair/short04": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
-   "author": "Jonas Hauquier, Manuel Bastioni"
+   "author": "Manuel Bastioni"
   },
   "eyebrows/eyebrow009": {
    "homepage": "http://www.makehuman.org/",
@@ -165,7 +165,7 @@
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni, Jonas Hauquier"
   },
-  "clothes/male_casualsuit03": {
+  "clothes/male_casualsuit05": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
@@ -177,7 +177,7 @@
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Jonas Hauquier"
   },
-  "hair/bob01": {
+  "hair/ponytail01": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
@@ -195,11 +195,11 @@
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni, Jonas Hauquier"
   },
-  "hair/short04": {
+  "hair/short02": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
-   "author": "Manuel Bastioni"
+   "author": "Jonas Hauquier, Manuel Bastioni"
   },
   "eyebrows/eyebrow008": {
    "homepage": "http://www.makehuman.org/",
@@ -219,11 +219,11 @@
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni"
   },
-  "hair/short03": {
+  "hair/short01": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
-   "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
-   "author": "Manuel bastioni"
+   "license": "AGPL3 (see also http://www.makehuman.org/node/320)",
+   "author": "Manuel Bastioni"
   },
   "eyebrows/eyebrow004": {
    "homepage": "http://www.makehuman.org/",
@@ -231,10 +231,10 @@
    "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni"
   },
-  "hair/short01": {
+  "hair/bob02": {
    "homepage": "http://www.makehuman.org/",
    "copyright": "(c) MakeHuman.org 2001-2015",
-   "license": "AGPL3 (see also http://www.makehuman.org/node/320)",
+   "license": "AGPL3 (see also http://www.makehuman.org/doc/node/external_tools_license.html)",
    "author": "Manuel Bastioni"
   },
   "eyebrows/eyebrow010": {

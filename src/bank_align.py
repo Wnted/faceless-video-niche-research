@@ -3,7 +3,9 @@ import difflib, json, re, sys
 from pathlib import Path
 w = Path(sys.argv[1]); from faster_whisper import WhisperModel
 d = json.loads((w / "words.json").read_text()); n = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-seg, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(str(w / "voice.wav"), word_timestamps=True, condition_on_previous_text=False); H = [(n(x.word), x.start, x.end) for s in seg for x in s.words]; ws = [q for l in d["lines"] for q in l["words"]]
+import wave, numpy as np
+r = wave.open(str(w / "voice.wav")); pcm = np.frombuffer(r.readframes(r.getnframes()), "<i2").astype(np.float32) / 32768; x = np.arange(0, len(pcm) - 1, r.getframerate() / 16000); pcm = np.interp(x, np.arange(len(pcm)), pcm).astype(np.float32)
+seg, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(pcm, word_timestamps=True, condition_on_previous_text=False); H = [(n(x.word), x.start, x.end) for s in seg for x in s.words]; ws = [q for l in d["lines"] for q in l["words"]]
 m = difflib.SequenceMatcher(None, [n(q[0]) for q in ws], [h[0] for h in H], autojunk=False); hit = {}
 for b in m.get_matching_blocks():
     for i in range(b.size): hit[b.a + i] = H[b.b + i][1:]

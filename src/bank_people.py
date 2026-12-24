@@ -84,7 +84,7 @@ class Person:
         def skin(X, wi, ww): M = np.einsum("nk,nkij->nij", ww, R[wi]); T_ = np.einsum("nk,nkj->nj", ww, B[wi]); return np.einsum("nij,nj->ni", M, X) + T_
         out = {"body": skin(V, s.wi, s.ww)[:13380]}
         for p in s.parts:
-            q = lambda k: D[f"p.{p}.{k}"]; o = q("off") * .1; o = np.stack([o[:, 0], -o[:, 2], o[:, 1]], 1); X = (V[q("ref")] * q("w")[..., None]).sum(1) + o * (float(D[f"{s.name}.hs"]) if p.startswith(("short", "bob", "eye", "Eye", "High", "eyel", "Teeth")) else 1)
+            q = lambda k: D[f"p.{p}.{k}"]; o = q("off") * .1; o = np.stack([o[:, 0], -o[:, 2], o[:, 1]], 1); X = (V[q("ref")] * q("w")[..., None]).sum(1) + o * (float(D[f"{s.name}.hs"]) if p.startswith(("short", "bob", "pony", "eye", "Eye", "High", "eyel", "Teeth")) else 1)
             if p == "HighPolyEyes":
                 for sd, sg in (("L", 1), ("R", -1)):
                     m = X[:, 0] * sg > 0; c = (X[m].min(0) + X[m].max(0)) / 2; X[m] = (X[m] - c) @ euler(gaze[1], gaze[0]).T + c

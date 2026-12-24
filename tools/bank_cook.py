@@ -35,15 +35,15 @@ def both(n, w): return {f"{n.split('/')[0]}/l-{n.split('/')[1]}": w, f"{n.split(
 
 BIG = {**both("eyes/eye-scale-incr", .55), **both("eyes/eye-height2-incr", .25)}
 CAST = {
-  "man": dict(sex="male", race="caucasian", age=.12, weight=-.15, muscle=0, skin="young_caucasian_male/textures/young_lightskinned_male_diffuse.png", hair="hair/short02", brow="eyebrows/eyebrow009", eye="brownlight_eye", head=1.13,
-              clothes=["clothes/male_casualsuit06"], alt={"court": ["clothes/male_casualsuit03", "clothes/shoes01"]}, face={**BIG, "nose/nose-scale-vert-incr": .35, "nose/nose-hump-incr": .45, "nose/nose-point-width-incr": .3, "head/head-rectangular": .5, "chin/chin-width-incr": .3, "chin/chin-prominent-incr": .4, "eyebrows/eyebrows-trans-down": .2, **both("cheek/cheek-bones-incr", .4), **both("ears/ear-wing-incr", .5), "mouth/mouth-scale-horiz-incr": .3}),
-  "clerk": dict(sex="female", race="caucasian", age=.55, weight=.25, muscle=0, skin="middleage_caucasian_female/textures/middleage_lightskinned_female_diffuse.png", hair="hair/bob01", brow="eyebrows/eyebrow005", eye="grey_eye", head=1.13,
+  "man": dict(sex="male", race="caucasian", age=.12, weight=-.15, muscle=0, skin="young_caucasian_male/textures/young_lightskinned_male_diffuse.png", hair="hair/short04", brow="eyebrows/eyebrow009", eye="brownlight_eye", head=1.13,
+              clothes=["clothes/male_casualsuit06"], alt={"court": ["clothes/male_casualsuit05", "clothes/shoes01"]}, face={**BIG, "nose/nose-scale-vert-incr": .35, "nose/nose-hump-incr": .45, "nose/nose-point-width-incr": .3, "head/head-rectangular": .5, "chin/chin-width-incr": .3, "chin/chin-prominent-incr": .4, "eyebrows/eyebrows-trans-down": .2, **both("cheek/cheek-bones-incr", .4), **both("ears/ear-wing-incr", .5), "mouth/mouth-scale-horiz-incr": .3}),
+  "clerk": dict(sex="female", race="caucasian", age=.55, weight=.25, muscle=0, skin="middleage_caucasian_female/textures/middleage_lightskinned_female_diffuse.png", hair="hair/ponytail01", brow="eyebrows/eyebrow005", eye="grey_eye", head=1.13,
               clothes=["clothes/female_elegantsuit01"], face={**BIG, **both("eyes/eye-bag-incr", .9), **both("eyes/eye-bag-out", .5), "mouth/mouth-angles-down": .7, "head/head-oval": .5, "neck/neck-double-incr": .5, "nose/nose-point-width-incr": .4, **both("cheek/cheek-trans-down", .4), "mouth/mouth-laugh-lines-in": .6, "head/head-age-incr": .2}),
-  "lawyer": dict(sex="male", race="caucasian", age=.6, weight=.75, muscle=0, skin="middleage_caucasian_male/textures/middleage_lightskinned_male_diffuse.png", hair="hair/short04", brow="eyebrows/eyebrow008", eye="lightblue_eye", head=1.13,
+  "lawyer": dict(sex="male", race="caucasian", age=.6, weight=.75, muscle=0, skin="middleage_caucasian_male/textures/middleage_lightskinned_male_diffuse.png", hair="hair/short02", brow="eyebrows/eyebrow008", eye="lightblue_eye", head=1.13,
               clothes=["clothes/male_elegantsuit01", "clothes/shoes03"], face={**BIG, "head/head-fat-incr": .6, "head/head-square": .6, "neck/neck-double-incr": .9, "chin/chin-width-incr": .7, "nose/nose-volume-incr": .6, "nose/nose-width2-incr": .5, "mouth/mouth-angles-down": .3, "forehead/forehead-trans-forward": .3, "head/head-age-incr": .2}),
-  "junior": dict(sex="male", race="caucasian", age=.05, weight=-.7, muscle=-.5, skin="young_asian_male/textures/young_lightskinned_male_diffuse3.png", hair="hair/short03", brow="eyebrows/eyebrow004", eye="green_eye", head=1.13,
+  "junior": dict(sex="male", race="caucasian", age=.05, weight=-.7, muscle=-.5, skin="young_asian_male/textures/young_lightskinned_male_diffuse3.png", hair="hair/short01", brow="eyebrows/eyebrow004", eye="green_eye", head=1.13,
               clothes=["clothes/male_elegantsuit01", "clothes/shoes03"], face={**BIG, "head/head-scale-vert-incr": .5, "head/head-invertedtriangular": .6, "nose/nose-scale-depth-incr": .7, "nose/nose-point-up": .4, "neck/neck-scale-vert-incr": .6, **both("ears/ear-wing-incr", .8), "chin/chin-height-incr": .5}),
-  "judge": dict(sex="female", race="caucasian", age=.95, weight=.1, muscle=0, skin="old_caucasian_female/textures/old_lightskinned_female_diffuse.png", hair="hair/short01", brow="eyebrows/eyebrow010", eye="deepblue_eye", head=1.12,
+  "judge": dict(sex="female", race="caucasian", age=.95, weight=.1, muscle=0, skin="old_caucasian_female/textures/old_lightskinned_female_diffuse.png", hair="hair/bob02", brow="eyebrows/eyebrow010", eye="deepblue_eye", head=1.12,
               clothes=["clothes/male_elegantsuit01"], face={**both("eyes/eye-scale-incr", .4), "nose/nose-hump-incr": .7, "nose/nose-scale-vert-incr": .4, "mouth/mouth-angles-down": .5, "head/head-diamond": .5, "chin/chin-prominent-incr": .6, "mouth/mouth-laugh-lines-in": .5}),
 }
 EXPR = {n: f"expression/units/caucasian/{n}" for n in """eye-left-closure eye-right-closure eye-left-opened-up eye-right-opened-up eye-left-slit eye-right-slit eyebrows-left-down eyebrows-right-down eyebrows-left-up eyebrows-right-up
@@ -123,6 +123,8 @@ def main():
         if k == "HighPolyEyes": continue
         for kind, key in (("diffuse", "mapDiffuse"), ("normal", "mapNormal")):
             if q["tex"].get(key): s = q["dir"] / q["tex"][key]; shutil.copy(s, OUT / "tex" / f"{k}_{kind}.png"); tx[k][kind] = f"{k}_{kind}.png"
+    from PIL import Image   # the shirt he wears at home: MakeHuman's own emblem is painted over
+    a = np.array(Image.open(OUT / "tex/male_casualsuit06_diffuse.png").convert("RGB")); a[:216] = 209; Image.fromarray(a).save(OUT / "tex/male_casualsuit06_diffuse.png")
     np.savez_compressed(OUT / "people.npz", **data); (OUT / "people.json").write_text(json.dumps({"parts": {k: [x.split("/")[-1] for x in v] for k, v in used.items()}, "tex": tx, "source_licence": {p: q["lic"] for p, q in prox.items()}}, indent=1)); print((OUT / "people.npz").stat().st_size / 1e6, "MB", len(order), "bones")
 
 main()

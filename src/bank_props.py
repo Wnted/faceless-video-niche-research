@@ -45,7 +45,7 @@ def seal(parent, loc, r, c="#1d3f9e", word="BANK"):
     for a, t in ((1, .0007), (.72, .0004)): tube([(a * r * math.cos(i * .1309), a * r * math.sin(i * .1309), 0) for i in range(49)], t * r / .019, m, e, 1)
     text(word, r * .52, m, parent=e, f=BLACK); [text("*", r * .3, m, (r * .86 * math.cos(a), r * .86 * math.sin(a) - r * .05, 0), parent=e, f=BLACK) for a in np.linspace(0, 6.283, 13)[:-1]]; return e
 
-def card(parent=None, kind="CREDIT", c="#14161c", c2="#b8933f"):
+def card(parent=None, kind="CREDIT", c="#24508f", c2="#e0b659"):
     """A made-up card: no name, no number, no network."""
     e = empty(parent=parent); w, h = .0856, .054; plate(w, h, .0008, .0032, mat(c, .32, coat=.6, bump=.03, scale=1500), (0, 0, 0), parent=e); g = mat(c2, .25, metal=1); plate(.0115, .009, .0002, .0012, g, (-.026, .004, .0008), parent=e, bev=0); [box(.0003, .009, .0001, ink("#3a2c10"), (-.026 + x, .004, .0011), parent=e, bev=0) for x in (-.002, .002)]
     text("THE BANK", .0062, g, (-.037, .019, .0009), parent=e, f=BLACK, align="LEFT"); text(kind, .0095, g, (.037, -.018, .0009), parent=e, f=BLACK, align="RIGHT"); text("....  ....  ....  ....", .011, g, (-.036, -.0065, .0009), parent=e, f=BLACK, align="LEFT"); return e
@@ -147,6 +147,7 @@ def court():
     box(3.0, 1.0, 1.35, w, (0, 3.0, .675), bev=.02); box(3.3, 1.15, .07, w2, (0, 3.0, 1.38), bev=.02); [box(.62, .03, .9, w2, (x, 2.49, .7), bev=.03) for x in (-1.05, -.35, .35, 1.05)]; box(1.0, .16, 1.6, w2, (0, 3.98, 2.0), bev=.05)
     g = mat("#a8823a", .3, 1); e = empty((0, 4.36, 3.45)); tube([(0, 0, -.35), (0, 0, .33)], .02, g, e); tube([(-.42, 0, .2), (0, 0, .28), (.42, 0, .2)], .015, g, e); cyl(.16, .03, g, (0, 0, -.37), parent=e)
     for x in (-.42, .42): [tube([(x, 0, .2), (x + a * .13, 0, -.1)], .004, g, e) for a in (-1, 1)]; b = lathe([(0, -.05), (.08, -.035), (.14, 0), (.13, 0), (.07, -.03), (0, -.042)], g, (x, 0, -.1), e)
+    box(12, 14, .1, mat("#6a6458", .9), (0, -2, 5.6), bev=0); [box(12, .22, .3, w2, (0, y, 5.45), bev=0) for y in (-4, -1.5, 1, 3.5)]
     for y in (-3, -.6, 1.8): box(.05, 1.3, 3.2, emis("#ffd9a0", 3.2), (-4.9, y, 3.0), bev=0); [box(.09, .05, 3.2, w2, (-4.86, y + a, 3.0), bev=0) for a in (-.65, 0, .65)]
     box(.2, 14, 6, wall, (-5.1, -2, 3), bev=0); 
 def table(x, y, w=1.7, d=.75): m = wood("#43230f", .33); box(w, d, .05, m, (x, y, .76), bev=.01); box(w - .15, .03, .5, m, (x, y - d * .3, .5)); [box(.07, .07, .74, m, (x + a, y + b, .37)) for a in (-w / 2 + .1, w / 2 - .1) for b in (-d / 2 + .08, d / 2 - .08)]

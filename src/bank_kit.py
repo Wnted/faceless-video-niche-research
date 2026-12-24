@@ -129,7 +129,7 @@ def sheet(w, h, m, loc=(0, 0, 0), rot=(0, 0, 0), parent=None, curl=0.0, n=14, uv
 
 # ------------------------------------------------------------ people
 HAIR = {"man": "#2a1a10", "clerk": "#5b4334", "lawyer": "#6d6660", "junior": "#7a4a22", "judge": "#a9a6a2"}
-LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit03": dict(sat=.55, val=.8)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0)}, "lawyer": {"male_elegantsuit01": dict(tint="#a9b4d0", val=1.6)}, "junior": {"male_elegantsuit01": dict(tint="#c8c4bc", val=2.2)}, "judge": {"male_elegantsuit01": dict(val=.6)}}
+LOOK = {"man": {"male_casualsuit06": dict(tint="#5f6a58"), "male_casualsuit05": dict(sat=.7, val=1.15)}, "clerk": {"female_elegantsuit01": dict(sat=.7, val=1.0)}, "lawyer": {"male_elegantsuit01": dict(tint="#a9b4d0", val=1.6)}, "junior": {"male_elegantsuit01": dict(tint="#c8c4bc", val=2.2)}, "judge": {"male_elegantsuit01": dict(val=.6)}}
 
 class Figure:
     """A person in the scene. pose(...) writes the points of this frame."""
@@ -141,17 +141,20 @@ class Figure:
             if part in hidden: continue
             t = tex.get(part, {}); d = t.get("diffuse"); lk = LOOK.get(name, {}).get(part, {})
             if part == "HighPolyEyes": m = texmat("eye", f"eye_{name}.png", rough=.08, spec=.6, coat=1, val=.95, alpha=True)
-            elif part.startswith(("short", "bob")): m = texmat("hair", d, rough=.42, alpha=True, gray=HAIR[name], spec=.45, aniso=.5)
+            elif part.startswith(("short", "bob", "pony")): m = texmat("hair", d, rough=.62, alpha=True, gray=HAIR[name], spec=.28, aniso=.5)
             elif part.startswith("eyebrow"): m = texmat("brow", d, rough=.7, alpha=True, gray=tuple(x * .5 for x in col(HAIR[name])))
             elif part.startswith("eyel"): m = texmat("lash", d, rough=.7, alpha=True)
             elif part.startswith(("Teeth", "tongue")): m = texmat(part, d, rough=.2, val=.85, coat=.3)
             elif part.startswith("shoes"): m = texmat(part, d, t.get("normal"), rough=.35, **lk)
             else: m = texmat(part, d, t.get("normal"), rough=.85, bump=.25, scale=700, sheen=.15, alpha="cut", spec=.25, **lk)
             q = lambda k: P.D[f"p.{part}.{k}"]; s.obs[part] = mesh(part, V[part], q("f"), m, q("uv"), parent=s.root)
-        for k in ["body"] + [x for x in s.obs if x.startswith(("male", "female", "short", "bob", "shoes"))]: u = s.obs[k].modifiers.new("sub", "SUBSURF"); u.levels = u.render_levels = 1
+        for k in ["body"] + [x for x in s.obs if x.startswith(("male", "female", "short", "bob", "pony", "shoes"))]: u = s.obs[k].modifiers.new("sub", "SUBSURF"); u.levels = u.render_levels = 1
     def pose(s, pose=None, arms=None, face=None, gaze=(0, 0)):
         for k, v in s.p.verts(pose, arms, face, gaze).items():
             if k in s.obs: me = s.obs[k].data; me.vertices.foreach_set("co", v.astype(np.float32).ravel()); me.update()
+    def L(s, w): return tuple(s._m().inverted() @ Vector(w))   # a point of the room, seen from the figure
+    def Ld(s, d): return tuple(s._m().to_3x3().inverted() @ Vector(d))
+    def _m(s): return Matrix.Translation(s.root.location) @ s.root.rotation_euler.to_matrix().to_4x4()
     def bone(s, n): bpy.context.view_layer.update(); p, r = s.p.bone(n); return s.root.matrix_world @ Matrix.Translation(Vector(p)) @ Matrix(r.tolist()).to_4x4()
 
 
