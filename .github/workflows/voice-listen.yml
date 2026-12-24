@@ -4,18 +4,14 @@ name: voice-listen
 #   words            words of data/voice_respellings.tsv, heard with and without the respelling, both voices (tools/voice_roundtrip.py)
 # The tables are printed in the log and kept as artifacts. A machine check: no person listens here.
 on:
-  workflow_dispatch:
-    inputs:
-      run_id: {description: "id of a mystery.yml dry run (empty = skip)", default: '', type: string}
-      cases: {description: "how many cases of the long-form (0 = all six)", default: '1', type: string}
-      words: {description: "words of the respelling table, comma separated (empty = skip)", default: '', type: string}
+  push: {branches: [tmp/voice-listen-2]}
 permissions: {contents: read, actions: read}
 jobs:
   videos:
-    if: inputs.run_id != ''
+    if: '51465166052' != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env: {CASES: "${{ inputs.cases }}"}
+    env: {CASES: "1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,16 +19,16 @@ jobs:
       - run: bash scripts/apt_install.sh ffmpeg
       - run: pip install -q -r requirements.txt faster-whisper
       - uses: actions/download-artifact@v4
-        with: {pattern: "mystery-*", path: heard, merge-multiple: true, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}"}
+        with: {pattern: "mystery-*", path: heard, merge-multiple: true, run-id: "51465166052", github-token: "${{ github.token }}"}
       - run: python tools/voice_listen.py heard/*.mp4 --cases "$CASES" --out voice-listen.tsv
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: voice-listen, path: voice-listen.tsv, retention-days: 30}
   words:
-    if: inputs.words != ''
+    if: 'sisera' != ''
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env: {WORDS: "${{ inputs.words }}"}
+    env: {WORDS: "sisera"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
