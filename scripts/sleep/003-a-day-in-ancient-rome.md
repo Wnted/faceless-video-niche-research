@@ -26,10 +26,9 @@ sources:
 - Wikipedia, Food in ancient Rome: https://en.wikipedia.org/wiki/Food_in_ancient_Rome
 - Wikipedia, Triclinium: https://en.wikipedia.org/wiki/Triclinium
 - Wikipedia, Saturnalia: https://en.wikipedia.org/wiki/Saturnalia
-- Animals in Pompeii, open access paper: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8773449/
 
 ## Cockcrow
-visuals: roman rooster 1-1, roman lamp night 1-2, roman lamp night 1-3, roman rooster 1-4, roman pb307036 1-5, roman city dawn 1-6, roman city night 1-7, roman moon window 1-8, roman seven hills 1-9, roman city night 1-10, roman night cart 1-11, roman night cart 1-12, roman writing table 1-13, roman vesuvius 1-14, roman street 1-15
+visuals: roman rooster 1-1, roman lamp night 1-2, roman lamp night 1-3, roman rooster 1-4, roman pb307036 1-5, roman city dawn 1-6, roman city night 1-7, roman moon window 1-8, roman seven hills 1-9, roman city night 1-10, roman night cart 1-11, roman city night 1-12, roman writing table 1-13, roman vesuvius 1-14, roman street 1-15
 
 A rooster is calling somewhere behind the roofs. It is still dark, and most of the city has not decided yet whether to believe him. On a table in an upstairs room stands a little lamp made of clay, no longer than a hand, with a flame at one end of it. We will keep an eye on that lamp. It has an easy life, because it only works at night.
 
@@ -39,12 +38,12 @@ We are in the city of Rome in the second century, when the Roman Empire was at i
 
 From the window there is not much to see yet, only the outline of the hills. The seven hills each have a name. There is the Palatine, where the emperors live, and the Capitoline, crowned by the great temple of Jupiter. Around them lie the Aventine, the Caelian, the Esquiline, the Viminal and the Quirinal. In the dark they look like sleeping animals, all lying close together.
 
-One noise has been going on all night, and it is the sound of wheels. Carts carrying goods were allowed into the city only at night. The poet Juvenal complained that the traffic kept people awake. The noise of the passing wagons, he wrote, would rouse a dozing seal, or an emperor. It is a comfort, in a way, to know that somebody was lying there grumbling about the traffic even then.
+One noise has been going on all night, and it is the sound of wheels. Carts carrying goods were allowed into the city only at night. So the wheels go by under the windows while everybody is trying to sleep. It is a comfort, in a way, to think that somebody up there must have been lying awake and grumbling about the traffic even then.
 
 A word about how we know any of this. The day you are going to hear is put together from many small pieces. Some are letters and laws, and some are jokes. Others are things that people dropped, or painted on a wall, or left in the oven. A good number of them come from Pompeii, a smaller town further south, where the ashes of a volcano kept everything in its place. So it did not all happen to one person, on one single day. But it did all belong to the same world.
 
 ## The Quiet After the Rooster
-visuals: roman city dawn 2-1, roman lamp night 2-2, roman insula cut 2-3, roman stairs 2-4, roman builders 2-5, roman insula cut 2-6, roman watchmen 2-7, roman watchmen 2-8, roman atrium 2-9, roman atrium 2-10, roman dining room 2-11, roman dog mosaic 2-12, roman cat mosaic 2-13
+visuals: roman city dawn 2-1, roman lamp night 2-2, roman insula cut 2-3, roman stairs 2-4, roman builders 2-5, roman insula cut 2-6, roman watchmen 2-7, roman watchmen 2-8, roman atrium 2-9, roman atrium 2-10, roman dining room 2-11, roman dog mosaic 2-12, roman cat mosaic 2-13, roman pb127622 2-14
 
 Now the rooster has stopped. The last carts are leaving by the gates, and for a little while there is nothing at all to listen to. It is a good moment to look at the house around the lamp.
 
@@ -58,7 +57,7 @@ The rich lived in another way. Their house was a domus, and from the street a do
 
 The walls were often painted with gardens, fountains, landscapes and animals. If you had no window, you could still have a painted bird.
 
-A good many of these houses are not sleeping alone. Watchdogs guarded homes and workshops. At Pompeii, in the entrance of one house, a floor mosaic shows a dog on a chain, with a Latin inscription that means beware of the dog. Another mosaic from that town shows a cat together with parrots and a dove, and none of them looks worried. In the doorway of a real house, a real dog lifts its head, listens to the quiet, and puts its head down again.
+A good many of these houses are not sleeping alone. Some of them have a dog in the entrance hall. At Pompeii, in the entrance of one house, a floor mosaic shows a dog on a chain, with a Latin inscription that means beware of the dog. Another mosaic from that town shows a cat that has just caught a partridge, and it is all done in very small stones. In the doorway of a real house, a real dog lifts its head, listens to the quiet, and puts its head down again.
 
 ## First Light, and Something to Wear
 visuals: roman lamp out 3-1, roman lamp out 3-2, roman city dawn 3-3, roman lararium 3-4, roman lararium 3-5, roman clothes 3-6, roman clothes 3-7, roman clothes 3-8, roman toga flat 3-9, roman forum 3-10, roman forum 3-11, roman daily acts 3-12, roman clothes 3-13, roman pb206910 3-14, roman loom 3-15, roman sandals 3-16, roman barber 3-17, roman bearded bust 3-18, roman bearded bust 3-19
@@ -88,13 +87,13 @@ Breakfast was called the ientaculum, and it was eaten around dawn. It was mostly
 
 The bread came from a baker, since hardly anyone had an oven at home. We know their bakeries well. In Pompeii, which was buried by the eruption of Mount Vesuvius in the year seventy-nine, archaeologists have found more than thirty bakeries. In some of them the stone mills are still standing in the yard. Even the bread has been found. One single oven still held eighty-one loaves, baked on some ordinary morning and never collected.
 
-A Roman mill is a handsome thing, made of dark volcanic rock. The upper stone was shaped like an hourglass, and it turned on a lower stone shaped like a cone. Grain went in at the top, and flour came out all round the bottom. Something had to push it. Some mills were turned by slaves, and others by donkeys, mules or horses, walking in a circle for hours at a time.
+A Roman mill is a handsome thing, made of dark volcanic rock. The upper stone was shaped like an hourglass, and it turned on a lower stone shaped like a cone. Grain went in at the top, and flour came out all round the bottom. Something had to push it. Some mills were turned by slaves, and others by a donkey or a horse, walking round and round on the same small circle all morning.
 
 One baker in Rome did very well out of all this. His name was Eurysaces, and he was probably a freed slave. He built himself a large tomb beside one of the city gates, and it is still there. The walls have round openings that may stand for the mixing basins or grain measures of a bakery. Around the top there is a carved band, like a picture book without words. Grain is delivered and ground, flour is sifted, dough is kneaded, and round loaves go into the oven. He wanted to be remembered for bread, and he is.
 
 Not everyone had to buy the grain. The state gave it away to a long list of citizens, and around two hundred thousand men in Rome received it every month. It came by sea from Egypt, North Africa and Sicily. So the loaf on the table may have been a field beside the Nile in the spring.
 
-In the big houses the first hour belongs to visitors. A rich man was called a patron, and he had clients, people who depended on him and who came by at dawn to say good morning. This was the salutatio. He received them in the atrium, and they could ask him for favors. Sometimes there was a small basket of food to take away. Afterwards the clients walked with him down to the Forum, and a large crowd of followers was a sign of his importance. It must have been hard to get anywhere quickly.
+In the big houses the first hour belongs to visitors. A rich man was called a patron, and he had clients, people who depended on him and who came by at dawn to say good morning. This was the salutatio. He received them in the atrium, and they could ask him for favors. Sometimes there was a small handout to take away, called the sportula. Afterwards the clients walked with him down to the Forum, and a large crowd of followers was a sign of his importance. It must have been hard to get anywhere quickly.
 
 ## The Second Hour: Wax and Numbers
 visuals: roman city morning 5-1, roman school 5-2, roman school 5-3, roman wax tablet 5-4, roman wax tablet 5-5, roman numerals 5-6, roman numerals 5-7, roman numerals 5-8, roman abacus 5-9, roman school 5-10, roman pb184069 5-11, roman school 5-12, roman potter 5-13, roman toys 5-14, roman toys 5-15, roman toys 5-16
@@ -133,17 +132,17 @@ The people with their heads tipped back are reading the news. It was called the 
 If the old Forum became too full, there were newer ones beside it, because one emperor after another had built a forum too. The last was built by the emperor Trajan. A marble column stands there, with a carved band that climbs around it like the peel of an apple. It is the story of his wars. The band winds around it twenty-three times, and it would be about one hundred and ninety meters long if you could unroll it. A good many of the soldiers on it are not fighting. They are building walls, and carrying things, and getting in and out of boats.
 
 ## Down the Lanes
-visuals: roman street 7-1, roman street 7-2, roman street 7-3, roman street 7-4, roman food counter 7-5, roman food counter 7-6, roman stepping stones 7-7, roman stepping stones 7-8, roman painted wall 7-9, roman painted wall 7-10, roman litter 7-11, roman litter 7-12, roman trajans market 7-13, roman trajans market 7-14, roman trajans market 7-15
+visuals: roman street 7-1, roman street 7-2, roman street 7-3, roman street 7-4, roman food counter 7-5, roman food counter 7-6, roman stepping stones 7-7, roman stepping stones 7-8, roman stepping stones 7-9, roman painted wall 7-10, roman litter 7-11, roman litter 7-12, roman trajans market 7-13, roman trajans market 7-14, roman trajans market 7-15
 
 Turn one corner out of the Forum and the marble is gone. Rome's streets were narrow and winding, and at this time of the day you go at the speed of the person in front of you.
 
-On both sides there are shops, one after another. A shop like this was a taberna, a single room open to the street through a wide doorway. One sells oil and one sells lamps. The next one sells nothing but nails. A good part of the city lived like this, in small rooms on the floor above their own shop or workshop. A child sits on the doorstep and watches the feet go by.
+On both sides there are shops, one after another. A shop like this was a taberna, a single room open to the street through a wide doorway. One sells oil and one sells lamps. The next one sells nothing but nails. A good part of the city lived like this, with the shops at the bottom and the rooms stacked on top. A child sits on the doorstep and watches the feet go by.
 
 The barber has put a bench outside. Barber shops were good places to hear the latest news, and some of it may even have been true.
 
 If your room has no kitchen, this is where your lunch comes from. The food shops had a stone counter facing the street, with large clay jars set into it for food or wine. One such place was completely uncovered at Pompeii in twenty twenty. Eight of the big jars were still there. The front of the counter was painted with things to eat, and also with a dog on a leash, perhaps as a hint to the customers.
 
-Look down for a moment, because the ground is worth a look too. In the city, streets were paved with blocks of lava, dark and smooth, with a raised walk along each side. In Pompeii there are big flat stones that stand up out of the road in a row, one step apart, so that people could reach the other side without getting their feet wet.
+Look down for a moment, because the ground is worth a look too. In the city, streets were paved with blocks of lava, dark and smooth, with a raised walk along each side. In Pompeii there are big flat stones that stand up out of the road in a row, one step apart. They were the crossings, and they kept your feet out of whatever was running down the street. The cart wheels passed between them.
 
 Then look at the walls. People wrote on them all the time. They are covered with advertisements, politics, poems, and greetings. Someone wants your vote for a friend of his. Someone else only wanted to say hello, and it has been said now for nearly two thousand years.
 
@@ -287,7 +286,7 @@ There is a good hour left for reading, if you sit by the window.
 
 A Roman book was a scroll. You held it in both hands and opened it only as wide as you needed, and the rest stayed rolled up to the left and the right. Finishing a book meant that it was now rolled up the wrong way round, and a considerate person would roll it back.
 
-It was made from a plant. Papyrus is a tall plant that grew along the Nile, with a green head like a firework. The inside of the stem was cut into strips, and the strips were laid side by side, with a second layer across the first. Both layers were then hammered together and dried into sheets. These sheets were joined side by side to make a roll. Writing was done with a reed pen, and with ink made of soot, mixed with water and gum. Hold a sheet against the light and you can still see the plant in it.
+It was made from a plant. Papyrus is a tall plant that grew along the Nile, with a green head like a firework. The inside of the stem was cut into strips, and the strips were laid side by side, with a second layer across the first. Both layers were then hammered together and dried into sheets. These sheets were joined side by side to make a roll. Writing was done with a reed pen, and with black ink, commonly made from soot, with a little gum to hold it together. Hold a sheet against the light and you can still see the plant in it.
 
 Every single copy was written out by hand. Even so there was a trade in books, and certain neighborhoods of Rome were known for their bookshops. For people with money, a fine library was part of a good life in a country house. For everybody else there were public ones. In Trajan's new forum there were two library buildings standing on either side of his column, one for Latin and one for Greek.
 
@@ -353,13 +352,13 @@ Saturnalia was held in December. It began on the seventeenth, and in time it gre
 But tonight is an ordinary evening. There is a story to be told, the same one as yesterday, because that was the request. It is about a wolf who found twin babies beside the river and did not eat them. The children know how it ends. That is what they like about it. One of them is asleep before the wolf arrives.
 
 ## Bedtime
-visuals: roman city dusk 19-1, roman torches home 19-2, roman shutters 19-3, roman bedroom 19-4, roman bedroom 19-5, roman bedroom 19-6, roman moon window 19-7, roman moon window 19-8, roman sandals 19-9, roman stairs 19-10, roman lamp night 19-11, roman pb128119 19-12
+visuals: roman city dusk 19-1, roman torches home 19-2, roman shutters 19-3, roman bedroom 19-4, roman bedroom 19-5, roman bedroom 19-6, roman bedroom 19-7, roman moon window 19-8, roman sandals 19-9, roman stairs 19-10, roman lamp night 19-11, roman pb128119 19-12
 
 There was a word for this too, and it is a lovely plain one. It was called concubia nox, the part of the night when people lie down.
 
 The guests from the big house are going home, with a slave walking in front of them and holding up a torch. The shopkeepers have closed the wooden boards across their doorways, one after another. The street becomes narrow and blue. Up in the houses the small yellow windows go out, not all at once, but here and there, like people leaving a room on tiptoe.
 
-A bedroom was called a cubiculum. It was small, and in a domus it often opened off the atrium. There was a bed in it, and not a great deal more. The richest people slept on mattresses stuffed with wool or feathers, and ordinary people slept on straw. Usually there were no sheets. You had a quilt instead, or you wrapped yourself up with blankets of wool or fur. It would have been warm, and a bit scratchy, and it would have smelled faintly of sheep.
+A bedroom was called a cubiculum. It was small, and in a domus it often opened off the atrium. There was a bed in it, and not a great deal more. The mattress was stuffed with reeds, or hay, or wool, and later on, for people who liked luxury, with feathers. The finest covers were purple, with figures embroidered in gold. Everybody else must have had something plainer to pull up to the chin. It would have been warm, and a bit scratchy, and if it was wool it would have smelled faintly of sheep.
 
 Upstairs in the apartment block they are all in one room, which is good in winter and less good on a hot night. Somebody opens the shutter a little. The cool air that has been waiting outside comes in and goes once around the room.
 
@@ -370,7 +369,7 @@ Just this lamp is left now. It has been burning since the evening, and the oil i
 ## The Four Watches
 visuals: roman night cart 20-1, roman moon window 20-2, roman watchmen 20-3, roman river night 20-4, roman vesta night 20-5, roman aqueduct evening 20-6, roman aqueduct evening 20-7, roman pb183279 20-8, roman milky road 20-9, roman moon month 20-10, roman pb7093 20-11, roman moon month 20-12, roman quiet ruins 20-13, roman quiet ruins 20-14, roman lamp out night 20-15, roman city night 20-16, roman milky road 20-17
 
-The gates are open and the carts are coming in again. You can hear the first of them a long way off, iron wheels on stone, and an ox that would rather not. Up in his room, a poet turns over and puts the pillow on his head.
+The gates are open and the carts are coming in again. You can hear the first of them a long way off, iron wheels on stone, and an ox that would rather not. Up in his room, somebody turns over and puts the pillow on his head.
 
 Soldiers divided the night into four watches, each a quarter of the time between evening and morning. Someone stands at a corner now and is awake, so that others need not be. He will stand there for a while, and then somebody will come and take his place, and he can lie down as well.
 

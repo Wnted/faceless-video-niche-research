@@ -50,8 +50,8 @@
    "art:night_cart.20-45-50",
    "art:pantheon_front.30-40-55"
   ],
-  "roman night cart 1-12": [
-   "art:night_cart.50-40-50",
+  "roman city night 1-12": [
+   "art:city_night.35-35-45",
    "pb:11721"
   ],
   "roman writing table 1-13": [
@@ -110,11 +110,15 @@
   ],
   "roman dog mosaic 2-12": [
    "art:dog_mosaic",
-   "art:dog_mosaic.20-10-60"
+   "art:dog_mosaic.20-10-60",
+   "art:dog_mosaic.0-30-55"
   ],
   "roman cat mosaic 2-13": [
-   "art:cat_mosaic",
-   "art:cat_mosaic.15-45-45"
+   "art:cat_mosaic"
+  ],
+  "roman pb127622 2-14": [
+   "pb:127622",
+   "pb:236714"
   ],
   "roman lamp out 3-1": [
    "art:lamp_out.45-5-55",
@@ -402,7 +406,8 @@
    "art:stepping_stones",
    "art:stepping_stones.30-55-45"
   ],
-  "roman painted wall 7-9": [
+  "roman stepping stones 7-9": [
+   "art:stepping_stones.15-20-50",
    "art:painted_wall"
   ],
   "roman painted wall 7-10": [
@@ -877,10 +882,12 @@
    "art:open_scroll.25-25-45"
   ],
   "roman library 15-7": [
-   "art:library.0-10-60"
+   "art:library.0-10-60",
+   "art:library.5-45-50"
   ],
   "roman library 15-8": [
-   "art:library.35-10-55"
+   "art:library.35-10-55",
+   "art:library.0-0-45"
   ],
   "roman codex 15-9": [
    "art:codex"
@@ -1105,7 +1112,8 @@
    "art:bedroom.0-20-65",
    "pb:79168"
   ],
-  "roman moon window 19-7": [
+  "roman bedroom 19-7": [
+   "art:bedroom.20-30-50",
    "art:moon_window.20-5-55"
   ],
   "roman moon window 19-8": [
@@ -1454,18 +1462,18 @@
     ]
    }
   },
-  "art:night_cart.50-40-50": {
-   "file": "assets/rome/night_cart.webp",
+  "art:city_night.35-35-45": {
+   "file": "assets/rome/city_night.webp",
    "sec": 20,
    "by": "Drawn for this video",
-   "title": "night cart",
+   "title": "city night",
    "frame": {
     "fit": "cover",
     "crop": [
-     0.5,
-     0.4,
-     1.0,
-     0.9
+     0.35,
+     0.35,
+     0.8,
+     0.8
     ],
     "lift": 1.35
    }
@@ -1851,6 +1859,21 @@
     ]
    }
   },
+  "art:dog_mosaic.0-30-55": {
+   "file": "assets/rome/dog_mosaic.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "dog mosaic",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.3,
+     0.55,
+     0.85
+    ]
+   }
+  },
   "art:cat_mosaic": {
    "file": "assets/rome/cat_mosaic.webp",
    "sec": 20,
@@ -1860,20 +1883,17 @@
     "fit": "cover"
    }
   },
-  "art:cat_mosaic.15-45-45": {
-   "file": "assets/rome/cat_mosaic.webp",
-   "sec": 20,
-   "by": "Drawn for this video",
-   "title": "cat mosaic",
-   "frame": {
-    "fit": "cover",
-    "crop": [
-     0.15,
-     0.45,
-     0.6,
-     0.9
-    ]
-   }
+  "pb:127622": {
+   "url": "https://cdn.pixabay.com/video/2022/08/11/127622-739144662_medium.mp4",
+   "sec": 10,
+   "by": "Bernard_Townsend",
+   "page": "https://pixabay.com/videos/id-127622/"
+  },
+  "pb:236714": {
+   "url": "https://cdn.pixabay.com/video/2024/10/17/236714_medium.mp4",
+   "sec": 17,
+   "by": "Engin_Akyurt",
+   "page": "https://pixabay.com/videos/id-236714/"
   },
   "art:lamp_out.45-5-55": {
    "file": "assets/rome/lamp_out.webp",
@@ -3549,6 +3569,21 @@
      0.55,
      0.75,
      1.0
+    ]
+   }
+  },
+  "art:stepping_stones.15-20-50": {
+   "file": "assets/rome/stepping_stones.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "stepping stones",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.15,
+     0.2,
+     0.65,
+     0.7
     ]
    }
   },
@@ -6297,6 +6332,21 @@
     ]
    }
   },
+  "art:library.5-45-50": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.05,
+     0.45,
+     0.55,
+     0.95
+    ]
+   }
+  },
   "art:library.35-10-55": {
    "file": "assets/rome/library.webp",
    "sec": 20,
@@ -6309,6 +6359,21 @@
      0.1,
      0.9,
      0.65
+    ]
+   }
+  },
+  "art:library.0-0-45": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.0,
+     0.0,
+     0.45,
+     0.45
     ]
    }
   },
@@ -7495,6 +7560,22 @@
    "sec": 21,
    "by": "JuliusH",
    "page": "https://pixabay.com/videos/id-79168/"
+  },
+  "art:bedroom.20-30-50": {
+   "file": "assets/rome/bedroom.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "bedroom",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.2,
+     0.3,
+     0.7,
+     0.8
+    ],
+    "lift": 1.35
+   }
   },
   "art:moon_window.20-5-55": {
    "file": "assets/rome/moon_window.webp",

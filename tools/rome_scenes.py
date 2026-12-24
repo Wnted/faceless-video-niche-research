@@ -179,12 +179,11 @@ def dog_mosaic():
 
 @scene
 def cat_mosaic():
-    o = rect(0, 0, W, H, "#e9dcc0") + el("rect", x=60, y=60, width=W - 120, height=H - 120, fill="none", stroke=C["teal2"], stroke_width=30)
-    o += ell(960, 420, 330, 60, C["ochre"]) + path("M630 420 C660 560 860 600 930 610 L880 700 L1040 700 L990 610 C1060 600 1260 560 1290 420Z", C["bronze"]) + ell(960, 420, 280, 40, C["water"])
-    for x, f, c in ((720, 1, C["olive"]), (1200, -1, "#3f7f62")): o += g(path("M0 0 C-60 -40 -60 -130 0 -150 C40 -160 60 -130 50 -110 L70 -100 L48 -92 C50 -50 40 -20 0 0Z M-20 -20 L-60 60 L-30 60 L10 0Z", c) + circ(24, -124, 6, "#000") + path("M-40 -110 L-6 -110", stroke=C["red"], stroke_width=9), x, 402, 1.1, f < 0)
-    o += path("M960 372 C920 350 920 290 960 270 C1000 264 1010 290 1000 310 L1040 350 L1000 372Z", C["white"]) + circ(978, 286, 5, "#000")
-    o += path("M560 940 C540 860 580 820 660 820 L820 820 C840 780 850 760 850 730 L880 756 L920 752 L944 726 C960 780 950 830 910 850 C900 890 900 910 910 950 L870 950 L850 890 L660 890 L640 950 L600 950 L606 880 C580 890 580 920 590 940Z", "#a5753e") + path("M580 860 C480 840 460 760 520 700", stroke="#a5753e", stroke_width=24) + circ(884, 784, 6, "#000") + circ(916, 780, 6, "#000") + "".join(line(680 + i * 44, 826, 676 + i * 44, 880, C["brown2"], 9) for i in range(4))
-    return o
+    """After the mosaic of a cat and a partridge from the House of the Faun: our own simple drawing of the idea."""
+    o = rect(0, 0, W, H, "#e9dcc0") + el("rect", x=60, y=60, width=W - 120, height=H - 120, fill="none", stroke=C["teal2"], stroke_width=30) + rect(300, 846, 1320, 26, C["olive"])
+    cat = path("M560 940 C540 860 580 820 660 820 L820 820 C840 780 850 760 850 730 L880 756 L920 752 L944 726 C960 780 950 830 910 850 C900 890 900 910 910 950 L870 950 L850 890 L660 890 L640 950 L600 950 L606 880 C580 890 580 920 590 940Z", "#a5753e") + path("M580 860 C480 840 460 760 520 700", stroke="#a5753e", stroke_width=24) + circ(884, 784, 6, "#000") + circ(916, 780, 6, "#000") + "".join(line(680 + i * 44, 826, 676 + i * 44, 880, C["brown2"], 9) for i in range(4))
+    o += g(cat, -230, -660, 1.6)
+    return o + path("M1290 846 C1210 830 1180 760 1230 720 C1300 670 1420 690 1520 760 L1590 750 L1540 800 C1500 840 1400 860 1290 846Z", "#7d6a55") + path("M1290 740 C1360 720 1440 750 1480 790 C1420 820 1340 810 1290 740Z", "#b79a6e") + circ(1236, 750, 40, "#b5653c") + circ(1224, 742, 7, "#000") + path("M1200 752 L1166 766 L1204 772Z", C["red"])
 
 
 MOSAIC |= {"dog_mosaic", "cat_mosaic"}
