@@ -1,0 +1,502 @@
+{
+ "biblepeople-01": {
+  "pick": "Joseph",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5c609e3d1363",
+  "date": "2026-12-24",
+  "q": "Who explained the dreams of a cupbearer and a baker in prison?"
+ },
+ "biblepeople-02": {
+  "pick": "Joshua",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "3ab8bafc8c14",
+  "date": "2026-12-24",
+  "q": "Who led Israel into the Promised Land after Moses died?"
+ },
+ "biblepeople-03": {
+  "pick": "Esau's",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "57b5a782132e",
+  "date": "2026-12-24",
+  "q": "Whose blessing did Jacob steal by dressing up as him?"
+ },
+ "biblepeople-04": {
+  "pick": "Joseph",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ecd82c8f1d36",
+  "date": "2026-12-24",
+  "q": "Who was the husband of Mary, the mother of Jesus?"
+ },
+ "biblepeople-05": {
+  "pick": "Gabriel",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "acfd3dc44fbc",
+  "date": "2026-12-24",
+  "q": "Which angel told Mary that she would have a son?"
+ },
+ "biblepeople-06": {
+  "pick": "Mary",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c2d43abbbf2d",
+  "date": "2026-12-24",
+  "q": "Who sat and listened to Jesus while Martha did the work?"
+ },
+ "biblepeople-07": {
+  "pick": "Mary Magdalene",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "6634d37cd09e",
+  "date": "2026-12-24",
+  "q": "Who mistook the risen Jesus for the gardener?"
+ },
+ "biblepeople-08": {
+  "pick": "Solomon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ccc3451695f9",
+  "date": "2026-12-24",
+  "q": "Which son of David became king after him?"
+ },
+ "biblepeople-09": {
+  "pick": "Job",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "9ddc5a01f35e",
+  "date": "2026-12-24",
+  "q": "Who lost his children, his animals and his health in a test?"
+ },
+ "biblepeople-10": {
+  "pick": "Peter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5c7bcbf8abc7",
+  "date": "2026-12-24",
+  "q": "Who was the brother of the disciple Andrew?"
+ },
+ "biblepeople-11": {
+  "pick": "Peter",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f1bd466941a9",
+  "date": "2026-12-24",
+  "q": "Who cut off a man's ear with a sword in John's Gospel?"
+ },
+ "biblepeople-12": {
+  "pick": "Abram",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "a75327a80448",
+  "date": "2026-12-24",
+  "q": "What was Abraham's name before God changed it?"
+ },
+ "biblepeople-13": {
+  "pick": "Elijah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "6629e79e29dc",
+  "date": "2026-12-24",
+  "q": "Who challenged the prophets of Baal to a contest of fire?"
+ },
+ "biblepeople-14": {
+  "pick": "Lot",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "5f36aeb586b6",
+  "date": "2026-12-24",
+  "q": "Which nephew of Abraham lived in Sodom?"
+ },
+ "biblepeople-15": {
+  "pick": "Paul",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "1f2d0c73e755",
+  "date": "2026-12-24",
+  "q": "Who wrote the letters to the Romans and the Corinthians?"
+ },
+ "biblepeople-16": {
+  "pick": "Isaac",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e4d431246250",
+  "date": "2026-12-24",
+  "q": "Who was the father of the twins Jacob and Esau?"
+ },
+ "biblepeople-17": {
+  "pick": "Pilate",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "90ce16e5442f",
+  "date": "2026-12-24",
+  "q": "Who washed his hands in front of the crowd at Jesus's trial?"
+ },
+ "biblepeople-18": {
+  "pick": "Saul",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c8f36d4918fc",
+  "date": "2026-12-24",
+  "q": "Which king threw a spear at David?"
+ },
+ "biblepeople-19": {
+  "pick": "John",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "b6729033eec1",
+  "date": "2026-12-24",
+  "q": "Which brother of James left his fishing boat to follow Jesus?"
+ },
+ "biblepeople-20": {
+  "pick": "Herod",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "15e34316240c",
+  "date": "2026-12-24",
+  "q": "Which ruler had John the Baptist beheaded?"
+ },
+ "biblepeople-21": {
+  "pick": "Joseph of Arimathea",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "fcc476511e50",
+  "date": "2026-12-24",
+  "q": "Who asked Pilate for the body of Jesus?"
+ },
+ "biblepeople-22": {
+  "pick": "Jesse",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "ec39bbea4098",
+  "date": "2026-12-24",
+  "q": "Who was the father of King David?"
+ },
+ "biblepeople-23": {
+  "pick": "Elisha",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "072f0db7620b",
+  "date": "2026-12-24",
+  "q": "Who picked up the cloak that fell from Elijah?"
+ },
+ "biblepeople-24": {
+  "pick": "Mordecai",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "279eb394b1ce",
+  "date": "2026-12-24",
+  "q": "Who raised the orphan Esther as his own daughter?"
+ },
+ "biblepeople-25": {
+  "pick": "Haman",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e3aba6e61ff8",
+  "date": "2026-12-24",
+  "q": "Who plotted to destroy all the Jews in the Book of Esther?"
+ },
+ "biblepeople-26": {
+  "pick": "Stephen",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f0f3069070f7",
+  "date": "2026-12-24",
+  "q": "Who was stoned to death while Saul guarded the coats?"
+ },
+ "biblepeople-27": {
+  "pick": "Silas",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "df540935c311",
+  "date": "2026-12-24",
+  "q": "Who sang hymns in prison with Paul before an earthquake?"
+ },
+ "biblepeople-28": {
+  "pick": "Boaz",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "19f55e51380f",
+  "date": "2026-12-24",
+  "q": "Which landowner married Ruth?"
+ },
+ "biblepeople-29": {
+  "pick": "Abigail",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source. Reworded after its note on the first version (Nabal died days later), then solved again.",
+  "hash": "2c3a9324f962",
+  "date": "2026-12-24",
+  "q": "Who brought David food after her husband, Nabal, had refused to?"
+ },
+ "biblepeople-30": {
+  "pick": "Eli",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "0c59017b18d8",
+  "date": "2026-12-24",
+  "q": "Which priest did the boy Samuel help?"
+ },
+ "biblepeople-31": {
+  "pick": "Caleb",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "70c41bdb8ade",
+  "date": "2026-12-24",
+  "q": "Which spy urged Israel to go up and take Canaan at once?"
+ },
+ "biblepeople-32": {
+  "pick": "Luke",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2fd0962cd937",
+  "date": "2026-12-24",
+  "q": "Which friend of Paul was a doctor?"
+ },
+ "biblepeople-33": {
+  "pick": "Bartimaeus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "bf3170c7f399",
+  "date": "2026-12-24",
+  "q": "What was the name of a blind beggar Jesus healed near Jericho?"
+ },
+ "biblepeople-34": {
+  "pick": "Darius",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "50d43315d784",
+  "date": "2026-12-24",
+  "q": "Which king gave the order to put Daniel in the lions' den?"
+ },
+ "biblepeople-35": {
+  "pick": "Priscilla",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "39a80492a6c1",
+  "date": "2026-12-24",
+  "q": "Who left Rome with her husband, Aquila, and met Paul in Corinth?"
+ },
+ "biblepeople-36": {
+  "pick": "Shem",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "d046d170b14e",
+  "date": "2026-12-24",
+  "q": "Who was the brother of Ham and Japheth?"
+ },
+ "biblepeople-37": {
+  "pick": "Nicodemus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "78d263e35b33",
+  "date": "2026-12-24",
+  "q": "Which Pharisee visited Jesus at night?"
+ },
+ "biblepeople-38": {
+  "pick": "Cyrus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2255810cb6dd",
+  "date": "2026-12-24",
+  "q": "Which Persian king let the Jews go home to rebuild the Temple?"
+ },
+ "biblepeople-39": {
+  "pick": "Zipporah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "9664b706ee62",
+  "date": "2026-12-24",
+  "q": "Who was the wife of Moses?"
+ },
+ "biblepeople-40": {
+  "pick": "Obadiah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c03fc8821050",
+  "date": "2026-12-24",
+  "q": "Who hid a hundred prophets in caves to save their lives?"
+ },
+ "biblepeople-41": {
+  "pick": "Onesimus",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c5e44900c61b",
+  "date": "2026-12-24",
+  "q": "Which slave did Paul send back to his master, Philemon?"
+ },
+ "biblepeople-42": {
+  "pick": "Ananias and Sapphira",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "75a1a83015ab",
+  "date": "2026-12-24",
+  "q": "Which couple died after lying about the price of their land?"
+ },
+ "biblepeople-43": {
+  "pick": "Rhoda",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "3c708e1f37da",
+  "date": "2026-12-24",
+  "q": "Which servant girl left Peter standing outside at the gate?"
+ },
+ "biblepeople-44": {
+  "pick": "Lois",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "e6de3e7abd81",
+  "date": "2026-12-24",
+  "q": "What was the name of Timothy's grandmother?"
+ },
+ "biblepeople-45": {
+  "pick": "Jephthah's",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "4e9096e1c687",
+  "date": "2026-12-24",
+  "q": "Whose vow to God cost him his only daughter?"
+ },
+ "biblepeople-46": {
+  "pick": "Orpah",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "c838f3c70dbb",
+  "date": "2026-12-24",
+  "q": "Which daughter-in-law of Naomi went back to Moab?"
+ },
+ "biblepeople-47": {
+  "pick": "Simon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "f3f826a75ffc",
+  "date": "2026-12-24",
+  "q": "Which sorcerer offered the apostles money for their power?"
+ },
+ "biblepeople-48": {
+  "pick": "Michal",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "2befba33cbec",
+  "date": "2026-12-24",
+  "q": "Which daughter of King Saul married David?"
+ },
+ "biblepeople-49": {
+  "pick": "Vashti",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "bd73eef107cd",
+  "date": "2026-12-24",
+  "q": "Which queen lost her crown before Esther took her place?"
+ },
+ "biblepeople-50": {
+  "pick": "Simeon",
+  "agrees": true,
+  "confidence": 3,
+  "ambiguous": null,
+  "note": "Solved by a separate session on another model (claude-sonnet-5-6), without tools, key, why line or source.",
+  "hash": "7ef6dcb0fa9f",
+  "date": "2026-12-24",
+  "q": "Who was promised he would see the Christ before he died?"
+ }
+}
