@@ -3,10 +3,10 @@
  "engine": "qwen-design",
  "cast": {
   "N": {
-   "voice": "A hyperactive twelve year old American boy with a bright, high, squeaky voice, telling the craziest story of his life. Extremely expressive, exaggerated cartoon acting, huge jumps in pitch, very fast."
+   "voice": "A young American comedian with a warm, mid pitched, slightly raspy male voice that cracks when he gets excited, telling his best friends the craziest thing that ever happened to him. Wildly expressive: huge jumps between a low growl, a whisper and a scream. Talks very fast."
   },
   "G": {
-   "voice": "A tiny, furious ninety year old British grandmother with a high, croaky, scratchy cartoon voice."
+   "voice": "A tiny, furious ninety year old British grandmother with a croaky, scratchy, bossy cartoon voice. Talks fast."
   },
   "C": {
    "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
@@ -15,10 +15,10 @@
    "voice": "A jolly very old grandfather with a deep, rumbling, wheezy voice."
   },
   "W": {
-   "voice": "A talking cartoon cow: a very deep, slow, booming woman's voice with a long moo in the vowels."
+   "voice": "A very large, very lazy cartoon cow: an extremely low, deep, slow, mooing contralto."
   },
   "K": {
-   "voice": "A cheerful, dim, very friendly teenage boy with a goofy, nasal, drawling voice."
+   "voice": "A cheerful, dim, very friendly teenage boy with a goofy nasal voice. Talks fast."
   }
  },
  "lines": [
@@ -31,18 +31,20 @@
     0,
     0,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "N",
    "text": "So she returned it.",
-   "say": "So she returned it.",
+   "say": "So she RETURNED it.",
    "how": "Suddenly flat and dry, a tiny pause, then heavy stress on the word returned.",
    "pic": [
     1,
     0,
     0.42
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "G",
@@ -53,7 +55,8 @@
     1,
     0.42,
     0.7
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "C",
@@ -64,7 +67,8 @@
     1,
     0.7,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "N",
@@ -75,7 +79,8 @@
     2,
     0,
     0.55
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "G",
@@ -86,7 +91,8 @@
     2,
     0.55,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "N",
@@ -97,7 +103,8 @@
     3,
     0,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "N",
@@ -108,7 +115,8 @@
     4,
     0,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "P",
@@ -119,7 +127,8 @@
     5,
     0,
     1
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "W",
@@ -130,7 +139,8 @@
     8,
     0.3,
     0.9
-   ]
+   ],
+   "takes": 6
   },
   {
    "who": "K",
@@ -141,7 +151,9 @@
     14,
     0.15,
     1
-   ]
+   ],
+   "takes": 6
   }
- ]
+ ],
+ "seed": 40
 }
