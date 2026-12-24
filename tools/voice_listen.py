@@ -49,7 +49,8 @@ def differences(said, heard):
         if op == "equal": continue
         want, got = " ".join(x[0] for x in a[i:j]), " ".join(x[0] for x in b[m:n])
         p, q = ([(s, t and "\u02c8") for s, t in sound(x)] for x in (want, got))  # which word is stressed depends on the words around it
-        same = p and q and V.distance(p, q) <= SAME
+        glued = "".join(x[1] for x in a[i:j]) == "".join(x[1] for x in b[m:n])  # "glass house" for "Glasshouse"
+        same = glued or p and q and V.distance(p, q) <= SAME
         at = b[min(m, len(b) - 1)][2] if b else 0
         rows.append(("same sound" if same else "misheard", want, got, a[min(i, len(a) - 1)][2], round(at, 1)))
     return rows, len(a)

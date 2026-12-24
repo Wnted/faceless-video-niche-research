@@ -26,3 +26,4 @@ def test_another_spelling_is_the_same_sound_and_a_wrong_word_is_not():
     assert n("Clue one: the gray fox left in eighteen fifty-one. It wore forty-one tugs.") == [("misheard", "tags.", "tugs.")]
     assert n("Clue one: the gray fox left in eighteen fifty-one. It wore tags.") == [("misheard", "forty one", "")]
     assert {r[0] for r in n("")} == {"misheard"}
+    assert [r[0] for r in L.differences(["The Glasshouse was open."], heard("The glass house was open."))[0]] == ["same sound"]

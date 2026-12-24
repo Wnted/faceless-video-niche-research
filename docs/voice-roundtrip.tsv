@@ -1,4 +1,10 @@
 word	voice	result	heard_before	heard_after
+abdul	am_michael	heard both	abdul	abdul
+abdul	bf_emma	heard both	abdul	abdul
+abebe	am_michael	heard only after	abeb	abebe
+abebe	bf_emma	heard only after	a beb	abebe
+abednego	am_michael	heard only after	a biddnego	abednego
+abednego	bf_emma	heard only after	abidnego	abednego
 absalom	am_michael	heard only after	epsalom	absalom
 absalom	bf_emma	heard only after	epsalum	absalom
 abuja	am_michael	heard only BEFORE	abuja	a bucha
@@ -25,6 +31,8 @@ agulhas	am_michael	closer after	agelhes	a gulus
 agulhas	bf_emma	further after	agelhes	a gallus
 aires	am_michael	heard both	Its capital is Buenos Aires.	Its capital is Buenos Aires.
 aires	bf_emma	heard both	Its capital is Buenos Aires.	Its capital is Buenos Aires.
+akkord	am_michael	no change	accord	a chord
+akkord	bf_emma	no change	accord	a chord
 aldebaran	am_michael	heard both	aldebaran	aldebaran
 aldebaran	bf_emma	heard both	aldebaran	aldebaran
 algae	am_michael	heard both	algae	algae
@@ -59,6 +67,8 @@ artach	am_michael	further after	dubardach	around the
 artach	bf_emma	further after	dubartach	around the
 asaph	am_michael	further after	a saf	asif hall
 asaph	bf_emma	further after	asaf	asif hall
+aston	am_michael	no change	astan	astin
+aston	bf_emma	heard both	aston	aston
 augustus	am_michael	heard both	augustus	augustus
 augustus	bf_emma	heard both	augustus	augustus
 autophagy	am_michael	heard both	autophagy	autophagy
@@ -69,10 +79,18 @@ bajau	am_michael	further after	bajao	bajiao
 bajau	bf_emma	heard both	bajau	bajau
 baku	am_michael	heard both	baku	baku
 baku	bf_emma	heard both	baku	baku
+balaam	am_michael	further after	balams	bail ms
+balaam	bf_emma	closer after	balums	balaams
+barsabbas	am_michael	heard only after	barsabas	barsabbas
+barsabbas	bf_emma	heard only after	bar sabaz	bar sabbas
+bartolomeo	am_michael	heard only BEFORE	bartolomeo	bardo lameo
+bartolomeo	bf_emma	heard both	bartolomeo	bartolomeo
 bastet	am_michael	heard both	bastet	bastet
 bastet	bf_emma	heard both	bastet	bastet
 bathsheba	am_michael	heard both	bathsheba	bathsheba
 bathsheba	bf_emma	heard only after	bascheba	bathsheba
+beauharnais	am_michael	closer after	boharnais	beau arnais
+beauharnais	bf_emma	closer after	bohanise	beauvarnay
 beebe	am_michael	heard only after	beeb	beebe
 beebe	bf_emma	heard only after	beeb	beebe
 beeswax	am_michael	heard both	beeswax	beeswax
@@ -91,10 +109,16 @@ beyonce	am_michael	heard only after	bayons	beyonce
 beyonce	bf_emma	heard only after	baience	beyonce
 beyoncé	am_michael	heard only after	baen seh	beyonce
 beyoncé	bf_emma	heard only after	bayon	beyonce
+biathlon	am_michael	heard both	biathlon	biathlon
+biathlon	bf_emma	heard only BEFORE	biathlon	by athlon
+bikila	am_michael	heard only after	by killa	bikila
+bikila	bf_emma	heard only after	by killer	bikila
 bindery	am_michael	heard only after	binduri	bindery
 bindery	bf_emma	heard only after	binduri	bindery
 bissau	am_michael	heard only after	The word on the card is BISSAO.	The word on the card is "Bissau."
 bissau	bf_emma	heard both	The word on the card is Bissau.	The word on the card is Bissau.
+bombay	am_michael	heard both	bombay	bombay
+bombay	bf_emma	heard both	bombay	bombay
 borborygmi	am_michael	further after	borboring me	borberigme
 borborygmi	bf_emma	further after	borborigmi	borberigme
 bosnia	am_michael	heard only after	basnia	bosnia
@@ -105,14 +129,20 @@ buffon	am_michael	heard both	buffon	buffon
 buffon	bf_emma	heard both	buffon	buffon
 bullseye	am_michael	heard both	bullseye	bullseye
 bullseye	bf_emma	heard both	bullseye	bullseye
+bösendorfer	am_michael	closer after	burcendorfer	bersendorfer
+bösendorfer	bf_emma	closer after	burzendorfer	bersendorfer
 bûche	am_michael	further after	booch	the
 bûche	bf_emma	further after	booch	the
 cacao	am_michael	heard only BEFORE	cacao	cut cow
 cacao	bf_emma	heard both	cacao	cacao
 caelian	am_michael	heard only BEFORE	caelian	celian
 caelian	bf_emma	heard only BEFORE	caelian	celian
+calamari	am_michael	no change	calamary	kalamari
+calamari	bf_emma	further after	calamary	kolomari
 caloris	am_michael	heard only after	callorus	caloris
 caloris	bf_emma	heard only after	calaris	caloris
+canaan	am_michael	heard only after	kanon	canaan
+canaan	bf_emma	heard only after	kanon	canaan
 canaveral	am_michael	heard both	canaveral	canaveral
 canaveral	bf_emma	heard both	canaveral	canaveral
 canopus	am_michael	heard both	canopus	canopus
@@ -151,6 +181,8 @@ charlene	am_michael	heard both	charlene	charlene
 charlene	bf_emma	heard both	charlene	charlene
 charon	am_michael	further after	sharon	karen
 charon	bf_emma	heard only BEFORE	charon	karen
+chewbacca	am_michael	heard both	chewbacca	chewbacca
+chewbacca	bf_emma	heard both	chewbacca	chewbacca
 chichen	am_michael	heard both	Chichen Itso is here.	Chi-Chen Itsu is here.
 chichen	bf_emma	heard only BEFORE	Chichen Itza is here.	Cheech and Eatsr is here.
 chisinau	am_michael	heard only BEFORE	Its capital is Chisinau.	Its capital is Kishanau.
@@ -181,6 +213,10 @@ cochrane	am_michael	heard both	cochrane	cochrane
 cochrane	bf_emma	heard both	cochrane	cochrane
 colcannon	am_michael	closer after	potatoes	culcannon
 colcannon	bf_emma	no change	culcannon	culcannon
+colgate	am_michael	heard both	colgate	colgate
+colgate	bf_emma	heard both	colgate	colgate
+comaneci	am_michael	further after	colemans	komeniczs
+comaneci	bf_emma	further after	comanes	komenics
 commodus	am_michael	heard only after	comatas	commodus
 commodus	bf_emma	heard only after	commodis	commodus
 comoros	am_michael	closer after	camorros	comeros
@@ -201,16 +237,24 @@ craic	am_michael	closer after	crayon	crack
 craic	bf_emma	closer after	crayok	crack
 crimson	am_michael	heard both	crimson	crimson
 crimson	bf_emma	heard both	crimson	crimson
+cristofori	am_michael	further after	christophori	christoffery
+cristofori	bf_emma	further after	christophori	christoffery
 croesus	am_michael	further after	crosis	creases
 croesus	bf_emma	closer after	crosis	creasus
 cuvier	am_michael	closer after	quieter	cuviers
 cuvier	bf_emma	no change	quieter	quieter
+cynisca	am_michael	no change	siniska	siniska
+cynisca	bf_emma	no change	siniska	siniska
 cyrene	am_michael	heard only after	siren	cyrene
 cyrene	bf_emma	heard only after	siren	cyrene
+daisuke	am_michael	heard only after	deisuk	daisuke
+daisuke	bf_emma	heard only after	desuque	daisuke
 dakar	am_michael	heard both	Its capital is Dakar.	Its capital is Dakar.
 dakar	bf_emma	closer after	Its capital is Daco.	Its capital is Dhaka.
 daphnis	am_michael	heard only after	daphnes	daphnis
 daphnis	bf_emma	heard only after	daphnes	daphnis
+dazs	am_michael	no change	hegendaz	does
+dazs	bf_emma	further after	as	does
 debussy	am_michael	heard both	debussy	debussy
 debussy	bf_emma	heard both	debussy	debussy
 deimos	am_michael	heard only BEFORE	deimos	dimus
@@ -247,6 +291,8 @@ earthen	am_michael	heard both	earthen	earthen
 earthen	bf_emma	heard both	earthen	earthen
 ebenezer	am_michael	heard both	ebenezer	ebenezer
 ebenezer	bf_emma	heard both	ebenezer	ebenezer
+ehud	am_michael	heard both	ehud	ehud
+ehud	bf_emma	heard only after	euhud	ehud
 ekirch	am_michael	closer after	eckertch	ekerch
 ekirch	bf_emma	closer after	eckertch	ekerch
 elaiosome	am_michael	closer after	aleosome	alliosome
@@ -257,6 +303,8 @@ elisha	am_michael	heard only after	otis had	elisha
 elisha	bf_emma	heard only after	otis had	elisha
 elysium	am_michael	heard both	elysium	elysium
 elysium	bf_emma	heard both	elysium	elysium
+endor	am_michael	no change	endure	endure
+endor	bf_emma	heard only after	indoor	endor
 epictetus	am_michael	heard both	epictetus	epictetus
 epictetus	bf_emma	heard both	epictetus	epictetus
 epimetheus	am_michael	heard both	epimetheus	epimetheus
@@ -269,6 +317,8 @@ esquiline	am_michael	heard only after	esquilene	esquiline
 esquiline	bf_emma	heard both	esquiline	esquiline
 eurysaces	am_michael	further after	urosaesus	uricices
 eurysaces	bf_emma	no change	urosaesus	uressa cs
+eutychus	am_michael	closer after	you two just	eudicus
+eutychus	bf_emma	no change	yutichus	uticus
 eyas	am_michael	no change	aias	aias
 eyas	bf_emma	no change	ias	ias
 faberge	am_michael	heard only after	fabriage	faberge
@@ -281,8 +331,16 @@ feliciano	am_michael	heard both	feliciano	feliciano
 feliciano	bf_emma	heard both	feliciano	feliciano
 feta	am_michael	heard both	feta	feta
 feta	bf_emma	heard both	feta	feta
+finlayson	am_michael	heard both	finlayson	finlayson
+finlayson	bf_emma	heard both	finlayson	finlayson
+fittipaldi	am_michael	heard both	fittipaldi	fittipaldi
+fittipaldi	bf_emma	heard both	fittipaldi	fittipaldi
+folsom	am_michael	closer after	falsome	folsome
+folsom	bf_emma	heard only BEFORE	folsom	falsome
 fontanelles	am_michael	no change	The word on the card is Fontanels.	The word on the card is Fontanels.
 fontanelles	bf_emma	heard only after	The word on the card is Fontenelle's.	The word on the card is Fontanelle's.
+fosbury	am_michael	heard both	fosbury	fosbury
+fosbury	bf_emma	heard both	fosbury	fosbury
 fraunhofer	am_michael	heard both	fraunhofer	fraunhofer
 fraunhofer	bf_emma	heard both	fraunhofer	fraunhofer
 frederic	am_michael	no change	frederick	frederick
@@ -323,10 +381,14 @@ gethsemane	am_michael	heard both	gethsemane	gethsemane
 gethsemane	bf_emma	heard only after	gethsamine	gethsemane
 ghrelin	am_michael	heard only after	g relin	ghrelin
 ghrelin	bf_emma	heard only after	g relin	ghrelin
+girasole	am_michael	heard only after	jerusalem	girasole
+girasole	bf_emma	no change	gerissol	jurusole
 gironde	am_michael	closer after	giand	girond
 gironde	bf_emma	closer after	in france	girond
 giuseppe	am_michael	heard both	giuseppe	giuseppe
 giuseppe	bf_emma	heard both	giuseppe	giuseppe
+goatherd	am_michael	heard both	goatherd	goat herd
+goatherd	bf_emma	heard both	goatherd	goat herd
 gosling	am_michael	heard both	gosling	gosling
 gosling	bf_emma	heard both	gosling	gosling
 grenada	am_michael	heard only after	granada	grenada
@@ -341,6 +403,8 @@ hagar	am_michael	heard both	hagar	hagar
 hagar	bf_emma	heard both	hagar	hagar
 handkerchief	am_michael	heard both	handkerchief	handkerchief
 handkerchief	bf_emma	heard both	handkerchief	handkerchief
+hasbro	am_michael	heard both	hasbro	hasbro
+hasbro	bf_emma	heard both	hasbro	hasbro
 hast	am_michael	heard both	hast	hast
 hast	bf_emma	heard both	hast	hast
 hatteras	am_michael	heard both	hatteras	hatteras
@@ -377,6 +441,8 @@ hydrazine	am_michael	heard both	hydrazine	hydrazine
 hydrazine	bf_emma	heard both	hydrazine	hydrazine
 hypocaust	am_michael	further after	hypo cost	hypercost
 hypocaust	bf_emma	no change	hyper cost	hypercost
+häagen	am_michael	no change	hegendaz	hogandass mean
+häagen	bf_emma	no change	hedge and	hargundas mean
 iapetus	am_michael	heard only after	i appear this	iapetus
 iapetus	bf_emma	heard both	iapetus	iapetus
 inge	am_michael	heard only after	n g	inge
@@ -389,6 +455,8 @@ inkwell	am_michael	heard only after	inquell	inkwell
 inkwell	bf_emma	heard only after	inquell	inkwell
 inky	am_michael	heard only after	in kai	inky
 inky	bf_emma	heard only after	in kai	inky
+inoue	am_michael	heard only after	nobel	inoue
+inoue	bf_emma	heard only after	in our	inoue
 io	am_michael	heard only after	cloud	io
 io	bf_emma	heard only after	eo	io
 iona	am_michael	heard only after	inlaid	iona
@@ -397,14 +465,22 @@ isaac	am_michael	heard both	isaac	isaac
 isaac	bf_emma	heard both	isaac	isaac
 iso	am_michael	heard both	They have to meet the International Safety Standard, called ISO 12312-2.	They have to meet the International Safety Standard, called ISO 12312-2.
 iso	bf_emma	heard both	They have to meet the International Safety Standard, called ISO 12312-2.	They have to meet the international safety standard, called ISO 12312-2.
+israelites	am_michael	heard both	israelites	israelites
+israelites	bf_emma	heard both	israelites	israelites
 itza	am_michael	no change	Chichen Itso is here.	Chi-Chen Itsu is here.
 itza	bf_emma	heard only BEFORE	Chichen Itza is here.	Cheech and Eatsr is here.
+jabbar	am_michael	heard both	jabbar	jabbar
+jabbar	bf_emma	heard both	jabbar	jabbar
 jacques	am_michael	heard both	So in 1795, Nicola's Jacques-Cante ground weaker graphite into powder, mixed it with clay, and baked it in a kiln.	So in 1795, Nicola's Jacques-Cante ground weaker graphite into powder, mixed it with clay and baked it in a kiln.
 jacques	bf_emma	heard both	So in 1795, Nicolas Jacques-Conté ground weaker graphite into powder, mixed it with clay and baked it in a kiln.	So in 1795, Nicolas Jacques Conte ground weaker graphite into powder, mixed it with clay and baked it in a kiln.
+jael	am_michael	closer after	yale	jail
+jael	bf_emma	closer after	yale	jail
 jajangmyeon	am_michael	further after	The word on the card is "jajingmyo."	The word on the card is "jiajiongmyun."
 jajangmyeon	bf_emma	further after	The word on the card is jajingmyeon.	The word on the card is "Jjogjongmyeon
 janus	am_michael	heard both	janus	janus
 janus	bf_emma	heard both	janus	janus
+jerome	am_michael	no change	jeromes	jeromes
+jerome	bf_emma	closer after	geromes	jeromes
 jersey	am_michael	heard both	jersey	jersey
 jersey	bf_emma	heard both	jersey	jersey
 jezero	am_michael	heard only BEFORE	jezero	yeziro
@@ -423,6 +499,8 @@ judas	am_michael	heard both	judas	judas
 judas	bf_emma	heard both	judas	judas
 jólabókaflóð	am_michael	no change	The word on the card is "Jalabaka Fly."	The word on the card is "jolobokefloth."
 jólabókaflóð	bf_emma	no change	The word on the card is jollibocka floss.	The word on the card is 'joloboke flos'.
+kanakuri	am_michael	heard both	kanakuri	kanakuri
+kanakuri	bf_emma	heard both	kanakuri	kanakuri
 karim	am_michael	heard only BEFORE	karim	kareem
 karim	bf_emma	heard only BEFORE	karim	kareem
 kazakhstan	am_michael	heard both	kazakhstan	kazakhstan
@@ -463,6 +541,8 @@ lascaux	am_michael	heard only after	lascox	lascaux
 lascaux	bf_emma	heard both	lascaux	lascaux
 laszlo	am_michael	heard both	laszlo	laszlo
 laszlo	bf_emma	heard only BEFORE	laszlo	laslubairo
+leah	am_michael	heard only after	lee	leah
+leah	bf_emma	heard only after	lee	leah
 ledoux	am_michael	no change	called	called
 ledoux	bf_emma	heard only BEFORE	ledoux	called
 leibniz	am_michael	heard only after	lavenes	leibniz
@@ -479,12 +559,16 @@ limón	am_michael	heard both	limon	limon
 limón	bf_emma	heard both	limon	limon
 lisbon	am_michael	heard only after	lispin	lisbon
 lisbon	bf_emma	heard only after	lispon	lisbon
+lisztomania	am_michael	no change	listomania	listomania
+lisztomania	bf_emma	no change	listomania	listomania
 longacre	am_michael	heard only after	longeka	longacre
 longacre	bf_emma	heard only after	longaka	long acre
 luther	am_michael	heard both	luther	luther
 luther	bf_emma	heard both	luther	luther
 lyminge	am_michael	no change	Archaeologists have found a coulter from such a plough at Liming in Kent made as early as the 7th century, though ploughs like it seem to have stayed rare in England until the middle of the 9th.	Archaeologists have found a coulter from such a plough at Liming in Kent made as early as the 7th century, though ploughs like it seem to have stayed rare in England until the middle of the 9th.
 lyminge	bf_emma	further after	Archaeologists have found a colter from such a plough at Liminge, in Kent, made as early as the 7th century, though ploughs like it seem to have stayed rare in England until the middle of the 9th.	Archaeologists have found a colter from such a plough at Liminges, in Kent, made as early as the 7th century, though ploughs like it seem to have stayed rare in England until the middle of the 9th.
+lynyrd	am_michael	no change	skynard	leonard
+lynyrd	bf_emma	further after	skynyrd	leonard
 lyon	am_michael	heard both	lyon	lyon
 lyon	bf_emma	heard both	lyon	lyon
 macellum	am_michael	heard both	macellum	macellum
@@ -511,12 +595,16 @@ mattel	am_michael	heard only after	mattle	mattel
 mattel	bf_emma	heard only after	mattle	mattel
 mayen	am_michael	heard both	mayen	mayen
 mayen	bf_emma	heard both	mayen	mayen
+mcvie	am_michael	heard only BEFORE	mcvie	mcphee
+mcvie	bf_emma	heard both	mcvie	mcvie
 medici	am_michael	heard only after	medeci	medici
 medici	bf_emma	heard only after	medecai	medici
 medieval	am_michael	heard both	medieval	medieval
 medieval	bf_emma	heard both	medieval	medieval
 melatonin	am_michael	heard both	melatonin	melatonin
 melatonin	bf_emma	heard both	melatonin	melatonin
+meshach	am_michael	heard both	meshach	meshach
+meshach	bf_emma	heard both	meshach	meshach
 methuselah	am_michael	heard both	methuselah	methuselah
 methuselah	bf_emma	heard only after	methucellar	methuselah
 millisievert	bf_emma	heard only after	The Curiosity rover measured about two-thirds of a millisivert every day.	The Curiosity rover measured about two-thirds of a millisievert every day.
@@ -536,6 +624,8 @@ monadnock	am_michael	heard both	monadnock	monadnock
 monadnock	bf_emma	no change	monodnock	munadnock
 monier	am_michael	closer after	munnier	monnier
 monier	bf_emma	heard only after	munier	monier
+monroe	am_michael	further after	monroes	munroes
+monroe	bf_emma	further after	monroes	munroes
 montgomery	am_michael	heard both	The word on the card is Montgomery.	The word on the card is Montgomery.
 montgomery	bf_emma	heard both	The word on the card is Montgomery.	The word on the card is Montgomery.
 montpelier	am_michael	heard both	montpelier	montpelier
@@ -546,6 +636,8 @@ mosaic	am_michael	heard both	mosaic	mosaic
 mosaic	bf_emma	heard both	mosaic	mosaic
 moses	am_michael	heard both	moses	moses
 moses	bf_emma	heard both	moses	moses
+mosul	am_michael	heard both	mosul	mosul
+mosul	bf_emma	heard only after	muscle	mosul
 mufasa	am_michael	heard both	The word on the card is Mufasa.	The word on the card is Mufasa.
 mufasa	bf_emma	heard both	The word on the card is Mufasa.	The word on the card is Mufasa.
 multiply	am_michael	heard both	multiply	multiply
@@ -574,20 +666,30 @@ naypyidaw	am_michael	further after	nape i dol	nepidol
 naypyidaw	bf_emma	no change	napiador	napidor
 nebuchadnezzar	am_michael	heard both	nebuchadnezzar	nebuchadnezzar
 nebuchadnezzar	bf_emma	heard both	nebuchadnezzar	nebuchadnezzar
+nehemiah	am_michael	no change	nehemiahs	nehemiahs
+nehemiah	bf_emma	no change	nehemiahs	nehemiahs
 neisser	am_michael	further after	Right after it happened, the psychologist Ulrich Nisser asked college students to write down where they were and who they were with when they heard the news.	Right after it happened, the psychologist Ulrich Nyser asked college students to write down where they were and who they were with when they heard the news.
 neisser	bf_emma	further after	Right after it happened, the psychologist Ulrich Nieser asked college students to write down where they were and who they were with when they heard the news.	Right after it happened, the psychologist Ulrich Nyser asked college students to write down where they were and who they were with when they heard the news.
 neopets	am_michael	heard both	The word on the card is Neopets.	The word on the card is Neopets.
 neopets	bf_emma	heard only after	The word on the card is Neopits.	The word on the card is Neopets.
 nereid	am_michael	closer after	on the card	niriad
 nereid	bf_emma	closer after	on the card	niriad
+nesmith	am_michael	further after	betnestmith	betnezmuth
+nesmith	bf_emma	further after	nessmith	betnezmyth
 nike	am_michael	heard only after	night	nike
 nike	bf_emma	heard only after	night	nike
+nimoy	am_michael	heard both	nimoy	nimoy
+nimoy	bf_emma	heard both	nimoy	nimoy
 noel	am_michael	heard only after	nol	noel
 noel	bf_emma	heard only after	null	noel
+notre	am_michael	heard both	notre	notre
+notre	bf_emma	heard both	notre	notre
 noël	am_michael	heard only after	nile	noel
 noël	bf_emma	heard only BEFORE	noel	noelle
 oberon	am_michael	heard both	oberon	oberon
 oberon	bf_emma	heard both	oberon	oberon
+oboe	am_michael	heard both	oboe	oboe
+oboe	bf_emma	heard both	oboe	oboe
 octopuses	am_michael	heard both	Octopuses rest as well.	Octopuses rest as well.
 octopuses	bf_emma	heard both	Octopuses rest as well.	Octopuses rest as well.
 oman	am_michael	heard both	o man	oman
@@ -610,10 +712,14 @@ palatine	am_michael	heard both	palatine	palatine
 palatine	bf_emma	heard both	palatine	palatine
 panettone	am_michael	heard only after	panettin	panettone
 panettone	bf_emma	heard both	panettone	panettone
+parkour	am_michael	heard only after	parker	parkour
+parkour	bf_emma	heard only after	parker	parkour
 parol	am_michael	closer after	The word on the card is "parrot."	The word on the card is parole.
 parol	bf_emma	closer after	The word on the card is "paral".	The word on the card is parole.
 patella	am_michael	heard only after	patela	patella
 patella	bf_emma	heard only after	patela	patella
+patmos	am_michael	heard both	patmos	patmos
+patmos	bf_emma	heard only after	patmoose	patmos
 pele	am_michael	closer after	peel	pelle
 pele	bf_emma	closer after	peel	pelle
 perseid	am_michael	heard only after	percy	perseid
@@ -658,6 +764,8 @@ popeye	am_michael	heard only after	pol pie	popeye
 popeye	bf_emma	further after	popay	pop
 potiphar	am_michael	no change	The word on the card is "pole to farm."	The word on the card is "podifer."
 potiphar	bf_emma	no change	The word on the card is potifer.	The word on the card is potifer.
+poubelle	am_michael	closer after	powell	poubel
+poubelle	bf_emma	further after	poubel	pabel
 poughkeepsie	am_michael	heard only after	pokeepsie	poughkeepsie
 poughkeepsie	bf_emma	heard only after	pokiepsy	poughkeepsie
 poutine	am_michael	no change	pouting	putin
@@ -692,6 +800,8 @@ rapunzel	am_michael	heard only after	rapins	rapunzel
 rapunzel	bf_emma	heard both	rapunzel	rapunzel
 rechtschaffen	am_michael	closer after	richchaffin	rechshaufen
 rechtschaffen	bf_emma	further after	richchaffen	rechshofan
+reggae	am_michael	heard both	reggae	reggae
+reggae	bf_emma	heard both	reggae	reggae
 rematch	am_michael	heard both	rematch	rematch
 rematch	bf_emma	heard both	rematch	rematch
 remy	am_michael	closer after	remind	remi
@@ -732,6 +842,10 @@ schwabe	am_michael	heard only BEFORE	schwabe	schwabber
 schwabe	bf_emma	heard only BEFORE	schwabe	schwabber
 scissors	am_michael	heard both	scissors	scissors
 scissors	bf_emma	heard only after	sisters	scissors
+scoville	am_michael	heard both	scoville	scoville
+scoville	bf_emma	heard both	scoville	scoville
+shadrach	am_michael	heard both	shadrach	shadrach
+shadrach	bf_emma	heard both	shadrach	shadrach
 sheba	am_michael	heard both	sheba	sheba
 sheba	bf_emma	heard both	sheba	sheba
 sievert	am_michael	further after	siver	seiver
@@ -742,12 +856,18 @@ sinoatrial	am_michael	further after	synotrial	sign away trio
 sinoatrial	bf_emma	closer after	synotrial	sinuatrial
 siphonophores	am_michael	heard both	siphonophores	siphonophores
 siphonophores	bf_emma	heard both	siphonophores	siphonophores
+sisera	am_michael	heard only BEFORE	sisera	cicero
+sisera	bf_emma	no change	sisra	siscera
 skumanich	am_michael	closer after	In 1972, the astronomer Andrew Schumann-ish noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.	In 1972, the astronomer Andrew Skoumenich noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.
 skumanich	bf_emma	heard only after	In 1972, the astronomer Andrew Schumannish noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.	In 1972, the astronomer Andrew Skumanich noticed that there is even a simple rule in it, so that you can guess the age of such a star by seeing how slowly it turns.
+skynyrd	am_michael	further after	skynard	skinner
+skynyrd	bf_emma	heard only BEFORE	skynyrd	skinard
 sofar	am_michael	heard only after	safar	sofar
 sofar	bf_emma	heard both	sofar	sofar
 songhai	am_michael	heard only BEFORE	songhai	songai
 songhai	bf_emma	heard only BEFORE	songhai	sangai
+sopra	am_michael	heard both	sopra	sopra
+sopra	bf_emma	heard both	sopra	sopra
 soyuz	am_michael	heard only after	soyas	soyuz
 soyuz	bf_emma	heard only after	sawyers	soyuz
 spongebob	am_michael	heard both	spongebob	spongebob
@@ -756,6 +876,8 @@ stapes	am_michael	heard both	stapes	stapes
 stapes	bf_emma	heard both	stapes	stapes
 staten	am_michael	heard both	staten	staten
 staten	bf_emma	heard both	staten	staten
+stephenson	am_michael	no change	steffenson	stevenson
+stephenson	bf_emma	closer after	stefansson	stevenson
 strauss	am_michael	heard only after	stross	strauss
 strauss	bf_emma	heard only after	stross	strauss
 stromatolites	am_michael	heard both	stromatolites	stromatolites
@@ -776,12 +898,16 @@ tchaikovsky	am_michael	heard only after	tchikovsky	tchaikovsky
 tchaikovsky	bf_emma	heard only after	teachakovsky	tchaikovsky
 telesto	am_michael	heard only BEFORE	telesto	tolesto
 telesto	bf_emma	heard only BEFORE	telesto	tolesto
+tempura	am_michael	heard only after	tempera	tempura
+tempura	bf_emma	heard only after	tempera	tempura
 testaccio	am_michael	heard only after	testaxio	testaccio
 testaccio	bf_emma	heard only after	testaxio	testaccio
 tethys	am_michael	heard both	tethys	tethys
 tethys	bf_emma	heard both	tethys	tethys
 thebe	am_michael	heard both	thebe	thebe
 thebe	bf_emma	heard only after	theeb	thebe
+theremin	am_michael	heard only after	there	theremin
+theremin	bf_emma	heard only after	theirmin	theremin
 theses	am_michael	heard only after	the seas	theses
 theses	bf_emma	heard only after	the seas	theses
 thuillier	am_michael	closer after	the illness	tuilliers
@@ -794,6 +920,8 @@ tombaugh	am_michael	heard only BEFORE	tombaugh	tombow
 tombaugh	bf_emma	heard only BEFORE	tombaugh	tombow
 trajan	am_michael	closer after	tragions	trajans
 trajan	bf_emma	closer after	tragions	trajans
+triathlon	am_michael	heard only after	triethylene	triathlon
+triathlon	bf_emma	heard both	triathlon	triathlon
 triclinium	am_michael	heard both	In wealthy households, dinner was served in a dining room called the triclinium.	In wealthy households, dinner was served in a dining room called the triclinium.
 triclinium	bf_emma	heard both	In wealthy households, dinner was served in a dining room called the triclinium.	In wealthy households, dinner was served in a dining room called the triclinium.
 trieste	am_michael	heard only after	tri st	trieste
@@ -848,6 +976,8 @@ vinci	am_michael	heard both	vinci	vinci
 vinci	bf_emma	heard both	vinci	vinci
 vireos	am_michael	further after	viros	virios
 vireos	bf_emma	closer after	virus	virios
+vivaldi	am_michael	heard both	vivaldi	vivaldi
+vivaldi	bf_emma	heard both	vivaldi	vivaldi
 volvo	am_michael	heard both	volvo	volvo
 volvo	bf_emma	heard both	volvo	volvo
 voynich	am_michael	heard only after	The "Voynish Manuscript" at Yale is written in a script nobody has convincingly read.	The Voynich Manuscript at Yale is written in a script nobody has convincingly read.
@@ -870,6 +1000,8 @@ xoxo	am_michael	heard only after	When people sign a card with Zoxo, what does it
 xoxo	bf_emma	heard only after	When people sign a card with Zoxo, what does it usually mean?	When people sign a card with XOXO, what does it usually mean?
 yamauchi	am_michael	heard only after	yamachi	yamauchi
 yamauchi	bf_emma	heard only BEFORE	yamauchi	yamaruchi
+ymca	am_michael	heard only after	imca	ymca
+ymca	bf_emma	heard only after	imca	ymca
 yoshida	am_michael	heard both	yoshida	yoshida
 yoshida	bf_emma	heard both	yoshida	yoshida
 zacchaeus	am_michael	heard both	zacchaeus	zacchaeus
