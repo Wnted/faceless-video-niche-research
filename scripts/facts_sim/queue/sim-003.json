@@ -706,8 +706,10 @@
   }
  ],
  "fact_check": {
-  "pass": 1,
-  "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "review agent of sprint/sim-shorts-pace (sources and sums), last corrections and open sources checked by the fixer (Claude, not the writer)",
+  "key": "97c5ce081b564d6e"
  },
  "card_y": 1400,
  "note_y": 440,
@@ -750,15 +752,15 @@
  ],
  "render": {
   "file": "sim-003.mp4",
-  "sha256": "af03ed65819ef74959a699b9e426e8468037fd2816915cebbaf6c22f3d54cbb6",
-  "key": "24d673bb837f7741",
+  "sha256": "4b887e2d87a94de0ac7dee12bdd1d19ad9f5c0a498969c9eb78bb7d92128bfbd",
+  "key": "7a76325d1b31f28d",
   "seconds": 27.1,
-  "looked": "Claude (builder), four frames a second of the finished file, run 51585274411, 2026-12-24",
+  "looked": "Claude (fixer), three frames a second of the finished file, run 51598862016, 2026-12-24",
   "pace": {
    "shots": 21,
-   "cuts_seen": 20,
+   "cuts_seen": 21,
    "longest_shot": 2.34,
-   "sounds": 45,
+   "sounds": 46,
    "words_a_minute": 188,
    "longest_pause": 0.18,
    "bed_db": -17.8
@@ -767,8 +769,15 @@
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "af03ed65819ef74959a699b9e426e8468037fd2816915cebbaf6c22f3d54cbb6",
-   "misheard": []
+   "sha256": "4b887e2d87a94de0ac7dee12bdd1d19ad9f5c0a498969c9eb78bb7d92128bfbd",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 10.2,
+     "script": "your shoe!",
+     "heard": "you're sure."
+    }
+   ]
   }
  }
 }

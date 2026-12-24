@@ -647,8 +647,10 @@
   }
  ],
  "fact_check": {
-  "pass": 1,
-  "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "review agent of sprint/sim-shorts-pace (sources and sums), last corrections and open sources checked by the fixer (Claude, not the writer)",
+  "key": "bf3f9a05030999ba"
  },
  "card_y": 1400,
  "bed": "drift",
@@ -690,30 +692,36 @@
  ],
  "render": {
   "file": "sim-002.mp4",
-  "sha256": "4422a8edbc3d0a2ab229d5368ad9a7702ae69bb28cc303b3aeae7ddc8440d0a9",
-  "key": "e1479d0249f5cf20",
-  "seconds": 23.3,
-  "looked": "Claude (builder), four frames a second of the finished file, run 51585274411, 2026-12-24",
+  "sha256": "81f360f349645b94e800e23082d99f0f498cdf5d1a2e25c70696db0342057631",
+  "key": "17b41dd07d6809f7",
+  "seconds": 23.4,
+  "looked": "Claude (fixer), three frames a second of the finished file, run 51598862016, 2026-12-24",
   "pace": {
    "shots": 15,
-   "cuts_seen": 15,
+   "cuts_seen": 16,
    "longest_shot": 2.42,
-   "sounds": 37,
-   "words_a_minute": 188,
-   "longest_pause": 0.18,
+   "sounds": 39,
+   "words_a_minute": 187,
+   "longest_pause": 0.17,
    "bed_db": -17.9
   },
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "4422a8edbc3d0a2ab229d5368ad9a7702ae69bb28cc303b3aeae7ddc8440d0a9",
+   "sha256": "81f360f349645b94e800e23082d99f0f498cdf5d1a2e25c70696db0342057631",
    "misheard": [
     {
      "model": "faster-whisper small.en",
      "second": 12.8,
      "script": "1.5 percent.",
-     "heard": "1 .5%,"
+     "heard": "1 .5%."
+    },
+    {
+     "model": "faster-whisper medium.en",
+     "second": 7.9,
+     "script": "Everest.",
+     "heard": "everist"
     },
     {
      "model": "faster-whisper medium.en",

@@ -723,8 +723,10 @@
  ],
  "true_scale": "The balloon heaps are drawn to scale: balls of 28 cm, loosely packed, next to a 2.5 m cow. The rest is a cartoon.",
  "fact_check": {
-  "pass": 1,
-  "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "review agent of sprint/sim-shorts-pace (sources and sums), last corrections and open sources checked by the fixer (Claude, not the writer)",
+  "key": "82430e3f77af692c"
  },
  "card_y": 1400,
  "bed": "bounce",
@@ -766,48 +768,36 @@
  ],
  "render": {
   "file": "sim-001.mp4",
-  "sha256": "77d13332542451a5e02dabd87ac85f42f23c80463528ee0808311181dc9c9ee4",
-  "key": "66f12cf07d4dc9a2",
-  "seconds": 26.8,
-  "looked": "Claude (builder), four frames a second of the finished file, run 51585274411, 2026-12-24",
+  "sha256": "abe105da00881f7acb22d15c6054382a6e13f5e2af6bd37939322117cc8f7867",
+  "key": "25bfbc912a051238",
+  "seconds": 26.6,
+  "looked": "Claude (fixer), three frames a second of the finished file, run 51598862016, 2026-12-24",
   "pace": {
    "shots": 22,
    "cuts_seen": 22,
    "longest_shot": 2.3,
    "sounds": 46,
-   "words_a_minute": 188,
+   "words_a_minute": 189,
    "longest_pause": 0.18,
-   "bed_db": -17.9
+   "bed_db": -17.6
   },
   "heard": {
    "how": "speech-to-text",
    "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
    "date": "2026-12-24",
-   "sha256": "77d13332542451a5e02dabd87ac85f42f23c80463528ee0808311181dc9c9ee4",
+   "sha256": "abe105da00881f7acb22d15c6054382a6e13f5e2af6bd37939322117cc8f7867",
    "misheard": [
     {
      "model": "faster-whisper small.en",
-     "second": 22.9,
-     "script": "Past",
-     "heard": "Pass"
-    },
-    {
-     "model": "faster-whisper small.en",
-     "second": 23.7,
-     "script": "Past",
-     "heard": "Pass"
-    },
-    {
-     "model": "faster-whisper small.en",
-     "second": 24.5,
-     "script": "Past",
-     "heard": "Pass"
-    },
-    {
-     "model": "faster-whisper medium.en",
-     "second": 4.6,
+     "second": 4.9,
      "script": "A hundred?",
      "heard": "100,"
+    },
+    {
+     "model": "faster-whisper small.en",
+     "second": 24.8,
+     "script": "plane.",
+     "heard": "queen."
     }
    ]
   }

@@ -1,6 +1,6 @@
 # Simulated what-if Shorts (test, OFF since 2026-12-24, being rebuilt at a faster pace)
 
-**Status 2026-12-24:** the owner saw the first cow video and found it good but not stimulating enough ("like 50% of people to stay"). sim-001, 002 and 003 are rewritten and rebuilt at the pace below. The switch is off until the owner has seen the new cow video and the three scripts have a second fact check. sim-004 to 006 carry a `hold` and cannot post before they are rebuilt; sim-007 to 012 are still the old slow kind, and the pace rule refuses them too. One frame per second of each new video: docs/sim-sheets/sim-001.jpg, sim-002.jpg, sim-003.jpg.
+**Status 2026-12-24:** the owner saw the first cow video and found it good but not stimulating enough ("like 50% of people to stay"). sim-001, 002 and 003 are rewritten and rebuilt at the pace below. The three scripts have their second fact check. The switch is off until the owner has seen the new cow video. sim-004 to 006 carry a `hold` and cannot post before they are rebuilt; sim-007 to 012 are still the old slow kind, and the pace rule refuses them too. One frame per second of each new video: docs/sim-sheets/sim-001.jpg, sim-002.jpg, sim-003.jpg.
 
 ## The pace rule
 `pace()` in src/sim_core.py fails a render, before the pictures (from the plan) and again on the finished pictures (the cuts are measured in the frames by `find_cuts`):
@@ -12,15 +12,15 @@ The measured pace is stored as `render.pace`; without it (an animatic) `ready_er
 
 What a rule cannot measure, so look for it in the animatic: every line makes something worse or odder, the character reacts, the camera changes place and size, the end pays off something from the start, and the last shot ends on the first frame.
 
-Measured in the finished files (run 51585274411, 2026-12-24):
+Measured in the finished files (run 51598862016, 2026-12-24):
 
 | Video | Length | Shots | Longest | Sounds | Words a minute | Longest pause | Loudness |
 |---|---|---|---|---|---|---|---|
-| sim-001 cow | 26.8 s | 22 | 2.3 s | 46 | 188 | 0.18 s | -14.3 LUFS |
-| sim-002 stairs | 23.3 s | 15 | 2.4 s | 37 | 188 | 0.18 s | -14.2 LUFS |
-| sim-003 jump | 27.1 s | 21 | 2.3 s | 45 | 188 | 0.18 s | -14.6 LUFS |
+| sim-001 cow | 26.6 s | 22 | 2.3 s | 46 | 189 | 0.18 s | -14.3 LUFS |
+| sim-002 stairs | 23.4 s | 15 | 2.4 s | 39 | 187 | 0.17 s | -14.2 LUFS |
+| sim-003 jump | 27.1 s | 21 | 2.3 s | 46 | 188 | 0.18 s | -14.7 LUFS |
 
-Two speech-to-text models wrote all three down. One of them heard "Past" as "Pass" three times in sim-001; every other difference is only the way a number is written. No person has listened yet. Whether the new pace keeps more people is not known before they are posted.
+Two speech-to-text models wrote all three down. The smaller one heard "plane" as "queen" (sim-001) and "your shoe" as "you're sure" (sim-003), the larger one had both right; the other differences are only spelling or the way a number is written. No person has listened yet. Whether the new pace keeps more people is not known before they are posted.
 
 ## Write a fast script
 Seven to fourteen short lines. `hook_shots` and `shots` on each line are lists of `{"view", "at", "sfx"}`: the view is a function in the scene (src/sim_fast_scenes.py), `at` is a word of the line or a share of it, `sfx` is a list of `[seconds after the cut, sound, loudness]` with names from src/sim_sounds.py or src/sfx.py. `note_line` is the one line that shows the assumption, 70 px high, once. Cuts on a word and captions follow the spoken `say` text, and a word after a breath starts where the voice does (`word_times`, `words_of`); no caption runs over a full stop. `note_y` 440 puts the assumption under the number, where the title of the app cannot cover it. `speed` is the reading speed, `bed` the rhythm under the voice (it opens up and gets louder with the story, and dips under every word). The number plate still comes from the calculation.
