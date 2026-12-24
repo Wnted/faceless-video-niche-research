@@ -1,4 +1,21 @@
-# Simulated what-if Shorts (test, ON since 2026-12-24)
+# Simulated what-if Shorts (test, OFF since 2026-12-24, being rebuilt at a faster pace)
+
+**Status 2026-12-24:** the owner saw the first cow video and found it good but not stimulating enough ("like 50% of people to stay"). sim-001, 002 and 003 are rewritten and rebuilt at the pace below. The switch is off until the owner has seen the new cow video and the three scripts have a second fact check. sim-004 to 006 carry a `hold` and cannot post before they are rebuilt; sim-007 to 012 are still the old slow kind, and the pace rule refuses them too. One frame per second of each new video: docs/sim-sheets/sim-001.jpg, sim-002.jpg, sim-003.jpg.
+
+## The pace rule
+`pace()` in src/sim_core.py fails a render, before the pictures (from the plan) and again on the finished pictures (the cuts are measured in the frames by `find_cuts`):
+- no shot over 3 s, none under 0.45 s, at least 11 shots, and never the same view twice in a row;
+- at least one sound per 3 s and no gap of 3 s without one; every cut has its own sound (a test checks this);
+- 22 to 28 s, 165 to 190 spoken words a minute, no pause in the voice over 0.2 s (longer ones are cut out).
+
+What a rule cannot measure, so look for it in the animatic: every line makes something worse or odder, the character reacts, the camera changes place and size, the end pays off something from the start, and the last shot ends on the first frame.
+
+## Write a fast script
+Seven to fourteen short lines. `hook_shots` and `shots` on each line are lists of `{"view", "at", "sfx"}`: the view is a function in the scene (src/sim_fast_scenes.py), `at` is a word of the line or a share of it, `sfx` is a list of `[seconds after the cut, sound, loudness]` with names from src/sim_sounds.py or src/sfx.py. `note_line` is the one line that shows the assumption, 70 px high, once. `speed` is the reading speed, `bed` the rhythm under the voice (it opens up and gets louder with the story, and dips under every word). The number plate still comes from the calculation.
+
+Build a scene with `Stage` in src/sim_fast.py: `S.view("name")` holds one shot, everything it does not show is hidden, so each shot can be a different place. The kit has faces with blinking eyes, a cow, a dog, a gull, people, balloons, bursts, wind and a plane.
+
+Work in rounds: `gh workflow run sim-shorts.yml --ref <branch> -f ids='["sim-001"]' -f animatic=true` gives a small version with every third frame and the full sound in about ten minutes; look at it second by second, then make the full render.
 
 One absurd question in the first second, answered by a Blender simulation with a running number, 20 to 35 s, with a twist that leads back to the question. Facts channel only. Built 2026-12-23 (sprint/simulated-whatif-shorts), switched on 2026-12-24 (sprint/sim-shorts-go-live) after the lead had looked at frames of all six and approved the look.
 
@@ -15,10 +32,13 @@ One absurd question in the first second, answered by a Blender simulation with a
 |---|---|
 | Scripts, each with its calculation and opened sources | scripts/facts_sim/queue/: sim-001 to 006 are the test, sim-007 to 012 wait for a later check |
 | Numbers, counter, rules, switch, verdict | src/sim_core.py |
-| Scenes, drawn from code | src/sim_scenes.py (1 to 6 and the kit), src/sim_scenes2.py (7 to 12) |
+| Fast scenes (sim-001 to 003) and their kit | src/sim_fast_scenes.py, src/sim_fast.py |
+| Cartoon sounds, all made from code (CC0, assets/audio/LICENSES.md) | src/sim_sounds.py |
+| Older slow scenes | src/sim_scenes.py (4 to 6, the base kit and the renderer), src/sim_scenes2.py (7 to 12) |
 | Voice, overlay, sound, video | src/sim_shorts.py |
 | Listening check by speech-to-text | tools/sim_listen.py |
 | Dry run of the next days | tools/sim_schedule.py |
+| One frame per second of the fast videos | docs/sim-sheets/ |
 | Finished videos that may be posted | scripts/facts_sim/ready/ |
 | Render, never uploads | .github/workflows/sim-shorts.yml |
 | Place in the rotation | make_facts and make_sim in src/make_video.py |
@@ -26,7 +46,7 @@ One absurd question in the first second, answered by a Blender simulation with a
 
 `python src/sim_core.py` recalculates every script and prints the steps. A spoken number that differs from its calculation, or has none, is an error and does not render. That covers digits and number words in the lines, the title, the question on screen, the note and the claim in the description. The number on screen comes from the same calculation, and the description lists every input with its source. Every input with a source needs a quote that states exactly that number, converted by the unit that stands in the quote (`_UNITS` in src/sim_core.py), so a slip of 10, 100 or 1000 is an error. Every source must back a number.
 
-The first frame shows the absurd thing itself, never the empty stage, and the last frame is the same picture. The assumption line is 54 px high (5% of the picture width). `card_y` in a script moves the question on screen when it would cover the picture. `tags` on a line put a short label under the counter; a number in it must be spoken in that line.
+The first frame shows the absurd thing itself, never the empty stage, and the last frame is the same picture. In a slow script the assumption line stays the whole time, 54 px high (5% of the picture width). `card_y` in a script moves the question on screen when it would cover the picture. `tags` on a line put a short label under the counter; a number in it must be spoken in that line.
 
 ## Make a video
 `gh workflow run sim-shorts.yml -f ids='["sim-001"]'` makes the voice, shares the frames between eight machines (one machine would need well over an hour) and joins them. The run ends in a private draft release `sim-shorts-<run id>` (every run by hand makes one; delete it after the review) with the video, a sheet of 20 frames, the description, `<id>-render.json` and `<id>-heard.json`. A push to main that changes the scenes only renders six small frames per script.
@@ -39,7 +59,7 @@ The posting job never renders. It posts exactly the file that was looked at: ano
 
 The repository is public, so a video in scripts/facts_sim/ready/ can be downloaded by anyone before it is posted, and it stays in the git history. Commit only finished versions.
 
-## How the first six look and sound (2026-12-24)
+## How the first, slow versions looked and sounded (2026-12-24, history)
 All six were rendered again and are in ready/: sim-001 and 002 in run 51522416296, sim-005 and 006 in run 51522437157, sim-003 and 004 after the review in run 51538676501. Length 21.3 to 27.2 s, loudness -14.3 to -15.6 LUFS.
 
 Changed since the first review: every opening shows the absurd thing itself (the flying cow, the stairs with the whole Moon, everybody in the air, a full glass box, pizzas to the horizon); the question no longer covers the balloons; the assumption line is bigger; the sea reaches the horizon, is dry both after 4.2 trillion years alone and after 529 years together, and keeps its crowd to the end; labels say what the air molecule and the red bar are; the counter of the box ends on 0.001 like the voice; the parasol is a striped dome; the Moon has a round outline.
