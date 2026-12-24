@@ -3,7 +3,7 @@
 Why: the first quiz posted on TikTok kept people for 3.8 of 22.9 s, they left before the first answer (24 Dec 2026, one post, 60 views).
 Here the first answer comes at 2.0 s, seven levels run on one 150 bpm beat (14 bars, 22.4 s) and the last answer falls in the final second.
 Every round is 8 beats: think, then the answer. A round ends in a circle that opens on the next one; the last circle opens on level 1, so the
-loop has no seam. Nothing important stands behind TikTok's own buttons: x > 930 below y 900, and everything below y 1440 (SAFE).
+loop has no seam. Nothing important stands behind TikTok's own buttons: x > 930 below y 880, and everything below y 1440 (SAFE).
 YouTube Shorts do not use this file; state/ of the A/B tests is not touched (only state/recent_tiktok_quiz.json, the rounds shown lately).
 """
 import datetime as dt, functools, json, math, random, subprocess, tempfile, time
@@ -26,9 +26,9 @@ BEAT, BEATS, N = 0.4, 8, 7                 # 150 bpm, 8 beats a round, 7 rounds
 ROUND = BEAT * BEATS
 TOTAL = ROUND * N                          # 22.4 s
 THINK = [5 * BEAT] + [6 * BEAT] * (N - 1)  # seconds to the answer: 2.0, then 2.4
-SAFE = dict(right=930, right_from=900, bottom=1440)
+SAFE = dict(right=930, right_from=880, bottom=1440)
 CX = 495                                   # middle of the part left of TikTok's buttons
-PIC = (290, 930)                           # the pictures fill this band, the full width
+PIC = (290, 880)                           # the pictures fill this band, the full width
 LEVELS = ["EASY", "WARM", "TRICKY", "HARD", "BRUTAL", "INSANE", "IMPOSSIBLE"]
 COLS = [(16, 158, 84), (0, 143, 173), (37, 99, 235), (217, 119, 6), (225, 76, 20), (200, 24, 60), (92, 22, 150)]
 HOOK, HOOK_SAY = "CAN YOU REACH LEVEL 7?", "Can you reach level seven?"
@@ -68,13 +68,18 @@ def lines_of(ans):
 def emoji_pool():
     lvl = lambda a: "hard" if a in B.EMOJI_HARD else "easy" if a in B.EMOJI_EASY else "medium"
     pool = [(c, e, a, lvl(a)) for c, e, a in B.EMOJI] + [x[:4] for x in QF.pack_puzzles()]
+    pool = [x[:3] + ("medium",) if x[2] in LITERAL else x for x in pool]
     return [x for x in pool if lines_of(x[2]) and len(x[2]) >= 4 and 2 <= len(x[1]) <= 4 and QF.emoji_ok(x[1])]
 
 
-# the last level: known, but the emojis alone do not give it away at a glance
+# "Hard" in the bank, but the two emojis simply spell the answer (angel + fish): middle levels here
+LITERAL = {"Honeymoon", "Cowboy", "Seahorse", "Eggplant", "Earring", "Buttermilk", "Rainforest", "Bell pepper", "Ghost pepper", "Rock candy", "Monkey bread",
+           "Egg roll", "Cottage cheese", "Dark horse", "White elephant", "Spider monkey", "Wolf spider", "Honey badger", "Electric eel", "Horsefly",
+           "Silverfish", "Parrotfish", "Zebrafish", "Angelfish", "Top dog", "Dog sledding", "Lion tamer"}
+# the last level: people know it, but the emojis are a clue, not the words
 TOP = {"Interstellar", "Sri Lanka", "Iceland", "Finland", "Indonesia", "Turkey", "Cast Away", "Dune", "Holes", "Wolf Hall", "Cloud Atlas", "The Shining",
-       "Rain check", "Cry wolf", "Dark horse", "Bed of roses", "Money talks", "Biathlon", "Parkour", "Curling", "Architect", "Silverfish", "Angelfish",
-       "Honey badger", "Electric eel", "Buttermilk", "Eggplant", "Narnia", "Tailor", "Ghost pepper"}
+       "Rain check", "Cry wolf", "Bed of roses", "Money talks", "Time is money", "Biathlon", "Parkour", "Curling", "Architect", "Narnia", "Tailor",
+       "The Book Thief", "The Kite Runner", "Inside Out", "Forrest Gump"}
 
 
 def hint_plan(ans, level, rng):
@@ -132,7 +137,7 @@ def flag_rounds(rng):
     bands = [(34, 45), (29, 45), (26, 36), (23, 32), (20, 28), (17, 24), (14, 20)]  # visibility: easy to see -> barely
     for lv, (lo, hi) in enumerate(bands):
         used, kinds = {x["code"] for x in out}, [x["kind"] for x in out]
-        ok = [r for r in pool if r["code"] not in used and not (lv == 0 and r["kind"] == "shade")]
+        ok = [r for r in pool if r["code"] not in used and (lv or r["kind"] in ("mirror", "vflip", "turn"))]
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
         out.append(min(ok, key=lambda r: (r["key"] in h, kinds.count(r["kind"]), r["kind"] == "shade")))
@@ -239,8 +244,8 @@ def layers(q):
     """The pictures of one round: [(image, x, y)] and, for flags, the zoomed answer."""
     mid = (PIC[0] + PIC[1]) / 2
     if q["kind"] == "emoji":
-        n = len(q["emoji"]); size = {2: 490, 3: 400, 4: 330}[n]
-        at = {2: [(280, mid - 30), (800, mid + 30)], 3: [(215, 490), (540, 735), (865, 490)], 4: [(300, 450), (780, 450), (300, 790), (780, 790)]}[n]
+        n = len(q["emoji"]); size = {2: 490, 3: 400, 4: 300}[n]
+        at = {2: [(280, mid - 30), (800, mid + 30)], 3: [(215, 480), (540, 690), (865, 480)], 4: [(300, 435), (780, 435), (300, 745), (780, 745)]}[n]
         ims = []
         for c in q["emoji"]:
             e = QF.emoji_img(c, size); o = Image.new("RGBA", (e.width + 24, e.height + 30), (0, 0, 0, 0))
@@ -277,24 +282,24 @@ def sprites(q, L, lv, lt, think):
         else: out.append(A.Sprite(L["pair"], W / 2, mid, A.lerp(1.12, 1, A.ease_out_cubic(A.prog(rev, 0.12, 0.15))) * pulse))
     out.append(A.Sprite(level_bar(lv, done), W / 2, 215, 1 + (0.05 * math.exp(-rev * 6) if done else 0)))
     if not done:  # the clock
-        w = max(8, int(980 * (1 - lt / think) / 7) * 7); col = YEL if lt < think - 2 * BEAT else RED
+        w = int(870 * (1 - lt / think) / 6) * 6; col = YEL if lt < think - 2 * BEAT else RED
         def bar():
-            im = Image.new("RGBA", (980, 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-            d.rounded_rectangle((0, 0, 979, 33), 17, fill=(0, 0, 0, 140)); d.rounded_rectangle((5, 5, max(29, w - 6), 28), 12, fill=col); return im
-        if w > 28: out.append(A.Sprite(R.cached(("ttclock", w, col), bar), W / 2, 968))
-    pop = A.lerp(0.75, 1, A.ease_out_back(A.prog(lt, 0, 0.2), 2)); y0 = 1090
+            im = Image.new("RGBA", (870, 34), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle((0, 0, 869, 33), 17, fill=(0, 0, 0, 140)); d.rounded_rectangle((5, 5, max(29, w - 6), 28), 12, fill=col); return im
+        if w > 28: out.append(A.Sprite(R.cached(("ttclock", w, col), bar), CX, 925))
+    pop = A.lerp(0.75, 1, A.ease_out_back(A.prog(lt, 0, 0.2), 2)); y0 = 1050
     if q["kind"] == "emoji":
         b = lt / BEAT; shown = {k for at, k in q["hints"] if b >= at}; hot = {k for at, k in q["hints"] if at <= b < at + 0.8 and at}
         im = word_img(q["answer"], () if done else shown, done, () if done else hot)
-        top = 1012; out.append(A.Sprite(im, CX, top + 74 + im.height / 2, 1 + 0.16 * math.exp(-rev * 8) if done else pop))
+        top = 968; out.append(A.Sprite(im, CX, top + 74 + im.height / 2, 1 + 0.16 * math.exp(-rev * 8) if done else pop))
         out.append(A.Sprite(R.pill(q["cat"].upper(), 50, (255, 255, 255)), CX, top + 32, pop)); low = top + 74 + im.height + 60
     else:
         im = txt(q["why"].upper() if done else q["head"].upper(), 108 if done else 92, YEL if done else (255, 255, 255), lines=1)
         out.append(A.Sprite(im, CX, y0, 1 + 0.2 * math.exp(-rev * 8) if done else pop)); low = y0 + im.height / 2 + 75
-    if lv == 0: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1330, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
-    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2), CX, max(low + 40, 1330), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
-    elif done and q.get("note"): out.append(A.Sprite(txt(q["note"].upper(), 72), CX, 1240, 1 + 0.2 * math.exp(-rev * 8)))
-    else: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1280), pop))
+    if lv == 0: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1290, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
+    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2), CX, max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
+    elif done and q.get("note"): out.append(A.Sprite(txt(q["note"].upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))
+    else: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
     if done:
         out += R.confetti(rev, CX, 1000, seed=lv * 13, n=26 if lv < N - 1 else 60)
         k = 9 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]
@@ -351,7 +356,7 @@ def hits(rounds):
         t0 = lv * ROUND; rv = t0 + THINK[lv]
         if lv: out.append((t0, "whoosh", -13, 0))
         for k in (3, 2, 1): out.append((rv - k * BEAT, "tick_hi" if k == 1 else "tick", -13, lv))
-        out += [(rv - BEAT / 2, "tick_hi", -13, lv + 2), (rv - 0.55, "riser", -15, 0), (rv, "correct", -5, lv), (rv, "impact", -8, 0), (rv + 0.02, "stamp", -8, 0)]
+        out += [(rv - BEAT / 2, "tick_hi", -13, lv + 2), (rv - 0.55, "riser", -15, 0), (rv, "correct", -8, lv), (rv, "impact", -9, 0), (rv + 0.02, "stamp", -9, 0)]
         for at, k in rounds[lv].get("hints", []):
             if at: out.append((t0 + at * BEAT, "pop2", -13, lv))
     return out
@@ -364,10 +369,10 @@ def _pitched(a, semi):
 def speech(rounds, voice, tts):
     """[(time, samples, text)]: the prompt at the start of a round, the answer on its beat. A line that would run into the next one is spoken
     faster (up to 1.6) and a prompt that still does not fit is left out; an answer always comes."""
-    sr = R.SR; out, free = [], 0.0
+    sr = R.SR; out, free = [], -0.04  # the first word starts with the first frame
     def fit(text, room):
         for sp in (SPEED, 1.45, 1.6):
-            a = tts(text, voice, speed=sp); loud = np.flatnonzero(np.abs(a) > 0.02); a = a[max(0, loud[0] - int(0.01 * sr)):] if loud.size else a  # no lead-in: the voice is on the beat
+            a = tts(text, voice, speed=sp); a = a * 10 ** ((-16 - R._rms_db(a)) / 20); loud = np.flatnonzero(np.abs(a) > 0.02); a = a[max(0, loud[0] - int(0.01 * sr)):] if loud.size else a  # no lead-in: the voice is on the beat
             if len(a) / sr <= room: return a, True
         return a, False
     for lv, q in enumerate(rounds):
