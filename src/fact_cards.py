@@ -14,6 +14,8 @@ CARDS (all take "label": {"num"|"text", "unit", "sub"}, "note", "scale")
   distance  a line with a moving dot  {"from", "to", "num": the whole line, "marks": [{"num", "name"}], "start": 0, "end": num}
             the dot goes from "start" to "end" on the line's own scale; "label": {"count": true} counts along with it
   share     parts of one whole     {"parts": [{"name", "num", "color"}, ...], "unit"}  2-3 parts, first one at the left
+  picture   our own drawing of something no stock clip shows   {"items": [{"file": "thylacine", "name": optional}, ...]}  1-2 items, files in assets/drawings
+            says OUR DRAWING, NOT TO SCALE, so nobody takes it for a photo; the drawings come in and grow a little, "@2" and "@3" go on
 TRUE SCALE: everything is drawn in proportion to its number (tests/test_fact_cards.py measures the pixels). A picture that cannot be
 to scale needs "scale": false and a "draw" number for each item; the card then says NOT TO SCALE. The end points of a distance line are
 only markers, and the card says so.
@@ -56,6 +58,10 @@ def ball(look, d):
     return im.resize((d, d), Image.LANCZOS)
 
 
+@functools.lru_cache(8)
+def drawing(name): return Image.open(ROOT / "assets" / "drawings" / f"{name}.webp").convert("RGBA")
+
+
 def drawn(s, i): return i["num"] if s.get("scale", True) else i.get("draw", i["num"])
 
 
@@ -80,12 +86,18 @@ def geometry(s, land):
     if s["card"] == "approach":
         b, m = s["body"]["num"], s["mover"]["num"]; bx, y, k = (230, 772, 580 / s["limit"]) if not land else (1000, 560, 560 / s["limit"]); k = min(k, 420 / b)
         return {"x": bx, "y": y, "k": k, "body": b * k, "mover": m * k, "limit": s["limit"] * k, "start": s["start"] * k}
+    if s["card"] == "picture":
+        n = len(s["items"]); y0, h = ((330, 380) if n == 1 else (400, 300)) if land else (580, 350); slot = w / n; out = []
+        if land and n == 1: x0, slot = 840, x1 - 840   # beside the big word, not under it
+        for i, it in enumerate(s["items"]):
+            a = drawing(it["file"]); k = min((slot - 60) / a.width, h / a.height); out.append({"x": x0 + slot * (i + .5), "y": y0 + h / 2, "len": a.width * k, "h": a.height * k})
+        return out
     total = sum(p["num"] for p in s["parts"]); x = x0; out = []
     for p in s["parts"]: l = w * p["num"] / total; out.append({"x": x, "y": y0 + 60, "len": l, "h": 130}); x += l
     return out
 
 
-def small(s): return s.get("note") or ("NOT TO SCALE" if not s.get("scale", True) else {"size": "DRAWN TO SCALE", "distance": "LINE TO SCALE, DOTS ARE NOT", "share": "DRAWN TO SCALE", "approach": "DRAWN TO SCALE"}[s["card"]])
+def small(s): return s.get("note") or ("NOT TO SCALE" if not s.get("scale", True) else {"size": "DRAWN TO SCALE", "distance": "LINE TO SCALE, DOTS ARE NOT", "share": "DRAWN TO SCALE", "approach": "DRAWN TO SCALE", "picture": "OUR DRAWING, NOT TO SCALE"}[s["card"]])
 
 
 def paste(page, look, x, y, d):
@@ -186,7 +198,16 @@ def card_share(page, s, g, u, t):
         page.text(num_text(p, s), (ax, q["y"] + q["h"] + 44), 56, text_col(c), an + "m", "Black", k); page.text(p["name"].upper(), (ax, q["y"] + q["h"] + 98), 38, (255, 255, 255), an + "m", "Bold", k)
 
 
-CARDS = {"size": card_size, "distance": card_distance, "share": card_share, "approach": card_approach}
+def card_picture(page, s, g, u, t):
+    for n, (i, q) in enumerate(zip(s["items"], g)):
+        a = ease(span(t, .02 + .25 * n, .35 + .25 * n)); k = (.93 + .07 * ease(u)) * page.s; b = drawing(i["file"]).resize((max(1, round(q["len"] * k)), max(1, round(q["h"] * k))), Image.LANCZOS)
+        if a < 1: b.putalpha(b.getchannel("A").point(lambda v: round(v * a)))
+        page.im.paste(b, (round(q["x"] * page.s - b.width / 2), round((q["y"] + q["h"] / 2) * page.s) - b.height), b)
+        page.d = ImageDraw.Draw(page.im, "RGBA")
+        if i.get("name"): page.text(i["name"].upper(), (q["x"], q["y"] + q["h"] / 2 + 42), 40, (255, 255, 255), "mm", "Bold", a)
+
+
+CARDS = {"picture": card_picture, "size": card_size, "distance": card_distance, "share": card_share, "approach": card_approach}
 
 
 def frame(s, u, t, w, h, scale=1.0):
@@ -209,6 +230,13 @@ def problems(s):
             if not s["start"] > s["limit"] > (s["body"]["num"] + s["mover"]["num"]) / 2: return ["start must be further out than limit, and limit outside the body"]
             for size in ((1080, 1920), (1920, 1080)): out += M.crossed(frame(s, 1.0, 9.0, *size, .25))
         except Exception as e: out.append(f"cannot be drawn: {type(e).__name__} {str(e)[:120]}")
+        return out
+    if s["card"] == "picture":
+        its = s.get("items") or []
+        if not 1 <= len(its) <= 2: return ["needs 1-2 items"]
+        out += [f'no drawing assets/drawings/{i.get("file")}.webp' for i in its if not (ROOT / "assets" / "drawings" / f'{i.get("file")}.webp').exists()]
+        if not out:
+            for size in ((1080, 1920), (1920, 1080)): out += M.crossed(frame(s, 1.0, 9.0, *size, .25))
         return out
     try:
         its = s.get({"size": "items", "share": "parts", "distance": "marks"}[s["card"]]) or []
@@ -233,6 +261,7 @@ DEMO = {
     "demo-bars": {"card": "size", "shape": "bar", "unit": "DAYS", "items": [{"name": "One year", "num": 88}, {"name": "One day", "num": 176}], "label": {"num": 176, "unit": "DAYS", "sub": "from sunrise to sunrise"}},
     "demo-distance": {"card": "distance", "from": {"name": "Sun", "look": "sun"}, "to": {"name": "Earth", "look": "earth"}, "num": 93, "marks": [{"num": 67, "name": "Venus"}], "label": {"count": True, "unit": "MILLION MILES", "sub": "light needs 8 min 20 s"}},
     "demo-approach": {"card": "approach", "body": {"name": "Earth", "num": 7918, "look": "earth"}, "mover": {"name": "Moon", "num": 2159, "look": "moon"}, "start": 30000, "limit": 11000, "limit_name": "breaks apart here", "label": {"count": True, "unit": "MILES", "sub": "from Earth to the Moon"}},
+    "demo-picture": {"card": "picture", "items": [{"name": "Nicobar pigeon", "file": "nicobar_pigeon"}, {"name": "Dodo", "file": "dodo"}], "label": {"text": "COUSINS", "sub": "both are pigeons"}},
     "demo-share": {"card": "share", "unit": "%", "parts": [{"name": "Nitrogen", "num": 78}, {"name": "all the rest", "num": 22}], "label": {"num": 78, "unit": "%", "sub": "of the air is nitrogen"}},
 }
 
