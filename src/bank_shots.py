@@ -486,16 +486,21 @@ def plan(words):
     ws = [w for l in L for w in l["words"]]   # q = where each word of the shot begins, 0..1
     return [{"shot": c[0], "f0": a, "f1": b, "q": [round((w[1] * FPS - a) / (b - a), 3) for w in ws if a - 2 <= w[1] * FPS < b - 1]} for c, a, b in zip(CUTS, f, f[1:])]
 
+# The picture moved up (part of its height) and the lens widened, so that what matters stays over the captions and the app's own text
+FRAME = {"hook": (.07, 1), "advert": (.06, 1), "scanner_": (.20, .74), "creative": (.12, 1), "signs": (.08, 1), "office_": (.13, 1), "card_lands": (.18, .80), "overdue": (.05, 1), "kill": (.15, .85), "slap": (.17, 1), "judge_": (.17, 1), "flip": (.17, 1), "wall": (.10, 1), "evidence": (.17, 1), "dropped": (.20, 1), "newcard": (.14, 1)}
+
 def render(pl, ks, out, scale, samples, only=()):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); by = {}
     for k in ks:
         p = next(p for p in pl if p["f0"] <= k < p["f1"])
         if not only or p["shot"] in only: by.setdefault(p["shot"], (p, []))[1].append(k)
     for name, (p, fr) in by.items():
-        t0 = time.time(); CUR["q"] = p["q"]; reset(); up = S[name](); s = bpy.context.scene; r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, round(100 * scale); r.use_persistent_data = True; cy = s.cycles; cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transparent_max_bounces, cy.transmission_bounces = 6, 3, 3, 12, 4; cy.sample_clamp_indirect = 4; cy.caustics_reflective = cy.caustics_refractive = False; cy.seed = 7
+        t0 = time.time(); CUR["q"] = p["q"]; reset(); up = S[name](); lens0 = bpy.context.scene.camera.data.lens; s = bpy.context.scene; r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, round(100 * scale); r.use_persistent_data = True; cy = s.cycles; cy.samples = samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .03; cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transparent_max_bounces, cy.transmission_bounces = 6, 3, 3, 12, 4; cy.sample_clamp_indirect = 4; cy.caustics_reflective = cy.caustics_refractive = False; cy.seed = 7
         s.view_settings.look = "AgX - Medium High Contrast"; s.view_settings.exposure = .95; r.image_settings.file_format = "JPEG"; r.image_settings.quality = 95
         for k in fr:
-            t = (k - p["f0"]) / FPS; up((k - p["f0"]) / max(1, p["f1"] - p["f0"] - 1), t); r.filepath = str(out / f"{k:05d}.jpg"); bpy.ops.render.render(write_still=True)
+            t = (k - p["f0"]) / FPS; up((k - p["f0"]) / max(1, p["f1"] - p["f0"] - 1), t); up_, wide = FRAME.get(name, (0, 1)); cd = s.camera.data; cd.shift_y = -up_
+            if wide != 1: cd.lens = lens0 * wide
+            r.filepath = str(out / f"{k:05d}.jpg"); bpy.ops.render.render(write_still=True)
         print(f"SHOT {name} {len(fr)} frames {(time.time() - t0) / len(fr):.1f} s each", flush=True)
 
 if __name__ == "__main__":

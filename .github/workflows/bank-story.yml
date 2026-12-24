@@ -36,7 +36,7 @@ jobs:
     if: needs.plan.outputs.stage != 'voice' && (needs.plan.outputs.from == '' || needs.plan.outputs.only != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 330
-    strategy: {fail-fast: false, max-parallel: 18, matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
