@@ -13,7 +13,7 @@ import sim_core as C
 
 ROOT = Path(__file__).resolve().parent.parent
 import bpy, bmesh
-from mathutils import Vector, Matrix, Euler, noise
+from mathutils import Vector, Matrix, Euler, Quaternion, noise
 
 P = {}  # the plan
 COL = {"skin": (.86, .55, .36), "orange": (1.0, .30, .04), "teal": (.03, .55, .60), "navy": (.05, .09, .22), "white": (.92, .92, .9), "black": (.02, .02, .025),
@@ -333,29 +333,32 @@ def scene_cow():
         groups.append(Copies(join([ball(rad * .97, m, None, scale=(.94, .94, 1.06), seg=14), cyl(.022, .03, m, None, (0, 0, -rad * 1.06), seg=6, r2=.008)])))
     first = groups[0].src.data
     solo = empty(); solo_b = link(bpy.data.objects.new("solo", first.copy()), solo)
-    strings = [tube((0, 0, 0), (0, 0, 1), .01, mat((.95, .95, .95), .8)) for _ in range(14)]
+    strings = [tube((0, 0, 0), (0, 0, 1), .01, mat((.95, .95, .95), .8)) for _ in range(14)]; leash = tube((0, 0, 0), (0, 0, 1), .01, mat((.95, .95, .95), .8)); TWO = 1.3
     pat = [ball(.17, mat((.10, .055, .02), .9), None, scale=(1, 1, .42), seg=16), ball(.11, mat((.10, .055, .02), .9), None, scale=(1, 1, .5), seg=14)]
     T = P["beats"]
 
+    HIGH = 5.4
     def height(t):  # metres the cow is off the grass
         x3, x4 = beat(3, t), beat(4, t)
         h = .16 * smooth(x3, .72, 1.0) + .04 * x4  # she only just hovers until the cow pat is gone
         return h + 95 * max(0, x4 - .47) ** 2.2
 
     def apply(t):
-        i = line_at(t); n = 1 if i <= 1 else max(1, min(total, int(count(t)))) if i in (2, 3) else total
-        gone = i >= 5; h = height(t); wob = math.sin(t * 2.2)
-        one["root"].location = (0, 0, h if not gone else 400); one["root"].rotation_euler = (0, .05 * math.sin(t * 1.3) * min(1, h * 2), .10 * math.sin(t * .8) * min(1, h))
+        i = line_at(t); n = 1 if i == 1 else max(1, min(total, int(count(t)))) if i in (2, 3) else total
+        gone = i in (0, 5); h = height(t) if not gone else HIGH + .15 * math.sin((t if i == 0 else t - P["total"]) * 1.6); wob = math.sin((t if i == 0 else t - P["total"]) * 2.2)  # question and last line: she flies over the next cow
+        one["root"].location = (0, 0, h); one["root"].rotation_euler = (0, .05 * math.sin(t * 1.3) * min(1, h * 2), .10 * math.sin(t * .8) * min(1, h))
         for k, leg in enumerate(one["legs"]): leg.rotation_euler = (0, .42 * math.sin(t * 7 + k * 1.7) * min(1, h * 2.2), 0)
         for c in (one, two):
             c["head"].rotation_euler = (0, .10 * math.sin(t * 1.7) + (.30 if 1 <= i <= 3 and c is one else 0) * smooth(beat(1, t)), .20 * math.sin(t * .9)); c["tail"].rotation_euler = (.5 * math.sin(t * 3.1), 0, 0)
-        two["root"].location = (0, 0, 0) if gone else (0, 500, 0)
-        if gone: two["head"].rotation_euler = (0, .10 * math.sin(t * 1.7) + .35 * (1 - smooth(beat(5, t), .5, 1)), .20 * math.sin(t * .9))
+        two["root"].location = (TWO, 0, 0) if gone else (0, 500, 0)
+        if gone: two["head"].rotation_euler = (0, .10 * math.sin(t * 1.7) + .45, .20 * math.sin(t * .9))
         r = R(n); base = 1.55 if n < 3 else 2.2; ctr = Vector((-.12 + .06 * wob, 0, h + 1.02 + base + r + (0 if n < 3 else .6)))
         solo.location = (ctr.x, 0, ctr.z) if n < 3 else (0, 0, -90)
-        if i <= 1 or gone: solo.location = (-.12 + .06 * wob, 0, lerp(2.06, ctr.z if i == 1 else 2.06, smooth(beat(1, t), 0, .22)))  # low in the question shot, under the text; then the string runs out
+        if i == 1: solo.location = (-.12 + .06 * wob, 0, lerp(2.06, ctr.z, smooth(beat(1, t), 0, .22)))  # the string runs out
+        if gone: solo.location = (TWO - .12 + .06 * wob, 0, 2.06)
+        set_tube(leash, (TWO - .12, 0, 1.45), (TWO - .12 + .06 * wob, 0, 2.06 - rad), .006 if gone else 1e-5)
         lo = 0 if n < 9000 else int(n * .45)
-        if n >= 3 and not gone:
+        if n >= 3:
             buck = [[] for _ in groups]
             for k in range(lo, n):
                 x, y, z, q = dirs[k]
@@ -363,27 +366,28 @@ def scene_cow():
             for G, b in zip(groups, buck): G.set(b)
         else:
             for G in groups: G.set([])
-        few = n < 3 or gone
+        few = n < 3
         for k, s in enumerate(strings):
-            a = k / len(strings) * math.tau; hook = (-.12 + .30 * math.cos(a), .30 * math.sin(a), (h if not gone else 0) + 1.02 + .40)
+            a = k / len(strings) * math.tau; hook = (-.12 + .30 * math.cos(a), .30 * math.sin(a), h + 1.02 + .40)
             if few: set_tube(s, (-.12, 0, 1.45), (solo.location.x, 0, solo.location.z - rad), .006 if k == 0 else 1e-5)
             else: q = .72 * r; set_tube(s, hook, (ctr.x + q * math.cos(a), q * math.sin(a), ctr.z - math.sqrt(max(0, r * r - q * q)) * .96), .012)
-        x4 = beat(4, t); f = max(0, x4 - .10) * (T[4][1] - T[4][0]) if i == 4 else (9 if gone else -1)
+        x4 = beat(4, t); f = max(0, x4 - .10) * (T[4][1] - T[4][0]) if i == 4 else -1
         for k, p in enumerate(pat):
-            z = max(.06 + .09 * k, h0(t) + .95 - 4.9 * max(0, f - .12 * k) ** 2) if f >= 0 else -5; p.location = (1.06 - .03 * k, 0, z if not gone else -5)
+            z = max(.06 + .09 * k, h0(t) + .95 - 4.9 * max(0, f - .12 * k) ** 2) if f >= 0 else -5; p.location = (1.06 - .03 * k, 0, z)
         return cam(t)
 
     def h0(t): return .16 + .04 * beat(4, t)
     def cam(t):
         a = T; close = ((-3.7, -5.2, 1.7), (-.42, 0, 1.42), 50.)
-        far = ((-6, -28, 3.0), (0, 0, 4.0), 42.)
-        k = [(0, close), (a[0][1], ((-2.9, -4.3, 1.9), (-.36, 0, 1.75), 50.)), (a[1][0] + .5, ((-1.7, -2.7, 2.5), (-.10, 0, 2.45), 50.)), (a[1][1], ((-1.2, -2.6, 2.4), (-.10, 0, 2.42), 50.)), (a[2][0] + .1, ((-2.6, -5.6, 1.5), (0, 0, 2.4), 45.)),
+        far = ((-6, -28, 3.0), (0, 0, 4.0), 42.); fly = lambda q: ((-3.4 + 1.0 * q, -23.0 + 1.6 * q, 5.0), (0, 0, HIGH + 1.6), 50.)
+        if line_at(t) == 0: return fly(min(1, t / a[0][1]))
+        k = [(0, close), (a[1][0], ((-2.9, -4.3, 1.9), (-.36, 0, 1.75), 50.)), (a[1][0] + .5, ((-1.7, -2.7, 2.5), (-.10, 0, 2.45), 50.)), (a[1][1], ((-1.2, -2.6, 2.4), (-.10, 0, 2.42), 50.)), (a[2][0] + .1, ((-2.6, -5.6, 1.5), (0, 0, 2.4), 45.)),
              (a[2][1], far), (a[3][0] + .5 * (a[3][1] - a[3][0]), ((-3, -28, 2.0), (0, 0, 4.0), 42.)), (a[3][1], ((-2.5, -10.5, .8), (0, 0, 1.3), 42.)), (a[4][0] + .28 * (a[4][1] - a[4][0]), ((3.4, -5.2, .75), (.45, 0, 1.25), 42.)), (a[4][0] + .5 * (a[4][1] - a[4][0]), ((4, -9, .8), (0, 0, 3.0), 38.))]
         c = track(k, t); h = height(t)
         if beat(4, t) > .47 and line_at(t) == 4:
             x = smooth(beat(4, t), .5, 1); up = h - .8; c = (vlerp(c[0], (5, -30, h * .55 + 2), x), vlerp(c[1], (0, 0, h + 4.5), x), lerp(c[2], 40, x))
         if line_at(t) >= 5:
-            x = smooth(beat(5, t), 0, .92); c = (vlerp((-4.6, -6.4, 1.2), close[0], x), vlerp((-.3, 0, 2.3), close[1], x), 50.)
+            x = smooth(beat(5, t), .28, .95); e = fly(0); c = (vlerp((-3.4, -6.4, 1.2), e[0], x), vlerp((TWO - .5, 0, 1.75), e[1], x), 50.)
         return c
     return apply
 
@@ -438,7 +442,7 @@ def scene_stairs():
         k = max(0.0, x); st = int(k); f = smooth(k - st, .25, .95); who["root"].location = (0, -.62 + (st + f) * RUN + (.30 if st + f > 0 else 0) * min(1, k), 0 if k <= 0 else RISE * (st + f + min(1, k)) - RISE * .0 + .05 * math.sin(f * math.pi)); who["root"].rotation_euler = (0, 0, math.pi)
         walk(who, k if k > 0 else 0, .5 if k > 0 else 0)
         y, z = who["root"].location[1], who["root"].location[2]
-        return ((.95 - .10 * t, y - 3.9 + .06 * t, z + .55), (.36, y + 1.2, z + 1.92), 35.)
+        return ((1.05 - .10 * t, y - 5.6 + .06 * t, z + .62), (.42, y + 1.2, z + 2.92), 35.)
 
     def apply(t):
         i = line_at(t); dot.location = ring.location = (0, 0, -9000); line.set([]); hide(second["root"]); hero["head"].rotation_euler = (-.35, 0, 0)
@@ -503,7 +507,8 @@ def scene_jump():
             ty = -rad - mv * 1.2; return ((d * .22, ty - d, d * .10), (0, ty, d * .03), 40.)
         bpy.context.scene.camera.data.clip_start = .05; W.set((.10, .09, .42), (1.0, .50, .42), .0, .85, .5, amb=(.62, .52, .66)); H = 2.6
         near = (tuple(J + Vector((1.6 - .25 * min(t, T[0][1]) * (i == 0), -10.6 + .30 * min(t, T[0][1]) * (i == 0), RP + 2.3))), tuple(J + Vector((0, -1.2, RP - .25))), 40.); wide = (tuple(J + Vector((3, -33, RP + 5))), tuple(J + Vector((0, 0, 4.2))), 40.)
-        if i == 0: place(0, 0, False, t=t); return near
+        up0 = lambda q: 1.25 * max(0.0, 1 - (q / .55) ** 2)  # q = seconds from the top of the jump
+        if i == 0: place(up0(t), 0, t < .5, t=max(0, t - .7) if t > .7 else None); return near
         if i == 1:
             b = beat(1, t); place(0, smooth(b, .70, .95), False, t=t if b < .55 else None); near = (tuple(J + Vector((1.6 - .25 * T[0][1], -10.6 + .30 * T[0][1], RP + 2.3))), near[1], 40.); return track([(T[1][0], near), (T[1][1], (tuple(J + Vector((2.4, -17, RP + 3.4))), tuple(J + Vector((0, 0, RP - 1.4))), 40.))], t)
         if i == 2:
@@ -513,16 +518,16 @@ def scene_jump():
             b = beat(4, t); f = min(1, b / .16); h = H * .9 * (1 - f * f); hit = sec(4, t) - .16 * (T[4][1] - T[4][0]); planet.location = J + Vector((0, 0, -.9 * (1 - smooth(b, .16, .32)) - (.22 * math.exp(-6 * hit) * math.cos(22 * hit) if hit > 0 else 0)))
             place(h, math.exp(-7 * hit) if hit > 0 else 0, hit < 0); jig = 0 if hit < 0 else .35 * math.exp(-5 * hit) * math.sin(60 * hit)
             return tuple(tuple(x + jig * .3 for x in p) if isinstance(p, tuple) else p for p in track([(0, wide), (T[4][0] + .4, wide), (T[4][1], (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.))], t))
-        b = beat(5, t); f = (b - .34) / .26; solo = 1.5 * max(0, 1 - (2 * f - 1) ** 2) if 0 < f < 1 else 0; place(0, 0, False, smooth(b, .30, .42) * (1 - smooth(b, .70, .85)), solo)
+        b = beat(5, t); left = P["total"] - t; f = (b - .30) / .24; solo = 1.5 * max(0, 1 - (2 * f - 1) ** 2) if 0 < f < 1 else 0; place(up0(left), smooth(1.0 - left, 0, .35) * (left > .55), left < .5, smooth(b, .26, .38) * (1 - smooth(b, .56, .66)), solo if left > .55 else 0)
         lp = ppl[late][0] * RP + J; mid = (tuple(lp + Vector((.9, -6.4, 1.7))), tuple(lp + Vector((0, 0, .55))), 40.)
-        return track([(0, (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0], (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0] + .3 * (T[5][1] - T[5][0]), mid), (T[5][0] + .62 * (T[5][1] - T[5][0]), mid), (T[5][1], near)], t)
+        return track([(0, (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0], (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0] + .3 * (T[5][1] - T[5][0]), mid), (T[5][0] + .56 * (T[5][1] - T[5][0]), mid), (T[5][1], near)], t)
     return apply
 
 
 # ---------------------------------------------------------------- scene 4: the ocean and one bucket
 def scene_ocean():
     V = P["values"]; T = P["beats"]; W = Sky((.98, .62, .38), (1.0, .84, .62), 0, .95); lamp = sun((.80, -.45, .4), 3.8, reach=45); SZ, DEEP = 9.0, 3.2
-    glass = mat((.02, .24, .55), .12, alpha=.80, spec=.8); sand, rock = mat((.86, .66, .36), .95), mat((.62, .50, .36), .95); rng = random.Random(2)
+    glass = mat((.02, .24, .55), .12, alpha=.80, spec=.8); sand, rock = mat((.86, .66, .36), .95), mat((.62, .50, .36), .95); rng = random.Random(2); rng2 = random.Random(9); BED = -2.0
     box((SZ + .5, SZ + .5, .7), mat((.55, .36, .20), .95), None, (0, 0, -DEEP - .65), .10); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=60, y_segments=60, size=SZ / 2)
     for v in bm.verts: v.co.z = -DEEP + .12 + .42 * (noise.noise(v.co * .45) + .5) + (.5 if abs(v.co.x) > 3.4 and v.co.y > 1 else 0) * .6
     mesh_ob(bm, sand)
@@ -530,6 +535,17 @@ def scene_ocean():
     for k in range(20):  # coral and weed
         x, y = rng.uniform(-4.1, 4.1), rng.uniform(-4.2, 4); c = rng.choice(["pink", "orange", "purple", "green", "green"]); e = empty(None, (x, y, -DEEP + .3))
         for j in range(4): capsule(.05, rng.uniform(.3, .7), mat(c, .7), e, ((j - 1.5) * .11, 0, .3), 8).rotation_euler = (0, (j - 1.5) * .3, 0)
+    # what is left when one person has finished after trillions of years: a dry floor to the horizon
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=120, y_segments=120, size=60)
+    for v in bm.verts: v.co.z = .30 * noise.noise(v.co * .35) + .9 * smooth(v.co.y, 5, 45) * noise.noise(v.co * .09)
+    floor = [mesh_ob(bm, sand, None, (0, 45, BED)), cyl(2500, .002, sand, None, (0, 0, BED - .3), seg=256)]
+    for k in range(40): floor.append(ball(rng2.uniform(.12, .55), rock, None, (rng2.uniform(-9, 9), rng2.uniform(-2, 24), BED + .05), scale=(1.2, 1, .7), seg=12))
+    for k in range(26):
+        x, y = rng2.uniform(-7, 7), rng2.uniform(-1.5, 16); c = rng2.choice(["pink", "orange", "purple", "green"])
+        for j in range(4): o = capsule(.05, rng2.uniform(.3, .7), mat(c, .7), None, (x + (j - 1.5) * .11, y, BED + .3), 8); o.rotation_euler = (0, (j - 1.5) * .3, 0); floor.append(o)
+    # the open sea of the question and the first lines: water to the horizon
+    bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=150, y_segments=150, size=60); open_ = mesh_ob(bm, mat((.02, .33, .62), .16, spec=.7), None, (0, 45, 0)); owave = [v.co.copy() for v in open_.data.vertices]
+    far = cyl(2500, .002, mat((.02, .33, .62), .16, spec=.7), None, (0, 0, -.13), seg=256)
     fish = []
     for k in range(12):
         e = empty(); c = rng.choice(["orange", "yellow", "red", "teal"]); ball(.17, mat(c, .4), e, scale=(1.5, .55, 1), seg=14); f = cyl(.13, .20, mat(c, .4), e, (.32, 0, 0), seg=4, r2=.02); f.rotation_euler = (0, -math.pi / 2, 0); f.scale = (1, .3, 1)
@@ -560,46 +576,61 @@ def scene_ocean():
         bpy.context.view_layer.update(); M = d["armL"].matrix_world @ Vector((.10, 0, -.24)); b.location = M + Vector((0, 0, -.05)); b.rotation_euler = (.0, 1.5 * thr, 0); return thr
 
     def apply(t):
-        i = line_at(t); lvl = 0.0; night = 0.0; h, b = (hero, b1); hide(beards["root"]); b2.location = (0, 0, -9000); T5 = beat(5, t)
-        if i == 4: lvl = smooth(beat(4, t), .42, .97)
-        if i == 5: lvl = 1 - smooth(T5, .40, .74)
-        z = -(DEEP + .12) * lvl; amp = .035 * (1 - .6 * lvl); top.hide_render = sides.hide_render = lvl > .995  # really empty at the end of the line
+        i = line_at(t); lvl = 0.0; night = 0.0;  h, b = (hero, b1); hide(beards["root"]); b2.location = (0, 0, -9000); T5 = beat(5, t)
+        if i == 4: lvl = smooth(beat(4, t), .36, .78)  # empty before the voice says how long it took
+        if i == 5: lvl = 1 - smooth(T5, .30, .66)
+        sea = i <= 3 or T5 >= SWAP  # open sea; the basin with everybody around it is another shot
+        open_.hide_render = far.hide_render = beach.hide_render = not sea
+        for o in basin: o.hide_render = sea
+        for e, *_ in fish: hide(e) if sea else None
+        gone = smooth(beat(3, t), .16, .60) if i == 3 else 0.0; dawn = smooth(beat(3, t), .48, .62) if i == 3 else 0.0  # the last drop is out when the voice has said "trillion years"
+        for o in floor: o.hide_render = i != 3
+        open_.location.z = 1.5 * BED * gone; far.location.z = -.13 + 1.5 * BED * gone
+        if gone > .98: open_.hide_render = far.hide_render = True
+        z = -(DEEP + .12) * lvl; amp = .035 * (1 - .6 * lvl); top.hide_render = sides.hide_render = lvl > .995 or sea  # really empty at the end of the line
+        if sea:
+            for v, p in zip(open_.data.vertices, owave): v.co.z = .06 * (math.sin(p.x * 1.6 + t * 2.4) + math.sin(p.y * 1.3 - t * 1.9 + p.x * .4)) - .05
+            open_.data.update()
         for v, p in zip(top.data.vertices, flat): v.co.z = z + amp * (math.sin(p.x * 2.1 + t * 2.4) + math.sin(p.y * 1.7 - t * 1.9))
         top.data.update(); H = max(.02, z + DEEP - .05); sides.scale = (1, 1, H); sides.location = (0, 0, z - H / 2 - .10)  # under the deepest wave, or it shows as dark patches
         scoop = 0
-        if i == 0: scoop = max(0, t - .15) % 1.25 / 1.25 if t < T[0][1] - .3 else 0
+        if i == 0 or (i == 5 and sea): scoop = ((t if i == 0 else t - P["total"]) + .85) % 1.25 / 1.25 if not i == 0 or t < T[0][1] - .3 else 0  # the water is in the air on the first frame
         if i == 1: scoop = (beat(1, t) * 3) % 1 if beat(1, t) < 1 else 0
-        elif i in (2, 3): scoop = (t * (2.2 if i == 2 else 3.0)) % 1
+        elif i == 2 or i == 3 and gone < .97: scoop = (t * (2.2 if i == 2 else 3.0)) % 1
         if i == 3: h, b = beards, b2; hide(hero["root"]); b1.location = (0, 0, -9000)
         thr = pose(h, b, t, scoop); drops = []
-        if i in (0, 1, 2, 3) and .60 < scoop < 1:
-            f = (scoop - .60) * (.75 if i <= 1 else .4) * 2.0
+        if sea and .60 < scoop < 1:
+            f = (scoop - .60) * (.75 if i <= 1 or i == 5 else .4) * 2.0
             for k in range(14): r = random.Random(k + int(t) * 50); drops.append((b.location.x + (1.2 + r.uniform(0, 1.2)) * f * (1.4), b.location.y - (.8 + r.uniform(-.6, .8)) * f * 1.5, b.location.z + (1.7 + r.uniform(-.4, .6)) * f - 4.9 * f * f))
         spin = 0
         if i == 2: spin = beat(2, t) * 5
-        if i == 3: spin = 5 + 9 * beat(3, t); night = smooth(beat(3, t), .25, .75)
-        day = .5 + .5 * math.cos(spin * math.tau) if i in (2, 3) else 1; day = lerp(day, 0, night); A = ((.03, .04, .16), (.16, .12, .34)); B = ((.12, .46, .90), (.98, .78, .56)); W.set(vlerp(A[0], B[0], day), vlerp(A[1], B[1], day), (1 - day) * (1 - .7 * smooth(beat(3, t), .7, 1)), .95, .45, amb=vlerp((.22, .25, .45), (.62, .64, .70), day)); lamp.data.energy = lerp(.9, 3.8, day); lamp.rotation_euler = (.80, -.45 + .5 * math.sin(spin * math.tau), .4)
-        for k, (e, x, y, zz, sp, ph) in enumerate(fish):
+        if i == 3: spin = 5 + 9 * beat(3, t); night = smooth(beat(3, t), .08, .30)
+        day = .5 + .5 * math.cos(spin * math.tau) if i in (2, 3) else 1; day = lerp(lerp(day, 0, night), 1, dawn); A = ((.03, .04, .16), (.16, .12, .34)); B = ((.12, .46, .90), (.98, .78, .56)); W.set(vlerp(A[0], B[0], day), vlerp(A[1], B[1], day), 1 - day, .95, .45, amb=vlerp((.22, .25, .45), (.62, .64, .70), day)); lamp.data.energy = lerp(.9, 3.8, day); lamp.rotation_euler = (.80, -.45 + .5 * math.sin(spin * math.tau) * (1 - dawn), .4)
+        for k, (e, x, y, zz, sp, ph) in enumerate(fish if not sea else []):
             xx = ((x + sp * t + 3.6) % 7.2) - 3.6; bed = -DEEP + .62; zf = min(zz, z - .35); flop = zf < bed; e.location = (xx if not flop else x, y, max(bed, zf) + (.18 * abs(math.sin(t * 9 + ph)) if flop else .06 * math.sin(t * 2 + ph))); e.rotation_euler = (1.3 if flop else 0, 0, 0 if sp < 0 else math.pi)
         wx = 1.4 - .5 * math.sin(t * .35); whale.location = (wx, .4, max(-DEEP + .95, min(-1.35, z - .75))); whale.rotation_euler = (.25 * lvl * math.sin(t * 6), .05 * math.sin(t), .25)
-        G = [[] for _ in crowd]; pl = []; arrive = -1 if i < 4 else smooth(beat(4, t), .06, .36) if i == 4 else 1 - smooth(T5, .72, .86); pour = smooth(T5, .32, .45) if i == 5 else 0
+        if sea: whale.location = (.35, 3.9, -.10 + .10 * math.sin(t * 1.5)); whale.rotation_euler = (0, .04 * math.sin(t * 1.5), .55)  # it comes up to look
+        if gone: whale.location.z = max(BED + .85, whale.location.z + 1.5 * BED * gone); whale.rotation_euler = (.10 * math.sin(t * 5) * gone, whale.rotation_euler[1], .55)
+        G = [[] for _ in crowd]; pl = []; arrive = -1 if i < 4 else smooth(beat(4, t), .06, .36) if i == 4 else (1 if T5 < SWAP else -1); pour = smooth(T5, .22, .35) if i == 5 else 0
         if arrive >= 0:
             for k, (x, y, r, u) in enumerate(ring):
                 q = min(1, max(0, arrive * 1.6 - u * .6)); q = q * (1 + .25 * math.sin(q * math.pi))
                 if q <= .01: continue
                 bob = .12 * abs(math.sin(t * 7 + u * 9)) if i == 4 and beat(4, t) > .42 else .02; face = r + math.pi; m = Matrix.Translation((x, y, .25 + bob)) @ Matrix.Rotation(face, 4, "Z") @ Matrix.Diagonal((q, q, q, 1)); G[k % 8].append(m)
                 dx, dy = math.sin(face) * .30, -math.cos(face) * .30; pl.append(Matrix.Translation((x + dx * q, y + dy * q, .25 + .37 * q + bob)) @ Matrix.Diagonal((q, q, q, 1)))
-                if (i == 4 and beat(4, t) > .42 and (t * 2 + u) % 1 < .30) or (0 < pour < 1 or (i == 5 and .32 < T5 < .70)) and k % 2 == 0:
+                if (i == 4 and beat(4, t) > .42 and (t * 2 + u) % 1 < .30) or (0 < pour < 1 or (i == 5 and .22 < T5 < SWAP)) and k % 2 == 0:
                     f = ((t * 2 + u) % 1) * (.9 if i == 4 else .9); s = -1 if i == 4 else 1; drops.append((x + dx * (1 + 3.4 * f * s), y + dy * (1 + 3.4 * f * s), .70 + 2.0 * f - 4.9 * f * f))
         for c, g_ in zip(crowd, G): c.set(g_)
         pails.set(pl); drop.set(drops)
         base = ((3.4, -9.4, 2.7), (.25, -2.5, 1.0), 40.); wide = ((10.5, -25, 14.0), (0, -.3, -.2), 40.)
-        k = [(0, base), (T[1][1], base), (T[2][0] + 1.0, ((7.5, -17, 7.0), (0, -.5, -.5), 40.)), (T[2][1], ((8.5, -17.5, 7.0), (0, -.5, -.5), 40.)), (T[3][0], ((2.3, -8.0, 1.9), (.15, -3.4, 1.25), 40.)), (T[3][0] + .5 * (T[3][1] - T[3][0]), ((2.0, -7.8, 1.8), (.1, -3.4, 1.3), 40.)), (T[3][1], ((9, -20, 10.0), (0, 0, -.6), 40.)),
-             (T[4][0] + .3 * (T[4][1] - T[4][0]), wide), (T[4][1], ((8.0, -23.5, 16.0), (0, -.3, -.4), 40.)), (T[5][0] + .45 * (T[5][1] - T[5][0]), ((7.0, -22, 15.0), (0, -.3, -.2), 40.)), (T[5][1], base)]
+        k = [(0, base), (T[1][1], base), (T[2][0] + 1.0, ((5.5, -13, 4.0), (0, .5, .3), 40.)), (T[2][1], ((6.5, -14.5, 4.4), (0, .5, .3), 40.)), (T[3][0], ((2.3, -8.0, 1.9), (.15, -3.4, 1.25), 40.)), (T[3][0] + .5 * (T[3][1] - T[3][0]), ((2.0, -7.8, 1.8), (.1, -3.4, 1.3), 40.)), (T[3][1], ((5, -14.5, 5.0), (0, 0, .6), 40.)), (T[4][0], ((9, -20, 10.0), (0, 0, -.6), 40.)),
+             (T[4][0] + .3 * (T[4][1] - T[4][0]), wide), (T[4][1], ((8.0, -23.5, 16.0), (0, -.3, -.4), 40.)), (T[5][0] + SWAP * (T[5][1] - T[5][0]), ((7.0, -22, 15.0), (0, -.3, -.2), 40.)), (T[5][0] + SWAP * (T[5][1] - T[5][0]), ((3.0, -8.6, 2.3), (.2, -2.7, 1.2), 40.)), (T[5][1], base)]
         return track(k, t)
-    rim = mat((.74, .50, .22), .95); earthy = mat((.40, .24, .12), .95)
+    rim = mat((.74, .50, .22), .95); earthy = mat((.40, .24, .12), .95); SWAP = .72
+    beach = box((60, 3.9, DEEP + 1.0), rim, None, (0, -(SZ / 2 + 2.2), -DEEP / 2 - .27), .12); had = set(bpy.data.objects)  # the beach he stands on by the open sea
     for s in (-1, 1): box((SZ + 8.4, 3.9, DEEP + 1.0), rim, None, (0, s * (SZ / 2 + 2.2), -DEEP / 2 - .27), .12); box((3.9, SZ + .6, DEEP + 1.0), rim, None, (s * (SZ / 2 + 2.2), 0, -DEEP / 2 - .27), .12)
     for s in (-1, 1): box((.12, SZ + .5, DEEP - .1), earthy, None, (s * (SZ / 2 + .22), 0, -DEEP / 2 - .12)); box((SZ + .5, .12, DEEP - .1), earthy, None, (0, s * (SZ / 2 + .22), -DEEP / 2 - .12))
+    basin = [o for o in bpy.data.objects if o not in had]
     return apply
 
 
@@ -619,6 +650,17 @@ def frame_box(s, w, parent=None):
     for a in (-1, 1):
         for b in (-1, 1): box((s + w, w, w), m, e, (0, a * s / 2, s / 2 + b * s / 2)); box((w, s + w, w), m, e, (a * s / 2, 0, s / 2 + b * s / 2)); box((w, w, s + w), m, e, (a * s / 2, b * s / 2, s / 2))
     return e
+
+
+def parasol(parent, loc, r=1.45, high=.85, ribs=8):
+    """A round sunshade: striped cloth that hangs down between the ribs, open from below."""
+    bm = bmesh.new(); N, M = ribs * 8, 10; rows = []
+    for j in range(M + 1):
+        a = j / M * 1.35; rows.append([bm.verts.new((r * math.sin(a) / math.sin(1.35) * (1 - .035 * math.sin(k / 8 * math.pi) ** 2 * j / M) * math.cos(k / N * math.tau), r * math.sin(a) / math.sin(1.35) * (1 - .035 * math.sin(k / 8 * math.pi) ** 2 * j / M) * math.sin(k / N * math.tau),
+                                                     high * (math.cos(a) - math.cos(1.35)) / (1 - math.cos(1.35)) + (.07 * math.sin(k / 8 * math.pi) ** 2 if j == M else 0))) for k in range(N)])
+    for j in range(M):
+        for k in range(N): f = bm.faces.new((rows[j][k], rows[j + 1][k], rows[j + 1][(k + 1) % N], rows[j][(k + 1) % N])); f.material_index = (k // 8) % 2
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-4); o = mesh_ob(bm, mat("red", .7), parent, loc); o.data.materials.append(mat("white", .7)); ball(.06, mat("white"), o, (0, 0, high + .02), seg=12); return o
 
 
 def scene_box():
@@ -649,7 +691,7 @@ def scene_box():
     D = Vector((6000, 0, 0)); sea = cyl(2500, .002, mat((.02, .34, .58), .15, spec=.7), None, D + Vector((0, 0, 0)), seg=256); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=80, y_segments=40, size=1)
     for v in bm.verts: x, y = v.co.x * 40, v.co.y * 12 - 8; v.co = Vector((x, y, -.062 * (y - 1.0 + .5 * math.sin(x * .35)) + .05 * noise.noise(Vector((x, y, 0)) * .8)))
     mesh_ob(bm, mat((.80, .58, .28), .95), None, D); sitter = person("teal"); sitter["root"].location = D + Vector((-.9, -4.6, .36)); sitter["root"].rotation_euler = (0, 0, math.pi - .5)
-    um = empty(None, D + Vector((-2.9, -1.7, .14))); cyl(.045, 2.6, mat("white"), um, (0, 0, 1.3), seg=12); dome = cyl(1.5, .55, mat("red", .7), um, (0, 0, 2.55), seg=28, r2=.05); tw = box((.9, 1.7, .04), mat("yellow", .9), None, D + Vector((-.9, -4.55, .34)), .01)
+    um = empty(None, D + Vector((-2.9, -1.7, .14))); cyl(.045, 2.6, mat("white"), um, (0, 0, 1.3), seg=12); dome = parasol(um, (0, 0, 2.25)); tw = box((.9, 1.7, .04), mat("yellow", .9), None, D + Vector((-.9, -4.55, .34)), .01)
     big = box((78.2, 78.2, 78.2), None, None, D); big.data.materials.append(packed(.55)); rings = [(ob := mesh_ob(torus(1, .035), mat("white", .4, emit=.3), None, D)) for _ in range(3)]; spray = Copies(join([ball(4.2, mat("white", .8), seg=10)])); f1 = Vector((26, 420, 0))
     hero["head"].rotation_euler = (0, 0, 0)
 
@@ -669,7 +711,7 @@ def scene_box():
         for r_ in rings: r_.hide_render = i != 4
         sset(bpy.context.scene.eevee, use_gtao=not (i == 4 or i == 5 and b < .50))  # so far from the origin it drew rows of dark dashes on the sand
         if i == 0:
-            q = smooth(t, .15, 1.2) * (1 - smooth(t, 2.2, 3.0)); hero["armR"].rotation_euler = (0, -.22 - 2.0 * q - .3 * math.sin(t * 12) * q, 0); fill(-60 + 32 * smooth(t, .6, T[0][1]), t); return ((-4.6 + .25 * t, -13.6 + .22 * t, 2.6), (.1, 0, 2.05), 44.)
+            q = 1 - smooth(t, 1.6, 2.4); hero["armR"].rotation_euler = (0, -.22 - 2.0 * q - .3 * math.sin(t * 12) * q, 0); fill(len(spots) + 20, t); return ((-4.6 + .25 * t, -13.6 + .22 * t, 2.6), (.1, 0, 2.05), 44.)
         if i == 1:
             n = count(t); fill(n - 28 * max(0, 1 - n / 60), t); hero["head"].rotation_euler = (-.3 * smooth(b, 0, .15), 0, .9 * smooth(b, 0, .15)); base = ((-4.6 + .25 * T[0][1], -13.6 + .22 * T[0][1], 2.6), base[1], 44.); return track([(T[1][0], base), (T[1][1], ((3.8, -12.6, 5.2), (0, 0, 2.3), 44.))], t)
         if i in (2, 3):
@@ -686,7 +728,7 @@ def scene_box():
             c = (tuple(D + Vector((.2, -12.5, 1.9))), tuple(D + Vector((-.35, 0, 2.9))), 34.)
             if i == 5: q = smooth(b, 0, .35); c = (vlerp(c[0], tuple(D + Vector((.4, -7.4, 1.25))), q), vlerp(c[1], tuple(D + Vector((-.9, -3.4, .95))), q), 36.); sitter["armL"].rotation_euler = (0, .22 + .9 * q, 0); sitter["armR"].rotation_euler = (0, -.22 - .9 * q, 0)
             return c
-        spray.set([]); fill(-60, t); x = smooth(b, .5, 1); up = 1 - smooth(b, .82, 1); hero["armR"].rotation_euler = (0, -.22 - (2.3 + .3 * math.sin(t * 14)) * up, 0); return (vlerp((-3.0, -8.0, 1.5), base[0], x), vlerp((-1.3, -3.6, 1.0), base[1], x), 44.)
+        spray.set([]); fill(len(spots) + 20, t); x = smooth(b, .5, 1); hero["armR"].rotation_euler = (0, -2.22 - .3 * math.sin((t - P["total"]) * 12), 0); return (vlerp((-3.0, -8.0, 1.5), base[0], x), vlerp((-1.3, -3.6, 1.0), base[1], x), 44.)
     return apply
 
 
@@ -706,7 +748,7 @@ def pizza_mesh():
 
 
 def scene_pizza():
-    V = P["values"]; T = P["beats"]; W = Sky((.004, .004, .02), (.03, .02, .10), 1.0, .6); sun((.80, -.55, .35), 4.0, reach=60); RM = 7.0; M = moon(RM, None, (0, 0, -RM), craters=260, seg=400, seed=12, deep=.42, dark=.72, flat=.05); M.rotation_euler = (.2, .1, .4)
+    V = P["values"]; T = P["beats"]; W = Sky((.004, .004, .02), (.03, .02, .10), 1.0, .6); sun((.80, -.55, .35), 4.0, reach=60); RM = 7.0; M = moon(RM, None, (0, 0, -RM), craters=260, seg=400, seed=12, deep=.16, dark=.72, flat=.05); M.rotation_euler = (.2, .1, .4)
     me = pizza_mesh(); piz = Copies(me, turned=True); N = 1050; size = RM * math.sqrt(4 * math.pi / N) * 1.07; pts = []
     for k in range(N): z = 1 - 2 * (k + .5) / N; a = k * 2.399963; q = math.sqrt(1 - z * z); pts.append(Vector((q * math.cos(a), q * math.sin(a), z)))
     hero = person("orange"); hero["root"].rotation_euler = (0, 0, .15); mates = [person(c) for c in ("teal", "purple", "yellow", "red")]; E = earth(5.0, None, (23, 67, -1.5), tilt=(.3, 0, 3.6)); ec = cyl(.001, .001, mat("red"))
@@ -731,7 +773,7 @@ def scene_pizza():
         if i != 4: stack.set([]); hero["root"].location = (0, 0, .02 if i in (0, 5) and (i == 0 or b > .85) else .10); hero["head"].rotation_euler = (0, 0, idle); hero["armL"].rotation_euler = (-1.0, .1, 0); hero["armR"].rotation_euler = (-1.0, -.1, 0)
         for m in mates: m["root"].location = (0, 0, -9000)
         holds.location = (0, -.27, .47 if i in (0, 5) else .51) if i != 4 else (0, 0, -9000); holds.rotation_euler = (.35 + .12 * math.sin(t * 5), 0, t * .8)
-        if i == 0: lay(-20); hero["root"].location = (0, 0, .02 + .16 * abs(math.sin(t * 4.2)) * (.3 < t < 1.8)); holds.location.z += hero["root"].location[2]; return first(t)
+        if i == 0: lay(N + 20); hero["root"].location = (0, 0, .02 + .16 * abs(math.sin(t * 4.2)) * (.3 < t < 1.8)); holds.location.z += hero["root"].location[2]; return first(t)
         base = first(T[0][1])
         if i == 1: lay(lerp(-1, 40, smooth(b, .02, 1))); return track([(T[1][0], base), (T[1][1], ((-2.2, -11, 4.0), (0, 0, -.9), 40.))], t)
         if i == 2: lay(lerp(40, 62, b)); return track([(0, ((-2.2, -11, 4.0), (0, 0, -.9), 40.)), (T[2][0], ((-2.2, -11, 4.0), (0, 0, -.9), 40.)), (T[2][1], ((-4, -29, 4), (0, 0, -6.2), 40.))], t)
@@ -745,11 +787,14 @@ def scene_pizza():
                 nn = int(H / .118) if k == 0 else int(H * .92 / .118)
                 st += [tuple(G + Vector((x + .035 * math.sin(j * 1.7 + k), y + .035 * math.cos(j * 2.3), j * .118))) for j in range(nn)]
             stack.set(st); lo = (tuple(G + Vector((-2.0, -7.6, 1.5))), tuple(G + Vector((-.1, 0, 1.55))), 34.); hi = (tuple(G + Vector((-3.6, -11.0, 1.0))), tuple(G + Vector((0, 4, 6.4))), 24.); return track([(0, lo), (T[4][0] + .12 * (T[4][1] - T[4][0]), lo), (T[4][0] + .55 * (T[4][1] - T[4][0]), hi), (T[4][1], (tuple(G + Vector((-3.9, -12.0, 1.0))), tuple(G + Vector((0, 4, 7.0))), 24.))], t)
-        lay(N, max(1e-6, smooth(b, .05, .80))); return track([(0, wide), (T[5][0], wide), (T[5][0] + .35 * (T[5][1] - T[5][0]), wide), (T[5][1], first(0))], t)
+        lay(N + 20, smooth(b, .05, .62)) if b < .66 else lay((N + 20) * smooth(b, .74, .99) ** 2 * (b > .74) - 20 * (b <= .74)); return track([(0, wide), (T[5][0], wide), (T[5][0] + .35 * (T[5][1] - T[5][0]), wide), (T[5][1], first(0))], t)
     return apply
 
 
-SCENES = {"cow": scene_cow, "stairs": scene_stairs, "jump": scene_jump, "ocean": scene_ocean, "box": scene_box, "pizza": scene_pizza}
+sys.modules["sim_scenes"] = sys.modules[__name__]  # Blender runs this file as __main__; the second six use the same kit and the same plan
+import sim_scenes2 as S2
+SCENES = {"cow": scene_cow, "stairs": scene_stairs, "jump": scene_jump, "ocean": scene_ocean, "box": scene_box, "pizza": scene_pizza,
+          "mice": S2.scene_mice, "spoon": S2.scene_spoon, "noodle": S2.scene_noodle, "popcorn": S2.scene_popcorn, "cloud": S2.scene_cloud, "ants": S2.scene_ants}
 
 
 # ---------------------------------------------------------------- render

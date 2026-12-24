@@ -73,8 +73,8 @@
     "to": "years_all",
     "sig": 3,
     "at": [
-     0.42,
-     0.95
+     0.36,
+     0.78
     ],
     "ease": "lin"
    },
@@ -249,16 +249,30 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "simulated-whatif-shorts builder (writer)"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
+  "key": "60fe47399f304a59"
  },
  "render": {
   "file": "sim-004.mp4",
-  "sha256": "885197943ac93e6fb22a79460b1fb338b7ce61d16b228db1d860f0974a50c420",
-  "key": "bbd3eff1e7969675",
+  "sha256": "d95518d1b6c7cf289a5f986136bb2aa571597df572132d7b98ab18a182810da0",
+  "key": "b82a823fa2a62f2b",
   "seconds": 22.3,
-  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
-  "heard": ""
+  "looked": "Claude (sprint/sim-shorts-go-live, after the review) looked at the frames of this file, 2026-12-24; the lead approved the look on an earlier render",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "d95518d1b6c7cf289a5f986136bb2aa571597df572132d7b98ab18a182810da0",
+   "misheard": [
+    {
+     "model": "faster-whisper small.en",
+     "second": 21.4,
+     "script": "put",
+     "heard": "pick"
+    }
+   ]
+  }
  }
 }

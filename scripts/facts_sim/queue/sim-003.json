@@ -56,7 +56,23 @@
      0.5
     ],
     "ease": "out"
-   }
+   },
+   "tags": [
+    {
+     "text": "ONE AIR MOLECULE",
+     "at": [
+      0,
+      0.36
+     ]
+    },
+    {
+     "text": "RED BAR: HOW FAR EARTH MOVES",
+     "at": [
+      0.74,
+      1
+     ]
+    }
+   ]
   },
   {
    "text": "Then we land, and Earth moves right back. The total is zero.",
@@ -247,16 +263,23 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "simulated-whatif-shorts builder (writer)"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer); afterwards two labels were put on the picture and checked, text, sources and numbers are the same",
+  "key": "c333e7cbc24171ee"
  },
  "render": {
   "file": "sim-003.mp4",
-  "sha256": "bcde0163a74e90e2cea99e321887805bc68416238769a0da341902535682e01e",
-  "key": "6b6568644d384911",
+  "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
+  "key": "c455f9a7382cc817",
   "seconds": 21.5,
-  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
-  "heard": ""
+  "looked": "Claude (sprint/sim-shorts-go-live, after the review) looked at the frames of this file, 2026-12-24; the lead approved the look on an earlier render",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "816b7dc437e9d1ca33010b19a597403fee50681bf80f6a28fc08a4eb8104051e",
+   "misheard": []
+  }
  }
 }

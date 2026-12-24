@@ -16,6 +16,7 @@ ROOT = C.ROOT
 FPS, GAP = 30, .22
 TIME_LIMIT = 6 * 3600  # Blender seconds
 YELLOW = (255, 221, 0)
+NOTE_PX = 54  # the assumption line: at least 5% of the picture width, readable on a phone
 
 
 def beats_of(script, durs):
@@ -72,11 +73,17 @@ def mono(d, text, cx, y, f):
     for c, w in zip(text, ws): d.text((x + w * k / 2, y), c, font=f, fill=(255, 255, 255), anchor="mm"); x += w * k
 
 
+def tag_png(text):
+    """A short label under the counter that names what the picture shows."""
+    im = Image.new("RGBA", (1080, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f = fit(text, "Bold", 54, 800); w = f.getlength(text) + 70
+    d.rounded_rectangle((540 - w / 2, 8, 540 + w / 2, 100), 30, fill=YELLOW); d.text((540, 54), text, font=f, fill=(8, 10, 20), anchor="mm"); return im
+
+
 def note_png(text):
     """The main assumption, up to two lines, left of the buttons of the app."""
-    im = Image.new("RGBA", (1080, 120), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f, ls = R.wrap(d, text, "Bold", 38, 760, 2); ws = text.split()
+    im = Image.new("RGBA", (1080, 160), (0, 0, 0, 0)); d = ImageDraw.Draw(im); f, ls = R.wrap(d, text, "Bold", NOTE_PX, 860, 2); ws = text.split()
     if len(ls) == 2: ls = min(([" ".join(ws[:k]), " ".join(ws[k:])] for k in range(1, len(ws))), key=lambda x: max(map(f.getlength, x)))  # no single word on line two
-    for i, ln in enumerate(ls): d.text((500, 28 + i * 48), ln, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(8, 10, 20))
+    for i, ln in enumerate(ls): d.text((500, 40 + i * 64), ln, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(8, 10, 20))
     return im
 
 
@@ -101,13 +108,16 @@ def overlay(im, script, pl, caps, t, tmp):
     if t < hook_end + .05:
         pop = 1 if t > .16 else 1.0 + .10 * (1 - t / .16)  # already readable on frame 0, settles in 0.16 s
         c = once("card", lambda: question_card(q)); c = c if pop == 1 else c.resize((int(1080 * pop), int(440 * pop)))
-        im.paste(c, (540 - c.width // 2, 400 - c.height // 2), c)
+        im.paste(c, (540 - c.width // 2, script.get("card_y", 400) - c.height // 2), c)
     else:
         r = C.count_at(pl["counter"], beats, t)
         c = once(("plate", r[2] if r else None, r[0] if r else ""), lambda: plate(r[2] if r else None, r[0] if r else "", script["title"])); im.paste(c, (0, 180), c)
         if len(_cache) > 60:
             for k in [k for k in _cache if k[0] == "plate"][:30]: del _cache[k]
-        n = once("note", lambda: note_png(script["note"])); im.paste(n, (0, 1490), n)
+        n = once("note", lambda: note_png(script["note"])); im.paste(n, (0, 1480), n)
+        i = max(k for k, b in enumerate(beats) if b[0] <= t + 1e-6); x = (t - beats[i][0]) / (beats[i][1] - beats[i][0])
+        for g in script["lines"][i - 1].get("tags") or [] if i else []:
+            if g["at"][0] <= x <= g["at"][1]: p = once(("tag", g["text"]), lambda: tag_png(g["text"])); im.paste(p, (0, 490), p)
     for a, b, ws, hi in caps:
         if a <= t < b: c = once(("cap", ws, hi), lambda: cap_img(ws, hi, tmp)); im.paste(c, (40, 1230), c); break
     return im
