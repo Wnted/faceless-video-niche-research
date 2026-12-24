@@ -8,6 +8,8 @@
 - at least one sound per 3 s and no gap of 3 s without one; every cut has its own sound (a test checks this);
 - 22 to 28 s, 165 to 190 spoken words a minute, no pause in the voice over 0.2 s (longer ones are cut out).
 
+The measured pace is stored as `render.pace`; without it (an animatic) `ready_error()` refuses the file. Most shots are about 1.2 to 1.6 s, quicker than the 1.5 to 2.5 s asked for: the longest is what the rule guards, because the owner found the first ones too slow.
+
 What a rule cannot measure, so look for it in the animatic: every line makes something worse or odder, the character reacts, the camera changes place and size, the end pays off something from the start, and the last shot ends on the first frame.
 
 Measured in the finished files (run 51585274411, 2026-12-24):
@@ -21,7 +23,7 @@ Measured in the finished files (run 51585274411, 2026-12-24):
 Two speech-to-text models wrote all three down. One of them heard "Past" as "Pass" three times in sim-001; every other difference is only the way a number is written. No person has listened yet. Whether the new pace keeps more people is not known before they are posted.
 
 ## Write a fast script
-Seven to fourteen short lines. `hook_shots` and `shots` on each line are lists of `{"view", "at", "sfx"}`: the view is a function in the scene (src/sim_fast_scenes.py), `at` is a word of the line or a share of it, `sfx` is a list of `[seconds after the cut, sound, loudness]` with names from src/sim_sounds.py or src/sfx.py. `note_line` is the one line that shows the assumption, 70 px high, once. `speed` is the reading speed, `bed` the rhythm under the voice (it opens up and gets louder with the story, and dips under every word). The number plate still comes from the calculation.
+Seven to fourteen short lines. `hook_shots` and `shots` on each line are lists of `{"view", "at", "sfx"}`: the view is a function in the scene (src/sim_fast_scenes.py), `at` is a word of the line or a share of it, `sfx` is a list of `[seconds after the cut, sound, loudness]` with names from src/sim_sounds.py or src/sfx.py. `note_line` is the one line that shows the assumption, 70 px high, once. Cuts on a word and captions follow the spoken `say` text, and a word after a breath starts where the voice does (`word_times`, `words_of`); no caption runs over a full stop. `note_y` 440 puts the assumption under the number, where the title of the app cannot cover it. `speed` is the reading speed, `bed` the rhythm under the voice (it opens up and gets louder with the story, and dips under every word). The number plate still comes from the calculation.
 
 Build a scene with `Stage` in src/sim_fast.py: `S.view("name")` holds one shot, everything it does not show is hidden, so each shot can be a different place. The kit has faces with blinking eyes, a cow, a dog, a gull, people, balloons, bursts, wind and a plane.
 

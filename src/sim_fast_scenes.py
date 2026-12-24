@@ -146,7 +146,7 @@ def scene_cow():
     @S.view("up")
     def _(s, u, d):  # the camera hangs in the sky, she comes at it until her nose is at the lens; the strings run on past it
         farm(); sky(); h = 2.6 + 10.6 * u ** 1.7; cowdo(s, (0, 0, h), (.2 * osc(s, 2), .15, 0), 1.0, 3.2, look=(-.2, .9), wide=1.42, small=.62, jaw=1.0, ears=(-1.0, .8), head=(0, .5, .1 * osc(s, 5)), neck=(0, .55, 0)); B.put((V["balloons"], (0, 0, -900))); S.show(farmer, (1.0, -1.3, 0), (0, 0, .3), 1.72); pose(farmer, L=(0, 2.4, 0), R=(0, 2.4, 0), head=(-.8, 0, 0))
-        ST.draw([((-.12 + .3 * math.cos(a), .3 * math.sin(a), h + 1.42), (-.12 + 9.0 * math.cos(a), 9.0 * math.sin(a), h + 30)) for a in (k * math.tau / 16 for k in range(16))], .02); S.put(wind, streaks((0, 0, 9), s, 40, 46, 2.6, 5, 5)); return (-2.9, -2.6, 17.0), (-.6 * u, .1, lerp(h * .75, h + 1.1, u)), 25. + 9 * u, .5 * u
+        ST.draw([((-.12 + .3 * math.cos(a), .3 * math.sin(a), h + 1.42), (-.12 + 9.0 * math.cos(a), 9.0 * math.sin(a), h + 30)) for a in (k * math.tau / 16 for k in range(16) if k not in (9, 10, 11))], .02); S.put(wind, streaks((0, 0, 9), s, 40, 46, 2.6, 5, 5)); return (-2.9, -2.6, 17.0), (-.6 * u, .1, lerp(h * .75, h + 1.1, u)), 25. + 9 * u, .5 * u
 
     @S.view("house")
     def _(s, u, d):  # past the chimney, where the dog ended up
@@ -251,7 +251,7 @@ def scene_stairs():
     def _(s, u, d):  # it dives in from behind the camera, takes the bread and leaves over the lens
         W.set(*DAY, amb=(.62, .66, .70)); ahead(-0.45); S.show(field); S.show(home, (-3.0, 4.2, 0), (0, 0, .3)); S.show(air_, (0, -46, 6)); steps(0, 90); run = 1.7 * max(0, s - .92); p = climb(hero, 56 + s * 1.2 + 2 * run, .4 + .5 * (run > 0)); p = p - V3(0, 2 * run * RUN, 2 * run * RISE); hit = .62; a = s > hit; food.scale = (1.7 if not a else .001,) * 3; food.rotation_euler = (1.3, 0, .6); hero["armR"].rotation_euler = (-2.0 + (.6 * osc(s, 3) if a else 0), .10, 0); hero["armL"].rotation_euler = (-1.6 + .5 * osc(s, 4) * (run > 0) if a else -.2, .3, 0)
         look = (-.5, .3) if not a else (.3 * osc(s, 1.2), 1.0 - .4 * u); face(hero, look=look, wide=1.05 + .3 * a, small=1 - .25 * a, brow=.4 + .6 * a, mouth=(1.2, .3) if not a else (1.15, 1.25), tilt=.6 * a); hero["head"].rotation_euler = (-.25 * a, .1 * osc(s, 5) * a, 0); hand = p + V3(-.12, .34, .80); cam = p + V3(-1.35, 1.70, 1.10)
-        x = s / hit if not a else (s - hit) / .55; g = cam.lerp(hand, smooth(x, 0, 1)) + V3(-.55 * (1 - x), .2, .55 * (1 - x)) if not a else hand + V3(.75 * x + .3 * x * x, 1.6 * x, .35 * x + 1.5 * x * x); S.show(bird, g, (0, .3 if not a else -.35, math.pi / 2 if not a else -math.pi / 2 + .3), 1.0); flap(bird, s, 5.5, .8); prey.scale = (1.35 if a else .001,) * 3; j = shake(s, hit, .03); hero["root"].location += V3(0, 2 * run * RUN * .55, 2 * run * RISE * .55); return cam + V3(.15 * u, 0, 0) + j, p + V3(.02, run * .25, .72 + .16 * smooth(u, .4, .8)) + j, 27., .05 - .08 * u
+        x = s / hit if not a else (s - hit) / .55; g = cam.lerp(hand, smooth(x, 0, 1)) + V3(-.55 * (1 - x), .2, .55 * (1 - x)) if not a else hand + V3(.75 * x + .3 * x * x, 1.6 * x, .35 * x + 1.5 * x * x); S.show(bird, g, (0, .3 if not a else -.35, math.pi / 2 if not a else -math.pi / 2 + .3), 1.0); flap(bird, s, 5.5, .8); prey.scale = (1.35 if a else .001,) * 3; j = shake(s, hit, .03); hero["root"].location = p + V3(0, 2 * run * RUN * .42, 2 * run * RISE * .42 + .05 * abs(osc(s, 2)) * (run > 0)); return cam + V3(.15 * u, 0, 0) + j, p + V3(.02, run * .08, .80 + .16 * smooth(u, .4, .8)) + j, 27., .05 - .08 * u
 
     @S.view("everest")
     def _(s, u, d):  # the climber has fought for weeks, he strolls past
@@ -288,7 +288,7 @@ def scene_stairs():
     @S.view("trip")
     def _(s, u, d):  # eight meters of beard over the steps, and a foot on it
         ahead(-0.45); space((.42, .44, .60)); steps(-40, 60); S.show(E1, (-20, 40, -110)); hit = .24; f = max(0, s - hit); k = 1 + 1.6 * min(s, hit); p = climb(old, k, .8); fall = smooth(f, 0, .40)
-        if f > 0: S.show(old, p + V3(0, .42 * fall, .10 * math.sin(fall * math.pi) - .02), (-1.15 * fall, 0, math.pi)); pose(old, L=(-2.4 * fall, .4 + .4 * osc(s, 4), 0), R=(-2.4 * fall, .4 - .4 * osc(s, 4), 0), legs=(.7 * fall, .3 * fall), head=(-.75 * fall, 0, 0))
+        if f > 0: S.show(old, p + V3(0, .10 * fall, .30 * math.sin(fall * math.pi) - .04 * fall), (-.95 * fall, 0, math.pi - .5 * fall)); pose(old, L=(-.4 * fall, .4 + 1.9 * fall + .4 * osc(s, 4), 0), R=(-.4 * fall, .4 + 1.9 * fall - .4 * osc(s, 4), 0), legs=(-1.0 * fall + .3 * osc(s, 5) * fall, -.6 * fall - .3 * osc(s, 5) * fall), head=(.70 * fall, 0, 0))
         face(old, look=(0, .3), wide=1 + .35 * (f > 0), small=1 - .3 * (f > 0), brow=1 if f > 0 else -.2, mouth=(1.1, 1.2 if f > 0 else .2)); c = chin(old); n = 24; whisk(old, [c, c + V3(.28, .05, -.25)] + [at(k - 2 - j) + V3(.34 * math.sin(j * .55), 0, .06 + .02 * math.sin(j * 3)) + V3(0, .12 * osc(s * 2, 1, j * .1) * (f > 0), 0) for j in range(0, n)], r=1.0)
         j = shake(s, hit + .32, .08); return p + V3(-1.35 + .3 * u, 1.9 - .2 * u, 1.75) + j, p + V3(.08, -.7 + .45 * u, .22) + j, 25., .10 - .16 * u
 
@@ -297,7 +297,7 @@ def scene_stairs():
         ahead(0.3); space((.46, .48, .64)); steps(-160, 1); S.show(E1, (-14, -150, -108)); k = min(0.0, -3.0 + 4.2 * s); p = climb(old, k, .7); up = smooth(s, .62, .85); old["armL"].rotation_euler = (-.1, .22 + 2.5 * up + .2 * osc(s, 3) * up, 0); old["armR"].rotation_euler = (-.1, -.22 - 2.5 * up + .2 * osc(s, 3) * up, 0); old["head"].rotation_euler = (-.12 * up, 0, 0); hop = .10 * abs(osc(s, 2)) * up; old["root"].location = p + V3(0, 0, hop)
         face(old, look=(0, .5), wide=1.1, brow=.8, blink=0, mouth=(1.45, .3 + .75 * up)); c = chin(old); whisk(old, [c, c + V3(.12, .06, -.28), c + V3(.22, .02, -.62)] + [at(k - 1 - j) + V3(.30 * math.sin(j * .6) + .1, 0, .07) for j in range(0, 20)], r=.95)
         for q, cc in enumerate(conf): S.put(cc, burst(p + V3(0, .2, .9), s - .66, 16, 2.6, .05, q, 1.0, 2.5, 1.6))
-        if s > .95: S.show(flag, at(0) + V3(-.50, .02, 1.5 * max(0, 1 - (s - .95) / .14)), (0, .22 * math.exp(-5 * max(0, s - 1.09)) * osc(s, 5), .3), .95); fl.rotation_euler = (0, 0, .3 * osc(s, 2.2))
+        if s > .95: S.show(flag, at(0) + V3(-.40, .02, 1.5 * max(0, 1 - (s - .95) / .14)), (0, .22 * math.exp(-5 * max(0, s - 1.09)) * osc(s, 5), math.pi - .35), .95); fl.rotation_euler = (0, 0, .3 * osc(s, 2.2))
         return V3(.75 - .3 * u, 2.55 - .3 * u, 1.25), V3(0, .05, .92), 27., .06 - .10 * u
 
     @S.view("gap")
@@ -466,11 +466,11 @@ def scene_jump():
 
     @S.view("molecule")
     def _(s, u, d):  # true scale: dive from one molecule to the red bar in front of it
-        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(s, (-.8, .2)); mol.rotation_euler = (0, .10 * osc(s, .5), 0); crowd_mol.location = (.6 * osc(s, .3), 0, .5 * osc(s, .4)); q = smooth(u, .30, 1.0); k = math.exp(lerp(math.log(13.5), math.log(mv * 60), q)); tiny(k); return BAR + V3(k * .30, -k, k * .12), BAR + V3(0, 0, k * .02), 32., .5 * q
+        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); gauge(s, (-.8, .2)); mol.rotation_euler = (0, .10 * osc(s, .5), 0); crowd_mol.location = (.6 * osc(s, .3), 0, .5 * osc(s, .4)); q = smooth(u, .30, 1.0); k = math.exp(lerp(math.log(13.5), math.log(mv * 30), q)); tiny(k); return BAR + V3(k * .30, -k, k * .12), BAR + V3(0, 0, k * .02), 32., .5 * q
 
     @S.view("bar")
     def _(s, u, d):
-        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); see = smooth(u, .45, .6); gauge(s, (lerp(-.95, -.1, see), .1), 1 + .35 * see, (lerp(.6, 1.0, see), lerp(.15, .8, see)), .40 * (1 - see)); bar.location = BAR + V3(0, 0, mv * .10 * osc(s, 9) * math.exp(-3 * s)); k = mv * lerp(12, 4.6, smooth(u, 0, .7)); tiny(k); return BAR + V3(-k * .22, -k, k * .16), BAR + V3(mv * .85, 0, mv * .10), 36., -.30 + .22 * smooth(u, 0, .7)
+        W.set((.03, .05, .16), (.10, .22, .50), 0, 1.0); see = smooth(u, .45, .6); gauge(s, (lerp(-.95, -.1, see), .1), 1 + .35 * see, (lerp(.6, 1.0, see), lerp(.15, .8, see)), .40 * (1 - see)); bar.location = BAR + V3(0, 0, mv * .10 * osc(s, 9) * math.exp(-3 * s)); k = mv * lerp(12, 5.4, smooth(u, 0, .7)); tiny(k); return BAR + V3(-k * .22, -k, k * .16), BAR + V3(mv * 1.10, 0, -mv * .22), 36., -.30 + .22 * smooth(u, 0, .7)
 
     @S.view("fall")
     def _(s, u, d):  # eight billion pairs of shoes, straight down on the lens
