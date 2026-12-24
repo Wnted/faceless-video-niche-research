@@ -146,7 +146,7 @@ def make(a, seed, made, made_p, path, s):
         import facts, guard
         ready = C.READY / s["render"]["file"]; arms = {"format": "absurd", "absurd_voice": s["voice"]}; fp = guard.fingerprint(s["title"], hook_layout="absurd", caption_look="absurd", voice=s["voice"], theme_format="absurd")
         out = ROOT / a.out; out.mkdir(exist_ok=True); mp4 = out / f"{ch}-{dt.datetime.now(dt.timezone.utc):%Y%m%d-%H%M}.mp4"; shutil.copyfile(ready, mp4)
-        meta = {"file": mp4.name, "title": f"{s['title']} #absurd #shorts", "description": description(s), "category": "absurd", "seed": seed, "arms": arms, "fp": fp, "duration": s["render"]["seconds"], "tiktok_caption": f"{s['title']} #absurd #3danimation #comedy", "ai_label": True, "tags": s["tags"], "script": s["id"]}
+        meta = {"file": mp4.name, "title": f"{s['title']} #absurd #shorts", "description": description(s), "category": "absurd", "seed": seed, "arms": arms, "fp": fp, "duration": s["render"]["seconds"], "tiktok_caption": f"{s['title']} #absurd #3danimation #comedy", "ai_label": True, "yt_category": "24", "tags": s["tags"], "script": s["id"]}
         mp4.with_suffix(".json").write_text(json.dumps(meta, indent=2))
     except Exception as e:
         print("absurd story failed, making the normal Short:", repr(e)[:300])

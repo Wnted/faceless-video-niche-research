@@ -482,6 +482,12 @@ def make_fact(a, seed, rng, path, sc):
         import sim_core
         sim = None if sc.get("post_until") or sc.get("follows") else sim_core.pick(made)
         if sim and make_sim(a, seed, made, made_p, *sim): return
+    if not (sc.get("post_until") or sc.get("follows")):  # absurd 3D stories (docs/absurd-shorts.md): off unless data/absurd_shorts.json says so for this channel
+        import absurd_core
+        story = absurd_core.pick(made, ch)
+        if story:
+            import absurd_shorts
+            if absurd_shorts.make(a, seed, made, made_p, *story): return
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],
