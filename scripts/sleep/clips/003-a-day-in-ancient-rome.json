@@ -472,7 +472,7 @@
   ],
   "roman glass 8-8": [
    "art:glass.0-20-55",
-   "art:smith.40-10-55"
+   "art:smith.15-30-65"
   ],
   "roman loom 8-9": [
    "art:loom.10-10-60",
@@ -604,7 +604,7 @@
   ],
   "roman aqueduct land 10-7": [
    "art:aqueduct_land",
-   "art:aqueduct_land.50-5-50"
+   "art:aqueduct_land.5-30-55"
   ],
   "roman water shares 10-8": [
    "art:water_shares",
@@ -624,7 +624,7 @@
   ],
   "roman writing table 10-12": [
    "art:writing_table.10-35-50",
-   "art:writing_table.35-10-55"
+   "art:writing_table.25-25-65"
   ],
   "roman pb8026 10-13": [
    "pb:8026",
@@ -4128,7 +4128,7 @@
     ]
    }
   },
-  "art:smith.40-10-55": {
+  "art:smith.15-30-65": {
    "file": "assets/rome/smith.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -4136,10 +4136,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.4,
-     0.1,
-     0.95,
-     0.65
+     0.15,
+     0.3,
+     0.8,
+     0.95
     ]
    }
   },
@@ -4884,7 +4884,7 @@
     "fit": "cover"
    }
   },
-  "art:aqueduct_land.50-5-50": {
+  "art:aqueduct_land.5-30-55": {
    "file": "assets/rome/aqueduct_land.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -4892,10 +4892,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.5,
      0.05,
-     1.0,
-     0.55
+     0.3,
+     0.6,
+     0.85
     ]
    }
   },
@@ -5016,7 +5016,7 @@
     ]
    }
   },
-  "art:writing_table.35-10-55": {
+  "art:writing_table.25-25-65": {
    "file": "assets/rome/writing_table.webp",
    "sec": 20,
    "by": "Drawn for this video",
@@ -5024,10 +5024,10 @@
    "frame": {
     "fit": "cover",
     "crop": [
-     0.35,
-     0.1,
+     0.25,
+     0.25,
      0.9,
-     0.65
+     0.9
     ]
    }
   },
