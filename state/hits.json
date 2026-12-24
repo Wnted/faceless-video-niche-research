@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1076,
-  "ripe": 17,
+  "baseline": 1042,
+  "ripe": 19,
   "judged": true,
   "hits": [],
   "flops": [
@@ -45,11 +45,11 @@
   "idea_switch": false,
   "judged_on": "engaged",
   "baseline_engaged": 352,
-  "last_updated": "2026-12-23T12:21:50.468024+00:00"
+  "last_updated": "2026-12-24T09:32:13.526865+00:00"
  },
  "facts": {
-  "baseline": 576,
-  "ripe": 13,
+  "baseline": 546.0,
+  "ripe": 14,
   "judged": true,
   "hits": [
    {
@@ -74,7 +74,7 @@
     "id": "ZUzYZ5g9kM0",
     "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
     "script_id": "146",
-    "views": 1002,
+    "views": 1003,
     "engaged": 387,
     "x": 3.7,
     "published": "2026-12-20T20:23:14.006331+00:00"
@@ -103,7 +103,7 @@
   "idea_switch": false,
   "judged_on": "engaged",
   "baseline_engaged": 105.5,
-  "last_updated": "2026-12-23T12:21:50.905789+00:00"
+  "last_updated": "2026-12-24T09:32:13.959481+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -112,7 +112,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-23T12:21:50.980084+00:00"
+  "last_updated": "2026-12-24T09:32:14.029724+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -121,6 +121,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-23T12:21:51.053267+00:00"
+  "last_updated": "2026-12-24T09:32:14.102443+00:00"
  }
 }
