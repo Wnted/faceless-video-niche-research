@@ -101,7 +101,7 @@ Dates, cron lines, upload counts, live videos and sleep 001, 002, 006 and 010 we
 
 | Place | Script | Old place | New title (old title) |
 |---|---|---|---|
-| 1 | 019 | 4 | How Long Would You Survive on Every Planet, and What Gets You First? (What Would Kill You First on Every Planet?, now the reserve title) |
+| 1 | 019 | 4 | How Long Would You Survive on Every Planet, and What Gets You First? (What Would Kill You First on Every Planet?) |
 | 2 | 020 | 5 | Where Is Voyager 1 Right Now, and What Surrounds It? (What Is Voyager 1 Flying Through Right Now?) |
 | 3 | 012 | 1 | same |
 | 4 | 009 | 6 | same |

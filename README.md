@@ -20,8 +20,8 @@ timer, reveal, neural voice), uploads to YouTube, and publishes each video as a 
    - **Important:** uploads from an unverified API project are locked to *private* until the project passes
      YouTube's free API compliance audit. Apply: https://support.google.com/youtube/contact/yt_api_form
      Until approved, upload Shorts manually from the Releases page (same mp4 + title).
-2. **TikTok:** set the account region to the US/an eligible Creator Rewards country. Each day open the repo's
-   **Releases** on your phone, download the mp4, post with `tiktok_caption.txt`. (TikTok's API only allows
+2. **TikTok:** Creator Rewards is not available to this account (docs/money-research.md), so TikTok is reach, not income. Never
+   claim another country for the account. Each day open the repo's **Releases** on your phone, download the mp4, post with `tiktok_caption.txt`. (TikTok's API only allows
    public auto-posting for audited apps.)
 3. Actions → enable workflows → run `produce` once manually to test.
 
