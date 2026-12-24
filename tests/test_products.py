@@ -1,7 +1,7 @@
 """Products: the book text is well formed, listings match the build, preflight finds what it should find, and the site has
 no empty slots. Tests marked `built` need `python products/build_all.py` first (products.yml runs it) and skip without it.
 Run: python -m pytest -q tests/test_products.py"""
-import re, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 import pytest
 
@@ -30,7 +30,19 @@ def test_every_story_has_sources_and_every_source_is_cited():
     for s in STORIES:
         cited = {int(n) for n in re.findall(r"\[(\d+)\]", body(s))}
         assert cited == set(range(1, len(s["refs"]) + 1)), s["id"]
-        assert all(st in ("o", "m") for _, st in s["refs"]), s["id"]    # opened, or matched in search results
+        assert all(st == "o" for _, st in s["refs"]), s["id"]    # the source was opened and the passage was read
+
+
+def test_every_reference_is_on_record():
+    """sources.json: the address opened for each printed reference, and what became of the 143 first-edition ones."""
+    rec = {r["story"]: r for part in json.loads((ROOT / "products/book2_text/sources.json").read_text(encoding="utf-8")).values() for r in part}
+    assert set(rec) == {s["id"] for s in STORIES}
+    for s in STORIES:
+        r = rec[s["id"]]
+        assert [fb2.smart(x["reference"]) for x in r["now"]] == [t for t, _ in s["refs"]], s["id"]
+        assert all(x["opened"].startswith("https://") and x["supports"] for x in r["now"]), s["id"]
+        assert all(x["status"] in ("opened", "replaced") and (x["reason"] or x["status"] == "opened") for x in r["original"]), s["id"]
+    assert sum(len(r["original"]) for r in rec.values()) == 143
 
 
 def test_every_diagram_is_used_once():

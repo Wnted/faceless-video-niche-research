@@ -1,5 +1,5 @@
 # The Major Moons, One by One
-title: The Major Moons, One Evening at Each | {length} Space Documentary for Sleep
+title: The Major Moons of the Solar System, One by One | {length} Space Documentary for Sleep
 alt_title: A Slow Visit to the Great Moons, From Ours to Charon | {length} Space Documentary for Sleep
 thumb_text: SOME HIDE OCEANS
 thumb_subject: moons
