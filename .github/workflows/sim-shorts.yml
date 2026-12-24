@@ -6,9 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
+      animatic: {description: 'quick low resolution look: every third frame, small, no release', default: false, type: boolean}
   push:   # a change only gets a look at a few frames of every script
     branches: [main]
-    paths: [src/sim_scenes.py, src/sim_scenes2.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
+    paths: [src/sim_scenes.py, src/sim_scenes2.py, src/sim_fast.py, src/sim_fast_scenes.py, src/sim_sounds.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
 permissions: {contents: read}
 jobs:
   look:
@@ -49,7 +50,7 @@ jobs:
           python - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re
           ids = json.loads(os.environ["IDS"]); assert ids and all(re.fullmatch(r"sim-\d{3}", x) for x in ids), ids
-          print("ids=" + json.dumps(ids)); print("jobs=" + json.dumps([{"id": x, "piece": k} for x in ids for k in range(8)]))
+          print("ids=" + json.dumps(ids)); print("jobs=" + json.dumps([{"id": x, "piece": k, "start": 3 * k} for x in ids for k in range(8)]))
           P
           for x in $(python -c "import json,os;print(*json.loads(os.environ['IDS']))"); do python src/sim_shorts.py --id "$x" --stage voice; done
       - uses: actions/upload-artifact@v4
@@ -64,7 +65,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plans, path: work}
       - run: bash scripts/apt_install.sh blender libegl1 libegl-mesa0 && blender --version | head -1
-      - run: blender -b --factory-startup -noaudio -P src/sim_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale 1 | grep -E "SIM|rror|line "
+      - run: blender -b --factory-startup -noaudio -P src/sim_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ inputs.animatic && format('{0}::24', matrix.job.start) || format('{0}::8', matrix.job.piece) }} --scale ${{ inputs.animatic && '0.35' || '1' }} | grep -E "SIM|rror|line "
         shell: bash
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ matrix.job.id }}-${{ matrix.job.piece }}", path: frames, retention-days: 3}
@@ -82,12 +83,14 @@ jobs:
         with: {name: plans, path: work}
       - uses: actions/download-artifact@v4
         with: {pattern: "frames-${{ matrix.id }}-*", path: work, merge-multiple: true}
-      - run: python src/sim_shorts.py --id ${{ matrix.id }} --stage finish --out out
-      - run: pip install -q faster-whisper && python tools/sim_listen.py out/${{ matrix.id }}.mp4 --out out   # speech-to-text, no person listens
+      - run: python src/sim_shorts.py --id ${{ matrix.id }} --stage finish --out out ${{ inputs.animatic && '--draft' || '' }}   # stops on a shot over 3 s or too few sounds (sim_core.pace)
+      - if: ${{ !inputs.animatic }}
+        run: pip install -q faster-whisper && python tools/sim_listen.py out/${{ matrix.id }}.mp4 --out out   # speech-to-text, no person listens
       - uses: actions/upload-artifact@v4
         with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 14}
   review:   # like space-library: a private draft release with everything to look at. Delete it after the review
     needs: [voice, video]
+    if: ${{ !inputs.animatic }}
     runs-on: ubuntu-latest
     permissions: {contents: write}
     steps:

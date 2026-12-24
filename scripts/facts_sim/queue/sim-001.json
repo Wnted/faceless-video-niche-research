@@ -4,81 +4,468 @@
  "scene": "cow",
  "voice": "am_michael",
  "title": "How Many Balloons Would Lift a Cow?",
- "hook": "How many party balloons would lift a cow?",
+ "hook": "How many balloons would lift a cow?",
  "hook_text": "HOW MANY BALLOONS LIFT A COW?",
  "claim": "It takes about 56,000 helium party balloons to lift a 681 kilo cow, before counting the rubber",
- "note": "HELIUM LIFT ONLY. RUBBER AND STRING NOT COUNTED",
- "surprise": 4,
+ "note": "HELIUM LIFT ONLY, RUBBER NOT COUNTED",
+ "surprise": 7,
  "lines": [
   {
-   "text": "One balloon, 11 inches wide and full of helium, lifts just 12 grams.",
+   "text": "One lifts 12 grams. She hasn't noticed.",
+   "say": "One lifts twelve grams. She hasn't noticed.",
    "num": {
     "label": "GRAMS LIFTED",
+    "from": 0,
     "to": "lift_g",
-    "sig": 2,
     "at": [
-     0.45,
-     0.9
+     0.0,
+     0.35
     ],
-    "ease": "lin"
-   }
+    "ease": "lin",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "one",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "squeak",
+       0.22
+      ],
+      [
+       0.55,
+       "boing",
+       0.2
+      ]
+     ]
+    },
+    {
+     "view": "chew",
+     "at": "She",
+     "sfx": [
+      [
+       0,
+       "pop2",
+       0.25
+      ],
+      [
+       0.7,
+       "plop",
+       0.14
+      ]
+     ]
+    }
+   ]
   },
   {
-   "text": "This cow weighs 681 kilos. So keep tying.",
+   "text": "A hundred? They steal her bell.",
    "num": {
     "label": "BALLOONS",
     "from": 1,
-    "to": 20000,
-    "ease": "in",
+    "to": "hundred",
     "at": [
-     0.0,
-     1.0
-    ]
-   }
+     0,
+     0.35
+    ],
+    "ease": "out"
+   },
+   "shots": [
+    {
+     "view": "bell",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "whoosh",
+       0.25
+      ],
+      [
+       0.95,
+       "snap",
+       0.4
+      ],
+      [
+       1.0,
+       "cowbell_away",
+       0.32
+      ]
+     ]
+    }
+   ]
   },
   {
-   "text": "At about 56,000 balloons, before you even count the rubber, her feet leave the grass.",
+   "text": "Fill the living room: 2,600.",
+   "say": "Fill the living room. Twenty-six hundred.",
+   "num": {
+    "label": "BALLOONS",
+    "from": 100,
+    "to": "room",
+    "at": [
+     0,
+     0.7
+    ],
+    "ease": "out",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "room",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "squeak",
+       0.25
+      ],
+      [
+       0.8,
+       "squeak",
+       0.2
+      ],
+      [
+       1.5,
+       "squeak",
+       0.25
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Goodbye, dog.",
+   "shots": [
+    {
+     "view": "dog",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "crack",
+       0.35
+      ],
+      [
+       0.35,
+       "yelp",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "20,000? The fence leaves first.",
+   "say": "Twenty thousand? The fence leaves first.",
+   "num": {
+    "label": "BALLOONS",
+    "from": 2600,
+    "to": "twenty",
+    "at": [
+     0,
+     0.45
+    ],
+    "ease": "out"
+   },
+   "shots": [
+    {
+     "view": "fence",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "whoosh",
+       0.25
+      ],
+      [
+       0.45,
+       "crack",
+       0.35
+      ],
+      [
+       0.95,
+       "crack",
+       0.35
+      ],
+      [
+       1.4,
+       "crack",
+       0.35
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "But this cow weighs 681 kilos.",
+   "say": "But this cow weighs six hundred eighty-one kilos.",
+   "num": {
+    "label": "KILOS OF COW",
+    "from": 0,
+    "to": "cow",
+    "at": [
+     0,
+     0.5
+    ],
+    "ease": "out"
+   },
+   "shots": [
+    {
+     "view": "scale",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "stamp",
+       0.35
+      ],
+      [
+       0.75,
+       "spring",
+       0.28
+      ],
+      [
+       1.5,
+       "moo",
+       0.26
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "So keep tying. At 56,000, her feet leave the grass.",
+   "say": "So keep tying. At fifty-six thousand, her feet leave the grass.",
    "num": {
     "label": "BALLOONS",
     "from": 20000,
     "to": "balloons",
-    "sig": 2,
     "at": [
-     0.0,
-     0.72
+     0,
+     0.5
     ],
-    "ease": "out"
-   }
+    "ease": "in",
+    "sig": 2
+   },
+   "shots": [
+    {
+     "view": "tying",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "rocket",
+       0.22
+      ],
+      [
+       0.5,
+       "squeak",
+       0.18
+      ]
+     ]
+    },
+    {
+     "view": "hooves",
+     "at": "56,000",
+     "sfx": [
+      [
+       0,
+       "riser",
+       0.25
+      ],
+      [
+       0.75,
+       "pop4",
+       0.3
+      ]
+     ]
+    },
+    {
+     "view": "whoa",
+     "at": "leave",
+     "sfx": [
+      [
+       0,
+       "moo_panic",
+       0.36
+      ]
+     ]
+    }
+   ]
   },
   {
-   "text": "Then she drops one kilo of cow pat. Now 83 balloons have nothing to lift, and up she goes.",
+   "text": "Then she poops. One kilo.",
+   "shots": [
+    {
+     "view": "poop",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "slide_down",
+       0.2
+      ],
+      [
+       0.45,
+       "plop",
+       0.4
+      ]
+     ]
+    },
+    {
+     "view": "splat",
+     "at": "One",
+     "sfx": [
+      [
+       0,
+       "slide_down",
+       0.16
+      ],
+      [
+       0.42,
+       "splat",
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "That's 83 balloons too many. Up she goes!",
+   "say": "That's eighty-three balloons too many. Up she goes!",
    "num": {
     "label": "SPARE BALLOONS",
     "from": 0,
     "to": "spare",
-    "sig": 2,
     "at": [
-     0.3,
-     0.65
+     0,
+     0.4
     ],
-    "ease": "lin"
+    "ease": "lin",
+    "sig": 2
    },
-   "sfx": [
-    [
-     0.2,
-     "pop1"
-    ],
-    [
-     0.5,
-     "whoosh"
-    ]
+   "shots": [
+    {
+     "view": "strings",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "heartbeat",
+       0.35
+      ],
+      [
+       0.9,
+       "riser",
+       0.28
+      ]
+     ]
+    },
+    {
+     "view": "up",
+     "at": "Up",
+     "sfx": [
+      [
+       0,
+       "rocket",
+       0.42
+      ],
+      [
+       0.35,
+       "moo_panic",
+       0.25
+      ]
+     ]
+    }
    ]
   },
   {
-   "text": "Down in the field, the next cow is already asking.",
+   "text": "Past the house. Past a bird. Past a plane.",
    "num": {
     "hide": true
-   }
+   },
+   "shots": [
+    {
+     "view": "house",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "whoosh",
+       0.35
+      ],
+      [
+       0.3,
+       "bark",
+       0.28
+      ]
+     ]
+    },
+    {
+     "view": "bird",
+     "at": "Past a bird",
+     "sfx": [
+      [
+       0,
+       "whoosh",
+       0.25
+      ],
+      [
+       0.2,
+       "cry",
+       0.26
+      ]
+     ]
+    },
+    {
+     "view": "plane",
+     "at": "Past a plane",
+     "sfx": [
+      [
+       0,
+       "propeller",
+       0.42
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "And her bell? Right there.",
+   "shots": [
+    {
+     "view": "spot",
+     "at": 0,
+     "sfx": [
+      [
+       0,
+       "ding",
+       0.22
+      ],
+      [
+       0.3,
+       "gasp",
+       0.3
+      ]
+     ]
+    },
+    {
+     "view": "chase",
+     "at": "Right",
+     "sfx": [
+      [
+       0,
+       "cowbell",
+       0.25
+      ],
+      [
+       0.35,
+       "whoosh",
+       0.25
+      ]
+     ]
+    }
+   ]
   }
  ],
  "calc": {
@@ -117,6 +504,55 @@
     "unit": "m",
     "source": "assumption",
     "quote": "11 inch balloon, a common party size, taken as a full round ball"
+   },
+   {
+    "name": "hundred",
+    "value": "100",
+    "unit": "balloons",
+    "source": "assumption",
+    "quote": "the first guess in the story"
+   },
+   {
+    "name": "twenty",
+    "value": "20000",
+    "unit": "balloons",
+    "source": "assumption",
+    "quote": "a stop on the way in the story"
+   },
+   {
+    "name": "living_room",
+    "value": "5 * 4 * 2.5",
+    "unit": "cubic metres",
+    "source": "assumption",
+    "quote": "a living room of 5 by 4 metres, 2.5 metres high, nothing in it"
+   },
+   {
+    "name": "packed",
+    "value": "0.6",
+    "unit": "of the space",
+    "source": "assumption",
+    "quote": "balls that lie loosely packed fill about 60 percent of a space, the rest is air"
+   },
+   {
+    "name": "bell_g",
+    "value": "1000",
+    "unit": "g",
+    "source": "assumption",
+    "quote": "a cow bell of one kilo"
+   },
+   {
+    "name": "dog_kg",
+    "value": "30",
+    "unit": "kg",
+    "source": "assumption",
+    "quote": "a big dog"
+   },
+   {
+    "name": "fence_kg",
+    "value": "200",
+    "unit": "kg",
+    "source": "assumption",
+    "quote": "the loose piece of fence in the picture"
    }
   ],
   "steps": [
@@ -151,23 +587,72 @@
     "unit": "balloons per kilo dropped"
    },
    {
-    "name": "inches",
-    "expr": "wide / 0.0254",
-    "unit": "inches"
-   },
-   {
     "name": "pat",
     "expr": "1",
     "unit": "kg, assumed for the joke"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
+   },
+   {
+    "name": "hundred_g",
+    "expr": "hundred * lift_g",
+    "unit": "g lifted by 100 balloons, more than the bell"
+   },
+   {
+    "name": "room",
+    "expr": "living_room * packed / volume",
+    "unit": "balloons in the living room"
+   },
+   {
+    "name": "room_kg",
+    "expr": "room * lift",
+    "unit": "kg lifted by them, more than the dog"
+   },
+   {
+    "name": "twenty_kg",
+    "expr": "twenty * lift",
+    "unit": "kg lifted by 20,000 balloons, more than the fence"
    }
   ],
   "says": [
-   {
-    "line": 1,
-    "phrase": "11 inches",
-    "value": "inches",
-    "is": 11
-   },
    {
     "line": 1,
     "phrase": "12 grams",
@@ -176,19 +661,39 @@
    },
    {
     "line": 2,
+    "phrase": "A hundred",
+    "value": "hundred",
+    "is": 100,
+    "tol": 0
+   },
+   {
+    "line": 3,
+    "phrase": "2,600",
+    "value": "room",
+    "is": 2600
+   },
+   {
+    "line": 5,
+    "phrase": "20,000",
+    "value": "twenty",
+    "is": 20000,
+    "tol": 0
+   },
+   {
+    "line": 6,
     "phrase": "681 kilos",
     "value": "cow",
     "is": 681,
     "tol": 0
    },
    {
-    "line": 3,
-    "phrase": "56,000 balloons",
+    "line": 7,
+    "phrase": "56,000",
     "value": "balloons",
     "is": 56000
    },
    {
-    "line": 4,
+    "line": 9,
     "phrase": "83 balloons",
     "value": "spare",
     "is": 83
@@ -224,26 +729,36 @@
    "checked": "opened"
   }
  ],
- "true_scale": "The balloon cloud is drawn to scale: 56,000 balls of 28 cm, loosely packed, next to a 2.5 m cow.",
+ "true_scale": "The balloon heaps are drawn to scale: balls of 28 cm, loosely packed, next to a 2.5 m cow. The rest is a cartoon.",
  "fact_check": {
-  "date": "2026-12-24",
-  "pass": 2,
-  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
-  "key": "a213624918adf651"
+  "pass": 1,
+  "by": "written by sprint/sim-shorts-pace (Claude), waits for a second check"
  },
- "render": {
-  "file": "sim-001.mp4",
-  "sha256": "fbed9b351ddd56c963738ddde84b2c6931738dc665e9170f1d5c26038ba136e5",
-  "key": "9d587f388e726499",
-  "seconds": 27.2,
-  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
-  "heard": {
-   "how": "speech-to-text",
-   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
-   "date": "2026-12-24",
-   "sha256": "fbed9b351ddd56c963738ddde84b2c6931738dc665e9170f1d5c26038ba136e5",
-   "misheard": []
+ "card_y": 1330,
+ "bed": "bounce",
+ "speed": 1.03,
+ "note_line": 1,
+ "hook_shots": [
+  {
+   "view": "fly",
+   "at": 0,
+   "sfx": [
+    [
+     0,
+     "moo_panic",
+     0.34
+    ],
+    [
+     0.75,
+     "cowbell",
+     0.16
+    ],
+    [
+     1.4,
+     "whoosh",
+     0.2
+    ]
+   ]
   }
- },
- "card_y": 1420
+ ]
 }

@@ -208,8 +208,8 @@ def crowd_mesh(shirt, arms_up=False):
     return join(p["objs"], "person_" + shirt)
 
 
-def cow():
-    """Holstein, about 2.5 m long, 1.4 m at the hip, head towards -x. Feet at z = 0."""
+def cow(face=None):
+    """Holstein, about 2.5 m long, 1.4 m at the hip, head towards -x. Feet at z = 0. face(d, head): builds other eyes and ears (src/sim_fast.py)."""
     root = empty(); d = {"root": root}; w = bpy.data.materials.new("cowhide"); w.use_nodes = True; nt = w.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .75
     tc = nt.nodes.new("ShaderNodeTexCoord"); ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 1.55; ns.inputs["Detail"].default_value = 1.0
     mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (3.35, 1.2, .4); r = nt.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position = .49; r.color_ramp.elements[1].position = .505
@@ -227,9 +227,11 @@ def cow():
     ball(.235, w, head, (0, 0, 0), scale=(1.05, .95, 1)); ball(.19, white, head, (-.20, 0, -.09), scale=(1.15, .86, .85)); ball(.165, pink, head, (-.35, 0, -.13), scale=(.8, 1.12, .82))
     for s in (-1, 1):
         ball(.022, dark, head, (-.475, s * .065, -.10), scale=(.6, 1, 1.2), seg=10)
-        ball(.062, mat("white", .2), head, (-.15, s * .155, .09), seg=14); ball(.040, mat("black", .1), head, (-.182, s * .180, .095), seg=12)
-        e = ball(.13, mat((.03, .03, .03), .8), head, (.05, s * .30, .08), scale=(.5, 1.15, .7), seg=14); e.rotation_euler = (s * .3, 0, 0)
+        if not face:
+            ball(.062, mat("white", .2), head, (-.15, s * .155, .09), seg=14); ball(.040, mat("black", .1), head, (-.182, s * .180, .095), seg=12)
+            e = ball(.13, mat((.03, .03, .03), .8), head, (.05, s * .30, .08), scale=(.5, 1.15, .7), seg=14); e.rotation_euler = (s * .3, 0, 0)
         h = cyl(.045, .19, mat((.85, .78, .62), .4), head, (.04, s * .12, .28), seg=14, r2=.012); h.rotation_euler = (-s * .35, 0, 0)
+    if face: face(d, head)
     d["legs"] = []
     for x, s in ((-.5, -1), (-.5, 1), (.55, -1), (.55, 1)):
         leg = empty(root, (x, s * .24, .86)); capsule(.105, .56, w, leg, (0, 0, -.36), 16, taper=1.25); cyl(.112, .14, dark, leg, (0, 0, -.79), seg=18, r2=.092); d["legs"].append(leg)
@@ -300,98 +302,6 @@ def moon(r, parent=None, loc=(0, 0, 0), craters=170, seg=160, seed=4, deep=1.0, 
     return mesh_ob(bm, m, parent, loc)
 
 
-# ---------------------------------------------------------------- scene 1: balloons and a cow (true scale)
-def scene_cow():
-    V = P["values"]; total = int(V["balloons"]); rad = V["wide"] / 2
-    Sky((.16, .46, .90), (.74, .90, 1.0), strength=.75, horizon=.42); sun((.75, -.35, .5), 4.0, reach=70)
-    ground = cyl(120, 1, mat((.17, .42, .075), .95), None, (0, 0, -.5), seg=96)
-    rng = random.Random(3); tufts = [capsule(.02, .11, mat((.12, .36, .05), .9), None, (i * .055 - .08, 0, .05), 6, taper=.2) for i in range(4)]
-    for i, o in enumerate(tufts): o.rotation_euler = (rng.uniform(-.3, .3), (i - 1.5) * .28, 0)
-    tf = Copies(join(tufts)); pts = []
-    while len(pts) < 900:
-        x, y = rng.uniform(-22, 22), rng.uniform(-14, 40)
-        if abs(x) > 1.7 or abs(y) > 1.0: pts.append((x, y, 0))
-    tf.set(pts)
-    fl = Copies(join([ball(.055, mat("white", .7), None, (0, 0, .14), scale=(1, 1, .45), seg=10), ball(.028, mat("yellow", .7), None, (0, 0, .165), seg=8), capsule(.010, .13, mat((.12, .36, .05), .9), None, (0, 0, .07), 6)])); fl.set([(p[0] + .4, p[1] + .3, 0) for p in pts[::7]])
-    for i in range(13):
-        box((.16, .16, 1.25), mat("wood", .8), None, (-15 + 2.5 * i, 7, .6), .02)
-        if i < 12:
-            for z in (.55, .95): box((2.5, .07, .15), mat("wood", .8), None, (-13.75 + 2.5 * i, 7, z), .02)
-    hills = [ball(1, mat(c, .95), None, loc, scale=s, seg=48) for c, loc, s in (((.16, .40, .09), (-22, 62, -3), (34, 20, 12)), ((.12, .33, .08), (26, 78, -4), (40, 22, 17)), ((.20, .46, .11), (4, 90, -3), (50, 20, 11)))]
-    barn = empty(None, (-9.5, 24, 0)); box((6, 5, 3.4), mat("red", .8), barn, (0, 0, 1.7), .04); box((1.7, .1, 2.3), mat("white", .8), barn, (0, -2.52, 1.15), .02)
-    for s in (-1, 1):
-        ro = box((4.1, 5.6, .22), mat((.16, .14, .16), .8), barn, (s * 1.62, 0, 4.15), .03); ro.rotation_euler = (0, s * .52, 0)
-    clouds = [cloud((x, y, z), s, i) for i, (x, y, z, s) in enumerate(((-13, 42, 21, 3.2), (15, 50, 30, 4), (-6, 60, 44, 4.5), (13, 40, 58, 3.4), (-14, 48, 72, 4), (9, 44, 92, 4), (-9, 40, 112, 4)))]
-    one, two = cow(), cow(); two["root"].location = (0, 0, 0)
-    # the cloud of balloons: ball number i sits further out than number i - 1, so the first n always fill a ball
-    pack = .60; g = random.Random(8); dirs = []
-    for i in range(total):
-        z = g.uniform(-1, 1); a = g.uniform(0, math.tau); q = math.sqrt(1 - z * z); dirs.append((q * math.cos(a), q * math.sin(a), z, rad * ((i + 1) / pack) ** (1 / 3)))
-    R = lambda n: rad * (max(1.0, n) / pack) ** (1 / 3)
-    cols = [mat(c, .22, spec=.6) for c in ("red", "yellow", "blue", "orange", "purple", "teal", "pink")]; groups = []
-    for m in cols:
-        groups.append(Copies(join([ball(rad * .97, m, None, scale=(.94, .94, 1.06), seg=14), cyl(.022, .03, m, None, (0, 0, -rad * 1.06), seg=6, r2=.008)])))
-    first = groups[0].src.data
-    solo = empty(); solo_b = link(bpy.data.objects.new("solo", first.copy()), solo)
-    strings = [tube((0, 0, 0), (0, 0, 1), .01, mat((.95, .95, .95), .8)) for _ in range(14)]; leash = tube((0, 0, 0), (0, 0, 1), .01, mat((.95, .95, .95), .8)); TWO = 1.3
-    pat = [ball(.17, mat((.10, .055, .02), .9), None, scale=(1, 1, .42), seg=16), ball(.11, mat((.10, .055, .02), .9), None, scale=(1, 1, .5), seg=14)]
-    T = P["beats"]
-
-    HIGH = 5.4
-    def height(t):  # metres the cow is off the grass
-        x3, x4 = beat(3, t), beat(4, t)
-        h = .16 * smooth(x3, .72, 1.0) + .04 * x4  # she only just hovers until the cow pat is gone
-        return h + 95 * max(0, x4 - .47) ** 2.2
-
-    def apply(t):
-        i = line_at(t); n = 1 if i == 1 else max(1, min(total, int(count(t)))) if i in (2, 3) else total
-        gone = i in (0, 5); h = height(t) if not gone else HIGH + .15 * math.sin((t if i == 0 else t - P["total"]) * 1.6); wob = math.sin((t if i == 0 else t - P["total"]) * 2.2)  # question and last line: she flies over the next cow
-        one["root"].location = (0, 0, h); one["root"].rotation_euler = (0, .05 * math.sin(t * 1.3) * min(1, h * 2), .10 * math.sin(t * .8) * min(1, h))
-        for k, leg in enumerate(one["legs"]): leg.rotation_euler = (0, .42 * math.sin(t * 7 + k * 1.7) * min(1, h * 2.2), 0)
-        for c in (one, two):
-            c["head"].rotation_euler = (0, .10 * math.sin(t * 1.7) + (.30 if 1 <= i <= 3 and c is one else 0) * smooth(beat(1, t)), .20 * math.sin(t * .9)); c["tail"].rotation_euler = (.5 * math.sin(t * 3.1), 0, 0)
-        two["root"].location = (TWO, 0, 0) if gone else (0, 500, 0)
-        if gone: two["head"].rotation_euler = (0, .10 * math.sin(t * 1.7) + .45, .20 * math.sin(t * .9))
-        r = R(n); base = 1.55 if n < 3 else 2.2; ctr = Vector((-.12 + .06 * wob, 0, h + 1.02 + base + r + (0 if n < 3 else .6)))
-        solo.location = (ctr.x, 0, ctr.z) if n < 3 else (0, 0, -90)
-        if i == 1: solo.location = (-.12 + .06 * wob, 0, lerp(2.06, ctr.z, smooth(beat(1, t), 0, .22)))  # the string runs out
-        if gone: solo.location = (TWO - .12 + .06 * wob, 0, 2.06)
-        set_tube(leash, (TWO - .12, 0, 1.45), (TWO - .12 + .06 * wob, 0, 2.06 - rad), .006 if gone else 1e-5)
-        lo = 0 if n < 9000 else int(n * .45)
-        if n >= 3:
-            buck = [[] for _ in groups]
-            for k in range(lo, n):
-                x, y, z, q = dirs[k]
-                if z < .80 or q > r - .8: buck[k % 7].append((ctr.x + x * q, ctr.y + y * q, ctr.z + z * q))
-            for G, b in zip(groups, buck): G.set(b)
-        else:
-            for G in groups: G.set([])
-        few = n < 3
-        for k, s in enumerate(strings):
-            a = k / len(strings) * math.tau; hook = (-.12 + .30 * math.cos(a), .30 * math.sin(a), h + 1.02 + .40)
-            if few: set_tube(s, (-.12, 0, 1.45), (solo.location.x, 0, solo.location.z - rad), .006 if k == 0 else 1e-5)
-            else: q = .72 * r; set_tube(s, hook, (ctr.x + q * math.cos(a), q * math.sin(a), ctr.z - math.sqrt(max(0, r * r - q * q)) * .96), .012)
-        x4 = beat(4, t); f = max(0, x4 - .10) * (T[4][1] - T[4][0]) if i == 4 else -1
-        for k, p in enumerate(pat):
-            z = max(.06 + .09 * k, h0(t) + .95 - 4.9 * max(0, f - .12 * k) ** 2) if f >= 0 else -5; p.location = (1.06 - .03 * k, 0, z)
-        return cam(t)
-
-    def h0(t): return .16 + .04 * beat(4, t)
-    def cam(t):
-        a = T; close = ((-3.7, -5.2, 1.7), (-.42, 0, 1.42), 50.)
-        far = ((-6, -28, 3.0), (0, 0, 4.0), 42.); fly = lambda q: ((-3.4 + 1.0 * q, -23.0 + 1.6 * q, 5.0), (0, 0, HIGH + 1.6), 50.)
-        if line_at(t) == 0: return fly(min(1, t / a[0][1]))
-        k = [(0, close), (a[1][0], ((-2.9, -4.3, 1.9), (-.36, 0, 1.75), 50.)), (a[1][0] + .5, ((-1.7, -2.7, 2.5), (-.10, 0, 2.45), 50.)), (a[1][1], ((-1.2, -2.6, 2.4), (-.10, 0, 2.42), 50.)), (a[2][0] + .1, ((-2.6, -5.6, 1.5), (0, 0, 2.4), 45.)),
-             (a[2][1], far), (a[3][0] + .5 * (a[3][1] - a[3][0]), ((-3, -28, 2.0), (0, 0, 4.0), 42.)), (a[3][1], ((-2.5, -10.5, .8), (0, 0, 1.3), 42.)), (a[4][0] + .28 * (a[4][1] - a[4][0]), ((3.4, -5.2, .75), (.45, 0, 1.25), 42.)), (a[4][0] + .5 * (a[4][1] - a[4][0]), ((4, -9, .8), (0, 0, 3.0), 38.))]
-        c = track(k, t); h = height(t)
-        if beat(4, t) > .47 and line_at(t) == 4:
-            x = smooth(beat(4, t), .5, 1); up = h - .8; c = (vlerp(c[0], (5, -30, h * .55 + 2), x), vlerp(c[1], (0, 0, h + 4.5), x), lerp(c[2], 40, x))
-        if line_at(t) >= 5:
-            x = smooth(beat(5, t), .28, .95); e = fly(0); c = (vlerp((-3.4, -6.4, 1.2), e[0], x), vlerp((TWO - .5, 0, 1.75), e[1], x), 50.)
-        return c
-    return apply
-
-
 def sec(i, t): return max(0.0, t - P["beats"][i][0]) if i < len(P["beats"]) else 0.0
 def hide(e): e.location = (0, 0, -9000)
 
@@ -409,119 +319,6 @@ def grass(n, spread, seed=3, avoid=1.0, z=0.0):
         x, y = rng.uniform(-spread, spread), rng.uniform(-spread, spread * 1.6)
         if abs(x) > avoid or abs(y) > avoid: pts.append((x, y, z))
     c.set(pts); return c
-
-
-# ---------------------------------------------------------------- scene 2: stairs to the Moon
-def scene_stairs():
-    V = P["values"]; T = P["beats"]; W = Sky((.02, .03, .12), (.10, .16, .42), 1.0); sun((.85, -.5, .3), 3.6, reach=60)
-    RISE, RUN = .17, .30; stone, edge = mat((.78, .74, .68), .8), mat("yellow", .5, emit=.35)
-    step = join([box((1.5, RUN * 1.02, .17), stone, None, (0, 0, -.085), .015), box((1.52, .05, .035), edge, None, (0, -RUN / 2 + .02, -.010))])
-    at = lambda k, o=(0, 0, 0): (o[0], o[1] + k * RUN, o[2] + (k + 1) * RISE)
-    stairs = Copies(step)
-    # set A: the meadow at night, stairs going up and away to a big Moon
-    ground = ball(60, mat((.10, .28, .06), .95), None, (0, 0, -60), seg=128); grass(700, 16, avoid=1.2)
-    M0 = moon(10.5, None, (3.2, 74, 41.5)); M0.rotation_euler = (.4, .3, 1.0)
-    trees = []
-    rng = random.Random(5)
-    for i in range(16):
-        x = rng.choice((-1, 1)) * rng.uniform(5, 16); y = rng.uniform(5, 26); z = -(x * x + y * y) / 120; h = rng.uniform(.8, 1.3); e = empty(None, (x, y, z)); cyl(.14 * h, 1.1 * h, mat("wood", .9), e, (0, 0, .5 * h), seg=10)
-        for k in range(3): cyl((1.0 - .24 * k) * h, 1.15 * h, mat((.05, .22, .09), .9), e, (0, 0, (1.4 + .65 * k) * h), seg=18, r2=.05)
-    hero = person("orange"); old = person("orange", beard=True); second = person("teal")
-    # set B: high above Earth (x = 1000)
-    B = Vector((1000, 0, 0)); EB = earth(150, None, B + Vector((0, 60, -190)), 128, tilt=(-.55, .1, 1.9)); rng = random.Random(9)
-    puffs = [cloud(B + Vector((rng.uniform(-34, 34), rng.uniform(-8, 90), -33 - rng.uniform(0, 3))), rng.uniform(1.6, 3.2), k) for k in range(34)]
-    # set C: the whole trip (x = 2000)
-    CC = Vector((2000, 0, 0)); EC = earth(3.0, None, CC + Vector((0, 0, -5.2)), tilt=(.35, 0, 2.4)); MC = moon(.82, None, CC + Vector((0, 0, 6.6)), seg=96)
-    line = Copies(join([box((.34, .16, .035), mat((.95, .9, .8), .6, emit=.25), None)])); dot = ball(.17, mat("orange", .4, emit=1.5), seg=20); ring = ball(.30, mat("orange", .4, emit=.6, alpha=.35), seg=20)
-    # set D: the top (x = 3000), the Moon above, 14 steps short
-    D = Vector((3000, 0, 0)); miss = int(round(V["missing"])); MD = moon(16, None, D + Vector((0, 7 * RUN + (miss + 1) * RUN + 6.5, (7 + miss + 1) * RISE + 14.8)), craters=420, seg=220, seed=7)
-    ghost = join([box((1.5, RUN * 1.0, .15), mat("red", .4, emit=1.4, alpha=.50), None, (0, 0, -.085), .015)]); gh = Copies(ghost); ED = earth(20, None, D + Vector((-6, -40, -75)), tilt=(.2, .3, 1.2))
-
-    def ground_shot(t, who, x):  # x 0..1: how far into the opening push
-        W.set((.012, .02, .09), (.10, .17, .42), .9, 1.25, .42, amb=(.20, .26, .48)); hide(old["root"]); stairs.set([at(k) for k in range(210)]); gh.set([])
-        k = max(0.0, x); st = int(k); f = smooth(k - st, .25, .95); who["root"].location = (0, -.62 + (st + f) * RUN + (.30 if st + f > 0 else 0) * min(1, k), 0 if k <= 0 else RISE * (st + f + min(1, k)) - RISE * .0 + .05 * math.sin(f * math.pi)); who["root"].rotation_euler = (0, 0, math.pi)
-        walk(who, k if k > 0 else 0, .5 if k > 0 else 0)
-        y, z = who["root"].location[1], who["root"].location[2]
-        return ((1.05 - .10 * t, y - 5.6 + .06 * t, z + .62), (.42, y + 1.2, z + 2.92), 35.)
-
-    def apply(t):
-        i = line_at(t); dot.location = ring.location = (0, 0, -9000); line.set([]); hide(second["root"]); hero["head"].rotation_euler = (-.35, 0, 0)
-        if i <= 1:
-            x = max(0.0, t - (T[0][1] - 1.4)); c = ground_shot(t, hero, x); hero["head"].rotation_euler = (-.42 * smooth(t, .1, .9), 0, .22 * math.sin(t * 2.4) * (x <= 0)); hero["armR"].rotation_euler = hero["armR"].rotation_euler if x > 0 else (-2.5 * smooth(t, .35, .8) * (1 - smooth(t, 1.9, 2.4)), 0, 0)
-            return c
-        if i == 2:
-            W.set((.004, .008, .05), (.05, .20, .62), .5, .9, .30, amb=(.18, .24, .42)); k = sec(2, t) * 5; hide(old["root"]); hide(hero["root"]); gh.set([]); stairs.set([tuple(B + Vector(at(j))) for j in range(-90, 60)])
-            f = k % 1; n = int(k); hero["root"].location = B + Vector((0, (k % 40) * RUN, ((k % 40) + 1) * RISE + .04 * abs(math.sin(k * math.pi)))); hero["root"].rotation_euler = (0, 0, math.pi); walk(hero, k, .7); p = hero["root"].location
-            q = beat(2, t); return (tuple(p + Vector((-3.0 - q, 2.6 + 1.2 * q, 3.0 + 1.3 * q))), tuple(p + Vector((.5, -.3, -.35))), 32.)
-        if i == 3:
-            W.set((.002, .003, .012), (.006, .010, .04), 1.0, .5, .5, amb=(.10, .12, .22)); hide(hero["root"]); hide(old["root"]); gh.set([]); stairs.set([]); line.set([tuple(CC + Vector((0, 0, -2.1 + .062 * k))) for k in range(128)])
-            x = min(1, count(t) / V["steps"]); dot.location = ring.location = CC + Vector((0, -.18, lerp(-2.1, 5.75, x))); ring.scale = [1 + .3 * math.sin(t * 9)] * 3; EC.rotation_euler = (.35, 0, 2.4 + t * .25); q = beat(3, t)
-            return (tuple(CC + Vector((lerp(-3, 1.5, q), -lerp(31, 29.5, q), 2.2))), tuple(CC + Vector((0, 0, 2.0))), 42.)
-        if i == 4 or (i == 5 and beat(5, t) < .42):
-            W.set((.002, .003, .012), (.006, .010, .04), 1.0, 1.0, .5, amb=(.40, .42, .56)); hide(hero["root"]); stairs.set([tuple(D + Vector(at(k))) for k in range(-120, 8)]); q = sec(4, t); up = min(7.0, q * 2.2); st = int(up); f = smooth(up - st, .1, .9); u = min(7, st + f)
-            old["root"].location = D + Vector((0, u * RUN, (u + 1) * RISE)); old["root"].rotation_euler = (0, 0, math.pi if i == 4 else math.pi - 2.6 * smooth(beat(5, t), 0, .25)); walk(old, up, .5 if up < 7 else 0)
-            old["head"].rotation_euler = (-.4 * smooth(beat(4, t), .5, .62), 0, 0); n = int(round(count(t))) if i == 4 else miss; gh.set([tuple(D + Vector(at(8 + k))) for k in range(n)])
-            if i == 5: old["head"].rotation_euler = (.35, 0, 0)
-            p = D + Vector((0, 7 * RUN, 8 * RISE)); b4 = beat(4, t)
-            if i == 4: return track([(0, (tuple(p + Vector((3.2, -4.2, .8))), tuple(p + Vector((0, -.6, .35))), 36.)), (T[4][0] + .55 * (T[4][1] - T[4][0]), (tuple(p + Vector((3.4, -3.4, .9))), tuple(p + Vector((0, .1, .7))), 36.)), (T[4][1], (tuple(p + Vector((6.8, -3.2, 1.4))), tuple(p + Vector((0, 1.7, 1.55))), 34.))], t) if b4 > .45 else (tuple(p + Vector((3.3, -4.0, .8))), tuple(D + Vector((0, u * RUN, (u + 1) * RISE + .5))), 36.)
-            return (tuple(p + Vector((1.3, 3.0, 2.2))), tuple(p + Vector((-.2, -1.0, -.1))), 30.)
-        hero["head"].rotation_euler = (-.35 * smooth(beat(5, t), .7, 1), 0, 0); c = ground_shot(0, hero, 0); x = smooth(beat(5, t), .42, 1); back = (1 - x) * 1.3
-        hero["root"].location = (0, -.62 - back, 0); walk(hero, back * 3, .5 * min(1, back * 3)); return (vlerp((2.3, -6.6, 1.0), c[0], x), vlerp((.1, .3, 1.6), c[1], x), c[2])
-    return apply
-
-
-# ---------------------------------------------------------------- scene 3: everybody jumps
-def scene_jump():
-    V = P["values"]; T = P["beats"]; W = Sky((.10, .06, .30), (.95, .42, .40), .0, .9); sun((.75, -.45, .4), 4.0, reach=70)
-    RP = 9.0; J = Vector((500, 0, 0)); planet = empty(None, J); E = earth(RP, planet, seg=128, tilt=(1.15, .0, 1.75)); rng = random.Random(4); S = .62
-    puffs = [cloud((0, 0, 0), .55, k) for k in range(9)]
-    for k, c in enumerate(puffs): a = k * .7 + .4; c.parent = planet; q = RP + 1.4 + .5 * (k % 3); c.location = (q * math.sin(a) * (1 if k % 2 else -1), -q * .25 + k * .45, q * math.cos(a) - .9 * (k % 2)); c.scale = [.9] * 3
-    ppl = []; n = 620; half = .62
-    for k in range(n * 2):
-        z = 1 - (1 - math.cos(half)) * (k + .5) / n; a = k * 2.39996 + rng.uniform(-.1, .1); q = math.sqrt(1 - z * z); v = Vector((q * math.cos(a), q * math.sin(a), z))
-        if len(ppl) < n: ppl.append((v, rng.uniform(-.5, .5), rng.uniform(.88, 1.10), rng.uniform(-1, 1), k))
-    late = min(range(n), key=lambda k: (ppl[k][0] - Vector((.10, -.36, .92)).normalized()).length)
-    shown = Copies(join([ball(.001, mat("red"))])); down = [Copies(crowd_mesh(c), turned=True) for c in SHIRTS]; up = [Copies(crowd_mesh(c, True), turned=True) for c in SHIRTS]
-    # the true-scale shot at the world's centre: 1 unit = 1e-10 m. A molecule 3.65 units wide and, beside it, the distance Earth moves
-    mv = V["moved"] / 1e-10; mol = ball(V["molecule"] / 1e-10 / 2, mat((.10, .45, .95), .25), None, (0, 0, 0), seg=96); rad = V["molecule"] / 1e-10 / 2
-    bar = [box((mv * .25, mv * .25, mv), mat("red", .4, emit=1.2), None, (0, -rad - mv * 1.2, 0)), box((mv * 1.1, mv * .25, mv * .12), mat("white", .4, emit=.9), None, (0, -rad - mv * 1.2, mv * .56)), box((mv * 1.1, mv * .25, mv * .12), mat("white", .4, emit=.9), None, (0, -rad - mv * 1.2, -mv * .56))]
-    zoom = [mesh_ob(torus(1, .012), mat("white", .4, emit=.8), None, (0, -rad - mv * 1.2, 0)) for _ in range(4)]
-    for k, o in enumerate(zoom): o.scale = [mv * 4.5 * 9 ** (k + 1) / 3] * 3; o.rotation_euler = (math.pi / 2, 0, 0)
-    others = [ball(rad, mat(c, .25), None, loc, seg=48) for c, loc in (((.95, .25, .15), (4.6, 7, 4.2)), ((.10, .45, .95), (-5.2, 9, 5.5)), ((.95, .25, .15), (-4.6, 6, -4.8)), ((.10, .45, .95), (4.8, 10, -5.6)))]
-
-    def place(height, squat, arms, look=None, solo=0.0, t=None):  # t: everybody hops about impatiently
-        A, B = [[] for _ in down], [[] for _ in up]
-        for k, (v, tw, sc, r, _) in enumerate(ppl):
-            hh = height * (1 + .10 * r) if k != late else solo + height * 1.0; hop = 0 if t is None or k % 3 else abs(math.sin(t * 6.5 + k)); hh += .22 * hop * min(1, 1.2 * (t or 0)); z = v; y = Vector((math.sin(tw), math.cos(tw), 0)); x = y.cross(z).normalized(); y = z.cross(x); s = S * sc
-            if look is not None and k != late: d = (ppl[late][0] - v); y2 = -(d - z * d.dot(z)); y2 = y2.normalized() if y2.length > 1e-4 else y; y = (y * (1 - look) + y2 * look).normalized(); x = y.cross(z)
-            sq = 1 - .28 * squat if k != late or solo <= 0 else 1; o = v * (RP + hh); M = Matrix(((x.x * s, y.x * s, z.x * s * sq, o.x), (x.y * s, y.y * s, z.y * s * sq, o.y), (x.z * s, y.z * s, z.z * s * sq, o.z), (0, 0, 0, 1)))
-            M = Matrix.Translation(planet.location) @ M; (B if (hop and k % 6 == 0) or (arms and k != late) or (k == late and (solo > .02 or height > .05)) else A)[k % 8].append(M)
-        for c, a in zip(down + up, A + B): c.set(a)
-
-    def apply(t):
-        i = line_at(t); macro = i == 3
-        for o in [mol] + bar + others + zoom: o.hide_render = not macro
-        planet.location = J
-        if macro:
-            W.set((.03, .05, .16), (.10, .22, .50), .0, 1.0); place(0, 0, False); planet.location = J + Vector((0, 0, -4000)); q = smooth(beat(3, t), .10, .92); d = math.exp(lerp(math.log(17), math.log(mv * 9), q)); cam_ = bpy.context.scene.camera.data; cam_.clip_start = d * .01
-            ty = -rad - mv * 1.2; return ((d * .22, ty - d, d * .10), (0, ty, d * .03), 40.)
-        bpy.context.scene.camera.data.clip_start = .05; W.set((.10, .09, .42), (1.0, .50, .42), .0, .85, .5, amb=(.62, .52, .66)); H = 2.6
-        near = (tuple(J + Vector((1.6 - .25 * min(t, T[0][1]) * (i == 0), -10.6 + .30 * min(t, T[0][1]) * (i == 0), RP + 2.3))), tuple(J + Vector((0, -1.2, RP - .25))), 40.); wide = (tuple(J + Vector((3, -33, RP + 5))), tuple(J + Vector((0, 0, 4.2))), 40.)
-        up0 = lambda q: 1.25 * max(0.0, 1 - (q / .55) ** 2)  # q = seconds from the top of the jump
-        if i == 0: place(up0(t), 0, t < .5, t=max(0, t - .7) if t > .7 else None); return near
-        if i == 1:
-            b = beat(1, t); place(0, smooth(b, .70, .95), False, t=t if b < .55 else None); near = (tuple(J + Vector((1.6 - .25 * T[0][1], -10.6 + .30 * T[0][1], RP + 2.3))), near[1], 40.); return track([(T[1][0], near), (T[1][1], (tuple(J + Vector((2.4, -17, RP + 3.4))), tuple(J + Vector((0, 0, RP - 1.4))), 40.))], t)
-        if i == 2:
-            b = beat(2, t); h = H * (1 - (1 - min(1, b / .75)) ** 2) if b < .75 else H * (1 - .10 * ((b - .75) / .25) ** 2); place(h, max(0, 1 - b * 14), True); planet.location = J + Vector((0, 0, -.9 * smooth(b, 0, .6)))
-            place(h, max(0, 1 - b * 14), True); return track([(0, (tuple(J + Vector((2.4, -17, RP + 3.4))), tuple(J + Vector((0, 0, RP - 1.4))), 40.)), (T[2][0] + .3, (tuple(J + Vector((2.4, -17, RP + 3.4))), tuple(J + Vector((0, 0, RP - 1.4))), 40.)), (T[2][1], wide)], t)
-        if i == 4:
-            b = beat(4, t); f = min(1, b / .16); h = H * .9 * (1 - f * f); hit = sec(4, t) - .16 * (T[4][1] - T[4][0]); planet.location = J + Vector((0, 0, -.9 * (1 - smooth(b, .16, .32)) - (.22 * math.exp(-6 * hit) * math.cos(22 * hit) if hit > 0 else 0)))
-            place(h, math.exp(-7 * hit) if hit > 0 else 0, hit < 0); jig = 0 if hit < 0 else .35 * math.exp(-5 * hit) * math.sin(60 * hit)
-            return tuple(tuple(x + jig * .3 for x in p) if isinstance(p, tuple) else p for p in track([(0, wide), (T[4][0] + .4, wide), (T[4][1], (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.))], t))
-        b = beat(5, t); left = P["total"] - t; f = (b - .30) / .24; solo = 1.5 * max(0, 1 - (2 * f - 1) ** 2) if 0 < f < 1 else 0; place(up0(left), smooth(1.0 - left, 0, .35) * (left > .55), left < .5, smooth(b, .26, .38) * (1 - smooth(b, .56, .66)), solo if left > .55 else 0)
-        lp = ppl[late][0] * RP + J; mid = (tuple(lp + Vector((.9, -6.4, 1.7))), tuple(lp + Vector((0, 0, .55))), 40.)
-        return track([(0, (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0], (tuple(J + Vector((2.0, -14, RP + 3.0))), tuple(J + Vector((0, -.6, RP - .9))), 40.)), (T[5][0] + .3 * (T[5][1] - T[5][0]), mid), (T[5][0] + .56 * (T[5][1] - T[5][0]), mid), (T[5][1], near)], t)
-    return apply
 
 
 # ---------------------------------------------------------------- scene 4: the ocean and one bucket
@@ -792,8 +589,9 @@ def scene_pizza():
 
 
 sys.modules["sim_scenes"] = sys.modules[__name__]  # Blender runs this file as __main__; the second six use the same kit and the same plan
+import sim_fast_scenes as FS
 import sim_scenes2 as S2
-SCENES = {"cow": scene_cow, "stairs": scene_stairs, "jump": scene_jump, "ocean": scene_ocean, "box": scene_box, "pizza": scene_pizza,
+SCENES = {**FS.SCENES, "ocean": scene_ocean, "box": scene_box, "pizza": scene_pizza,
           "mice": S2.scene_mice, "spoon": S2.scene_spoon, "noodle": S2.scene_noodle, "popcorn": S2.scene_popcorn, "cloud": S2.scene_cloud, "ants": S2.scene_ants}
 
 
@@ -824,8 +622,8 @@ def main(argv):
     for k, f in enumerate(todo):
         p = out / f"{f:05d}.jpg"
         if p.exists() and p.stat().st_size > 1000: continue
-        loc, target, lens = apply(f / P["fps"])
-        cam.location = loc; cam.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = lens
+        loc, target, lens, *roll = apply(f / P["fps"])
+        cam.location = loc; q = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y"); cam.rotation_euler = (q @ Quaternion((0, 0, 1), roll[0]) if roll else q).to_euler(); cam.data.lens = lens
         tmp = out / f"tmp{f:05d}.jpg"; bpy.context.scene.render.filepath = str(tmp); bpy.ops.render.render(write_still=True); os.replace(tmp, p)
         if k % 60 == 0: print(f"SIM frame {f} ({k + 1}/{len(todo)}) {(time.time() - t0) / (k + 1):.2f} s each", flush=True)
     print(f"SIM done {len(todo)} frames in {time.time() - t0:.0f} s, Blender {bpy.app.version_string}", flush=True)
