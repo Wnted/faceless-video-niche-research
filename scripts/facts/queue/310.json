@@ -2,7 +2,7 @@
  "id": "310",
  "topic": "space, Earth and extreme nature",
  "title": "What If the Sun Stretched Across Half the Sky?",
- "hook": "The Sun swells until it stretches halfway across our sky.",
+ "hook": "One day, the Sun could stretch halfway across our sky.",
  "hook_text": "HALFWAY ACROSS THE SKY",
  "pattern": "what_if",
  "hook_visual": "sun surface close up",
@@ -114,7 +114,14 @@
    "line 4: 'HALF THE SKY' -> '90° WIDE'",
    "line 6: 'The Sun that filled half our sky' -> 'The Sun that stretched halfway across our sky'",
    "math: '= 0.51, half.' -> '= 0.51, half the way across (by width, not by area).'"
-  ]
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "hook: time words added, the old one sounded as if it happened now"
+   ]
+  }
  },
- "order": 154
+ "order": 157.5
 }

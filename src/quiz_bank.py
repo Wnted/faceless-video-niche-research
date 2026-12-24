@@ -62,7 +62,7 @@ TOT_EMOJI = {"A cheetah": "🐆", "A day": "🌅", "A diving falcon": "🦅", "A
 LISTFILL_EMOJI = {"dog": "🐕", "cat": "🐈", "cow": "🐄", "sheep": "🐑", "horse": "🐎", "duck": "🦆", "pig": "🐖",
                   "frog": "🐸", "bear": "🐻", "goat": "🐐", "kangaroo": "🦘", "swan": "🦢", "owl": "🦉", "deer": "🦌",
                   "goose": "🪿", "seal": "🦭", "eagle": "🦅", "pigeon": "🕊", "hare": "🐇", "turkey": "🦃",
-                  "oyster": "🦪", "hawk": "🦅"}
+                  "oyster": "🦪", "hawk": "🦅", "llama": "🦙", "hedgehog": "🦔", "peacock": "🦚"}
 
 # (question, option A, option B, correct "a"/"b", spoken explanation). Sources: standard references
 # (Britannica / Wikipedia / NASA); figures rounded conservatively. Checked 2026-12-17, audited 2026-12-18 (docs/quiz-audit.md).
@@ -138,10 +138,12 @@ LISTFILL = {
         ("hot", "Cold", "easy"), ("up", "Down", "easy"), ("happy", "Sad", "easy"), ("fast", "Slow", "easy"),
         ("full", "Empty", "easy"), ("wet", "Dry", "easy"), ("push", "Pull", "easy"), ("win", "Lose", "easy"),
         ("day", "Night", "easy"), ("early", "Late", "easy"), ("first", "Last", "easy"), ("asleep", "Awake", "easy"),
-        ("maximum", "Minimum", "medium"), ("ascend", "Descend", "medium"), ("include", "Exclude", "medium"),
-        ("import", "Export", "medium"), ("increase", "Decrease", "medium"), ("interior", "Exterior", "medium"),
-        ("optimist", "Pessimist", "medium"), ("synonym", "Antonym", "medium"), ("visible", "Invisible", "medium"),
-        ("majority", "Minority", "medium"), ("horizontal", "Vertical", "medium"), ("introvert", "Extrovert", "medium"),
+        ("maximum", "Minimum", "easy"), ("ascend", "Descend", "medium"), ("include", "Exclude", "easy"),
+        ("import", "Export", "easy"), ("increase", "Decrease", "easy"), ("interior", "Exterior", "easy"),  # "in" turned into "ex" is no opener
+        ("optimist", "Pessimist", "medium"), ("synonym", "Antonym", "medium"), ("visible", "Invisible", "easy"),
+        ("majority", "Minority", "easy"), ("horizontal", "Vertical", "medium"), ("introvert", "Extrovert", "medium"),
+        ("ancient", "Modern", "medium"), ("rural", "Urban", "medium"), ("temporary", "Permanent", "medium"),
+        ("artificial", "Natural", "medium"), ("generous", "Stingy", "medium"),
         ("transparent", "Opaque", "hard"), ("benevolent", "Malevolent", "hard"), ("zenith", "Nadir", "hard"),
         ("convex", "Concave", "hard"), ("acquit", "Convict", "hard"), ("sympathy", "Antipathy", "hard"),
         ("verbose", "Concise", "hard"), ("frugal", "Extravagant", "hard"), ("novice", "Expert", "hard"),
@@ -167,7 +169,9 @@ LISTFILL = {
         ("kangaroo", "Joey", "medium"), ("swan", "Cygnet", "medium"), ("owl", "Owlet", "medium"), ("deer", "Fawn", "medium"),
         ("goose", "Gosling", "medium"), ("seal", "Pup", "medium"), ("eagle", "Eaglet", "medium"),
         ("eel", "Elver", "hard"), ("pigeon", "Squab", "hard"), ("hare", "Leveret", "hard"), ("turkey", "Poult", "hard"),
-        ("platypus", "Puggle", "hard"), ("oyster", "Spat", "hard"), ("hawk", "Eyas", "hard"),
+        ("oyster", "Spat", "hard"), ("hawk", "Eyas", "hard"),
+        # Wikipedia articles Llama, Hedgehog and Peafowl, read 2026-12-24. No platypus: its article says there is no official term.
+        ("llama", "Cria", "hard"), ("hedgehog", "Hoglet", "hard"), ("peacock", "Peachick", "hard"),
     ]),
     # Bible quiz on paper: 2.0M on 5k subs (2026-12-19), quiz niche #1 two days running. Textbook answers only.
     "bible answers": ("{p}", "{p}", [

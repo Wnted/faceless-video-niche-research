@@ -51,7 +51,7 @@
    ]
   },
   {
-   "text": "One of them, Béla Barényi, introduced the crumple zone. In the 1950s he worked on a Mercedes called the W111.",
+   "text": "An engineer named Béla Barényi introduced the crumple zone. In the 1950s he worked on a Mercedes called the W111.",
    "visual": "mercedes classic car",
    "visual2": "classic car driving",
    "label": "1950s",
@@ -136,9 +136,17 @@
    "line 5: Barényi introduced the crumple zone and was an engineer of the W111 in the 1950s",
    "new line 6: survival space around the passengers",
    "DPMA, Physics Today and TUV Nord removed: blocked here, never opened. Forces recalculated, correct"
-  ]
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "line 5: 'One of them' pointed at nothing"
+   ]
+  }
  },
  "hook_clips": [
   "pb:252250"
- ]
+ ],
+ "order": 206.2
 }
