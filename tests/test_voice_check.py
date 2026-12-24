@@ -63,6 +63,26 @@ def test_unknown_words_warn_and_never_fail(capsys, monkeypatch):
     assert capsys.readouterr().out.count("::warning::") == 1
 
 
+def test_the_quiz_banks_have_no_unchecked_word_and_the_validator_fails_on_one(monkeypatch, capsys):
+    assert VC.errors(VC.spoken("quiz")) == []
+    import check_quiz
+    monkeypatch.setattr(check_quiz, "errs", []); monkeypatch.setattr(VC, "spoken", lambda ch: [("bank.json", "The Vexiqqa sank."), ("other", "Vexiqqa")])
+    with pytest.raises(SystemExit) as e: check_quiz.main()
+    assert e.value.code == 1 and 'bank.json, other: nobody has checked how the voice says "vexiqqa"' in capsys.readouterr().out
+    monkeypatch.setattr(VC, "KNOWN", ROOT / "data/no_such_file.gz"); assert "missing" in VC.errors([])[0]  # no word list is no pass
+
+
+def test_words_of_the_original_quiz_bank_sound_right():
+    pytest.importorskip("kokoro_onnx")
+    import voice_words as V
+    says = lambda t, lang: re.sub("[\u02c8\u02cc\u02d0]", "", V.phonemes(say_map.say(t), lang))
+    for t, us, gb in (("reggae", "\u0279\u025b\u0261e\u026a", "\u0279\u025b\u0261e\u026a"), ("oboe", "o\u028abo\u028a", "\u0259\u028ab\u0259\u028a"), ("Leah", "li\u0259", "li\u0259"),
+                      ("goatherd", "\u0261o\u028ath\u025cd", "\u0261\u0259\u028ath\u025cd"), ("Lynyrd Skynyrd", "l\u025bn\u025ad sk\u026an\u025cd", "l\u025bn\u0259d sk\u026an\u025cd"),
+                      ("YMCA", "wa\u026a\u025bmsie\u026a", "wa\u026a\u025bmsie\u026a"), ("Notre-Dame", "no\u028at\u0279\u0259 d\u0251m", "n\u0259\u028at\u0279\u0259 d\u0251m"), ("all the Cs", "\u0254l \u00f0\u0259 siz", "\u0254l \u00f0\u0259 siz")):
+        assert (says(t, V.US), says(t, V.GB)) == (us, gb), t
+    assert say_map.say("all the CS students") == "all the CS students" and say_map.say("Notre Dame, Indiana").endswith("Dame, Indiana")
+
+
 def test_only_the_sound_changes():
     src = (ROOT / "src/make_video.py").read_text(encoding="utf-8")
     assert src.count("Kokoro(") == 1 and src.count("say_map.say(") == 1  # the one place where text becomes speech

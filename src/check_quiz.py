@@ -4,7 +4,7 @@ python src/check_quiz.py   -> prints counts, exits 1 on errors
 Checks: no duplicate questions, answer is among options, options unique (emoji: 4 distinct answers per category),
 flag names map to a PNG, lookalike flag codes exist, no invented statistics in titles / hooks / tags (claims_lint.py),
 unscramble rows are exact anagrams, clue countries have 3 clues and a flag, every emoji puzzle has 3 wrong answers that do not fit its emojis,
-find-it puzzles have one answer.
+find-it puzzles have one answer, no spoken word that nobody has checked for the English voices (voice_check.py).
 """
 import ast, json, re, sys
 from pathlib import Path
@@ -221,8 +221,8 @@ def main():
     print(f"clues: {len(B.CLUES)} countries, emoji puzzles with wrong answers: {len(B.CLOSE_DECOYS)}")
     print(f"worksheet: {len(packs)} packs, {sum(len(p.get('questions', [])) for p in packs)} questions")
 
+    import voice_check; v = voice_check.errors(voice_check.spoken("quiz")); errs.extend(v); print(f"voice: {len(v)} unchecked words in the quiz banks")
     print(f"emoji: {len(B.EMOJI)}, this-or-that: {len(B.THIS_OR_THAT)}, listfill: {sum(len(v[2]) for v in B.LISTFILL.values())}, flags: {len(names)}, lookalikes: {len(look)}, errors: {len(errs)}")
-    import voice_check; voice_check.warn("quiz")  # words the voice may read wrong: warnings only
     for e in errs: print(" -", e)
     sys.exit(1 if errs else 0)
 
