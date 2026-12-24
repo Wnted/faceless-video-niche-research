@@ -65,7 +65,8 @@
   "why": "An angel told him in a dream not to be afraid to marry her.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Peter"
  },
  {
   "id": "biblepeople-05",
@@ -82,7 +83,8 @@
   "why": "Shortly before, he had told an old priest that his wife would have John.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Michael"
  },
  {
   "id": "biblepeople-06",
@@ -133,7 +135,8 @@
   "why": "His mother and the prophet Nathan reminded the old king of his promise.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Absalom"
  },
  {
   "id": "biblepeople-09",
@@ -510,7 +513,8 @@
   "why": "Samuel ran to him three times one night, sure that the old man had called.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Aaron"
  },
  {
   "id": "biblepeople-31",
@@ -527,7 +531,8 @@
   "why": "At eighty-five, he said he was as strong as he had been on that mission.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false,
+  "hard_to_guess": true,
+  "common_wrong": "Reuben",
   "source2": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json"
  },
  {
@@ -632,7 +637,8 @@
   "why": "He later brought a heavy load of myrrh and aloes to the burial.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Barabbas"
  },
  {
   "id": "biblepeople-38",
@@ -738,7 +744,8 @@
   "why": "She knew his voice and was so happy that she ran inside without opening.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Phoebe"
  },
  {
   "id": "biblepeople-44",
@@ -810,7 +817,7 @@
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
   "checked": "2026-12-24",
   "hard_to_guess": true,
-  "common_wrong": "Elymas"
+  "common_wrong": "Balaam"
  },
  {
   "id": "biblepeople-48",
@@ -864,6 +871,6 @@
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
   "checked": "2026-12-24",
   "hard_to_guess": true,
-  "common_wrong": "Zacharias"
+  "common_wrong": "Nathanael"
  }
 ]

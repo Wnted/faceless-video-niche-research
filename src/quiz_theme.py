@@ -31,7 +31,7 @@ WEB = dict(tag="biblequiz", checked="the World English Bible and the King James 
 INFO = {"The Bible": dict(slug="bible", adj="Bible", thumb="Bible Quiz", about="the Bible", low="Bible"),
         "Animals": dict(slug="animals", adj="Animal", thumb="Animal Quiz", about="animals"),
         "The Bible: Easy Mix": dict(slug="bibleeasy", adj="Easy Bible", thumb="Easy Bible Quiz", about="famous Bible stories", low="easy Bible",
-                                    span="", level="most of them easy", curve=[(9, 1, 0), (8, 2, 0), (7, 3, 0), (6, 4, 0), (4, 6, 0)], **WEB),
+                                    span="", level="mainly easy ones", curve=[(9, 1, 0), (8, 2, 0), (7, 3, 0), (6, 4, 0), (4, 6, 0)], **WEB),
         "World Geography": dict(slug="geography", adj="World Geography", thumb="World Quiz", about="world geography"),
         "The Human Body": dict(slug="body", adj="Human Body", thumb="Human Body Quiz", about="the human body"),
         "The Bible: Characters": dict(slug="biblepeople", adj="Bible Character", thumb="Bible Character Quiz", about="Bible characters",

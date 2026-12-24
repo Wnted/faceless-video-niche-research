@@ -220,7 +220,8 @@
   "why": "They only recognized him at supper, when he broke the bread.",
   "source": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
   "checked": "2026-12-24",
-  "hard_to_guess": false
+  "hard_to_guess": true,
+  "common_wrong": "Bethany"
  },
  {
   "id": "biblehard-14",

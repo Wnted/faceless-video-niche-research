@@ -216,6 +216,13 @@ def test_the_bible_comes_back_with_new_questions_and_true_names():
         assert ("from easy to hard" in d) == (t == "The Bible: Characters")
 
 
+def test_new_bible_sets_only_speak_checked_names():
+    """The right-or-wrong round also reads one wrong option aloud: common_wrong, or any of them when the question has none."""
+    import voice_check
+    for q in (q for q in BANK if q["theme"] in BIBLE[1:]):
+        for o in [q["common_wrong"]] if q.get("common_wrong") else q["options"]: assert not voice_check.unknown(o), (q["id"], o)
+
+
 @pytest.mark.parametrize("theme,title", [("The Bible: Easy Mix", "Easy Bible Quiz: 50 Questions and Answers"), ("The Bible: Hard", "Hard Bible Quiz: 50 Questions and Answers")])
 def test_main_names_an_episode_with_its_own_curve_truly(monkeypatch, tmp_path, theme, title):
     monkeypatch.setattr(QT, "build", lambda rounds, *a, **k: (700, [(0, "Round 1: Warm-Up")]))
