@@ -195,7 +195,7 @@ There is one thing here that it goes by without noticing. Three hours of light a
 Twenty-one hours are left. And in the older story it is still the autumn of nineteen seventy-seven. The smoke has blown away from two launch pads in Florida, and two new machines are finding out what it is like to be nowhere.
 
 ## Deaf for Seven Days
-visuals: Pioneer 10 in the asteroid belt painting, Asteroid belt illustration NASA, Voyager 2 in cruise artist concept, Canberra Deep Space antenna, Asteroid Ida Galileo, Milky Way star field NASA
+visuals: Pioneer 10 in the asteroid belt painting, Asteroid belt illustration NASA, Voyager 2 in cruise artist concept, Canberra Deep Space antenna, Asteroid Ida Galileo, Milky Way star field NASA, Crescent Earth and Moon Voyager 1
 
 Thirteen days out, Voyager One turned its camera around. It was the eighteenth of September, nineteen seventy-seven, and the spacecraft was a little over seven million miles from home. It took a picture of the place it had come from.
 

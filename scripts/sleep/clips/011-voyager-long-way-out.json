@@ -647,6 +647,10 @@
   ],
   "Voyager team celebrates 2024 JPL": [
    "nasa:PIA26275"
+  ],
+  "Crescent Earth and Moon Voyager 1": [
+   "nasa:PIA01967",
+   "nasa:PIA00013"
   ]
  },
  "lines": {
@@ -1211,12 +1215,14 @@
    "nasa:PIA21839"
   ],
   "It took a picture of the": [
+   "nasa:PIA01967",
    "nasa:PIA00013",
-   "nasa:PIA01967"
+   "nasa:S92-52043"
   ],
   "The smaller one, above it, is": [
+   "nasa:PIA01967",
    "nasa:PIA00013",
-   "nasa:PIA01967"
+   "nasa:S92-52043"
   ],
   "At that moment Voyager was standing": [
    "nasa:iss072e340644",
