@@ -14,19 +14,34 @@
    "text": "On February nineteenth, Mars stands opposite the Sun. You can see it all night, as an orange dot in the constellation Leo.",
    "visual": "planet mars",
    "visual2": "orange star night sky",
-   "label": "FEB 19"
+   "label": "FEB 19",
+   "clips": [
+    "nasa:PIA00407",
+    "pb:87888",
+    "pb:1099"
+   ]
   },
   {
    "text": "Almost everyone on Earth can see it, without a telescope. And the brighter dot nearby is Jupiter.",
    "visual": "person looking at stars",
    "visual2": "planet jupiter",
-   "label": "JUPITER IS NEAR"
+   "label": "JUPITER IS NEAR",
+   "clips": [
+    "pb:119213",
+    "nasa:PIA04866",
+    "nasa:PIA02873"
+   ]
   },
   {
    "text": "But here is the catch. Even at its closest this year, Mars is 63 million miles away.",
    "visual": "planet mars",
    "visual2": "deep space",
-   "label": "63 MILLION MILES"
+   "label": "63 MILLION MILES",
+   "clips": [
+    "nasa:PIA00003",
+    "pb:208206",
+    "pb:170153"
+   ]
   },
   {
    "text": "In August 2003 it was less than 35 million. So this time it is almost twice as far, and its disc looks about half as wide.",
@@ -109,5 +124,11 @@
     "sub": "at its closest in 2027"
    }
   }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "9c231a647050"
  }
 }

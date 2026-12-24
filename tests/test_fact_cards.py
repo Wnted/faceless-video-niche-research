@@ -17,7 +17,10 @@ def test_proportions_match_the_numbers_within_1_percent(key):
     s = CARDS[key]
     for land in (False, True):
         g = F.geometry(s, land)
-        if s["card"] == "distance":
+        if s["card"] == "approach":
+            px = {"body": s["body"]["num"], "mover": s["mover"]["num"], "limit": s["limit"], "start": s["start"]}
+            for k, v in px.items(): assert g[k] / g["body"] == pytest.approx(v / s["body"]["num"], rel=.01)
+        elif s["card"] == "distance":
             for m, x in zip(s.get("marks", []), g["marks"]): assert (x - g["x0"]) / (g["x1"] - g["x0"]) == pytest.approx(m["num"] / s["num"], rel=.01)
             assert (g["end"] - g["x0"]) / (g["x1"] - g["x0"]) == pytest.approx(s.get("end", s["num"]) / s["num"], rel=.01)
         else:
@@ -59,10 +62,19 @@ def test_a_card_that_is_not_to_scale_says_so():
     assert F.problems(s) == [] and "NOT TO SCALE" in [t for t, _ in F.frame(s, 1, 9, 1080, 1920, .25).texts]
     assert any("under 6 pixels" in e for e in F.problems({**s, "scale": True, "items": [{"name": "Sun", "num": 1392700}, {"name": "Neutron star", "num": 20}]}))
     assert F.problems({**s, "scale": True}) and F.problems({**s, "note": "nice"})
+    assert any('needs "draw"' in e for e in F.problems({**s, "items": [{"name": "a", "num": 2}, {"name": "b", "num": 1}]}))
 
 
-def test_ten_space_scripts_use_cards_where_the_number_is_spoken():
-    space = {i: d for i, d in SCRIPTS.items() if d["topic"].startswith("space")}; assert len(space) >= 10
+def test_filled_card_lays_the_small_disc_across_the_big_one():
+    s = {"card": "size", "shape": "disc", "fill": True, "items": [{"name": "Saturn", "num": 35, "look": "saturn"}, {"name": "Moon", "num": 1, "look": "moon"}]}
+    assert F.problems(s) == [] and "35 X MOON" in [t for t, _ in F.frame(s, 1, 9, 1080, 1920, .25).texts]
+    assert F.problems({**s, "items": s["items"][::-1]})
+    a = {"card": "approach", "body": {"name": "Earth", "num": 7918, "look": "earth"}, "mover": {"name": "Moon", "num": 2159, "look": "moon"}, "start": 30000, "limit": 11000, "limit_name": "here"}
+    assert F.problems(a) == [] and F.problems({**a, "limit": 3000})
+
+
+def test_space_scripts_use_cards_where_the_number_is_spoken():   # a card that scores under 7 may be dropped, so no fixed number
+    space = {i: d for i, d in SCRIPTS.items() if d["topic"].startswith("space")}; assert space
     keys = [k for d in SCRIPTS.values() for k in d["cards"]]; assert len(keys) == len(set(keys))
     for i, d in space.items():
         assert check_scripts.check_drawn(d) == []; used = set()

@@ -9,7 +9,8 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
   Exception: pattern "what_if" = 3-7 lines, 60-150 words (30-60 s).
   Exception: pattern "map_story" (EN facts, topic "maps and places") = 4-7 lines, 93-185 words (30-65 s; up to 75 s as a test). Every line
   and the hook show a drawn map (clips "map:<key>", the scene is written out in the script's own "maps"; src/map_scenes.py). Physical
-  and historical oddities only: no disputed borders, no current conflicts. Keep rule: docs/backlog.md.
+  and historical oddities only: no disputed borders, no current conflicts. Keep rule: docs/backlog.md (no new map stories before its verdict).
+  A script with drawings ("maps" or "cards") waits in the queue until a second viewer has scored them 7 or more (src/visual_gate.py).
   Exception: pattern "fix_chain" (EN facts / facts_psych) = 4-8 lines, aim 150-220 words (45-90 s, like the 4.8-6.8M winners; 85 is the hard minimum).
 - Hook = the single most shocking concrete claim, under 1.5 s of speech (about 4-7 words), e.g. "An octopus has three hearts."
   Never "X facts that sound fake. Here's why." Then the strongest remaining facts, best first.
@@ -152,14 +153,25 @@ def check_second(s):
 
 
 def check_drawn(s):
-    """Maps and cards a script draws itself: every "map:" / "card:" spec must be defined in it, and a map_story shows a map all through."""
-    errs, ls = [], s.get("lines") or []
+    """Maps and cards a script draws itself: every "map:" / "card:" spec must be defined (in it, or in the script it names), a line lists
+    as many pieces as facts.build will cut it into (else the movement stops half way), and a map_story shows a map all through."""
+    errs, ls, story = [], s.get("lines") or [], s.get("pattern") == "map_story"
     rows = [s.get("hook_clips")] + [l.get("clips") for l in ls]
     for i, v in enumerate(rows):
-        v = [v] if isinstance(v, str) else v or []
-        for c in v:
-            m = re.match(r"(map|card):([^@/]+)(@[23])?$", str(c))
-            if m and m[2] not in (s.get(m[1] + "s") or {}): errs.append(f"line {i} asks for {m[1]}:{m[2]}, which is not in \"{m[1]}s\"")
+        v = [v] if isinstance(v, str) else v or []; drawn = [str(c) for c in v if re.match("(map|card):", str(c))]
+        for c in drawn:
+            m = re.fullmatch(r"(map|card):(?:([^@/]+)/)?([^@/]+)(@[23])?", c)
+            if not m: errs.append(f"line {i}: {c} is not map:<key> or card:<key> with nothing, @2 or @3 behind it"); continue
+            f = next(iter(sorted((ROOT / "scripts" / "facts").glob(f"*/{m[2]}.json"))), None) if m[2] else None
+            src = s if not m[2] else json.loads(f.read_text(encoding="utf-8")) if f else {}
+            if m[3] not in (src.get(m[1] + "s") or {}): errs.append(f"line {i} asks for {c}, which is not in \"{m[1]}s\"" + (f" of {m[2]}" if m[2] else ""))
+        if i and drawn:   # pieces of the hook: one, it is short
+            k, n = drawn[0].split("@")[0], len(str(ls[i - 1].get("text", "")).split()); want = [k, k + "@2", k + "@3"]
+            if drawn[0] != k or drawn != want[:len(drawn)] or [str(c) for c in v[:len(drawn)]] != drawn: errs.append(f"line {i}: a drawing comes first and in order: {', '.join(want)}")
+            elif story and not (len(drawn) == 1 if n <= 9 else n >= 13 and len(drawn) == 3): errs.append(f"line {i} has {n} words and {len(drawn)} map clip(s): up to 9 words = 1 clip, 13 or more = all three, nothing in between")
+            elif not story and (n < 13 or len(drawn) < 2): errs.append(f"line {i}: a card or map needs a line of 13 words or more and at least {k} and {k}@2")
+            if story and len(drawn) < len(v): errs.append(f"line {i} of a map_story mixes a map with other clips")
+            if drawn[0].startswith("card:") and ls[i - 1].get("label"): errs.append(f"line {i}: a card shows its own number, leave out the label")
         if s.get("pattern") == "map_story" and not (v and str(v[0]).startswith("map:")): errs.append(f"line {i} of a map_story needs a map clip (0 = hook)")
     if s.get("maps"):
         import map_scenes
@@ -302,7 +314,10 @@ def main():
                 bad += 1; print(f"{files[i].name}: 4+ {fm[i]!r} scripts in a row, mix formats")
         if len(files) >= 6 and len(set(fm) & set(FORMATS)) < 3:
             bad += 1; print("queue needs all 3 formats (quote, list, story)")
-    if CH == "facts": print_unpinned(files)
+    if CH == "facts":
+        print_unpinned(files); import visual_gate
+        held = {f.stem: w for f in files if (w := visual_gate.hold(json.loads(f.read_text(encoding="utf-8"))))}
+        if held: print("held back from posting (not an error, src/visual_gate.py): " + "; ".join(f"{k}: {w}" for k, w in held.items()))
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
     ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
     print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")

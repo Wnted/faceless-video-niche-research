@@ -120,5 +120,11 @@
     "sub": "the Sun in the sky of Mars"
    }
   }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "24488aaa84f2"
  }
 }

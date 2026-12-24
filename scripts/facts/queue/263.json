@@ -123,5 +123,11 @@
     "sub": "of one trip around the Sun"
    }
   }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "2bae0a07adb5"
  }
 }

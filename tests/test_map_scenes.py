@@ -67,21 +67,45 @@ def test_scenes_of_the_stories_can_be_drawn_and_names_do_not_overlap():
     for k, s in SCENES.items(): assert M.problems(s) == [], k
 
 
-def test_ten_stories_pass_the_checker_rules():
-    assert len(STORIES) == 10
+def test_stories_pass_the_checker_rules():   # a story that scores under 7 may be dropped, so no fixed number
+    assert STORIES
     keys = [k for d in STORIES.values() for k in d["maps"]]; assert len(keys) == len(set(keys))
     for i, d in STORIES.items():
         assert d["pattern"] == "map_story" and 4 <= len(d["lines"]) <= 7 and d["insight"]["math"] and "map" in d["topic"], i
         assert check_scripts.check_drawn(d) == [], i
         used = {c.split(":")[1].split("@")[0] for l in [{"clips": d["hook_clips"]}] + d["lines"] for c in l["clips"]}; assert used == set(d["maps"]), i
-        for l in d["lines"]:  # facts.build cuts a longer line into 2-3 pieces and needs a clip for each
-            n = len(l["text"].split()); assert len(l["clips"]) == 1 if n <= 9 else n >= 13 and len(l["clips"]) == 3, (i, l["text"])
-    assert {s["scene"] for d in STORIES.values() for s in d["maps"].values()} == set(M.SCENES)
 
 
 def test_checker_refuses_a_map_story_without_its_maps():
     d = json.loads(json.dumps(STORIES["map-point-nemo"])); d["lines"][0]["clips"] = ["map:nowhere"]; d["lines"][1]["clips"] = ["pb:1"]
     e = " ".join(check_scripts.check_drawn(d)); assert "map:nowhere" in e and "line 2 of a map_story needs a map clip" in e
+
+
+def test_checker_refuses_lines_whose_movement_would_stop_half_way():
+    def wrong(clips, text="one two three four five six seven eight nine ten eleven twelve thirteen", **more):
+        d = json.loads(json.dumps(STORIES["map-point-nemo"])); d["lines"][0].update({"clips": clips, "text": text, **more}); return " ".join(check_scripts.check_drawn(d))
+    k = STORIES["map-point-nemo"]["lines"][0]["clips"][0]; full = [k, k + "@2", k + "@3"]
+    assert not wrong(full) and not wrong([k], "Only a few words here.")
+    assert "10 words and 3 map clip" in wrong(full, "one two three four five six seven eight nine ten") and "13 words and 1 map" in wrong([k])
+    assert "map:nemo-zoom@4" in wrong(["map:nemo-zoom@4"]) and "in order" in wrong([k, k + "@3"]) and "mixes" in wrong(full + ["pb:1"])
+    assert "not in \"maps\" of other" in wrong(["map:other/xx", "map:other/xx@2", "map:other/xx@3"])
+    d = {"lines": [{"text": "short line", "label": "9", "clips": ["card:demo", "card:demo@2"]}], "cards": {"demo": {"card": "share", "parts": [{"name": "a", "num": 1}, {"name": "b", "num": 2}]}}}
+    e = " ".join(check_scripts.check_drawn(d)); assert "13 words or more" in e and "leave out the label" in e
+
+
+def test_a_path_that_goes_nowhere_is_refused():
+    assert any("same place" in e for e in M.problems({"scene": "route", "paths": [{"from": [1, 2], "to": [1, 2]}]}))
+
+
+def test_names_do_not_overlap_during_the_movement():
+    for k, s in SCENES.items():
+        for u in (.2, .4, .55, .65, .8, .9): assert M.crossed(M.frame(s, u, 5 * u, 1080, 1920, 1.0, .25)) == [], (k, u)
+
+
+def test_fill_can_hold_its_first_country():
+    s = {"scene": "fill", "ids": ["CMR", "SEN", "TGO"], "at": [12, 19], "km": 9600, "hold": .5, "label": {"count": True, "unit": "x"}}
+    count = lambda u: M.frame(s, u, 3, 1080, 1920, 1.0, .25).texts[-1][0]
+    assert count(.3) == count(.45) == "1 x" and count(1) == "3 x"
 
 
 def test_phantom_island_is_not_in_the_shapes():

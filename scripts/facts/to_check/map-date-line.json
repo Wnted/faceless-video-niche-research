@@ -30,7 +30,7 @@
    ]
   },
   {
-   "text": "They are less than two miles apart, but the date line runs right between them.",
+   "text": "They are only about two miles apart, but the date line runs right between them.",
    "visual": "bering strait",
    "clips": [
     "map:date-line-line",
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "text": "So at normal walking speed, if you could walk on water, tomorrow would be 38 minutes away.",
+   "text": "So at normal walking speed, if you could walk on water, the island where it is already tomorrow would be about 40 minutes away.",
    "visual": "bering strait",
    "clips": [
     "map:date-line-walk",
@@ -180,8 +180,8 @@
     }
    ],
    "label": {
-    "text": "1.9 MILES",
-    "sub": "from island to island"
+    "text": "2 MILES",
+    "sub": "about, from island to island"
    }
   },
   "date-line-cross": {
@@ -300,7 +300,7 @@
     }
    ],
    "label": {
-    "num": 38,
+    "num": 40,
     "unit": "MINUTES",
     "sub": "on foot, at 3 miles an hour"
    }
@@ -308,7 +308,7 @@
  },
  "insight": {
   "line": 6,
-  "math": "3 km = 1.86 miles between the islands (NASA); 1.9 miles / 3 miles per hour = 0.63 hours = 38 minutes"
+  "math": "About 2 miles between the islands (NASA: 3 km = 1.9 miles; Wikipedia: 2.4 miles). 2 miles / 3 miles per hour = 0.67 hours = 40 minutes"
  },
  "sources": [
   {
@@ -330,12 +330,25 @@
     5
    ],
    "checked": "opened"
+  },
+  {
+   "name": "Wikipedia, Little Diomede Island (2.4 miles from Big Diomede)",
+   "url": "https://en.wikipedia.org/wiki/Little_Diomede_Island",
+   "lines": [
+    3,
+    6
+   ],
+   "checked": "opened"
   }
  ],
  "fact_check": {
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "The clocks on the two islands differ by less than 24 hours, so for a few hours a day the date is the same on both; the script says 'one day later' only for crossing the line, as NOAA does."
+  "note": "The clocks on the two islands differ by less than 24 hours, so for a few hours a day the date is the same on both; the script says 'one day later' only for crossing the line, as NOAA does.",
+  "changed": [
+   "'less than two miles' -> 'about two miles', because sources differ (1.9 and 2.4 miles)",
+   "last line: 40 minutes is the walk to the other island, not to the date line"
+  ]
  }
 }

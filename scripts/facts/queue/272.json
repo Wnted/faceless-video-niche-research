@@ -127,5 +127,11 @@
     "sub": "of 70 came from stars"
    }
   }
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 7,
+  "of": "b05edd1674b8"
  }
 }

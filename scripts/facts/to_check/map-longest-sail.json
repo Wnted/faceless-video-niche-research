@@ -279,7 +279,7 @@
      ],
      "name": "KAMCHATKA",
      "side": "t",
-     "when": 0.6
+     "when": 0.84
     }
    ],
    "label": {
@@ -309,13 +309,15 @@
      "at": [
       25.2833,
       66.6667
-     ]
+     ],
+     "until": 0.3
     },
     {
      "at": [
       58.6167,
       162.2333
-     ]
+     ],
+     "when": 0.8
     }
    ],
    "label": {
@@ -390,6 +392,7 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
-  "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km."
+  "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km.",
+  "changed": []
  }
 }
