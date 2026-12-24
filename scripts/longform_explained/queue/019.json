@@ -426,7 +426,8 @@
      "visual2": "clouds",
      "clips": [
       "pb:353193",
-      "pb:254323"
+      "pb:254323",
+      "pb:227584"
      ],
      "hook_clips": [
       "nasa:PIA00106"
@@ -527,7 +528,8 @@
      "visual2": "lava close up",
      "clips": [
       "nasa:PIA00103",
-      "pb:219833"
+      "pb:219833",
+      "nasa:PIA00252"
      ]
     }
    ]
