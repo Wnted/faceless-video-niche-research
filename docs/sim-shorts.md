@@ -14,9 +14,9 @@ Measured in the finished files (run 51585274411, 2026-12-24):
 
 | Video | Length | Shots | Longest | Sounds | Words a minute | Longest pause | Loudness |
 |---|---|---|---|---|---|---|---|
-| sim-001 cow | 26.7 s | 22 | 2.3 s | 46 | 188 | 0.18 s | -14.3 LUFS |
+| sim-001 cow | 26.8 s | 22 | 2.3 s | 46 | 188 | 0.18 s | -14.3 LUFS |
 | sim-002 stairs | 23.3 s | 15 | 2.4 s | 37 | 188 | 0.18 s | -14.2 LUFS |
-| sim-003 jump | 26.9 s | 21 | 2.3 s | 45 | 188 | 0.18 s | -14.6 LUFS |
+| sim-003 jump | 27.1 s | 21 | 2.3 s | 45 | 188 | 0.18 s | -14.6 LUFS |
 
 Two speech-to-text models wrote all three down. One of them heard "Past" as "Pass" three times in sim-001; every other difference is only the way a number is written. No person has listened yet. Whether the new pace keeps more people is not known before they are posted.
 
