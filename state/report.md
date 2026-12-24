@@ -1,18 +1,18 @@
 # Channel report 2026-12-24
 
-Generated 2026-12-24 09:40 UTC
+Generated 2026-12-24 12:57 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- Research: data 2026-12-23, written up 2026-12-22 (docs/winners.md, numbers in state/winners_digest.md)
+- Research: data 2026-12-24, written up 2026-12-22 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** facts: 0.0 of 8,000 h, 7 of 1,000 subs, pace: waiting for data
 - **OFF TRACK: quiz at 0.04 h/day, needs 40.19 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 21 | 19,220 | 15,653 |
-| facts | 16 | 9,453 | 7,624 |
-| quiz_long | 3 | 33 | 21 |
+| quiz | 21 | 19,252 | 15,685 |
+| facts | 16 | 9,642 | 7,813 |
+| quiz_long | 3 | 34 | 22 |
 | facts_long | 3 | 3 | 2 |
 
 ## Long-form cadence (last 7 days)
@@ -23,14 +23,14 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 | longform.yml | quiz | 0 | 0 | success 2026-12-20 | - |
 | longform-facts.yml | facts | 0 | 2 | success 2026-12-19 | 2026-12-19 |
 | longform-explained.yml | facts | 1 | 1 | success 2026-12-23 | 2026-12-20 |
-| longform-sleep.yml | facts | 1 | 0 | queued 2026-12-24 | - |
+| longform-sleep.yml | facts | 1 | 0 | success 2026-12-24 | - |
 
 - Plan quiz: 2/week · scheduled 2 · uploaded 4
 - Plan facts: 4/week · scheduled 2 · uploaded 3 SHORT
 
 ## Queue runway
 
-- Queue runway: facts queue 88 (44 days at 2 Shorts/day), facts parked 164, explained queue 19 (66 days at 2/week)
+- Queue runway: facts queue 87 (44 days at 2 Shorts/day), facts parked 165, explained queue 23 (80 days at 2/week)
 
 ## Duds (Shorts at least 12 h old with fewer than 20 views)
 
@@ -62,14 +62,14 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,076 views / 352 engaged, 17 ripe, 0 hits, 4 flops
-  - flop 0.5x (491, 175 engaged): 
+- **quiz**: baseline 1,042 views / 477 engaged, 19 ripe, 0 hits, 6 flops
   - flop 0.1x (354, 46 engaged): 
-  - flop 0.5x (442, 170 engaged): 
-- **facts**: baseline 576 views / 106 engaged, 13 ripe, 3 hits, 2 flops
-  - HIT 8.5x (1,989, 895 engaged): 
-  - HIT 5.3x (1,109, 564 engaged): How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts
-  - HIT 3.7x (1,002, 387 engaged): You're Moving Faster Than a Bullet Right Now #spacefacts #shorts
+  - flop 0.5x (519, 230 engaged): 
+  - flop 0.4x (442, 170 engaged): 
+- **facts**: baseline 549 views / 122 engaged, 14 ripe, 3 hits, 2 flops
+  - HIT 7.4x (1,989, 898 engaged): 
+  - HIT 4.6x (1,109, 564 engaged): How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts
+  - HIT 3.4x (1,003, 418 engaged): You're Moving Faster Than a Bullet Right Now #spacefacts #shorts
   - flop 0.0x (5, 3 engaged): 
   - flop 0.0x (5, 2 engaged): Foods you've been eating wrong your whole life #foodfacts #shorts
 - **quiz_long**: baseline 0 views, 2 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
@@ -79,7 +79,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 **YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 199 days left)
 
-- Subscribers: 14 of 1,000, needs 5.0/day; pace +2.2/day over 5 d, projected not reached by launch
+- Subscribers: 15 of 1,000, needs 4.9/day; pace +2.4/day over 5 d, projected not reached by launch
 - Long-form watch hours: last 365 d 1.2 of 8,000 · last 28 d 1.2 (0.04 h/day)
 - Required: 40.19 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: not reached by launch (2537-12-24)
@@ -90,9 +90,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: std 1.1 h (1 videos), christmas 0.1 h (1 videos)
 
 - Videos: 21
-- Total views: 19,220 · likes 164 · comments 11
-- Avg views per video: 915
-- Views last 7 days: 15,653 (since snapshot 2026-12-18)
+- Total views: 19,252 · likes 166 · comments 11
+- Avg views per video: 917
+- Views last 7 days: 15,685 (since snapshot 2026-12-18)
 - Variety (last 14 with fingerprint): 12 title patterns, 14 hook layouts, 5 looks, 5 voices
 - Watch time: 60.5 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 13 (0.8 per 1k views)
@@ -104,8 +104,8 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 |---:|---:|---:|---:|---:|---|---|
 | 1,391 | 12 | 79% | 26 | 48% | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
 | 1,171 | 13 | 60% | 37 | 44% | [Can You Get 10/10 On This Bible Quiz? 📝](https://youtube.com/shorts/3SVl8zCNFC4) | category=Bible, music=bed, hook_style=question_first, hook=Only True Bible Readers Pass This, format=worksheet, slot=00-05 |
+| 1,153 | 5 | 71% | 20 | 51% | [Can you find the odd flag in all 4 rounds? 🚩](https://youtube.com/shorts/8xUlvgCdrvc) | hook=Find the odd flag!, music=bed, hook_style=challenge, end_cta=off, format=flags, slot=00-05 |
 | 1,149 | 7 | 70% | 22 | 54% | [Emoji Quiz: The last one is the hardest 🤔](https://youtube.com/shorts/4OeKxOHX0Kw) | hook=The last one is the hardest, count=6, music=bed, hook_style=question_first, format=emoji, slot=00-05 |
-| 1,146 | 4 | 71% | 20 | 51% | [Can you find the odd flag in all 4 rounds? 🚩](https://youtube.com/shorts/8xUlvgCdrvc) | hook=Find the odd flag!, music=bed, hook_style=challenge, end_cta=off, format=flags, slot=00-05 |
 | 1,141 | 6 | 57% | 40 | 21% | [Can you find all 6? 🚩 Find the odd flag (Ep 1) #flags #geography #shor](https://youtube.com/shorts/i0cu8xBcM98) | hook=Only 1% find all 6., theme=3, format=flags |
 
 **Worst 5**
@@ -137,9 +137,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lf_len: std 0.0 h (2 videos)
 
 - Videos: 16
-- Total views: 9,453 · likes 123 · comments 1
-- Avg views per video: 591
-- Views last 7 days: 7,624 (since snapshot 2026-12-18)
+- Total views: 9,642 · likes 123 · comments 1
+- Avg views per video: 603
+- Views last 7 days: 7,813 (since snapshot 2026-12-18)
 - Variety (last 14 with fingerprint): 14 title patterns, 9 hook layouts, 7 looks, 3 voices
 - Watch time: 21.1 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 6 (0.7 per 1k views)
@@ -161,9 +161,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 |---:|---:|---:|---:|---:|---|---|
 | 5 | 0 | 106% | 33 | 40% | [Foods you've been eating wrong your whole life #foodfacts #shorts](https://youtube.com/shorts/RR4PVyz_5YA) | style=2, topic=food |
 | 5 | 0 | 54% | 35 | 60% | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
-| 173 | 1 | - | - | - | [Does Your Body Glow in the Dark? #humanbodyfacts #shorts](https://youtube.com/shorts/TRZi1jMmXSk) | style=1, topic=the human body and everyday science, title_bar=hook_card, labels=on, cap_size=big, pinned=yes, opening=guess, slot=06-11 |
 | 237 | 0 | 64% | 15 | 27% | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
 | 243 | 9 | 50% | 13 | 27% | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
+| 341 | 3 | - | - | - | [Jupiter Doesn't Orbit the Center of the Sun #spacefacts #shorts](https://youtube.com/shorts/63g25EzAkUI) | style=1, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=on, pinned=no, opening=std, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 13)**
 
@@ -172,9 +172,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 ## quiz_long
 
 - Videos: 3 (1 not found: deleted or private)
-- Total views: 33 · likes 0 · comments 3
+- Total views: 34 · likes 0 · comments 3
 - Avg views per video: 11
-- Views last 7 days: 21 (since snapshot 2026-12-20)
+- Views last 7 days: 22 (since snapshot 2026-12-20)
 - Variety (last 30): no fingerprints recorded yet
 - Watch time: 1.2 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 0 (0.0 per 1k views)
@@ -183,7 +183,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
-| 9 | - | - | - | - | 0 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
+| 10 | - | - | - | - | 0 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
 | 9 | - | - | 1.6 | 13% | 3 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) |
 | 15 | - | - | 4.4 | 37% | 4 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) |
 
@@ -199,8 +199,8 @@ No long-form is 7 days old yet, so no verdicts.
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
 | 15 | 0 | 37% | 262 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) | hook=Can You Beat the Average Score?, theme=2, format=longform_native, thumb_style=quiz_grid, lq_len=std, slot=12-17 |
+| 10 | 0 | - | - | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
 | 9 | 0 | 13% | 97 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) | special=christmas-2026, lq_len=christmas, format=longform_native, theme=christmas, slot=12-17, thumb_style=christmas |
-| 9 | 0 | - | - | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
 
 **Per arm (avg views, videos older than 48 h: 2)**
 
@@ -326,11 +326,11 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
 Links checked on YouTube: 9 playlists, 43 videos, chapters of 4 long-forms, 1 faults.
 
-260 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
+231 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
 
 | Channel | Scripts ready | Uploads/day | Days left |
 |---|---:|---:|---:|
-| facts | 88 | 2 | 44 |
-| facts explained | 18 | 0.29 | 63 |
+| facts | 87 | 2 | 44 |
+| facts explained | 22 | 0.29 | 77 |
 | facts sleep (with approved clips) | 8 | 0.29 | 28 |
 
