@@ -1,0 +1,237 @@
+{
+ "id": "sim-009",
+ "topic": "simulated what-if",
+ "scene": "noodle",
+ "voice": "am_adam",
+ "title": "What If One Noodle Went Around the Whole Earth?",
+ "hook": "What if one noodle went around the whole Earth?",
+ "hook_text": "ONE NOODLE AROUND THE EARTH?",
+ "claim": "A noodle around the equator would be about 40,000 kilometers long, 464 days of slurping, or 5 millimeters for every person",
+ "note": "NOT TO SCALE. ONE METER A SECOND, NO BREAKS",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "It would be 40,000 kilometers long. So start slurping.",
+   "num": {
+    "label": "KILOMETERS",
+    "from": 0,
+    "to": "km",
+    "sig": 2,
+    "at": [
+     0,
+     0.6
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "text": "Do one meter every second, and after a full day you've done 86 kilometers.",
+   "num": {
+    "label": "KILOMETERS SLURPED",
+    "from": 0,
+    "to": "day_km",
+    "sig": 2,
+    "at": [
+     0.1,
+     0.75
+    ],
+    "ease": "lin"
+   }
+  },
+  {
+   "text": "After 464 days, the end finally comes over the horizon.",
+   "num": {
+    "label": "DAYS",
+    "from": 1,
+    "to": "days",
+    "sig": 3,
+    "at": [
+     0,
+     0.75
+    ],
+    "ease": "in"
+   },
+   "sfx": [
+    [
+     0.85,
+     "pop2"
+    ]
+   ]
+  },
+  {
+   "text": "Or be nice, and share it with all 8 billion of us. Then everybody gets 5 millimeters.",
+   "num": {
+    "label": "MILLIMETERS EACH",
+    "from": 0,
+    "to": "each_mm",
+    "sig": 1,
+    "at": [
+     0.5,
+     0.85
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.1,
+     "whoosh"
+    ],
+    [
+     0.85,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "That's not dinner. So, who starts slurping?",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "people",
+    "value": "8e9",
+    "unit": "people",
+    "source": 0,
+    "quote": "The daily activities of ≈8 billion people occupy exactly 24 h per day"
+   },
+   {
+    "name": "earth_wide",
+    "value": "12756000",
+    "unit": "m",
+    "source": 1,
+    "quote": "With an equatorial diameter of 7,926 miles (12,756 kilometers)"
+   },
+   {
+    "name": "speed",
+    "value": "1",
+    "unit": "m per second",
+    "source": "assumption",
+    "quote": "one meter of noodle every second without a break, our rule for the question"
+   }
+  ],
+  "steps": [
+   {
+    "name": "length",
+    "expr": "pi * earth_wide",
+    "unit": "m around the equator"
+   },
+   {
+    "name": "km",
+    "expr": "length / 1000",
+    "unit": "km"
+   },
+   {
+    "name": "day_km",
+    "expr": "speed * 86400 / 1000",
+    "unit": "km in a day"
+   },
+   {
+    "name": "days",
+    "expr": "length / speed / 86400",
+    "unit": "days"
+   },
+   {
+    "name": "each_mm",
+    "expr": "length / people * 1000",
+    "unit": "mm per person"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "40,000 kilometers",
+    "value": "km",
+    "is": 40000
+   },
+   {
+    "line": 2,
+    "phrase": "one meter",
+    "value": "speed",
+    "is": 1
+   },
+   {
+    "line": 2,
+    "phrase": "86 kilometers",
+    "value": "day_km",
+    "is": 86
+   },
+   {
+    "line": 3,
+    "phrase": "464 days",
+    "value": "days",
+    "is": 464
+   },
+   {
+    "line": 4,
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "5 millimeters",
+    "value": "each_mm",
+    "is": 5
+   },
+   {
+    "line": "claim",
+    "phrase": "40,000 kilometers",
+    "value": "km",
+    "is": 40000
+   },
+   {
+    "line": "claim",
+    "phrase": "464 days",
+    "value": "days",
+    "is": 464
+   },
+   {
+    "line": "claim",
+    "phrase": "5 millimeters",
+    "value": "each_mm",
+    "is": 5
+   },
+   {
+    "line": "note",
+    "phrase": "ONE METER",
+    "value": "speed",
+    "is": 1
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PNAS 2023, The global human day (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37307470/",
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Earth facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-009.mp4",
+  "sha256": "65ba8227054c60427e714c2c8e0e9abd5b38b6b3b697c3c23721c2f54a2d8994",
+  "key": "24478709dfc37f68",
+  "seconds": 22.3,
+  "looked": "Claude (sprint/sim-shorts-go-live, who changed the scenes after the review) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "65ba8227054c60427e714c2c8e0e9abd5b38b6b3b697c3c23721c2f54a2d8994",
+   "misheard": []
+  }
+ }
+}
