@@ -1,0 +1,237 @@
+"""Simulated what-if Shorts: the numbers, the running counter and the rules. Standard library only, because Blender imports it too.
+
+A script (scripts/facts_sim/queue/sim-NNN.json) asks one absurd question; every spoken number comes from its "calc" block:
+  inputs: [{"name", "value", "unit", "source": index in "sources" or "assumption", "quote": words on the page / why we assume it}]
+  steps:  [{"name", "expr", "unit"}]          plain arithmetic over earlier names (+ - * / ** and sqrt, pi)
+  says:   [{"line": 0 = hook, 1.. = spoken line, or "title" | "hook_text" | "claim" | "note", "phrase", "value": name, "is": spoken number, "tol": allowed relative gap}]
+Numbers written as words count too; words that count nothing ("Three, two, one") go in "not_numbers".
+check(script) recalculates all of it, so a wrong number in the text or on the counter is an error and never renders.
+A line's "num" runs the on-screen counter: {"label", "to": name or number, "from", "sig", "fmt": int | tiny, "at": [a, b], "ease": lin | in | out | exp}.
+"sig" rounds the number the counter ends on, the way the voice says it."""
+import ast, datetime, hashlib, json, math, operator, re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "scripts" / "facts_sim" / "queue"
+SWITCH = ROOT / "data" / "sim_shorts.json"
+READY = ROOT / "scripts" / "facts_sim" / "ready"  # finished videos, looked at by a person; the posting job never renders
+SCENES = ("cow", "stairs", "jump", "ocean", "box", "pizza")
+_OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv, ast.Pow: operator.pow, ast.USub: operator.neg}
+
+
+def calc(expr, names):
+    """Value of a plain arithmetic expression. Nothing but numbers, known names, + - * / **, sqrt() and pi."""
+    def ev(n):
+        if isinstance(n, ast.Expression): return ev(n.body)
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool): return n.value
+        if isinstance(n, ast.Name): return math.pi if n.id == "pi" else names[n.id]
+        if isinstance(n, ast.BinOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.left), ev(n.right))
+        if isinstance(n, ast.UnaryOp) and type(n.op) in _OPS: return _OPS[type(n.op)](ev(n.operand))
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "sqrt" and len(n.args) == 1: return math.sqrt(ev(n.args[0]))
+        raise ValueError(f"not plain arithmetic: {expr!r}")
+    return ev(ast.parse(str(expr), mode="eval"))
+
+
+def values(script):
+    """{name: number} of all inputs and steps."""
+    out = {}
+    for x in script["calc"]["inputs"]: out[x["name"]] = calc(x["value"], {})
+    for x in script["calc"]["steps"]: out[x["name"]] = calc(x["expr"], out)
+    return out
+
+
+def sig(x, n):
+    """x rounded to n significant digits."""
+    return x if not x or not n else round(x, n - 1 - math.floor(math.log10(abs(x))))
+
+
+def fmt(v, kind="int"):
+    if kind == "tiny":  # 0.000000000000025: every zero counts
+        if v <= 0: return "0"
+        d = 1 - math.floor(math.log10(v)); return f"{v:.{max(0, d)}f}"
+    return f"{int(round(v)):,}"
+
+
+def ease(x, kind):
+    x = min(1.0, max(0.0, x))
+    if kind == "in": return x ** 3
+    if kind == "out": return 1 - (1 - x) ** 3
+    if kind == "exp": return (math.exp(9 * x) - 1) / (math.exp(9) - 1)
+    return x
+
+
+def counter(script):
+    """Counter plan per line (0 = hook): {"label", "from", "to", "sig", "fmt", "at", "ease"} or None while nothing is counted."""
+    vals, out, prev = values(script), [], None
+    for ln in [{"num": script.get("hook_num")}] + script["lines"]:
+        n = ln.get("num")
+        if n is None: out.append({**prev, "from": prev["to"], "hold": True} if prev else None); continue
+        if n.get("hide"): prev = None; out.append(None); continue
+        get = lambda v: vals[v] if isinstance(v, str) else v
+        p = {"label": n["label"], "to": sig(get(n["to"]), n.get("sig")), "sig": n.get("sig"), "fmt": n.get("fmt", "int"), "at": n.get("at", [0.05, 0.85]), "ease": n.get("ease", "in")}
+        p["from"] = get(n["from"]) if "from" in n else (prev["to"] if prev and prev["label"] == p["label"] else 0)
+        out.append(p); prev = p
+    return out
+
+
+def count_at(plan, beats, t):
+    """(label, value, text) on the counter at t seconds, or None. beats = [[start, end], ...] per line, 0 = hook."""
+    i = max((k for k, b in enumerate(beats) if b[0] <= t + 1e-6), default=0); p = plan[i]
+    if not p: return None
+    a, b = p["at"]; x = (t - beats[i][0]) / max(1e-6, beats[i][1] - beats[i][0])
+    x = 1.0 if p.get("hold") else ease((x - a) / max(1e-6, b - a), p["ease"])
+    v = p["from"] + (p["to"] - p["from"]) * x
+    if x >= 1: v = p["to"]
+    elif p["fmt"] == "tiny" and v < p["to"] * 1e-3: v = 0
+    return p["label"], v, fmt(v, p["fmt"])
+
+
+# ---------------------------------------------------------------- rules
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_BIG = {"hundred": 100, "thousand": 1e3, "million": 1e6, "billion": 1e9, "trillion": 1e12, "hundredth": .01, "thousandth": .001, "millionth": 1e-6, "billionth": 1e-9, "trillionth": 1e-12}
+_SMALL = {w: k for k, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_SMALL |= {w: 10 * k for k, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)} | {"half": .5, "third": 1 / 3, "quarter": .25, "tenth": .1, "dozen": 12, "double": 2, "twice": 2, "triple": 3}
+_WORD = re.compile(r"\b(" + "|".join(w for w in [*_SMALL, *_BIG] if w not in ("zero", "one")) + r")s?\b", re.I)  # "one" alone is mostly not a count
+
+
+def number_in(phrase):
+    """The number a phrase states: "8 billion", "4.2 trillion years", "ninety million", "one thousandth". None without one."""
+    total, cur = 0.0, None
+    for w in re.findall(r"\d[\d,]*(?:\.\d+)?|[a-z]+", phrase.lower()):
+        if w[0].isdigit(): v = float(w.replace(",", "")); cur = (cur or 0) + v; continue
+        w = w[:-1] if w.endswith("s") and w[:-1] in _BIG else w
+        if w in _SMALL: cur = (cur or 0) + _SMALL[w]
+        elif w == "hundred": cur = (1 if cur is None else cur) * 100
+        elif w in _BIG: total += (1 if cur is None else cur) * _BIG[w]; cur = None
+    return None if cur is None and not total else total + (cur or 0)
+
+
+def check(s, final=True):
+    """List of errors. final: also asks for the second fact check that a queued script needs before it may post."""
+    e, n = [], len(s.get("lines") or [])
+    for k in ("id", "topic", "title", "hook", "hook_text", "claim", "scene", "voice", "note", "lines", "calc", "sources", "surprise"):
+        if not s.get(k): e.append(f"missing {k}")
+    if e: return e
+    if s["scene"] not in SCENES: e.append(f"unknown scene {s['scene']}")
+    if not s["hook"].rstrip().endswith("?"): e.append("the hook must be the question")
+    if len(s["hook"].split()) > 12: e.append("hook over 12 words: the question must land in the first seconds")
+    if not 4 <= n <= 6: e.append(f"{n} lines (want 4-6)")
+    text = [s["hook"]] + [l["text"] for l in s["lines"]]; w = sum(len(t.split()) for t in text)
+    if not 52 <= w <= 95: e.append(f"{w} words (want 52-95, 20 to 35 s)")
+    if re.search("[\u2013\u2014]", json.dumps([s[k] for k in ("title", "hook", "hook_text", "claim", "note", "lines", "sources")], ensure_ascii=False)): e.append("no em or en dashes")
+    if not (isinstance(s["surprise"], int) and 2 <= s["surprise"] <= n): e.append("surprise = the line number of the twist, not the first line")
+    try: vals = values(s)
+    except Exception as x: return e + [f"calc does not compute: {x}"]
+    for x in s["calc"]["inputs"]:
+        src = x.get("source")
+        if not str(x.get("quote") or "").strip(): e.append(f"input {x['name']}: no quote or reason")
+        if src == "assumption": continue
+        if not isinstance(src, int) or not 0 <= src < len(s["sources"]): e.append(f"input {x['name']}: source must be an index or 'assumption'"); continue
+        if s["sources"][src].get("checked") != "opened": e.append(f"input {x['name']}: its source was not opened")
+    for x in s["sources"]:
+        if not re.match(r"https://\S+$", str(x.get("url"))) or not x.get("name"): e.append("source needs a name and an https url")
+    covered, parts = {}, dict(enumerate(text)) | {k: s[k] for k in ("title", "hook_text", "claim", "note")}
+    for y in s["calc"].get("says") or []:
+        i = y["line"]; v = vals.get(y["value"])
+        if v is None: e.append(f"says: unknown value {y['value']}"); continue
+        if y["phrase"] not in parts.get(i, ""): e.append(f"line {i} does not say {y['phrase']!r}"); continue
+        if abs(y["is"] - v) > y.get("tol", 0.02) * abs(v): e.append(f"line {i} says {y['is']}, the calculation gives {v:.6g}")
+        covered.setdefault(i, []).append(y["phrase"]); said = number_in(y["phrase"])  # the phrase must state the number we compared
+        if said is not None and abs(said - y["is"]) > 1e-6 * abs(y["is"]): e.append(f"line {i}: {y['phrase']!r} is not {y['is']}")
+    for i, t in parts.items():  # every number a viewer reads or hears needs its calculation, the claim in the description too
+        for m in [*_NUM.finditer(t), *_WORD.finditer(t)]:
+            if not any(t.find(p) <= m.start() < t.find(p) + len(p) for p in covered.get(i, []) + (s["calc"].get("not_numbers") or [])  if p in t): e.append(f"line {i}: {m[0]} has no calculation (says)")
+    try: counter(s)
+    except Exception as x: e.append(f"counter: {x!r}")
+    if not any(c for c in ([s.get("hook_num")] + [l.get("num") for l in s["lines"]])): e.append("no running number")
+    fc = s.get("fact_check") or {}
+    if final and not (isinstance(fc.get("pass"), int) and fc["pass"] >= 2 and str(fc.get("by") or "").strip()): e.append("no second fact check (fact_check pass 2, by someone who did not write it)")
+    elif final and fc.get("key") != facts_key(s): e.append("the text, a source or the calculation changed after the second fact check")
+    return e
+
+
+def facts_key(s):
+    """Changes with every fact a viewer can read or hear, sources and calculation included, so an edit after the second check needs a new check."""
+    return hashlib.sha1(json.dumps([s.get(k) for k in ("title", "hook", "hook_text", "claim", "note", "true_scale", "sources", "calc")] + [[l["text"] for l in s["lines"]]], sort_keys=True).encode()).hexdigest()[:16]
+
+
+def render_key(s):
+    """Changes with everything a viewer sees or hears of the script, so an edited script needs a new render."""
+    seen = [s.get(k) for k in ("scene", "voice", "title", "hook", "hook_say", "hook_text", "hook_num", "note", "lines")] + [values(s)]
+    return hashlib.sha1(json.dumps(seen, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def ready_error(s, folder=None):
+    """Why the finished video of a script may not be posted, or None. render = {"file", "sha256", "key", "seconds", "looked": who saw the frames and when,
+    "heard": who listened to it and when}."""
+    r = s.get("render") or {}; f = Path(folder or READY) / str(r.get("file") or "none")
+    if not r.get("file") or not f.is_file(): return "no finished video"
+    if r.get("key") != render_key(s): return "the script changed after the render"
+    if hashlib.sha256(f.read_bytes()).hexdigest() != r.get("sha256"): return "the video file is not the one that was looked at"
+    if not str(r.get("looked") or "").strip(): return "nobody looked at the video"
+    if not str(r.get("heard") or "").strip(): return "nobody listened to the video"
+    return None
+
+
+# ---------------------------------------------------------------- the test in the facts rotation (OFF until the lead sets "on": true)
+def switch():
+    try: d = json.loads(SWITCH.read_text(encoding="utf-8"))
+    except Exception: return {"on": False}
+    return d if isinstance(d, dict) else {"on": False}
+
+
+def pick(made, cfg=None, queue=None, folder=None):
+    """(path, script) when the next facts Short should be a simulation, else None. made = state/made_facts.json records.
+    Only with the switch on, never while fewer than "gap" other Shorts were made since the last one, never past "max", and only a script with
+    a second fact check that passes check() and a finished video that a person looked at."""
+    cfg = cfg or switch()
+    if cfg.get("on") is not True: return None
+    fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
+    if fmts.count("sim") >= int(cfg.get("max", 6)): return None
+    since = next((i for i, f in enumerate(reversed(fmts)) if f == "sim"), None)
+    if since is not None and since < int(cfg.get("gap", 4)): return None
+    for p in sorted(Path(queue or QUEUE).glob("*.json")):
+        try: s = json.loads(p.read_text(encoding="utf-8")); bad = check(s) or [x for x in [ready_error(s, folder)] if x]
+        except Exception as x: s, bad = None, [str(x)]
+        if not bad: return p, s
+        print(f"sim script {p.name} skipped: {bad[0]}")
+    return None
+
+
+def verdict(videos):
+    """(word, reason) of the written rule in docs/sim-shorts.md. videos = state/videos_facts.json. Compares the simulated Shorts with the other
+    facts Shorts published from the first simulated one on: median views_24h, median engaged share."""
+    from statistics import median
+    rows = sorted((v for v in videos if isinstance(v, dict) and v.get("published")), key=lambda v: v["published"])
+    is_sim = lambda v: (v.get("arms") or {}).get("format") == "sim"
+    sims = [v for v in rows if is_sim(v)]
+    if not sims: return "WAIT", "no simulated Short is out"
+    ripe = lambda vs: [v for v in vs if v.get("views_24h") is not None]
+    a, b = ripe(sims), ripe([v for v in rows if not is_sim(v) and v["published"] >= sims[0]["published"]])
+    if len(b) < 6: return "WAIT", f"{len(b)} other facts Shorts have their 24 h views, 6 needed"
+    mb, line = median(v["views_24h"] for v in b), ""
+    if not a: return "WAIT", "no simulated Short has its 24 h views"
+    ma = median(v["views_24h"] for v in a); line = f"{len(a)} simulated: median {ma:.0f} views in 24 h, {len(b)} others: {mb:.0f}"
+    if len(a) >= 3 and all(v["views_24h"] < mb / 2 for v in a): return "STOP", line + ", and every one is under half"
+    if len(a) < 6: return "WAIT", line + ", 6 needed"
+    ea, eb = ([v["eng_share"] for v in x if v.get("eng_share") is not None] for x in (a, b))
+    if len(ea) < 6 or len(eb) < 6: return "WAIT", line + ", engaged share not complete"
+    line += f"; engaged share {median(ea):.0%} against {median(eb):.0%}"
+    return ("CONTINUE" if ma >= 1.25 * mb and median(ea) >= median(eb) else "STOP"), line
+
+
+if __name__ == "__main__":  # python src/sim_core.py : checks every script and prints its calculation; --verdict: the continue / stop rule
+    import sys
+    if "--verdict" in sys.argv: print(*verdict(json.loads((ROOT / "state/videos_facts.json").read_text(encoding="utf-8"))), sep=": "); sys.exit()
+    if sys.argv[1:2] in (["--checked"], ["--heard"]):  # --checked sim-001 "name": second fact check done; --heard sim-001 "name": sound is fine
+        p = QUEUE / f"{sys.argv[2]}.json"; s = json.loads(p.read_text(encoding="utf-8")); who, day = sys.argv[3].strip(), datetime.date.today().isoformat(); er = check(s, final=False)
+        if er or not who: sys.exit("; ".join(er) or "a name is needed")
+        if sys.argv[1] == "--checked": s["fact_check"] = {"date": day, "pass": 2, "by": who, "key": facts_key(s)}
+        else: s["render"]["heard"] = f"{who}, {day}"
+        p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"); print(p.name, "saved"); sys.exit()
+    bad = 0
+    for p in sorted(QUEUE.glob("*.json")):
+        s = json.loads(p.read_text(encoding="utf-8")); er = check(s, final="--final" in sys.argv); bad += bool(er); v = values(s)
+        print(f"{p.name} {'ERROR ' + '; '.join(er) if er else 'ok'}  {s['title']}  (video: {ready_error(s) or 'ready'})")
+        for x in s["calc"]["steps"]: print(f"    {x['name']} = {x['expr']} = {v[x['name']]:.6g} {x.get('unit', '')}")
+    sys.exit(bool(bad))
