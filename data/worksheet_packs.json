@@ -590,7 +590,7 @@
     {
      "q": "Opposite of 'guilty'?",
      "a": "Innocent",
-     "difficulty": "medium"
+     "difficulty": "easy"
     },
     {
      "q": "Opposite of 'temporary'?",
@@ -600,7 +600,7 @@
     {
      "q": "Opposite of 'victory'?",
      "a": "Defeat",
-     "difficulty": "medium"
+     "difficulty": "easy"
     },
     {
      "q": "Opposite of 'ascend'?",
@@ -610,7 +610,7 @@
     {
      "q": "Opposite of 'exterior'?",
      "a": "Interior",
-     "difficulty": "medium"
+     "difficulty": "easy"
     },
     {
      "q": "Opposite of 'majority'?",
@@ -717,13 +717,13 @@
     {
      "q": "How many legs does a spider have?",
      "a": "8",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "6"
     },
     {
      "q": "Bear that mostly eats bamboo?",
      "a": "Panda",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "Koala"
     },
     {
@@ -1522,8 +1522,8 @@
      "difficulty": "hard"
     },
     {
-     "q": "First polio vaccine maker?",
-     "a": "Jonas Salk",
+     "q": "Polio vaccine pioneer Jonas...?",
+     "a": "Salk",
      "difficulty": "hard"
     }
    ]
@@ -1681,7 +1681,7 @@
     {
      "q": "Rings on the Olympic flag?",
      "a": "5",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "6"
     },
     {
@@ -1705,7 +1705,7 @@
     {
      "q": "Basketball free throw points?",
      "a": "1",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "2"
     },
     {
@@ -1717,7 +1717,7 @@
     {
      "q": "Strikes for a baseball strikeout?",
      "a": "3",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "4"
     },
     {
@@ -1852,7 +1852,7 @@
     {
      "q": "City of the Colosseum?",
      "a": "Rome",
-     "difficulty": "hard"
+     "difficulty": "easy"
     }
    ]
   },
@@ -2414,7 +2414,7 @@
     {
      "q": "Color of the Smurfs?",
      "a": "Blue",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "Green"
     },
     {
@@ -2525,7 +2525,7 @@
     {
      "q": "Opposite of 'maximum'?",
      "a": "Minimum",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "Medium"
     },
     {
@@ -2537,7 +2537,7 @@
     {
      "q": "Silent letter in 'knife'?",
      "a": "K",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "N"
     },
     {
@@ -2634,7 +2634,7 @@
     {
      "q": "Largest reef: Great ___ Reef?",
      "a": "Barrier",
-     "difficulty": "medium",
+     "difficulty": "easy",
      "wrong": "Coral"
     },
     {
@@ -3176,7 +3176,7 @@
      "difficulty": "medium",
      "img": {
       "flag": "ar",
-      "fake": "shade"
+      "fake": "swap"
      },
      "wrong": "REAL"
     }
@@ -4399,7 +4399,7 @@
      "a": "Bat",
      "difficulty": "hard",
      "img": {
-      "emoji": "🐧🦅🦜🦇"
+      "emoji": "🦉🦅🦜🦇"
      }
     },
     {
@@ -4423,7 +4423,7 @@
      "a": "Frog",
      "difficulty": "hard",
      "img": {
-      "emoji": "🐢🐍🦎🐸"
+      "emoji": "🐢🐊🦎🐸"
      }
     },
     {
@@ -4431,7 +4431,7 @@
      "a": "Crocodile",
      "difficulty": "hard",
      "img": {
-      "emoji": "🐋🐘🦒🐊"
+      "emoji": "🦁🐘🦒🐊"
      }
     },
     {
@@ -4444,10 +4444,10 @@
     },
     {
      "q": "Odd one?",
-     "a": "Rooster",
+     "a": "Drum",
      "difficulty": "hard",
      "img": {
-      "emoji": "🦉🦇🦝🐓"
+      "emoji": "🎻🎸🪕🥁"
      }
     },
     {
@@ -4461,10 +4461,11 @@
     {
      "q": "Which is odd?",
      "a": "Star",
-     "difficulty": "hard",
+     "difficulty": "medium",
      "img": {
       "emoji": "♠️♥️♦️⭐"
-     }
+     },
+     "wrong": "Diamond"
     },
     {
      "q": "Odd one?",

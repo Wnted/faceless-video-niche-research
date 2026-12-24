@@ -2,7 +2,7 @@
  "id": "218",
  "topic": "the human body and everyday science",
  "title": "What If You Held Your Breath as Long as You Could?",
- "hook": "You can't hold your breath until you die. Your body won't let you.",
+ "hook": "Your body won't let you hold your breath until you pass out.",
  "hook_text": "YOUR BODY WINS",
  "pattern": "what_if",
  "hook_visual": "man holding breath underwater",
@@ -12,7 +12,7 @@
  "claim": "Your body forces a breath before you can hold it to unconsciousness",
  "lines": [
   {
-   "text": "The urge to breathe isn't just about running out of oxygen. Rising carbon dioxide in your blood does a lot of the pushing.",
+   "text": "It isn't only about running out of oxygen. Rising carbon dioxide in your blood does a lot of the pushing.",
    "visual": "man holding breath underwater",
    "clips": [
     "pb:234416",
@@ -22,7 +22,7 @@
    "label": "CO2"
   },
   {
-   "text": "Studies find that normal people can't even hold it until they pass out. A reflex takes over and forces a breath first.",
+   "text": "Then a reflex takes over and forces a breath. In studies, normal people can't hold out long enough to black out.",
    "visual": "man gasping for air",
    "clips": [
     "pb:61292",
@@ -124,6 +124,14 @@
    "wrong for most people: 'keep fighting and you pass out'. Review says the reflex breath comes first",
    "'the urge is not caused by low oxygen' softened",
    "'one or two minutes' dropped, no source"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "one hook sentence instead of two, line 2 no longer repeats it"
+   ]
+  }
+ },
+ "order": 256
 }

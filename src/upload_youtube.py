@@ -206,10 +206,10 @@ def main(meta_path):
     except Exception as e:
         print("watch-next line skipped:", str(e)[:200])
     meta["title"] = meta["title"].replace("<", "").replace(">", "")[:100]; meta["description"] = fit_desc(meta["description"])
-    body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": os.environ.get("YT_CATEGORY", "27"),
+    body = {"snippet": {"title": meta["title"], "description": meta["description"], "categoryId": meta.get("yt_category") or os.environ.get("YT_CATEGORY", "27"),
                         "tags": fit_tags(meta.get("tags") or ["quiz", "trivia", "flags", "geography", meta["category"].lower(), "brain teaser", "shorts"]),
                         "defaultLanguage": os.environ.get("YT_LANG", "en"), "defaultAudioLanguage": os.environ.get("YT_LANG", "en")},
-            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False, **({"containsSyntheticMedia": True} if meta.get("ai_label") else {})}}
     try:  # long-upload guard: > 15 min on a channel without long uploads = a rejected video + 1600 units for nothing
         secs = long_uploads.duration(Path(meta_path).with_name(meta["file"]))
         if secs and secs > long_uploads.LIMIT_SEC:

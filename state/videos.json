@@ -9,11 +9,11 @@
    "format": "flags"
   },
   "views": 1141,
-  "reward": 5.6,
+  "reward": 5.584,
   "avg_s": 40.0,
-  "avg_pct": 57.2,
-  "engaged": 234,
-  "eng_share": 0.205
+  "avg_pct": 57.1,
+  "engaged": 235,
+  "eng_share": 0.206
  },
  {
   "id": "Fz84t1vnk9E",
@@ -25,7 +25,7 @@
    "format": "flags"
   },
   "views": 789,
-  "reward": 5.054,
+  "reward": 5.012,
   "avg_s": 35.0,
   "avg_pct": 54.4,
   "engaged": 166,
@@ -42,7 +42,7 @@
    "format": "trivia"
   },
   "views": 491,
-  "reward": 5.377,
+  "reward": 5.361,
   "avg_s": 41.0,
   "avg_pct": 58.1,
   "engaged": 175,
@@ -59,7 +59,7 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.78,
+  "reward": 2.757,
   "avg_s": 20.0,
   "avg_pct": 26.6,
   "engaged": 46,
@@ -77,7 +77,7 @@
    "format": "trivia"
   },
   "views": 519,
-  "reward": 5.213,
+  "reward": 5.328,
   "avg_s": 22.0,
   "avg_pct": 70.5,
   "engaged": 230,
@@ -95,11 +95,11 @@
    "format": "trivia"
   },
   "views": 442,
-  "reward": 4.427,
+  "reward": 4.528,
   "avg_s": 20.0,
   "avg_pct": 57.7,
   "engaged": 170,
-  "eng_share": 0.388
+  "eng_share": 0.39
  },
  {
   "id": "DFP5PsXXqvY",
@@ -111,7 +111,7 @@
    "format": "emoji"
   },
   "views": 1076,
-  "reward": 6.406,
+  "reward": 6.585,
   "avg_s": 22.0,
   "avg_pct": 76.6,
   "engaged": 532,
@@ -142,11 +142,11 @@
    2
   ],
   "age_24h": 43.1,
-  "reward": 6.752,
+  "reward": 6.754,
   "avg_s": 26.0,
   "avg_pct": 79.2,
   "engaged": 671,
-  "eng_share": 0.482
+  "eng_share": 0.483
  },
  {
   "id": "1-Y3vxkx9_0",
@@ -173,11 +173,11 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.556,
+  "reward": 5.497,
   "avg_s": 39.0,
   "avg_pct": 55.0,
   "engaged": 330,
-  "eng_share": 0.289
+  "eng_share": 0.29
  },
  {
   "id": "g_MNhEGSu_o",
@@ -204,10 +204,10 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.744,
-  "avg_s": 28.0,
-  "avg_pct": 47.5,
-  "engaged": 518,
+  "reward": 5.708,
+  "avg_s": 29.0,
+  "avg_pct": 47.7,
+  "engaged": 517,
   "eng_share": 0.526
  },
  {
@@ -239,11 +239,11 @@
    0
   ],
   "age_24h": 31.1,
-  "reward": 4.796,
+  "reward": 4.789,
   "avg_s": 21.0,
-  "avg_pct": 50.5,
-  "engaged": 352,
-  "eng_share": 0.428
+  "avg_pct": 49.9,
+  "engaged": 366,
+  "eng_share": 0.433
  },
  {
   "id": "XBEu9Z4FaJs",
@@ -271,11 +271,11 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.564,
+  "reward": 6.586,
   "avg_s": 25.0,
-  "avg_pct": 78.2,
-  "engaged": 472,
-  "eng_share": 0.453
+  "avg_pct": 78.4,
+  "engaged": 477,
+  "eng_share": 0.458
  },
  {
   "id": "3SVl8zCNFC4",
@@ -305,11 +305,11 @@
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.5,
+  "reward": 6.506,
   "avg_s": 37.0,
   "avg_pct": 60.3,
-  "engaged": 478,
-  "eng_share": 0.425
+  "engaged": 497,
+  "eng_share": 0.435
  },
  {
   "id": "v7fDnK94-A0",
@@ -338,11 +338,11 @@
    0
   ],
   "age_24h": 38.1,
-  "reward": 8.037,
-  "avg_s": 33.0,
-  "avg_pct": 111.2,
-  "engaged": 420,
-  "eng_share": 0.423
+  "reward": 7.974,
+  "avg_s": 31.0,
+  "avg_pct": 105.8,
+  "engaged": 486,
+  "eng_share": 0.436
  },
  {
   "id": "4OeKxOHX0Kw",
@@ -372,11 +372,11 @@
    0
   ],
   "age_24h": 31.8,
-  "reward": 6.164,
+  "reward": 6.236,
   "avg_s": 22.0,
-  "avg_pct": 70.8,
-  "engaged": 587,
-  "eng_share": 0.551
+  "avg_pct": 69.8,
+  "engaged": 626,
+  "eng_share": 0.544
  },
  {
   "id": "gn997ZO9p8g",
@@ -401,13 +401,18 @@
    "first_clip": null
   },
   "title": "Can You Get 10/10 On This Animal Quiz? \ud83d\udcdd",
-  "views": 1137,
+  "views": 1141,
   "views_24h": 1103,
   "eng_24h": [
    15,
    0
   ],
-  "age_24h": 36.2
+  "age_24h": 36.2,
+  "avg_s": 35.0,
+  "avg_pct": 57.0,
+  "engaged": 532,
+  "eng_share": 0.534,
+  "reward": 6.529
  },
  {
   "id": "8xUlvgCdrvc",
@@ -430,13 +435,18 @@
    "first_clip": null
   },
   "title": "Find the odd flag! Find the odd flag \ud83d\udea9",
-  "views": 1151,
+  "views": 1153,
   "views_24h": 1101,
   "eng_24h": [
    4,
    0
   ],
-  "age_24h": 31.1
+  "age_24h": 31.1,
+  "avg_s": 20.0,
+  "avg_pct": 71.1,
+  "engaged": 492,
+  "eng_share": 0.511,
+  "reward": 6.066
  },
  {
   "id": "CG4O57TAc_E",
@@ -459,7 +469,7 @@
    "first_clip": null
   },
   "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
-  "views": 680,
+  "views": 684,
   "views_24h": 680,
   "eng_24h": [
    1,
@@ -490,7 +500,7 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 876,
+  "views": 879,
   "views_24h": 876,
   "eng_24h": [
    4,

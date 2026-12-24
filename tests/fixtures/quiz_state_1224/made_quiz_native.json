@@ -1,0 +1,57 @@
+[
+ {
+  "ep": 1,
+  "title": "49 Trivia Questions - Can You Beat the Average Score? | General Knowledge Quiz #1",
+  "arms": {
+   "hook": "Can You Beat the Average Score?",
+   "voice": "bm_george",
+   "theme": "2",
+   "format": "longform_native",
+   "thumb_style": "frame",
+   "lq_len": "std"
+  },
+  "created": "2026-12-19T15:15:54.642840+00:00"
+ },
+ {
+  "ep": 2,
+  "title": "96 Trivia Questions - Test Your Brain | General Knowledge Quiz #2",
+  "arms": {
+   "hook": "Test Your Brain",
+   "voice": "am_adam",
+   "theme": "5",
+   "format": "longform_native",
+   "thumb_style": "frame",
+   "lq_len": "long",
+   "lt_title": "num"
+  },
+  "created": "2026-12-19T18:10:55.527230+00:00"
+ },
+ {
+  "ep": 3,
+  "title": "60 Christmas Trivia Questions | Family Christmas Quiz 2026",
+  "arms": {
+   "special": "christmas-2026",
+   "lq_len": "christmas",
+   "format": "longform_native",
+   "theme": "christmas",
+   "voice": "af_heart",
+   "thumb_style": "christmas"
+  },
+  "special": "christmas-2026",
+  "created": "2026-12-20T14:04:58.502562+00:00"
+ },
+ {
+  "ep": 4,
+  "title": "60 New Year's Eve Trivia Questions | Family New Year Quiz 2027",
+  "arms": {
+   "special": "newyear-2027",
+   "lq_len": "newyear",
+   "format": "longform_native",
+   "theme": "newyear",
+   "voice": "am_adam",
+   "thumb_style": "newyear"
+  },
+  "special": "newyear-2027",
+  "created": "2026-12-23T15:23:23.554161+00:00"
+ }
+]

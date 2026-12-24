@@ -5,42 +5,68 @@
  "hook": "A 660 tonne steel ball hangs inside Taipei 101.",
  "hook_text": "660 TONNE BALL",
  "pattern": "fix_chain",
- "hook_visual": "skyscraper in storm",
+ "hook_visual": "Taipei 101 tower",
  "claim": "Taipei 101 hangs a 660 tonne steel ball near its top to stop swaying",
  "lines": [
   {
-   "text": "Taipei 101 is a tower in Taiwan. It has 101 floors and stands 508 meters tall.",
+   "text": "Taipei 101 in Taiwan is 1,667 feet tall, and strong wind makes a tower that tall sway.",
    "visual": "Taipei 101 tower",
-   "label": "508 M"
+   "label": "1,667 FEET",
+   "visual2": "trees strong wind",
+   "clips": [
+    "pb:182237",
+    "pb:32659",
+    "pb:58766"
+   ]
   },
   {
-   "text": "Strong wind can make a tower that tall swing back and forth for minutes.",
-   "visual": "typhoon wind trees"
+   "text": "Its engineers could have made it stiffer. Instead, they hung a giant pendulum near the top.",
+   "visual": "swinging ball",
+   "label": "A GIANT PENDULUM",
+   "visual2": "metal sphere",
+   "clips": [
+    "pb:63040",
+    "pb:136345",
+    "pb:219774"
+   ]
   },
   {
-   "text": "One fix is to make the whole building stiffer. The engineers did something stranger, and hung a giant pendulum near the top. When the tower moves, the ball swings and calms it down.",
-   "visual": "pendulum swinging",
-   "label": "660 TONNES"
+   "text": "When the tower moves, the ball swings too, and calms it down. Eight giant dampers soak up the energy.",
+   "visual": "shock absorber",
+   "label": "8 DAMPERS",
+   "visual2": "skyscraper swaying",
+   "clips": [
+    "pb:231280",
+    "pb:157318",
+    "pb:55704"
+   ]
   },
   {
-   "text": "Eight hydraulic dampers hold the ball and soak up the energy of the swing.",
-   "visual": "hydraulic piston",
-   "label": "8 DAMPERS"
-  },
-  {
-   "text": "The ball is 5.5 meters wide. When the tower opened, it was the biggest pendulum damper ever built.",
-   "visual": "Taipei 101 damper ball",
-   "label": "5.5 M WIDE"
+   "text": "The ball is 18 feet wide. When the tower opened, no building had a bigger one.",
+   "visual": "giant steel ball",
+   "label": "18 FEET WIDE",
+   "visual2": "measuring tape",
+   "clips": [
+    "pb:496",
+    "pb:80724",
+    "pb:100032"
+   ]
   },
   {
    "text": "Is it hollow? We did the math. A solid steel ball that wide weighs about 680 tonnes. So it's steel almost all the way through.",
-   "visual": "steel ball bearing close up",
-   "label": "SOLID STEEL"
+   "visual": "shiny metal ball",
+   "label": "SOLID STEEL",
+   "visual2": "steel ball",
+   "clips": [
+    "pb:199816",
+    "pb:86762",
+    "pb:126990"
+   ]
   }
  ],
  "insight": {
-  "line": 6,
-  "math": "4/3 x pi x 2.75^3 m = 87.1 m3. 87.1 x 7,850 kg = 684 tonnes, against the 660 listed."
+  "line": 5,
+  "math": "4/3 x pi x 2.75^3 m = 87.1 m3. 87.1 x 7,850 kg = 684 tonnes, against the 660 listed. 508 m x 3.281 = 1,667 ft, 5.5 m = 18.0 ft."
  },
  "question": {
   "text": "Which would you build?",
@@ -56,7 +82,7 @@
     1,
     2,
     3,
-    5
+    4
    ],
    "checked": "opened"
   },
@@ -65,8 +91,8 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11351443/",
    "lines": [
     0,
-    4,
-    5
+    3,
+    4
    ],
    "checked": "opened"
   }
@@ -82,6 +108,17 @@
   ],
   "changed_pass_1": [
    "'swung a full meter in 2015', cost claims and mascots dropped, not confirmed"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "six lines cut to five, metres to feet, sentence about the stiffer building shortened; no new fact"
+   ]
+  }
+ },
+ "order": 206.3,
+ "hook_clips": [
+  "pb:252672"
+ ]
 }
