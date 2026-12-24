@@ -75,12 +75,12 @@ def run(monkeypatch, tmp_path, *argv):
 
 def test_full_run_quota_with_and_without_cohort(monkeypatch, tmp_path, capsys):
     api, d = run(monkeypatch, tmp_path)
-    assert len(api.searches) == 28 and api.units <= 2852 and d["quota_units"] <= 2852 and len(d["cohort"]) == 5
+    assert len(api.searches) == 25 and api.units <= 2546 and d["quota_units"] <= 2546 and len(d["cohort"]) == 5
     assert not winners.COHORT_SKIPS & set(d["shorts"]) and len(winners.COHORT_SKIPS) == len(winners.COHORT)
     out = capsys.readouterr().out
     assert "median of the 25 most viewed" in out and "map Shorts" in out
-    api, d2 = run(monkeypatch, tmp_path)  # same day again: cohort not due, not lost, all 26 lists back
-    assert len(api.searches) == 28 and d2["cohort"] == d["cohort"] and winners.COHORT_SKIPS <= set(d2["shorts"])
+    api, d2 = run(monkeypatch, tmp_path)  # same day again: cohort not due, not lost, all 23 lists back
+    assert len(api.searches) == 25 and api.units <= 2546 and d2["cohort"] == d["cohort"] and winners.COHORT_SKIPS <= set(d2["shorts"])
 
 
 def test_due_weekly(monkeypatch, tmp_path):
