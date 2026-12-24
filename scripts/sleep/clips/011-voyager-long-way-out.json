@@ -792,7 +792,8 @@
    "nasa:GRC-1964-C-70182"
   ],
   "The price was near one billion": [
-   "nasa:PIA21118"
+   "nasa:PIA21118",
+   "nasa:PIA00545"
   ],
   "The laboratory suggested something smaller. It": [
    "nasa:PIA04594",
@@ -1254,7 +1255,8 @@
    "nasa:PIA26717"
   ],
   "The engineers told the spacecraft to": [
-   "nasa:PIA10953"
+   "nasa:PIA10953",
+   "nasa:PIA23214"
   ],
   "Now there was no way to": [
    "nasa:PIA26718",
@@ -1285,7 +1287,8 @@
    "nasa:PIA22915"
   ],
   "Every instruction that Voyager Two has": [
-   "nasa:PIA24163"
+   "nasa:PIA24163",
+   "nasa:PIA17049"
   ],
   "The team also did something thoughtful.": [
    "nasa:PIA26716",
@@ -2793,8 +2796,8 @@
    "nasa:PIA21839"
   ],
   "The gas around Voyager shivered. The": [
-   "nasa:PIA17045",
-   "nasa:PIA17033"
+   "nasa:PIA17033",
+   "nasa:PIA17045"
   ],
   "The thicker the gas, the higher": [
    "nasa:PIA17462",
@@ -2902,7 +2905,8 @@
    "nasa:PIA17049"
   ],
   "Voyager One needed twenty months to": [
-   "nasa:PIA00358"
+   "nasa:PIA00024",
+   "nasa:PIA00400"
   ],
   "Voyager Two was twelve years on": [
    "nasa:PIA01492",
@@ -5061,7 +5065,15 @@
    "by": "NASA/JPL-Caltech",
    "page": "https://images.nasa.gov/details/PIA17046",
    "title": "Voyager Goes Interstellar Artist Concept",
-   "frame": {},
+   "frame": {
+    "crop": [
+     0,
+     0,
+     1,
+     0.86
+    ],
+    "fit": "pad"
+   },
    "concept": true
   },
   "nasa:PIA17048": {
