@@ -83,11 +83,14 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. No change needed."
  },
  "hook_clips": [
   "pb:38079"
- ]
+ ],
+ "order": 255
 }

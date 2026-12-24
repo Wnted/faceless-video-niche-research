@@ -76,11 +76,14 @@
   }
  ],
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "changed": []
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. 2.02 and 4.5 hours are averages with a spread of 1.7 hours; the script says about and roughly."
  },
  "hook_clips": [
   "pb:364779"
- ]
+ ],
+ "order": 217
 }
