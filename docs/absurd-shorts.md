@@ -8,9 +8,10 @@ An everyday thing turns impossible within 3 seconds, without an intro. The voice
 ## What a story may never show
 Nothing that a child can copy and be hurt by, however silly the story is: nobody inside a fridge, washing machine, microwave, chest or lift gap, nobody on a roof or ledge, nobody running, lying or playing in a road, no fire, sockets, pills or knives. Read every line and look at every shot with that question. The first third story, a man who lives in the fridge, broke this rule (the boy ended up behind the closed door) and was taken out. Three readers who did not write it all marked it as dangerous.
 
-**Two remarks the lead must weigh.** A fourth AI reader, who saw only the final texts, still marked two lines:
+**Remarks the lead must weigh.** A fourth AI reader, who saw only the final texts, still marked two lines (the first two); a reviewer of the fast film added the third:
 - **abs-004:** "He had a car" comes shortly before "To lie on the ground behind him", and a child could take that as lying down behind a car. It asked to cut the car or to show the lying down on an empty path. The film does the second: the car is gone after its own shot, and he lies on a park path behind a walking figure, with no road or car in the picture. Cutting the car shot would be safer still and needs a new render.
 - **abs-002:** a child could put a pet on a skateboard, or copy switching the hen off (a lampshade-like cover over her).
+- **abs-001, the crash (28 s):** when gravity comes back, people, cars and the cow drop onto the street, and one figure lies under the cow for a moment. It is a cartoon fall that nobody can copy, but it does show people lying in a road, which the rule above forbids.
 
 ## Files
 | What | Where |
@@ -34,7 +35,7 @@ Nothing that a child can copy and be hurt by, however silly the story is: nobody
 A new story needs a new shot function for every shot. That is the cost of this format, and the reason the shots are worth looking at.
 
 ## The fast kind (script with "bpm"), built 2026-12-24
-The account owner watched abs-001 and abs-002: "good, but still not stimulating enough. The voices seem boring". abs-001 is now a new film: 36.6 seconds instead of 49.5, 36 shots of one second on average, cut to music of 160 beats per minute. abs-002 and abs-004 are still the calm kind. @@M@@ No person has listened to it yet.
+The account owner watched abs-001 and abs-002: "good, but still not stimulating enough. The voices seem boring". abs-001 is now a new film: 36.6 seconds instead of 49.5, 36 shots of one second on average, cut to music of 160 beats per minute. abs-002 and abs-004 are still the calm kind. In small grey pictures two frames .23 s apart differ 2.4 times as much as in the old film (27.4 against 11.6). The weakest part is the dark ending, the last 3 seconds: only eyes on black (8.4, below the average of the old film), with a silence before the punchline. In the quietest three seconds before it the pictures still move more than the old average (16.5). No person has listened to it yet.
 
 - **Beats, not speech, set the times.** Every line has a length in beats (src/absurd_beat.py). Another voice therefore needs no new frames, as long as it fits its lines (made up to 1.38 times faster). Render only the sound again: `gh workflow run absurd-shorts.yml -f ids='["abs-001"]' -f frames_from=RUN`. The run stops when the pictures changed since that run, or when that run was a small draft.
 - **Shots:** src/absurd_energy.py. They use the finished sets of src/absurd_scenes.py with new cameras (push, whip, crash zoom), bigger faces, squash and stretch, and a second thing going on behind.
