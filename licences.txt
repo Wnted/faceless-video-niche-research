@@ -1,0 +1,14 @@
+Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign apache-2.0 None changed 2026-01-29T08:04:19.000Z gated False
+Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice apache-2.0 None changed 2026-01-29T08:00:54.000Z gated False
+ResembleAI/chatterbox mit None changed 2026-06-10T21:16:06.000Z gated False
+ResembleAI/chatterbox-turbo mit None changed 2025-12-15T15:56:20.000Z gated False
+hexgrad/Kokoro-82M apache-2.0 None changed 2025-04-10T18:12:48.000Z gated False
+parler-tts/parler-tts-mini-v1.1 apache-2.0 None changed 2024-10-30T15:54:24.000Z gated False
+openbmb/VoxCPM2 apache-2.0 None changed 2026-11-09T08:14:29.000Z gated False
+canopylabs/orpheus-3b-0.1-ft apache-2.0 None changed 2025-05-06T17:40:48.000Z gated auto
+fishaudio/s2-pro other fish-audio-research-license changed 2026-03-11T15:32:58.000Z gated False
+IndexTeam/IndexTTS-2 None None changed 2026-01-20T13:41:51.000Z gated False
+QwenLM/Qwen3-TTS	Apache-2.0	2026-03-17T06:38:41Z	false
+resemble-ai/chatterbox	MIT	2026-11-04T18:48:12Z	false
+hexgrad/kokoro	Apache-2.0	2025-08-06T22:28:53Z	false
+thewh1teagle/kokoro-onnx	MIT	2026-12-15T11:15:27Z	false

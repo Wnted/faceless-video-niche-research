@@ -1,0 +1,3110 @@
+{
+ "name": "6-cartoon-cast",
+ "engine": "chatterbox",
+ "lines": [
+  {
+   "line": 0,
+   "who": "N",
+   "text": "My grandmother found the receipt for gravity!",
+   "take": 1,
+   "heard": "My grandmother found the receipt for gravity!",
+   "words": [
+    [
+     "My",
+     0,
+     0.16
+    ],
+    [
+     "grandmother",
+     0.16,
+     0.46
+    ],
+    [
+     "found",
+     0.46,
+     0.76
+    ],
+    [
+     "the",
+     0.76,
+     0.88
+    ],
+    [
+     "receipt",
+     0.88,
+     1.16
+    ],
+    [
+     "for",
+     1.16,
+     1.7
+    ],
+    [
+     "gravity!",
+     1.7,
+     2.22
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.54,
+   "long": 0.78,
+   "clip": 0.0,
+   "sure": 0.88,
+   "pitch_hz": 91.7,
+   "range_st": 24.3,
+   "spread_st": 8.57,
+   "loud_db": 7.7,
+   "same": null,
+   "score": 14.02,
+   "all": [
+    {
+     "take": 0,
+     "heard": "As my grandmother found the receipt for DRAVITY!",
+     "words": [
+      [
+       "As",
+       0,
+       0.1
+      ],
+      [
+       "my",
+       0.1,
+       0.3
+      ],
+      [
+       "grandmother",
+       0.3,
+       0.68
+      ],
+      [
+       "found",
+       0.68,
+       1.08
+      ],
+      [
+       "the",
+       1.08,
+       1.22
+      ],
+      [
+       "receipt",
+       1.22,
+       1.56
+      ],
+      [
+       "for",
+       1.56,
+       1.9
+      ],
+      [
+       "DRAVITY!",
+       1.9,
+       2.56
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 2.8,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.83,
+     "pitch_hz": 121.3,
+     "range_st": 29.7,
+     "spread_st": 10.76,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 11.85
+    },
+    {
+     "take": 1,
+     "heard": "My grandmother found the receipt for gravity!",
+     "words": [
+      [
+       "My",
+       0,
+       0.16
+      ],
+      [
+       "grandmother",
+       0.16,
+       0.46
+      ],
+      [
+       "found",
+       0.46,
+       0.76
+      ],
+      [
+       "the",
+       0.76,
+       0.88
+      ],
+      [
+       "receipt",
+       0.88,
+       1.16
+      ],
+      [
+       "for",
+       1.16,
+       1.7
+      ],
+      [
+       "gravity!",
+       1.7,
+       2.22
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.54,
+     "long": 0.78,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 91.7,
+     "range_st": 24.3,
+     "spread_st": 8.57,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 14.02
+    },
+    {
+     "take": 2,
+     "heard": "My grandmother found the receipt for gravity.",
+     "words": [
+      [
+       "My",
+       0,
+       0.28
+      ],
+      [
+       "grandmother",
+       0.28,
+       0.56
+      ],
+      [
+       "found",
+       0.56,
+       0.86
+      ],
+      [
+       "the",
+       0.86,
+       0.98
+      ],
+      [
+       "receipt",
+       0.98,
+       1.26
+      ],
+      [
+       "for",
+       1.26,
+       1.74
+      ],
+      [
+       "gravity.",
+       1.74,
+       2.36
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.63,
+     "long": 0.81,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 138.5,
+     "range_st": 5.1,
+     "spread_st": 1.68,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 12.95
+    },
+    {
+     "take": 3,
+     "heard": "My grandmother found the receipt for GRAVITY!",
+     "words": [
+      [
+       "My",
+       0,
+       0.38
+      ],
+      [
+       "grandmother",
+       0.38,
+       0.74
+      ],
+      [
+       "found",
+       0.74,
+       1.1
+      ],
+      [
+       "the",
+       1.1,
+       1.24
+      ],
+      [
+       "receipt",
+       1.24,
+       1.56
+      ],
+      [
+       "for",
+       1.56,
+       2.06
+      ],
+      [
+       "GRAVITY!",
+       2.06,
+       2.76
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.97,
+     "long": 0.92,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 103.2,
+     "range_st": 7.6,
+     "spread_st": 2.08,
+     "loud_db": 7.0,
+     "same": null,
+     "score": 13.13
+    },
+    {
+     "take": 4,
+     "heard": "My grandmother found the receipt for gravity!",
+     "words": [
+      [
+       "My",
+       0,
+       0.18
+      ],
+      [
+       "grandmother",
+       0.18,
+       0.5
+      ],
+      [
+       "found",
+       0.5,
+       0.82
+      ],
+      [
+       "the",
+       0.82,
+       0.94
+      ],
+      [
+       "receipt",
+       0.94,
+       1.24
+      ],
+      [
+       "for",
+       1.24,
+       1.8
+      ],
+      [
+       "gravity!",
+       1.8,
+       2.56
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.94,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 114.8,
+     "range_st": 25.6,
+     "spread_st": 9.92,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 13.78
+    },
+    {
+     "take": 5,
+     "heard": "My grandmother found the receipt for gravity!",
+     "words": [
+      [
+       "My",
+       0,
+       0.16
+      ],
+      [
+       "grandmother",
+       0.16,
+       0.5
+      ],
+      [
+       "found",
+       0.5,
+       0.82
+      ],
+      [
+       "the",
+       0.82,
+       0.94
+      ],
+      [
+       "receipt",
+       0.94,
+       1.22
+      ],
+      [
+       "for",
+       1.22,
+       1.64
+      ],
+      [
+       "gravity!",
+       1.64,
+       2.14
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.46,
+     "long": 0.76,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 157.6,
+     "range_st": 21.4,
+     "spread_st": 8.7,
+     "loud_db": 6.2,
+     "same": null,
+     "score": 13.97
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "who": "N",
+   "text": "So she returned it.",
+   "take": 5,
+   "heard": "So she returned it.",
+   "words": [
+    [
+     "So",
+     0,
+     0.2
+    ],
+    [
+     "she",
+     0.2,
+     0.38
+    ],
+    [
+     "returned",
+     0.38,
+     0.74
+    ],
+    [
+     "it.",
+     0.74,
+     1.04
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 0.99,
+   "long": 0.65,
+   "clip": 0.0,
+   "sure": 0.85,
+   "pitch_hz": 139.3,
+   "range_st": 11.1,
+   "spread_st": 4.57,
+   "loud_db": 6.9,
+   "same": 0.8,
+   "score": 13.47,
+   "all": [
+    {
+     "take": 0,
+     "heard": "So, she returned it. Yay!",
+     "words": [
+      [
+       "So,",
+       0,
+       0.28
+      ],
+      [
+       "she",
+       0.4,
+       0.54
+      ],
+      [
+       "returned",
+       0.54,
+       0.9
+      ],
+      [
+       "it.",
+       0.9,
+       1.26
+      ],
+      [
+       "Yay!",
+       1.62,
+       1.9
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 2.26,
+     "long": 1.49,
+     "clip": 0.0,
+     "sure": 0.83,
+     "pitch_hz": 194.8,
+     "range_st": 29.7,
+     "spread_st": 10.94,
+     "loud_db": 7.3,
+     "same": 0.81,
+     "score": 12.78
+    },
+    {
+     "take": 1,
+     "heard": "So she returned it so she returned it",
+     "words": [
+      [
+       "So",
+       0,
+       0.28
+      ],
+      [
+       "she",
+       0.28,
+       0.5
+      ],
+      [
+       "returned",
+       0.5,
+       0.92
+      ],
+      [
+       "it",
+       0.92,
+       1.22
+      ],
+      [
+       "so",
+       1.22,
+       1.66
+      ],
+      [
+       "she",
+       1.66,
+       2.22
+      ],
+      [
+       "returned",
+       2.22,
+       2.66
+      ],
+      [
+       "it",
+       2.66,
+       2.92
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 2.91,
+     "long": 1.92,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 143.4,
+     "range_st": 25.4,
+     "spread_st": 7.45,
+     "loud_db": 7.3,
+     "same": 0.87,
+     "score": 9.87
+    },
+    {
+     "take": 2,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.36
+      ],
+      [
+       "she",
+       0.36,
+       0.54
+      ],
+      [
+       "returned",
+       0.54,
+       0.92
+      ],
+      [
+       "it.",
+       0.92,
+       1.14
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.19,
+     "long": 0.79,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 169.1,
+     "range_st": 9.0,
+     "spread_st": 3.06,
+     "loud_db": 6.4,
+     "same": 0.75,
+     "score": 13.31
+    },
+    {
+     "take": 3,
+     "heard": "So she returned it. Dop.",
+     "words": [
+      [
+       "So",
+       0,
+       0.28
+      ],
+      [
+       "she",
+       0.28,
+       0.62
+      ],
+      [
+       "returned",
+       0.62,
+       1.0
+      ],
+      [
+       "it.",
+       1.0,
+       1.26
+      ],
+      [
+       "Dop.",
+       1.54,
+       1.62
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 1.72,
+     "long": 1.13,
+     "clip": 0.0,
+     "sure": 0.78,
+     "pitch_hz": 94.4,
+     "range_st": 4.4,
+     "spread_st": 1.71,
+     "loud_db": 8.0,
+     "same": 0.9,
+     "score": 11.65
+    },
+    {
+     "take": 4,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.2
+      ],
+      [
+       "she",
+       0.2,
+       0.36
+      ],
+      [
+       "returned",
+       0.36,
+       0.68
+      ],
+      [
+       "it.",
+       0.68,
+       0.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.98,
+     "long": 0.65,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 112.5,
+     "range_st": 2.9,
+     "spread_st": 1.3,
+     "loud_db": 4.6,
+     "same": 0.86,
+     "score": 12.72
+    },
+    {
+     "take": 5,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.2
+      ],
+      [
+       "she",
+       0.2,
+       0.38
+      ],
+      [
+       "returned",
+       0.38,
+       0.74
+      ],
+      [
+       "it.",
+       0.74,
+       1.04
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.99,
+     "long": 0.65,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 139.3,
+     "range_st": 11.1,
+     "spread_st": 4.57,
+     "loud_db": 6.9,
+     "same": 0.8,
+     "score": 13.47
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "who": "G",
+   "text": "I want my money back!",
+   "take": 1,
+   "heard": "I want my money back.",
+   "words": [
+    [
+     "I",
+     0,
+     0.22
+    ],
+    [
+     "want",
+     0.22,
+     0.42
+    ],
+    [
+     "my",
+     0.42,
+     0.7
+    ],
+    [
+     "money",
+     0.7,
+     1.02
+    ],
+    [
+     "back.",
+     1.02,
+     1.42
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.74,
+   "long": 1.05,
+   "clip": 0.0,
+   "sure": 0.95,
+   "pitch_hz": 229.0,
+   "range_st": 16.1,
+   "spread_st": 5.27,
+   "loud_db": 7.4,
+   "same": null,
+   "score": 14.18,
+   "all": [
+    {
+     "take": 0,
+     "heard": "I want my money back!",
+     "words": [
+      [
+       "I",
+       0,
+       0.24
+      ],
+      [
+       "want",
+       0.24,
+       0.48
+      ],
+      [
+       "my",
+       0.48,
+       0.82
+      ],
+      [
+       "money",
+       0.82,
+       1.2
+      ],
+      [
+       "back!",
+       1.2,
+       1.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.92,
+     "long": 1.16,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 242.6,
+     "range_st": 25.7,
+     "spread_st": 6.25,
+     "loud_db": 6.9,
+     "same": null,
+     "score": 13.91
+    },
+    {
+     "take": 1,
+     "heard": "I want my money back.",
+     "words": [
+      [
+       "I",
+       0,
+       0.22
+      ],
+      [
+       "want",
+       0.22,
+       0.42
+      ],
+      [
+       "my",
+       0.42,
+       0.7
+      ],
+      [
+       "money",
+       0.7,
+       1.02
+      ],
+      [
+       "back.",
+       1.02,
+       1.42
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.74,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 229.0,
+     "range_st": 16.1,
+     "spread_st": 5.27,
+     "loud_db": 7.4,
+     "same": null,
+     "score": 14.18
+    },
+    {
+     "take": 2,
+     "heard": "I want my money, B.",
+     "words": [
+      [
+       "I",
+       0,
+       0.24
+      ],
+      [
+       "want",
+       0.24,
+       0.42
+      ],
+      [
+       "my",
+       0.42,
+       0.64
+      ],
+      [
+       "money,",
+       0.64,
+       1.04
+      ],
+      [
+       "B.",
+       1.38,
+       1.4
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.71,
+     "long": 1.04,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 233.0,
+     "range_st": 14.1,
+     "spread_st": 4.23,
+     "loud_db": 5.9,
+     "same": null,
+     "score": 11.71
+    },
+    {
+     "take": 3,
+     "heard": "I want my money back!",
+     "words": [
+      [
+       "I",
+       0,
+       0.18
+      ],
+      [
+       "want",
+       0.18,
+       0.34
+      ],
+      [
+       "my",
+       0.34,
+       0.54
+      ],
+      [
+       "money",
+       0.54,
+       0.8
+      ],
+      [
+       "back!",
+       0.8,
+       1.22
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.49,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 239.8,
+     "range_st": 12.6,
+     "spread_st": 3.53,
+     "loud_db": 7.2,
+     "same": null,
+     "score": 13.89
+    },
+    {
+     "take": 4,
+     "heard": "I want my money back.",
+     "words": [
+      [
+       "I",
+       0,
+       0.24
+      ],
+      [
+       "want",
+       0.24,
+       0.46
+      ],
+      [
+       "my",
+       0.46,
+       0.74
+      ],
+      [
+       "money",
+       0.74,
+       1.08
+      ],
+      [
+       "back.",
+       1.08,
+       1.5
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.81,
+     "long": 1.1,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 239.1,
+     "range_st": 10.8,
+     "spread_st": 4.19,
+     "loud_db": 7.6,
+     "same": null,
+     "score": 13.75
+    },
+    {
+     "take": 5,
+     "heard": "I want my money, B .A.",
+     "words": [
+      [
+       "I",
+       0,
+       0.26
+      ],
+      [
+       "want",
+       0.26,
+       0.48
+      ],
+      [
+       "my",
+       0.48,
+       0.72
+      ],
+      [
+       "money,",
+       0.72,
+       1.12
+      ],
+      [
+       "B",
+       1.54,
+       1.62
+      ],
+      [
+       ".A.",
+       1.62,
+       2.04
+      ]
+     ],
+     "match": 0.73,
+     "seconds": 2.31,
+     "long": 1.4,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 214.9,
+     "range_st": 15.5,
+     "spread_st": 5.62,
+     "loud_db": 5.9,
+     "same": null,
+     "score": 11.14
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "who": "C",
+   "text": "For what?",
+   "take": 2,
+   "heard": "For what?",
+   "words": [
+    [
+     "For",
+     0,
+     0.34
+    ],
+    [
+     "what?",
+     0.34,
+     1.08
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.33,
+   "long": 1.56,
+   "clip": 0.0,
+   "sure": 0.45,
+   "pitch_hz": 311.0,
+   "range_st": 11.8,
+   "spread_st": 3.88,
+   "loud_db": 8.4,
+   "same": null,
+   "score": 12.61,
+   "all": [
+    {
+     "take": 0,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.4
+      ],
+      [
+       "what?",
+       0.4,
+       0.92
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.14,
+     "long": 1.34,
+     "clip": 0.0,
+     "sure": 0.67,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 8.0,
+     "same": null,
+     "score": 12.08
+    },
+    {
+     "take": 1,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.36
+      ],
+      [
+       "what?",
+       0.36,
+       0.92
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.19,
+     "long": 1.4,
+     "clip": 0.0,
+     "sure": 0.53,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 7.8,
+     "same": null,
+     "score": 11.71
+    },
+    {
+     "take": 2,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.34
+      ],
+      [
+       "what?",
+       0.34,
+       1.08
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.33,
+     "long": 1.56,
+     "clip": 0.0,
+     "sure": 0.45,
+     "pitch_hz": 311.0,
+     "range_st": 11.8,
+     "spread_st": 3.88,
+     "loud_db": 8.4,
+     "same": null,
+     "score": 12.61
+    },
+    {
+     "take": 3,
+     "heard": "W. What?",
+     "words": [
+      [
+       "W.",
+       0,
+       0.26
+      ],
+      [
+       "What?",
+       0.52,
+       0.8
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.03,
+     "long": 1.21,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 6.9,
+     "same": null,
+     "score": 7.12
+    },
+    {
+     "take": 4,
+     "heard": "For what?",
+     "words": [
+      [
+       "For",
+       0,
+       0.34
+      ],
+      [
+       "what?",
+       0.34,
+       0.96
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.23,
+     "long": 1.45,
+     "clip": 0.0,
+     "sure": 0.63,
+     "pitch_hz": 341.1,
+     "range_st": 2.8,
+     "spread_st": 1.03,
+     "loud_db": 8.9,
+     "same": null,
+     "score": 12.27
+    },
+    {
+     "take": 5,
+     "heard": "Bulgore what?",
+     "words": [
+      [
+       "Bulgore",
+       0,
+       0.56
+      ],
+      [
+       "what?",
+       0.56,
+       1.22
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.56,
+     "long": 1.84,
+     "clip": 0.0,
+     "sure": 0.39,
+     "pitch_hz": 133.0,
+     "range_st": 16.6,
+     "spread_st": 5.94,
+     "loud_db": 8.4,
+     "same": null,
+     "score": 7.41
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "who": "N",
+   "text": "She got four fifty.",
+   "take": 1,
+   "heard": "She got 450.",
+   "words": [
+    [
+     "She",
+     0,
+     0.28
+    ],
+    [
+     "got",
+     0.28,
+     0.46
+    ],
+    [
+     "450.",
+     0.46,
+     1.12
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.6,
+   "long": 1.05,
+   "clip": 0.0,
+   "sure": 0.8,
+   "pitch_hz": 213.0,
+   "range_st": 15.8,
+   "spread_st": 5.45,
+   "loud_db": 7.8,
+   "same": 0.84,
+   "score": 13.81,
+   "all": [
+    {
+     "take": 0,
+     "heard": "She got 450.",
+     "words": [
+      [
+       "She",
+       0,
+       0.22
+      ],
+      [
+       "got",
+       0.22,
+       0.38
+      ],
+      [
+       "450.",
+       0.38,
+       0.76
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.2,
+     "long": 0.79,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 8.5,
+     "same": 0.74,
+     "score": 12.53
+    },
+    {
+     "take": 1,
+     "heard": "She got 450.",
+     "words": [
+      [
+       "She",
+       0,
+       0.28
+      ],
+      [
+       "got",
+       0.28,
+       0.46
+      ],
+      [
+       "450.",
+       0.46,
+       1.12
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.6,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.8,
+     "pitch_hz": 213.0,
+     "range_st": 15.8,
+     "spread_st": 5.45,
+     "loud_db": 7.8,
+     "same": 0.84,
+     "score": 13.81
+    },
+    {
+     "take": 2,
+     "heard": "She got four fiddie!",
+     "words": [
+      [
+       "She",
+       0,
+       0.18
+      ],
+      [
+       "got",
+       0.18,
+       0.34
+      ],
+      [
+       "four",
+       0.34,
+       0.64
+      ],
+      [
+       "fiddie!",
+       0.64,
+       1.06
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 1.44,
+     "long": 0.95,
+     "clip": 0.0,
+     "sure": 0.65,
+     "pitch_hz": 401.0,
+     "range_st": 6.0,
+     "spread_st": 1.83,
+     "loud_db": 6.7,
+     "same": 0.78,
+     "score": 10.0
+    },
+    {
+     "take": 3,
+     "heard": "She got 450.",
+     "words": [
+      [
+       "She",
+       0,
+       0.24
+      ],
+      [
+       "got",
+       0.24,
+       0.46
+      ],
+      [
+       "450.",
+       0.46,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.67,
+     "long": 1.1,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 133.0,
+     "range_st": 4.6,
+     "spread_st": 1.79,
+     "loud_db": 8.5,
+     "same": 0.84,
+     "score": 12.94
+    },
+    {
+     "take": 4,
+     "heard": "She got four Fig of D",
+     "words": [
+      [
+       "She",
+       0,
+       0.18
+      ],
+      [
+       "got",
+       0.18,
+       0.32
+      ],
+      [
+       "four",
+       0.32,
+       0.6
+      ],
+      [
+       "Fig",
+       0.6,
+       0.82
+      ],
+      [
+       "of",
+       0.82,
+       0.92
+      ],
+      [
+       "D",
+       0.92,
+       1.14
+      ]
+     ],
+     "match": 0.6,
+     "seconds": 1.3,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.6,
+     "pitch_hz": 184.9,
+     "range_st": 19.0,
+     "spread_st": 7.11,
+     "loud_db": 8.3,
+     "same": 0.84,
+     "score": 9.36
+    },
+    {
+     "take": 5,
+     "heard": "She got $4 .50.",
+     "words": [
+      [
+       "She",
+       0,
+       0.3
+      ],
+      [
+       "got",
+       0.3,
+       0.54
+      ],
+      [
+       "$4",
+       0.54,
+       1.02
+      ],
+      [
+       ".50.",
+       1.02,
+       1.48
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.78,
+     "long": 1.18,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 8.1,
+     "same": 0.83,
+     "score": 12.43
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "who": "G",
+   "text": "Hey! Come back here!",
+   "take": 1,
+   "heard": "Hey, come BACX here!",
+   "words": [
+    [
+     "Hey,",
+     0,
+     0.36
+    ],
+    [
+     "come",
+     0.62,
+     0.8
+    ],
+    [
+     "BACX",
+     0.8,
+     1.9
+    ],
+    [
+     "here!",
+     1.9,
+     2.14
+    ]
+   ],
+   "match": 0.75,
+   "seconds": 2.31,
+   "long": 1.46,
+   "clip": 0.0,
+   "sure": 0.88,
+   "pitch_hz": 305.6,
+   "range_st": 13.1,
+   "spread_st": 3.95,
+   "loud_db": 7.0,
+   "same": 0.72,
+   "score": 11.23,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Che, come B -A -C -K here.",
+     "words": [
+      [
+       "Che,",
+       0,
+       0.34
+      ],
+      [
+       "come",
+       0.7,
+       0.88
+      ],
+      [
+       "B",
+       0.88,
+       1.12
+      ],
+      [
+       "-A",
+       1.12,
+       1.22
+      ],
+      [
+       "-C",
+       1.22,
+       1.42
+      ],
+      [
+       "-K",
+       1.42,
+       1.68
+      ],
+      [
+       "here.",
+       1.68,
+       2.02
+      ]
+     ],
+     "match": 0.36,
+     "seconds": 2.14,
+     "long": 1.35,
+     "clip": 0.0,
+     "sure": 0.76,
+     "pitch_hz": 214.9,
+     "range_st": 8.7,
+     "spread_st": 2.59,
+     "loud_db": 6.8,
+     "same": 0.7,
+     "score": 6.5
+    },
+    {
+     "take": 1,
+     "heard": "Hey, come BACX here!",
+     "words": [
+      [
+       "Hey,",
+       0,
+       0.36
+      ],
+      [
+       "come",
+       0.62,
+       0.8
+      ],
+      [
+       "BACX",
+       0.8,
+       1.9
+      ],
+      [
+       "here!",
+       1.9,
+       2.14
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 2.31,
+     "long": 1.46,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 305.6,
+     "range_st": 13.1,
+     "spread_st": 3.95,
+     "loud_db": 7.0,
+     "same": 0.72,
+     "score": 11.23
+    },
+    {
+     "take": 2,
+     "heard": "Wait come back here",
+     "words": [
+      [
+       "Wait",
+       0,
+       0.28
+      ],
+      [
+       "come",
+       0.28,
+       0.76
+      ],
+      [
+       "back",
+       0.76,
+       1.06
+      ],
+      [
+       "here",
+       1.06,
+       1.62
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 1.48,
+     "long": 0.93,
+     "clip": 0.0,
+     "sure": 0.74,
+     "pitch_hz": 208.8,
+     "range_st": 15.1,
+     "spread_st": 5.77,
+     "loud_db": 7.7,
+     "same": 0.71,
+     "score": 11.03
+    },
+    {
+     "take": 3,
+     "heard": "Hey! Come be a CX here!",
+     "words": [
+      [
+       "Hey!",
+       0,
+       0.38
+      ],
+      [
+       "Come",
+       0.82,
+       0.9
+      ],
+      [
+       "be",
+       0.9,
+       1.16
+      ],
+      [
+       "a",
+       1.16,
+       1.32
+      ],
+      [
+       "CX",
+       1.32,
+       1.72
+      ],
+      [
+       "here!",
+       1.72,
+       2.04
+      ]
+     ],
+     "match": 0.6,
+     "seconds": 2.21,
+     "long": 1.4,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 315.5,
+     "range_st": 14.1,
+     "spread_st": 4.45,
+     "loud_db": 7.4,
+     "same": 0.74,
+     "score": 9.61
+    },
+    {
+     "take": 4,
+     "heard": "Way come back here",
+     "words": [
+      [
+       "Way",
+       0,
+       0.36
+      ],
+      [
+       "come",
+       0.36,
+       0.92
+      ],
+      [
+       "back",
+       0.92,
+       1.22
+      ],
+      [
+       "here",
+       1.22,
+       1.7
+      ]
+     ],
+     "match": 0.75,
+     "seconds": 1.68,
+     "long": 1.06,
+     "clip": 0.0,
+     "sure": 0.66,
+     "pitch_hz": 220.5,
+     "range_st": 14.4,
+     "spread_st": 5.52,
+     "loud_db": 7.0,
+     "same": 0.69,
+     "score": 10.62
+    },
+    {
+     "take": 5,
+     "heard": "He -Day, come B -A -C -K here.",
+     "words": [
+      [
+       "He",
+       0,
+       0.14
+      ],
+      [
+       "-Day,",
+       0.14,
+       0.4
+      ],
+      [
+       "come",
+       0.64,
+       0.82
+      ],
+      [
+       "B",
+       0.82,
+       1.06
+      ],
+      [
+       "-A",
+       1.06,
+       1.14
+      ],
+      [
+       "-C",
+       1.14,
+       1.38
+      ],
+      [
+       "-K",
+       1.38,
+       1.62
+      ],
+      [
+       "here.",
+       1.62,
+       1.92
+      ]
+     ],
+     "match": 0.33,
+     "seconds": 2.06,
+     "long": 1.3,
+     "clip": 0.0,
+     "sure": 0.72,
+     "pitch_hz": 290.2,
+     "range_st": 13.2,
+     "spread_st": 4.65,
+     "loud_db": 6.5,
+     "same": 0.69,
+     "score": 6.43
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "who": "N",
+   "text": "Walking the dog got harder.",
+   "take": 5,
+   "heard": "Walking the dog got harder!",
+   "words": [
+    [
+     "Walking",
+     0,
+     0.28
+    ],
+    [
+     "the",
+     0.28,
+     0.48
+    ],
+    [
+     "dog",
+     0.48,
+     0.74
+    ],
+    [
+     "got",
+     0.74,
+     1.1
+    ],
+    [
+     "harder!",
+     1.1,
+     1.76
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.03,
+   "long": 0.99,
+   "clip": 0.0,
+   "sure": 0.92,
+   "pitch_hz": 167.0,
+   "range_st": 24.4,
+   "spread_st": 10.16,
+   "loud_db": 7.6,
+   "same": 0.79,
+   "score": 14.12,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Haha, walking the dog got harder!",
+     "words": [
+      [
+       "Haha,",
+       0,
+       0.36
+      ],
+      [
+       "walking",
+       0.78,
+       1.06
+      ],
+      [
+       "the",
+       1.06,
+       1.3
+      ],
+      [
+       "dog",
+       1.3,
+       1.66
+      ],
+      [
+       "got",
+       1.66,
+       2.1
+      ],
+      [
+       "harder!",
+       2.1,
+       2.7
+      ]
+     ],
+     "match": 0.91,
+     "seconds": 3.04,
+     "long": 1.48,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 145.1,
+     "range_st": 22.2,
+     "spread_st": 6.72,
+     "loud_db": 8.5,
+     "same": 0.84,
+     "score": 13.31
+    },
+    {
+     "take": 1,
+     "heard": "Walking the dog got hard.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.28
+      ],
+      [
+       "the",
+       0.28,
+       0.46
+      ],
+      [
+       "dog",
+       0.46,
+       0.76
+      ],
+      [
+       "got",
+       0.76,
+       1.04
+      ],
+      [
+       "hard.",
+       1.04,
+       1.6
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 2.03,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 152.0,
+     "range_st": 21.8,
+     "spread_st": 8.26,
+     "loud_db": 8.2,
+     "same": 0.86,
+     "score": 12.22
+    },
+    {
+     "take": 2,
+     "heard": "Walking the dog got harder.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.42
+      ],
+      [
+       "the",
+       0.42,
+       0.6
+      ],
+      [
+       "dog",
+       0.6,
+       0.86
+      ],
+      [
+       "got",
+       0.86,
+       1.24
+      ],
+      [
+       "harder.",
+       1.24,
+       1.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.92,
+     "long": 0.94,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 124.8,
+     "range_st": 7.1,
+     "spread_st": 2.33,
+     "loud_db": 7.9,
+     "same": 0.79,
+     "score": 13.38
+    },
+    {
+     "take": 3,
+     "heard": "Walking the dog got harder!",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.28
+      ],
+      [
+       "the",
+       0.28,
+       0.46
+      ],
+      [
+       "dog",
+       0.46,
+       0.74
+      ],
+      [
+       "got",
+       0.74,
+       1.14
+      ],
+      [
+       "harder!",
+       1.14,
+       1.82
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.23,
+     "long": 1.09,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 176.6,
+     "range_st": 22.0,
+     "spread_st": 7.67,
+     "loud_db": 7.0,
+     "same": 0.8,
+     "score": 13.96
+    },
+    {
+     "take": 4,
+     "heard": "Walking the dog got harder.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.32
+      ],
+      [
+       "the",
+       0.32,
+       0.52
+      ],
+      [
+       "dog",
+       0.52,
+       0.88
+      ],
+      [
+       "got",
+       0.88,
+       1.2
+      ],
+      [
+       "harder.",
+       1.2,
+       1.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.92,
+     "long": 0.94,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 154.6,
+     "range_st": 2.2,
+     "spread_st": 0.77,
+     "loud_db": 7.7,
+     "same": 0.85,
+     "score": 12.83
+    },
+    {
+     "take": 5,
+     "heard": "Walking the dog got harder!",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.28
+      ],
+      [
+       "the",
+       0.28,
+       0.48
+      ],
+      [
+       "dog",
+       0.48,
+       0.74
+      ],
+      [
+       "got",
+       0.74,
+       1.1
+      ],
+      [
+       "harder!",
+       1.1,
+       1.76
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.03,
+     "long": 0.99,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 167.0,
+     "range_st": 24.4,
+     "spread_st": 10.16,
+     "loud_db": 7.6,
+     "same": 0.79,
+     "score": 14.12
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "who": "N",
+   "text": "At lunch, the soup left.",
+   "take": 0,
+   "heard": "At lunch, the soup, left.",
+   "words": [
+    [
+     "At",
+     0,
+     0.38
+    ],
+    [
+     "lunch,",
+     0.38,
+     0.68
+    ],
+    [
+     "the",
+     0.96,
+     1.04
+    ],
+    [
+     "soup,",
+     1.04,
+     1.34
+    ],
+    [
+     "left.",
+     1.66,
+     1.9
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.21,
+   "long": 1.19,
+   "clip": 0.0,
+   "sure": 0.96,
+   "pitch_hz": 109.3,
+   "range_st": 10.2,
+   "spread_st": 3.25,
+   "loud_db": 9.1,
+   "same": 0.84,
+   "score": 13.77,
+   "all": [
+    {
+     "take": 0,
+     "heard": "At lunch, the soup, left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.38
+      ],
+      [
+       "lunch,",
+       0.38,
+       0.68
+      ],
+      [
+       "the",
+       0.96,
+       1.04
+      ],
+      [
+       "soup,",
+       1.04,
+       1.34
+      ],
+      [
+       "left.",
+       1.66,
+       1.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.21,
+     "long": 1.19,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 109.3,
+     "range_st": 10.2,
+     "spread_st": 3.25,
+     "loud_db": 9.1,
+     "same": 0.84,
+     "score": 13.77
+    },
+    {
+     "take": 1,
+     "heard": "At lunch the soup left",
+     "words": [
+      [
+       "At",
+       0,
+       0.32
+      ],
+      [
+       "lunch",
+       0.32,
+       0.7
+      ],
+      [
+       "the",
+       0.7,
+       1.02
+      ],
+      [
+       "soup",
+       1.02,
+       1.32
+      ],
+      [
+       "left",
+       1.32,
+       1.82
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.1,
+     "long": 1.14,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 92.5,
+     "range_st": 6.7,
+     "spread_st": 2.23,
+     "loud_db": 8.5,
+     "same": 0.86,
+     "score": 13.2
+    },
+    {
+     "take": 2,
+     "heard": "At lunch, the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.2
+      ],
+      [
+       "lunch,",
+       0.2,
+       0.5
+      ],
+      [
+       "the",
+       0.76,
+       0.84
+      ],
+      [
+       "soup",
+       0.84,
+       1.12
+      ],
+      [
+       "left.",
+       1.12,
+       1.58
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.94,
+     "long": 1.05,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 81.4,
+     "range_st": 8.6,
+     "spread_st": 3.49,
+     "loud_db": 8.7,
+     "same": 0.86,
+     "score": 13.51
+    },
+    {
+     "take": 3,
+     "heard": "At lunch, the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.2
+      ],
+      [
+       "lunch,",
+       0.2,
+       0.54
+      ],
+      [
+       "the",
+       0.76,
+       0.78
+      ],
+      [
+       "soup",
+       0.78,
+       1.08
+      ],
+      [
+       "left.",
+       1.08,
+       1.62
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.91,
+     "long": 1.03,
+     "clip": 0.0,
+     "sure": 0.87,
+     "pitch_hz": 106.8,
+     "range_st": 3.7,
+     "spread_st": 1.47,
+     "loud_db": 7.6,
+     "same": 0.88,
+     "score": 12.89
+    },
+    {
+     "take": 4,
+     "heard": "At lunch, the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.2
+      ],
+      [
+       "lunch,",
+       0.2,
+       0.52
+      ],
+      [
+       "the",
+       0.8,
+       0.86
+      ],
+      [
+       "soup",
+       0.86,
+       1.14
+      ],
+      [
+       "left.",
+       1.14,
+       1.62
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.91,
+     "long": 1.03,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 710.4,
+     "range_st": 1.5,
+     "spread_st": 0.61,
+     "loud_db": 8.5,
+     "same": 0.88,
+     "score": 12.81
+    },
+    {
+     "take": 5,
+     "heard": "At lunch, the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.22
+      ],
+      [
+       "lunch,",
+       0.22,
+       0.6
+      ],
+      [
+       "the",
+       0.88,
+       0.94
+      ],
+      [
+       "soup",
+       0.94,
+       1.34
+      ],
+      [
+       "left.",
+       1.34,
+       1.96
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.25,
+     "long": 1.21,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 99.7,
+     "range_st": 6.7,
+     "spread_st": 2.67,
+     "loud_db": 8.7,
+     "same": 0.86,
+     "score": 13.24
+    }
+   ]
+  },
+  {
+   "line": 8,
+   "who": "P",
+   "text": "Come here, soup!",
+   "take": 1,
+   "heard": "Come here, soup!",
+   "words": [
+    [
+     "Come",
+     0,
+     0.62
+    ],
+    [
+     "here,",
+     0.62,
+     0.86
+    ],
+    [
+     "soup!",
+     1.08,
+     1.2
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.44,
+   "long": 1.09,
+   "clip": 0.0,
+   "sure": 0.79,
+   "pitch_hz": 132.3,
+   "range_st": 11.0,
+   "spread_st": 4.01,
+   "loud_db": 7.7,
+   "same": null,
+   "score": 13.35,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Ooh, come here, Soup!",
+     "words": [
+      [
+       "Ooh,",
+       0.02,
+       0.3
+      ],
+      [
+       "come",
+       0.44,
+       0.48
+      ],
+      [
+       "here,",
+       0.48,
+       0.68
+      ],
+      [
+       "Soup!",
+       0.82,
+       0.94
+      ]
+     ],
+     "match": 0.86,
+     "seconds": 1.18,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 7.3,
+     "same": null,
+     "score": 10.71
+    },
+    {
+     "take": 1,
+     "heard": "Come here, soup!",
+     "words": [
+      [
+       "Come",
+       0,
+       0.62
+      ],
+      [
+       "here,",
+       0.62,
+       0.86
+      ],
+      [
+       "soup!",
+       1.08,
+       1.2
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.44,
+     "long": 1.09,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 132.3,
+     "range_st": 11.0,
+     "spread_st": 4.01,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 13.35
+    },
+    {
+     "take": 2,
+     "heard": "Come here, soup.",
+     "words": [
+      [
+       "Come",
+       0,
+       0.32
+      ],
+      [
+       "here,",
+       0.32,
+       0.66
+      ],
+      [
+       "soup.",
+       0.84,
+       1.06
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.32,
+     "long": 1.0,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 161.0,
+     "range_st": 6.5,
+     "spread_st": 1.94,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 12.93
+    },
+    {
+     "take": 3,
+     "heard": "Come in there soup",
+     "words": [
+      [
+       "Come",
+       0,
+       0.22
+      ],
+      [
+       "in",
+       0.22,
+       0.34
+      ],
+      [
+       "there",
+       0.34,
+       0.5
+      ],
+      [
+       "soup",
+       0.5,
+       0.86
+      ]
+     ],
+     "match": 0.57,
+     "seconds": 1.18,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.58,
+     "pitch_hz": 218.0,
+     "range_st": 6.7,
+     "spread_st": 2.28,
+     "loud_db": 6.6,
+     "same": null,
+     "score": 8.08
+    },
+    {
+     "take": 4,
+     "heard": "I'm here, soup!",
+     "words": [
+      [
+       "I'm",
+       0,
+       0.24
+      ],
+      [
+       "here,",
+       0.24,
+       0.4
+      ],
+      [
+       "soup!",
+       0.56,
+       0.7
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.13,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 7.6,
+     "same": null,
+     "score": 8.81
+    },
+    {
+     "take": 5,
+     "heard": "Come here, soup!",
+     "words": [
+      [
+       "Come",
+       0,
+       0.4
+      ],
+      [
+       "here,",
+       0.4,
+       0.58
+      ],
+      [
+       "soup!",
+       0.84,
+       0.86
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.15,
+     "long": 0.87,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 231.6,
+     "range_st": 2.5,
+     "spread_st": 0.87,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 12.38
+    }
+   ]
+  },
+  {
+   "line": 9,
+   "who": "W",
+   "text": "I weigh nothing!",
+   "take": 2,
+   "heard": "I weigh nothing.",
+   "words": [
+    [
+     "I",
+     0,
+     0.38
+    ],
+    [
+     "weigh",
+     0.38,
+     0.68
+    ],
+    [
+     "nothing.",
+     0.68,
+     1.6
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.98,
+   "long": 1.5,
+   "clip": 0.0,
+   "sure": 0.82,
+   "pitch_hz": 173.0,
+   "range_st": 16.3,
+   "spread_st": 4.86,
+   "loud_db": 9.3,
+   "same": null,
+   "score": 13.94,
+   "all": [
+    {
+     "take": 0,
+     "heard": "The wing nothing",
+     "words": [
+      [
+       "The",
+       0,
+       0.3
+      ],
+      [
+       "wing",
+       0.3,
+       0.48
+      ],
+      [
+       "nothing",
+       0.48,
+       1.04
+      ]
+     ],
+     "match": 0.33,
+     "seconds": 1.4,
+     "long": 1.06,
+     "clip": 0.0,
+     "sure": 0.62,
+     "pitch_hz": 184.4,
+     "range_st": 13.8,
+     "spread_st": 4.85,
+     "loud_db": 8.7,
+     "same": null,
+     "score": 6.53
+    },
+    {
+     "take": 1,
+     "heard": "And I lay nothing.",
+     "words": [
+      [
+       "And",
+       0,
+       0.22
+      ],
+      [
+       "I",
+       0.22,
+       0.36
+      ],
+      [
+       "lay",
+       0.36,
+       0.72
+      ],
+      [
+       "nothing.",
+       0.72,
+       1.46
+      ]
+     ],
+     "match": 0.57,
+     "seconds": 1.83,
+     "long": 1.39,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 119.9,
+     "range_st": 16.9,
+     "spread_st": 4.47,
+     "loud_db": 7.6,
+     "same": null,
+     "score": 9.24
+    },
+    {
+     "take": 2,
+     "heard": "I weigh nothing.",
+     "words": [
+      [
+       "I",
+       0,
+       0.38
+      ],
+      [
+       "weigh",
+       0.38,
+       0.68
+      ],
+      [
+       "nothing.",
+       0.68,
+       1.6
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.98,
+     "long": 1.5,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 173.0,
+     "range_st": 16.3,
+     "spread_st": 4.86,
+     "loud_db": 9.3,
+     "same": null,
+     "score": 13.94
+    },
+    {
+     "take": 3,
+     "heard": "I. Weigh. Nothing.",
+     "words": [
+      [
+       "I.",
+       0,
+       0.64
+      ],
+      [
+       "Weigh.",
+       1.12,
+       1.9
+      ],
+      [
+       "Nothing.",
+       1.9,
+       2.42
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.69,
+     "long": 2.04,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 161.0,
+     "range_st": 18.7,
+     "spread_st": 5.77,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 12.81
+    },
+    {
+     "take": 4,
+     "heard": "I'm going NOTHING!",
+     "words": [
+      [
+       "I'm",
+       0,
+       0.28
+      ],
+      [
+       "going",
+       0.28,
+       0.36
+      ],
+      [
+       "NOTHING!",
+       0.36,
+       1.08
+      ]
+     ],
+     "match": 0.33,
+     "seconds": 1.27,
+     "long": 0.96,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 153.7,
+     "range_st": 23.0,
+     "spread_st": 6.8,
+     "loud_db": 6.6,
+     "same": null,
+     "score": 6.85
+    },
+    {
+     "take": 5,
+     "heard": "when nothing",
+     "words": [
+      [
+       "when",
+       0,
+       0.3
+      ],
+      [
+       "nothing",
+       0.3,
+       1.04
+      ]
+     ],
+     "match": 0.4,
+     "seconds": 1.62,
+     "long": 1.23,
+     "clip": 0.0,
+     "sure": 0.45,
+     "pitch_hz": 177.1,
+     "range_st": 22.4,
+     "spread_st": 6.68,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 6.95
+    }
+   ]
+  },
+  {
+   "line": 10,
+   "who": "K",
+   "text": "Hi! I bought gravity!",
+   "take": 0,
+   "heard": "Hi, I bought gravity",
+   "words": [
+    [
+     "Hi,",
+     0,
+     0.46
+    ],
+    [
+     "I",
+     0.74,
+     1.08
+    ],
+    [
+     "bought",
+     1.08,
+     1.48
+    ],
+    [
+     "gravity",
+     1.48,
+     1.98
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.15,
+   "long": 1.3,
+   "clip": 0.0,
+   "sure": 0.86,
+   "pitch_hz": 191.4,
+   "range_st": 14.7,
+   "spread_st": 4.7,
+   "loud_db": 6.7,
+   "same": null,
+   "score": 13.81,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Hi, I bought gravity",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.46
+      ],
+      [
+       "I",
+       0.74,
+       1.08
+      ],
+      [
+       "bought",
+       1.08,
+       1.48
+      ],
+      [
+       "gravity",
+       1.48,
+       1.98
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.15,
+     "long": 1.3,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 191.4,
+     "range_st": 14.7,
+     "spread_st": 4.7,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 13.81
+    },
+    {
+     "take": 1,
+     "heard": "I .E. I bought gravity.",
+     "words": [
+      [
+       "I",
+       0,
+       0.26
+      ],
+      [
+       ".E.",
+       0.26,
+       0.52
+      ],
+      [
+       "I",
+       1.14,
+       1.3
+      ],
+      [
+       "bought",
+       1.3,
+       1.54
+      ],
+      [
+       "gravity.",
+       1.54,
+       2.06
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 2.33,
+     "long": 1.41,
+     "clip": 0.0,
+     "sure": 0.6,
+     "pitch_hz": 201.6,
+     "range_st": 17.1,
+     "spread_st": 5.32,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 9.97
+    },
+    {
+     "take": 2,
+     "heard": "Aye aye, I bought gravity.",
+     "words": [
+      [
+       "Aye",
+       0,
+       0.34
+      ],
+      [
+       "aye,",
+       0.34,
+       0.7
+      ],
+      [
+       "I",
+       0.92,
+       1.12
+      ],
+      [
+       "bought",
+       1.12,
+       1.4
+      ],
+      [
+       "gravity.",
+       1.4,
+       1.92
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 2.24,
+     "long": 1.36,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 168.6,
+     "range_st": 15.2,
+     "spread_st": 4.66,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 10.54
+    },
+    {
+     "take": 3,
+     "heard": "Hi, I I bought gee our rabbit II",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.38
+      ],
+      [
+       "I",
+       0.7,
+       1.08
+      ],
+      [
+       "I",
+       1.08,
+       1.7
+      ],
+      [
+       "bought",
+       1.7,
+       2.12
+      ],
+      [
+       "gee",
+       2.12,
+       3.18
+      ],
+      [
+       "our",
+       3.18,
+       3.38
+      ],
+      [
+       "rabbit",
+       3.38,
+       3.86
+      ],
+      [
+       "II",
+       3.86,
+       4.26
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 4.5,
+     "long": 2.73,
+     "clip": 0.0,
+     "sure": 0.58,
+     "pitch_hz": 145.1,
+     "range_st": 16.7,
+     "spread_st": 5.51,
+     "loud_db": 6.7,
+     "same": null,
+     "score": 5.14
+    },
+    {
+     "take": 4,
+     "heard": "Hi, I I bought gravity",
+     "words": [
+      [
+       "Hi,",
+       0,
+       0.2
+      ],
+      [
+       "I",
+       0.38,
+       0.62
+      ],
+      [
+       "I",
+       0.62,
+       1.1
+      ],
+      [
+       "bought",
+       1.1,
+       1.48
+      ],
+      [
+       "gravity",
+       1.48,
+       2.08
+      ]
+     ],
+     "match": 0.89,
+     "seconds": 2.42,
+     "long": 1.47,
+     "clip": 0.0,
+     "sure": 0.67,
+     "pitch_hz": 188.7,
+     "range_st": 22.4,
+     "spread_st": 7.1,
+     "loud_db": 8.5,
+     "same": null,
+     "score": 12.44
+    },
+    {
+     "take": 5,
+     "heard": "Duh, I I bought gravity",
+     "words": [
+      [
+       "Duh,",
+       0,
+       0.52
+      ],
+      [
+       "I",
+       1.02,
+       1.44
+      ],
+      [
+       "I",
+       1.44,
+       2.0
+      ],
+      [
+       "bought",
+       2.0,
+       2.36
+      ],
+      [
+       "gravity",
+       2.36,
+       3.0
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 3.31,
+     "long": 2.01,
+     "clip": 0.0,
+     "sure": 0.68,
+     "pitch_hz": 168.6,
+     "range_st": 18.7,
+     "spread_st": 5.51,
+     "loud_db": 8.9,
+     "same": null,
+     "score": 9.36
+    }
+   ]
+  }
+ ]
+}

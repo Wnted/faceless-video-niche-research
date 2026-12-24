@@ -1,0 +1,1355 @@
+{
+ "name": "5-kokoro-remix",
+ "engine": "kokoro",
+ "lines": [
+  {
+   "line": 0,
+   "who": "N",
+   "text": "My grandmother found the receipt for gravity!",
+   "take": 1,
+   "heard": "My grandmother found the receipt for gravity.",
+   "words": [
+    [
+     "My",
+     0,
+     0.12
+    ],
+    [
+     "grandmother",
+     0.12,
+     0.46
+    ],
+    [
+     "found",
+     0.46,
+     0.74
+    ],
+    [
+     "the",
+     0.74,
+     0.88
+    ],
+    [
+     "receipt",
+     0.88,
+     1.18
+    ],
+    [
+     "for",
+     1.18,
+     1.56
+    ],
+    [
+     "gravity.",
+     1.56,
+     1.9
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 2.14,
+   "long": 0.66,
+   "clip": 0.0,
+   "sure": 0.94,
+   "pitch_hz": 138.5,
+   "range_st": 18.0,
+   "spread_st": 5.65,
+   "loud_db": 7.2,
+   "same": null,
+   "score": 14.15,
+   "all": [
+    {
+     "take": 0,
+     "heard": "My grandmother found the receipt for gravity.",
+     "words": [
+      [
+       "My",
+       0,
+       0.14
+      ],
+      [
+       "grandmother",
+       0.14,
+       0.46
+      ],
+      [
+       "found",
+       0.46,
+       0.76
+      ],
+      [
+       "the",
+       0.76,
+       0.9
+      ],
+      [
+       "receipt",
+       0.9,
+       1.24
+      ],
+      [
+       "for",
+       1.24,
+       1.64
+      ],
+      [
+       "gravity.",
+       1.64,
+       1.98
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.23,
+     "long": 0.69,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 170.5,
+     "range_st": 10.1,
+     "spread_st": 3.55,
+     "loud_db": 7.1,
+     "same": null,
+     "score": 13.64
+    },
+    {
+     "take": 1,
+     "heard": "My grandmother found the receipt for gravity.",
+     "words": [
+      [
+       "My",
+       0,
+       0.12
+      ],
+      [
+       "grandmother",
+       0.12,
+       0.46
+      ],
+      [
+       "found",
+       0.46,
+       0.74
+      ],
+      [
+       "the",
+       0.74,
+       0.88
+      ],
+      [
+       "receipt",
+       0.88,
+       1.18
+      ],
+      [
+       "for",
+       1.18,
+       1.56
+      ],
+      [
+       "gravity.",
+       1.56,
+       1.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.14,
+     "long": 0.66,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 138.5,
+     "range_st": 18.0,
+     "spread_st": 5.65,
+     "loud_db": 7.2,
+     "same": null,
+     "score": 14.15
+    },
+    {
+     "take": 2,
+     "heard": "My grandmother found the receipt for gravity.",
+     "words": [
+      [
+       "My",
+       0,
+       0.16
+      ],
+      [
+       "grandmother",
+       0.16,
+       0.5
+      ],
+      [
+       "found",
+       0.5,
+       0.8
+      ],
+      [
+       "the",
+       0.8,
+       0.96
+      ],
+      [
+       "receipt",
+       0.96,
+       1.28
+      ],
+      [
+       "for",
+       1.28,
+       1.7
+      ],
+      [
+       "gravity.",
+       1.7,
+       2.08
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.33,
+     "long": 0.72,
+     "clip": 0.0,
+     "sure": 0.95,
+     "pitch_hz": 157.8,
+     "range_st": 10.4,
+     "spread_st": 3.72,
+     "loud_db": 6.4,
+     "same": null,
+     "score": 13.63
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "who": "N",
+   "text": "So she returned it.",
+   "take": 0,
+   "heard": "So she returned it.",
+   "words": [
+    [
+     "So",
+     0,
+     0.2
+    ],
+    [
+     "she",
+     0.2,
+     0.48
+    ],
+    [
+     "returned",
+     0.48,
+     0.94
+    ],
+    [
+     "it.",
+     0.94,
+     1.38
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.31,
+   "long": 0.86,
+   "clip": 0.0,
+   "sure": 0.9,
+   "pitch_hz": 136.9,
+   "range_st": 14.8,
+   "spread_st": 5.02,
+   "loud_db": 6.8,
+   "same": 0.83,
+   "score": 13.92,
+   "all": [
+    {
+     "take": 0,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.2
+      ],
+      [
+       "she",
+       0.2,
+       0.48
+      ],
+      [
+       "returned",
+       0.48,
+       0.94
+      ],
+      [
+       "it.",
+       0.94,
+       1.38
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.31,
+     "long": 0.86,
+     "clip": 0.0,
+     "sure": 0.9,
+     "pitch_hz": 136.9,
+     "range_st": 14.8,
+     "spread_st": 5.02,
+     "loud_db": 6.8,
+     "same": 0.83,
+     "score": 13.92
+    },
+    {
+     "take": 1,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.22
+      ],
+      [
+       "she",
+       0.22,
+       0.5
+      ],
+      [
+       "returned",
+       0.5,
+       0.98
+      ],
+      [
+       "it.",
+       0.98,
+       1.36
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.4,
+     "long": 0.92,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 127.8,
+     "range_st": 13.2,
+     "spread_st": 4.63,
+     "loud_db": 7.1,
+     "same": 0.83,
+     "score": 13.77
+    },
+    {
+     "take": 2,
+     "heard": "So she returned it.",
+     "words": [
+      [
+       "So",
+       0,
+       0.24
+      ],
+      [
+       "she",
+       0.24,
+       0.5
+      ],
+      [
+       "returned",
+       0.5,
+       0.96
+      ],
+      [
+       "it.",
+       0.96,
+       1.32
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.36,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.89,
+     "pitch_hz": 144.0,
+     "range_st": 13.9,
+     "spread_st": 4.59,
+     "loud_db": 6.0,
+     "same": 0.83,
+     "score": 13.78
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "who": "N",
+   "text": "The shop gave her four fifty.",
+   "take": 1,
+   "heard": "The shop gave her 450.",
+   "words": [
+    [
+     "The",
+     0,
+     0.1
+    ],
+    [
+     "shop",
+     0.1,
+     0.3
+    ],
+    [
+     "gave",
+     0.3,
+     0.5
+    ],
+    [
+     "her",
+     0.5,
+     0.62
+    ],
+    [
+     "450.",
+     0.62,
+     0.94
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.35,
+   "long": 0.62,
+   "clip": 0.0,
+   "sure": 0.86,
+   "pitch_hz": 190.3,
+   "range_st": 8.1,
+   "spread_st": 3.1,
+   "loud_db": 7.4,
+   "same": 0.82,
+   "score": 13.25,
+   "all": [
+    {
+     "take": 0,
+     "heard": "The shop gave her 450.",
+     "words": [
+      [
+       "The",
+       0,
+       0.1
+      ],
+      [
+       "shop",
+       0.1,
+       0.3
+      ],
+      [
+       "gave",
+       0.3,
+       0.5
+      ],
+      [
+       "her",
+       0.5,
+       0.62
+      ],
+      [
+       "450.",
+       0.62,
+       0.94
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.38,
+     "long": 0.63,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 194.8,
+     "range_st": 7.5,
+     "spread_st": 2.94,
+     "loud_db": 8.8,
+     "same": 0.84,
+     "score": 13.24
+    },
+    {
+     "take": 1,
+     "heard": "The shop gave her 450.",
+     "words": [
+      [
+       "The",
+       0,
+       0.1
+      ],
+      [
+       "shop",
+       0.1,
+       0.3
+      ],
+      [
+       "gave",
+       0.3,
+       0.5
+      ],
+      [
+       "her",
+       0.5,
+       0.62
+      ],
+      [
+       "450.",
+       0.62,
+       0.94
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.35,
+     "long": 0.62,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 190.3,
+     "range_st": 8.1,
+     "spread_st": 3.1,
+     "loud_db": 7.4,
+     "same": 0.82,
+     "score": 13.25
+    },
+    {
+     "take": 2,
+     "heard": "Shopgaver 450",
+     "words": [
+      [
+       "Shopgaver",
+       0,
+       0.52
+      ],
+      [
+       "450",
+       0.52,
+       0.84
+      ]
+     ],
+     "match": 0.44,
+     "seconds": 1.25,
+     "long": 0.57,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 199.3,
+     "range_st": 6.6,
+     "spread_st": 2.73,
+     "loud_db": 9.0,
+     "same": 0.83,
+     "score": 7.19
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "who": "N",
+   "text": "It flew away!",
+   "take": 2,
+   "heard": "It flew away.",
+   "words": [
+    [
+     "It",
+     0,
+     0.12
+    ],
+    [
+     "flew",
+     0.12,
+     0.32
+    ],
+    [
+     "away.",
+     0.32,
+     0.64
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 0.93,
+   "long": 0.83,
+   "clip": 0.0,
+   "sure": 0.93,
+   "pitch_hz": 186.5,
+   "range_st": 18.1,
+   "spread_st": 6.59,
+   "loud_db": 8.5,
+   "same": 0.72,
+   "score": 14.19,
+   "all": [
+    {
+     "take": 0,
+     "heard": "It flew away.",
+     "words": [
+      [
+       "It",
+       0,
+       0.1
+      ],
+      [
+       "flew",
+       0.1,
+       0.28
+      ],
+      [
+       "away.",
+       0.28,
+       0.6
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.89,
+     "long": 0.8,
+     "clip": 0.0,
+     "sure": 0.91,
+     "pitch_hz": 184.9,
+     "range_st": 18.1,
+     "spread_st": 6.69,
+     "loud_db": 9.1,
+     "same": 0.7,
+     "score": 14.04
+    },
+    {
+     "take": 1,
+     "heard": "It flew away.",
+     "words": [
+      [
+       "It",
+       0,
+       0.1
+      ],
+      [
+       "flew",
+       0.1,
+       0.28
+      ],
+      [
+       "away.",
+       0.28,
+       0.6
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.87,
+     "long": 0.78,
+     "clip": 0.0,
+     "sure": 0.92,
+     "pitch_hz": 179.6,
+     "range_st": 21.1,
+     "spread_st": 7.5,
+     "loud_db": 9.3,
+     "same": 0.7,
+     "score": 14.07
+    },
+    {
+     "take": 2,
+     "heard": "It flew away.",
+     "words": [
+      [
+       "It",
+       0,
+       0.12
+      ],
+      [
+       "flew",
+       0.12,
+       0.32
+      ],
+      [
+       "away.",
+       0.32,
+       0.64
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.93,
+     "long": 0.83,
+     "clip": 0.0,
+     "sure": 0.93,
+     "pitch_hz": 186.5,
+     "range_st": 18.1,
+     "spread_st": 6.59,
+     "loud_db": 8.5,
+     "same": 0.72,
+     "score": 14.19
+    }
+   ]
+  },
+  {
+   "line": 4,
+   "who": "N",
+   "text": "Walking the dog got harder.",
+   "take": 2,
+   "heard": "Walking the dogs got harder.",
+   "words": [
+    [
+     "Walking",
+     0,
+     0.22
+    ],
+    [
+     "the",
+     0.22,
+     0.4
+    ],
+    [
+     "dogs",
+     0.4,
+     0.72
+    ],
+    [
+     "got",
+     0.72,
+     0.96
+    ],
+    [
+     "harder.",
+     0.96,
+     1.26
+    ]
+   ],
+   "match": 0.8,
+   "seconds": 1.49,
+   "long": 0.73,
+   "clip": 0.0,
+   "sure": 0.97,
+   "pitch_hz": 140.1,
+   "range_st": 16.8,
+   "spread_st": 5.41,
+   "loud_db": 7.1,
+   "same": 0.87,
+   "score": 12.22,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Walking the dogs got harder.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.2
+      ],
+      [
+       "the",
+       0.2,
+       0.38
+      ],
+      [
+       "dogs",
+       0.38,
+       0.68
+      ],
+      [
+       "got",
+       0.68,
+       0.92
+      ],
+      [
+       "harder.",
+       0.92,
+       1.24
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.46,
+     "long": 0.71,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 142.2,
+     "range_st": 15.0,
+     "spread_st": 4.65,
+     "loud_db": 6.4,
+     "same": 0.85,
+     "score": 12.07
+    },
+    {
+     "take": 1,
+     "heard": "Walking the dogs got harder.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.24
+      ],
+      [
+       "the",
+       0.24,
+       0.42
+      ],
+      [
+       "dogs",
+       0.42,
+       0.7
+      ],
+      [
+       "got",
+       0.7,
+       0.94
+      ],
+      [
+       "harder.",
+       0.94,
+       1.28
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.5,
+     "long": 0.73,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 179.1,
+     "range_st": 12.4,
+     "spread_st": 3.8,
+     "loud_db": 6.4,
+     "same": 0.87,
+     "score": 11.84
+    },
+    {
+     "take": 2,
+     "heard": "Walking the dogs got harder.",
+     "words": [
+      [
+       "Walking",
+       0,
+       0.22
+      ],
+      [
+       "the",
+       0.22,
+       0.4
+      ],
+      [
+       "dogs",
+       0.4,
+       0.72
+      ],
+      [
+       "got",
+       0.72,
+       0.96
+      ],
+      [
+       "harder.",
+       0.96,
+       1.26
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.49,
+     "long": 0.73,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 140.1,
+     "range_st": 16.8,
+     "spread_st": 5.41,
+     "loud_db": 7.1,
+     "same": 0.87,
+     "score": 12.22
+    }
+   ]
+  },
+  {
+   "line": 5,
+   "who": "N",
+   "text": "At lunch, the soup left.",
+   "take": 0,
+   "heard": "At lunch the soup left.",
+   "words": [
+    [
+     "At",
+     0,
+     0.18
+    ],
+    [
+     "lunch",
+     0.18,
+     0.52
+    ],
+    [
+     "the",
+     0.52,
+     0.74
+    ],
+    [
+     "soup",
+     0.74,
+     1.02
+    ],
+    [
+     "left.",
+     1.02,
+     1.48
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.8,
+   "long": 0.97,
+   "clip": 0.0,
+   "sure": 0.82,
+   "pitch_hz": 132.3,
+   "range_st": 18.3,
+   "spread_st": 6.54,
+   "loud_db": 8.0,
+   "same": 0.77,
+   "score": 13.89,
+   "all": [
+    {
+     "take": 0,
+     "heard": "At lunch the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.18
+      ],
+      [
+       "lunch",
+       0.18,
+       0.52
+      ],
+      [
+       "the",
+       0.52,
+       0.74
+      ],
+      [
+       "soup",
+       0.74,
+       1.02
+      ],
+      [
+       "left.",
+       1.02,
+       1.48
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.8,
+     "long": 0.97,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 132.3,
+     "range_st": 18.3,
+     "spread_st": 6.54,
+     "loud_db": 8.0,
+     "same": 0.77,
+     "score": 13.89
+    },
+    {
+     "take": 1,
+     "heard": "At lunch, the soup left.",
+     "words": [
+      [
+       "At",
+       0,
+       0.2
+      ],
+      [
+       "lunch,",
+       0.2,
+       0.5
+      ],
+      [
+       "the",
+       0.62,
+       0.72
+      ],
+      [
+       "soup",
+       0.72,
+       0.98
+      ],
+      [
+       "left.",
+       0.98,
+       1.4
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.72,
+     "long": 0.93,
+     "clip": 0.0,
+     "sure": 0.88,
+     "pitch_hz": 164.7,
+     "range_st": 9.5,
+     "spread_st": 3.42,
+     "loud_db": 8.3,
+     "same": 0.8,
+     "score": 13.47
+    },
+    {
+     "take": 2,
+     "heard": "at lunch the soup left.",
+     "words": [
+      [
+       "at",
+       0,
+       0.18
+      ],
+      [
+       "lunch",
+       0.18,
+       0.48
+      ],
+      [
+       "the",
+       0.48,
+       0.7
+      ],
+      [
+       "soup",
+       0.7,
+       0.94
+      ],
+      [
+       "left.",
+       0.94,
+       1.38
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.67,
+     "long": 0.9,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 161.0,
+     "range_st": 8.7,
+     "spread_st": 3.18,
+     "loud_db": 7.8,
+     "same": 0.75,
+     "score": 13.2
+    }
+   ]
+  },
+  {
+   "line": 6,
+   "who": "N",
+   "text": "Grandpa went after it!",
+   "take": 0,
+   "heard": "Grandpa went after it.",
+   "words": [
+    [
+     "Grandpa",
+     0,
+     0.34
+    ],
+    [
+     "went",
+     0.34,
+     0.44
+    ],
+    [
+     "after",
+     0.44,
+     0.72
+    ],
+    [
+     "it.",
+     0.72,
+     0.92
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.05,
+   "long": 0.61,
+   "clip": 0.0,
+   "sure": 0.97,
+   "pitch_hz": 180.7,
+   "range_st": 10.0,
+   "spread_st": 3.38,
+   "loud_db": 7.9,
+   "same": 0.81,
+   "score": 13.72,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Grandpa went after it.",
+     "words": [
+      [
+       "Grandpa",
+       0,
+       0.34
+      ],
+      [
+       "went",
+       0.34,
+       0.44
+      ],
+      [
+       "after",
+       0.44,
+       0.72
+      ],
+      [
+       "it.",
+       0.72,
+       0.92
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.05,
+     "long": 0.61,
+     "clip": 0.0,
+     "sure": 0.97,
+     "pitch_hz": 180.7,
+     "range_st": 10.0,
+     "spread_st": 3.38,
+     "loud_db": 7.9,
+     "same": 0.81,
+     "score": 13.72
+    },
+    {
+     "take": 1,
+     "heard": "Grandpa went after it.",
+     "words": [
+      [
+       "Grandpa",
+       0,
+       0.32
+      ],
+      [
+       "went",
+       0.32,
+       0.42
+      ],
+      [
+       "after",
+       0.42,
+       0.7
+      ],
+      [
+       "it.",
+       0.7,
+       0.88
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.03,
+     "long": 0.6,
+     "clip": 0.0,
+     "sure": 0.94,
+     "pitch_hz": 175.0,
+     "range_st": 9.9,
+     "spread_st": 3.57,
+     "loud_db": 7.2,
+     "same": 0.82,
+     "score": 13.6
+    },
+    {
+     "take": 2,
+     "heard": "Grandpa went after it.",
+     "words": [
+      [
+       "Grandpa",
+       0,
+       0.34
+      ],
+      [
+       "went",
+       0.34,
+       0.46
+      ],
+      [
+       "after",
+       0.46,
+       0.7
+      ],
+      [
+       "it.",
+       0.7,
+       0.94
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.08,
+     "long": 0.63,
+     "clip": 0.0,
+     "sure": 0.96,
+     "pitch_hz": 182.8,
+     "range_st": 9.9,
+     "spread_st": 3.45,
+     "loud_db": 7.7,
+     "same": 0.83,
+     "score": 13.68
+    }
+   ]
+  },
+  {
+   "line": 7,
+   "who": "N",
+   "text": "Our football match has no result.",
+   "take": 1,
+   "heard": "Our football match has no result.",
+   "words": [
+    [
+     "Our",
+     0,
+     0.1
+    ],
+    [
+     "football",
+     0.1,
+     0.3
+    ],
+    [
+     "match",
+     0.3,
+     0.58
+    ],
+    [
+     "has",
+     0.58,
+     0.76
+    ],
+    [
+     "no",
+     0.76,
+     0.92
+    ],
+    [
+     "result.",
+     0.92,
+     1.24
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.49,
+   "long": 0.61,
+   "clip": 0.0,
+   "sure": 0.98,
+   "pitch_hz": 173.5,
+   "range_st": 14.6,
+   "spread_st": 4.42,
+   "loud_db": 7.2,
+   "same": 0.81,
+   "score": 14.12,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Our football match is no result.",
+     "words": [
+      [
+       "Our",
+       0,
+       0.1
+      ],
+      [
+       "football",
+       0.1,
+       0.32
+      ],
+      [
+       "match",
+       0.32,
+       0.56
+      ],
+      [
+       "is",
+       0.56,
+       0.74
+      ],
+      [
+       "no",
+       0.74,
+       0.88
+      ],
+      [
+       "result.",
+       0.88,
+       1.18
+      ]
+     ],
+     "match": 0.83,
+     "seconds": 1.43,
+     "long": 0.58,
+     "clip": 0.0,
+     "sure": 0.93,
+     "pitch_hz": 176.6,
+     "range_st": 13.1,
+     "spread_st": 4.62,
+     "loud_db": 8.1,
+     "same": 0.84,
+     "score": 12.21
+    },
+    {
+     "take": 1,
+     "heard": "Our football match has no result.",
+     "words": [
+      [
+       "Our",
+       0,
+       0.1
+      ],
+      [
+       "football",
+       0.1,
+       0.3
+      ],
+      [
+       "match",
+       0.3,
+       0.58
+      ],
+      [
+       "has",
+       0.58,
+       0.76
+      ],
+      [
+       "no",
+       0.76,
+       0.92
+      ],
+      [
+       "result.",
+       0.92,
+       1.24
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.49,
+     "long": 0.61,
+     "clip": 0.0,
+     "sure": 0.98,
+     "pitch_hz": 173.5,
+     "range_st": 14.6,
+     "spread_st": 4.42,
+     "loud_db": 7.2,
+     "same": 0.81,
+     "score": 14.12
+    },
+    {
+     "take": 2,
+     "heard": "Our football match is no result.",
+     "words": [
+      [
+       "Our",
+       0,
+       0.1
+      ],
+      [
+       "football",
+       0.1,
+       0.32
+      ],
+      [
+       "match",
+       0.32,
+       0.56
+      ],
+      [
+       "is",
+       0.56,
+       0.74
+      ],
+      [
+       "no",
+       0.74,
+       0.88
+      ],
+      [
+       "result.",
+       0.88,
+       1.18
+      ]
+     ],
+     "match": 0.83,
+     "seconds": 1.43,
+     "long": 0.58,
+     "clip": 0.0,
+     "sure": 0.93,
+     "pitch_hz": 176.6,
+     "range_st": 13.1,
+     "spread_st": 4.62,
+     "loud_db": 8.1,
+     "same": 0.84,
+     "score": 12.21
+    }
+   ]
+  }
+ ]
+}

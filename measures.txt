@@ -1,0 +1,14 @@
+0-now 16.1s {'pitch_hz': 183.3, 'range_st': 6.4, 'spread_st': 2.0, 'loud_db': 6.8} lowest match 1 lines with other words []
+   finished clip heard: 
+1-crazy-kid 15.8s {'pitch_hz': 447.5, 'range_st': 15.5, 'spread_st': 4.64, 'loud_db': 7.0} lowest match 1.0 lines with other words []
+   finished clip heard: My grandmother found the receipt for gravity! We took it! The job gave her $4 .50. It flew away! Walking the dog got harder! At lunch, the soup left. I'm going after it!
+2-full-cast 18.9s {'pitch_hz': 263.0, 'range_st': 24.7, 'spread_st': 7.86, 'loud_db': 7.0} lowest match 1.0 lines with other words []
+   finished clip heard: Grandmother found the receipt! For gravity? So she returned it. I want my money back! For what? She got $4 .50. Hey! Come back here! At lunch, the soup left. Come here, soup! I weigh nothing! Hi! I bought gravity!
+3-drama-queen 16.0s {'pitch_hz': 206.4, 'range_st': 16.3, 'spread_st': 4.64, 'loud_db': 7.2} lowest match 1.0 lines with other words []
+   finished clip heard: My grandmother found the receipt for GRAVITY, so she returned it. The shop gave her $4 .50. It flew away. Walking the dog got harder. At lunch, the soup left. Grandpa went after it. Our football match has no result!
+4-losing-it 15.2s {'pitch_hz': 234.3, 'range_st': 30.1, 'spread_st': 9.14, 'loud_db': 7.7} lowest match 1.0 lines with other words []
+   finished clip heard: My grandmother found the receipt for gravity, so she returned it. The shop gave her 450. It flew away! Walking the dog got harder!
+5-kokoro-remix 13.5s {'pitch_hz': 161.4, 'range_st': 17.0, 'spread_st': 4.94, 'loud_db': 7.4} lowest match 1.0 lines with other words []
+   finished clip heard: My grandmother found the receipt for gravity, so she returned it. The shop gave her 450. It flew away. Walking the dog got harder. At lunch, the soup left. Grandpa went after it. Our football match has no result.
+6-cartoon-cast 17.7s {'pitch_hz': 191.4, 'range_st': 27.1, 'spread_st': 8.48, 'loud_db': 7.2} lowest match 1.0 lines with other words []
+   finished clip heard: My grandmother found the receipt for gravity, so she returned it. I want my money back. For what? She got $4 .50. Hey, come back here. At lunch, the soup left. Come here, soup. I weigh nothing. Hi, I bought gravity.
