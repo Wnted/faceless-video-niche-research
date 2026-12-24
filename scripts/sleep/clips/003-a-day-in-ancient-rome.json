@@ -952,7 +952,7 @@
   ],
   "roman clothes 15-15": [
    "art:clothes.45-20-50",
-   "art:library.25-50-50"
+   "art:library.10-20-50"
   ],
   "roman library 15-16": [
    "art:library.25-50-50"
@@ -6902,6 +6902,21 @@
      0.45,
      0.2,
      0.95,
+     0.7
+    ]
+   }
+  },
+  "art:library.10-20-50": {
+   "file": "assets/rome/library.webp",
+   "sec": 20,
+   "by": "Drawn for this video",
+   "title": "library",
+   "frame": {
+    "fit": "cover",
+    "crop": [
+     0.1,
+     0.2,
+     0.6,
      0.7
     ]
    }
