@@ -1180,8 +1180,8 @@ def main():
             for f in (ROOT / a.out).glob("longquiz-pub-*"): f.unlink()
             a.length = "std"  # not a worksheet, whatever the episode number says
             made = json.loads(made_p.read_text()) if made_p.exists() else []; ep = len(made) + 1
-    kind = None if pub else season_due(now, made, a.special, lang)
-    if kind:
+    kind = season_due(now, made, a.special, lang)
+    if kind and not pub:  # after a failed pub quiz the slot is a themed quiz, not a season
         test = os.environ.get("TEST") == "true"
         sp = SEASON_SPECS[kind]
         print(f"special: {sp['tag'](now)} (--special {a.special}, {now:%Y-%m-%d} UTC)")

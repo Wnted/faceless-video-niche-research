@@ -1,0 +1,255 @@
+{
+ "id": "sim-012",
+ "topic": "simulated what-if",
+ "scene": "ants",
+ "voice": "am_adam",
+ "title": "How Many Ants Could Carry You Away in Bed?",
+ "hook": "How many ants could carry you away in your bed?",
+ "hook_text": "COULD ANTS CARRY YOUR BED AWAY?",
+ "claim": "About 1.1 million leafcutter ants could lift a person and a bed of 100 kilos together, but only 20,000 fit under the bed",
+ "note": "ANTS DRAWN TOO BIG. BED AND YOU: 100 KILOS",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One leafcutter ant can carry almost 9 times its own weight.",
+   "num": {
+    "label": "TIMES ITS WEIGHT",
+    "from": 0,
+    "to": "times",
+    "sig": 1,
+    "at": [
+     0.35,
+     0.8
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.35,
+     "pop1"
+    ]
+   ]
+  },
+  {
+   "text": "You and your bed weigh about 100 kilos. So call more ants.",
+   "num": {
+    "label": "ANTS",
+    "from": 1,
+    "to": 100000,
+    "at": [
+     0.1,
+     1
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "It takes 1.1 million ants to lift you off the floor.",
+   "num": {
+    "label": "ANTS",
+    "from": 100000,
+    "to": "ants",
+    "sig": 2,
+    "at": [
+     0,
+     0.55
+    ],
+    "ease": "out"
+   },
+   "sfx": [
+    [
+     0.6,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "But only 20,000 fit under your bed. Together they lift less than 2 kilos.",
+   "num": {
+    "label": "ANTS UNDER THE BED",
+    "from": 0,
+    "to": "fit",
+    "at": [
+     0.1,
+     0.45
+    ],
+    "ease": "out"
+   },
+   "sfx": [
+    [
+     0.1,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "So tonight they just take your pillow. Tomorrow, they bring friends.",
+   "num": {
+    "hide": true
+   },
+   "sfx": [
+    [
+     0.1,
+     "pop2"
+    ]
+   ]
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "times",
+    "value": "8.78",
+    "unit": "times its own weight",
+    "source": 0,
+    "quote": "larger ants had the capacity to lift the same proportion of their body mass as smaller ants (8.78 times body mass)"
+   },
+   {
+    "name": "ant",
+    "value": "0.00001",
+    "unit": "kg",
+    "source": 1,
+    "quote": "foragers ranging from 1 to 30 mg; three examples from ants with a body mass of about 10 mg"
+   },
+   {
+    "name": "load",
+    "value": "100",
+    "unit": "kg",
+    "source": "assumption",
+    "quote": "a 62 kg adult and a light 38 kg bed"
+   },
+   {
+    "name": "bed",
+    "value": "2",
+    "unit": "square metres",
+    "source": "assumption",
+    "quote": "a bed 1 m wide and 2 m long"
+   },
+   {
+    "name": "room",
+    "value": "0.0001",
+    "unit": "square metres",
+    "source": "assumption",
+    "quote": "every ant needs a square of 1 cm by 1 cm"
+   }
+  ],
+  "steps": [
+   {
+    "name": "ant_lift",
+    "expr": "ant * times",
+    "unit": "kg per ant"
+   },
+   {
+    "name": "ants",
+    "expr": "load / ant_lift",
+    "unit": "ants"
+   },
+   {
+    "name": "fit",
+    "expr": "bed / room",
+    "unit": "ants under the bed"
+   },
+   {
+    "name": "fit_kg",
+    "expr": "fit * ant_lift",
+    "unit": "kg they lift together"
+   },
+   {
+    "name": "mg",
+    "expr": "ant * 1000000",
+    "unit": "mg"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "9 times",
+    "value": "times",
+    "is": 9,
+    "tol": 0.03
+   },
+   {
+    "line": 2,
+    "phrase": "100 kilos",
+    "value": "load",
+    "is": 100
+   },
+   {
+    "line": 3,
+    "phrase": "1.1 million",
+    "value": "ants",
+    "is": 1100000.0,
+    "tol": 0.04
+   },
+   {
+    "line": 4,
+    "phrase": "20,000",
+    "value": "fit",
+    "is": 20000
+   },
+   {
+    "line": 4,
+    "phrase": "2 kilos",
+    "value": "fit_kg",
+    "is": 2,
+    "tol": 0.15
+   },
+   {
+    "line": "claim",
+    "phrase": "1.1 million",
+    "value": "ants",
+    "is": 1100000.0,
+    "tol": 0.04
+   },
+   {
+    "line": "claim",
+    "phrase": "100 kilos",
+    "value": "load",
+    "is": 100
+   },
+   {
+    "line": "claim",
+    "phrase": "20,000",
+    "value": "fit",
+    "is": 20000
+   },
+   {
+    "line": "note",
+    "phrase": "100 KILOS",
+    "value": "load",
+    "is": 100
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Journal of Experimental Biology 2019, maximal load of leaf-cutter ants (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31138634/",
+   "checked": "opened"
+  },
+  {
+   "name": "Leaf fragment size in leaf-cutting ants (full text)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10323230/",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 1,
+  "by": "sim-shorts-go-live builder (writer)"
+ },
+ "render": {
+  "file": "sim-012.mp4",
+  "sha256": "08225972fc2cbf0bb46fe139addc1205c2e42fa949440c192c7be727abc029ef",
+  "key": "24eec21a321e7de4",
+  "seconds": 20.8,
+  "looked": "Claude (sprint/sim-shorts-go-live, the writer) looked at the frames of this file, 2026-12-24",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "08225972fc2cbf0bb46fe139addc1205c2e42fa949440c192c7be727abc029ef",
+   "misheard": []
+  }
+ }
+}

@@ -46,10 +46,12 @@ What was weak and is changed:
 
 Every answer and every fact line of the 31 bank questions was read again on 24 December on its own source page. For three fact lines another Wikipedia page was needed (Jean-Baptiste Lully, Robert Chesebrough, Gymnasium). The emoji codes, picture rows and flag rows were gone through one by one. The regions come from the CIA World Factbook folders.
 
+A full render of 24 December (GitHub Actions, the program chose the episode by itself for 30 December): 12:30 long, menu at 0:11, round two at 2:14, the third game at 4:00. Frames of every question and answer, of every transition and of each of the first 35 seconds were looked at. The whole sound was turned back into text and compared with the script: all 55 answers are spoken and match; the 9 places that differ are mishearings of short words by the speech model. No silent gap longer than 2.5 seconds. Nobody has listened to it by ear.
+
 ## Title and thumbnail
 - Title: **Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More**
 - Thumbnail: crossed swords + dove = ?, over 5-ROUND PUB QUIZ. It is a real code from round two (War and Peace) and can be solved on the spot. Later episodes use a code of their own.
-- Compared with: Quizink, 10,500 subscribers, the only small channel with this format in our measurement (`research/longform-demand/results.json`). All 14 of its mixed five-round quizzes open with the number of rounds and "pub quiz" and then name the five rounds. They have 9,507 to 26,551 views. Its lists with only "Trivia Quiz - 50 Questions" have 4,604 to 6,286. One channel, and the format differs as well as the title, so this is a hint. We use the same two promises in our own words, and all of them are true.
+- Compared with: Quizink, 10,500 subscribers, the only small channel with this format in our measurement (`research/longform-demand/results.json`). All 14 of its videos called "5 Round Pub Quiz" open with the number of rounds and "pub quiz" and then name the five rounds. They have 9,507 to 26,551 views. Its three lists named only by a topic and "Trivia Quiz - 50 Questions" have 4,604 to 6,286. One channel, and the format differs as well as the title, so this is a hint. We use the same two promises in our own words, and all of them are true.
 - Not compared: its thumbnails. The image server of YouTube cannot be reached from the build session.
 
 ## Continue or stop
