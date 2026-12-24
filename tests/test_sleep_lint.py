@@ -186,6 +186,17 @@ def test_real_queue_has_only_pinned_and_opened_space_episodes():
     assert not errs
 
 
+def test_one_hour_episodes_have_their_own_length_and_need_every_picture_pinned(tmp_path, capsys):
+    row = ["003-c01-90", "1", "found in sixteen ten", "date", "Wikipedia", "https://en.wikipedia.org/wiki/Io", "found in 1610", "opened"]
+    make(tmp_path, "003", head={"order": "3", "not_before": "2027-01-01"}, rows=[row]); code, out = run(tmp_path, capsys, "--final", "003")
+    assert code == 1 and "need 8000 to 11000" in out and "reputable host" not in out and "header field" not in out
+    short = lambda c: c.__setitem__(slice(1, None), [[t, ps[:7]] for t, ps in c[1:]])
+    d = make(tmp_path, "003", edit=short, head={"order": "3"}, rows=[row]); (d / "held/003-x.md").rename(d / "003-x.md"); (d / "clips").mkdir()
+    pins = lambda n: (d / "clips/003-x.json").write_text(json.dumps({"pins": {f"Io view {chr(97 + i)}": ["nasa:x"] for i in range(n)}}))
+    pins(5); assert "only 83% of its visuals are pinned (need 100%)" in run(tmp_path, capsys, "--final")[1]  # picked up because it has a check log
+    pins(6); code, out = run(tmp_path, capsys, "--final"); assert code == 0, out
+
+
 def test_picker_does_not_see_held_scripts():
     sys.path.insert(0, str(S.ROOT / "src"))
     import longform_sleep as L
