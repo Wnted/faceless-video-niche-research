@@ -77,8 +77,8 @@ def emoji_pool():
 LITERAL = {"Honeymoon", "Cowboy", "Seahorse", "Eggplant", "Earring", "Buttermilk", "Rainforest", "Bell pepper", "Ghost pepper", "Rock candy", "Monkey bread",
            "Egg roll", "Cottage cheese", "Dark horse", "White elephant", "Spider monkey", "Wolf spider", "Honey badger", "Electric eel", "Horsefly",
            "Silverfish", "Parrotfish", "Zebrafish", "Angelfish", "Top dog", "Dog sledding", "Lion tamer", "Kickboxing"}
-# the last level: people know it, but the emojis are a clue, not the words
-TOP = {"Interstellar", "Sri Lanka", "Iceland", "Finland", "Indonesia", "Turkey", "Cast Away", "Dune", "Holes", "Wolf Hall", "Cloud Atlas", "The Shining",
+# the last level: people know it, but the emojis are a clue, not the words (no Dune or Holes: with the first letter shown they are quick)
+TOP = {"Interstellar", "Sri Lanka", "Iceland", "Finland", "Indonesia", "Turkey", "Cast Away", "Wolf Hall", "Cloud Atlas", "The Shining",
        "Rain check", "Cry wolf", "Bed of roses", "Money talks", "Time is money", "Biathlon", "Parkour", "Curling", "Architect", "Narnia", "Tailor",
        "The Book Thief", "The Kite Runner", "Inside Out", "Forrest Gump"}
 
@@ -155,9 +155,10 @@ def flag_rounds(rng):
     for lo, hi in bands:
         used, kinds = {x["code"] for x in out}, [x["kind"] for x in out]
         ok = [r for r in pool if r["code"] not in used]
+        hi = min(hi, out[-1]["vis"] - 0.5)  # never easier to see than the level before
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
-        out.append(min(ok, key=lambda r: (r["key"] in h, kinds.count(r["kind"]), r["kind"] == "shade")))
+        out.append(min(ok, key=lambda r: (r["key"] in h, r["kind"] == "shade" and "shade" in kinds, kinds.count(r["kind"]), r["kind"] == "shade")))
     _remember("flags", [r["key"] for r in out], 60)
     rounds, last = [], None
     for lv, r in enumerate(out):
@@ -169,23 +170,39 @@ def flag_rounds(rng):
     return rounds
 
 
+# One fake among four different flags: there is no right one next to it, so what counts is how well people know the flag and how big the change is,
+# not how many pixels move. Picked by eye from all 160 fair fakes, 24 Dec 2026: famous and glaring -> a small emblem that stands on its head.
+# Left out: fakes that read as another flag or sign (Switzerland swapped = Red Cross, Netherlands upside down = Yugoslavia, Hungary upside down = Iran's
+# colours, Colombia upside down = Armenia's order), Canada upside down (a protest sign), and parts that vanish, except the blank US corner on level 1.
+_pairs = lambda s: [tuple(x.split(":")) for x in s.split()]
+FAKES = [_pairs(x) for x in (
+    "ca:swap br:swap jp:swap se:swap us:swap us:missing",
+    "us:mirror au:mirror nz:mirror de:vflip de:swap fr:swap it:swap es:swap au:vflip",
+    "fr:mirror it:mirror ar:swap se:mirror gr:mirror cl:mirror za:mirror mx:mirror pt:mirror no:mirror fi:mirror",
+    "be:mirror be:swap co:swap pk:mirror cz:mirror cz:vflip dk:mirror my:mirror cl:vflip jm:swap cu:mirror ph:mirror",
+    "ro:mirror ro:swap rs:vflip si:vflip bg:vflip hu:swap sk:mirror gh:swap ec:vflip qa:mirror is:mirror sn:mirror eg:vflip hr:vflip",
+    "si:mirror es:mirror rs:mirror sg:mirror cn:mirror cn:vflip bd:mirror au:swap tr:mirror pk:vflip",
+    "vn:vflip ma:vflip br:vflip pe:vflip pt:vflip md:vflip kr:mirror kr:vflip")]
+FAMOUS = "us gb ca au fr de it es br jp cn in mx ch se tr gr ar kr ie za".split()  # the three real flags of levels 1 and 2
+
+
 def fake_rounds(rng):
-    """Four different flags, one is altered. Rounds and their fairness checks come from quiz_formats.fakeflag_questions."""
-    for _ in range(12):
-        qs = QF.fakeflag_questions(N, rng)
-        if len(qs) == N and not any((_code(q["answer"]), q["kind"]) in NOT_ME for q in qs): break
-    else: raise RuntimeError("no fair set of fake flags")
-    qs = sorted(qs, key=lambda q: -F._diff(F.load(_code(q["answer"]), q["flags"][0][1].size), dict(q["flags"])[q["answer"]]))
-    rounds = []; slots = QF.answer_slots(N, rng)
-    for lv, (q, pos) in enumerate(zip(qs, slots)):
-        code = _code(q["answer"]); others = [_code(x) for x in q["options"] if x != q["answer"]]; others.insert(pos, code)
+    """Four different flags, one is altered (FAKES, a list per level). The three others never look like it or like each other."""
+    h = _history("fakeflag"); alike = {frozenset(p) for p in F.LOOKALIKE}; out = []; seen = set()
+    for lv in range(N):
+        kinds = [k for _, k in out]; ok = [x for x in FAKES[lv] if x[0] not in {c for c, _ in out}]; rng.shuffle(ok)
+        out.append(min(ok, key=lambda x: (h.index(":".join(x)) + 1 if ":".join(x) in h else 0, kinds.count(x[1]))))
+    _remember("fakeflag", [":".join(x) for x in out], 60)
+    fakes = {c for c, _ in out}; rounds = []
+    for lv, ((code, kind), pos) in enumerate(zip(out, QF.answer_slots(N, rng))):
+        r = easy_flag(code, kind); pool = [c for c in (FAMOUS if lv < 2 else F.NAMES) if c not in fakes]; rng.shuffle(pool); tiles = []
+        for c in sorted(pool, key=lambda c: c in seen):  # new flags first
+            if len(tiles) < 3 and not any(frozenset((c, x)) in alike for x in tiles + [code]): tiles.append(c)
+        seen.update(tiles); tiles.insert(pos, code)
         say = [HOOK_SAY, "Which one is fake?", "Spot the fake!", "Getting harder!", "Quick! The fake?", "Look closely!", "Level seven! Go!"][lv]
-        rounds.append(dict(kind="fakeflag", tiles=others, pos=pos, img=dict(q["flags"])[q["answer"]], grid=2, answer=q["answer"], why=q["answer"] + "!", note=SHORT[q["kind"]],
-                           say=say, say_answer=f"{q['answer']}!", head="WHICH IS FAKE?", q=f"Which flag is fake? {', '.join(F.NAMES[c] for c in others)}: {q['why']}"))
+        rounds.append(dict(kind="fakeflag", tiles=tiles, pos=pos, img=r["odd"], grid=2, answer=r["name"], why=r["name"] + "!", note=SHORT[kind], key=r["key"],
+                           say=say, say_answer=r["name"] + "!", head="WHICH IS FAKE?", q=f"Which flag is fake? {', '.join(F.NAMES[c] for c in tiles)}: {r['name']}, {SHORT[kind]}"))
     return rounds
-
-
-def _code(name): return next(c for c, n in F.NAMES.items() if n == name)
 
 
 ROUNDS = {"emoji": emoji_rounds, "flags": flag_rounds, "fakeflag": fake_rounds}
@@ -314,10 +331,11 @@ def sprites(q, L, lv, lt, think):
     else:
         im = txt(q["why"].upper() if done else q["head"].upper(), 108 if done else 92, YEL if done else (255, 255, 255), lines=1)
         out.append(A.Sprite(im, CX, y0, 1 + 0.2 * math.exp(-rev * 8) if done else pop)); low = y0 + im.height / 2 + 75
-    if lv == 0: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1290, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
-    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2 if low < 1250 else 1), CX, max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
-    elif done and q.get("note"): out.append(A.Sprite(txt(q["note"].upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))
-    else: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
+    note = q.get("note") if done else None
+    if note: out.append(A.Sprite(txt(note.upper(), 72), CX, 1200, 1 + 0.2 * math.exp(-rev * 8)))  # what was wrong with the fake
+    if lv == 0 and not note: out.append(A.Sprite(txt(HOOK, 84, YEL, lines=2), CX, 1290, pop * (1 + 0.03 * math.sin(math.pi * lt / BEAT) ** 2)))
+    elif lv == N - 1 and done: out.append(A.Sprite(txt("WHAT LEVEL DID YOU REACH?", 76, YEL, lines=2 if low < 1250 and not note else 1), CX, 1330 if note else max(low + 40, 1290), A.lerp(0.6, 1, A.ease_out_back(A.prog(rev, 0.1, 0.2), 2))))
+    elif not note: out.append(A.Sprite(txt(f"LEVEL {lv + 1}: {LEVELS[lv]}", 64), CX, max(low + 10, 1240), pop))
     if done:
         k = 9 * math.exp(-rev * 12); out = [s.moved(k * math.sin(rev * 90), k * math.cos(rev * 70)) for s in out]
     return out

@@ -55,11 +55,28 @@ class TikTokQuiz(unittest.TestCase):
         for code, kind in TQ.EASY[0] + TQ.EASY[1]:
             r = TQ.easy_flag(code, kind); self.assertIsNone(F.real_match(r["odd"], code)); self.assertGreater(r["vis"], 38, r["key"])
 
+    def test_flags_get_harder(self):
+        for seed in range(12):
+            v = [r["vis"] for r in TQ.flag_rounds(random.Random(seed))][2:]; self.assertEqual(v, sorted(v, reverse=True), seed)
+
+    def test_fakes_are_fair(self):
+        self.assertEqual(len(TQ.FAKES), TQ.N); flat = [x for l in TQ.FAKES for x in l]; self.assertEqual(len(flat), len(set(flat)))
+        vis = [[TQ.easy_flag(*x)["vis"] for x in l] for l in TQ.FAKES]
+        for x in flat:
+            self.assertNotIn(x, TQ.NOT_ME | QF.UNFAIR_FAKES | F.TOO_HARD); self.assertIsNone(F.real_match(TQ.easy_flag(*x)["odd"], x[0]), x)
+        self.assertGreater(min(vis[0]), 70); self.assertGreater(min(vis[1]), 38); self.assertLess(max(vis[5]), 50); self.assertLess(max(vis[6]), 41)
+        self.assertEqual([x for l in TQ.FAKES[1:] for x in l if x[1] == "missing"], [])  # a hole in the flag is no late level
+
     def test_one_fake_flag(self):
-        for seed in range(5):
-            for r in TQ.fake_rounds(random.Random(seed)):
+        alike = {frozenset(p) for p in F.LOOKALIKE}
+        for seed in range(12):
+            for lv, r in enumerate(TQ.fake_rounds(random.Random(seed))):
                 code = r["tiles"][r["pos"]]; self.assertEqual(F.NAMES[code], r["answer"]); self.assertEqual(len(set(r["tiles"])), 4)
-                self.assertIsNone(F.real_match(r["img"], code), r["q"]); self.assertNotIn("Austria: The", r["q"])
+                self.assertIn(tuple(r["key"].split(":")), TQ.FAKES[lv]); self.assertFalse(any(frozenset((a, b)) in alike for a in r["tiles"] for b in r["tiles"]))
+        self.assertFalse(F.RECENT.exists())  # the YouTube rotation is not touched
+
+    def test_fakes_rest(self):
+        seen = [r["key"] for s in range(6) for r in TQ.fake_rounds(random.Random(s))]; self.assertEqual(len(seen), len(set(seen)))
 
     def test_safe_area_and_loop(self):
         for f, rs in self.all_rounds().items():
