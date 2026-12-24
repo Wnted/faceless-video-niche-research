@@ -63,7 +63,13 @@ class Phone:
 class Trivia(Phone, R.Scene):
     TILE_H, GAP = 140, 14
 
-    def option_tile(self, k, text, color=None, w=BOX_W, h=TILE_H): return super().option_tile(k, text, color, w, h)
+    def option_tile(self, k, text, color=None, w=BOX_W, h=TILE_H):
+        """With a clear white edge: a purple tile on a purple background was hard to see as a tile."""
+        def make():
+            from PIL import Image, ImageDraw
+            im = super(Trivia, self).option_tile(k, text, color, w, h).copy(); lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            ImageDraw.Draw(lay).rounded_rectangle((20, 20, 19 + w, 19 + h), 34, outline=(255, 255, 255, 215), width=6); im.alpha_composite(lay); return im
+        return R.cached(("tkopt", k, text, color, w, h), make)
 
     def card(self, text, hi=-1, w=920, size=100, min_size=68, max_lines=2): return super().card(text, hi, w, size, min_size, max_lines)
 
