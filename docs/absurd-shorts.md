@@ -18,7 +18,7 @@ An everyday thing turns impossible within 3 seconds, without an intro. The voice
 | Finished videos that may be posted | scripts/absurd/ready/ (empty until the lead approves) |
 
 ## Make a video
-`python src/absurd_shorts.py --id abs-001 --look 2 --scale .35 --samples 4` draws two small frames of every shot in about two minutes. `gh workflow run absurd-shorts.yml` renders the stories in full: eight machines share the frames of a story the way sim-shorts does it. Each run artifact holds the video, a sheet of every shot, the first 3 seconds frame by frame, the description, `<id>-render.json` and `<id>-heard.txt` (speech-to-text against the script).
+`python src/absurd_shorts.py --id abs-001 --look 2 --scale .35 --samples 4` draws two small frames of every shot in about two minutes. `gh workflow run absurd-shorts.yml` renders the stories in full: eight machines share the frames of a story the way sim-shorts does it. The files come as a private draft release (delete it after the review) and as run artifacts. They hold the video, a sheet of every shot, the first 3 seconds frame by frame, the description, `<id>-render.json` and `<id>-heard.txt` (speech-to-text against the script).
 
 A new story needs a new shot function for every shot. That is the cost of this format, and the reason the shots are worth looking at.
 

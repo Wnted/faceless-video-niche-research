@@ -69,3 +69,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "${{ matrix.id }}", path: "out/*", retention-days: 30}
+  review:   # like sim-shorts: a private draft release with everything to look at. Delete it after the review
+    needs: [voice, video]
+    if: always() && needs.voice.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "abs-*", path: out, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "absurd-shorts-$GITHUB_RUN_ID" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Absurd 3D stories for review" --notes "Draft for review, never published. Delete when done."
