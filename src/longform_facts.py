@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, thumbs, titles, render as R
+import facts, thumbs, titles, visual_gate, render as R
 from make_video import tts_factory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -256,7 +256,7 @@ def candidates(ch, used, everything=False):
     queue = load(sorted((ROOT / f"scripts/{ch}/queue").glob("*.json")))
     if everything: return parked(ch) + done + queue
     park = parked(ch, set(used["used"]))
-    queue = [s for s in reversed(queue) if not str(s.get("follows", "")).strip()]
+    queue = [s for s in reversed(queue) if not str(s.get("follows", "")).strip() and not visual_gate.hold(s)]
     order = park + queue + done if ch == "facts" else done + queue
     seen, out = set(used["used"]), []
     for s in order:
