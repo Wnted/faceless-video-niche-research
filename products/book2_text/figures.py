@@ -268,7 +268,7 @@ def floatglass(d):
         d.circle(x, 1.09, 0.085, fill=255)
     d.arrow((3.55, 0.75), (4.35, 0.75)); d.text(3.95, 0.6, "flat glass", 8.5, "c")
     d.text(3.95, 1.32, "rollers", 8.5, "c")
-    d.text(1.2, 1.62, "about 1,000 °C", 8.5, "c"); d.text(3.3, 1.62, "about 600 °C", 8.5, "c")
+    d.text(1.2, 1.62, "about 1,100 °C", 8.5, "c"); d.text(3.3, 1.62, "about 600 °C", 8.5, "c")
 
 
 def _lens_curve(R, h, y):
@@ -329,9 +329,9 @@ def elevator(d):
             d.line((cx, 0.25), (cx + 0.02, 0.36), (cx - 0.03, 0.44), w=0.025)
             d.line((x0 + 0.05, 0.88), (cx - 0.3, 0.93), (cx, 0.95), (cx + 0.3, 0.93), (x0 + 1.45, 0.88), w=0.03)
             d.arrow((cx - 0.12, 0.8), (x0 + 0.22, 0.8), w=0.011, head=0.06); d.arrow((cx + 0.12, 0.8), (x0 + 1.28, 0.8), w=0.011, head=0.06)
-    d.text(1.1, 2.18, "The pull of the rope\nbends the spring up.", 8.5, "c")
-    d.text(3.35, 2.18, "The spring flattens and its\nends catch in the rails.", 8.5, "c")
-    d.text(2.22, 0.62, "spring", 8.5, "c")
+    d.text(1.1, 2.18, "The pull of the rope\nholds the catch in.", 8.5, "c")
+    d.text(3.35, 2.18, "The catch springs out\nand locks in the rails.", 8.5, "c")
+    d.text(2.22, 0.62, "catch", 8.5, "c")
     d.line((1.97, 0.63), (1.38, 0.76), w=0.007, color=70); d.line((2.47, 0.63), (3.0, 0.93), w=0.007, color=70)
 
 
@@ -532,7 +532,7 @@ FIGS = {
     "sodatab": (1.62, "The tab is a lever. Lifting the long end drives the short end down on the flap.", sodatab),
     "floatglass": (1.72, "The float process, seen from the side.", floatglass),
     "fresnel": (2.0, "Two lenses that bend light in the same way.", fresnel),
-    "elevator": (2.32, "Otis’s safety catch.", elevator),
+    "elevator": (2.32, "A safety catch of the kind Otis showed, much simplified.", elevator),
     "crumple": (2.0, "In a head-on crash the front folds and the middle does not.", crumple),
     "coffeering": (1.42, "A drying drop of coffee, cut through the middle.", coffeering),
     "damper": (2.58, "The ball swings against the building.", damper),

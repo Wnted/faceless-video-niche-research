@@ -8,7 +8,7 @@ Upload day 2027-07-11, first read the owner's private launch checklist. Files: r
 - Status: main title
 - Subtitle: 58 True Stories About Your Brain, Your Body and the Things You Use Every Day
 - Author: Big Brain Facts
-- Files: products/out/fact-book-2/interior.pdf + cover.pdf; trim 6x9, white paper, black ink, no bleed; 98 pages
+- Files: products/out/fact-book-2/interior.pdf + cover.pdf; trim 6x9, white paper, black ink, no bleed; 96 pages
 - Price: $9.99 / EUR 9.99 / GBP 8.99
 - Royalty (Amazon.com): 60% x $9.99 - $2.30 print = **$3.69 per copy**
 - AI question: Yes, AI-generated. Text: entire work, with minimal or no editing (choose "extensive editing" only if you edited the text yourself). Images: cover and diagrams drawn by code an AI wrote, so also answer AI-generated. Translations: none. (Wording of the form may differ, see the owner's private launch checklist)
@@ -27,7 +27,7 @@ Upload day 2027-07-11, first read the owner's private launch checklist. Files: r
 - Description (paste in the HTML field):
 
 ```html
-<p><b>Why does the tab stay on the can? How long would it take to fall through the Earth? Can you remember something that never happened?</b></p><p>58 short true stories about ordinary things, each with its sources.</p><ul><li>20 stories about everyday objects, from the zipper to the barcode</li><li>3 about the ground, the sky and the Moon</li><li>9 about what your body and brain are doing</li><li>26 famous experiments, including the ones that did not hold up</li></ul><p>With 20 line diagrams, an index and 143 numbered references. Most stories take a few minutes, so you can start anywhere.</p>
+<p><b>Why does the tab stay on the can? How long would it take to fall through the Earth? Can you remember something that never happened?</b></p><p>58 short true stories about ordinary things, each with its sources.</p><ul><li>20 stories about everyday objects, from the zipper to the barcode</li><li>3 about the ground, the sky and the Moon</li><li>9 about what your body and brain are doing</li><li>26 famous experiments, including the ones that did not hold up</li></ul><p>With 20 line diagrams, an index and 202 numbered references. Most stories take a few minutes, so you can start anywhere.</p>
 ```
 
 ### How Many Can You Pass?

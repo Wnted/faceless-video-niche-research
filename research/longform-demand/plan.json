@@ -1,0 +1,313 @@
+{
+ "max_units": 1500,
+ "suggest": {
+  "005": [
+   "what if you fell through the earth",
+   "hole through the earth",
+   "what if you dug a hole through"
+  ],
+  "006": [
+   "false memories",
+   "why does your brain remember things that never",
+   "how memory works"
+  ],
+  "007": [
+   "who invented the microwave",
+   "history of the microwave",
+   "how was the microwave"
+  ],
+  "009": [
+   "what happens if you stop sleeping",
+   "sleep deprivation",
+   "what happens if you don't sleep for"
+  ],
+  "010": [
+   "why does time speed up",
+   "why does time go faster as you get older",
+   "time perception"
+  ],
+  "011": [
+   "why is the sky blue",
+   "why isn't the sky violet"
+  ],
+  "012": [
+   "what if the moon disappeared",
+   "what if the moon"
+  ],
+  "013": [
+   "why can't i sleep",
+   "what your brain does when you",
+   "why do i wake up at 3am"
+  ],
+  "014": [
+   "what happens when you hold your breath",
+   "hold your breath",
+   "how long can you hold"
+  ],
+  "015": [
+   "what happens when you stop eating",
+   "what happens to your body when you fast",
+   "24 hour fast"
+  ],
+  "016": [
+   "what happens in your brain when you're scared",
+   "fear response",
+   "fight or flight"
+  ],
+  "017": [
+   "what happens when you freeze to death",
+   "hypothermia",
+   "freezing to death"
+  ],
+  "018": [
+   "what happens when you don't drink water",
+   "dehydration",
+   "how long can you survive without water"
+  ],
+  "019": [
+   "what would kill you first on every planet",
+   "what if you stood on every planet",
+   "how long would you survive on each planet"
+  ],
+  "020": [
+   "where is voyager 1",
+   "voyager 1",
+   "interstellar space"
+  ],
+  "021": [
+   "eclipse 2027",
+   "solar eclipse august 2 2027"
+  ],
+  "Animals": [
+   "animal quiz",
+   "animal trivia"
+  ],
+  "Space": [
+   "space quiz",
+   "space trivia"
+  ],
+  "The Bible": [
+   "bible quiz",
+   "bible trivia"
+  ],
+  "The Human Body": [
+   "human body quiz",
+   "anatomy quiz"
+  ],
+  "Food and Drink": [
+   "food quiz",
+   "food trivia"
+  ],
+  "World Geography": [
+   "geography quiz",
+   "world geography quiz"
+  ],
+  "Movies and TV": [
+   "movie quiz",
+   "movie trivia",
+   "tv quiz"
+  ],
+  "History's Strange Moments": [
+   "history quiz",
+   "history trivia"
+  ],
+  "Music": [
+   "music quiz",
+   "music trivia"
+  ],
+  "Everyday Inventions": [
+   "invention quiz",
+   "inventions trivia"
+  ],
+  "Sports": [
+   "sports quiz",
+   "sports trivia"
+  ],
+  "Inventions and Everyday Things": [
+   "everyday objects quiz",
+   "general knowledge quiz"
+  ],
+  "s003": [
+   "ancient rome for sleep",
+   "history for sleep",
+   "daily life in ancient rome"
+  ],
+  "s004": [
+   "medieval history for sleep",
+   "medieval life for sleep",
+   "history of bread"
+  ],
+  "s005": [
+   "lighthouse keeper",
+   "lighthouse for sleep"
+  ],
+  "s011": [
+   "voyager documentary",
+   "space documentary for sleep"
+  ],
+  "s012": [
+   "moons of the solar system",
+   "moons for sleep"
+  ],
+  "s013": [
+   "life of the sun",
+   "death of the sun",
+   "sun documentary"
+  ],
+  "new": [
+   "what if you",
+   "what if earth",
+   "what happens to your body when you",
+   "what happens to your brain when you",
+   "why do we",
+   "why don't we",
+   "what would happen if the",
+   "how does your body",
+   "why does your brain",
+   "what is inside the",
+   "how deep is the",
+   "what is at the bottom of",
+   "why is the ocean",
+   "how big is",
+   "what if the sun",
+   "what if jupiter",
+   "why can't we go to",
+   "what happens after you",
+   "why do humans",
+   "what would happen if you"
+  ]
+ },
+ "wiki": {
+  "005": "Gravity_train",
+  "006": "False_memory",
+  "007": "Microwave_oven",
+  "009": "Sleep_deprivation",
+  "010": "Time_perception",
+  "011": "Diffuse_sky_radiation",
+  "012": "Moon",
+  "013": "Insomnia",
+  "014": "Freediving",
+  "015": "Fasting",
+  "016": "Fight-or-flight_response",
+  "017": "Hypothermia",
+  "018": "Dehydration",
+  "019": "Space_exposure",
+  "020": "Voyager_1",
+  "021": "Solar_eclipse_of_August_2,_2027",
+  "s003": "Ancient_Rome",
+  "s004": "Bread",
+  "s005": "Lighthouse_keeper",
+  "s011": "Voyager_program",
+  "s012": "Natural_satellite",
+  "s013": "Sun"
+ },
+ "searches": [
+  {
+   "name": "e-moon-hole",
+   "q": "what if the moon disappeared | what if you fell through the earth",
+   "dur": "medium"
+  },
+  {
+   "name": "e-nosleep",
+   "q": "what happens to your brain if you stop sleeping | why you can't sleep at night",
+   "dur": "medium"
+  },
+  {
+   "name": "q-1",
+   "q": "animal quiz | space quiz | human body quiz | food quiz",
+   "dur": "medium"
+  },
+  {
+   "name": "s-space",
+   "q": "voyager documentary for sleep | moons of the solar system for sleep | life of the sun for sleep",
+   "dur": "long"
+  },
+  {
+   "name": "e-nofood-water",
+   "q": "what happens to your body without food and water hour by hour",
+   "dur": "medium"
+  },
+  {
+   "name": "e-freeze",
+   "q": "what happens to your body when you freeze to death",
+   "dur": "medium"
+  },
+  {
+   "name": "e-time",
+   "q": "why does time speed up as you get older",
+   "dur": "medium"
+  },
+  {
+   "name": "e-planets",
+   "q": "how long would you survive on every planet",
+   "dur": "medium"
+  },
+  {
+   "name": "e-memory",
+   "q": "why your brain remembers things that never happened false memories",
+   "dur": "medium"
+  },
+  {
+   "name": "e-hole",
+   "q": "what if you fell through the center of the earth",
+   "dur": "medium"
+  },
+  {
+   "name": "e-sky",
+   "q": "why is the sky blue explained",
+   "dur": "medium"
+  },
+  {
+   "name": "q-bible",
+   "q": "bible quiz questions and answers",
+   "dur": "medium"
+  },
+  {
+   "name": "s-history",
+   "q": "history for sleep daily life in ancient rome medieval",
+   "dur": "long"
+  },
+  {
+   "name": "new-found",
+   "q": "what scientists found",
+   "dur": "medium",
+   "days": 120,
+   "order": "viewCount"
+  }
+ ],
+ "channels": [
+  "UCXyJmt3PKv0fbsU9DtcreEw",
+  "UC4fjzzxyd-osNfUGVaFoXLg",
+  "UCuGWu1hGu2Fw5mXvSoIufWw",
+  "UC-TjVEuwB5EwpA4k8XQulag",
+  "UCHD5Sm0dZHY0BDIjTSOVN9A",
+  "UCUBSTJf4MSrnohk1Ghc4Pcg",
+  "UCaxXKw42fGvL5nETKNcjXxA",
+  "UCcmthUmiOVm-HLx1Xm77bjQ",
+  "UCHzmvJxCxMpX2NoCjslXHUQ",
+  "UCQEBqDcLkqhCfqBNjyMnY8w",
+  "UC9eKrSb-qxQJkDSPAqpoWLw",
+  "UCmwljm4AmHhMEzi4oAxhyNQ",
+  "UCKh3hIK3_6zRlArMvhn3xzg",
+  "UCYj0z_UzmxO-z9B4Fg8aFvw",
+  "UC2Si_Jm1wDPI-VLbMWSvAlQ",
+  "UCnI60_GDgtLWyhBd52fu3NA",
+  "UCH3kevFLuPEmigsSJHU4bew",
+  "UCljYcdi1dAM9LoGMepLA59w",
+  "UCxYBXurGey6tTz-QmfBsn9A",
+  "UC_LpRnJmx-vaU9lFbeQvR1g",
+  "UCxFu8kvuY6d1LoIncqxNgPw",
+  "UC4QNpn5L1k7F5x-x-eFAbHg",
+  "UCCFThXdqftk2_xoq_0k-DnA",
+  "UCcZofs2lYKOc_NtqNOeAeoQ",
+  "UCgCKznA2C0xNKtXeyflwBqQ",
+  "UCEABhdug9g8aJLp_ucelGMA",
+  "UCS6SohoCrFeAIrXar4mpweA",
+  "UCOf0CzjuS5rjLju4muJi7Gg",
+  "UCm1JSRm0qT7Z1LDAuX9Z6hw",
+  "UCEquQxK18qSvKlg1gi1tHRw",
+  "UCIsk1eA1UiHcI_JQ3ecYROg",
+  "UCFFJqa3pFSiXyFjfnQsUxqA"
+ ],
+ "note": "A few of the \"|\" searches only returned the first half, so later ones ask one thing each."
+}
