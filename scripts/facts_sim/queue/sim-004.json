@@ -229,5 +229,12 @@
   "date": "2026-12-23",
   "pass": 1,
   "by": "simulated-whatif-shorts builder (writer)"
+ },
+ "render": {
+  "file": "sim-004.mp4",
+  "sha256": "f2cb3ed8bf4566227d7d91e0af4d08d04888801e983549de598a24af79788cee",
+  "key": "6557361af6cdadf2",
+  "seconds": 21.7,
+  "looked": "builder, 2026-12-24: 20 frames, the loop and every cut of run 51478218405. The sound was measured, nobody listened to it"
  }
 }

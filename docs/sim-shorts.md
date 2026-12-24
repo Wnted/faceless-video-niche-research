@@ -25,12 +25,17 @@ One absurd question in the first second, answered by a Blender simulation with a
 `python src/sim_core.py` recalculates every script and prints the steps. A spoken number that differs from its calculation, or has none, is an error and does not render. The number on screen comes from the same calculation.
 
 ## Make a video
-`gh workflow run sim-shorts.yml -f ids='["sim-001"]'` makes the voice, shares the frames between eight machines (one machine would need well over an hour) and joins them. The artifact holds the video, a sheet of 20 frames, the description and `<id>-render.json`. A push to main that changes the scenes only renders six small frames per script.
+`gh workflow run sim-shorts.yml -f ids='["sim-001"]'` makes the voice, shares the frames between eight machines (one machine would need well over an hour) and joins them. The run ends in a private draft release `sim-shorts-<run id>` (delete it after the review) with the video, a sheet of 20 frames, the description and `<id>-render.json`. A push to main that changes the scenes only renders six small frames per script.
 
 1. Look at the video, not only at the sheet.
 2. Put it in scripts/facts_sim/ready/ and copy `<id>-render.json` into the script as `render`, with `looked` = who looked and when.
 
 The posting job never renders. It posts exactly the file that was looked at: another file, or a script that changed after its render, is skipped.
+
+## How the first six look (2026-12-24)
+All six were rendered in run 51478218405 and are in ready/. Longest wait for one machine: 6 to 21 minutes per Short, so under 25 minutes in all when machines are free. Length 21.3 to 26.8 s.
+
+Honest verdict on the frames: a clean, consistent toy look, not cheap, and the last frame runs into the first. It is simple cartoon 3D, not realistic 3D. Best first: the cow (sim-001), the stairs (sim-002) and the jump (sim-003). Weakest: the opening of the box (sim-005) is an empty field, the sea (sim-004) looks like a pool, and the grey Moon that opens sim-006 is plain. Nobody has listened to the sound yet, only its loudness was measured (-14.3 to -15.6 LUFS).
 
 ## Turn it on
 1. **Second fact check.** Someone who did not write the scripts opens the sources, repeats the calculations and sets `fact_check` to `{"date": ..., "pass": 2, "by": ...}`. Until then a script is skipped, also with the switch on.
