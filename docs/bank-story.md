@@ -2,6 +2,8 @@
 
 One finished 3D Short, 1080x1920, 70.6 s, for grown-ups. It has no slot, no queue and no switch: nothing here uploads anything.
 
+The finished video: run 51667127295 (private draft release of the same name).
+
 ## Files
 `scripts/bank/bank-story.json` the text, `captions.json` the captions, `words.json` when each word is said (from the voice run), `plan.json` where each shot begins and ends.
 `src/bank_people.py` poses the figures (own skinning), `bank_kit.py` materials, light, camera, `bank_props.py` things and rooms, `bank_shots.py` the 44 shots, `bank_voice.py` and `bank_align.py` the voice, `bank_finish.py` captions, sound, video. Licences: `assets/bank_story/LICENSE.md`.
