@@ -87,6 +87,23 @@ def test_first_upload_is_not_before_friday():
     assert L.next_episode("2026-12-24") is None and L.next_episode("2026-12-25")["id"].startswith("002")
 
 
+def test_ocean_takes_new_years_day_and_the_forest_the_tuesday_after(tmp_path, monkeypatch):
+    ids = {e["id"][:3]: e["id"] for e in L.episodes()}; made = [ids[i] for i in ("002", "010") if i in ids]
+    monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json")
+    out = lambda *more: L.STATE.write_text(json.dumps({"made": [{"episode": i} for i in made + list(more)]}))
+    out(); assert L.next_episode("2026-12-31") is None and L.next_episode("2027-01-01")["id"] == ids["001"]
+    out(ids["001"]); assert L.next_episode("2027-01-04") is None and L.next_episode("2027-01-05")["id"] == ids["006"]
+
+
+def test_ocean_and_forest_have_every_picture_pinned_and_nasa_stills_are_nasas_own():
+    import nasa_media
+    for name in ("001-deep-ocean", "006-a-forest-through-the-seasons"):
+        ep = L.load_episode(L.SLEEP_DIR / f"{name}.md"); d = json.loads((L.SLEEP_DIR / "clips" / f"{name}.json").read_text(encoding="utf-8"))
+        assert {x["visual"] for c in ep["chapters"] for x in c["lines"]} <= set(d["pins"]) and len(d["clips"]) >= 350, name
+        for i, m in d["clips"].items():
+            if i.startswith("nasa:"): assert "NASA" in m["by"] and not nasa_media.OTHERS.search(m["by"]) and not nasa_media.THIRD.search(m["by"]), i
+
+
 def test_planets_take_tuesday_29_december_and_no_earlier_day(tmp_path, monkeypatch):
     ids = {e["id"][:3]: e["id"] for e in L.episodes()}
     monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json"); L.STATE.write_text(json.dumps({"made": [{"episode": ids["002"]}]}))
