@@ -60,7 +60,7 @@ def lampscene(lit, t):
     o += rect(180, 800, 980, 46, C["brown"]) + rect(180, 840, 980, 12, "#000", opacity=.3) + rect(260, 846, 44, 240, C["brown"]) + rect(1040, 846, 44, 240, C["brown"]) + bowl(930, 800, 170, C["terra2"])
     o += tint("night") if t == "night" else tint("dawn") if t == "dawn" else ""
     o += (glow(420, 660, 900, 3) if lit else "") + lamp(620, 798, 1.5, lit)
-    if not lit: o += path("M398 716 C380 660 430 620 404 560 C384 510 424 470 410 420", stroke="#e6ddd0", stroke_width=9, opacity=.35, filter="url(#soft)")
+    if not lit and t != "noon": o += path("M398 716 C380 660 430 620 404 560 C384 510 424 470 410 420", stroke="#e6ddd0", stroke_width=9, opacity=.35, filter="url(#soft)")
     return o
 
 
@@ -70,6 +70,8 @@ def lamp_night(): return lampscene(True, "night")
 def lamp_out(): return lampscene(False, "dawn")
 @scene
 def lamp_evening(): return lampscene(True, "gold")
+@scene
+def lamp_day(): return lampscene(False, "noon")
 @scene
 def lamp_out_night(): return lampscene(False, "night")
 
@@ -1031,6 +1033,14 @@ def story():
 def torches_home():
     y = 840; o = sky("night", 120, 9) + moon(300, 190, 40) + "".join(insula(-60 + i * 520, y, 520, (4, 5, 3, 4)[i], c, i + 31, .1, 140) for i, c in enumerate(("#cf9a72", C["sand"], "#c98a66", C["cream"]))) + rect(0, y, W, 26, C["stone"]) + paving(y + 26) + tint("night")
     return o + person(640, 985, 300, C["terra"], carry="torch") + person(860, 990, 320, C["white"], "toga") + person(1010, 992, 310, C["wine"], "long") + person(1230, 985, 300, C["ochre"], carry="torch") + glow(1180, 720, 480, 3) + glow(580, 720, 480, 3)
+
+
+@scene
+def brazier():
+    """Supper upstairs: a family round a small charcoal brazier."""
+    o = room(sky("dusk"), wallf="#7a4a36") + rect(860, 800, 200, 26, "#4a4644") + "".join(rect(x, 826, 12, 120, "#4a4644") for x in (874, 954, 1034)) + "".join(ell(890 + i * 34, 796, 22, 12, ("#e0622c", "#8e2f28")[i % 2]) for i in range(5)) + bowl(960, 776, 170, C["terra2"], C["ochre"])
+    for x, h, c, f in ((560, 470, C["ochre"], False), (720, 330, C["teal"], False), (1210, 330, C["cream"], True), (1390, 460, C["wine"], True)): o += person(x, 1010, h, c, "sit", flip=f)
+    return o + path("M960 690 C920 610 1000 560 960 470", stroke="#e6ddd0", stroke_width=20, opacity=.3, filter="url(#soft)") + loaf(330, 850, .5) + glow(960, 780, 900, 3)
 
 
 # ---------------------------------------------------------------- from code to picture
