@@ -1798,7 +1798,7 @@
    "by": "NASA/GSFC",
    "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000357",
    "title": "James Webb Space Telescope Revealed",
-   "frame": {}
+   "frame": {"crop": [0.19, 0.26, 0.8, 0.72]}
   },
   "nasa:PIA20645": {
    "url": "https://images-assets.nasa.gov/image/PIA20645/PIA20645~large.jpg",
