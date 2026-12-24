@@ -250,7 +250,7 @@ Then came the moons, one after another. Small, reddish Amalthea was the first, s
 
 Voyager also looked back at the dark side of the planet. In the night clouds it found lightning. It was the first time that scientists had seen lightning on another planet. It is a homely thing to find so far away. It means that on Jupiter, too, there are storms that flicker in the dark, over a horizon that no one is standing on.
 
-Nearly nineteen thousand pictures came home from that one visit, between January and the middle of April. They arrived line by line, and you could watch each one build itself up from the top.
+About nineteen thousand pictures came home from that one visit, between January and the middle of April. They arrived line by line, and you could watch each one build itself up from the top.
 
 And all the while the planet was doing its other work. It had taken hold of Voyager One and swung it round. The spacecraft came away with some thirty-five thousand miles an hour added to its speed around the Sun. Jupiter, in return, had slowed down by nothing that anyone will ever notice.
 
@@ -323,7 +323,7 @@ For a small particle this is a real border. The Sun's own particles mostly do no
 
 The spacecraft was here in the summer of twenty twelve, going the other way, and it took the people at home more than a year to be sure of it. We will come to that later on, if you are still awake. If you are not, it will keep.
 
-It may help to know from which side the signal is coming. The planets all go around the Sun on very nearly the same level, as if they were rolling on one enormous floor. Voyager One left that floor a long time ago. It climbed away toward the north, and has been climbing ever since. So the signal is not coming in along the ground, past one planet and then the next. It is coming down from above. Think of somebody in stockinged feet on a dark staircase, late at night, with all the family asleep in the rooms below.
+It may help to know from which side the signal is coming. The planets all go around the Sun on very nearly the same level, as if they were rolling on one enormous floor. Voyager One left that floor a long time ago. It climbed away toward the north, and has been climbing ever since. So the signal is not coming in along the ground, past one planet and then the next. It is coming down from above. Think of somebody in thick wool socks on a dark staircase, late at night, with all the family asleep in the rooms below.
 
 And in the house, so to speak, things have moved along. The Earth has turned a good part of the way round since the signal set out. Where it was evening it is now the small hours. Where people were getting up, they are thinking about lunch. Nobody has given a thought to one particular ripple out beyond everything, and there is no reason why they should.
 

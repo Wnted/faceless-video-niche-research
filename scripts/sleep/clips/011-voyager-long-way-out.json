@@ -1211,12 +1211,12 @@
    "nasa:PIA21839"
   ],
   "It took a picture of the": [
-   "nasa:PIA09653",
-   "nasa:iss063e058447"
+   "nasa:PIA00013",
+   "nasa:PIA01967"
   ],
   "The smaller one, above it, is": [
-   "nasa:PIA03239",
-   "nasa:ARC-1977-AC77-0849"
+   "nasa:PIA00013",
+   "nasa:PIA01967"
   ],
   "At that moment Voyager was standing": [
    "nasa:iss072e340644",
@@ -1387,7 +1387,7 @@
    "nasa:PIA22474",
    "nasa:PIA01369"
   ],
-  "Nearly nineteen thousand pictures came home": [
+  "About nineteen thousand pictures came home": [
    "nasa:PIA00022",
    "nasa:PIA00014"
   ],
@@ -1644,7 +1644,7 @@
    "nasa:iss044e045215",
    "nasa:PIA13932"
   ],
-  "Think of somebody in stockinged feet": [
+  "Think of somebody in thick wool": [
    "nasa:PIA17048",
    "nasa:PIA22835"
   ],
@@ -1835,16 +1835,16 @@
    "nasa:PIA00030"
   ],
   "It is the only one that": [
-   "nasa:PIA00335",
+   "nasa:PIA12734",
    "nasa:PIA12726"
   ],
   "From the Earth we can only": [
-   "nasa:PIA17218",
-   "nasa:PIA08874"
+   "nasa:PIA00400",
+   "nasa:PIA00335"
   ],
   "No one had seen it from": [
-   "nasa:PIA08955",
-   "nasa:PIA08302"
+   "nasa:PIA17218",
+   "nasa:PIA08874"
   ],
   "Eighteen hours before it reached Saturn,": [
    "nasa:PIA01533"
@@ -1876,8 +1876,8 @@
    "nasa:PIA17163"
   ],
   "The camera was ready. The pictures": [
-   "nasa:PIA21624",
-   "nasa:PIA01532"
+   "nasa:PIA14602",
+   "nasa:PIA06230"
   ],
   "The haze was complete. It covered": [
    "nasa:PIA01533",
@@ -2779,8 +2779,8 @@
    "nasa:PIA16482"
   ],
   "On the twenty-fifth of August the": [
-   "nasa:PIA13932",
-   "nasa:iss073e0982679"
+   "nasa:PIA17462",
+   "nasa:PIA13932"
   ],
   "The cosmic rays climbed, and stayed": [
    "nasa:PIA21735",
@@ -2871,7 +2871,7 @@
    "nasa:PIA17049"
   ],
   "Crossing it may take thirty thousand": [
-   "nasa:PIA17036",
+   "nasa:PIA20118",
    "nasa:PIA21122"
   ],
   "He had taken the job in": [
@@ -4675,7 +4675,8 @@
    "by": "ESA/NASA/JPL/University of Arizona",
    "page": "https://images.nasa.gov/details/PIA08113",
    "title": "Mercator Projection of Huygens View",
-   "frame": {}
+   "frame": {},
+   "rights_ok_because": "No copyright or licence notice in NASA's record. NASA's caption says the camera (descent imager) was one of two instruments NASA supplied for ESA's probe; the University of Arizona belongs to its team."
   },
   "nasa:PIA08196": {
    "url": "https://images-assets.nasa.gov/image/PIA08196/PIA08196~large.jpg",
@@ -5903,6 +5904,41 @@
    "by": "NASA",
    "page": "https://images.nasa.gov/details/sts066-103-027",
    "title": "Cape Canaveral, Florida as seen from STS-66 Atlantis",
+   "frame": {}
+  },
+  "nasa:PIA00013": {
+   "url": "https://images-assets.nasa.gov/image/PIA00013/PIA00013~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA00013",
+   "title": "Crescent Earth and Moon",
+   "frame": {
+    "lift": 1.35
+   }
+  },
+  "nasa:PIA01967": {
+   "url": "https://images-assets.nasa.gov/image/PIA01967/PIA01967~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL",
+   "page": "https://images.nasa.gov/details/PIA01967",
+   "title": "Crescent-shaped Earth and Moon",
+   "frame": {
+    "crop": [
+     0.14,
+     0.04,
+     0.7,
+     1
+    ],
+    "fit": "pad",
+    "lift": 1.35
+   }
+  },
+  "nasa:PIA06230": {
+   "url": "https://images-assets.nasa.gov/image/PIA06230/PIA06230~large.jpg",
+   "sec": 0,
+   "by": "NASA/JPL/Space Science Institute",
+   "page": "https://images.nasa.gov/details/PIA06230",
+   "title": "Cassini View of Titan: Natural Color Composite",
    "frame": {}
   }
  },
