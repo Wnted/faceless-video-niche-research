@@ -109,9 +109,9 @@
      "visual": "pollen flower macro",
      "visual2": "hourglass",
      "clips": [
-      "pb:326934",
       "pb:37144",
-      "pb:372811"
+      "pb:372811",
+      "pb:326934"
      ],
      "hook_clips": [
       "pb:113733"
@@ -231,7 +231,7 @@
      "visual2": "knife blade",
      "clips": [
       "pb:73847",
-      "pb:55542",
+      "pb:75267",
       "pb:34730"
      ]
     },
@@ -240,7 +240,7 @@
      "visual": "bandaged hand",
      "visual2": "calendar pages",
      "clips": [
-      "pb:197974",
+      "pb:9085",
       "pb:144023",
       "pb:197973"
      ]
@@ -570,7 +570,7 @@
      "visual2": "rib cage skeleton",
      "clips": [
       "pb:84709",
-      "pb:4041",
+      "pb:34662",
       "pb:145904"
      ]
     },
@@ -600,7 +600,7 @@
      "visual2": "snow blood",
      "clips": [
       "pb:189681",
-      "pb:27840",
+      "pb:144966",
       "pb:91545"
      ]
     }
