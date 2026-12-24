@@ -19,6 +19,7 @@ FPS, SPAN = 5, 3               # frames looked at per second; a thing counts whe
 OFF, EMPTY = 15, 250           # px in the video
 EDGE = 70                      # brightness step (0-255) between neighbours, in any colour
 SLACK = 4                      # px of blur a zone's border allows
+SPECK = 48                     # px: a piece of confetti is at most 43 from corner to corner
 MIN_PX = 40                    # this many edge pixels (half size) make a thing
 MIN_BAND = (50, 480)           # height, width of a block that has to stand on the middle: half the phone (a narrow one may be the text of a faded answer)
 
@@ -32,7 +33,7 @@ def edges(im):
 
 
 def _wide(m):
-    """The mask 6 px wider on every side: things bob on the beat."""
+    """The mask 6 of its own px (12 in the video) wider on every side: things bob on the beat."""
     for ax in (0, 1):
         for s in (1, 2, 3):
             n = m.copy(); f, b = [slice(None)] * 2, [slice(None)] * 2; f[ax], b[ax] = slice(s, None), slice(None, -s)
@@ -58,10 +59,35 @@ def blocks(m):
     return res
 
 
+def _no_specks(m):
+    """The mask without what is smaller than SPECK and has nothing beside it: flying confetti that crosses itself. Letters stand beside letters, so small text stays."""
+    m = m.copy(); w = _wide(m)  # the letters of a word grow together
+    for a, b in _runs(w.any(1)): _split(m, w, a, b, 0, w.shape[1])
+    return m
+
+
+def _split(m, w, y0, y1, x0, x1):
+    """Cuts a box at its empty columns and rows until it cannot be cut, then drops it if it is a speck."""
+    p = w[y0:y1, x0:x1]; cols, rows = _runs(p.any(0)), _runs(p.any(1))
+    if len(cols) == 1 and len(rows) == 1:
+        (a, b), (c, d) = cols[0], rows[0]
+        if (max(b - a, d - c) - 12) * 2 < SPECK: m[y0 + c:y0 + d, x0 + a:x0 + b] = False
+        return
+    for c, d in rows:
+        for a, b in cols:
+            if p[c:d, a:b].any(): _split(m, w, y0 + c, y0 + d, x0 + a, x0 + b)
+
+
 def look(ms):
     """Problems [(kind, text)] of SPAN following edge masks."""
+    out = _look(ms)
+    return _look(ms, True) if any(k != "empty" for k, _ in out) else out
+
+
+def _look(ms, clean=False):
     out = []; still = ms[0]
     for m in ms[1:]: still = still & _wide(m)
+    if clean: still = _no_specks(still)
     near = _wide(still)
     for name, (x0, y0, x1, y1) in Z.COVERED.items():
         x0, y0, x1, y1 = x0 + SLACK * (x0 > 0), y0 + SLACK * (y0 > 0), x1 - SLACK * (x1 < Z.W), y1 - SLACK * (y1 < Z.H)
@@ -70,7 +96,7 @@ def look(ms):
             ys, xs = np.nonzero(still[at])
             out.append(("covered", f"something stands under TikTok's {name}, around x {x0 + 2 * int(np.median(xs))}, y {y0 + 2 * int(np.median(ys))}"))
     aside = lambda bs, y0, y1, sign: any(b[1] < y1 and b[3] > y0 and sign * ((b[0] + b[2]) / 2 - Z.CX) > OFF for b in bs)
-    ends = [blocks(ms[0]), blocks(ms[-1])]
+    ends = [blocks(_no_specks(m) if clean else m) for m in (ms[0], ms[-1])]
     for x0, y0, x1, y1 in blocks(still):  # off in the parts that stay and in the first and the last frame: not just sliding or popping in
         c = (x0 + x1) / 2 - Z.CX
         if y1 - y0 >= MIN_BAND[0] and x1 - x0 >= MIN_BAND[1] and abs(c) > OFF and all(aside(e, y0, y1, 1 if c > 0 else -1) for e in ends):
