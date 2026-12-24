@@ -5,8 +5,9 @@
    cohort day five searches for parked languages are skipped.
 1. YouTube Data API (env YT_API_KEY): top Shorts (and a few long-form searches) of the last 7 days for each of our
    niches + neighbour niches. Per video: views, views/hour, views/subscriber, duration, title, channel size,
-   channel upload rhythm (videos/day over channel life). Budget: ~26 search.list calls (100 units) + ~1 unit
-   per videos/channels call  => ~2,700 units/day (< 3,000).
+   channel upload rhythm (videos/day over channel life). Budget: 23 lists + 2 strategy searches (100 units each)
+   + 2 units per list => 2,546 units/day. Three lists (stoic quotes, ai, facts_de) were taken out on 2026-12-24: all three
+   for paused channels or none of ours, medians 3,920, 1,606 and 50,518 that day. Their 306 units pay for src/scroller.py: never raise one alone.
 2. yt-dlp: auto-captions of the top 20 outlier Shorts (views/sub highest, small channels first) -> hook (first ~3 s),
    word count, ending. Fail soft (GitHub runners are sometimes bot-checked).
 3. TikTok Creative Center trending hashtags (public page via playwright), fail soft.
@@ -29,7 +30,6 @@ SHORTS = [
     ("everyday objects", "why do everyday objects have", "US", "en"),
     ("psychology facts", "psychology facts", "US", "en"),
     ("motivation", "motivation speech", "US", "en"),
-    ("stoic quotes", "stoicism marcus aurelius", "US", "en"),
     ("quiz", "trivia quiz", "US", "en"),
     ("facts_es", "datos curiosos", "MX", "es"),
     ("facts_pt", "curiosidades", "BR", "pt"),
@@ -37,14 +37,12 @@ SHORTS = [
     ("facts_ja", "雑学", "JP", "ja"),
     ("motivation_es", "motivación frases", "MX", "es"),
     ("motivation_pt", "motivação", "BR", "pt"),
-    ("facts_de", "wusstest du", "DE", "de"),
     # neighbours
     ("space", "space facts", "US", "en"),
     ("history", "history facts", "US", "en"),
     ("animals", "animal facts", "US", "en"),
     ("money", "money facts finance", "US", "en"),
     ("tech", "tech facts", "US", "en"),
-    ("ai", "ai explained", "US", "en"),
     ("body", "human body facts", "US", "en"),
     ("what if", "what if", "US", "en"),
     ("geography", "geography facts", "US", "en"),
@@ -113,7 +111,7 @@ def collect(key, specs, short, now, units):
     after = (now - dt.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out, chan_cache = {}, {}
     for niche, q, region, lang in specs:
-        if units[0] > 2900:
+        if units[0] > 2600:
             out[niche] = {"error": "quota budget reached"}; continue
         try:
             units[0] += 100
@@ -415,7 +413,7 @@ STRATEGY_Q = ["faceless youtube channel income", "youtube shorts monetization re
 def strategy(key, units, now):
     """1-2 recent creator videos about faceless channels / YouTube revenue (transcript only)."""
     out = []
-    if not key or units[0] > 2700: return out
+    if not key or units[0] > 2400: return out
     after = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for q in STRATEGY_Q:
         try:
