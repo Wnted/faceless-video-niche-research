@@ -177,7 +177,7 @@
      "clips": [
       "pb:126662",
       "pb:171362",
-      "pb:187138"
+      "nasa:jsc2022e045240"
      ],
      "hook_clips": [
       "nasa:jsc2022e045240",
@@ -213,8 +213,8 @@
      "visual2": "air valve",
      "clips": [
       "pb:144006",
-      "pb:187140",
-      "pb:187136"
+      "pb:49815",
+      "pb:94427"
      ]
     },
     {
@@ -282,7 +282,7 @@
      ]
     },
     {
-     "text": "The Sun looks more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
+     "text": "The Sun can look more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
      "visual": "sun close up",
      "visual2": "cracked dry desert ground",
      "clips": [
@@ -325,7 +325,7 @@
      "clips": [
       "pb:44034",
       "pb:2271",
-      "pb:26799"
+      "pb:286933"
      ]
     },
     {
@@ -334,7 +334,7 @@
      "visual2": "astronaut",
      "clips": [
       "pb:126662",
-      "pb:187138",
+      "nasa:s84-27017",
       "pb:137085"
      ]
     },
@@ -403,7 +403,7 @@
      "visual2": "cratered surface",
      "clips": [
       "nasa:PIA19247",
-      "pb:61292",
+      "nasa:S84-27031",
       "pb:385259"
      ]
     },
@@ -439,7 +439,7 @@
      "visual2": "thick orange fog",
      "clips": [
       "pb:22441",
-      "nasa:PIA00102"
+      "nasa:PIA00252"
      ]
     },
     {
@@ -498,8 +498,8 @@
      "visual2": "boiling water",
      "clips": [
       "pb:1261",
-      "pb:199840",
-      "pb:17177"
+      "pb:17177",
+      "pb:199840"
      ]
     },
     {
@@ -507,7 +507,7 @@
      "visual": "gas mask",
      "visual2": "dense smoke",
      "clips": [
-      "pb:187140",
+      "nasa:PIA00102",
       "pb:113733",
       "pb:141102"
      ]
@@ -696,7 +696,7 @@
      "visual2": "frozen thermometer",
      "clips": [
       "pb:327101",
-      "pb:63281",
+      "pb:345020",
       "pb:53906"
      ]
     },
@@ -801,8 +801,8 @@
      "visual2": "planet mars surface",
      "clips": [
       "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
-      "pb:187136",
-      "nasa:PIA22207"
+      "nasa:PIA22207",
+      "nasa:PIA16032"
      ]
     },
     {
@@ -865,7 +865,7 @@
      "visual2": "sunset desert",
      "clips": [
       "pb:137085",
-      "pb:187135"
+      "nasa:PIA24813"
      ],
      "hook_clips": [
       "nasa:PIA19912"
@@ -935,7 +935,7 @@
      "clips": [
       "nasa:PIA11181",
       "pb:127428",
-      "pb:159049"
+      "pb:57691"
      ]
     },
     {
@@ -1009,9 +1009,9 @@
      "visual": "frozen thermometer",
      "visual2": "gas clouds",
      "clips": [
-      "pb:63281",
+      "nasa:PIA03451",
       "pb:185273",
-      "pb:142579"
+      "pb:53906"
      ]
     },
     {
@@ -1039,8 +1039,8 @@
      "visual": "stopwatch close up",
      "visual2": "oxygen mask",
      "clips": [
-      "pb:21222",
-      "pb:141102",
+      "pb:94427",
+      "pb:61292",
       "pb:7416"
      ]
     },
@@ -1274,7 +1274,7 @@
      "visual": "planet saturn rings",
      "visual2": "gas clouds",
      "clips": [
-      "nasa:PIA22767",
+      "pb:129938",
       "pb:366577",
       "nasa:PIA21046"
      ]
@@ -1305,7 +1305,7 @@
      "visual2": "saturn moon",
      "clips": [
       "nasa:PIA21440",
-      "pb:145736",
+      "nasa:PIA22767",
       "nasa:PIA06254"
      ]
     },
@@ -1314,7 +1314,7 @@
      "visual": "planet saturn rings",
      "visual2": "cassini",
      "clips": [
-      "pb:129938",
+      "nasa:PIA17172",
       "pb:124488"
      ]
     },
@@ -1371,7 +1371,7 @@
      "visual2": "stopwatch close up",
      "clips": [
       "pb:22441",
-      "pb:187136",
+      "pb:234416",
       "pb:37006"
      ]
     },
@@ -1409,7 +1409,7 @@
      "visual": "orange haze",
      "visual2": "birds flying sunset",
      "clips": [
-      "nasa:PIA17172",
+      "nasa:GSFC_20170728_Titan_m12467_Discovery_4k",
       "pb:19641",
       "pb:121799"
      ]
@@ -1531,7 +1531,7 @@
      "visual": "planet uranus",
      "visual2": "frozen thermometer",
      "clips": [
-      "pb:142579",
+      "pb:7491",
       "pb:281915",
       "pb:63281"
      ]
@@ -1827,11 +1827,8 @@
   "Wikipedia, Armstrong limit, https://en.wikipedia.org/wiki/Armstrong_limit",
   "NASA History, 50 Years Ago: Remembering the Crew of Soyuz 11, https://www.nasa.gov/history/50-years-ago-remembering-the-crew-of-soyuz-11/",
   "NASA Science, Mercury Facts, https://science.nasa.gov/mercury/facts/",
-  "NASA Science, Permanent Darkness (craters near the pole of Mercury), https://science.nasa.gov/photojournal/permanent-darkness/",
-  "NASA Technical Reports, Constraining the Depth of Polar Ice Deposits on Mercury, https://ntrs.nasa.gov/citations/20170002426",
   "NASA Science, Venus Facts, https://science.nasa.gov/venus/venus-facts/",
   "Wikipedia, Venus, https://en.wikipedia.org/wiki/Venus",
-  "Wikipedia, Atmosphere of Venus, https://en.wikipedia.org/wiki/Atmosphere_of_Venus",
   "Wikipedia, Charles Blagden, https://en.wikipedia.org/wiki/Charles_Blagden",
   "Permentier et al., Carbon dioxide poisoning: a literature review, 2017, https://pmc.ncbi.nlm.nih.gov/articles/PMC5380556/",
   "Wikipedia, Saturation diving, https://en.wikipedia.org/wiki/Saturation_diving",
@@ -3401,6 +3398,7 @@
    "18/14: was \"No other planet we know of has that. Not one of the seven.\""
   ],
   "note": "The NSSDCA fact sheets, OSHA, FAA, NIOSH, Guinness, SwRI, JPL, SLAC, WMO, the National Weather Service and the Planetary Society could not be opened. Their numbers were checked on NASA Science, NTRS, PubMed Central, arXiv and Wikipedia, or changed. Biggest corrections: 12 seconds without oxygen became 17 to 20 seconds (the only opened test of breathing pure nitrogen), the Galileo probe was stopped by pressure and not by heat, the Great Red Spot is more than 200 miles deep on NASA's page, the Sun seen from Neptune is a bright point and easy to notice.",
-  "rewrite": "2026-12-24: watched again as a viewer and rewritten: new hook with the case of Jim LeBlanc, 18 chapters became 14, 4,010 words became about 3,200. The numbers and their sources stayed, line numbers under \"changed\" belong to the older text. New facts: the name, the date, the 14 seconds and the earache of Jim LeBlanc (Wikipedia, Space exposure, opened 2026-12-24) and one calculation (54 miles a day on Mercury)."
+  "rewrite": "2026-12-24: watched again as a viewer and rewritten: new hook with the case of Jim LeBlanc, 18 chapters became 14, 4,010 words became about 3,200. The numbers and their sources stayed, line numbers under \"changed\" belong to the older text. New facts: the name, the date, the 14 seconds and the earache of Jim LeBlanc (Wikipedia, Space exposure, opened 2026-12-24) and one calculation (54 miles a day on Mercury).",
+  "after_rewrite": "2026-12-24: two reviewers who did not write the text read the rewritten version and opened pages for about 40 of its and its sister videos' claims, among them every new fact about Jim LeBlanc (Wikipedia, Space exposure); no wrong claim found. Their remark that the Sun is only more than three times as wide when Mercury is closest to it led to \"can look\" in 2/2. Not opened again by them: the lab diamonds and the record of minus 128 degrees."
  }
 }
