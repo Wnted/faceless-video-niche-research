@@ -3,7 +3,7 @@
 
 @@ milgram | Would You Shock a Stranger?
 @index Milgram, Stanley; obedience =experiment required
-In the early 1960s Stanley Milgram, at Yale, told volunteers that they were helping with a study of learning. Whenever a man in the next room gave a wrong answer, they were to press a switch and give him an electric shock, stronger each time, up to 450 volts. The shocks were fake and the man was an actor. The volunteers did not know that.
+In the early 1960s Stanley Milgram, at Yale, told volunteers that they were helping with a study of learning. Whenever a man in the next room gave a wrong answer, they were to press a switch and give him an electric shock, stronger each time, up to 450 volts. The shocks were fake and the man was an actor. The volunteers did not know that.[1]
 
 Of the forty men in the first published experiment, twenty-six went all the way. Many of them sweated, trembled and stammered, and carried on when a man in a lab coat told them that the experiment required it.[1]
 
@@ -37,7 +37,7 @@ Each group picked the face it was used to. This is known as the mere exposure ef
 
 A newer test, in 2023, came out less neatly. Students again preferred the mirror version of their selfies. But when a researcher had taken the picture, most of them liked the ordinary, unreversed photograph of themselves better.[2] So habit is part of the story and not all of it. Still, when a friend says that a picture you hate is a good one, they may simply be telling the truth.
 @refs
-- Swinkels, L. M. J., et al. Self-approach tendencies: relations with explicit and implicit self-evaluations. Frontiers in Psychology 10 (2019): 309. | o
+- Swinkels, L. M. J., et al. Self-approach tendencies: relations with explicit and implicit self-evaluations. Frontiers in Psychology 10 (2019): 309. (It describes Mita, T. H., Dermer, M. and Knight, J., Reversed facial images and the mere-exposure hypothesis, 1977.) | o
 - Al-Bitar, Z. B., et al. Perception of frontal facial images compared with their mirror images. Maxillofacial Plastic and Reconstructive Surgery 45 (2023): 29. | o
 
 @@ lie-detect | You Are a Bad Lie Detector
@@ -49,7 +49,7 @@ They were right 54 percent of the time. A coin would have scored 50. They were b
 Part of the trouble is that we look for the wrong things. In a survey of fifty-eight countries, the commonest answer to how you spot a liar was that liars avoid your eyes.[2] When DePaulo and her colleagues examined more than a hundred possible signs of lying, most of them turned out to have little or no connection with it.[3] There is no Pinocchio's nose. What does help is dull: checking the story against the facts.
 @refs
 - Bond, C. F. and DePaulo, B. M. Accuracy of deception judgments. Personality and Social Psychology Review 10 (2006): 214-234. | o
-- Mattes, K., Popova, V. and Evans, J. R. Deception detection in politics: can voters tell when politicians are lying? Political Behavior 45 (2023): 395-418. | o
+- Mattes, K., Popova, V. and Evans, J. R. Deception detection in politics: can voters tell when politicians are lying? Political Behavior 45 (2023): 395-418. (It reports the survey by the Global Deception Research Team, A world of lies, 2006.) | o
 - DePaulo, B. M., et al. Cues to deception. Psychological Bulletin 129 (2003): 74-118. | o
 
 @@ pikachu | The Tail That Was Never Black
@@ -103,24 +103,24 @@ The uncomfortable part is how little a face tells us. We agree with one another 
 @index spotlight effect; Gilovich, Thomas
 A student is asked to put on a T-shirt with a large picture of the singer Barry Manilow, who was at that moment nobody's idea of cool. He is sent into a room full of strangers. Then he is called back out and asked how many of them could say who was on his shirt.
 
-Students in this position guessed about half. The real figure was closer to one in five.[1][2]
+Students in this position guessed about half. The real figure was about a quarter.[1][2]
 
 Thomas Gilovich and his colleagues called it the spotlight effect. You are at the center of your own world, so you know every detail of the stain on your sleeve. Everyone else is at the center of theirs, and they are wondering about their own sleeves. You try to allow for this, but you do not adjust nearly enough.
 
 It works for triumphs as well as for disasters. When the shirt showed someone the students admired, they overestimated the audience in the same way, and people in a group discussion thought that their remarks, good and bad, had stood out more than they had. Hardly anyone noticed. On most days that is good news.
 @refs
 - Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222. | o
-- Wikipedia. Thomas Gilovich. | o
+- Redelmeier, D. A. and Roach, J. Psychological insights for coping with embarrassment in clinical medicine. Journal of Hospital Medicine 21 (2026): 1436-1441. (It gives the figures of the first study.) | o
 
 @@ loss-aversion | Why Losing Hurts More
 @index loss aversion; Kahneman, Daniel
 Someone offers you a bet on the toss of a coin. Heads, you win $150. Tails, you lose $100. On average you would come out ahead, and a great many people still say no.
 
-Daniel Kahneman and Amos Tversky made this reluctance famous in the 1970s and named it loss aversion. A loss seems to weigh more than a gain of the same size. The textbooks usually say about twice as much, so that losing $100 feels as bad as winning $200 feels good. The idea is used to explain a lot of odd behavior. People hold on to a falling stock because selling would make the loss real. They keep a coat that does not suit them because of what it cost. A shop that charges a "fee" for paying by card annoys customers more than one that offers a "discount" for cash, even when the prices are identical.
+Daniel Kahneman and Amos Tversky made this reluctance famous in the 1970s and named it loss aversion. A loss seems to weigh more than a gain of the same size. The textbooks usually say about twice as much, so that losing $100 feels as bad as winning $200 feels good.[2] The idea is used to explain a lot of odd behavior. People hold on to a falling stock because selling would make the loss real. They keep a coat that does not suit them because of what it cost. A shop that charges a "fee" for paying by card annoys customers more than one that offers a "discount" for cash, even when the prices are identical.
 
-The size of the effect is another matter. One review of 150 articles put it just under two. Another, of seventeen studies, got 1.3. A third looked only at simple bets with equal amounts to win or lose, and there almost nothing was left.[1] For small sums it may not exist at all.[2] So the textbook number is best treated as a warning about how you might feel, and not as a law. If you catch yourself refusing something, it may help to ask whether you would take it if the loss were called a price.
+The size of the effect is another matter. One review of 150 studies put it just under two. Another, of seventeen studies, got 1.3. A third looked only at simple bets with equal amounts to win or lose, and there almost nothing was left.[1] For small sums it may not exist at all.[2] So the textbook number is best treated as a warning about how you might feel, and not as a law. If you catch yourself refusing something, it may help to ask whether you would take it if the loss were called a price.
 @refs
-- Yechiam, E. and Tarabeih, A. Mimicry without understanding: the origins of decision bias in large language models prompted with human behavior. PLoS ONE 21 (2026): e0364353. | o
+- Yechiam, E. and Tarabeih, A. Mimicry without understanding: the origins of decision bias in large language models prompted with human behavior. PLoS ONE 21 (2026): e0364353. (It sums up Brown et al., 2024, Walasek et al., 2024, and Yechiam and Zeif, 2025.) | o
 - Wikipedia. Loss aversion. | o
 
 @@ liars | A Few People Tell Most of the Lies
@@ -134,7 +134,7 @@ An average hides this kind of lopsidedness. If nine people in a room have no mon
 It is fair to ask whether people lie in surveys about lying. Some surely do, and others forget the small ones. Even so, later studies have found the same general shape.[3] Most of us are honest on most days, and a small number of people are very busy. If someone tells you that everybody lies, you might wonder which group they are in.
 @refs
 - DePaulo, B. M., et al. Lying in everyday life. Journal of Personality and Social Psychology 70 (1996): 979-995. | o
-- Elaad, E. and Gonen-Gal, Y. Face-to-face lying: gender and motivation to deceive. Frontiers in Psychology 13 (2022): 820923. | o
+- Elaad, E. and Gonen-Gal, Y. Face-to-face lying: gender and motivation to deceive. Frontiers in Psychology 13 (2022): 820923. (It describes Serota, K. B., Levine, T. R. and Boster, F. J., The prevalence of lying in America, 2010.) | o
 - Decrop, R. and Docherty, M. Pants on fire: risks for and outcomes of atypical lying. Journal of Adolescence 97 (2025): 650-661. | o
 
 @@ gorilla | The Gorilla in the Room
@@ -160,11 +160,11 @@ The finding might help explain why patients sometimes say that a generic medicin
 
 There are limits to what this shows. It was one short report, and it measured what people said about pain, which is the sort of thing that expectation can shift. A costly sugar pill will not mend a bone. It is still worth knowing, when something seems to work better because it cost more, that the feeling is real and the reason may not be in the pill.
 @refs
-- Kim, J., Esteves, J. E. and Cerritelli, F. An active inference account of touch and verbal communication in therapy. Frontiers in Psychology 13 (2022): 828952. | o
+- Kim, J., Esteves, J. E. and Cerritelli, F. An active inference account of touch and verbal communication in therapy. Frontiers in Psychology 13 (2022): 828952. (It describes Waber, R. L., et al., Commercial features of placebo and therapeutic efficacy, 2008.) | o
 
 @@ stanford | The Prison Study That Fell Apart
 @index Stanford prison experiment =prison; Zimbardo, Philip
-In 1971 Philip Zimbardo turned a basement at Stanford University into a pretend prison and assigned student volunteers to be guards or prisoners. Within days some of the guards were humiliating the prisoners, and he ended the study after six days instead of the planned two weeks. For decades it was taught as proof that ordinary people turn cruel as soon as they are given a uniform.
+In 1971 Philip Zimbardo turned a basement at Stanford University into a pretend prison and assigned student volunteers to be guards or prisoners. Within days some of the guards were humiliating the prisoners, and he ended the study after six days instead of the planned two weeks.[3] For decades it was taught as proof that ordinary people turn cruel as soon as they are given a uniform.
 
 The archive tells another story. In 2019 the French researcher Thibault Le Texier published an examination of the original recordings and papers. The guards had been told what results were hoped for and asked to behave in certain ways.[1] The same year another team drew attention to a recording in which one of the organizers presses a reluctant guard to be "tough."[2][3]
 
@@ -208,7 +208,7 @@ That is the bystander effect, and it has given crowds a bad name. In a study pub
 
 Both findings can be true. Any one person may be slower to act in a crowd, while the crowd as a whole usually produces someone. If you are the one in trouble, make it easy. Point at a particular person and ask.
 @refs
-- Scott, E. S., Ross, D. A. and Fenstermacher, E. Stand by or stand up: exploring the biology of the bystander effect. Biological Psychiatry 90 (2021): e3-e5. | o
+- Scott, E. S., Ross, D. A. and Fenstermacher, E. Stand by or stand up: exploring the biology of the bystander effect. Biological Psychiatry 90 (2021): e3-e5. (It describes Darley, J. M. and Latané, B., Bystander intervention in emergencies, 1968.) | o
 - Philpot, R., et al. Would I be helped? Cross-national CCTV footage shows that intervention is the norm in public conflicts. American Psychologist 75 (2020): 66-75. | o
 
 @@ wandering | Somewhere Else, Half the Time
@@ -261,7 +261,7 @@ In one version of the study, nine of eighteen men from the high bridge called. F
 It makes a wonderful story, on weaker ground than most retellings let on. The groups are tiny. And the men had not been assigned to a bridge. A man who chooses to cross a swaying walkway may also be the sort of man who calls a stranger. The general idea is that we sometimes misread the cause of our own excitement.[3] As dating advice, a roller coaster remains unproven.
 @refs
 - Wikipedia. Capilano Suspension Bridge. | o
-- Jamil, T., et al. Default "Gunel and Dickey" Bayes factors for contingency tables. Behavior Research Methods 49 (2017): 638-652. | o
+- Jamil, T., et al. Default "Gunel and Dickey" Bayes factors for contingency tables. Behavior Research Methods 49 (2017): 638-652. (It prints the results of Dutton, D. G. and Aron, A. P., Some evidence for heightened sexual attraction under conditions of high anxiety, 1974.) | o
 - Wikipedia. Misattribution of arousal. | o
 
 @@ foot-door | The Little Sign and the Big Sign
@@ -280,7 +280,7 @@ Free trials, petitions and "Can I ask you a quick question?" all make use of it.
 @index peak-end rule; Kahneman, Daniel
 In 1993 Daniel Kahneman and three colleagues asked people to do something unpleasant twice. Once, they held a hand in painfully cold water, at 14 degrees Celsius (57 Fahrenheit), for sixty seconds. The other time they did exactly the same and then kept the hand in for another thirty seconds while the water was warmed by a single degree. It still hurt, though a little less.
 
-Then they were told that there would be a third turn, and that they could choose which version to repeat. The first was plainly better, since the second contained all of the same pain and then some more. A clear majority chose the second.[1]
+Then they were told that there would be a third turn, and that they could choose which version to repeat. The first was plainly better, since the second contained all of the same pain and then some more. Even so, people tended to choose the second.[1][2]
 
 {fig peakend}
 
@@ -288,7 +288,7 @@ How long it lasted hardly seemed to count. When we look back on an experience we
 
 This is called the peak-end rule. It has been studied in medicine too. Patients who had been through an uncomfortable examination judged it by its worst moment and its last ones, however long it had taken.[2] It is a good reason to end a vacation with something pleasant instead of a day of packing, and to say goodbye properly.
 @refs
-- Graham, M. and Naci, L. Well-being after severe brain injury: what counts as good recovery? Cambridge Quarterly of Healthcare Ethics 30 (2021): 613-622. | o
+- Finn, B. Ending on a high note: adding a better end to effortful study. Journal of Experimental Psychology: Learning, Memory, and Cognition 36 (2010): 1548-1553. (It describes Kahneman, D., et al., When more pain is preferred to less, 1993.) | o
 - Wikipedia. Peak-end rule. | o
 
 @@ testing | Stop Rereading Your Notes

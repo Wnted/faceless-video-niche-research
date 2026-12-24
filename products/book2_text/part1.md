@@ -22,7 +22,7 @@ The name came later. In the 1920s the B.F. Goodrich company put the fasteners on
 Clothing was the last step. Leather jackets had zippers by 1925. In the 1930s they were sold for children's clothes, as a way for small children to dress themselves, and in 1937 they beat the button in the contest for the fly of men's trousers.[2]
 
 ## Who invented it?
-Elias Howe, better known for the sewing machine, patented a clothing closure in 1851 and never seriously marketed it. Judson built the first one that was sold. Sundback made the one that worked. It took all three.
+Elias Howe, better known for the sewing machine, patented a clothing closure in 1851 and never seriously marketed it. Judson built the first one that was sold. Sundback made the one that worked.[2] It took all three.
 @refs
 - Lemelson-MIT Program. Whitcomb Judson, inventor profile. | o
 - Wikipedia. Zipper. | o
@@ -71,7 +71,7 @@ Ordinary tape is coated with a smooth film of adhesive, so nearly the whole surf
 So in 1978 the company sent people to Boise, Idaho, and gave the pads away. More than 90 percent of the people who tried them said they would buy them.[1] The product was relaunched as the Post-it Note and went on sale across the United States in April 1980.
 
 ## A disputed beginning
-One inventor, Alan Amron, has long said that he had the idea first and showed it to 3M in 1974. He sued in 1997, and the case ended in a settlement. He sued again in 2016, and a judge dismissed the case because the settlement had closed the matter.[3] No court has ruled on who had the idea first.
+One inventor, Alan Amron, has long said that he had the idea first and showed it to 3M in 1974. He sued in 1997, and the case ended in a settlement. He sued again in 2016, and a judge dismissed the case because of the earlier settlement.[3] That left open the question of who had the idea first.
 @refs
 - Wikipedia. Post-it note. | o
 - History.com, This Day in History, April 6. Post-it Notes debut. | o
@@ -79,7 +79,7 @@ One inventor, Alan Amron, has long said that he had the idea first and showed it
 
 @@ qr-code | The Square Built for Car Parts
 @index QR code =code; Hara, Masahiro; Denso; Go (board game); error correction
-The black and white square on a restaurant menu was designed for a box of car parts. In the early 1990s the Japanese company Denso Wave, which supplied car makers, had outgrown the ordinary barcode. Workers on the line had to scan several of them on a single box, one after another, all day.
+The black and white square on a restaurant menu was designed for a box of car parts. In the early 1990s the Japanese company Denso Wave, which supplied car makers, had outgrown the ordinary barcode. Workers on the line had to scan several of them on a single box, one after another.[1]
 
 An engineer named Masahiro Hara was asked to do better. The code he and his team introduced in 1994 stores information down the page as well as across it, so it can hold hundreds of times as much.[1] It is called QR for quick response, and being quick was the hard part.
 
@@ -114,9 +114,9 @@ As the story is told, Spencer was standing near a working magnetron around 1945 
 Raytheon filed for a patent on heating food this way in October 1945. The first ovens for sale, in 1947, were called Radaranges. They stood nearly six feet tall, weighed about 750 pounds, needed water for cooling and cost several thousand dollars.[1][4] An oven that fit on a kitchen counter did not arrive until 1967, when Amana, by then owned by Raytheon, sold one for $495.[4]
 
 ## What the waves do
-A home oven fills its metal box with waves that go through 2.45 billion full cycles every second, reversing direction twice in each. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.
+A home oven fills its metal box with waves that go through 2.45 billion full cycles every second, reversing direction twice in each. A water molecule is slightly positive at one end and slightly negative at the other, and it keeps trying to turn and line up. The jostling warms the food.[5]
 
-The waves reach only an inch or so into most foods. Everything deeper is warmed by heat creeping inward, as it would be in any oven, which is why a frozen lasagna can be boiling at the edges and icy in the middle. So microwaves do not cook from the inside out, as many people believe. They do not make food radioactive either.[5]
+In a moist food the waves do most of their heating in the outer inch or so. What lies deeper is warmed by heat creeping inward, as it would be in any oven, which is why a frozen lasagna can be boiling at the edges and icy in the middle. So microwaves do not cook from the inside out, as many people believe. They do not make food radioactive either.[5]
 
 ## Chocolate and the speed of light
 Waves bouncing between metal walls overlap. In some places they reinforce each other and in others they cancel, so the oven has hot spots and cold spots in fixed positions. The turntable carries your dinner through both.
@@ -161,13 +161,13 @@ On June 26, 1974, at the Marsh supermarket in Troy, Ohio, a cashier named Sharon
 
 @@ comet | Why Airplane Windows Have Round Corners
 @index Comet (airliner); airplane windows; metal fatigue =fatigue
-In 1954 two de Havilland Comets, the first jet airliners to carry paying passengers, broke up in the air within three months of each other. Investigators had to work out why nearly new aircraft had come to pieces.
+In 1954 two de Havilland Comets, the first jet airliners to carry paying passengers, broke up in the air within three months of each other. Investigators had to work out why nearly new aircraft had come to pieces.[1][2]
 
-A jet cabin is pumped up like a balloon on every flight so that passengers can breathe, then let down again on landing. Each cycle stretches the metal skin slightly. The investigators put a whole fuselage in a tank and pumped it full of water over and over to imitate about three thousand flights. It burst, and the crack had started near an escape hatch.[1]
+A jet cabin is pumped up like a balloon on every flight so that passengers can breathe, then let down again on landing. Each cycle stretches the metal skin slightly. The investigators put a whole fuselage in a tank and pumped it full of water over and over to imitate about three thousand flights. It burst, and the crack had started at a bolt hole near a corner of an escape hatch.[1][2]
 
 The trouble was fatigue, and it began at corners. Stress flowing through a sheet of metal has to detour around any hole. Around a gentle curve it spreads out. At a tight corner it crowds together, and there a tiny crack can start and grow a little with every flight. In the recovered wreckage the evidence of fatigue led to the corner of a cutout in the cabin roof, made for a navigation antenna.[1]
 
-It is often said that the Comet had square windows. They were closer to squares with rounded corners, and the passenger windows were not where the wreck had failed. The skin was thin, and punched rivet holes gave the cracks a place to start. The Comets built afterward had thicker skin and rounder windows.[2]
+It is often said that the Comet had square windows. They were closer to squares with rounded corners, and the passenger windows were not where the wreck had failed. The skin was too thin to resist fatigue at the rivet holes. The way those holes were punched is often blamed too, but on that the sources disagree.[1][2] The Comets built afterward had thicker skin and rounder windows.[2]
 @refs
 - Wikipedia. BOAC Flight 781. | o
 - Wikipedia. De Havilland Comet. | o
@@ -219,7 +219,7 @@ Many side windows are made differently. They are tempered, which means they are 
 @index float glass =glass; Pilkington, Alastair; tin, molten
 A big, flat sheet of glass used to be a luxury. Window panes were cut from blown glass and came out wavy. For a shop front, glass was cast as a rough plate, then ground and polished on both sides until it was clear, which wasted a good deal of it and took enormous machines.
 
-In 1952 Alastair Pilkington, an engineer at the British glassmaker of the same name (he was no relation), had the thought that led to a better way. If molten glass were poured onto a bath of molten tin, it would float. A liquid surface is level without any help, so the bottom of the glass would be as flat as the tin and the top would settle flat by itself.
+In 1952 Alastair Pilkington, an engineer at the British glassmaker of the same name (he was no relation), had the thought that led to a better way. If molten glass were poured onto a bath of molten tin, it would float. A liquid surface is level without any help, so the bottom of the glass would be as flat as the tin and the top would settle flat by itself.[2]
 
 It took seven years. Hot tin reacts with oxygen in the air, and the scum it formed spoiled the glass. The bath had to be sealed and filled with nitrogen and a little hydrogen.[1] The company announced the process in January 1959.[2]
 
@@ -265,12 +265,13 @@ Hoists were already common in warehouses. Nobody sensible rode on one, because r
 
 {fig elevator}
 
-His company put its first passenger elevator into the Haughwout store on Broadway in March 1857.[1] It had five floors.
+His company put its first passenger elevator into the Haughwout store on Broadway in March 1857. It had five floors.[3]
 
-Height then ran into a second limit. A brick tower has to carry itself, so its lower walls must be thick. The walls at the base of Chicago's Monadnock Building, finished in the 1890s, are about six feet through.[3] The way out was to hang light walls on a metal frame, as Chicago's Home Insurance Building did, in part, in 1885. Whether that makes it the first skyscraper is still argued about.[4] Without a safe elevator there would have been little point in asking.
+Height then ran into a second limit. A brick tower has to carry itself, so its lower walls must be thick. The walls at the base of Chicago's Monadnock Building, finished in the 1890s, are about six feet through.[4] The way out was to hang light walls on a metal frame, as Chicago's Home Insurance Building did, in part, in 1885. Whether that makes it the first skyscraper is still argued about.[5] Without a safe elevator there would have been little point in asking.
 @refs
 - Smithsonian Magazine. The First Passenger Elevator Was Built Four Years After the First Elevator Shaft. | o
 - Wikipedia. Otis Worldwide. | o
+- Wikipedia. E. V. Haughwout Building. | o
 - Wikipedia. Monadnock Building. | o
 - Wikipedia. Home Insurance Building. | o
 

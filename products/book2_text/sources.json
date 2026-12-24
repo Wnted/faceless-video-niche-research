@@ -297,13 +297,13 @@
      "n": 1,
      "reference": "Wikipedia. BOAC Flight 781.",
      "opened": "https://en.wikipedia.org/wiki/BOAC_Flight_781",
-     "supports": "the loss of January 10, 1954, the water tank, the antenna window in the roof"
+     "supports": "the losses of January 10 and April 8, 1954, about 3,000 simulated flights, the antenna window in the roof, punch riveting given as a possible cause"
     },
     {
      "n": 2,
      "reference": "Wikipedia. De Havilland Comet.",
      "opened": "https://en.wikipedia.org/wiki/De_Havilland_Comet",
-     "supports": "about 3,000 simulated flights, escape hatch crack, punched rivets, the square window myth, thicker skin and new windows"
+     "supports": "the bolt hole at the escape hatch, skin too thin at the fastener holes, no evidence that punched holes were weaker than drilled ones, the square window myth, thicker skin and new windows"
     }
    ]
   },
@@ -484,7 +484,7 @@
      "n": 1,
      "reference": "Smithsonian Magazine. The First Passenger Elevator Was Built Four Years After the First Elevator Shaft.",
      "opened": "https://www.smithsonianmag.com/smart-news/first-passenger-elevator-was-built-four-years-after-first-elevator-shaft-180962598/",
-     "supports": "the 1854 show, a few inches, All safe, the store of 1857"
+     "supports": "the 1854 show, a few inches, All safe, the first passenger elevator in a New York store in 1857"
     },
     {
      "n": 2,
@@ -494,12 +494,18 @@
     },
     {
      "n": 3,
+     "reference": "Wikipedia. E. V. Haughwout Building.",
+     "opened": "https://en.wikipedia.org/wiki/E._V._Haughwout_Building",
+     "supports": "five stories, Broadway, the Otis passenger elevator of March 23, 1857"
+    },
+    {
+     "n": 4,
      "reference": "Wikipedia. Monadnock Building.",
      "opened": "https://en.wikipedia.org/wiki/Monadnock_Building",
      "supports": "walls six feet thick at the bottom, 1891 to 1893"
     },
     {
-     "n": 4,
+     "n": 5,
      "reference": "Wikipedia. Home Insurance Building.",
      "opened": "https://en.wikipedia.org/wiki/Home_Insurance_Building",
      "supports": "1885, status as first skyscraper disputed"
@@ -626,7 +632,7 @@
     {
      "n": 1,
      "reference": "Khattak, H. K., Bianucci, P. and Slepkov, A. D. Linking plasma formation in grapes to microwave resonances of aqueous dimers. PNAS 116 (2019): 4000-4005.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/30782800/",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6410810/",
      "supports": "cut halves, whole grapes and gel beads, trapped waves, sodium and potassium"
     }
    ]
@@ -707,12 +713,18 @@
     },
     {
      "n": 4,
+     "reference": "Wikipedia. Earth's mantle.",
+     "opened": "https://en.wikipedia.org/wiki/Earth%27s_mantle",
+     "supports": "2,900 kilometers thick, mostly solid, slow creeping flow over millions of years"
+    },
+    {
+     "n": 5,
      "reference": "Klotz, A. R. The gravity tunnel in a non-uniform Earth. arXiv 1308.1342 (2013), later in American Journal of Physics 83 (2015): 231.",
      "opened": "https://arxiv.org/pdf/1308.1342",
      "supports": "38 against 42 minutes, 1.09 g, 8 km a second, Cooper's paper of 1966"
     },
     {
-     "n": 5,
+     "n": 6,
      "reference": "Wikipedia. Gravity train.",
      "opened": "https://en.wikipedia.org/wiki/Gravity_train",
      "supports": "42.2 minutes for any straight tunnel, the low satellite"
@@ -970,7 +982,7 @@
     },
     {
      "n": 2,
-     "reference": "Woodman, G. F. and Polyn, S. M. Visual memory. Attention, Perception, & Psychophysics 88 (2026).",
+     "reference": "Woodman, G. F. and Polyn, S. M. Visual memory. Attention, Perception, & Psychophysics 88 (2026). (It describes Loftus, E. F. and Palmer, J. C., Reconstruction of automobile destruction, 1974.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12929288/",
      "supports": "Loftus and Palmer 1974: 32, 34 and 41 miles per hour, broken glass doubled, later doubts about replication"
     },
@@ -1000,7 +1012,7 @@
     },
     {
      "n": 7,
-     "reference": "Schneider, T., et al. European exonerations: factors and frequencies of wrongful convictions in Europe. Forensic Science International: Synergy 13 (2026): 100710.",
+     "reference": "Schneider, T., et al. European exonerations: factors and frequencies of wrongful convictions in Europe. Forensic Science International: Synergy 13 (2026): 100710. (It gives the figures of the Innocence Project.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13330502/",
      "supports": "Innocence Project: about 375 DNA exonerations, 69 percent with mistaken identification"
     },
@@ -1182,7 +1194,7 @@
     },
     {
      "n": 2,
-     "reference": "Reddy, A. B. and Rey, G. Metabolic and nontranscriptional circadian clocks: eukaryotes. Annual Review of Biochemistry 83 (2014): 165-189.",
+     "reference": "Reddy, A. B. and Rey, G. Metabolic and nontranscriptional circadian clocks: eukaryotes. Annual Review of Biochemistry 83 (2014): 165-189. (It describes Siffre's stay in the cave.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4768355/",
      "supports": "Siffre 1962, two months, lost sense of time, 24.5-hour rhythm"
     },
@@ -1273,36 +1285,54 @@
     },
     {
      "n": 5,
+     "reference": "Wikipedia. Insomnia.",
+     "opened": "https://en.wikipedia.org/wiki/Insomnia",
+     "supports": "worry and raised arousal, higher cortisol at night, the bed linked with being awake, getting up after about 20 minutes, no clocks"
+    },
+    {
+     "n": 6,
+     "reference": "Wikipedia. Sleep cycle.",
+     "opened": "https://en.wikipedia.org/wiki/Sleep_cycle",
+     "supports": "70 to 110 minutes, 90 as the standard figure"
+    },
+    {
+     "n": 7,
+     "reference": "Zhdanova, I. V., et al. Spontaneous long wake episodes within extended sleep reveal structured mixed-state instability. Sleep Advances 7 (2026): zpag135.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13888827/",
+     "supports": "brief awakenings are usual in healthy young adults"
+    },
+    {
+     "n": 8,
+     "reference": "Wikipedia. Slow-wave sleep.",
+     "opened": "https://en.wikipedia.org/wiki/Slow-wave_sleep",
+     "supports": "longer periods of deep sleep in the first two cycles"
+    },
+    {
+     "n": 9,
      "reference": "Ekirch, A. R. Reflections on \"Have we lost sleep?\" Medical History 68 (2024): 254-262.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/39268591/",
      "supports": "first and second sleep defended"
     },
     {
-     "n": 6,
+     "n": 10,
      "reference": "Boyce, N. Have we lost sleep? A reconsideration of segmented sleep in early modern England. Medical History 67 (2023): 91-108.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/37525459/",
      "supports": "the challenge"
     },
     {
-     "n": 7,
+     "n": 11,
      "reference": "Haghayegh, S., et al. Before-bedtime passive body heating by warm shower or bath to improve sleep: a systematic review and meta-analysis. Sleep Medicine Reviews 46 (2019): 124-135.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/31102877/",
      "supports": "one to two hours before bed, ten minutes"
     },
     {
-     "n": 8,
+     "n": 12,
      "reference": "Scullin, M. K., et al. The effects of bedtime writing on difficulty falling asleep. Journal of Experimental Psychology: General 147 (2018): 139-146.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/29058942/",
      "supports": "five minutes, to-do list against finished tasks"
     },
     {
-     "n": 9,
-     "reference": "Wikipedia. Insomnia.",
-     "opened": "https://en.wikipedia.org/wiki/Insomnia",
-     "supports": "getting up after about 20 minutes, no clocks"
-    },
-    {
-     "n": 10,
+     "n": 13,
      "reference": "Wikipedia. Cognitive behavioral therapy for insomnia.",
      "opened": "https://en.wikipedia.org/wiki/Cognitive_behavioral_therapy_for_insomnia",
      "supports": "first-line treatment without pills"
@@ -1431,42 +1461,48 @@
     },
     {
      "n": 2,
+     "reference": "Wikipedia. Human brain.",
+     "opened": "https://en.wikipedia.org/wiki/Human_brain",
+     "supports": "2 percent of body weight, up to 20 percent of the energy, mostly glucose"
+    },
+    {
+     "n": 3,
      "reference": "Cummings, D. E., et al. A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans. Diabetes 50 (2001): 1714-1719.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/11473029/",
      "supports": "ten people, nearly twofold rise, lowest within an hour"
     },
     {
-     "n": 3,
-     "reference": "Owen, O. E., et al. Brain metabolism during fasting. Journal of Clinical Investigation 46 (1967): 1589-1595.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/6061736/",
-     "supports": "three obese patients, five to six weeks, ketones as the main fuel"
-    },
-    {
      "n": 4,
-     "reference": "Cahill, G. F. Fuel metabolism in starvation. Annual Review of Nutrition 26 (2006): 1-22.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/16848698/",
-     "supports": "ketones and the sparing of protein"
-    },
-    {
-     "n": 5,
      "reference": "Wikipedia. Starvation.",
      "opened": "https://en.wikipedia.org/wiki/Starvation",
      "supports": "usually about two months without food"
     },
     {
+     "n": 5,
+     "reference": "Owen, O. E., et al. Brain metabolism during fasting. Journal of Clinical Investigation 46 (1967): 1589-1595.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/6061736/",
+     "supports": "three obese patients, five to six weeks, ketones as the main fuel"
+    },
+    {
      "n": 6,
+     "reference": "Cahill, G. F. Fuel metabolism in starvation. Annual Review of Nutrition 26 (2006): 1-22.",
+     "opened": "https://pubmed.ncbi.nlm.nih.gov/16848698/",
+     "supports": "ketones and the sparing of protein"
+    },
+    {
+     "n": 7,
      "reference": "Zauner, C., et al. Resting energy expenditure in short-term starvation is increased as a result of an increase in serum norepinephrine. American Journal of Clinical Nutrition 71 (2000): 1511-1515.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/10837292/",
      "supports": "eleven lean people, 84 hours, day three above day one"
     },
     {
-     "n": 7,
+     "n": 8,
      "reference": "Wikipedia. Intermittent fasting.",
      "opened": "https://en.wikipedia.org/wiki/Intermittent_fasting",
      "supports": "may help with weight loss, evidence preliminary, long-term effects not studied"
     },
     {
-     "n": 8,
+     "n": 9,
      "reference": "Daley, S. F. and Gillespie, E. Refeeding Syndrome. StatPearls (2026).",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/33232094/",
      "supports": "potentially fatal shift of phosphate, potassium and magnesium when feeding restarts"
@@ -1479,8 +1515,8 @@
     {
      "n": 1,
      "reference": "LeDoux, J. E. Emotion circuits in the brain. Annual Review of Neuroscience 23 (2000): 155-184.",
-     "status": "opened",
-     "reason": ""
+     "status": "replaced",
+     "reason": "the summary does not describe the two routes; a paper that quotes LeDoux on them was opened instead"
     },
     {
      "n": 2,
@@ -1516,45 +1552,51 @@
    "now": [
     {
      "n": 1,
-     "reference": "LeDoux, J. E. Emotion circuits in the brain. Annual Review of Neuroscience 23 (2000): 155-184.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/10845062/",
-     "supports": "the amygdala and the routes to it"
+     "reference": "Ludwig, R. J. and Welch, M. G. Wired to connect: the autonomic socioemotional reflex arc. Frontiers in Psychology 13 (2022): 841207. (It quotes LeDoux, J. E., The Emotional Brain, 1996.)",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9268160/",
+     "supports": "the two routes in rats, one through the cortex, one a shorter path with a crude picture, in the words of LeDoux"
     },
     {
      "n": 2,
+     "reference": "Wikipedia. Joseph E. LeDoux.",
+     "opened": "https://en.wikipedia.org/wiki/Joseph_E._LeDoux",
+     "supports": "work on rodents, the low road and the high road"
+    },
+    {
+     "n": 3,
      "reference": "Pessoa, L. and Adolphs, R. Emotion processing and the amygdala: from a \"low road\" to \"many roads\" of evaluating biological significance. Nature Reviews Neuroscience 11 (2010): 773-783.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/20959860/",
      "supports": "the shortcut disputed"
     },
     {
-     "n": 3,
+     "n": 4,
      "reference": "Feinstein, J. S., et al. The human amygdala and the induction and experience of fear. Current Biology 21 (2011): 34-38.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/21167712/",
      "supports": "S.M., snakes, spiders, haunted house, films"
     },
     {
-     "n": 4,
+     "n": 5,
      "reference": "Feinstein, J. S., et al. Fear and panic in humans with bilateral amygdala damage. Nature Neuroscience 16 (2013): 270-272.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/23377128/",
      "supports": "three people, carbon dioxide, panic"
     },
     {
-     "n": 5,
+     "n": 6,
      "reference": "Wikipedia. Adrenaline.",
      "opened": "https://en.wikipedia.org/wiki/Adrenaline",
      "supports": "muscles, heart, airways, pupils, blood sugar"
     },
     {
-     "n": 6,
+     "n": 7,
      "reference": "Roelofs, K. Freeze for action: neurobiological mechanisms in animal and human freezing. Philosophical Transactions of the Royal Society B 372 (2017): 20160206.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/28242739/",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5332864/",
      "supports": "freezing, less sway, slower heart"
     },
     {
-     "n": 7,
+     "n": 8,
      "reference": "Milad, M. R. and Quirk, G. J. Fear extinction as a model for translational neuroscience: ten years of progress. Annual Review of Psychology 63 (2012): 129-151.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/22129456/",
-     "supports": "extinction as new learning, exposure therapy"
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4942586/",
+     "supports": "the frontal cortex acting on the amygdala, extinction as a second memory that does not erase the first, return of fear with time or in another place (full text read)"
     }
    ]
   },
@@ -1588,8 +1630,8 @@
     {
      "n": 5,
      "reference": "McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2024 update. Wilderness & Environmental Medicine 35 (2024): 183-197.",
-     "status": "opened",
-     "reason": ""
+     "status": "replaced",
+     "reason": "only the summary could be opened and it does not contain the advice; a review with the full text was opened instead"
     }
    ],
    "now": [
@@ -1613,9 +1655,9 @@
     },
     {
      "n": 4,
-     "reference": "Bardova, K., et al. Cold adaptation enhances sustained alternative thermogenic mechanisms to counteract obesity in mice. Molecular Metabolism 115 (2026): 102475.",
-     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13883546/",
-     "supports": "shivering raises energy use up to fivefold"
+     "reference": "Brychta, R. J. and Chen, K. Y. Cold-induced thermogenesis in humans. European Journal of Clinical Nutrition 71 (2017): 345-352.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6449850/",
+     "supports": "shivering raises metabolism up to five times the basal rate at its peak"
     },
     {
      "n": 5,
@@ -1637,9 +1679,9 @@
     },
     {
      "n": 8,
-     "reference": "McIntosh, S. E., et al. Wilderness Medical Society clinical practice guidelines for the prevention and treatment of frostbite: 2024 update. Wilderness & Environmental Medicine 35 (2024): 183-197.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/38577729/",
-     "supports": "the expert guideline that sets the standard (abstract read)"
+     "reference": "Ikäheimo, T. M. and Hassi, J. Frostbites in circumpolar areas. Global Health Action 4 (2011).",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3191821/",
+     "supports": "rubbing makes the damage worse, thawing waits until it cannot freeze again"
     },
     {
      "n": 9,
@@ -1673,8 +1715,8 @@
     {
      "n": 4,
      "reference": "Sawka, M. N., et al. American College of Sports Medicine position stand: exercise and fluid replacement. Medicine & Science in Sports & Exercise 39 (2007): 377-390.",
-     "status": "opened",
-     "reason": ""
+     "status": "replaced",
+     "reason": "the summary says nothing about blood volume, heart rate or body temperature; the review by Popkin and colleagues does and is cited instead"
     },
     {
      "n": 5,
@@ -1692,21 +1734,21 @@
    "now": [
     {
      "n": 1,
+     "reference": "Popkin, B. M., D'Anci, K. E. and Rosenberg, I. H. Water, hydration, and health. Nutrition Reviews 68 (2010): 439-458.",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2908954/",
+     "supports": "55 percent water in old age to 75 in infants, only days without water, minimum urine volume, less plasma, sweat that cannot keep up and a rising core temperature, blood volume and heart rate, faintness on standing, weaker thirst with age (full text read)"
+    },
+    {
+     "n": 2,
      "reference": "Verbalis, J. G. Disorders of body water homeostasis. Best Practice & Research Clinical Endocrinology & Metabolism 17 (2003): 471-503.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/14687585/",
      "supports": "thirst and vasopressin"
     },
     {
-     "n": 2,
+     "n": 3,
      "reference": "Koshy, R. M. and Jamil, R. T. Physiology, Osmoreceptors. StatPearls (2023).",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/32491442/",
      "supports": "specialized nerve cells steer thirst and vasopressin"
-    },
-    {
-     "n": 3,
-     "reference": "Popkin, B. M., D'Anci, K. E. and Rosenberg, I. H. Water, hydration, and health. Nutrition Reviews 68 (2010): 439-458.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/20646222/",
-     "supports": "only days without water, minimum urine volume, weaker thirst with age"
     },
     {
      "n": 4,
@@ -1722,24 +1764,18 @@
     },
     {
      "n": 6,
-     "reference": "Sawka, M. N., et al. American College of Sports Medicine position stand: exercise and fluid replacement. Medicine & Science in Sports & Exercise 39 (2007): 377-390.",
-     "opened": "https://pubmed.ncbi.nlm.nih.gov/17277604/",
-     "supports": "dehydration in the heat"
-    },
-    {
-     "n": 7,
      "reference": "Wikipedia. Perspiration.",
      "opened": "https://en.wikipedia.org/wiki/Perspiration",
      "supports": "sweat of up to 2 to 4 liters an hour"
     },
     {
-     "n": 8,
+     "n": 7,
      "reference": "Zimmerman, C. A., et al. Thirst neurons anticipate the homeostatic consequences of eating and drinking. Nature 537 (2016): 680-684.",
      "opened": "https://pubmed.ncbi.nlm.nih.gov/27487211/",
      "supports": "thirst cells in mice react to drinking itself"
     },
     {
-     "n": 9,
+     "n": 8,
      "reference": "Wikipedia. Drinking.",
      "opened": "https://en.wikipedia.org/wiki/Drinking",
      "supports": "eight glasses, no scientific evidence"
@@ -1817,7 +1853,7 @@
    "now": [
     {
      "n": 1,
-     "reference": "Swinkels, L. M. J., et al. Self-approach tendencies: relations with explicit and implicit self-evaluations. Frontiers in Psychology 10 (2019): 309.",
+     "reference": "Swinkels, L. M. J., et al. Self-approach tendencies: relations with explicit and implicit self-evaluations. Frontiers in Psychology 10 (2019): 309. (It describes Mita, T. H., Dermer, M. and Knight, J., Reversed facial images and the mere-exposure hypothesis, 1977.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6394373/",
      "supports": "what Mita, Dermer and Knight found in 1977"
     },
@@ -1854,7 +1890,7 @@
     },
     {
      "n": 2,
-     "reference": "Mattes, K., Popova, V. and Evans, J. R. Deception detection in politics: can voters tell when politicians are lying? Political Behavior 45 (2023): 395-418.",
+     "reference": "Mattes, K., Popova, V. and Evans, J. R. Deception detection in politics: can voters tell when politicians are lying? Political Behavior 45 (2023): 395-418. (It reports the survey by the Global Deception Research Team, A world of lies, 2006.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8378529/",
      "supports": "gaze as the commonest answer in 51 of 58 countries"
     },
@@ -1979,7 +2015,7 @@
      "n": 1,
      "reference": "Gilovich, T., Medvec, V. H. and Savitsky, K. The spotlight effect in social judgment. Journal of Personality and Social Psychology 78 (2000): 211-222.",
      "status": "opened",
-     "reason": "the abstract gives the finding without figures; the half, the 20 percent and the singer were read in the article that is now cited beside it"
+     "reason": "the abstract gives the finding without figures; the figures and the singer were read in the paper that is now cited beside it"
     }
    ],
    "now": [
@@ -1991,9 +2027,9 @@
     },
     {
      "n": 2,
-     "reference": "Wikipedia. Thomas Gilovich.",
-     "opened": "https://en.wikipedia.org/wiki/Thomas_Gilovich",
-     "supports": "the Barry Manilow shirt, half guessed, closer to 20 percent real"
+     "reference": "Redelmeier, D. A. and Roach, J. Psychological insights for coping with embarrassment in clinical medicine. Journal of Hospital Medicine 21 (2026): 1436-1441. (It gives the figures of the first study.)",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13826866/",
+     "supports": "the Barry Manilow shirt, 48 percent guessed against 24 percent real"
     }
    ]
   },
@@ -2010,7 +2046,7 @@
    "now": [
     {
      "n": 1,
-     "reference": "Yechiam, E. and Tarabeih, A. Mimicry without understanding: the origins of decision bias in large language models prompted with human behavior. PLoS ONE 21 (2026): e0364353.",
+     "reference": "Yechiam, E. and Tarabeih, A. Mimicry without understanding: the origins of decision bias in large language models prompted with human behavior. PLoS ONE 21 (2026): e0364353. (It sums up Brown et al., 2024, Walasek et al., 2024, and Yechiam and Zeif, 2025.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13847355/",
      "supports": "sums up the reviews: 1.96 from 150 articles, 1.31 from 17 studies, 1.07 for symmetric bets"
     },
@@ -2041,7 +2077,7 @@
     },
     {
      "n": 2,
-     "reference": "Elaad, E. and Gonen-Gal, Y. Face-to-face lying: gender and motivation to deceive. Frontiers in Psychology 13 (2022): 820923.",
+     "reference": "Elaad, E. and Gonen-Gal, Y. Face-to-face lying: gender and motivation to deceive. Frontiers in Psychology 13 (2022): 820923. (It describes Serota, K. B., Levine, T. R. and Boster, F. J., The prevalence of lying in America, 2010.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8982912/",
      "supports": "Serota, Levine and Boster 2010: 1,000 adults, 60 percent none, 5 percent told almost half"
     },
@@ -2091,7 +2127,7 @@
    "now": [
     {
      "n": 1,
-     "reference": "Kim, J., Esteves, J. E. and Cerritelli, F. An active inference account of touch and verbal communication in therapy. Frontiers in Psychology 13 (2022): 828952.",
+     "reference": "Kim, J., Esteves, J. E. and Cerritelli, F. An active inference account of touch and verbal communication in therapy. Frontiers in Psychology 13 (2022): 828952. (It describes Waber, R. L., et al., Commercial features of placebo and therapeutic efficacy, 2008.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9163786/",
      "supports": "Waber et al., JAMA 2008: $2.50 and $0.10, 85.4 and 61.0 percent"
     }
@@ -2197,7 +2233,7 @@
    "now": [
     {
      "n": 1,
-     "reference": "Scott, E. S., Ross, D. A. and Fenstermacher, E. Stand by or stand up: exploring the biology of the bystander effect. Biological Psychiatry 90 (2021): e3-e5.",
+     "reference": "Scott, E. S., Ross, D. A. and Fenstermacher, E. Stand by or stand up: exploring the biology of the bystander effect. Biological Psychiatry 90 (2021): e3-e5. (It describes Darley, J. M. and Latané, B., Bystander intervention in emergencies, 1968.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8692770/",
      "supports": "Darley and Latané 1968: 85 and 31 percent"
     },
@@ -2333,9 +2369,9 @@
     },
     {
      "n": 2,
-     "reference": "Jamil, T., et al. Default \"Gunel and Dickey\" Bayes factors for contingency tables. Behavior Research Methods 49 (2017): 638-652.",
+     "reference": "Jamil, T., et al. Default \"Gunel and Dickey\" Bayes factors for contingency tables. Behavior Research Methods 49 (2017): 638-652. (It prints the results of Dutton, D. G. and Aron, A. P., Some evidence for heightened sexual attraction under conditions of high anxiety, 1974.)",
      "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5405059/",
-     "supports": "Dutton and Aron 1974, experiment 2: 9 of 18 against 2 of 16"
+     "supports": "Dutton and Aron 1974, experiment 1: 9 of 18 against 2 of 16"
     },
     {
      "n": 3,
@@ -2377,15 +2413,15 @@
    "now": [
     {
      "n": 1,
-     "reference": "Graham, M. and Naci, L. Well-being after severe brain injury: what counts as good recovery? Cambridge Quarterly of Healthcare Ethics 30 (2021): 613-622.",
-     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9177349/",
-     "supports": "Kahneman et al. 1993: 60 seconds at 14 degrees, 30 more at 15, majority repeats the long trial"
+     "reference": "Finn, B. Ending on a high note: adding a better end to effortful study. Journal of Experimental Psychology: Learning, Memory, and Cognition 36 (2010): 1548-1553. (It describes Kahneman, D., et al., When more pain is preferred to less, 1993.)",
+     "opened": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2970645/",
+     "supports": "60 seconds at 14 degrees against the same plus 30 seconds at 15, people chose the longer one"
     },
     {
      "n": 2,
      "reference": "Wikipedia. Peak-end rule.",
      "opened": "https://en.wikipedia.org/wiki/Peak%E2%80%93end_rule",
-     "supports": "worst and final moments, examinations in 1996, duration neglect"
+     "supports": "people more willing to repeat the long trial, worst and final moments, examinations in 1996, duration neglect"
     }
    ]
   },
