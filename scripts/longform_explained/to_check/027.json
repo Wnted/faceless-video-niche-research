@@ -496,5 +496,103 @@
   "date": "2026-12-24",
   "pass": 1,
   "note": "Written and checked by the writer; every page in evidence was opened (PubMed entries: the abstract). Open for the second check: do the weight comparison again (mean of the ranges on the pages); 1/6 is a conclusion from the tree of mammals; 7/1 is a claim of the company and the script says so; 4/5 older sunken islands is an idea and the script says so; 5/6 the skull study is one computer model, and the wording 'they think' covers it."
+ },
+ "cards": {
+  "027-dodo": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "POUNDS",
+   "items": [
+    {
+     "name": "Dodo",
+     "num": 31
+    },
+    {
+     "name": "Nicobar pigeon",
+     "num": 1.2,
+     "color": "green"
+    }
+   ],
+   "label": {
+    "num": 26,
+    "unit": "x",
+    "sub": "as heavy as its cousin"
+   }
+  },
+  "027-rat": {
+   "card": "share",
+   "unit": "%",
+   "parts": [
+    {
+     "name": "found again",
+     "num": 95,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    },
+    {
+     "name": "blank",
+     "num": 5,
+     "color": "red"
+    }
+   ],
+   "label": {
+    "num": 5,
+    "unit": "%",
+    "sub": "of the book stays blank"
+   }
+  }
+ },
+ "maps": {
+  "027-tasmania": {
+   "scene": "zoom",
+   "to": [
+    -42.0,
+    146.6
+   ],
+   "from": [
+    -15,
+    130
+   ],
+   "start_km": 11000,
+   "km": 1500,
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      -42.0,
+      146.6
+     ],
+     "name": "TASMANIA",
+     "when": 0.6,
+     "size": 60
+    }
+   ]
+  },
+  "027-mauritius": {
+   "scene": "zoom",
+   "to": [
+    -20.25,
+    57.55
+   ],
+   "from": [
+    0,
+    40
+   ],
+   "start_km": 11000,
+   "km": 1700,
+   "items": [
+    {
+     "at": [
+      -20.25,
+      57.55
+     ],
+     "name": "MAURITIUS",
+     "side": "r"
+    }
+   ]
+  }
  }
 }

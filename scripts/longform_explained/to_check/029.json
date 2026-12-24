@@ -489,5 +489,149 @@
   "date": "2026-12-24",
   "pass": 1,
   "note": "Written and checked by the writer; every page in evidence was opened. For five papers only the abstract could be read (2012, 2014, 2015, 2017 and 2022), and the maple paper too: the script uses only what stands there. Open for the second check: 5/2 the quote is from Geminiani as given in the 2018 paper; 7/4 the thin plates may partly come from later scraping, which the paper says; 2/4 compares medians."
+ },
+ "cards": {
+  "029-left": {
+   "card": "share",
+   "unit": "",
+   "parts": [
+    {
+     "name": "still here",
+     "num": 650
+    },
+    {
+     "name": "lost",
+     "num": 450,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "num": 650,
+    "unit": "",
+    "sub": "of about 1,100 instruments are left"
+   }
+  },
+  "029-depth": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "MM",
+   "items": [
+    {
+     "name": "A brush gets in",
+     "num": 0.2,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    },
+    {
+     "name": "The samples",
+     "num": 0.5
+    }
+   ],
+   "label": {
+    "num": 2.5,
+    "unit": "x",
+    "sub": "deeper than a brush gets"
+   }
+  },
+  "029-thin": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "MM",
+   "items": [
+    {
+     "name": "Stradivari",
+     "num": 2.4
+    },
+    {
+     "name": "Modern",
+     "num": 3.0,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "text": "2 TO 2.8 MM",
+    "sub": "wood in the middle of the front"
+   }
+  },
+  "029-votes": {
+   "card": "size",
+   "shape": "bar",
+   "unit": "VOTES",
+   "items": [
+    {
+     "name": "New violin",
+     "num": 90
+    },
+    {
+     "name": "Stradivari",
+     "num": 39,
+     "color": "red"
+    }
+   ],
+   "label": {
+    "num": 90,
+    "unit": "OF 180",
+    "sub": "votes for the new violin"
+   }
+  },
+  "029-ten": {
+   "card": "share",
+   "unit": "",
+   "parts": [
+    {
+     "name": "new",
+     "num": 6
+    },
+    {
+     "name": "old",
+     "num": 4,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "text": "6 OF 10",
+    "sub": "soloists picked a new violin"
+   }
+  }
+ },
+ "maps": {
+  "029-cremona": {
+   "scene": "zoom",
+   "to": [
+    45.133,
+    10.022
+   ],
+   "from": [
+    45,
+    -5
+   ],
+   "start_km": 8000,
+   "km": 1000,
+   "items": [
+    {
+     "at": [
+      45.133,
+      10.022
+     ],
+     "name": "CREMONA",
+     "side": "r"
+    }
+   ]
+  }
  }
 }

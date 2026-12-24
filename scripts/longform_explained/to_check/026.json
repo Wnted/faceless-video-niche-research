@@ -510,5 +510,158 @@
   "date": "2026-12-24",
   "pass": 1,
   "note": "Written and checked by the writer; every page in evidence was opened. Open for the second check: 33 hours is a middle value (14 to 55 h, said in 2/6); the date of the hand cut differs between Wierer 2018 (24 to 48 h) and Weber 2025 (several days), said in 3/6; 9/3 rests on 61 kg x 80 ml; Villa 2025 cannot exclude blood lost to the outside, Weber 2025 thinks it unlikely; 7/6 and 10/3 are our own conclusions and the script says so for 7/6."
+ },
+ "cards": {
+  "026-blood": {
+   "card": "share",
+   "unit": "LITERS",
+   "parts": [
+    {
+     "name": "lost",
+     "num": 0.5,
+     "color": "red"
+    },
+    {
+     "name": "left",
+     "num": 4.38,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "num": 10,
+    "unit": "%",
+    "sub": "of his blood"
+   }
+  },
+  "026-fat": {
+   "card": "share",
+   "unit": "%",
+   "parts": [
+    {
+     "name": "fat",
+     "num": 46
+    },
+    {
+     "name": "meat, grain and the rest",
+     "num": 54,
+     "color": [
+      110,
+      130,
+      175
+     ]
+    }
+   ],
+   "label": {
+    "num": 46,
+    "unit": "%",
+    "sub": "of his last meal was fat"
+   },
+   "note": "MEASURED: 46, GIVE OR TAKE 19"
+  },
+  "026-h33": {
+   "card": "distance",
+   "from": {
+    "name": "33 hours"
+   },
+   "to": {
+    "name": "The end"
+   },
+   "num": 33,
+   "start": 0,
+   "end": 1,
+   "label": {
+    "text": "33 HOURS LEFT",
+    "sub": "mountain forest, 8,200 feet"
+   },
+   "note": "BEST ESTIMATE FROM THE POLLEN"
+  },
+  "026-h5": {
+   "card": "distance",
+   "from": {
+    "name": "33 hours"
+   },
+   "to": {
+    "name": "The end"
+   },
+   "num": 33,
+   "start": 1,
+   "end": 28.5,
+   "label": {
+    "text": "5 HOURS LEFT",
+    "sub": "above 9,800 feet"
+   },
+   "note": "BEST ESTIMATE FROM THE POLLEN"
+  },
+  "026-h2": {
+   "card": "distance",
+   "from": {
+    "name": "33 hours"
+   },
+   "to": {
+    "name": "The end"
+   },
+   "num": 33,
+   "start": 28.5,
+   "end": 31,
+   "label": {
+    "text": "2 HOURS LEFT",
+    "sub": "the last meal"
+   },
+   "note": "BEST ESTIMATE"
+  }
+ },
+ "maps": {
+  "026-find": {
+   "scene": "zoom",
+   "to": [
+    46.779,
+    10.84
+   ],
+   "from": [
+    40,
+    0
+   ],
+   "start_km": 9000,
+   "km": 900,
+   "items": [
+    {
+     "at": [
+      46.779,
+      10.84
+     ],
+     "name": "FOUND HERE",
+     "side": "r"
+    }
+   ],
+   "label": {
+    "text": "10,530 FEET",
+    "sub": "in the Alps"
+   }
+  },
+  "026-find-hook": {
+   "scene": "zoom",
+   "to": [
+    46.779,
+    10.84
+   ],
+   "from": [
+    35,
+    -10
+   ],
+   "start_km": 11000,
+   "km": 1500,
+   "items": [
+    {
+     "at": [
+      46.779,
+      10.84
+     ]
+    }
+   ]
+  }
  }
 }
