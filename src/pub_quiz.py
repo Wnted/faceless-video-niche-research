@@ -514,7 +514,7 @@ def timeline(rounds, voice, tts):
     chapters.append((t, "Final score"))
     end = say(f"That's it. Add up your {len(rounds)} rounds. How many did you get, out of {tot}?", t + 0.4)
     a = tts("Tell us your total in the comments, and which round was your best.", voice)
-    du = max(14.0, end - t + 0.6 + len(a) / SR + 0.6); clips.append((t + du - 0.6 - len(a) / SR, a)); segs.append((t, du, "outro", None)); t += du
+    du = max(20.0, end - t + 0.6 + len(a) / SR + 0.6); clips.append((t + du - 0.6 - len(a) / SR, a)); segs.append((t, du, "outro", None)); t += du
     return segs, clips, chapters, t
 
 
