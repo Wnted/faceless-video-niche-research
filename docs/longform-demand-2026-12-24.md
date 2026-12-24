@@ -161,7 +161,7 @@ Views are what small channels got, so they are the best cases and not a forecast
 | 9 | How Long You'd Last on Every Moon | 13,707 (1,840, 56 days); "earth moved to every planet's orbit" 14,886 (880, 8 days) | follow-up only if 019 works | idea |
 | 10 | The Rainforest That Grew Beside the South Pole | 3,286,890 (3.19M subs, 81 days); small: 20 discoveries in Antarctica 55,869 (1,420, 10 days) | the drill core, step by step | idea |
 
-For 5 to 10 no source has been opened yet. The claims in other people's titles were not checked. One of the "found" hits in the search is about a metal cube in a meteorite and looks invented. We copy the promise, never the claims.
+For 9 and 10 no source has been opened yet. The claims in other people's titles were not checked. One of the "found" hits in the search is about a metal cube in a meteorite and looks invented. We copy the promise, never the claims.
 
 ## 5. Limits of this measurement
 
