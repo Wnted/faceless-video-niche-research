@@ -181,13 +181,95 @@ def test_texts_and_thumbnail(tmp_path):
     rounds = episode(); ch = P.timeline(rounds, "x", tts)[2]; n = sum(len(r["rows"]) for r in rounds); t = P.description(rounds, ch, LQ.ts)
     for s in ("0:00 Round 1: Quick Start", f"{n} questions", "public domain", "en.wikipedia.org"): assert s in t
     for s in P.TITLES + [P.THUMB_LINE, t] + [r["say"] + r["rule"] for r in P.ROUNDS] + P.SCORE_SAY: assert "\u2014" not in s
-    for s in P.TITLES: assert len(s.format(n=n, p=99)) <= 70 and "5" in s
-    assert len(P.THUMB_LINE.split()) <= 3 and len(P.ROUNDS) == 5
-    P.thumbnail(tmp_path / "t.jpg"); assert Image.open(tmp_path / "t.jpg").size == (1280, 720)
+    for s in P.TITLES: assert len(s.format(n=n, p=99)) <= 73 and "5" in s
+    assert len(P.THUMB_LINE.split()) <= 3 and len(P.ROUNDS) == 5 and "\u2694" in P.thumb_puzzle(P.planned(1))
+    P.thumbnail(tmp_path / "t.jpg", P.thumb_puzzle(rounds)); assert Image.open(tmp_path / "t.jpg").size == (1280, 720)
 
 
-# ---- only by hand
-def test_off_unless_asked_for():
+# ---- when it runs
+def at(*a, h=18): return dt.datetime(*a, h, tzinfo=dt.timezone.utc)
+
+
+def test_every_second_wednesday_and_only_once_per_slot():
+    days = [d for k in range(90) if P.due(d := at(2026, 12, 24) + dt.timedelta(days=k), [])]
+    assert [f"{d:%m-%d}" for d in days] == ["12-30", "01-13", "01-27", "02-10", "02-24", "03-10"] and all(d.weekday() == 2 for d in days)
+    assert P.due(at(2026, 12, 31, h=9), []) and not P.due(at(2026, 12, 31, h=15), []) and not P.due(at(2026, 12, 30, h=9), [])  # a late cron, the next day, too early
+    made = [dict(arms={"lq_len": "pub"}, created=at(2026, 12, 30, h=19).isoformat())]
+    assert not P.due(at(2026, 12, 30, h=22), made) and P.due(at(2027, 1, 13), made)
+
+
+def turn(now, made=(), **kw):
+    a = dict(special="auto", theme="auto", length="auto", rounds=None, per_round=None, min_sec=None, max_sec=None); return LQ.pub_turn(argparse.Namespace(**{**a, **kw}), now, list(made))
+
+
+def test_anything_asked_for_wins_and_a_closing_season_goes_first(monkeypatch):
+    monkeypatch.delenv("TEST", raising=False); now = at(2026, 12, 30); done = [dict(special="christmas-2026"), dict(special="newyear-2027")]
+    assert turn(now, done) and not turn(now, done, special="none") and not turn(now, done, theme="Space") and not turn(now, done, length="std") and not turn(now, done, per_round=3)
+    assert not turn(now)  # New Year not made yet: it closes in two days
+    assert turn(at(2027, 1, 13), done)  # Valentine's Day has a month left
+    monkeypatch.setenv("TEST", "true"); assert not turn(now, done)
+    monkeypatch.delenv("TEST"); monkeypatch.setattr(P, "due", lambda *a: 1 / 0); assert not turn(now, done)
+    assert LQ.season_left("superbowl", at(2027, 2, 10)) == 4 and LQ.season_left("easter", at(2027, 3, 28)) == 0 and LQ.season_left("newyear", now) == 2
+
+
+def test_the_calendar_to_the_end_of_february():
+    sys.path.insert(0, str(ROOT / "tools")); import quiz_calendar as C
+    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 2, 28), late=9.6); kinds = {f"{s['date']:%m-%d}": s["kind"] for s in slots}
+    assert len(slots) == 19 and all(s["videos"] == 1 for s in slots) and kinds["12-26"] == "theme bible"
+    assert [d for d, k in kinds.items() if k == "pub"] == ["12-30", "01-13", "01-27", "02-10", "02-24"]
+    assert {"superbowl-2027", "valentines-2027", "stpatricks-2027"} <= set(kinds.values()) and C.repeats(slots) == []
+    slots = C.simulate(dt.date(2026, 12, 26), dt.date(2027, 1, 13), fail=("2026-12-30",)); kinds = [s["kind"] for s in slots]
+    assert kinds[1] == "theme animals" and slots[1]["videos"] == 1 and "::warning::pub quiz failed" in slots[1]["log"] and kinds[-1] == "pub"
+
+
+def test_the_rule_to_go_on_or_stop():
+    d = dt.date(2027, 1, 1); vids, hist = [], {}
+    def add(kind, k, views, minutes):
+        i = f"{kind}{k}"; vids.append(dict(id=i, title=i, published=f"{d}T15:00:00+00:00", arms={"lq_len": "pub"} if kind == "pub" else {"lq_len": "std", "quiz_theme": "space"}))
+        for age, x in ((20, 9999), (29, views), (33, 9999)):  # only the first report from day 28 on counts
+            s = hist.setdefault((d + dt.timedelta(days=age)).isoformat(), {"quiz_long": {}, "_watch_quiz_long": {}}); s["quiz_long"][i] = x; s["_watch_quiz_long"][i] = minutes if age == 29 else 0
+    add("pub", 1, 10, 20); add("std", 1, 100, 200); add("std", 2, 100, 200); assert P.verdict(vids, hist)[0] == "wait"
+    add("pub", 2, 80, 20); assert P.verdict(vids, hist)[0] == "stop"      # middle 45 of 100 views and 20 of 200 minutes
+    add("pub", 3, 80, 20); assert P.verdict(vids, hist)[0] == "go"        # 80 of 100 views: not clearly worse
+    add("pub", 4, 81, 20); assert P.verdict(vids, hist)[0] == "stop"      # from four on, lower on both is enough
+    vids.append(dict(id="x", published="2027-01-01T00:00:00+00:00", arms={"lq_len": "worksheet"})); assert len(P.results(vids, hist)["themed"]) == 2
+
+
+def test_stop_and_empty_banks_give_the_slot_back(monkeypatch):
+    monkeypatch.setattr(P, "verdict", lambda *a: ("stop", "x")); assert not P.due(at(2026, 12, 30), [])
+    monkeypatch.setattr(P, "verdict", lambda *a: 1 / 0); assert P.due(at(2026, 12, 30), [])
+    monkeypatch.setattr(P, "capacity", lambda *a: ({}, 0)); assert not P.due(at(2026, 12, 30), [])
+
+
+def test_a_broken_or_silent_file_is_a_fault(tmp_path):
+    import subprocess
+    def film(name, sec, sound): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=s=64x64:d={sec}", "-f", "lavfi", "-i", sound, "-t", str(sec), str(tmp_path / name)], check=True); return tmp_path / name
+    P.check_file(film("ok.mp4", 3, "sine=f=300"), 3)
+    for f, sec in ((film("short.mp4", 1, "sine=f=300"), 9), (film("mute.mp4", 3, "anullsrc"), 3), (tmp_path / "none.mp4", 3)):
+        with pytest.raises(RuntimeError): P.check_file(f, sec)
+    import time
+    with pytest.raises(TimeoutError), P.time_limit(1): time.sleep(3)
+
+
+def test_the_first_episode_is_the_checked_one():
+    plan = P.bank()["planned"][0]; rounds = P.planned(1); assert [[r["key"] for r in rd["rows"]] for rd in rounds] == list(plan.values())
+    assert P.same_subject(rounds) == 0 and [len(r["rows"]) for r in rounds] == [r["ep"] for r in P.ROUNDS] and P.planned(len(P.bank()["planned"]) + 1) is None
+    for rd in rounds:
+        lv = [P.LEVELS.index(r["difficulty"]) for r in rd["rows"]]; assert lv == sorted(lv)
+        if rd["key"] != "truth": at_ = [r["right"] for r in rd["rows"]]; assert all(a != b for a, b in zip(at_, at_[1:])) and max(map(at_.count, range(4))) <= 4
+    odd = [r["kind"] for r in rounds[2]["rows"]]; assert odd.count("flag") == 6
+    assert P.planned(1, used={plan["quick"][0]}) is None
+
+
+def test_worksheets_do_not_bring_back_a_puzzle_of_the_pub_quiz():
+    import worksheet_long as WL
+    day = dt.date(2027, 1, 2); pack = next(p for p in WL.WS.load_packs() if p.get("cat") == "food"); gone = [WL.seen_key(pack, q) for q in pack["questions"][:15]]
+    WL.mark_seen(gone, day); assert not set(gone) & {q["key"] for p in WL.fresh_packs(10, day) for q in p["questions"]}
+    assert not set(gone) & {r["key"] for r in P.pools(P.load_used() | WL.seen(day), set())["emoji"]} and set(gone) <= {r["key"] for r in P.pools(set(), set())["emoji"]}
+    assert WL.seen(day + dt.timedelta(days=59)) == set(gone) and not WL.seen(day + dt.timedelta(days=61))
+
+
+def test_never_a_season_and_only_started_from_known_places():
     assert "pub" in LQ.ONE_OFFS and "pub" not in LQ.SEASON_SPECS
     d = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
     for k in range(400): assert LQ.season_due(d + dt.timedelta(days=k), []) != "pub"
@@ -196,7 +278,7 @@ def test_off_unless_asked_for():
     by_push = [l for l in wf.splitlines() if "--special pub" in l]  # only the smoke render of a push, and a push never uploads or saves state
     assert len(by_push) == 1 and 'if [ "$GITHUB_EVENT_NAME" = "push" ]' in by_push[0] and "--per-round 1" in by_push[0]
     assert "TEST: ${{ github.event_name == 'push'" in wf and wf.count("if: env.TEST != 'true' && env.DRY != 'true'") == 2
-    assert not [f.name for f in (ROOT / "src").glob("*.py") if f.name not in ("pub_quiz.py", "longform_quiz.py") and "pub_quiz" in f.read_text(encoding="utf-8")]
+    assert not [f.name for f in (ROOT / "src").glob("*.py") if f.name not in ("pub_quiz.py", "longform_quiz.py", "worksheet_long.py") and "pub_quiz" in f.read_text(encoding="utf-8")]
 
 
 def fake_build(rounds, voice, out, tts_, seed):

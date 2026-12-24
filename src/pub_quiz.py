@@ -11,10 +11,13 @@ Everything comes from our own banks: data/original_trivia.json (the DONORS theme
 data/flags_master.json and data/pub_quiz.json (true or false lines, odd one out rows). Used rows are kept in
 state/used_pub_quiz.json; bank questions also count as used for the themed quiz. capacity() says how many episodes are left.
 
-Only by hand: longform-quiz.yml with special = pub (longform_quiz.py --special pub). Never by date, never as a bandit arm.
-CLI: python src/pub_quiz.py        episodes left per round and in all
+When: the Wednesday slot of longform-quiz on 30 December 2026 and then every second Wednesday (due(), longform_quiz.pub_turn), in place of
+the episode that slot had, never on top of it. Any fault gives the slot back to the normal themed quiz. It stops by itself when the
+themed quizzes do clearly better after 28 days (verdict(), docs/pub-quiz.md) or when a round has no new rows. By hand: special = pub.
+CLI: python src/pub_quiz.py             episodes left per round and in all, the next dates
+     python src/pub_quiz.py --verdict   the numbers after 28 days and what the rule says
 """
-import datetime as dt, functools, json, os, random, re, subprocess, sys
+import contextlib, datetime as dt, functools, json, os, random, re, signal, subprocess, sys
 from collections import Counter
 from pathlib import Path
 import numpy as np
@@ -31,6 +34,10 @@ ROOT = Path(__file__).resolve().parent.parent
 W, H, FPS = 1920, 1080, 24
 BANK, USED = ROOT / "data" / "pub_quiz.json", "used_pub_quiz.json"
 KIND = "pub"
+FIRST, EVERY = dt.date(2026, 12, 30), 14   # first Wednesday slot, days between two pub quizzes
+SLOT_H = 14                                # UTC hour of the slot (longform-quiz.yml); a late cron or catchup may run up to a day after it
+VOICE = "af_heart"                         # one host for every pub quiz: the best-graded English voice (docs/quiz-design.md)
+JUDGE_DAYS, JUDGE_SLACK = 28, 7            # numbers of a video count from the first daily report in this window of its age
 LEAVE_AT = 262.0                 # s, average view of our 49-question quiz: the third game must have started by then
 OLD_PACE = 14.0                  # s per question in that quiz
 MIN_SEC, MAX_SEC = 720, 870      # the channel cannot upload over 15 minutes
@@ -95,7 +102,10 @@ def load_used():
 def pools(used=None, bank_used=None):
     """{round key: [unused rows]}. A row has key, difficulty and what its round draws. Bank questions are shared by three rounds:
     those with a true or false line are kept for that round, and hard ones for the final."""
-    used = load_used() if used is None else used; theme = Q.theme_pool(bank_used)
+    if used is None:
+        import worksheet_long as WL
+        used = load_used() | WL.seen()  # emoji puzzles of a worksheet or picture episode in the last 60 days
+    theme = Q.theme_pool(bank_used)
     qs = {q["id"]: q for t in DONORS for q in theme.get(t, []) if q["id"] not in bank()["skip"]}
     said = {s["id"] for s in bank()["statements"]}; out = {}
     out["quick"] = [dict(q, key=i) for i, q in qs.items() if i not in said and q["difficulty"] != "hard"]
@@ -107,7 +117,7 @@ def pools(used=None, bank_used=None):
                 why=r["why"], ask="Which one is the odd one out?", hint=r["hint"]) for r in bank()["odd_pictures"]]
     odd += [dict(key="odd:" + "-".join(r["flags"]) + "+" + r["odd"], kind="flag", items=r["flags"] + [r["odd"]], at=3, answer=flags()[r["odd"]]["name"],
                  difficulty=r["level"], place=r["place"], why=f"The other three are in {r['place']}. This one is in {region(r['odd'])}.",
-                 ask=f"Three of these countries are in {r['place']}. Which one is not?", hint="") for r in bank()["odd_flags"]]
+                 ask=f"Which country is not in {r['place']}?", say=f"{flags()[r['odd']]['name']}. It's in {region(r['odd'])}.", hint="") for r in bank()["odd_flags"]]
     out["odd"] = odd
     return {k: [r for r in v if r["key"] not in used] for k, v in out.items()}
 
@@ -182,17 +192,35 @@ def draw_rounds(rng, per=None, used=None, bank_used=None):
     k = (n["truth"] + 1) // 2; truth = [r for v, m in ((True, k), (False, n["truth"] - k)) for r in take([x for x in p["truth"] if x["true"] is v], m, rng)]
     rng.shuffle(truth); truth.sort(key=lambda r: LEVELS.index(r["difficulty"]))
     final = spread(take(p["final"], n["final"], rng), "theme")
-    for r, rows in zip(ROUNDS, (quick, spread(emoji, "cat"), spread(odd, "kind"), truth, final)):
-        out.append(dict(r, rows=[prepare(dict(x), r["key"], rng) for x in rows]))
+    return dress(dict(zip((r["key"] for r in ROUNDS), (quick, spread(emoji, "cat"), spread(odd, "kind"), truth, final))), rng)
+
+
+def dress(rows, rng):
+    """{round key: rows} -> the rounds of an episode. The right answer moves over A to D: never the same place twice in a row."""
+    from quiz_formats import answer_slots
+    out = []
+    for r in ROUNDS:
+        got = rows[r["key"]]; at = answer_slots(len(got), rng); out.append(dict(r, rows=[prepare(dict(x), r["key"], rng, a) for x, a in zip(got, at)]))
     return out
 
 
-def prepare(r, key, rng):
+def planned(nr, used=None, bank_used=None):
+    """The rounds of episode nr that were chosen and checked by hand ("planned" in the bank), or None: not planned, or a row is gone."""
+    plan = bank().get("planned", [])
+    if nr > len(plan): return None
+    p = pools(used, bank_used); by = {k: {r["key"]: r for r in v} for k, v in p.items()}
+    try: rows = {k: [by[k][i] for i in ids] for k, ids in plan[nr - 1].items()}
+    except KeyError as e: print(f"pub quiz {nr}: planned row {e} is gone or used, drawing the episode"); return None
+    return dress(rows, random.Random(f"pub:{nr}"))
+
+
+def prepare(r, key, rng, at=None):
+    """at: the place (0 to 3) of the right answer, None = anywhere."""
     r["cd"] = CLOCK[key][r["difficulty"]]
     if key == "truth": r["right"] = 0 if r["true"] else 1; return r
-    if key == "odd":
-        o = list(range(4)); rng.shuffle(o); r["items"] = [r["items"][i] for i in o]; r["right"] = o.index(r["at"]); return r
-    r["show"] = rng.sample(r["options"], len(r["options"])); r["right"] = r["show"].index(r["answer"]); return r
+    if key == "odd": right, rest = r["items"][r["at"]], [x for k, x in enumerate(r["items"]) if k != r["at"]]
+    else: right, rest = r["answer"], [x for x in r["options"] if x != r["answer"]]
+    rng.shuffle(rest); r["right"] = rng.randrange(4) if at is None else at; rest.insert(r["right"], right); r["items" if key == "odd" else "show"] = rest; return r
 
 
 def total_points(rounds): return sum(len(r["rows"]) * r["pts"] for r in rounds)
@@ -321,7 +349,7 @@ class Scene:
         tw = d.textlength(t, font=f); d.rounded_rectangle((im.width / 2 - tw / 2 - 44, 38, im.width / 2 + tw / 2 + 44, 116), 38, fill=INK)
         d.text((im.width / 2, 77), t, font=f, fill=GOLD, anchor="mm")
         out = [self.sp(im, W / 2, 180 + 260, "card", i)]
-        return out + [self.sp(self.option(i, k, 432, 210, self.st(r, k, end), rows=2, size=54, top=True), 60 + 216 + k * 456, 845, "opt", i, k, end) for k in range(4)]
+        return out + [self.sp(self.option(i, k, 432, 236, self.st(r, k, end), rows=2, size=54, top=True), 60 + 216 + k * 456, 838, "opt", i, k, end) for k in range(4)]
 
     def odd(self, i, end):
         """Four picture cards in a row; at the end three keep together and one steps out."""
@@ -367,7 +395,7 @@ class Scene:
         return out + [self.sp(self.option(i, k, 432, 220, self.st(r, k, state == "end"), fill=(44, 44, 66), ink=(255, 255, 255), rows=3, size=54, top=True), 60 + 216 + k * 456, y, "opt", i, k, state) for k in range(4)]
 
     # ---- one frame of question i, lt seconds into "ask", "count" or "end" (final: "ask" lasts until the choices show)
-    def question(self, i, phase, lt, rules=False):
+    def question(self, i, phase, lt):
         k, r = self.flat[i - 1]; key = self.rounds[k]["key"]; end = phase == "end"
         state = "end" if end else "on" if phase == "count" else "ask"
         draw = getattr(self, key); got = self.keep((i, state if key == "final" else end), lambda: draw(i, state if key == "final" else end))
@@ -386,10 +414,10 @@ class Scene:
             s = sp.pop(no + r["right"]); s.scale = 1.02 + 0.07 * (1 - A.prog(lt, 0.12, 0.3)) * A.ease_out_cubic(A.prog(lt, 0, 0.12))
             if key == "odd": s.dy = -26 * A.ease_out_cubic(A.prog(lt, 0, 0.3))
             if key == "truth": s.scale -= 0.02
-            sp.append(s); t = f"Keep score: {len(self.rounds)} rounds, {self.n} questions, {total_points(self.rounds)} points" if rules else self.line(i)
+            sp.append(s); t = self.line(i)
             if t:
-                e = A.ease_out_cubic(A.prog(lt, 0.15, 0.35)); f = self.keep(("fact", i, rules), lambda: self.fact(i, t, label="SCORE" if rules else {"odd": "WHY", "truth": None if r.get("true") else (r.get("label") or r["answer"]).upper()}.get(key, "FACT") if key in ("quick", "final", "odd", "truth") else None))
-                f = f.moved(0, (1 - e) * 80); f.key = f.key + (rules,); f.alpha = e; sp.append(f)
+                e = A.ease_out_cubic(A.prog(lt, 0.15, 0.35)); f = self.keep(("fact", i), lambda: self.fact(i, t, label={"odd": "WHY", "truth": None if r.get("true") else (r.get("label") or r["answer"]).upper()}.get(key, "FACT") if key in ("quick", "final", "odd", "truth") else None))
+                f = f.moved(0, (1 - e) * 80); f.alpha = e; sp.append(f)
         return A.compose(bg, sp)
 
     def line(self, i):
@@ -424,6 +452,24 @@ class Scene:
             x = x0 + j * (cw + 24); hh = 90 + (h - 190) * p / top; y = y0 + h - 70 - hh; done = j <= k
             d.rounded_rectangle((x, y, x + cw, y0 + h - 70), 22, fill=GOLD if done else (70, 72, 98)); d.text((x + cw / 2, y + 46), str(p), font=font("Black", 60), fill=INK if done else (190, 192, 210), anchor="mm")
             d.text((x + cw / 2, y0 + h - 34), f"R{j + 1}", font=font("Black", 44), fill=(255, 255, 255), anchor="mm")
+
+    def menu(self, lt, du):
+        """After question 1: the five games side by side, each under its own step of the progress line, lit when the voice names it."""
+        on = sum(lt >= du * a for a in MENU_AT)
+        def base():
+            im = Image.new("RGB", (W, H), (22, 24, 48)); d = ImageDraw.Draw(im); d.text((W / 2, 130), "5 ROUNDS, 5 GAMES", font=font("Black", 118), fill=(255, 255, 255), anchor="mm")
+            t = f"{self.n} QUESTIONS   {total_points(self.rounds)} POINTS"; d.rounded_rectangle((W / 2 - 560, 890, W / 2 + 560, 1010), 60, fill=GOLD); d.text((W / 2, 950), t, font=font("Black", 66), fill=INK, anchor="mm"); return im
+        def panel(k, lit):
+            rd = self.rounds[k]; c = shape(344, 580, 36, tuple(int(x * 0.92) for x in rd["cols"][0]) if rd["key"] != "final" else (6, 6, 12), GOLD if rd["key"] == "final" and lit else None)
+            ink = INK if rd["key"] == "emoji" else (255, 255, 255); e = icon(rd["key"], 250); c.alpha_composite(e, ((c.width - e.width) // 2, 60)); text_box(c, (26, 350, c.width - 26, 560), rd["name"].upper(), "Black", 60, ink, 3, 36)
+            if not lit: c.alpha_composite(Image.composite(Image.new("RGBA", c.size, (22, 24, 48, 185)), Image.new("RGBA", c.size, (0, 0, 0, 0)), c.getchannel("A").point(lambda v: 255 if v > 200 else 0)))
+            return c
+        out = []
+        for k in range(len(self.rounds)):
+            lit = k < on; s = self.sp(self.keep(("panel", k, lit), lambda: panel(k, lit)), 60 + k * 364 + 172, 520, "menu", k, lit); s = s.moved()
+            if lit: s.scale = 1 + 0.07 * (1 - A.prog(lt - du * MENU_AT[k], 0.12, 0.3)) * A.ease_out_cubic(A.prog(lt - du * MENU_AT[k], 0, 0.12))
+            out.append(s)
+        return A.compose(self.keep("menu", base), out)
 
     def score(self, k, lt):
         """After round k: how many, what that means, and the points so far."""
@@ -469,6 +515,23 @@ def bands(p):
     return [(f"{a}-{b - 1}" if b - 1 > a else str(a), t) for a, b, t in zip(c, c[1:], ("Warming up", "Solid", "Strong", "Unstoppable")) if b > a]
 
 
+def icon(key, size, pair=("\U0001f9e9", "\U0001f50d")):
+    """A square sign of one game (menu card): question mark, two emojis, four tiles, tick and cross, the 3 of the final."""
+    import quiz_formats as QF
+    im = Image.new("RGBA", (300, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if key == "quick": d.text((150, 150), "?", font=font("Black", 300), fill=(255, 255, 255), anchor="mm")
+    elif key == "emoji":
+        for c, x, y in zip(pair, (0, 120), (0, 120)): e = QF.emoji_img(c, 180); im.alpha_composite(e, (x, y))
+    elif key == "odd":
+        for j in range(4):
+            x, y = 30 + j % 2 * 130, 30 + j // 2 * 130
+            if j == 2: d.ellipse((x, y, x + 110, y + 110), fill=GOLD)
+            else: d.rounded_rectangle((x, y, x + 110, y + 110), 18, fill=(255, 255, 255))
+    elif key == "truth": tick(d, 95, 80, 66, (255, 255, 255), 30); cross(d, 205, 220, 56, (255, 255, 255), 30)
+    else: d.text((150, 150), "3", font=font("Black", 300), fill=GOLD, anchor="mm")
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def sign(key):
     """A small picture of the game for its bridge card."""
     im = Image.new("RGBA", (1100, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -497,7 +560,7 @@ def say_line(key, r):
     is on screen). The final: the fact only where a short checked line exists. Round one: the answer alone."""
     a = r["answer"].rstrip(".")
     if key == "truth": return f"True. {r.get('why_short') or r['why']}" if r["true"] else f"False. {r['tell']}"
-    if key == "odd": return f"{a}. {r['why']}"
+    if key == "odd": return r.get("say") or f"{a}. {r['why']}"  # flags: the strip on screen has the whole sentence
     return a + ("!" if key == "emoji" else ".") + (" " + r["why_short"] if r.get("why_short") and key == "final" else "")
 
 
@@ -529,8 +592,7 @@ def timeline(rounds, voice, tts):
             read = min(4.0, max(2.0, len(shown.split()) * 0.25)) + 0.4 if shown else 0
             du = max(1.5, end - t + 0.45, read); segs.append((t, du, "end", i)); t += du
             if i == 1:
-                du = say(f"One point if you had it. Keep score: {len(rounds)} rounds, and every round is a different game.", t) + 0.35 - t
-                segs.append((t, du, "rules", i)); t += du
+                clips.append((t, whoosh(0.3))); du = say(MENU_SAY, t + 0.1) + 0.3 - t; segs.append((t, du, "menu", None)); t += du
     chapters.append((t, "Final score"))
     end = say(f"That's it. The final was worth up to {len(rounds[-1]['rows']) * rounds[-1]['pts']} points. Add up your {len(rounds)} rounds. How many did you get, out of {tot}?", t + 0.4)
     a = tts("Tell us your total in the comments, and which round was your best.", voice)
@@ -543,14 +605,18 @@ def third_game(segs, rounds):
     first = 1 + sum(len(r["rows"]) for r in rounds[:2]); return next(s[0] for s in segs if s[2] == "ask" and s[3] == first)
 
 
+MENU_SAY = "One point if you had it. Next: emoji codes, odd one out, true or false, and a final worth three points an answer. Keep score!"
+MENU_AT = (0.0, 0.24, 0.38, 0.5, 0.64)   # share of the menu line at which each panel lights up, about when the voice names that round
+
+
 def frame(sc, seg, lt):
     """The picture lt seconds into a segment, and whether it still moves."""
     _, du, kind, data = seg
     if kind == "score": return sc.score(data, lt), lt < 0.35
     if kind == "bridge": return sc.bridge(data, lt), lt < 1.2
     if kind == "outro": return sc.outro(), False
+    if kind == "menu": return sc.menu(lt, du), lt < du * MENU_AT[-1] + 0.5
     r = sc.flat[data - 1][1]
-    if kind == "rules": return sc.question(data, "end", 9.0, rules=True), False
     if kind == "end": return sc.question(data, "end", lt), lt < 0.7
     final = sc.rounds[sc.flat[data - 1][0]]["key"] == "final"
     if kind == "ask": return sc.clock(sc.question(data, "ask", lt), data, 0, OPEN if final else r["cd"], "ask"), lt < 0.7
@@ -586,36 +652,121 @@ def build(rounds, voice, out_path, tts, seed):
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
                           "-af", flag_longform.loudness(wav), "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
-    for raw in frames(Scene(rounds, seed), segs, total): p.stdin.write(raw)
-    p.stdin.close(); p.wait(); wav.unlink()
+    try:
+        for raw in frames(Scene(rounds, seed), segs, total): p.stdin.write(raw)
+        p.stdin.close(); p.wait()
+    finally:
+        if p.poll() is None: p.kill(); p.wait()
+        wav.unlink(missing_ok=True)
     if p.returncode: raise RuntimeError("ffmpeg failed")
+    check_file(out_path, total)
     return total, chapters, segs
 
 
+def check_file(path, total):
+    """Raises when the finished file is not a whole video with a voice in it, so that the themed quiz takes the slot."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    got = {k: float(v) for k, _, v in (l.strip().partition(",") for l in r.stdout.splitlines()) if re.fullmatch(r"[\d.]+", v)}
+    if set(got) != {"video", "audio"} or max(abs(v - total) for v in got.values()) > 1.5: raise RuntimeError(f"broken file: {got}, {total:.1f} s planned")
+    v = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", v)
+    if not m or float(m[1]) < -32: raise RuntimeError(f"no sound in the file: {m and m[0]}")
+
+
+@contextlib.contextmanager
+def time_limit(sec=45 * 60):
+    """A hanging render ends in an error after 45 of the job's 90 minutes: enough time left for the themed quiz."""
+    if not hasattr(signal, "SIGALRM"): yield; return
+    def stop(*_): raise TimeoutError(f"pub quiz took longer than {sec / 60:.0f} minutes")
+    old = signal.signal(signal.SIGALRM, stop); signal.alarm(sec)
+    try: yield
+    finally: signal.alarm(0); signal.signal(signal.SIGALRM, old)
+
+
+# ---------------- when, and when not any more ----------------
+def slot_start(now):
+    """The Wednesday slot this run belongs to, or None. A run counts for it from 1 h before the cron time to 23 h after it."""
+    t = now - dt.timedelta(hours=SLOT_H - 1); day = t.date(); n = (day - FIRST).days
+    return dt.datetime(day.year, day.month, day.day, SLOT_H - 1, tzinfo=dt.timezone.utc) if n >= 0 and n % EVERY == 0 else None
+
+
+def is_pub(m): return (m.get("arms") or {}).get("lq_len") == KIND
+
+
+def due(now, made):
+    """True when the running slot is a pub quiz slot that has no pub quiz yet, the banks hold a whole episode and the rule says go on."""
+    slot = slot_start(now)
+    if slot is None or any(is_pub(m) and dt.datetime.fromisoformat(m["created"]) >= slot for m in made): return False
+    if not capacity()[1]: print("pub quiz: its turn, but a round has no new rows left (python src/pub_quiz.py): normal episode"); return False
+    try: say, why = verdict()
+    except Exception as e: say, why = "wait", f"numbers not read ({str(e)[:120]})"
+    print(f"pub quiz rule: {say}, {why}"); return say != "stop"
+
+
+def results(videos, hist):
+    """{"pub": [...], "themed": [...]}: (title, views, minutes watched) of every quiz that reached 28 days, both from the first daily
+    report (state/report_history.json) in which it was 28 to 35 days old, so that every video is measured at the same age."""
+    out = {"pub": [], "themed": []}
+    for v in videos:
+        arms = v.get("arms") or {}; kind = "pub" if is_pub(v) else "themed" if arms.get("quiz_theme") else None
+        if not kind or v.get("dead") or not v.get("published"): continue
+        day = dt.datetime.fromisoformat(v["published"]).date()
+        for n in range(JUDGE_DAYS, JUDGE_DAYS + JUDGE_SLACK + 1):
+            snap = hist.get((day + dt.timedelta(days=n)).isoformat()) or {}; views = (snap.get("quiz_long") or {}).get(v["id"])
+            if views is None: continue
+            out[kind].append((v.get("title", v["id"]), views, (snap.get("_watch_quiz_long") or {}).get(v["id"], 0.0))); break
+    return out
+
+
+def verdict(videos=None, hist=None):
+    """(go | stop | wait, reason). Middle views and middle minutes watched at 28 days, pub quizzes against themed quizzes.
+    Two of each are needed. Two or three pub quizzes: stop only when BOTH numbers are under two thirds of the themed ones (so few
+    videos differ that much by chance). From four on: stop when both are lower at all. Otherwise it goes on."""
+    read = lambda n: json.loads((ROOT / "state" / n).read_text(encoding="utf-8"))
+    got = results(read("videos_quiz_long.json") if videos is None else videos, read("report_history.json") if hist is None else hist)
+    p, t = got["pub"], got["themed"]
+    if len(p) < 2 or len(t) < 2: return "wait", f"{len(p)} pub and {len(t)} themed quizzes have their {JUDGE_DAYS} days, two of each are needed"
+    mid = lambda rows, k: float(np.median([r[k] for r in rows])); share = 1.0 if len(p) >= 4 else 2 / 3
+    pv, pm, tv, tm = mid(p, 1), mid(p, 2), mid(t, 1), mid(t, 2)
+    nums = f"{len(p)} pub quizzes: middle {pv:.0f} views, {pm:.0f} min; {len(t)} themed: {tv:.0f} views, {tm:.0f} min"
+    return ("stop" if pv < share * tv and pm < share * tm else "go"), nums
+
+
 # ---------------- texts and thumbnail ----------------
-TITLES = ["Pub Quiz: {n} Questions and Answers in 5 Different Rounds", "Pub Quiz at Home: 5 Rounds, 5 Games, {p} Points",
-          "How Many of {p} Points Can You Get? Pub Quiz With 5 Different Rounds"]
-THUMB_LINE = "5 ROUNDS. READY?"
-THUMB_EMOJI = ["\U0001f9c0\U0001f354", "\U0001f43a\U0001f98a", "\U0001f988\U0001f42c"]
+# The names of the games stand in the title: on the one small channel with quizzes of this kind (docs/pub-quiz.md) every title does that.
+TITLES = ["Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More", "5 Round Pub Quiz: Emojis, Flags, True or False and a Hard Final",
+          "Pub Quiz: {n} Questions, 5 Different Games (Emojis, Flags, True or False)"]
+THUMB_LINE = "5-ROUND PUB QUIZ"
+ART = {"\u2694": "crossed_swords", "\U0001f54a": "dove", "\U0001f577": "spider", "\U0001f981": "lion", "\U0001f418": "elephant", "\U0001f419": "octopus",
+       "\U0001f989": "owl", "\U0001f355": "pizza", "\U0001f354": "hamburger", "\U0001f451": "crown", "\U0001f525": "fire", "\U0001f9c0": "cheese_wedge", "\U0001f353": "strawberry"}
 
 
-def thumbnail(path, ep=0):
-    """1280x720: five leaning strips in the colours of the rounds, a sign in each, three words below."""
-    import quiz_formats as QF
-    w, h = 1280, 720; im = Image.new("RGB", (w, h), (22, 24, 48)); cols = [(32, 88, 220), (255, 206, 70), (0, 142, 134), (206, 46, 60), (18, 18, 28)]
-    for k, c in enumerate(cols):
-        x = -60 + k * 270; m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).polygon([(x + 90, 0), (x + 350, 0), (x + 260, 460), (x, 460)], fill=255); im.paste(c, (0, 0), m)
-    d = ImageDraw.Draw(im); mid = [115 + k * 262 for k in range(5)]
-    d.text((mid[0] + 10, 235), "?", font=font("Black", 300), fill=(255, 255, 255), anchor="mm")
-    a, b = THUMB_EMOJI[ep % len(THUMB_EMOJI)]; x = mid[1]
-    for c, y in ((a, 40), (b, 240)): e = QF.emoji_img(c, 180); im.paste(e, (int(x - e.width / 2 + (24 if y < 100 else -20)), y), e)
-    for j in range(4):
-        px, py = mid[2] - 92 + j % 2 * 100 + (20 if j < 2 else -14), 122 + j // 2 * 112
-        if j == 2: d.ellipse((px, py, px + 86, py + 86), fill=GOLD)
-        else: d.rounded_rectangle((px, py, px + 86, py + 86), 14, fill=(255, 255, 255))
-    tick(d, mid[3] + 26, 140, 62, (255, 255, 255), 30); cross(d, mid[3] - 18, 325, 52, (255, 255, 255), 30)
-    d.text((mid[4] + 2, 235), "3", font=font("Black", 270), fill=GOLD, anchor="mm")
-    f = fit_lines(THUMB_LINE, "Black", 170, 1190, 200, 1)[0]; d.text((w / 2, 582), THUMB_LINE, font=f, fill=GOLD, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
+def art(ch, size):
+    """A large picture of one emoji: the drawn set of the other quiz thumbnails where it has it, else the emoji font."""
+    import quiz_formats as QF, thumbs
+    f = ART.get(ch) and thumbs.find_subject(f"quiz/{ART[ch]}")
+    if not f: return QF.emoji_img(ch, size)
+    im = Image.open(f).convert("RGBA"); im = im.crop(im.getchannel("A").getbbox()); s = size / max(im.size)
+    return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+
+
+def thumb_puzzle(rounds):
+    """Two emojis of a puzzle that really is in this episode, for the thumbnail: not a hard one, drawn pictures first."""
+    rows = [r for rd in rounds if rd["key"] == "emoji" for r in rd["rows"]]; two = lambda r: [c for c in r["emoji"] if c != "\ufe0f"]
+    ok = [r for r in rows if len(two(r)) == 2] or rows
+    return two(max(ok, key=lambda r: (sum(c in ART for c in two(r)), r["difficulty"] == "medium", r["difficulty"] == "easy")))[:2]
+
+
+def thumbnail(path, pair=("\u2694", "\U0001f54a")):
+    """1280x720: picture + picture = ?, a code from round two that can be solved on the spot, over one line of words."""
+    w, h = 1280, 720; im = Image.new("RGB", (w, h), (20, 22, 52)); d = ImageDraw.Draw(im); t, y0 = 376, 30; xs = (30, 452, 874)
+    for x, col in zip(xs, ((222, 44, 62), (30, 150, 236), (128, 78, 232))): d.rounded_rectangle((x, y0, x + t, y0 + t + 14), 44, fill=col)
+    for ch, x in zip(pair, xs):
+        e = art(ch, 320); im.paste(e, (x + (t - e.width) // 2, y0 + 7 + (t - e.height) // 2), e)
+    d.text((xs[2] + t / 2, y0 + t / 2 + 4), "?", font=font("Black", 400), fill=GOLD, anchor="mm", stroke_width=10, stroke_fill=INK)
+    for c, a, b in (("+", 0, 1), ("=", 1, 2)):
+        x = (xs[a] + t + xs[b]) / 2; d.ellipse((x - 58, y0 + 137, x + 58, y0 + 253), fill=(255, 255, 255)); d.text((x, y0 + 193), c, font=font("Black", 104), fill=INK, anchor="mm")
+    f = fit_lines(THUMB_LINE, "Black", 190, 1220, 220, 1)[0]; d.text((w / 2, 566), THUMB_LINE, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     im.save(path, quality=92)
 
 
@@ -631,14 +782,14 @@ def description(rounds, chapters, ts):
 
 
 def make(a, seed, rng, ep, made, made_p, out, now):
-    """longform_quiz.py --special pub. Never falls back to another episode: whoever starts it wants this one or nothing."""
-    from longform_quiz import ts, VOICES
+    """One episode. Raises on any fault and has then changed no state: by hand the run fails, in its own slot the themed quiz takes over."""
+    from longform_quiz import ts
     from make_video import tts_factory
     left, episodes = capacity(); print(f"pub quiz: {episodes} episode(s) left without repeats {left}")
     if not episodes: raise SystemExit("pub quiz: the banks do not hold a whole new episode, write more first (python src/pub_quiz.py)")
-    nr = 1 + sum((m.get("arms") or {}).get("lq_len") == KIND for m in made)
-    rounds = pick(random.Random(f"pub:{nr}"), a.per_round)  # own draw per episode: a retry after a dead run takes the same questions
-    test = a.per_round is not None; voice = rng.choice(VOICES); raw, memo = tts_factory(1.1), {}
+    nr = 1 + sum(map(is_pub, made)); full = a.per_round is None
+    rounds = full and planned(nr) or pick(random.Random(f"pub:{nr}"), a.per_round)  # own draw per episode: a retry after a dead run takes the same questions
+    test = a.per_round is not None; voice = VOICE; raw, memo = tts_factory(1.1), {}
     def tts(text, v):
         if (text, v) not in memo: memo[(text, v)] = raw(text, v)
         return memo[(text, v)]
@@ -646,7 +797,7 @@ def make(a, seed, rng, ep, made, made_p, out, now):
     print(f"pub plan: {n} questions = {est:.0f} s, round three starts at {third_game(segs, rounds):.0f} s, voice {voice}")
     if not test and not MIN_SEC <= est <= MAX_SEC: raise SystemExit(f"{est:.0f} s is outside {MIN_SEC}-{MAX_SEC} s")
     stamp = now.strftime("%Y%m%d-%H%M"); mp4, jpg = out / f"longquiz-pub-{stamp}.mp4", out / f"longquiz-pub-{stamp}.jpg"
-    dur, chapters, segs = build(rounds, voice, mp4, tts, seed); thumbnail(jpg, nr)
+    dur, chapters, segs = build(rounds, voice, mp4, tts, seed); thumbnail(jpg, thumb_puzzle(rounds))
     title = TITLES[(nr - 1) % len(TITLES)].format(n=n, p=total_points(rounds))
     arms = {"lq_len": KIND, "format": "longform_native", "theme": KIND, "voice": voice, "thumb_style": KIND}  # own values: no bandit arm
     keys = [r["key"] for rd in rounds for r in rd["rows"]]
@@ -657,6 +808,8 @@ def make(a, seed, rng, ep, made, made_p, out, now):
                      "general knowledge quiz", "quiz with answers", "family game night", "quiz"],
             "tiktok_caption": f"5 rounds, {total_points(rounds)} points. #pubquiz #quiz #trivia"}
     (out / f"longquiz-pub-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    import worksheet_long as WL
+    WL.mark_seen([r["key"] for rd in rounds for r in rd["rows"] if rd["key"] == "emoji"], now.date())  # the worksheet episodes draw from the same emoji packs
     Q.mark_used([r for rd in rounds for r in rd["rows"] if rd["key"] in ("quick", "truth", "final")])
     p = state_path(); p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(sorted(load_used() | set(keys)), ensure_ascii=False), encoding="utf-8")
     made.append({"ep": ep, "title": title, "arms": arms, "created": now.isoformat()})
@@ -665,4 +818,11 @@ def make(a, seed, rng, ep, made, made_p, out, now):
 
 
 if __name__ == "__main__":
-    left, n = capacity(); print("\n".join(f"{r['name']}: {left[r['key']]} episodes" for r in ROUNDS)); print(f"whole episodes left: {n}")
+    if "--verdict" in sys.argv:
+        read = lambda n: json.loads((ROOT / "state" / n).read_text(encoding="utf-8")); got = results(read("videos_quiz_long.json"), read("report_history.json"))
+        for k, rows in got.items():
+            for t, v, m in rows: print(f"{k}: {v} views, {m:.0f} min at {JUDGE_DAYS} days: {t}")
+        print("rule:", *verdict())
+    else:
+        left, n = capacity(); print("\n".join(f"{r['name']}: {left[r['key']]} episodes" for r in ROUNDS)); print(f"whole episodes left: {n}")
+        days = [FIRST + dt.timedelta(days=EVERY * k) for k in range(400)]; print("next slots:", ", ".join(f"{d:%a %d %b %Y}" for d in [x for x in days if x >= dt.date.today()][:n]))

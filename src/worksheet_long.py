@@ -6,12 +6,13 @@ Sheets 2, 5, 8 are picture packs (flags, real-or-fake flags, emoji movies) when 
 Each sheet is a YouTube chapter. Native content (not recut Shorts), so no reused-content risk.
 Called by longform_quiz.py (lq_len arm "worksheet"); `python src/worksheet_long.py out/x.mp4 --sheets 2` = local preview.
 """
-import itertools, math, random, subprocess, tempfile, time
+import datetime as dt, itertools, json, math, random, subprocess, tempfile, time
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 import anim as A
+import questions as Q
 import render as R
 import worksheet as WS
 
@@ -411,15 +412,54 @@ def picture_ok(qs):
         print("worksheet long: picture sheet skipped:", str(e)[:200]); return False
 
 
+# ---- what the last long quizzes asked: no question comes back within SEEN_DAYS (worksheet and picture episodes, src/pub_quiz.py)
+SEEN, SEEN_DAYS = "seen_long_quiz.json", 60
+
+
+def day_now(): return dt.date.today()
+
+
+def seen_path(): return Q.STATE.with_name(SEEN)
+
+
+def seen_key(pack, q):
+    """One name per question. A puzzle of the emoji packs has the name that src/pub_quiz.py uses, because both draw from them."""
+    if pack.get("cat"): return f"emoji:{pack['cat']}:{q['a']}"
+    return f"{pack['id']}:{q['a']}" if q.get("img") else f"{q['q']}:{q['a']}"  # a text question can stand in two packs
+
+
+def seen(today=None):
+    """Keys asked in a long quiz less than SEEN_DAYS days ago."""
+    p = seen_path(); d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    since = ((today or day_now()) - dt.timedelta(days=SEEN_DAYS)).isoformat(); return {k for k, day in d.items() if day > since}
+
+
+def mark_seen(keys, today=None):
+    today = today or day_now(); p = seen_path(); d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    old = (today - dt.timedelta(days=2 * SEEN_DAYS)).isoformat(); d = {k: v for k, v in d.items() if v > old}; d.update({k: today.isoformat() for k in keys})
+    p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+
+
+def fresh_packs(per, today=None):
+    """The packs of the season without what was seen lately; a pack that cannot fill a sheet any more is left out."""
+    gone = seen(today); out = []
+    for p in WS.load_packs():
+        p = {**p, "questions": [{**q, "key": seen_key(p, q)} for q in p["questions"]]}
+        p["questions"] = [q for q in p["questions"] if q["key"] not in gone]
+        if len(p["questions"]) >= per: out.append(p)
+    return out
+
+
 def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
     """n_sheets different packs, each easy -> hard, order random. With pictures, sheets 2, 5, 8 (every PICTURE_EVERY-th,
     from the 2nd) are picture packs (flags / real-or-fake flags / emoji) when they render; else text packs."""
-    packs = [p for p in WS.load_packs() if len(p["questions"]) >= per and _in_season(p) and not p.get("shorts_only")]
+    packs = [p for p in fresh_packs(per) if _in_season(p) and not p.get("shorts_only")]
     text = [p for p in packs if not WS.is_picture_pack(p)]
     pics = [p for p in packs if WS.is_picture_pack(p) and WS._renderable(p)] if pictures else []
     rng.shuffle(pics)
     slots = [i for i in range(1, n_sheets, PICTURE_EVERY)][: len(pics)]
-    chosen = rng.sample(text, min(n_sheets - len(slots), len(text)))
+    if len(text) < n_sheets - len(slots): raise ValueError(f"only {len(text)} text packs with {per} questions not asked in the last {SEEN_DAYS} days")
+    chosen = rng.sample(text, n_sheets - len(slots))
     out = [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
     for i, p in zip(slots, pics):
         qs = WS.pick_questions(p, rng, per)
@@ -441,7 +481,9 @@ def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):
     """lq_len "picture": every sheet a picture pack (flags / real-or-fake flags / emoji). Each pack is split into as many
     sheets as it has questions for, no question twice; packs alternate (round robin) so two sheets of one pack never
     follow each other when avoidable. Raises if fewer than min_sheets (default: n_sheets // 2, >= 1) render."""
-    pics = [p for p in WS.load_packs() if WS.is_picture_pack(p) and WS._renderable(p)]
+    pics = [p for p in fresh_packs(per) if WS.is_picture_pack(p) and WS._renderable(p)]
+    if n_sheets >= len(TITLE_PACKS) and (lost := TITLE_PACKS - {p["id"] for p in pics if p["id"] in TITLE_PACKS}) and min_sheets is None:
+        raise ValueError(f"the title names {sorted(lost)}: nothing new left there for {SEEN_DAYS} days")
     rng.shuffle(pics)
     # The episode is called "Guess the Flag & Emoji Quiz" / "Flags, Fake Flags & Emoji Movies": with more packs than sheets, the packs the
     # titles name are always in it (2026-12-23, 13 picture packs for 8 sheets), spread between the others.
@@ -472,8 +514,7 @@ def pick_picture_sheets(rng, n_sheets=8, per=WS.N_Q, min_sheets=None):
 
 def _in_season(pack):
     try:
-        import datetime as dt
-        return WS._in_season(pack, dt.date.today())
+        return WS._in_season(pack, day_now())
     except Exception:
         return True
 
