@@ -10,7 +10,7 @@ def hair(r):   # scraped to the skull, one elastic, then a stiff brush with a fl
     a, b, c = .20, .185, .19; base = r["base"]; C = Clay("#F3E3A1"); line = free(lambda P: -((P[:, 2] * .80 + P[:, 1]) + .060 - .34 * np.abs(P[:, 0]) - .012 * np.cos(P[:, 0] * 30)), [-9] * 3, [9] * 3)
     shell_hair(C, base, r["s"], .011, both(line, half((0, 0, -.115), (0, .25, 1)), free(lambda P: .02 - np.linalg.norm((P - (0, .1, 0)) * (1, 1, 0), axis=1), [-9] * 3, [9] * 3)), "#F3E3A1"); C.add(cap((0, .025, c * .9), (0, .025, c * 1.10), .050, .036), k=.03)
     C.tint(free(lambda P: line.f(P) + .050 + .018 * np.sin(np.arctan2(P[:, 0], P[:, 1] - .025) * 23), [-9] * 3, [9] * 3), "#F3E3A1", .001, 0); C.tint(free(lambda P: -line.f(P) - .040 + .006 * np.sin(np.arctan2(P[:, 0], P[:, 1] - .025) * 58 + 2 * wob(P, .03, 2)), [-9] * 3, [9] * 3), "#3A2A1E", .075, .97)
-    C.bump(lambda P: .0016 * np.sin(np.arctan2(P[:, 0], P[:, 1] - .025) * 58 + 1.2 * np.sin(P[:, 2] * 25))); C.mesh(mat(None, .36, coat=.25), .0026, r["head"], "scalp"); Clay("#111114").add(ring((0, .025, c * 1.10), .040, .0135)).add(ring((0, .025, c * 1.10 + .016), .038, .010), k=.004).mesh(mat(None, .7, feel="knit"), .0025, r["head"], "elastic")
+    C.bump(lambda P: .0018 * np.clip(-line.f(P) * 22, 0, 1) * np.sin(np.arctan2(P[:, 0], P[:, 1] - .025) * 58 + 1.2 * np.sin(P[:, 2] * 25))); C.mesh(mat(None, .36, coat=.25), .0026, r["head"], "scalp"); Clay("#111114").add(ring((0, .025, c * 1.10), .040, .0135)).add(ring((0, .025, c * 1.10 + .016), .038, .010), k=.004).mesh(mat(None, .7, feel="knit"), .0025, r["head"], "elastic")
     rnd = np.random.RandomState(3); P = []; z0, z1 = c * 1.12, c + .385
     for i in range(620):
         k = math.sqrt((i + .5) / 620); t = i * 2.39996; x, y = k * math.cos(t), k * math.sin(t); u = np.linspace(0, 1, 9); flare = u ** 1.12; X = x * (.028 + .182 * flare) + rnd.normal() * .004 * u; Y = .025 + y * (.028 + .110 * flare) + rnd.normal() * .004 * u; top = z1 + rnd.uniform(-.003, .003)
@@ -36,7 +36,6 @@ def donna(at=(0, 0, 0), turn=0, pose=None, face=None, h=.0045, number=True, size
         L = Clay(WOOL)   # lapels, front edge, buttons, pocket
         for q in (-1, 1):
             up_ = lambda *k: [(q * x, z - .50) for x, z in k]; lay(L, b, patch(b, up_((.014, .955), (.066, 1.135), (.062, 1.21), (.118, 1.21), (.150, 1.135), (.128, 1.105), (.168, 1.090)), .010, .002)); lay(L, b, patch(b, up_((.13, .672), (.275, .672), (.275, .636), (.13, .636)), .007, .003))
-            C2 = Clay("#33374f"); lay(C2, b, patch(b, up_((.118, 1.106), (.149, 1.128), (.151, 1.124), (.120, 1.102)), .0108)); C2.mesh(m, .002, up, "notch")
         L.add(path([V(.004, float(f(.004, z)) - .001, z - .50) for z in np.linspace(.96, .56, 8)], .0045), k=.002); L.mesh(m, .003, up, "lapels")
         cyl(.012, .006, mat("#c9a34a", .25, metal=1), (.03, float(f(.03, .625)) - .008, .125), (PI / 2, 0, 0), up)
         if number:
@@ -82,7 +81,7 @@ def drip(loc):
 
 
 def colleague(i, at, turn=0, face=None, pose=None):
-    S = [dict(w=.28, h=.32, skin="#e8b796", top="#c8dbe6", bottom="#4a4152", brow=("#8a3f1c", .008, 1), iris="#3f7a5a", nose=(.026, .055, -.12), sh=(.18, 1.26, .062)), dict(w=.30, h=.31, skin="#5f3b28", top="#c98f2e", bottom="#2d2f3c", brow=("#120c0a", .008, 1), lip="#6b3029", sh=(.165, 1.22, .056), hc=1.45), dict(w=.27, h=.35, skin="#d79f78", top="#8b4a6a", bottom="#2f3a4c", brow=("#5d5a58", .009, 1), nose=(.032, .050, -.16), age=1.1, sh=(.185, 1.30, .064), hc=1.56)][i]
+    S = [dict(w=.28, h=.32, skin="#d99f7c", top="#8fb4c9", bottom="#4a4152", brow=("#8a3f1c", .008, 1), iris="#3f7a5a", nose=(.026, .055, -.12), sh=(.18, 1.26, .062)), dict(w=.30, h=.31, skin="#5f3b28", top="#c98f2e", bottom="#2d2f3c", brow=("#120c0a", .008, 1), lip="#6b3029", sh=(.165, 1.22, .056), hc=1.45), dict(w=.27, h=.35, skin="#d79f78", top="#8b4a6a", bottom="#2f3a4c", brow=("#5d5a58", .009, 1), nose=(.032, .050, -.16), age=1.1, sh=(.185, 1.30, .064), hc=1.56)][i]
     bow = dict(hands=dict(L=((-.03, -.20, .86), (-1, .2, 0), (.6, -.1, -.7), (.6, .5, .4), "relax"), R=((.04, -.235, .87), (1, .2, 0), (-.6, -.1, -.7), (-.6, .5, .4), "relax")), head=(24, 0, 0)); ha = [cap_hair("#8a3f1c", d=.026, wave=.006), cap_hair("#120c0a", d=.045, wave=.008), cap_hair("#8a8784", d=.014, bald=.13)][i]
     def ex(r): ha(r); collar(r["up"], r["Z"]((0, 0, r["body"]["sh"][1] + .055))[2], .066, "#f3f3ee"); tie(r["up"], r["torso"], r["Z"]((0, 0, r["body"]["sh"][1] + .025))[2], .10, ("#1f5c6e", "#7a2436", "#2c2f55")[i], .026, .014, ("#e8c14a", "#d98a5a", "#a9b6e8")[i])
     return human({**S, "seed": i + 2}, {**bow, **(pose or {})}, {**dict(up=-14, lo=-9, smile=-.25, brow=(.004, 8)), **(face or {})}, at, turn, .006, extra=ex, hh=.004)
@@ -118,8 +117,8 @@ def frame_():
     ambient("#5a7fa8", .30); office(); donna((.045, -.10, 0), 0, dict(head=(-5, 0, 3)), dict(up=(40, 46), lo=-34, gaze=(0, 6), brow=((0, .010), (0, -4)), smile=.36, skew=.20, wide=1.15), h=.0042)
     colleague(0, (-.56, .95, 0), 12); colleague(1, (.64, .85, 0), -14, dict(up=(74, 60), lo=-62, gaze=(-34, -2), brow=(.022, 14), open=.020, round=1, wide=.5, smile=0), dict(head=(8, 0, 12))); colleague(2, (1.18, 1.45, 0), -20)
     spot((-3.0, -2.2, 2.35), (.2, .8, 1.25), 1300, 42, "#FFC98A", .5, .035); [box((1.3, .012, .075), mat("#e9dcc0", .6), V(-2.35, -1.60, 1.72 + .125 * i) , (0, 0, math.atan2(-2.35 + 3.0, 1) * -1), bev=0) for i in range(9)]   # low sun through a blind
-    area((-1.5, -2.8, 2.0), (.1, 0, 1.3), 74, .8, "#ffe6c4"); area((1.5, 1.2, 2.3), (0, 0, 1.4), 75, .5, "#ff7f3a"); area((-1.6, .3, 1.7), (0, -.1, 1.2), 34, .4, "#3fd6e0"); area((2.2, -2.4, 1.0), (0, 0, .9), 12, 1.4, "#8fb0ff"); area((0, .6, 2.9), (0, 2.5, 1.9), 42, 1.4, "#fff0d8")
-    area((-.3, -1.5, 2.9), (.05, -.1, 1.8), 26, .5, "#fff1c8", spread=60)
+    area((-1.5, -2.8, 2.0), (.1, 0, 1.3), 66, .8, "#ffe6c4"); area((1.5, 1.2, 2.3), (0, 0, 1.4), 75, .5, "#ff7f3a"); area((-1.6, .3, 1.7), (0, -.1, 1.2), 34, .4, "#3fd6e0"); area((2.2, -2.4, 1.0), (0, 0, .9), 12, 1.4, "#8fb0ff"); area((0, .6, 2.9), (0, 2.5, 1.9), 42, 1.4, "#fff0d8")
+    area((-.3, -1.5, 2.9), (.05, -.1, 1.8), 8, .4, "#fff1c8", spread=40)
     camera((0, -4.7, 1.02), (0, 0, 1.105), 78, focus=(0, -.3, 1.2), fstop=3.2); return 1080, 1920, dict(caption=dict(words="forty seconds", hot="forty", y=1058, cx=560))
 
 

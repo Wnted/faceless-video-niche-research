@@ -52,7 +52,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=
     if op > .012: ball((.017 * wide, .012, op * .22), mat("#c9654a", .35, sss=.2), (0, yy + .016, mz - op * .46), parent=he)
     for q, d in zip((-1, 1), D):
         a, d = V(q * .046, -.018, .050), unit(d); e = a + d * .080 + V(0, -.010, 0) * (d[2] > .5); m = (a + e) / 2 + V(q * .006, .006, 0); F_.add(ell(a, (.014, .014, .010)), RUST, k=.006).add(path(bez([a, m, e], 7), np.linspace(.0085, .0068, 7), .004), k=.004).add(ell(e - d * .014, .0105), RUST, k=.004)
-        g = V(gaze[0 if q < 0 else 1]) if hasattr(gaze[0], "__len__") else V(gaze); o = e + d * .010; b = ball(.0268, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64); ball(.0036, glowing("#ffffff", 2.4), o + unit((-.56, -.52, .72)) * .0262, parent=he, n=16); ball(.0018, glowing("#ffffff", 2), o + unit((.35, -.90, -.25)) * .0268, parent=he, n=12)
+        g = V(gaze[0 if q < 0 else 1]) if hasattr(gaze[0], "__len__") else V(gaze); o = e + d * .010; b = ball(.0268, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64); ball(.0034, glowing("#ffffff", 2.4), o + unit((-.36, -.76, .54)) * .0258, parent=he, n=16)
     speckle(F_, 0).mesh(sh, h, he, "stalks"); fe = feel or (((-.068, -.045, -.004), (-.125, -.065, .090), (-.250, -.040, .250)), ((.068, -.045, -.004), (.125, -.065, .090), (.250, -.040, .250)))
     for p in fe: pts = bez(p, 22); tubes([(pts, np.linspace(.0052, .0030, 22) * (1 + .10 * np.cos(np.arange(22) * PI)), [RUST, SPOT, RUST, "#e58a45"])], mat(None, .4, coat=.4), 12, he); ball(.0095, mat(RUST, .35, coat=.5), p[0], parent=he, n=24)
     # claws, held up like a man showing two fish
@@ -61,7 +61,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), mouth=(.0, .0), hands=
         o, d = cw[n]; o, d = Z(o), unit(d); M = frame(y=unit(V(0, 1, 0) - d * d[1]), z=d); s_ = Z(q * .100, -.012, .238); C = Clay(SHELL); e = (s_ + o) / 2 + V(q * .010, .004, -.034); fat = w > .1
         C.add(cap(s_, e, .013, .0145)).add(ell(e, .0165), RUST, k=.004).add(cap(e, o, .014, .016), k=.004).add(ell(o, .0185 if fat else .015), RUST, k=.004); g = lambda x, y, z: o + M @ V(x, y, z)
         C.add(ell(g(0, 0, hh * .34), (w * .47, w * .27, hh * .34), M), k=.008).add(ell(g(q * w * .12, 0, hh * .66), (w * .33, w * .215, hh * .345), M @ rot((0, q * -.10, 0))), k=.012); t = ell(g(-q * w * .26, -.002, hh * .64), (w * .19, w * .17, hh * .30), M @ rot((0, q * .10, 0)))   # hand, big finger, thumb
-        gap = path([g(-q * w * .06, -w * .3, hh * .38), g(-q * w * .13, -w * .3, hh * .62), g(-q * w * .06, -w * .3, hh * .97)], w * .035); gp = path([g(-q * w * .06, 0, hh * .40), g(-q * w * .13, 0, hh * .62), g(-q * w * .05, 0, hh * .99)], w * .030); C.add(t, k=.006); C.cut(free(lambda P, g_=gp.f, M=M, o=o: g_(((P - o) @ M * (1, 0, 1)) @ M.T + o), gp.lo - .05, gp.hi + .05), SPOT, k=.004)
+        gap = path([g(-q * w * .06, -w * .3, hh * .38), g(-q * w * .13, -w * .3, hh * .62), g(-q * w * .06, -w * .3, hh * .97)], w * .035); gp = path([g(-q * w * .06, 0, hh * .40), g(-q * w * .13, 0, hh * .62), g(-q * w * .05, 0, hh * .99)], w * .030); C.add(t, k=.006); C.cut(free(lambda P, g_=gp.f, M=M, o=o, w=w, hh=hh: (lambda k: np.maximum(g_((k * (1, 0, 1)) @ M.T + o), np.minimum(w * .13 - np.abs(k[:, 1]), hh * .60 - k[:, 2])))((P - o) @ M), gp.lo - .05, gp.hi + .05), SPOT, k=.004)
         for i in range(5 if fat else 4): z = hh * (.47 + .095 * i); C.add(ell(g(-q * w * (.085 if i % 2 else .115), -w * .17, z), w * (.035 if fat else .05)), CREAM, k=.002)
         C.tint(free(lambda P, o=o, d=d, hh=hh: hh * .96 - (P - o) @ d, [-9] * 3, [9] * 3), RUST, .035, .75); C.tint(ell(g(0, w * -.25, hh * .12), (w * .4, w * .2, hh * .10), M), CREAM, .02, .5); speckle(C, 0, .36)
         if blush: C.tint(free(lambda P, o=o, d=d, hh=hh: hh * .72 - (P - o) @ d, [-9] * 3, [9] * 3), "#D9583B", .05, blush)
@@ -117,7 +117,7 @@ def yvonne(at, turn=0, pose=None, face=None, h=.005):
 
 
 def kitchen(y):   # hot steel kitchen on the other side of the glass
-    steel = mat("#b9bcc0", .28, metal=1, feel="brushed"); box((5, .1, 3.2), tiles("#a8482e", "#b85a34", .16, "#5a2418", .25, False), (0, y + 1.9, 1.0)); box((5, .75, .06), steel, (0, y + .75, -.02)); box((5, .7, .9), mat("#4a4e57", .4, metal=.6), (0, y + .8, -.5)); box((5, .30, .04), steel, (0, y + 1.65, 1.02))
+    steel = mat("#b9bcc0", .28, metal=1, feel="brushed"); box((5, .1, 3.2), tiles("#27566a", "#2f6478", .16, "#173844", .25, False), (0, y + 1.9, 1.0)); box((5, .75, .06), steel, (0, y + .75, -.02)); box((5, .7, .9), mat("#4a4e57", .4, metal=.6), (0, y + .8, -.5)); box((5, .30, .04), steel, (0, y + 1.65, 1.02))
     for i, x in enumerate((-1.1, -.75, -.42, .5, .82, 1.2)): lathe([(1e-3, 0), (.10, 0), (.12, .16 + .04 * (i % 3)), (.115, .16 + .04 * (i % 3)), (1e-3, .15)], mat(("#c98a3a", "#b9bcc0", "#d9d4c8")[i % 3], .25, metal=1), (x, y + 1.62, 1.04))
     for x in (-.62, 0, .62): cyl(.012, 1.2, mat("#22242a", .4), (x, y + .85, .80)); lathe([(.03, .16), (.05, .13), (.13, 0), (.125, 0), (.045, .125)], mat("#d8472a", .3, coat=.6), (x, y + .85, .66)); ball(.05, glowing("#FF9A3C", 14), (x, y + .85, .69)); spot((x, y + .85, .66), (x, y + .75, 0), 45, 95, "#FF9A3C", .8, .05)
     return steel
@@ -158,18 +158,18 @@ def studio(w=1.0, bg="#d9a441"):
     cyc(bg, 1.0 * w); ambient("#c0a890", .30); area((-.9 * w, -1.2 * w, 1.35 * w), (0, 0, .28 * w), 36 * w * w, .55 * w, "#fff2de"); area((.85 * w, .55 * w, .8 * w), (0, 0, .3 * w), 16 * w * w, .35 * w, "#ff8a4a"); area((-.8 * w, .6 * w, .5 * w), (0, 0, .3 * w), 11 * w * w, .35 * w, "#3fe0d8"); area((.9 * w, -1.2 * w, .4 * w), (0, 0, .2 * w), 3 * w * w, .9 * w, "#a8c8ff")
 BG = "#2f7f86"
 def face():
-    studio(1, BG); craig(stalks="up", gaze=((5, 3), (-3, 3)), mouth=(.026, .55), wide=1.3, blush=.6, turn=-8, h=.0011); camera((-.02, -1.1, .40), (0, 0, .405), 95); return 1080, 1080, {}
+    studio(1, BG); craig(stalks="up", gaze=((5, 3), (-3, 3)), mouth=(.026, .55), wide=1.3, blush=.6, turn=-8, h=.0011); camera((-.02, -1.1, .40), (0, 0, .400), 118); return 1080, 1080, {}
 def front(clear=False):
     if not clear: studio(1, BG)
     else: ambient("#ffffff", 1)
-    craig(); camera((0, -2.2, .33), (.01, 0, .315), 88); return 540, 960, dict(clear=clear, samples=4) if clear else {}
-def side(): studio(1, BG); craig(turn=-90); camera((0, -2.2, .33), (.01, 0, .315), 88); return 540, 960, {}
+    craig(); camera((0, -2.2, .33), (.005, 0, .315), 76); return 540, 960, dict(clear=clear, samples=4) if clear else {}
+def side(): studio(1, BG); craig(turn=-90); camera((0, -2.2, .33), (.005, 0, .315), 76); return 540, 960, {}
 def feel(n):
     studio(1, BG)
     if n == 1: craig(stalks=((.10, -.65, .8), (-.10, -.65, .8)), gaze=(0, -4), mouth=(.018, .5), wide=1.2, hands=dict(L=((-.012, -.14, .245), (.9, .1, .2), "flat"), R=((.012, -.14, .245), (-.9, .1, .2), "flat")), turn=6)
     if n == 2: craig(stalks="cross", gaze=((10, 14), (-10, 14)), mouth=(.004, -.10), wide=.8, hands=dict(L=((-.004, -.118, .272), (0, 1, 0), "point")), head_e=(0, 7, 0), turn=-6)
     if n == 3: craig(stalks="droop", gaze=((-6, -22), (6, -22)), mouth=(.010, -.75), wide=.95, turn=4, head_e=(12, 0, 0), claws=dict(L=((-.150, -.055, .190), (-.55, -.45, .6)), R=((.150, -.055, .190), (.55, -.45, .6))), feel=(((-.068, -.045, -.004), (-.15, -.075, .03), (-.21, -.10, -.10)), ((.068, -.045, -.004), (.15, -.075, .03), (.21, -.10, -.10))))
-    camera((0, -1.5, .40), (0, 0, .375), 92); return 540, 540, {}
+    camera((0, -1.5, .40), (0, 0, .375), 84); return 540, 540, {}
 def friend():
     studio(1.9, BG); yvonne((.33, .30, 0), -10, dict(head=(4, 0, 6), lean=(0, 0, 0), hands=dict(L=((-.08, -.34, 1.10), (-1, 0, -.6), (-.7, -.5, .1), (0, 0, 1), "flat"), R=((.42, -.04, 1.00), (1, .3, 0), (-1, -.2, -.3), (0, 1, 0), "fist"))), dict(up=(34, 34), lo=-34, gaze=(-24, -14), brow=((.004, -.004), (6, -10)), skew=.10, smile=.12), h=.004)
     box((.62, .5, .94), mat("#e9dcc3", .5), (-.40, .05, .47), bev=.02); craig((-.40, -.06, .94), 20, stalks=((.25, -.1, 1), (.40, -.1, 1)), gaze=(22, 12), mouth=(.022, .5), wide=1.2, tie_=True, size=1.15); camera((0, -4.2, 1.38), (.06, 0, 1.36), 92); return 1090, 960, {}

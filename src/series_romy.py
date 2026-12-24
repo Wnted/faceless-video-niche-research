@@ -103,7 +103,7 @@ def frame_():
 
 BG = "#e48fa6"
 def studio(z=1.15): cyc(BG, 1.8); ambient("#c0a890", .32); area((-1.7, -3.0, 2.6), (.15, 0, z), 140, 1.2, "#fff0dc"); area((1.6, .9, 1.9), (0, 0, z), 60, .6, "#ff7a5a"); area((-1.5, 1.0, 1.5), (0, 0, z), 55, .6, "#5ad8f0"); area((1.8, -2.4, 1.0), (0, 0, z * .7), 12, 1.6, "#c8d8ff")
-def face(): studio(1.5); romy(turn=-8, face=dict(up=52, lo=-40, gaze=(20, 0), brow=((.006, .012), (6, 8)), open=.016, smile=.26, teeth="both", wide=1.25), hh=.0019); camera((-.03, -3.0, 1.56), (0, -.02, 1.545), 160); return 1080, 1080, {}
+def face(): studio(1.5); romy(turn=-8, face=dict(up=52, lo=-40, gaze=(20, 0), brow=((.006, .012), (6, 8)), open=.016, smile=.26, teeth="both", wide=1.25), hh=.0019); camera((-.03, -3.0, 1.56), (-.01, -.02, 1.535), 172); return 1080, 1080, {}
 def front(clear=False):
     if clear: ambient("#ffffff", 1)
     else: studio()

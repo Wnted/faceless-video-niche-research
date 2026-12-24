@@ -12,7 +12,7 @@ HEAD = dict(w=.30, h=.34, d=.30, skin="#C98F62", jaw=.86, jaw_z=-.42, jaw_h=.56,
 def head(sp, face=None, parent=None, h=.0028):
     s = {**HEAD, **sp}; f = {**FACE, **(face or {})}; a, b, c = s["w"] / 2, s["d"] / 2, s["h"] / 2; R = empty(parent=parent); C = Clay(s["skin"]); sk = V(col(s["skin"])); dark = tuple(sk * .45)
     C.add(ell((0, 0, .16 * c), (a, b, .84 * c))).add(ell((0, -.08 * b, s["jaw_z"] * c), (s["jaw"] * a, .80 * b, s["jaw_h"] * c)), k=.25 * c)
-    C.add(ell((0, -.62 * b, -.83 * c), (s["chin"] * a, .20 * b, .15 * c)), k=.12 * c)
+    C.add(ell((0, -.62 * b, -.83 * c), (s["chin"] * a, .20 * b, .17 * c)), k=.26 * c)
     for q in (-1, 1): C.add(ell((q * .56 * a, -.60 * b, -.20 * c), (s["cheek"] * a, .24 * b, .24 * c)), k=.2 * c)
     ex, ez, er = s["eye"][0] * a, s["eye"][1] * c, s["eye"][2]; ey = float(C.front(ex, ez)) + er * .42; W = f["wide"]
     for q in (-1, 1):
@@ -34,7 +34,9 @@ def head(sp, face=None, parent=None, h=.0028):
         su = lambda P, up=up, rel=rel: (lambda p: p[:, 2] * math.cos(up) + p[:, 1] * math.sin(up))(rel(P)); sl = lambda P, lo=lo, rel=rel: (lambda p: -p[:, 2] * math.cos(lo) - p[:, 1] * math.sin(lo))(rel(P))
         lid = tuple(sk * .80) if not s["shadow"] else col(s["shadow"])
         C.add(ell(o, er * 1.17), None, k=er * .55); C.tint(both(ell(o, er * 1.24), free(lambda P, su=su: -su(P), [-9] * 3, [9] * 3)), lid, er * .5, .75)
-        C.cut(free(lambda P, su=su, sl=sl, o=o: np.max([su(P), sl(P), np.linalg.norm(P - o, axis=1) - er * 1.6, P[:, 1] - o[1] + er * .15], 0), o - er * 1.6, o + er * 1.6), dark, er * .10)
+        C.cut(free(lambda P, su=su, sl=sl, o=o: np.max([su(P), sl(P), np.linalg.norm(P - o, axis=1) - er * 1.6, np.hypot(P[:, 0] - o[0], P[:, 2] - o[2]) - er * 1.05, P[:, 1] - o[1] + er * .15], 0), o - er * 1.6, o + er * 1.6), dark, er * .10)
+        if up <= lo:   # closed: one dark line of lashes
+            an = np.linspace(-1.25, 1.25, 11); m_ = (up + lo) / 2 - .12; L_ = np.stack([np.sin(an), -np.cos(an) * math.cos(m_), np.cos(an) * math.sin(m_)], 1) @ M.T * er * 1.175 + o; C.cut(path(L_, er * .055), "#1a0f0c", .003)
         if s["liner"]:
             t = s["liner"]; C.tint(free(lambda P, su=su, o=o, t=t: np.max([np.abs(su(P)) - t, np.linalg.norm(P - o, axis=1) - er * 1.35], 0), o - er * 2, o + er * 2), "#0b0709", .003)
             e = o + M @ V(q * er * 1.10, -er * .30, er * .06); C.tint(path([e - V(q * er * .25, er * .3, 0), e + V(q * er * .62, er * .30, er * .42)], [t * 1.5, t * .3]), "#0b0709", .003)
@@ -63,7 +65,7 @@ def head(sp, face=None, parent=None, h=.0028):
         T = Clay("#fbf5ea"); n = 8; tw = mw * 1.7 / n; th = max(op * .52, .010) if f["teeth"] != "both" else op * .5
         for r in ((1, -1) if f["teeth"] == "both" else (1,)):
             for i in range(n):
-                u = (i - (n - 1) / 2) * tw / mw; x = u * mw + (np.sign(u) * s["gap"] / 2); zz = (top(np.clip(u, -.9, .9)) + th * .15 - th / 2) if r > 0 else (bot(np.clip(u, -.9, .9)) - th * .15 + th / 2)
+                u = (i - (n - 1) / 2) * tw / mw; x = u * mw + (np.sign(u) * s["gap"] / 2); zz = (top(np.clip(u, -.9, .9)) + th * .15 - th / 2) if f["teeth"] != "both" else mid(np.clip(u, -.9, .9)) - op * .12 * arch(u) + r * th * .62   # clenched: the rows meet in one line
                 T.add(rbox((x, float(base.front(x, mz)) + .011 + .012 * u * u, float(zz)), (tw * .515, .0045, th * .62), .0030), k=.0004)
         T.mesh(mat(None, .2, coat=.6, sss=.1), min(h, .0014), R, "teeth")
     if op > .012 and f["tongue"]: ball((mw * .55, .025, op * .26), mat("#c8434a", .35, sss=.2), (0, y0 + .034, mz - op * .50), parent=R)
