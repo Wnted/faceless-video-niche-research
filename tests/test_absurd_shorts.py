@@ -57,7 +57,7 @@ def ready(s, folder):
 
 
 def test_switch_is_off_and_names_its_rule():
-    d = json.loads(C.SWITCH.read_text()); assert isinstance(d["on"], bool) and (ROOT / d["rule"]).exists() and d["gap"] >= 4 and d["max"] in (3, 6, 8)
+    d = json.loads(C.SWITCH.read_text()); assert isinstance(d["on"], bool) and (ROOT / d["rule"]).exists() and d["gap"] >= 4 and d["max"] in (3, 6, 8) and (d["channel"] or not d["on"])
 
 
 def test_pick(tmp_path):
@@ -65,6 +65,23 @@ def test_pick(tmp_path):
     assert C.pick([], "facts", on, **k)[1]["id"] == "abs-001" and C.pick([ab, no, no], "facts", on, **k)
     for made, ch, cfg in (([], "facts", {"on": False}), ([], "facts", {"on": 1}), ([], "quiz", on), ([ab, no], "facts", on), ([ab, ab, no, no], "facts", on)): assert C.pick(made, ch, cfg, **k) is None
     for r in ({"looked": ""}, {"heard": ""}, {"approved": ""}, {"sha256": "0"}, {"text": "0"}): p.write_text(json.dumps(s | {"render": s["render"] | r})); assert C.pick([], "facts", on, **k) is None
+
+
+def test_a_broken_setting_or_record_gives_the_normal_short(tmp_path):
+    k = dict(queue=tmp_path, folder=tmp_path); on = {"on": True, "channel": "facts"}
+    assert C.pick([{"arms": {"format": "absurd"}}], "facts", on | {"gap": "x"}, **k) is None and C.pick([{"arms": ["x"]}], "facts", on, **k) is None and C.pick([], "facts", {"on": True, "channel": ""}, **k) is None
+
+
+def test_the_rule_stops_the_test(tmp_path):
+    s = ready(ONE, tmp_path / "r"); q = tmp_path / "q"; q.mkdir(); (q / "abs-001.json").write_text(json.dumps(s)); on = {"on": True, "channel": "facts", "gap": 1, "max": 8}
+    v = lambda a, b=500: [{"published": f"2027-01-{i + 1:02d}", "views_24h": x, "arms": {"format": "absurd"} if i < len(a) else {}} for i, x in enumerate(a + [b] * 9)]
+    p = lambda n, vids: C.pick([{"arms": {"format": "absurd"}}] * n + [{"arms": {}}], "facts", on, queue=q, folder=tmp_path / "r", videos=vids)
+    assert p(2, []) and p(3, []) is None and p(3, v([500] * 3)) is None and p(3, v([100, 300, 900])) and p(3, v([900] * 3)) and p(6, v([100, 300, 900])) is None
+
+
+def test_captions_can_move_out_of_the_way():
+    pl = A.rough(ONE); assert A.cap_y(ONE, pl, .5) == ONE["lines"][0]["cap"] and A.cap_y(ONE, pl, pl["lines"][3][0] + .1) == A.CAP_Y
+    assert all(700 <= l.get("cap", A.CAP_Y) <= 1560 for s in S.values() for l in s["lines"])
 
 
 def test_written_rule():
@@ -95,6 +112,16 @@ def test_a_fault_gives_the_normal_short(tmp_path, monkeypatch):
     p = _picked(tmp_path); (tmp_path / "ready/abs-001.mp4").unlink()
     with pytest.raises(LookupError): _make(tmp_path, monkeypatch, p)
     assert not list((tmp_path / "out").iterdir()) and p[0].exists()
+
+
+def test_a_fault_before_the_video_gives_the_normal_short(tmp_path, monkeypatch):
+    import sys as y
+    monkeypatch.setitem(y.modules, "absurd_shorts", None)   # the import itself fails
+    with pytest.raises(LookupError): _make(tmp_path, monkeypatch, _picked(tmp_path))
+
+
+def test_the_inbox_needs_a_label_by_hand(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("TIKTOK_MODE", raising=False); _make(tmp_path, monkeypatch, _picked(tmp_path)); assert "::warning title=Label this TikTok by hand" in capsys.readouterr().out
 
 
 def test_off_means_the_normal_short(tmp_path, monkeypatch):

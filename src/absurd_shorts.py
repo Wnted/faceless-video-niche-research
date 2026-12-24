@@ -61,12 +61,17 @@ def cap_img(text):
     return _cap[text]
 
 
-def overlay(im, caps, t):
+def cap_y(s, pl, t):
+    """Height of the caption: "cap" of the line for a shot that needs the usual place itself."""
+    return next((l["cap"] for l, (a, _b, e) in zip(s["lines"], pl["lines"]) if a <= t < e and l.get("cap")), CAP_Y)
+
+
+def overlay(im, caps, t, y=CAP_Y):
     for a, b, text in caps:
         if a <= t < b:
             q = min(1, (t - a) / .10); c = cap_img(text); k = .86 + .14 * q
             if k < 1: c = c.resize((int(1080 * k), int(200 * k)), Image.BILINEAR)
-            im.paste(c, (540 - c.width // 2, CAP_Y - c.height // 2), c); break
+            im.paste(c, (540 - c.width // 2, y - c.height // 2), c); break
     return im
 
 
@@ -115,7 +120,7 @@ def finish(s, tmp, out_path):
     caps = captions(s, pl); ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-i", str(tmp / "a.wav"), "-c:v", "libx264", "-preset", "slow", "-crf", "22",
                            "-pix_fmt", "yuv420p", *pl["audio"], "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     for k in range(N):
-        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB"); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.LANCZOS); ff.stdin.write(overlay(im, caps, k / FPS).tobytes())
+        im = Image.open(fr / f"{k:05d}.jpg").convert("RGB"); im = im if im.size == (1080, 1920) else im.resize((1080, 1920), Image.LANCZOS); ff.stdin.write(overlay(im, caps, k / FPS, cap_y(s, pl, k / FPS)).tobytes())
     ff.stdin.close()
     if ff.wait(): raise RuntimeError("ffmpeg failed")
     return {"file": Path(out_path).name, "sha256": hashlib.sha256(Path(out_path).read_bytes()).hexdigest(), "text": C.text_key(s), "key": pl["key"], "seconds": round(pl["total"], 1), "shots": len(pl["shots"]), "looked": "", "heard": "", "approved": ""}
@@ -153,6 +158,7 @@ def make(a, seed, made, made_p, path, s):
         if mp4: mp4.unlink(missing_ok=True); mp4.with_suffix(".json").unlink(missing_ok=True)
         return False
     made.append({"ep": len(made) + 1, "title": meta["title"], "arms": arms, "fp": fp, "script": s["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()}); made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path); ready.unlink(missing_ok=True)
+    if os.environ.get("TIKTOK_MODE", "inbox") != "direct": print(f"::warning title=Label this TikTok by hand::{meta['title']} goes to the TikTok inbox without a label. Switch 'AI-generated content' on before posting it.")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": meta["title"]})); return True
 
 
@@ -176,7 +182,7 @@ def main():
         pl = rough(s); d = out / a.id; shutil.rmtree(d, ignore_errors=True); d.mkdir(); (d / "plan.json").write_text(json.dumps(pl)); caps = captions(s, pl); only = set(a.only.split(",")) - {""}
         want = {int((p["a"] + (k + .5) / a.look * (p["b"] - p["a"])) * FPS): f"{p['shot']} {(k + .5) / a.look:.2f}" for p in pl["shots"] if not only or p["shot"] in only for k in range(a.look)}
         blender(d / "plan.json", d / "frames", ",".join(map(str, sorted(want))) + ("," if len(want) == 1 else ""), a.scale, a.samples) if len(want) > 1 else None
-        tile([(overlay(Image.open(d / "frames" / f"{k:05d}.jpg").convert("RGB").resize((1080, 1920)), caps, k / FPS), want[k]) for k in sorted(want)], out / f"{a.id}-look.jpg", 8 if len(want) > 12 else 6); print(f"{pl['total']:.1f} s", out / f"{a.id}-look.jpg"); return
+        tile([(overlay(Image.open(d / "frames" / f"{k:05d}.jpg").convert("RGB").resize((1080, 1920)), caps, k / FPS, cap_y(s, pl, k / FPS)), want[k]) for k in sorted(want)], out / f"{a.id}-look.jpg", 8 if len(want) > 12 else 6); print(f"{pl['total']:.1f} s", out / f"{a.id}-look.jpg"); return
     if a.stage in ("all", "voice"):
         from make_video import tts_factory
         print(f"{a.id}: {prepare(s, tts_factory(SPEED), w)['total']:.1f} s")

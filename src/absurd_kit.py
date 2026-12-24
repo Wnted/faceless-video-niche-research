@@ -364,8 +364,14 @@ def meshes(root): return [o for o in [root, *root.children_recursive] if o.type 
 
 def ink_of(root, ink=None):
     """Everything of a thing in one dark colour. Returns the thing."""
-    for o in meshes(root): o.data.materials.clear(); o.data.materials.append(ink or INK())
+    for o in meshes(root):
+        if not o.get("eye"): o.data.materials.clear(); o.data.materials.append(ink or INK())
     return root
+
+
+def eye(parent, loc, r=.022):
+    """A white eye that stays white; on_wall moves it in front of the flat body."""
+    o = ball(r, mat("white", .3, emit=1.2), parent, loc, seg=12); o["eye"] = 1; return o
 
 
 def shade_fig(who="you", at=(0, 0, 0), turn=0.0, size=1.0, ink=None):
@@ -386,7 +392,13 @@ def nude_of_shadow(d):
 
 def on_wall(root, y, x=0.0, size=1.0, turn=-PI / 2):
     """Presses a thing flat on a wall at depth y, seen from the side."""
-    e = empty(None, (x, y, .03)); e.scale = (size, .012, size); root.parent = e; root.location = (0, 0, 0); root.rotation_euler = (0, 0, turn); ink_of(root); return e
+    e = empty(None, (x, y, .03)); e.scale = (size, .012, size); root.parent = e; root.location = (0, 0, 0); root.rotation_euler = (0, 0, turn); ink_of(root); eyes_out(root); return e
+
+
+def eyes_out(root):
+    """The sideways distance of the eyes times 12, because the body is pressed flat."""
+    for o in root.children_recursive:
+        if o.get("eye"): k = 1 if abs(o.location.y) > abs(o.location.x) and o["eye"] == 2 else 0; o.location[k] *= 14
 
 
 def duck(at=(0, 0, 0), turn=0.0, size=1.0):
@@ -394,7 +406,7 @@ def duck(at=(0, 0, 0), turn=0.0, size=1.0):
     root = empty(None, at); root.rotation_euler = (0, 0, turn); root.scale = (size,) * 3; k = INK(); d = {"root": root}; body = empty(root, (0, 0, .22)); d["body"] = body
     ball(.15, k, body, scale=(.85, 1.35, .85)); t = cyl(.075, .17, k, body, (0, .22, .07), seg=14, r2=.01); t.rotation_euler = (-1.0, 0, 0); neck = empty(body, (0, -.13, .06)); d["neck"] = neck; capsule(.050, .17, k, neck, (0, -.02, .09), 14); h = empty(neck, (0, -.04, .22)); d["head"] = h; ball(.085, k, h, seg=20)
     ball(.055, k, h, (0, -.115, -.015), scale=(1, 1.35, .22), seg=16); d["bill"] = empty(h, (0, -.06, -.035)); ball(.050, k, d["bill"], (0, -.055, 0), scale=(1, 1.35, .20), seg=16)
-    for s in (-1, 1): ball(.018, mat("white", .3, emit=1.2), h, (s * .070, -.040, .025), seg=10); leg = empty(root, (s * .05, 0, .12)); d["leg" + "LR"[s > 0]] = leg; cyl(.013, .12, k, leg, (0, 0, -.05), seg=8); ball(.05, k, leg, (0, -.03, -.11), scale=(.9, 1.4, .2), seg=12)
+    for s in (-1, 1): eye(h, (s * .070, -.040, .025), .018); leg = empty(root, (s * .05, 0, .12)); d["leg" + "LR"[s > 0]] = leg; cyl(.013, .12, k, leg, (0, 0, -.05), seg=8); ball(.05, k, leg, (0, -.03, -.11), scale=(.9, 1.4, .2), seg=12)
     return d
 
 
@@ -404,5 +416,5 @@ def giraffe():
     for y in (-.30, -.20, .28, .38): g = empty(root, (0, y, 1.15)); capsule(.050, .95, k, g, (0, 0, -.55), 12); d["legs"].append(g)
     o = ball(.30, k, root, (0, .04, 1.32), scale=(.7, 1.6, .85)); o.rotation_euler = (-.22, 0, 0); n = empty(root, (0, -.32, 1.45)); d["neck"] = n; c = capsule(.090, 1.25, k, n, (0, -.17, .62), 16, taper=.7); c.rotation_euler = (.26, 0, 0); h = empty(n, (0, -.36, 1.32)); d["head"] = h
     ball(.115, k, h, scale=(.8, 1.15, .85)); ball(.080, k, h, (0, -.15, -.05), scale=(.85, 1.5, .8))
-    for s in (-1, 1): capsule(.016, .10, k, h, (s * .03, .03 + s * .02, .14), 8); ball(.022, k, h, (s * .03, .03 + s * .02, .21), seg=8); ball(.04, k, h, (s * .06, .10, .07), scale=(.6, 1.7, .6), seg=10)
+    for s in (-1, 1): eye(h, (s * .075, -.05, .03), .026); capsule(.016, .10, k, h, (s * .03, .03 + s * .02, .14), 8); ball(.022, k, h, (s * .03, .03 + s * .02, .21), seg=8); ball(.04, k, h, (s * .06, .10, .07), scale=(.6, 1.7, .6), seg=10)
     t = empty(root, (0, .50, 1.38)); d["tail"] = t; capsule(.018, .5, k, t, (0, .06, -.25), 8); ball(.045, k, t, (0, .08, -.55), scale=(.8, .8, 1.6), seg=10); return d

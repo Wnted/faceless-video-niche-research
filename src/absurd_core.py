@@ -3,12 +3,14 @@
 A script (scripts/absurd/queue/abs-NNN.json) is pure nonsense told seriously, so it has no facts and no sources. Each line has
   text   what the voice says ("" = a silent shot, then "hold" is its length)      say   other spelling for the voice only
   shots  [[name of a function in src/absurd_scenes.py, start as a share of the line]]     hold  seconds the picture stays after the words
+  cap    height of the caption in pixels of 1920, for a shot that needs the usual place itself
   sfx    [[time as a share of the spoken line, effect of src/absurd_sfx.py or src/sfx.py, volume]]"""
 import datetime, hashlib, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE, READY, SWITCH = ROOT / "scripts/absurd/queue", ROOT / "scripts/absurd/ready", ROOT / "data/absurd_shorts.json"
+FIRST = 3   # size of the test
 LABEL = "Absurd fiction. Nothing in this video is true."
 
 
@@ -63,12 +65,21 @@ def switch():
     return d if isinstance(d, dict) else {"on": False}
 
 
-def pick(made, channel="facts", cfg=None, queue=None, folder=None):
+def pick(made, channel="facts", cfg=None, queue=None, folder=None, videos=None):
+    """_pick, or None on any fault in it: a broken file of this test must never cost the slot its normal Short."""
+    try: return _pick(made, channel, cfg, queue, folder, videos)
+    except Exception as x: print("no absurd Short, picking one failed:", repr(x)[:300]); return None
+
+
+def _pick(made, channel, cfg, queue, folder, videos):
     """(path, script) when the next Short of this channel should be an absurd story, else None. made = state/made_<channel>.json records."""
     cfg = cfg or switch()
-    if cfg.get("on") is not True or cfg.get("channel", "facts") != channel: return None
+    if cfg.get("on") is not True or (cfg.get("channel") or None) != channel: return None
     fmts = [str((m.get("arms") or {}).get("format") or "") for m in made if isinstance(m, dict)]
     if fmts.count("absurd") >= int(cfg.get("max", 3)): return None
+    if fmts.count("absurd") >= FIRST:  # after the first three the written rule decides here too
+        word, why = verdict(past_views(channel) if videos is None else videos); n = fmts.count("absurd")
+        if not (word == "CONTINUE" or word == "MORE" and n < 2 * FIRST or word == "WAIT" and n > FIRST and n < 2 * FIRST): print(f"no absurd Short, the rule says {word}: {why}"); return None
     since = next((i for i, f in enumerate(reversed(fmts)) if f == "absurd"), None)
     if since is not None and since < int(cfg.get("gap", 6)): return None
     for p in sorted(Path(queue or QUEUE).glob("*.json")):
@@ -77,6 +88,9 @@ def pick(made, channel="facts", cfg=None, queue=None, folder=None):
         if not bad: return p, s
         print(f"absurd script {p.name} skipped: {bad[0]}")
     return None
+
+
+def past_views(channel): return json.loads((ROOT / f"state/videos_{channel}.json").read_text(encoding="utf-8"))
 
 
 def verdict(videos):
@@ -95,7 +109,9 @@ def verdict(videos):
 
 if __name__ == "__main__":  # python src/absurd_core.py checks every script; --verdict: the rule; --heard | --looked | --approved abs-001 "name"
     import sys
-    if "--verdict" in sys.argv: print(*verdict(json.loads((ROOT / f"state/videos_{switch().get('channel', 'facts')}.json").read_text(encoding="utf-8"))), sep=": "); sys.exit()
+    if "--verdict" in sys.argv:
+        if not switch().get("channel"): sys.exit("no channel is set in data/absurd_shorts.json")
+        print(*verdict(past_views(switch()["channel"])), sep=": "); sys.exit()
     if sys.argv[1:2] in (["--heard"], ["--looked"], ["--approved"]):
         p = QUEUE / f"{sys.argv[2]}.json"; s = json.loads(p.read_text(encoding="utf-8")); who = sys.argv[3].strip()
         if not who or not s.get("render"): sys.exit("a name and a finished video are needed")

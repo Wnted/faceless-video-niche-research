@@ -1,6 +1,6 @@
 {
  "on": false,
- "channel": "facts",
+ "channel": "",
  "gap": 6,
  "max": 3,
  "rule": "docs/absurd-shorts.md"

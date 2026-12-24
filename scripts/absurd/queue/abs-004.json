@@ -36,7 +36,8 @@
      0.26
     ]
    ],
-   "hold": 0.35
+   "hold": 0.35,
+   "cap": 1540
   },
   {
    "text": "He works for somebody taller now.",
@@ -58,7 +59,8 @@
      0.12
     ]
    ],
-   "hold": 0.2
+   "hold": 0.2,
+   "cap": 1540
   },
   {
    "text": "So I put up a sign.",
@@ -227,7 +229,8 @@
      0.26
     ]
    ],
-   "hold": 0.9
+   "hold": 0.9,
+   "cap": 1470
   },
   {
    "text": "And none of them work nights.",
@@ -276,7 +279,8 @@
      0.12
     ]
    ],
-   "hold": 0.2
+   "hold": 0.2,
+   "cap": 1540
   },
   {
    "text": "He went to the dentist.",
@@ -397,7 +401,8 @@
      0.24
     ]
    ],
-   "hold": 0.55
+   "hold": 0.55,
+   "cap": 1540
   },
   {
    "text": "He was looking for somebody.",
@@ -431,7 +436,8 @@
      0.4
     ]
    ],
-   "hold": 0.3
+   "hold": 0.3,
+   "cap": 1540
   },
   {
    "text": "I start on Monday.",
@@ -453,7 +459,8 @@
      0.2
     ]
    ],
-   "hold": 2.0
+   "hold": 2.0,
+   "cap": 1470
   }
  ]
 }

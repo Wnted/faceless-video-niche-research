@@ -5,7 +5,7 @@ name: absurd-shorts
 on:
   workflow_dispatch:
     inputs:
-      ids: {description: 'stories to render, e.g. ["abs-001","abs-002"]', default: '["abs-001","abs-002","abs-003"]', type: string}
+      ids: {description: 'stories to render, e.g. ["abs-001","abs-002"]', default: '["abs-001","abs-002","abs-004"]', type: string}
 permissions: {contents: read}
 jobs:
   voice:

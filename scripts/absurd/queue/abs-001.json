@@ -26,11 +26,22 @@
      0.18
     ],
     [
+     0.12,
+     "meow",
+     0.2
+    ],
+    [
+     0.3,
+     "rise",
+     0.16
+    ],
+    [
      0.55,
      "pop2",
      0.2
     ]
-   ]
+   ],
+   "cap": 1500
   },
   {
    "text": "So she returned it.",
@@ -65,7 +76,7 @@
    "hold": 1.15
   },
   {
-   "text": "The shop gave her four fifty.",
+   "text": "The shop gave her four fifty. It flew away.",
    "shots": [
     [
      "four_fifty",
@@ -79,11 +90,17 @@
      0.3
     ],
     [
-     0.4,
+     0.3,
      "coins",
      0.2
+    ],
+    [
+     0.62,
+     "rise",
+     0.18
     ]
-   ]
+   ],
+   "hold": 0.2
   },
   {
    "text": "Walking the dog got harder.",
@@ -152,7 +169,7 @@
    "hold": 0.35
   },
   {
-   "text": "Our football match ended nil nil,",
+   "text": "Our football match has no result.",
    "shots": [
     [
      "match_up",
@@ -168,7 +185,7 @@
    ]
   },
   {
-   "text": "because nobody came down for the second half.",
+   "text": "Nobody came down for the second half.",
    "shots": [
     [
      "second_half",
@@ -184,7 +201,7 @@
    ]
   },
   {
-   "text": "The cow lost six hundred kilos in one afternoon.",
+   "text": "The cow weighs nothing now. She told everyone.",
    "shots": [
     [
      "cow_scale",
@@ -193,36 +210,37 @@
    ],
    "sfx": [
     [
-     0.1,
-     "moo",
-     0.28
-    ],
-    [
-     0.55,
+     0.05,
      "tick",
      0.2
+    ],
+    [
+     0.15,
+     "tick",
+     0.2
+    ],
+    [
+     0.25,
+     "tick",
+     0.2
+    ],
+    [
+     0.35,
+     "tick",
+     0.2
+    ],
+    [
+     0.45,
+     "bell",
+     0.18
     ],
     [
      0.62,
-     "tick",
-     0.2
-    ],
-    [
-     0.69,
-     "tick",
-     0.2
-    ],
-    [
-     0.76,
-     "tick",
-     0.2
-    ],
-    [
-     0.86,
-     "bell",
-     0.18
+     "moo",
+     0.3
     ]
-   ]
+   ],
+   "hold": 0.35
   },
   {
    "text": "And the cat still landed on its feet.",
