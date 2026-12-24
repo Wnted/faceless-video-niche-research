@@ -1,45 +1,86 @@
 {
  "id": "214",
  "topic": "everyday objects and technology",
- "title": "Why Did Building the Brooklyn Bridge Paralyze Its Engineer?",
- "hook": "Building the Brooklyn Bridge left its chief engineer partly paralyzed.",
- "hook_text": "BRIDGE PARALYZED HIM",
+ "title": "Why the Brooklyn Bridge's Builder Needed a Telescope",
+ "hook": "The man who built the Brooklyn Bridge watched it rise through a telescope.",
+ "hook_text": "WATCHED BY TELESCOPE",
  "pattern": "fix_chain",
- "hook_visual": "river bridge construction",
- "claim": "Building the Brooklyn Bridge left chief engineer Washington Roebling paralyzed by caisson disease",
+ "hook_visual": "brooklyn bridge",
+ "claim": "Chief engineer Washington Roebling, partly paralyzed by the bends, watched the Brooklyn Bridge being built through a telescope",
  "lines": [
   {
-   "text": "The designer, John Roebling, never saw it built. A boat crushed his foot in 1869, and he died three weeks later.",
-   "visual": "ferry boat",
-   "label": "1869"
+   "text": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
+   "visual": "blueprint drawing",
+   "label": "1869",
+   "visual2": "old bridge construction",
+   "clips": [
+    "pb:145599",
+    "pb:42701",
+    "pb:131965"
+   ]
   },
   {
-   "text": "His son Washington took over. Workers had to dig down through the riverbed, so engineers sank giant boxes full of compressed air to keep the river out.",
-   "visual": "underwater construction",
-   "label": "CAISSON"
+   "text": "To dig under the river, his workers climbed into giant boxes full of compressed air.",
+   "visual": "tunnel workers digging",
+   "label": "GIANT AIR BOXES",
+   "visual2": "air bubbles underwater",
+   "clips": [
+    "pb:49883",
+    "pb:120729",
+    "pb:125805"
+   ]
   },
   {
-   "text": "On the Manhattan side they went down 78 feet. At that depth, the air was squeezed to more than three times normal pressure.",
-   "visual": "deep excavation",
-   "label": "3X PRESSURE"
+   "text": "Seventy-eight feet down, the air was squeezed to more than three times normal pressure.",
+   "visual": "pressure gauge",
+   "label": "3X PRESSURE",
+   "visual2": "digging tunnel",
+   "clips": [
+    "pb:383141",
+    "pb:219423",
+    "pb:121625"
+   ]
   },
   {
-   "text": "Men who came back up too fast got crippling pain, and some died. They called it caisson disease. Now we call it the bends.",
-   "visual": "worker in pain",
-   "label": "THE BENDS"
+   "text": "Men who came back up too fast got crippling pain, and some died. Now we call it the bends.",
+   "visual": "knee pain",
+   "label": "THE BENDS",
+   "visual2": "deep sea diver",
+   "clips": [
+    "pb:130239",
+    "pb:229071",
+    "pb:189735"
+   ]
   },
   {
-   "text": "Washington got it too, and stayed partly paralyzed. So he watched the work from home through a telescope.",
-   "visual": "telescope window"
+   "text": "Roebling got it too, and stayed partly paralyzed. So he watched from his bedroom, through a telescope.",
+   "visual": "man looking through telescope",
+   "visual2": "brass telescope",
+   "clips": [
+    "pb:143990",
+    "pb:19799",
+    "pb:7260"
+   ]
   },
   {
-   "text": "His wife Emily carried on for him. She checked the plans, visited the site and met the contractors until the bridge opened in 1883.",
-   "visual": "Brooklyn Bridge",
-   "label": "EMILY"
+   "text": "His wife Emily carried his orders to the builders, until the bridge opened in 1883.",
+   "visual": "woman writing letter",
+   "label": "EMILY",
+   "visual2": "brooklyn bridge walk",
+   "clips": [
+    "pb:43459",
+    "pb:107240",
+    "pb:64919"
+   ]
   },
   {
-   "text": "The fix came too late for him. Decades later, scientists worked out that you just have to come up slowly.",
-   "visual": "scuba diver ascending"
+   "text": "And she got the first ride across it, with a rooster in her lap.",
+   "visual": "rooster",
+   "label": "A ROOSTER",
+   "clips": [
+    "pb:190144",
+    "pb:105226"
+   ]
   }
  ],
  "insight": {
@@ -83,10 +124,11 @@
    "name": "HISTORY, Construction of the Brooklyn Bridge took 14 years and multiple lives",
    "url": "https://www.history.com/articles/brooklyn-bridge-construction-deaths",
    "lines": [
-    1,
+    0,
     2,
     4,
-    5
+    5,
+    6
    ],
    "checked": "opened"
   },
@@ -113,6 +155,19 @@
   "changed_pass_1": [
    "'paralyzed' -> 'partly paralyzed' in the story",
    "pressure calculated"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "hook, title and claim: the telescope (HISTORY, two of the pages: 'forced to watch with a telescope', 'watching with a telescope and conveying instructions through his wife')",
+    "last line new: 'Emily Roebling was given the first ride over the completed bridge, with a rooster, a symbol of victory, in her lap' (HISTORY, Brooklyn Bridge)",
+    "cut: John Roebling's foot, what Emily checked, when the cure was found"
+   ]
+  }
+ },
+ "order": 206.1,
+ "hook_clips": [
+  "pb:86347"
+ ]
 }

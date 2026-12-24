@@ -2,7 +2,7 @@
  "id": "216",
  "topic": "the human body and everyday science",
  "title": "What If You Never Slept Again?",
- "hook": "After 24 hours awake, your brain works about as badly as a drunk one.",
+ "hook": "Stay awake for 24 hours, and you perform like a drunk.",
  "hook_text": "LIKE BEING DRUNK",
  "pattern": "what_if",
  "hook_visual": "tired man at night",
@@ -12,17 +12,27 @@
  "claim": "After 24 hours awake you perform about as badly as with 0.10 percent blood alcohol",
  "lines": [
   {
-   "text": "In the 1960s, a teenager named Randy Gardner stayed awake for 264 hours. That is eleven days.",
+   "text": "Tests put it level with 0.10 percent blood alcohol, enough to count as a drunk driver.",
+   "visual": "driving at night",
+   "label": "0.10%",
+   "clips": [
+    "pb:243",
+    "pb:35277",
+    "pb:5715"
+   ]
+  },
+  {
+   "text": "Now stretch that to eleven days. In the 1960s, a teenager named Randy Gardner stayed awake for 264 hours.",
    "visual": "teenager awake at night",
+   "label": "264 HOURS",
    "clips": [
     "pb:54162",
     "pb:285663",
     "pb:137660"
-   ],
-   "label": "264 HOURS"
+   ]
   },
   {
-   "text": "It messed with his mind. He even started to hallucinate.",
+   "text": "His mind slipped, and he started to hallucinate.",
    "visual": "blurry street lights at night",
    "clips": [
     "pb:6456",
@@ -31,49 +41,39 @@
    ]
   },
   {
-   "text": "One day is enough to hurt you. After 24 hours awake, people perform like someone with a blood alcohol level of 0.10 percent.",
-   "visual": "driving at night",
-   "clips": [
-    "pb:243",
-    "pb:35277",
-    "pb:5715"
-   ],
-   "label": "0.10%"
-  },
-  {
-   "text": "In mice, sleep opens up space between brain cells and washes waste out faster.",
+   "text": "Sleep also cleans. In mice, it opens up space between brain cells and washes waste out faster.",
    "visual": "brain scan",
+   "label": "IN MICE",
    "clips": [
     "pb:91633",
     "pb:143567",
     "pb:206173"
-   ],
-   "label": "IN MICE"
+   ]
   },
   {
-   "text": "Randy missed about 88 hours of sleep. The first night, he slept less than 15.",
+   "text": "Randy missed about 88 hours of sleep. But the first night, he slept less than 15.",
    "visual": "sleeping teenager",
+   "label": "88 HOURS LOST",
    "clips": [
     "pb:151295",
-    "pb:729",
-    "pb:151297"
-   ],
-   "label": "88 HOURS LOST"
+    "pb:151297",
+    "pb:729"
+   ]
   },
   {
-   "text": "So your body never pays back every lost hour.",
-   "visual": "man asleep at desk",
+   "text": "By the third night he needed only nine, and he was fully recovered.",
+   "visual": "man waking up in the morning",
+   "label": "9 HOURS",
    "clips": [
-    "pb:215751"
-   ]
+    "pb:224421",
+    "pb:202743"
+   ],
+   "visual2": "man walking at sunrise"
   }
  ],
  "insight": {
   "line": 5,
-  "math": "11 nights x 8 h = 88 h missed. First recovery sleep 14 h 40 min = 14.7 h, 17% of what he missed.",
-  "also": [
-   6
-  ]
+  "math": "11 nights x 8 h = 88 h missed. First recovery sleep 14 h 40 min = 14.7 h, 17% of what he missed."
  },
  "question": {
   "text": "Would you last one day?",
@@ -86,7 +86,7 @@
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3057238/",
    "lines": [
     0,
-    3
+    1
    ],
    "checked": "opened"
   },
@@ -94,8 +94,9 @@
    "name": "The Birth of the Mammalian Sleep (Biology (Basel), 2022)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9138988/",
    "lines": [
-    1,
-    5
+    2,
+    5,
+    6
    ],
    "checked": "opened"
   },
@@ -103,7 +104,7 @@
    "name": "Psychiatric and EEG observations on a case of prolonged (264 hours) wakefulness (Arch Gen Psychiatry, 1966)",
    "url": "https://pubmed.ncbi.nlm.nih.gov/5939071/",
    "lines": [
-    1
+    2
    ],
    "checked": "opened"
   },
@@ -111,7 +112,7 @@
    "name": "The Disputable Costs of Sleeping (Biology (Basel), 2025)",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12024767/",
    "lines": [
-    2
+    3
    ],
    "checked": "opened"
   },
@@ -136,6 +137,16 @@
    "street sign story and day-by-day details dropped, not confirmed",
    "brain washing was shown in mice: now said",
    "'your brain would switch itself off first' dropped"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "hook in plain words; the alcohol line now follows it directly instead of coming third, with 'considered intoxicated in most states' from the same page",
+    "last line: 'your body never pays back every lost hour' (our remark) replaced by the recovery on the opened page: 14 h 40, 10 h 30 and 9 h on three days, 'fully recovered'",
+    "last line rests on PMC9138988 alone: PMC12024767 counts the recovery sleep differently (complete after two days), found in the review"
+   ]
+  }
+ },
+ "order": 213
 }

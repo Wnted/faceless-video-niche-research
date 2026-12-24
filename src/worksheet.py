@@ -768,8 +768,10 @@ def gives_away(a, b):
 
 def clash(a, b):
     """Two questions that cannot be on one sheet: one prints the other's answer, or both have the same answer (Sports asked for
-    the 5 Olympic rings and the 5 points of a rugby try)."""
+    the 5 Olympic rings and the 5 points of a rugby try), or one answer starts with the other (Washington, Washington, DC)."""
     norm = lambda s: re.sub(r"[^a-z0-9.]", "", str(s).lower())
+    x, y = (str(q["a"]).lower().replace(",", "").split() for q in (a, b)); k = min(len(x), len(y))
+    if k and x[:k] == y[:k]: return True
     return norm(a["a"]) == norm(b["a"]) or gives_away(a, b)
 
 

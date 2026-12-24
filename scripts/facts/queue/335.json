@@ -21,7 +21,7 @@
    ]
   },
   {
-   "text": "Mimas looks like the Death Star. Its giant crater is a third of its width. On Earth, that's 2,600 miles.",
+   "text": "Mimas looks like the Death Star. Its giant crater is a third as wide as the whole moon. On Earth, that hole would be 2,600 miles across.",
    "visual": "crater moon",
    "visual2": "asteroid crater",
    "label": "1/3 AS WIDE",
@@ -138,6 +138,17 @@
   "by": "second session, not the writer; every source opened again (page, abstract, or the PDF behind the arXiv/NTRS page)",
   "changed": [
    "line order only: Pan moved up, so the ravioli picture is on screen when the word is said"
-  ]
- }
+  ],
+  "rewrite": {
+   "date": "2026-12-24",
+   "by": "sprint/watch-shorts-to-jan-8, builder (rewrite; the changed lines were read against the sources opened again on 2026-12-24)",
+   "changed": [
+    "line 2: what is 2,600 miles is now said",
+    "hook picture pinned (Saturn, already used for 159)"
+   ]
+  }
+ },
+ "hook_clips": [
+  "pb:129938"
+ ]
 }
