@@ -1,7 +1,7 @@
 {
  "id": "abs-001",
  "title": "Grandma Returned Gravity",
- "voice": "cast",
+ "voice": "cartoon",
  "seed": 1,
  "bpm": 160,
  "tags": [
@@ -104,7 +104,14 @@
     ]
    ],
    "hot": "gravity",
-   "cap": 1520
+   "cap": 1520,
+   "say": "Grandma found the receipt for GRAVITY!!",
+   "how": "Gasping, he cannot believe it, very fast, the pitch jumps up on the last word.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -143,7 +150,14 @@
      0.2
     ]
    ],
-   "hot": "refund"
+   "hot": "refund",
+   "say": "I want a REFUND!!",
+   "how": "Furious, banging on the counter.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "C",
@@ -173,7 +187,14 @@
      0.35
     ]
    ],
-   "hot": "what"
+   "hot": "what",
+   "say": "For WHAT?!",
+   "how": "Utterly confused, voice cracks upward into panic.",
+   "voice": {
+    "exaggeration": 0.9,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -203,7 +224,14 @@
      0.3
     ]
    ],
-   "hot": "four fifty"
+   "hot": "four fifty",
+   "say": "She got four fifty back.",
+   "how": "Fast, gossipy, amused.",
+   "voice": {
+    "exaggeration": 0.7,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -238,7 +266,14 @@
      0.25
     ]
    ],
-   "hot": "back"
+   "hot": "back",
+   "say": "Hey! Come BACK here!!",
+   "how": "Yelling after her money, outraged.",
+   "voice": {
+    "exaggeration": 0.95,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -273,7 +308,14 @@
      0.25
     ]
    ],
-   "hot": "dog"
+   "hot": "dog",
+   "say": "Then the DOG left!",
+   "how": "Surprised, fast, higher.",
+   "voice": {
+    "exaggeration": 0.9,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -308,7 +350,14 @@
      0.3
     ]
    ],
-   "hot": "soup"
+   "hot": "soup",
+   "say": "And the SOUP left.",
+   "how": "Very fast, even more shocked.",
+   "voice": {
+    "exaggeration": 0.8,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -357,7 +406,14 @@
      0.55
     ]
    ],
-   "hot": "after"
+   "hot": "after",
+   "say": "So Grandpa went AFTER it!!",
+   "how": "Speaking faster and faster, louder and louder.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -422,7 +478,14 @@
      0.4
     ]
    ],
-   "hot": "cow nothing"
+   "hot": "cow nothing",
+   "say": "The COW weighs NOTHING!!",
+   "how": "Screaming like a sports commentator.",
+   "voice": {
+    "exaggeration": 1.05,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "W",
@@ -466,7 +529,14 @@
      0.3
     ]
    ],
-   "hot": "amazing"
+   "hot": "amazing",
+   "say": "I feel AMAZING!!",
+   "how": "Overjoyed, almost singing.",
+   "voice": {
+    "exaggeration": 0.95,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -516,7 +586,14 @@
      0.3
     ]
    ],
-   "hot": "space"
+   "hot": "space",
+   "say": "Our football match is in SPACE!!",
+   "how": "Losing his mind, very fast.",
+   "voice": {
+    "exaggeration": 1.05,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -544,7 +621,14 @@
      "tick",
      0.45
     ]
-   ]
+   ],
+   "say": "The cat landed on its feet...",
+   "how": "Whispering a secret, close to the microphone.",
+   "voice": {
+    "exaggeration": 0.35,
+    "cfg": 0.5,
+    "gain": -4
+   }
   },
   {
    "who": "N",
@@ -584,7 +668,14 @@
      0.45
     ]
    ],
-   "hot": "thursday"
+   "hot": "thursday",
+   "say": "On THURSDAY!!",
+   "how": "Sudden loud shout.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -629,7 +720,14 @@
      0.25
     ]
    ],
-   "hot": "house"
+   "hot": "house",
+   "say": "We tied the HOUSE down!",
+   "how": "Out of breath, straining.",
+   "voice": {
+    "exaggeration": 0.95,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -663,7 +761,14 @@
      0.25
     ]
    ],
-   "hot": "garden"
+   "hot": "garden",
+   "say": "So the GARDEN left!!",
+   "how": "Exasperated, voice cracking.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -708,7 +813,14 @@
      0.3
     ]
    ],
-   "hot": "fine back"
+   "hot": "fine back",
+   "say": "FINE! I'll buy it BACK!",
+   "how": "Grumpy, fed up, shouting.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "C",
@@ -747,7 +859,14 @@
      0.3
     ]
    ],
-   "hot": "sold"
+   "hot": "sold",
+   "say": "It's SOLD!",
+   "how": "Panicking squeak.",
+   "voice": {
+    "exaggeration": 0.95,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "K",
@@ -797,7 +916,14 @@
      0.3
     ]
    ],
-   "hot": "kevin"
+   "hot": "kevin",
+   "say": "Hiii! I'm KEVIN!",
+   "how": "Extremely cheerful and clueless.",
+   "voice": {
+    "exaggeration": 0.9,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "K",
@@ -852,7 +978,14 @@
      0.45
     ]
    ],
-   "hot": "leave"
+   "hot": "leave",
+   "say": "Nobody can LEAVE my party!",
+   "how": "Proud, laughing.",
+   "voice": {
+    "exaggeration": 0.9,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -892,7 +1025,14 @@
      0.5
     ]
    ],
-   "hot": "gimme"
+   "hot": "gimme",
+   "say": "GIMME that!",
+   "how": "Snarling, short.",
+   "voice": {
+    "exaggeration": 1.0,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "N",
@@ -916,7 +1056,14 @@
      0.18
     ]
    ],
-   "wait": 0.55
+   "wait": 0.55,
+   "say": "Uh oh.",
+   "how": "Tiny frightened whisper.",
+   "voice": {
+    "exaggeration": 0.4,
+    "cfg": 0.5,
+    "gain": -4
+   }
   },
   {
    "who": "W",
@@ -941,7 +1088,14 @@
      0.3
     ]
    ],
-   "hot": "moooo"
+   "hot": "moooo",
+   "say": "Moooo!",
+   "how": "A very long panicking cow.",
+   "voice": {
+    "exaggeration": 1.1,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "",
@@ -1035,7 +1189,14 @@
      0.25
     ]
    ],
-   "hot": "soup"
+   "hot": "soup",
+   "say": "Including the soup.",
+   "how": "Bone dry, flat, tired.",
+   "voice": {
+    "exaggeration": 0.35,
+    "cfg": 0.5,
+    "gain": -4
+   }
   },
   {
    "who": "P",
@@ -1075,7 +1236,14 @@
      0.45
     ]
    ],
-   "hot": "sun"
+   "hot": "sun",
+   "say": "Ooh! A receipt for the SUN!",
+   "how": "Delighted, curious, like a child with a present.",
+   "voice": {
+    "exaggeration": 0.9,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -1099,7 +1267,14 @@
      0.3
     ]
    ],
-   "hot": "nooo"
+   "hot": "nooo",
+   "say": "Grandpa, NOOO!",
+   "how": "Screaming in slow motion.",
+   "voice": {
+    "exaggeration": 1.1,
+    "cfg": 0.4,
+    "gain": 0
+   }
   },
   {
    "who": "G",
@@ -1133,7 +1308,14 @@
      0.3
     ]
    ],
-   "wait": 0.62
+   "wait": 0.62,
+   "say": "How much did you get?",
+   "how": "Quiet, suddenly very interested.",
+   "voice": {
+    "exaggeration": 0.5,
+    "cfg": 0.5,
+    "gain": -2
+   }
   },
   {
    "who": "P",
@@ -1158,7 +1340,14 @@
     ]
    ],
    "hot": "ninety-nine",
-   "wait": 0.12
+   "wait": 0.12,
+   "say": "Two ninety-nine.",
+   "how": "Whispering proudly.",
+   "voice": {
+    "exaggeration": 0.5,
+    "cfg": 0.5,
+    "gain": -2
+   }
   }
  ]
 }

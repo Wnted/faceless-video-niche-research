@@ -16,13 +16,13 @@ import numpy as np
 
 SR = 24000
 ROOT = Path(__file__).resolve().parent.parent
-NUM = (("4 50", "four fifty"), ("450", "four fifty"), ("2 99", "two ninety nine"), ("299", "two ninety nine"), ("4 60", "four sixty"), ("460", "four sixty"), ("grandpa", "grandpa"), ("ok", "okay"))
+NUM = (("4 50", "four fifty"), ("450", "four fifty"), ("2 99", "two ninety nine"), ("299", "two ninety nine"), ("4 60", "four sixty"), ("460", "four sixty"), ("ok", "okay"), ("gimme", "give me"))
 
 
 def norm(t):
     t = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", re.sub(r"\[\w+\]", " ", t.lower().replace("'", "")).replace("-", " "))).strip()
     for a, b in NUM: t = re.sub(rf"\b{a}\b", b, t)
-    return t.split()
+    return re.sub(r"([a-z])\1+", r"\1", t).split()   # Hiii and Hi, Mooo and Moo are the same word
 
 
 def resample(x, sr, to=SR):
