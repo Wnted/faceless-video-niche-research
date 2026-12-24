@@ -57,11 +57,11 @@ def envelope(parent=None, w=.22, h=.11, stamp="", c="#cfc8b4", face="THE BANK"):
     return e
 
 def cash(parent=None, seed=0):
-    """A bundle of made-up notes, 100 in each corner."""
-    e = empty(parent=parent); w, h, t = .156, .066, .016; q = random.Random(seed); g = mat("#8fa084", .8, bump=.25, scale=260)
-    for i in range(7): box(w - q.uniform(0, .002), h - q.uniform(0, .002), t / 7 * .86, mat("#93a487" if i % 2 else "#7f9075", .85), (q.uniform(-.001, .001), q.uniform(-.001, .001), (i + .5) * t / 7), parent=e, bev=0)
-    z = t + .0002; d = ink("#24402a"); [box(a, b, .0001, d, (x, y, z), parent=e, bev=0) for a, b, x, y in ((w * .94, .001, 0, h * .43), (w * .94, .001, 0, -h * .43), (.001, h * .86, w * .47, 0), (.001, h * .86, -w * .47, 0))]
-    [text("100", .013, d, (x * w * .37, y * h * .27, z), parent=e, f=BLACK) for x in (-1, 1) for y in (-1, 1)]; o = cyl(.021, .0002, ink("#5d735a"), (0, 0, z), parent=e, bev=0); o.scale = (.85, 1, 1); box(.03, h + .002, t + .002, mat("#c9b98f", .8), (0.045, 0, t / 2), parent=e, bev=0); return e
+    """A bundle of 100 made-up notes of 5,000 rubles."""
+    e = empty(parent=parent); w, h, t = .156, .066, .016; q = random.Random(seed); 
+    for i in range(7): box(w - q.uniform(0, .002), h - q.uniform(0, .002), t / 7 * .86, mat("#c08a72" if i % 2 else "#a86f5a", .85), (q.uniform(-.001, .001), q.uniform(-.001, .001), (i + .5) * t / 7), parent=e, bev=0)
+    z = t + .0002; d = ink("#5e2416"); [box(a, b, .0001, d, (x, y, z), parent=e, bev=0) for a, b, x, y in ((w * .94, .001, 0, h * .43), (w * .94, .001, 0, -h * .43), (.001, h * .86, w * .47, 0), (.001, h * .86, -w * .47, 0))]
+    [text("5000", .0125, d, (x * w * .37, y * h * .27, z), parent=e, f=BLACK) for x, y in ((-1, 1), (.15, -1))]; o = cyl(.021, .0002, ink("#8c4a38"), (0, 0, z), parent=e, bev=0); o.scale = (.85, 1, 1); box(.03, h + .002, t + .002, mat("#c9b98f", .8), (0.045, 0, t / 2), parent=e, bev=0); return e
 
 def mug(parent=None, loc=(0, 0, 0), c="#23262c"):
     e = empty(loc, parent=parent); m = mat(c, .3, coat=.4); lathe([(0, .002), (.036, .002), (.040, .006), (.041, .095), (.0385, .097), (.036, .09), (.035, .012), (0, .010)], m, parent=e); cyl(.035, .001, mat("#1b0d06", .08), (0, 0, .08), parent=e, bev=0); tube([(.040 + .028 * math.sin(a), 0, .05 + .028 * math.cos(a)) for a in np.linspace(.15, 3.0, 14)], .005, m, e); return e
@@ -82,7 +82,7 @@ def keyboard(parent=None, loc=(0, 0, 0)):
     mesh("keys", v, f, m, smooth=False, parent=e); return e
 
 def scanner(parent=None, loc=(0, 0, 0), rot=0, open_=0):
-    e = empty(loc, (0, 0, rot), parent); m = mat("#8f8d86", .45, coat=.2, bump=.04, scale=700); dk = mat("#2a2b2e", .4); box(.30, .44, .07, m, (0, 0, .035), parent=e, bev=.012); box(.235, .33, .004, mat("#0b0d10", .05, coat=1), (0, .02, .0705), parent=e, bev=0); box(.17, .035, .004, dk, (0, -.188, .071), parent=e); [cyl(.008, .005, mat("#5a9a58" if i == 0 else "#c4c0b4", .4, emit=1.5 if i == 0 else 0), (-.05 + i * .035, -.188, .074), parent=e) for i in range(4)]
+    e = empty(loc, (0, 0, rot), parent); m = mat("#c9bf9f", .45, coat=.2, bump=.04, scale=700); dk = mat("#2a2b2e", .4); box(.302, .442, .016, mat("#a3271c", .5), (0, 0, .040), parent=e, bev=.004); box(.30, .44, .07, m, (0, 0, .035), parent=e, bev=.012); box(.235, .33, .004, mat("#0b0d10", .05, coat=1), (0, .02, .0705), parent=e, bev=0); box(.17, .035, .004, dk, (0, -.188, .071), parent=e); [cyl(.008, .005, mat("#5a9a58" if i == 0 else "#c4c0b4", .4, emit=1.5 if i == 0 else 0), (-.05 + i * .035, -.188, .074), parent=e) for i in range(4)]
     text("SCAN", .011, ink("#d8d4c8"), (.06, -.188, .0735), parent=e, f=BLACK); h = empty((0, .215, .073), (math.radians(open_), 0, 0), e); box(.30, .44, .022, m, (0, -.215, .013), parent=h, bev=.009); box(.24, .34, .002, mat("#cfccc4", .8), (0, -.2, .001), parent=h, bev=0); bar = box(.232, .012, .002, emis("#c9f3ff", 25), (0, -.13, .0735), parent=e, bev=0); return {"root": e, "lid": h, "bar": bar}
 
 def printer(parent=None, loc=(0, 0, 0), rot=0):
@@ -154,6 +154,6 @@ def table(x, y, w=1.7, d=.75): m = wood("#43230f", .33); box(w, d, .05, m, (x, y
 
 def snow(n, lo, hi, seed=1, r=.012):
     """Falling flakes as one mesh. update(t)."""
-    q = np.random.default_rng(seed); p = q.uniform(lo, hi, (n, 3)); s = q.uniform(.5, 1.2, n); nu, nv = 10, 6; oct_ = np.array([(math.sin(PI * j / nv) * math.cos(2 * PI * i / nu), math.sin(PI * j / nv) * math.sin(2 * PI * i / nu), math.cos(PI * j / nv)) for j in range(nv + 1) for i in range(nu)]) * r; tri = [(j * nu + i, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu, j * nu + (i + 1) % nu) for j in range(nv) for i in range(nu)]; K = len(oct_); o = mesh("snow", np.zeros((n * K, 3)), [tuple(i * K + a for a in f) for i in range(n) for f in tri], mat("#dfe8f5", .7, emit=.25)); lo, hi = np.array(lo, float), np.array(hi, float)
+    q = np.random.default_rng(seed); p = q.uniform(lo, hi, (n, 3)); s = q.uniform(.45, 1.0, n) ** 2 * 1.5; nu, nv = 10, 6; oct_ = np.array([(math.sin(PI * j / nv) * math.cos(2 * PI * i / nu), math.sin(PI * j / nv) * math.sin(2 * PI * i / nu), math.cos(PI * j / nv)) for j in range(nv + 1) for i in range(nu)]) * r; tri = [(j * nu + i, (j + 1) * nu + i, (j + 1) * nu + (i + 1) % nu, j * nu + (i + 1) % nu) for j in range(nv) for i in range(nu)]; K = len(oct_); o = mesh("snow", np.zeros((n * K, 3)), [tuple(i * K + a for a in f) for i in range(n) for f in tri], mat("#dfe8f5", .7, emit=.25)); lo, hi = np.array(lo, float), np.array(hi, float)
     def up(t): x = p.copy(); x[:, 2] = lo[2] + (p[:, 2] - lo[2] - t * .8 * s) % (hi[2] - lo[2]); x[:, 0] += .08 * np.sin(t * 1.3 * s + p[:, 1] * 9); o.data.vertices.foreach_set("co", (x[:, None] + oct_[None] * s[:, None, None]).astype(np.float32).ravel()); o.data.update()
     return up

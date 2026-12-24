@@ -133,7 +133,7 @@ def main():
         if st is not None: t = np.where((((xx * .8 + yy * 1.3) * 150) % 1 < .22)[..., None], np.array(st), t)
         r = np.where(cloth[..., None], o, a); r = np.where(tie[..., None], t, r); Image.fromarray((np.clip(r, 0, 1) * 255).astype(np.uint8)).save(OUT / f"tex/suit_{name}.png")
     suit("lawyer", (.185, .185, .20), (.36, .27, .07), 1.0, (.16, .11, .03)); suit("junior", (.10, .14, .26), (.42, .05, .07))
-    r = np.where(shirt[..., None], a, .028 + .02 * lum); r = np.where(tie[..., None], .86, r); Image.fromarray((np.clip(r, 0, 1) * 255).astype(np.uint8)).save(OUT / "tex/suit_judge.png")
+    r = np.where(shirt[..., None], a, .028 + .02 * lum); r = np.where((front & (xx - .36 + (yy - .08) * .45 > -.01) & (xx - .415 + (yy - .08) * .30 < .01) & (yy > .07))[..., None], .86, r); Image.fromarray((np.clip(r, 0, 1) * 255).astype(np.uint8)).save(OUT / "tex/suit_judge.png")
     np.savez_compressed(OUT / "people.npz", **data); (OUT / "people.json").write_text(json.dumps({"parts": {k: [x.split("/")[-1] for x in v] for k, v in used.items()}, "tex": tx, "source_licence": {p: q["lic"] for p, q in prox.items()}}, indent=1)); print((OUT / "people.npz").stat().st_size / 1e6, "MB", len(order), "bones")
 
 main()

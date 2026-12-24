@@ -69,7 +69,7 @@ jobs:
         uses: actions/download-artifact@v4
         with: {pattern: "frames-*", path: frames, merge-multiple: true}
       - run: |
-          mkdir -p work; cp scripts/bank/words.json scripts/bank/plan.json work/; ffmpeg -loglevel error -i assets/bank_story/voice.flac work/voice.wav
+          mkdir -p work; cp scripts/bank/words.json scripts/bank/plan.json work/; [ -f scripts/bank/drawn.json ] && cp scripts/bank/drawn.json work/; ffmpeg -loglevel error -i assets/bank_story/voice.flac work/voice.wav
           python src/bank_finish.py --work work --frames frames --out out; ffmpeg -y -loglevel error -i out/bank-story.mp4 -vn -ac 1 work/voice.wav; python src/bank_align.py work; cp work/heard.txt out/heard.txt
       - uses: actions/upload-artifact@v4
         with: {name: video, path: out, retention-days: 30}
