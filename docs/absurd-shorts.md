@@ -8,6 +8,10 @@ An everyday thing turns impossible within 3 seconds, without an intro. The voice
 ## What a story may never show
 Nothing that a child can copy and be hurt by, however silly the story is: nobody inside a fridge, washing machine, microwave, chest or lift gap, nobody on a roof or ledge, nobody running, lying or playing in a road, no fire, sockets, pills or knives. Read every line and look at every shot with that question. The first third story, a man who lives in the fridge, broke this rule (the boy ended up behind the closed door) and was taken out. Three readers who did not write it all marked it as dangerous.
 
+**Two remarks the lead must weigh.** A fourth AI reader, who saw only the final texts, still marked two lines:
+- **abs-004:** "He had a car" comes shortly before "To lie on the ground behind him", and a child could take that as lying down behind a car. It asked to cut the car or to show the lying down on an empty path. The film does the second: the car is gone after its own shot, and he lies on a park path behind a walking figure, with no road or car in the picture. Cutting the car shot would be safer still and needs a new render.
+- **abs-002:** a child could put a pet on a skateboard, or copy switching the hen off (a lampshade-like cover over her).
+
 ## Files
 | What | Where |
 |---|---|
