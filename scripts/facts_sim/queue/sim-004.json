@@ -1,0 +1,264 @@
+{
+ "id": "sim-004",
+ "topic": "simulated what-if",
+ "scene": "ocean",
+ "voice": "am_michael",
+ "title": "How Long to Empty the Ocean With a Bucket?",
+ "hook": "How long to empty the ocean with a bucket?",
+ "hook_text": "HOW LONG TO EMPTY THE OCEAN?",
+ "claim": "One person with a 10 liter bucket needs about 4.2 trillion years to empty the ocean, 8 billion people need about 529 years",
+ "note": "OCEAN NOT TO SCALE. NO RAIN OR RIVERS",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One 10 liter bucket every second, day and night.",
+   "num": {
+    "label": "BUCKETS",
+    "from": 0,
+    "to": 3,
+    "at": [
+     0,
+     1
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.3,
+     "pop1"
+    ],
+    [
+     0.62,
+     "pop2"
+    ],
+    [
+     0.94,
+     "pop3"
+    ]
+   ]
+  },
+  {
+   "text": "After a whole year, the sea hasn't noticed.",
+   "num": {
+    "label": "BUCKETS",
+    "from": 3,
+    "to": "year_buckets",
+    "sig": 3,
+    "at": [
+     0,
+     0.8
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "You'd finish in 4.2 trillion years. That's 300 times the age of the universe.",
+   "num": {
+    "label": "YEARS",
+    "from": 1,
+    "to": "years",
+    "sig": 2,
+    "at": [
+     0,
+     0.55
+    ],
+    "ease": "in"
+   }
+  },
+  {
+   "text": "But give all 8 billion of us a bucket, and it takes just 529 years.",
+   "num": {
+    "label": "YEARS",
+    "from": 0,
+    "to": "years_all",
+    "sig": 3,
+    "at": [
+     0.42,
+     0.95
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.35,
+     "impact"
+    ]
+   ]
+  },
+  {
+   "text": "One small problem. Where do we put the water?",
+   "num": {
+    "hide": true
+   },
+   "sfx": [
+    [
+     0.6,
+     "whoosh"
+    ]
+   ]
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "people",
+    "value": "8e9",
+    "unit": "people",
+    "source": 0,
+    "quote": "The daily activities of ≈8 billion people occupy exactly 24 h per day"
+   },
+   {
+    "name": "ocean_km3",
+    "value": "1335000000",
+    "unit": "cubic km",
+    "source": 1,
+    "quote": "NOAA's National Geophysical Data Center estimates that 1,335,000,000 cubic kilometers (321,003,271 cubic miles) is in the ocean"
+   },
+   {
+    "name": "universe",
+    "value": "13.8e9",
+    "unit": "years",
+    "source": 2,
+    "quote": "Around 13.8 billion years ago, the universe expanded faster than the speed of light"
+   },
+   {
+    "name": "year",
+    "value": "365.25 * 86400",
+    "unit": "s",
+    "source": 3,
+    "quote": "Length of Year 365.25 days"
+   },
+   {
+    "name": "bucket",
+    "value": "10",
+    "unit": "liters",
+    "source": "assumption",
+    "quote": "an ordinary 10 liter bucket, one every second, no rain or rivers"
+   }
+  ],
+  "steps": [
+   {
+    "name": "liters",
+    "expr": "ocean_km3 * 1e12",
+    "unit": "liters"
+   },
+   {
+    "name": "seconds",
+    "expr": "liters / bucket",
+    "unit": "s at one bucket a second"
+   },
+   {
+    "name": "years",
+    "expr": "seconds / year",
+    "unit": "years alone"
+   },
+   {
+    "name": "ages",
+    "expr": "years / universe",
+    "unit": "times the age of the universe"
+   },
+   {
+    "name": "years_all",
+    "expr": "years / people",
+    "unit": "years with everyone"
+   },
+   {
+    "name": "year_buckets",
+    "expr": "year",
+    "unit": "buckets in a year"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "10 liter",
+    "value": "bucket",
+    "is": 10
+   },
+   {
+    "line": 3,
+    "phrase": "4.2 trillion",
+    "value": "years",
+    "is": 4200000000000.0
+   },
+   {
+    "line": 3,
+    "phrase": "300 times",
+    "value": "ages",
+    "is": 300,
+    "tol": 0.03
+   },
+   {
+    "line": 4,
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": 4,
+    "phrase": "529 years",
+    "value": "years_all",
+    "is": 529
+   },
+   {
+    "line": "claim",
+    "phrase": "10 liter",
+    "value": "bucket",
+    "is": 10
+   },
+   {
+    "line": "claim",
+    "phrase": "4.2 trillion years",
+    "value": "years",
+    "is": 4200000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "8 billion",
+    "value": "people",
+    "is": 8000000000.0
+   },
+   {
+    "line": "claim",
+    "phrase": "529 years",
+    "value": "years_all",
+    "is": 529
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PNAS 2023, The global human day (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37307470/",
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA, How much water is in the ocean?",
+   "url": "https://oceanservice.noaa.gov/facts/oceanwater.html",
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Universe overview",
+   "url": "https://science.nasa.gov/universe/overview/",
+   "checked": "opened"
+  },
+  {
+   "name": "NASA, Earth facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "simulated-whatif-shorts builder (writer)"
+ },
+ "render": {
+  "file": "sim-004.mp4",
+  "sha256": "885197943ac93e6fb22a79460b1fb338b7ce61d16b228db1d860f0974a50c420",
+  "key": "bbd3eff1e7969675",
+  "seconds": 22.3,
+  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
+  "heard": ""
+ }
+}

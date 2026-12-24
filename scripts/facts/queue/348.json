@@ -1,0 +1,100 @@
+{
+ "id": "348",
+ "topic": "the human body and everyday science",
+ "title": "Most of Your Cells Have No Nucleus",
+ "hook": "Almost nine in ten of your cells have no nucleus.",
+ "hook_text": "NO NUCLEUS",
+ "pattern": "hidden_story",
+ "hook_visual": "red blood cells",
+ "claim": "Almost 90 percent of the cells in a human body have no nucleus",
+ "lines": [
+  {
+   "text": "You have about 30 trillion cells, and most of them are red blood cells.",
+   "visual": "blood cells flowing",
+   "visual2": "crowd people",
+   "label": "30 TRILLION",
+   "clips": [
+    "pb:21617",
+    "pb:353619"
+   ]
+  },
+  {
+   "text": "A young red blood cell starts out with a nucleus, the part that holds the DNA. Before it goes to work, it pushes it out.",
+   "visual": "red blood cells close up",
+   "visual2": "dna strand",
+   "clips": [
+    "pb:6583",
+    "pb:40781",
+    "pb:218955"
+   ],
+   "needs_visual": "No free clip shows it: a red blood cell pushing out its nucleus"
+  },
+  {
+   "text": "What's left is mostly a bag of hemoglobin, the stuff that carries your oxygen.",
+   "visual": "blood drop",
+   "visual2": "breathing fresh air",
+   "clips": [
+    "pb:35461",
+    "pb:189681",
+    "pb:184538"
+   ]
+  },
+  {
+   "text": "Count the platelets too, and 26 of your 30 trillion cells have no nucleus. That's 87 percent.",
+   "visual": "blood test tubes",
+   "visual2": "blood cells microscope",
+   "label": "87 PERCENT",
+   "clips": [
+    "pb:144023",
+    "pb:262188",
+    "pb:5452"
+   ]
+  },
+  {
+   "text": "Only a few trillion of your cells still carry the full plan of you.",
+   "visual": "dna strand rotating",
+   "visual2": "person portrait",
+   "clips": [
+    "pb:104536",
+    "pb:171044"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "26 trillion cells without a nucleus / 30 trillion cells = 0.87 = 87%."
+ },
+ "sources": [
+  {
+   "name": "Revised Estimates for the Number of Human and Bacteria Cells in the Body (PLoS Biology, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991899/",
+   "lines": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Erythroid enucleation: a gateway into a bloody world (Experimental Hematology, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147720/",
+   "lines": [
+    2,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. No change needed."
+ },
+ "hook_clips": [
+  "pb:131701"
+ ],
+ "order": 254
+}

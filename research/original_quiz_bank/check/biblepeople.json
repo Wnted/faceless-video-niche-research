@@ -1,0 +1,526 @@
+{
+ "biblepeople-01": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 40:8-9;genesis 40:16: “We have dreamed a dream, ... Joseph said to them, ... The chief cup bearer told his dream to Joseph, ... When the chief baker saw that the interpretation was good, he said to Joseph, “I also was in my dream, | Why line, genesis 40:21-23: He restored the chief cup bearer to his position again, and he gave the cup into Pharaoh’s hand; ... but he hanged the chief baker, as Joseph had interpreted to them. ... Yet the chief cup bearer didn’t remember Joseph, but forgot him.",
+  "note": "King James Version read for the same verses, it agrees (KJV says chief butler). Checked by the session that wrote it.",
+  "hash": "f3b0f0e8fcf1",
+  "date": "2026-12-24",
+  "q": "Who explained the dreams of a cupbearer and a baker in prison?"
+ },
+ "biblepeople-02": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/joshua.json",
+  "evidence": "World English Bible, joshua 1:1-2: Now after the death of Moses the servant of Yahweh, Yahweh spoke to Joshua the son of Nun, Moses’ servant, saying, ... “Moses my servant is dead. Now therefore arise, go across this Jordan, you and all these people, to the land which I am giving to them, even to the children of Israel. | Why line, joshua 5:12: The manna ceased on the next day, after they had eaten of the produce of the land. The children of Israel didn’t have manna any more, but they ate of the fruit of the land of Canaan that year.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "9adebdbce611",
+  "date": "2026-12-24",
+  "q": "Who led Israel into the Promised Land after Moses died?"
+ },
+ "biblepeople-03": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 27:15-16;genesis 27:35-36: Rebekah took the good clothes of Esau, ... and put them on Jacob, ... and has taken away your blessing.” ... “Isn’t he rightly named Jacob? ... now he has taken away my blessing.” ... “Haven’t you reserved a blessing for me?” | Why line, genesis 27:22-23: Jacob went near to Isaac his father. He felt him, and said, “The voice is Jacob’s voice, but the hands are the hands of Esau.” ... He didn’t recognize him, because his hands were hairy, like his brother, Esau’s hands. So he blessed him.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "96378caf15b6",
+  "date": "2026-12-24",
+  "q": "Whose blessing did Jacob steal by dressing up as him?"
+ },
+ "biblepeople-04": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 1:16: Jacob became the father of Joseph, the husband of Mary, from whom was born Jesus, who is called Christ. | Why line, matthew 1:20: But when he thought about these things, behold, an angel of the Lord appeared to him in a dream, saying, “Joseph, son of David, don’t be afraid to take to yourself Mary, your wife, for that which is conceived in her is of the Holy Spirit.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "1789c6711f56",
+  "date": "2026-12-24",
+  "q": "Who was the husband of Mary, the mother of Jesus?"
+ },
+ "biblepeople-05": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "evidence": "World English Bible, luke 1:26-27;luke 1:30-31: the angel Gabriel was sent from God to a city of Galilee named Nazareth, ... The virgin’s name was Mary. ... The angel said to her, ... you will conceive in your womb and give birth to a son, | Why line, luke 1:13;luke 1:18-19: and you shall call his name John. ... For I am an old man, and my wife is well advanced in years.”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "9270e0b95393",
+  "date": "2026-12-24",
+  "q": "Which angel told Mary that she would have a son?"
+ },
+ "biblepeople-06": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "evidence": "World English Bible, luke 10:39-40: She had a sister called Mary, who also sat at Jesus’ feet, and heard his word. ... But Martha was distracted with much serving, and she came up to him, and said, “Lord, don’t you care that my sister left me to serve alone? Ask her therefore to help me.” | Why line, luke 10:40-42: But Martha was distracted with much serving, ... don’t you care that my sister left me to serve alone? ... Jesus answered her, “Martha, Martha, ... Mary has chosen the good part,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "e36146d594f2",
+  "date": "2026-12-24",
+  "q": "Who sat and listened to Jesus while Martha did the work?"
+ },
+ "biblepeople-07": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 20:15;john 20:18: Jesus said to her, ... supposing him to be the gardener, ... Mary Magdalene came and told the disciples that she had seen the Lord, | Why line, john 20:16: Jesus said to her, “Mary.” ... She turned and said to him, “Rabboni!” which is to say, “Teacher!”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "db7db655b737",
+  "date": "2026-12-24",
+  "q": "Who mistook the risen Jesus for the gardener?"
+ },
+ "biblepeople-08": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "evidence": "World English Bible, 1kings 2:12: Solomon sat on David his father’s throne; and his kingdom was firmly established. | Why line, 1kings 1:11-13: Then Nathan spoke to Bathsheba the mother of Solomon, ... and your son Solomon’s life. ... Go in to king David, ... “Assuredly Solomon your son shall reign after me,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "419be0aa2620",
+  "date": "2026-12-24",
+  "q": "Which son of David became king after him?"
+ },
+ "biblepeople-09": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/job.json",
+  "evidence": "World English Bible, job 1:18-19;job 2:7: and struck Job with painful sores from the sole of his foot to his head. | Why line, job 1:3;job 42:12: His possessions also were seven thousand sheep, three thousand camels, ... So Yahweh blessed the latter end of Job more than his beginning. He had fourteen thousand sheep, six thousand camels, one thousand yoke of oxen, and a thousand female donkeys.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "13507afdf1e1",
+  "date": "2026-12-24",
+  "q": "Who lost his children, his animals and his health in a test?"
+ },
+ "biblepeople-10": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 4:18: Walking by the sea of Galilee, he saw two brothers: Simon, who is called Peter, and Andrew, his brother, casting a net into the sea; for they were fishermen. | Why line, john 1:40-42: One of the two who heard John and followed him was Andrew, Simon Peter’s brother. ... He first found his own brother, ... He brought him to Jesus. Jesus looked at him,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "ab7c19cc943e",
+  "date": "2026-12-24",
+  "q": "Who was the brother of the disciple Andrew?"
+ },
+ "biblepeople-11": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 18:10: Simon Peter therefore, having a sword, drew it, struck the high priest’s servant, and cut off his right ear. The servant’s name was Malchus. | Why line, luke 22:50-51: A certain one of them struck the servant of the high priest, and cut off his right ear. ... But Jesus answered, “Let me at least do this”—and he touched his ear, and healed him.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "1210b3c0aceb",
+  "date": "2026-12-24",
+  "q": "Who cut off a man's ear with a sword in John's Gospel?"
+ },
+ "biblepeople-12": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 17:5: Your name will no more be called Abram, but your name will be Abraham; for I have made you the father of a multitude of nations. | Why line, genesis 17:1: When Abram was ninety-nine years old, Yahweh appeared to Abram and said to him, “I am God Almighty. Walk before me and be blameless.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "ceb2d9acf1c8",
+  "date": "2026-12-24",
+  "q": "What was Abraham's name before God changed it?"
+ },
+ "biblepeople-13": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "evidence": "World English Bible, 1kings 18:22-24: Then Elijah said to the people, ... am left as a prophet of Yahweh; but Baal’s prophets are four hundred fifty men. ... and put no fire under; ... and put no fire under it. ... The God who answers by fire, | Why line, 1kings 18:33-35;1kings 18:38: “Fill four jars with water, ... The water ran around the altar; and he also filled the trench with water. ... and licked up the water that was in the trench.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "fa9f8071381f",
+  "date": "2026-12-24",
+  "q": "Who challenged the prophets of Baal to a contest of fire?"
+ },
+ "biblepeople-14": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 14:12: They took Lot, Abram’s brother’s son, who lived in Sodom, and his goods, and departed. | Why line, genesis 19:15-16: then the angels hurried Lot, ... and the men grabbed his hand, his wife’s hand, ... and they took him out,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d8066a30b992",
+  "date": "2026-12-24",
+  "q": "Which nephew of Abraham lived in Sodom?"
+ },
+ "biblepeople-15": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/romans.json",
+  "evidence": "World English Bible, romans 1:1;romans 1:7: Paul, a servant of Jesus Christ, called to be an apostle, set apart for the Good News of God, ... to all who are in Rome, beloved of God, called to be saints: Grace to you and peace from God our Father and the Lord Jesus Christ. | Why line, romans 16:22: I, Tertius, who write the letter, greet you in the Lord.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "f291decf3a59",
+  "date": "2026-12-24",
+  "q": "Who wrote the letters to the Romans and the Corinthians?"
+ },
+ "biblepeople-16": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 25:21;genesis 25:26: Isaac entreated Yahweh for his wife, because she was barren. Yahweh was entreated by him, and Rebekah his wife conceived. ... After that, his brother came out, and his hand had hold on Esau’s heel. He was named Jacob. Isaac was sixty years old when she bore them. | Why line, genesis 25:26: After that, his brother came out, and his hand had hold on Esau’s heel. He was named Jacob. Isaac was sixty years old when she bore them.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "ec9428f54401",
+  "date": "2026-12-24",
+  "q": "Who was the father of the twins Jacob and Esau?"
+ },
+ "biblepeople-17": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 27:24: So when Pilate saw that nothing was being gained, but rather that a disturbance was starting, he took water, and washed his hands before the multitude, saying, “I am innocent of the blood of this righteous person. You see to it.” | Why line, matthew 27:19: While he was sitting on the judgment seat, his wife sent to him, saying, “Have nothing to do with that righteous man, for I have suffered many things today in a dream because of him.”",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "284991f87ba0",
+  "date": "2026-12-24",
+  "q": "Who washed his hands in front of the crowd at Jesus's trial?"
+ },
+ "biblepeople-18": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 18:10-11: an evil spirit from God came mightily on Saul, ... David played with his hand, ... Saul had his spear in his hand; ... and Saul threw the spear, ... “I will pin David to the wall!” David escaped from his presence twice. | Why line, 1samuel 18:7-9: The women sang to one another as they played, ... “Saul has slain his thousands, ... and David his ten thousands.” ... Saul was very angry, ... “They have creditd David with ten thousands, ... What can he have more but the kingdom?” ... Saul watched David from that day and forward.",
+  "note": "King James Version read for the same verses, it agrees (KJV says javelin). Checked by the session that wrote it.",
+  "hash": "b56806e4bcad",
+  "date": "2026-12-24",
+  "q": "Which king threw a spear at David?"
+ },
+ "biblepeople-19": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "evidence": "World English Bible, mark 1:19-20: Going on a little further from there, he saw James the son of Zebedee, and John, his brother, who were also in the boat mending the nets. ... Immediately he called them, and they left their father, Zebedee, in the boat with the hired servants, and went after him. | Why line, mark 3:17: James the son of Zebedee; and John, the brother of James, (whom he called Boanerges, which means, Sons of Thunder);",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "7a31e1ce98f9",
+  "date": "2026-12-24",
+  "q": "Which brother of James left his fishing boat to follow Jesus?"
+ },
+ "biblepeople-20": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "evidence": "World English Bible, mark 6:26-27: The king was exceedingly sorry, but for the sake of his oaths, and of his dinner guests, he didn’t wish to refuse her. ... Immediately the king sent out a soldier of his guard, and commanded to bring John’s head, and he went and beheaded him in the prison, | Why line, mark 6:21-23: that Herod on his birthday made a supper for his nobles, ... When the daughter of Herodias herself came in and danced, she pleased Herod and those sitting with him.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "9e9026936272",
+  "date": "2026-12-24",
+  "q": "Which ruler had John the Baptist beheaded?"
+ },
+ "biblepeople-21": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/matthew.json",
+  "evidence": "World English Bible, matthew 27:57-58: When evening had come, a rich man from Arimathaea, named Joseph, who himself was also Jesus’ disciple came. ... This man went to Pilate, and asked for Jesus’ body. Then Pilate commanded the body to be given up. | Why line, matthew 27:57;matthew 27:59-60: When evening had come, a rich man from Arimathaea, named Joseph, who himself was also Jesus’ disciple came. ... Joseph took the body, and wrapped it in a clean linen cloth, ... and laid it in his own new tomb, which he had cut out in the rock, and he rolled a great stone against the door of the tomb, and departed.",
+  "note": "King James Version read for the same verses, it agrees (spelled Arimathaea in both). Checked by the session that wrote it.",
+  "hash": "93a740e73a01",
+  "date": "2026-12-24",
+  "q": "Who asked Pilate for the body of Jesus?"
+ },
+ "biblepeople-22": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 17:12: Now David was the son of that Ephrathite of Bethlehem Judah, whose name was Jesse; and he had eight sons. The man was an elderly old man in the days of Saul. | Why line, 1samuel 17:12;1samuel 17:17-18: Now David was the son of that Ephrathite of Bethlehem Judah, whose name was Jesse; and he had eight sons. ... Jesse said to David his son, ... and carry them quickly to the camp to your brothers; ... and bring these ten cheeses to the captain of their thousand,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "72805291d5a9",
+  "date": "2026-12-24",
+  "q": "Who was the father of King David?"
+ },
+ "biblepeople-23": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2kings.json",
+  "evidence": "World English Bible, 2kings 2:12-13: Elisha saw it, and he cried, “My father, my father, the chariots of Israel and its horsemen!” ... He saw him no more. Then he took hold of his own clothes, and tore them in two pieces. ... He also took up Elijah’s mantle that fell from him, and went back, and stood by the bank of the Jordan. | Why line, 1kings 19:19: So he departed from there, and found Elisha the son of Shaphat, who was plowing with twelve yoke of oxen before him, and he with the twelfth. Elijah went over to him, and put his mantle on him.",
+  "note": "King James Version read for the same verses, it agrees (KJV says mantle). Checked by the session that wrote it.",
+  "hash": "c26ab9523fe4",
+  "date": "2026-12-24",
+  "q": "Who picked up the cloak that fell from Elijah?"
+ },
+ "biblepeople-24": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "evidence": "World English Bible, esther 2:7: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. | Why line, esther 2:7;esther 2:19: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. ... When the virgins were gathered together the second time, Mordecai was sitting in the king’s gate.",
+  "note": "King James Version read for the same verses, it agrees. Why line changed after review (no \"every day\"), Esther 2:7 and 2:19 read again. Checked by a review session.",
+  "hash": "35074faaf8f3",
+  "date": "2026-12-24",
+  "q": "Who raised the orphan Esther as his own daughter?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+    "evidence": "World English Bible, esther 2:7: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. | Why line, esther 2:7;esther 2:19: He brought up Hadassah, that is, Esther, his uncle’s daughter; for she had neither father nor mother. The maiden was fair and beautiful; and when her father and mother were dead, Mordecai took her for his own daughter. ... When the virgins were gathered together the second time, Mordecai was sitting in the king’s gate.",
+    "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+    "hash": "068b8bc9d04c",
+    "date": "2026-12-24",
+    "q": "Who raised the orphan Esther as his own daughter?"
+   }
+  ]
+ },
+ "biblepeople-25": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "evidence": "World English Bible, esther 3:5-6: When Haman saw that Mordecai didn’t bow down, nor pay him homage, Haman was full of wrath. ... But he scorned the thought of laying hands on Mordecai alone, for they had made known to him Mordecai’s people. Therefore Haman sought to destroy all the Jews who were throughout the whole kingdom of Ahasuerus, even Mordecai’s people. | Why line, esther 7:10: So they hanged Haman on the gallows that he had prepared for Mordecai. Then the king’s wrath was pacified.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d72fbbf79f69",
+  "date": "2026-12-24",
+  "q": "Who plotted to destroy all the Jews in the Book of Esther?"
+ },
+ "biblepeople-26": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 7:58-59: They threw him out of the city and stoned him. The witnesses placed their garments at the feet of a young man named Saul. ... They stoned Stephen as he called out, saying, “Lord Jesus, receive my spirit!” | Why line, acts 7:60: He kneeled down, and cried with a loud voice, “Lord, don’t hold this sin against them!” When he had said this, he fell asleep.",
+  "note": "King James Version read for the same verses, it agrees (Acts 22:20 repeats that Saul kept the coats). Checked by the session that wrote it.",
+  "hash": "aa8318f08da9",
+  "date": "2026-12-24",
+  "q": "Who was stoned to death while Saul guarded the coats?"
+ },
+ "biblepeople-27": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 16:25-26: But about midnight Paul and Silas were praying and singing hymns to God, and the prisoners were listening to them. ... Suddenly there was a great earthquake, so that the foundations of the prison were shaken; and immediately all the doors were opened, and everyone’s bonds were loosened. | Why line, acts 16:26-28: Suddenly there was a great earthquake, so that the foundations of the prison were shaken; and immediately all the doors were opened, and everyone’s bonds were loosened. ... The jailer, being roused out of sleep and seeing the prison doors open, ... supposing that the prisoners had escaped.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "ccfa1fa82ad1",
+  "date": "2026-12-24",
+  "q": "Who sang hymns in prison with Paul before an earthquake?"
+ },
+ "biblepeople-28": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+  "evidence": "World English Bible, ruth 4:13;ruth 2:3: So Boaz took Ruth and she became his wife; and he went in to her, and Yahweh enabled her to conceive, and she bore a son. ... She went, and came and gleaned in the field after the reapers; and she happened to come to the portion of the field belonging to Boaz, who was of the family of Elimelech. | Why line, ruth 4:17: The women, her neighbors, gave him a name, saying, “A son is born to Naomi”. They named him Obed. He is the father of Jesse, the father of David.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "a071faf2804b",
+  "date": "2026-12-24",
+  "q": "Which landowner married Ruth?"
+ },
+ "biblepeople-29": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 25:10-11;1samuel 25:3;1samuel 25:18: Nabal answered David’s servants, ... Now the name of the man was Nabal; and the name of his wife Abigail. ... Then Abigail hurried and took two hundred loaves of bread, | Why line, 1samuel 25:18-19: Then Abigail hurried and took two hundred loaves of bread, two containers of wine, five sheep ready dressed, five seahs of parched grain, one hundred clusters of raisins, and two hundred cakes of figs, and laid them on donkeys. ... She said to her young men, ... But she didn’t tell her husband,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "7155959f07c4",
+  "date": "2026-12-24",
+  "q": "Who brought David food after her husband, Nabal, had refused to?"
+ },
+ "biblepeople-30": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 3:1: The child Samuel ministered to Yahweh before Eli. Yahweh’s word was rare in those days. There were not many visions, then. | Why line, 1samuel 3:4-6;1samuel 3:8: Yahweh called Samuel. ... He ran to Eli and said, ... for you called me.” ... Yahweh called yet again, “Samuel!” ... Samuel arose and went to Eli and said, ... for you called me.” ... Yahweh called Samuel again the third time. ... for you called me.” ... Eli perceived that Yahweh had called the child.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "efef7fa2653b",
+  "date": "2026-12-24",
+  "q": "Which priest did the boy Samuel help?"
+ },
+ "biblepeople-31": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/numbers.json",
+  "evidence": "World English Bible, numbers 13:30: Caleb stilled the people before Moses, and said, “Let’s go up at once, and possess it; for we are well able to overcome it!” | Why line, joshua 14:10-11: these forty-five years, ... I am eighty-five years old, ... As yet I am as strong today as I was in the day that Moses sent me.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "fd699fd7b204",
+  "date": "2026-12-24",
+  "q": "Which spy urged Israel to go up and take Canaan at once?"
+ },
+ "biblepeople-32": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/colossians.json",
+  "evidence": "World English Bible, colossians 4:14: Luke the beloved physician and Demas greet you. | Why line, 2timothy 4:11: Only Luke is with me. Take Mark, and bring him with you, for he is useful to me for service.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d7a586ec1585",
+  "date": "2026-12-24",
+  "q": "Which friend of Paul was a doctor?"
+ },
+ "biblepeople-33": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/mark.json",
+  "evidence": "World English Bible, mark 10:46;mark 10:51-52: They came to Jericho. As he went out from Jericho, ... Bartimaeus, a blind beggar, ... Jesus asked him, ... The blind man said to him, ... Jesus said to him, ... and followed Jesus on the way. | Why line, mark 10:49-50: Jesus stood still, and said, “Call him.” ... They called the blind man, saying to him, “Cheer up! Get up. He is calling you!” ... He, casting away his cloak, sprang up, and came to Jesus.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "c0849c06229f",
+  "date": "2026-12-24",
+  "q": "What was the name of a blind beggar Jesus healed near Jericho?"
+ },
+ "biblepeople-34": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/daniel.json",
+  "evidence": "World English Bible, daniel 6:9;daniel 6:16: Therefore king Darius signed the writing and the decree. ... Then the king commanded, and they brought Daniel, and cast him into the den of lions. The king spoke and said to Daniel, “Your God whom you serve continually, he will deliver you.” | Why line, daniel 6:18-19: Then the king went to his palace, and passed the night fasting. No musical instruments were brought before him; and his sleep fled from him. ... Then the king arose very early in the morning, and went in haste to the den of lions.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "a1e1fcf1cdc0",
+  "date": "2026-12-24",
+  "q": "Which king gave the order to put Daniel in the lions' den?"
+ },
+ "biblepeople-35": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 18:1-2: After these things Paul departed from Athens, and came to Corinth. ... He found a certain Jew named Aquila, a man of Pontus by race, who had recently come from Italy, with his wife Priscilla, because Claudius had commanded all the Jews to depart from Rome. He came to them, | Why line, acts 18:2-3: He found a certain Jew named Aquila, a man of Pontus by race, who had recently come from Italy, with his wife Priscilla, because Claudius had commanded all the Jews to depart from Rome. He came to them, ... and because he practiced the same trade, he lived with them and worked, for by trade they were tent makers.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "7bb5ea5fe04f",
+  "date": "2026-12-24",
+  "q": "Who left Rome with her husband, Aquila, and met Paul in Corinth?"
+ },
+ "biblepeople-36": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/genesis.json",
+  "evidence": "World English Bible, genesis 9:18: The sons of Noah who went out from the ship were Shem, Ham, and Japheth. Ham is the father of Canaan. | Why line, genesis 11:10;genesis 11:26: This is the history of the generations of Shem: Shem was one hundred years old when he became the father of Arpachshad two years after the flood. ... Terah lived seventy years, and became the father of Abram, Nahor, and Haran.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "6749124695b0",
+  "date": "2026-12-24",
+  "q": "Who was the brother of Ham and Japheth?"
+ },
+ "biblepeople-37": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/john.json",
+  "evidence": "World English Bible, john 3:1-2: Now there was a man of the Pharisees named Nicodemus, a ruler of the Jews. ... The same came to him by night, and said to him, “Rabbi, we know that you are a teacher come from God, for no one can do these signs that you do, unless God is with him.” | Why line, john 19:39: Nicodemus, who at first came to Jesus by night, also came bringing a mixture of myrrh and aloes, about a hundred Roman pounds.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "190eaefb1b8c",
+  "date": "2026-12-24",
+  "q": "Which Pharisee visited Jesus at night?"
+ },
+ "biblepeople-38": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ezra.json",
+  "evidence": "World English Bible, ezra 1:1-3: Now in the first year of Cyrus king of Persia, ... Yahweh stirred up the spirit of Cyrus king of Persia, ... “Cyrus king of Persia says, ... and let him go up to Jerusalem, | Why line, ezra 1:7;ezra 1:11: Also Cyrus the king brought out the vessels of Yahweh’s house, which Nebuchadnezzar had brought out of Jerusalem, and had put in the house of his gods; ... All the vessels of gold and of silver were five thousand four hundred. Sheshbazzar brought all these up when the captives were brought up from Babylon to Jerusalem.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "eda112fa3c0e",
+  "date": "2026-12-24",
+  "q": "Which Persian king let the Jews go home to rebuild the Temple?"
+ },
+ "biblepeople-39": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/exodus.json",
+  "evidence": "World English Bible, exodus 2:21: Moses was content to dwell with the man. He gave Moses Zipporah, his daughter. | Why line, exodus 2:15-17: and lived in the land of Midian, and he sat down by a well. ... Now the priest of Midian had seven daughters.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "32b656254914",
+  "date": "2026-12-24",
+  "q": "Who was the wife of Moses?"
+ },
+ "biblepeople-40": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1kings.json",
+  "evidence": "World English Bible, 1kings 18:3-4: Ahab called Obadiah, who was over the household. (Now Obadiah feared Yahweh greatly; ... for when Jezebel cut off Yahweh’s prophets, Obadiah took one hundred prophets, and hid them by fifty in a cave, and fed them with bread and water.) | Why line, 1kings 18:3-4: Ahab called Obadiah, who was over the household. (Now Obadiah feared Yahweh greatly; ... for when Jezebel cut off Yahweh’s prophets, Obadiah took one hundred prophets, and hid them by fifty in a cave, and fed them with bread and water.)",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "bc7b065f74b4",
+  "date": "2026-12-24",
+  "q": "Who hid a hundred prophets in caves to save their lives?"
+ },
+ "biblepeople-41": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/philemon.json",
+  "evidence": "World English Bible, philemon 1:10-12: I beg you for my child, whom I have become the father of in my chains, Onesimus, ... who once was useless to you, but now is useful to you and to me. ... I am sending him back. Therefore receive him, that is, my own heart, | Why line, philemon 1:16-19: no longer as a slave, but more than a slave, a beloved brother ... But if he has wronged you at all or owes you anything, put that to my account. ... I, Paul, write this with my own hand: I will repay it",
+  "note": "King James Version read for the same verses, it agrees (KJV says servant). Checked by the session that wrote it.",
+  "hash": "e4742960eb0c",
+  "date": "2026-12-24",
+  "q": "Which slave did Paul send back to his master, Philemon?"
+ },
+ "biblepeople-42": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 5:1-2;acts 5:5;acts 5:10: But a certain man named Ananias, with Sapphira, ... and kept back part of the price, ... fell down and died. ... She fell down immediately at his feet and died. | Why line, acts 5:5;acts 5:7-10: fell down and died. ... About three hours later, ... Peter answered her, ... But Peter asked her, ... She fell down immediately at his feet and died. The young men came in and found her dead,",
+  "note": "King James Version read for the same verses, it agrees. Why line changed after review (\"confronted\"), Acts 5:3-10 read again. Checked by a review session.",
+  "hash": "c66d68a2b0d5",
+  "date": "2026-12-24",
+  "q": "Which couple died after lying about the price of their land?",
+  "history": [
+   {
+    "verdict": "ok",
+    "level": "opened",
+    "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+    "evidence": "World English Bible, acts 5:1-2;acts 5:5;acts 5:10: But a certain man named Ananias, with Sapphira, ... and kept back part of the price, ... fell down and died. ... She fell down immediately at his feet and died. | Why line, acts 5:5;acts 5:7-10: fell down and died. ... About three hours later, ... Peter answered her, ... But Peter asked her, ... She fell down immediately at his feet and died. The young men came in and found her dead,",
+    "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+    "hash": "cfa7fe2a7768",
+    "date": "2026-12-24",
+    "q": "Which couple died after lying about the price of their land?"
+   }
+  ]
+ },
+ "biblepeople-43": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 12:13: When Peter knocked at the door of the gate, a servant girl named Rhoda came to answer. | Why line, acts 12:14: When she recognized Peter’s voice, she didn’t open the gate for joy, but ran in, and reported that Peter was standing in front of the gate.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "560fa1278e17",
+  "date": "2026-12-24",
+  "q": "Which servant girl left Peter standing outside at the gate?"
+ },
+ "biblepeople-44": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/2timothy.json",
+  "evidence": "World English Bible, 2timothy 1:5: having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois, and your mother Eunice, and, I am persuaded, in you also. | Why line, 2timothy 1:5: having been reminded of the sincere faith that is in you, which lived first in your grandmother Lois, and your mother Eunice, and, I am persuaded, in you also.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "18d7a17828df",
+  "date": "2026-12-24",
+  "q": "What was the name of Timothy's grandmother?"
+ },
+ "biblepeople-45": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/judges.json",
+  "evidence": "World English Bible, judges 11:30-31;judges 11:39: Jephthah vowed a vow to Yahweh, ... who did with her according to his vow which he had vowed. | Why line, judges 11:34: Jephthah came to Mizpah to his house; and behold, his daughter came out to meet him with tambourines and with dances. She was his only child. Besides her he had neither son nor daughter.",
+  "note": "King James Version read for the same verses, it agrees (KJV says timbrels). Checked by the session that wrote it.",
+  "hash": "ea98745fe7a3",
+  "date": "2026-12-24",
+  "q": "Whose vow to God cost him his only daughter?"
+ },
+ "biblepeople-46": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/ruth.json",
+  "evidence": "World English Bible, ruth 1:14-15: They lifted up their voices and wept again; then Orpah kissed her mother-in-law, but Ruth stayed with her. ... She said, “Behold, your sister-in-law has gone back to her people and to her god. Follow your sister-in-law.” | Why line, ruth 1:14: They lifted up their voices and wept again; then Orpah kissed her mother-in-law, but Ruth stayed with her.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "4374dae5cda1",
+  "date": "2026-12-24",
+  "q": "Which daughter-in-law of Naomi went back to Moab?"
+ },
+ "biblepeople-47": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/acts.json",
+  "evidence": "World English Bible, acts 8:9;acts 8:18-19: Simon by name, who used to practice sorcery in the city and amazed the people of Samaria, ... Now when Simon saw that the Holy Spirit was given through the laying on of the apostles’ hands, he offered them money, ... “Give me also this power, | Why line, acts 8:20: But Peter said to him, “May your silver perish with you, because you thought you could obtain the gift of God with money!",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "48117a95db1d",
+  "date": "2026-12-24",
+  "q": "Which sorcerer offered the apostles money for their power?"
+ },
+ "biblepeople-48": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/1samuel.json",
+  "evidence": "World English Bible, 1samuel 18:27: David arose and went, he and his men, and killed two hundred men of the Philistines. Then David brought their foreskins, and they gave them in full number to the king, that he might be the king’s son-in-law. Then Saul gave him Michal his daughter as wife. | Why line, 1samuel 19:12-13: So Michal let David down through the window. He went away, fled, and escaped. ... Michal took the teraphim, and laid it in the bed, and put a pillow of goats’ hair at its head, and covered it with clothes.",
+  "note": "King James Version read for the same verses, it agrees (WEB teraphim, KJV an image). Checked by the session that wrote it.",
+  "hash": "0810f5252189",
+  "date": "2026-12-24",
+  "q": "Which daughter of King Saul married David?"
+ },
+ "biblepeople-49": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/esther.json",
+  "evidence": "World English Bible, esther 1:19;esther 2:17: that Vashti may never again come before King Ahasuerus; ... The king loved Esther more than all the women, ... so that he set the royal crown on her head, and made her queen instead of Vashti. | Why line, esther 1:11-12: to bring Vashti the queen before the king with the royal crown, to show the people and the princes her beauty; for she was beautiful. ... But the queen Vashti refused to come at the king’s commandment by the eunuchs. Therefore the king was very angry, and his anger burned in him.",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "4f059be3d018",
+  "date": "2026-12-24",
+  "q": "Which queen lost her crown before Esther took her place?"
+ },
+ "biblepeople-50": {
+  "verdict": "ok",
+  "level": "opened",
+  "url": "https://raw.githubusercontent.com/TehShrike/world-english-bible/master/json/luke.json",
+  "evidence": "World English Bible, luke 2:25-26: Behold, there was a man in Jerusalem whose name was Simeon. This man was righteous and devout, looking for the consolation of Israel, and the Holy Spirit was on him. ... It had been revealed to him by the Holy Spirit that he should not see death before he had seen the Lord’s Christ. | Why line, luke 2:27-28: He came in the Spirit into the temple. When the parents brought in the child, Jesus, that they might do concerning him according to the custom of the law, ... then he received him into his arms, and blessed God, and said,",
+  "note": "King James Version read for the same verses, it agrees. Checked by the session that wrote it.",
+  "hash": "d6c533751f51",
+  "date": "2026-12-24",
+  "q": "Who was promised he would see the Christ before he died?"
+ }
+}

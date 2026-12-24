@@ -1,0 +1,106 @@
+{
+ "id": "339",
+ "topic": "the human body and everyday science",
+ "title": "Why Are Blue Eyes Blue?",
+ "hook": "There is no blue pigment in blue eyes.",
+ "hook_text": "NO BLUE PIGMENT",
+ "pattern": "why_question",
+ "hook_visual": "blue eye close up",
+ "claim": "Blue eyes contain no blue pigment, the color comes from scattered light",
+ "lines": [
+  {
+   "text": "The main pigment in every eye is melanin, and melanin is dark brown.",
+   "visual": "brown eye close up",
+   "visual2": "brown eyes face",
+   "label": "MELANIN = BROWN",
+   "clips": [
+    "pb:34848",
+    "pb:122389"
+   ]
+  },
+  {
+   "text": "Blue eyes have very little of it. Light bounces around inside the iris, and mostly blue comes back out. The sky is blue for a similar reason.",
+   "visual": "blue eyes",
+   "visual2": "blue sky",
+   "clips": [
+    "pb:171851",
+    "pb:158384",
+    "pb:216058"
+   ]
+  },
+  {
+   "text": "They may even share one origin. A study found the same stretch of DNA in 155 blue eyed people from Denmark.",
+   "visual": "dna strand",
+   "visual2": "copenhagen people",
+   "label": "155 PEOPLE",
+   "clips": [
+    "pb:174944",
+    "pb:85278",
+    "pb:85272"
+   ]
+  },
+  {
+   "text": "And in seven more from Turkey and Jordan. That's 162 people in three countries, and it may all go back to one single person.",
+   "visual": "istanbul people",
+   "visual2": "family tree old photos",
+   "label": "162 PEOPLE",
+   "clips": [
+    "pb:26920",
+    "pb:137573",
+    "pb:202753"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "155 blue-eyed people from Denmark + 5 from Turkey + 2 from Jordan = 162 with the same haplotype. The authors suggest a common founder mutation."
+ },
+ "question": {
+  "text": "What color are your eyes?",
+  "a": "Blue or green",
+  "b": "Brown"
+ },
+ "sources": [
+  {
+   "name": "What colour are your eyes? Teaching the genetics of eye colour and colour vision, Edridge Green Lecture (Eye, 2022)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8956647/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Novel quantitative pigmentation phenotyping enhances genetic association, epistasis, and prediction of human eye colour (Scientific Reports, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5327401/",
+   "lines": [
+    0,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Blue eye color in humans may be caused by a perfectly associated founder mutation (Human Genetics, 2008)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18172690/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [
+   "2: was \"Blue eyes have very little of it. Light bounces around inside the iris, and mostly blue comes back out. The sky is blue for the same reason.\""
+  ],
+  "note": "Every page in sources opened again and every line held against it. The review itself says \"the same as why the sky is blue\", but calls it Tyndall scattering in the eye; \"similar\" is safer."
+ },
+ "hook_clips": [
+  "pb:91698"
+ ],
+ "order": 240.5
+}

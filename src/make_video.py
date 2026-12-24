@@ -409,6 +409,34 @@ def make_quiz_lang(a, seed, rng):
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
 
 
+def make_sim(a, seed, made, made_p, path, sc):
+    """One finished simulated what-if Short (docs/sim-shorts.md) in place of the normal facts Short. Nothing is rendered here. False on any fault: the
+    slot then gets its normal Short."""
+    ch, mp4 = a.channel, None
+    try:
+        import facts, shutil, sim_core, sim_shorts
+        voice, ready = sc["voice"], sim_core.READY / sc["render"]["file"]
+        arms = {"format": "sim", "sim_voice": voice, "topic": sc["topic"]}  # not "voice": these views must not steer the voice choice of normal Shorts
+        fp = guard.fingerprint(sc["title"], hook_layout="sim_card", caption_look="sim", voice=voice, theme_format="sim")
+        out = ROOT / a.out; out.mkdir(exist_ok=True)
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M"); mp4 = out / f"{ch}-{stamp}.mp4"
+        shutil.copyfile(ready, mp4); sim_shorts.sheet(mp4, mp4.with_name(mp4.stem + "-sheet.jpg"))
+        title = fit_title(sc["title"], "#whatif #shorts")
+        meta = {"file": mp4.name, "title": title, "description": sim_shorts.description(sc), "category": sc["topic"], "seed": seed, "arms": arms, "fp": fp,
+                "duration": sc["render"]["seconds"], "tiktok_caption": f"{sc['title']} #whatif #facts #simulation", "tags": ["what if", "simulation", "facts", "3d animation", "shorts"], "script": sc["id"]}
+        text = json.dumps(meta, indent=2)
+    except Exception as e:
+        print("simulated Short failed, making the normal one:", repr(e)[:300])
+        if mp4:
+            for f in (mp4, mp4.with_name(mp4.stem + "-sheet.jpg")): f.unlink(missing_ok=True)
+        return False
+    mp4.with_suffix(".json").write_text(text)
+    made.append({"ep": len(made) + 1, "title": title, "arms": arms, "fp": fp, "script": sc["id"], "created": dt.datetime.now(dt.timezone.utc).isoformat()})
+    made_p.write_text(json.dumps(made, indent=1)); facts.mark_done(path); ready.unlink(missing_ok=True)   # the job commits this only after the upload worked
+    print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title})); print(f"description:\n{meta['description']}")
+    return True
+
+
 class TooLong(BaseException):
     """A render hit its time limit. Not an Exception: the fail-soft code inside a render must not swallow it."""
 
@@ -450,6 +478,10 @@ def make_fact(a, seed, rng, path, sc):
     made_p = learn.sp("made", ch)
     made = json.loads(made_p.read_text()) if made_p.exists() else []
     ep = len(made) + 1
+    if ch == "facts":  # simulated what-if test (docs/sim-shorts.md): off unless data/sim_shorts.json says so; dated scripts and hit follow-ups go first
+        import sim_core
+        sim = None if sc.get("post_until") or sc.get("follows") else sim_core.pick(made)
+        if sim and make_sim(a, seed, made, made_p, *sim): return
     voices = {"motivation": ["am_adam", "bm_george", "am_michael"], "facts_es": ["ef_dora", "em_alex", "em_santa"],
               "facts_pt": ["pf_dora", "pm_alex", "pm_santa"],
               "facts_fr": ["ff_siwis"],

@@ -1,0 +1,109 @@
+{
+ "id": "354",
+ "topic": "the human body and everyday science",
+ "title": "When Do You Become Left or Right Handed?",
+ "hook": "Babies pick a favorite thumb before they are born.",
+ "hook_text": "PICKED BEFORE BIRTH",
+ "pattern": "why_question",
+ "hook_visual": "ultrasound baby",
+ "claim": "Fetuses prefer one thumb, and it mostly predicts which hand they use later",
+ "lines": [
+  {
+   "text": "On ultrasound, you can see them suck it, from about 15 weeks. Most choose the right thumb.",
+   "visual": "ultrasound screen",
+   "visual2": "baby sucking thumb",
+   "label": "15 WEEKS",
+   "clips": [
+    "pb:6016",
+    "pb:144035",
+    "pb:130776"
+   ],
+   "needs_visual": "No free clip shows it: a scan that clearly shows thumb sucking (normal scans shown)"
+  },
+  {
+   "text": "Researchers found 75 of those babies again when they were 10 to 12 years old, and checked which hand they used.",
+   "visual": "child writing",
+   "visual2": "children drawing",
+   "label": "75 KIDS",
+   "clips": [
+    "pb:69751",
+    "pb:146053",
+    "pb:106698"
+   ]
+  },
+  {
+   "text": "All 60 right thumb babies had become right handed.",
+   "visual": "child writing right hand",
+   "label": "60 OF 60",
+   "clips": [
+    "pb:86242"
+   ]
+  },
+  {
+   "text": "Of the 15 left thumb babies, 10 were left handed. The other 5 had switched.",
+   "visual": "left handed writing",
+   "visual2": "child drawing left hand",
+   "label": "10 OF 15",
+   "clips": [
+    "pb:49395",
+    "pb:62524",
+    "pb:80"
+   ],
+   "needs_visual": "No free clip shows it: a child clearly writing with the left hand"
+  },
+  {
+   "text": "Add it up, and the thumb gave it away for 70 of the 75. That's 93 percent, years before they held a pencil.",
+   "visual": "pencil close up",
+   "visual2": "pregnant belly ultrasound",
+   "label": "93 PERCENT",
+   "clips": [
+    "pb:79155",
+    "pb:79156",
+    "pb:4952"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "60 + 10 = 70 matches. 70 / 75 = 0.93 = 93%."
+ },
+ "question": {
+  "text": "Which hand do you write with?",
+  "a": "Left",
+  "b": "Right"
+ },
+ "sources": [
+  {
+   "name": "Prenatal thumb sucking is related to postnatal handedness (Neuropsychologia, 2005)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15707608/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Handedness in the human fetus (Neuropsychologia, 1991)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/1775228/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. No change needed."
+ },
+ "hook_clips": [
+  "pb:130780"
+ ],
+ "order": 221
+}

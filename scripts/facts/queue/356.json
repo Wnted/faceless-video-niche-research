@@ -1,0 +1,106 @@
+{
+ "id": "356",
+ "topic": "the human body and everyday science",
+ "title": "Why Do Some Animals Yawn Longer Than Others?",
+ "hook": "The bigger the brain, the longer the yawn.",
+ "hook_text": "BIG BRAIN, LONG YAWN",
+ "pattern": "why_question",
+ "hook_visual": "lion yawning",
+ "claim": "Animals with bigger brains yawn for longer",
+ "lines": [
+  {
+   "text": "Scientists timed 1,291 yawns from 101 kinds of animals, from chimps and lions to birds.",
+   "visual": "chimpanzee yawning",
+   "visual2": "bird beak open",
+   "label": "1,291 YAWNS",
+   "clips": [
+    "pb:151911",
+    "pb:264375",
+    "pb:142088"
+   ]
+  },
+  {
+   "text": "Bigger brains came with longer yawns. So did more brain cells. And mammals out yawned birds, even when their brains were the same size.",
+   "visual": "lion yawning close up",
+   "visual2": "owl yawning",
+   "label": "MAMMALS WIN",
+   "clips": [
+    "pb:94744",
+    "pb:143567",
+    "pb:222030"
+   ]
+  },
+  {
+   "text": "One idea is that a yawn cools the brain. You take a deep breath and stretch your jaw, and a big brain needs more cooling.",
+   "visual": "man yawning",
+   "visual2": "brain model",
+   "label": "COOLING?",
+   "clips": [
+    "pb:44647",
+    "pb:206173",
+    "pb:180693"
+   ]
+  },
+  {
+   "text": "Yawns may even jump between species. In one test, 21 of 29 dogs yawned after watching a person do it. That's almost three in four.",
+   "visual": "dog yawning",
+   "visual2": "person yawning with dog",
+   "label": "21 OF 29",
+   "clips": [
+    "pb:233504",
+    "pb:237988",
+    "pb:132257"
+   ],
+   "needs_visual": "No free clip shows it: a yawning dog"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "21 of 29 dogs: 21 / 29 = 0.72, almost 3 in 4 (0.75)."
+ },
+ "question": {
+  "text": "Did you just yawn?",
+  "a": "Yes",
+  "b": "Not yet"
+ },
+ "sources": [
+  {
+   "name": "Brain size and neuron numbers drive differences in yawn duration across mammals and birds (Communications Biology, 2021)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8102614/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Dogs catch human yawns (Biology Letters, 2008)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/18682357/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Contagious yawning is not a signal of empathy: no evidence of familiarity, gender or prosociality biases in dogs (Proceedings of the Royal Society B, 2020)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32075525/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. The 21 of 29 dogs are one small study; a 2020 reanalysis of six studies also found that dogs catch yawns, and it was added as a source."
+ },
+ "hook_clips": [
+  "pb:264363"
+ ],
+ "order": 242
+}

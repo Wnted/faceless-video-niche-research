@@ -1,0 +1,89 @@
+{
+ "id": "343",
+ "topic": "the human body and everyday science",
+ "title": "Why Does One Nostril Always Feel Blocked?",
+ "hook": "One of your nostrils is doing most of the breathing.",
+ "hook_text": "ONE NOSTRIL AT WORK",
+ "pattern": "why_question",
+ "hook_visual": "nose close up",
+ "claim": "Air flows mostly through one nostril at a time, and the nostrils take turns",
+ "lines": [
+  {
+   "text": "Close one side of your nose and breathe in. Then try the other. One side usually lets more air through.",
+   "visual": "woman touching nose",
+   "visual2": "breathing through nose",
+   "label": "TRY IT",
+   "clips": [
+    "pb:45287",
+    "pb:45284",
+    "pb:62827"
+   ]
+  },
+  {
+   "text": "Nothing is wrong with it. Soft tissue on that side has swollen with blood, so less air gets through.",
+   "visual": "nose close up breathing",
+   "visual2": "blood vessels",
+   "clips": [
+    "pb:57691",
+    "pb:26799",
+    "pb:79390"
+   ],
+   "needs_visual": "No free clip shows it: the soft tissue inside a nose (blood vessels shown instead)"
+  },
+  {
+   "text": "Then they swap. In one study, people wore a tiny sensor for a whole day. Awake, one side led for about two hours. Asleep, for four and a half.",
+   "visual": "person sleeping",
+   "visual2": "clock time lapse",
+   "label": "2 HOURS",
+   "clips": [
+    "pb:29649",
+    "pb:25429",
+    "pb:151295"
+   ],
+   "needs_visual": "No free clip shows it: a sensor worn on the nose (daily life shown instead)"
+  },
+  {
+   "text": "Sixteen hours awake and eight asleep makes roughly ten swaps a day, and you never notice one.",
+   "visual": "daily routine time lapse",
+   "visual2": "sleeping woman face",
+   "label": "10 A DAY",
+   "clips": [
+    "pb:2144",
+    "pb:197993"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "16 h awake / 2.02 h + 8 h asleep / 4.5 h = 7.9 + 1.8 = about 10 changes of side a day (average of 33 people; it varies a lot between people)."
+ },
+ "question": {
+  "text": "Which side is open right now?",
+  "a": "Left",
+  "b": "Right"
+ },
+ "sources": [
+  {
+   "name": "Measuring and Characterizing the Human Nasal Cycle (PLoS One, 2016)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5053491/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "second session, not the writer (sprint/longform-scripts-check)",
+  "changed": [],
+  "note": "Every page in sources opened again and every line held against it. 2.02 and 4.5 hours are averages with a spread of 1.7 hours; the script says about and roughly."
+ },
+ "hook_clips": [
+  "pb:364779"
+ ],
+ "order": 217
+}

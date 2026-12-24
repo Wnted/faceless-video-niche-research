@@ -52,7 +52,7 @@ def test_facts_titles_avoid_phrases(seed, monkeypatch):
 
 def test_quiz_titles_give_the_exact_count():
     for key, tpl in list(titles.QUIZ.items()) + list(titles.QUIZ_MIX.items()):
-        t = tpl.format(n=48, g=46, p=58, theme="Human Body", about="the Human Body")
+        t = tpl.format(n=48, g=46, p=58, theme="Human Body", about="the Human Body", span=titles.EASY_HARD)
         assert ("46 of 58 Points" if key == "canyou" else "48") in t and "+" not in t and "#" not in t and len(t) <= 100, (key, t)
 
 
