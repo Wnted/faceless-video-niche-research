@@ -1,0 +1,241 @@
+{
+ "id": "sim-001",
+ "topic": "simulated what-if",
+ "scene": "cow",
+ "voice": "am_michael",
+ "title": "How Many Balloons Would Lift a Cow?",
+ "hook": "How many party balloons would lift a cow?",
+ "hook_text": "HOW MANY BALLOONS LIFT A COW?",
+ "claim": "It takes about 56,000 helium party balloons to lift a 681 kilo cow, before counting the rubber",
+ "note": "HELIUM LIFT ONLY. RUBBER AND STRING NOT COUNTED",
+ "surprise": 4,
+ "lines": [
+  {
+   "text": "One balloon, 11 inches wide and full of helium, lifts just 12 grams.",
+   "num": {
+    "label": "GRAMS LIFTED",
+    "to": "lift_g",
+    "sig": 2,
+    "at": [
+     0.45,
+     0.9
+    ],
+    "ease": "lin"
+   }
+  },
+  {
+   "text": "This cow weighs 681 kilos. So keep tying.",
+   "num": {
+    "label": "BALLOONS",
+    "from": 1,
+    "to": 20000,
+    "ease": "in",
+    "at": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "text": "At about 56,000 balloons, before you even count the rubber, her feet leave the grass.",
+   "num": {
+    "label": "BALLOONS",
+    "from": 20000,
+    "to": "balloons",
+    "sig": 2,
+    "at": [
+     0.0,
+     0.72
+    ],
+    "ease": "out"
+   }
+  },
+  {
+   "text": "Then she drops one kilo of cow pat. Now 83 balloons have nothing to lift, and up she goes.",
+   "num": {
+    "label": "SPARE BALLOONS",
+    "from": 0,
+    "to": "spare",
+    "sig": 2,
+    "at": [
+     0.3,
+     0.65
+    ],
+    "ease": "lin"
+   },
+   "sfx": [
+    [
+     0.2,
+     "pop1"
+    ],
+    [
+     0.5,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "text": "Down in the field, the next cow is already asking.",
+   "num": {
+    "hide": true
+   }
+  }
+ ],
+ "calc": {
+  "inputs": [
+   {
+    "name": "air",
+    "value": "1.2250",
+    "unit": "kg per cubic metre",
+    "source": 0,
+    "quote": "Sea level air density 1.2250 kg m-3 at 15 C"
+   },
+   {
+    "name": "m_he",
+    "value": "4.0026",
+    "unit": "kg per kmol of helium",
+    "source": 1,
+    "quote": "Table 3, He 4.0026"
+   },
+   {
+    "name": "m_air",
+    "value": "28.9644",
+    "unit": "kg per kmol of air",
+    "source": 0,
+    "quote": "the molecular weight M is taken as constant at 28.9644"
+   },
+   {
+    "name": "cow",
+    "value": "681",
+    "unit": "kg",
+    "source": 2,
+    "quote": "Mature BW of the HOL, H x G, and JER cattle was 681, 607, and 440 kg (HOL = Holstein)"
+   },
+   {
+    "name": "wide",
+    "value": "11 * 0.0254",
+    "unit": "m",
+    "source": "assumption",
+    "quote": "11 inch balloon, a common party size, taken as a full round ball"
+   }
+  ],
+  "steps": [
+   {
+    "name": "helium",
+    "expr": "air * m_he / m_air",
+    "unit": "kg per cubic metre (same pressure and temperature)"
+   },
+   {
+    "name": "volume",
+    "expr": "pi / 6 * wide ** 3",
+    "unit": "cubic metres"
+   },
+   {
+    "name": "lift",
+    "expr": "volume * (air - helium)",
+    "unit": "kg per balloon"
+   },
+   {
+    "name": "lift_g",
+    "expr": "lift * 1000",
+    "unit": "g per balloon"
+   },
+   {
+    "name": "balloons",
+    "expr": "cow / lift",
+    "unit": "balloons"
+   },
+   {
+    "name": "spare",
+    "expr": "1 / lift",
+    "unit": "balloons per kilo dropped"
+   },
+   {
+    "name": "inches",
+    "expr": "wide / 0.0254",
+    "unit": "inches"
+   },
+   {
+    "name": "pat",
+    "expr": "1",
+    "unit": "kg, assumed for the joke"
+   }
+  ],
+  "says": [
+   {
+    "line": 1,
+    "phrase": "11 inches",
+    "value": "inches",
+    "is": 11
+   },
+   {
+    "line": 1,
+    "phrase": "12 grams",
+    "value": "lift_g",
+    "is": 12
+   },
+   {
+    "line": 2,
+    "phrase": "681 kilos",
+    "value": "cow",
+    "is": 681,
+    "tol": 0
+   },
+   {
+    "line": 3,
+    "phrase": "56,000 balloons",
+    "value": "balloons",
+    "is": 56000
+   },
+   {
+    "line": 4,
+    "phrase": "83 balloons",
+    "value": "spare",
+    "is": 83
+   },
+   {
+    "line": "claim",
+    "phrase": "56,000 helium party balloons",
+    "value": "balloons",
+    "is": 56000
+   },
+   {
+    "line": "claim",
+    "phrase": "681 kilo",
+    "value": "cow",
+    "is": 681
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "U.S. Standard Atmosphere 1962, NASA, US Air Force and Weather Bureau",
+   "url": "https://ntrs.nasa.gov/citations/19630003300",
+   "checked": "opened"
+  },
+  {
+   "name": "U.S. Standard Atmosphere 1976, NOAA, NASA and US Air Force, pages 2 to 4",
+   "url": "https://ntrs.nasa.gov/citations/19770009539",
+   "checked": "opened"
+  },
+  {
+   "name": "Journal of Dairy Science 2022, Body growth of replacement dairy heifers (abstract)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35151478/",
+   "checked": "opened"
+  }
+ ],
+ "true_scale": "The balloon cloud is drawn to scale: 56,000 balls of 28 cm, loosely packed, next to a 2.5 m cow.",
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "simulated-whatif-shorts builder (writer)"
+ },
+ "render": {
+  "file": "sim-001.mp4",
+  "sha256": "bc8da1455ca73d364f4cc7684b05bfe29115a5fd1a00cb634130a55ac4aa5e33",
+  "key": "adb74ba58cc7e6a4",
+  "seconds": 27.2,
+  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
+  "heard": ""
+ }
+}
