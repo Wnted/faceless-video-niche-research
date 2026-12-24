@@ -75,7 +75,10 @@ class Trivia(Phone, R.Scene):
 
     def body(self, p, L):
         ys = [LIST[0] + self.TILE_H / 2 + k * (self.TILE_H + self.GAP) for k in range(len(L["tiles"]))]
-        return [self.card_sprite(p, L, cy=sum(CARD) / 2, punch=False)] + self.option_sprites(p, L, ys, CX)
+        tiles = self.option_sprites(p, L, ys, CX); own = [id(t) for t in L["tiles"]]
+        for s in tiles:
+            if id(s.img) in own and p.kind == "reveal": s.alpha = max(s.alpha, 0.55)  # wrong ones fade less: at 35 % only their words at the left were left to see
+        return [self.card_sprite(p, L, cy=sum(CARD) / 2, punch=False)] + tiles
 
 
 class ListFill(Phone, QF.ListFillScene):
