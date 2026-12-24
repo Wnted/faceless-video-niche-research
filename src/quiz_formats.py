@@ -497,6 +497,7 @@ def fakeflag_questions(n, rng):
         fake = codes[0]
         fresh = [k for k in FAKE_KINDS if kinds_used.count(k) < 1] or list(FAKE_KINDS)  # panel: "every fake is swapped"
         kind = rng.choice(fresh)
+        if fake in ("id", "sg", "mc") and kind in ("vflip", "swap"): continue  # white over red is the real flag of Poland
         img, detail = F.alter(fake, kind, rng)
         if img is None: continue
         diff = F._diff(F.load(fake, img.size), img)

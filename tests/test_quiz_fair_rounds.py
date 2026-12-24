@@ -25,6 +25,14 @@ def test_fake_flags_never_turn_on_a_tint():
         assert sorted(kinds) == ["mirror", "missing", "swap", "vflip"], (seed, kinds)
 
 
+def test_a_fake_flag_is_not_the_flag_of_poland(monkeypatch):
+    """Indonesia upside down is Poland's real flag, a bit redder: the pixel check let it through."""
+    monkeypatch.setattr(F, "NAMES", {c: F.NAMES[c] for c in ("id", "sg", "mc", "jp", "us", "br", "ke", "se", "gb", "in", "za", "cl", "pk", "gr", "tr", "ch")})
+    for seed in range(8):
+        for q in QF.fakeflag_questions(3, random.Random(seed)):
+            assert q["answer"] not in ("Indonesia", "Singapore", "Monaco") or q["kind"] not in ("vflip", "swap"), (seed, q["answer"], q["kind"])
+
+
 def test_opposites_never_open_on_a_swapped_prefix():
     med = [(p, a) for p, a, d in B.LISTFILL["opposites"][2] if d == "medium"]
     assert len(med) >= 9 and not {p for p, _ in med} & {"import", "include", "increase", "interior", "visible", "majority"}
