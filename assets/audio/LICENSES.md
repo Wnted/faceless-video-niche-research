@@ -28,6 +28,7 @@ recordings). Our own work, **CC0 1.0**. `python src/absurd_sfx.py out/` writes t
 | boing, rise, fall, thud, splash, slurp, bubbles, creak | movement and food |
 | switch, register, bell, coins, powerdown, typing, drill, horn | things |
 | snore, steps, shiver, quack_horn | people and the sad ending |
+| whip, slam, splat, zip_up, squeak, tapestop | the fast stories (camera swing, hit, soup, jump, gulp, music that stops) |
 | bed | the quiet plucked tune under the voice |
 
 Why no Kenney / freesound / YouTube Audio Library files: those hosts were blocked from the build sandbox on

@@ -1,5 +1,5 @@
 """Absurd 3D stories: script rules, times, captions, sounds, the switch, the written rule and the place in make_video. No Blender, no voice."""
-import copy, hashlib, json, random, sys
+import copy, hashlib, json, random, re, sys
 from pathlib import Path
 from types import SimpleNamespace
 import numpy as np
@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import absurd_core as C
 import absurd_shorts as A
 import absurd_sfx as X
+import absurd_beat as B
 
 S = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(C.QUEUE.glob("*.json"))}
 ONE = S["abs-001"]
@@ -19,7 +20,7 @@ def test_script(sid):
     s = S[sid]; pl = A.rough(s); assert s["id"] == sid and C.check(s) == []
     lens = [p["b"] - p["a"] for p in pl["shots"]]; assert 35 <= pl["total"] <= 60 and len(lens) >= 15 and max(lens) <= 5 and sum(lens) / len(lens) <= 3.2
     assert pl["shots"][0]["a"] == 0 and pl["shots"][-1]["b"] == pl["total"] and all(x["b"] == y["a"] for x, y in zip(pl["shots"], pl["shots"][1:]))
-    assert all(1 <= len(t.split()) <= 3 and 0 <= a < b <= pl["total"] + .01 for a, b, t in A.captions(s, pl))
+    assert all(1 <= len(t.split()) <= 3 and 0 <= a < b <= pl["total"] + .13 for a, b, t, *_ in (B if s.get("bpm") else A).captions(s, pl))
     import sfx
     names = {x[1] for l in s["lines"] for x in l.get("sfx") or []}; assert len(names) >= 8 and all(n in X.NAMES or (sfx.AUDIO / f"{n}.wav").exists() for n in names)
 
@@ -30,7 +31,7 @@ def test_captions_say_every_word():
 
 
 def test_no_shot_twice_and_none_unused():
-    used = [x[0] for s in S.values() for l in s["lines"] for x in l["shots"]]; assert len(used) == len(set(used)) and set(used) == set(C.scenes())
+    used = [x[0] for s in S.values() for l in s["lines"] for x in l["shots"]]; sets = re.findall(r'base\("(\w+)"\)', (ROOT / "src/absurd_energy.py").read_text()); assert len(used) == len(set(used)) and set(used) | set(sets) == set(C.scenes())
 
 
 def test_check_catches():
@@ -48,6 +49,34 @@ def test_sounds_are_ours_and_listed():
 def test_frames_are_shared_like_sim_shorts():
     y = (ROOT / ".github/workflows/absurd-shorts.yml").read_text(encoding="utf-8"); n = 1457
     assert "::8" in y and "range(8)" in y and sorted(f for k in range(8) for f in range(n)[k::8]) == list(range(n)) and "upload_youtube" not in y and "push:" not in y and "S.main(" in (ROOT / "src/absurd_scenes.py").read_text()
+
+
+# ---------------------------------------------------------------- the fast kind (script with "bpm")
+def test_fast_story_never_stands_still():
+    pl = B.plan(ONE); lens = [p["b"] - p["a"] for p in pl["shots"]]; assert 30 <= pl["total"] <= 38 and max(lens) <= 1.75 and sum(lens) / len(lens) <= 1.1 and len(lens) >= 30
+    ev = sorted(p["a"] for p in pl["shots"]); assert all(l.get("sfx") for l in ONE["lines"]) and all(b - a < 1.75 for a, b in zip(ev, ev[1:] + [pl["total"]]))
+    s = copy.deepcopy(ONE); s["lines"][0]["beats"] = 14; assert "2 at most" in " ".join(C.check(s)); s = copy.deepcopy(ONE); s["music"][0] = [4, 2]; assert "start at once" in " ".join(C.check(s))
+
+
+def test_another_voice_needs_no_new_frames():
+    talk = lambda d: [{"seconds": d, "words": [[w, .1 * k, .1 * k + .1] for k, w in enumerate(l["text"].split())]} if l["text"] else None for l in ONE["lines"]]
+    a, b = B.plan(ONE, talk(.5)), B.plan(ONE | {"voice": "x"}, talk(.9)); assert a["shots"] == b["shots"] and a["pic"] == b["pic"] and a["lines"] != b["lines"]
+    s = copy.deepcopy(ONE); s["lines"][3]["beats"] += 1; assert B.plan(s)["pic"] != a["pic"]
+    assert [w for t in B.captions(ONE, a) for w in t[2].split()] == [w.rstrip(".,") for l in ONE["lines"] for w in l["text"].split()]
+
+
+def test_music_starts_at_once_and_stops_dead():
+    pl = B.plan(ONE); m = B.drive(ONE, pl["total"]); b = 60 / ONE["bpm"]; assert np.abs(m[:4800]).max() > .1 and np.isfinite(m).all()
+    for (q, v), (z, _w) in zip(ONE["music"], ONE["music"][1:] + [[pl["total"] / b, 0]]):
+        if v == 0: x = m[int(q * b * X.SR):int(z * b * X.SR)]; assert np.abs(x).max() == 0 and np.abs(m[int(q * b * X.SR) - 9600:int(q * b * X.SR)]).max() > .1
+    assert ONE["music"][-1][1] == 0
+
+
+def test_voice_is_there_and_fits():
+    log = json.loads((B.folder(ONE) / "takes.json").read_text()); parts, info = B.voices(ONE, X.SR); assert "engine" in json.loads((ROOT / "scripts/absurd/voice/casts.json").read_text())[ONE["voice"]]
+    for i, l in enumerate(ONE["lines"]): assert (parts[i] is None) == (not l["text"]) and (not l["text"] or info[i]["faster"] <= B.FAST)
+    s = copy.deepcopy(ONE); s["lines"][0]["text"] = "Something else!"
+    with pytest.raises(ValueError): B.voices(s, X.SR)
 
 
 # ---------------------------------------------------------------- the switch

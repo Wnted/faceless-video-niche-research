@@ -125,7 +125,7 @@ def drive(s, total):
         if L >= 2 and st % 2: add(t, clap, .42)
         up = 4 if L >= 4 else 2
         for j in range(up if L >= 2 else 1): n = tune[bar % 4][(k * up + j) % 8]; add(t + j * b / up, lead(root * 4 * 2 ** ((n + (2 if L >= 4 else 0) + (1 if L >= 3 else 0)) / 12)), .16 + .03 * L)
-    x = X.norm(out[:int(sr * total)], -3); g = np.ones_like(x)   # dead stops: 6 ms, no fade
+    x = X.norm(out[:int(sr * total)], -3); g = np.interp(np.arange(len(x)) / sr / b, *zip(*[(q + d, (0, .55, .72, .86, 1.0)[int(v)]) for i, (q, v) in enumerate(s["music"]) if v for d in (0, max(.01, (s["music"][i + 1][0] if i + 1 < len(s["music"]) else 999) - q - .01))])).astype(np.float32)   # louder with every level, dead stops without a fade
     for (q, v) in s["music"]:
         if v == 0: i = int(q * b * sr); j = next((int(z * b * sr) for z, w in s["music"] if z > q and w), len(x)); g[i:j] = 0; n = min(300, i); g[i - n:i] = np.linspace(1, 0, n)
     return x * g

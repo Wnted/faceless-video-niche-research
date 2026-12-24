@@ -124,13 +124,13 @@ class Ear:
         except Exception as x: print("no voice comparison:", repr(x)[:120]); self.e = None
     def words(self, x):
         y = np.concatenate([np.zeros(4800, np.float32), resample(x, SR, 16000), np.zeros(8000, np.float32)]); seg, _ = self.m.transcribe(y, word_timestamps=True, condition_on_previous_text=False, language="en")
-        return [(w.word.strip(), round(max(0, w.start - .3), 2), round(max(0, w.end - .3), 2)) for s in seg for w in s.words]
+        w = [w for s in seg for w in s.words]; self.sure = round(float(np.mean([q.probability for q in w])), 2) if w else 0.0; return [(q.word.strip(), round(max(0, q.start - .3), 2), round(max(0, q.end - .3), 2)) for q in w]
     def print_of(self, x): return None if self.e is None else self.e.embed_utterance(resample(x, SR, 16000))
 
 
 def judge(ear, x, text):
     ws = ear.words(x); want, got = norm(text), norm(" ".join(w[0] for w in ws)); q = difflib.SequenceMatcher(None, want, got, autojunk=False).ratio(); dur = len(x) / SR; est = .25 + len(text) / 15
-    return {"heard": " ".join(w[0] for w in ws), "words": ws, "match": round(q, 2), "seconds": round(dur, 2), "long": round(dur / est, 2), "clip": round(float((np.abs(x) > .985).mean()), 4), **measure(x)}
+    return {"heard": " ".join(w[0] for w in ws), "words": ws, "match": round(q, 2), "seconds": round(dur, 2), "long": round(dur / est, 2), "clip": round(float((np.abs(x) > .985).mean()), 4), "sure": ear.sure, **measure(x)}
 
 
 def speak(r, out, takes):
@@ -145,9 +145,9 @@ def speak(r, out, takes):
             x = tempo(trim(resample(np.asarray(x, np.float32).ravel(), sr)), l.get("tempo", who.get("tempo", 1.0)))
             if len(x) < SR * .15: continue
             x = level(x, -20 + l.get("gain", 0)); j = judge(ear, x, l["text"]); p = ear.print_of(x); j["same"] = round(float(p @ ref[l["who"]]), 2) if p is not None and l["who"] in ref else None
-            # words first, then a normal length, the same voice as before, then the livelier take
-            j["score"] = round(10 * j["match"] - 3 * max(0, j["long"] - 1.7) - 3 * max(0, .5 - j["long"]) - 40 * j["clip"] - 6 * max(0, .72 - (j["same"] if j["same"] is not None else 1)) + min(j["range_st"], 16) * .09 + min(j["loud_db"], 9) * .05 - 5 * max(0, j["seconds"] / l["room"] - 1.12 if l.get("room") else 0), 2); rows.append((j["score"], k, x, j, p)); sf.write(out / f"{i:02d}-take{k}.wav", x, SR)
-            print(f"line {i} take {k} {l['who']:8} {j['score']:6} match {j['match']} {j['seconds']} s range {j['range_st']} st same {j['same']} | {j['heard']}", flush=True)
+            # words first, then a normal length, the same voice as before, clear speech (sure = how certain speech-to-text is), then the livelier take
+            j["score"] = round(10 * j["match"] - 3 * max(0, j["long"] - 1.7) - 3 * max(0, .5 - j["long"]) - 40 * j["clip"] - 6 * max(0, .72 - (j["same"] if j["same"] is not None else 1)) + 2.5 * j["sure"] + min(j["range_st"], 16) * .09 + min(j["loud_db"], 9) * .05 - 5 * max(0, j["seconds"] / l["room"] - 1.12 if l.get("room") else 0), 2); rows.append((j["score"], k, x, j, p)); sf.write(out / f"{i:02d}-take{k}.wav", x, SR)
+            print(f"line {i} take {k} {l['who']:8} {j['score']:6} match {j['match']} {j['seconds']} s range {j['range_st']} st sure {j['sure']} same {j['same']} | {j['heard']}", flush=True)
         if not rows: raise SystemExit(f"line {i}: no take")
         s, k, x, j, p = max(rows, key=lambda q: q[0]); sf.write(out / f"{i:02d}.wav", x, SR); log.append({"line": i, "who": l["who"], "text": l["text"], "take": k, **j, "all": [{"take": q[1], **q[3]} for q in rows]})
         if p is not None and l["who"] not in ref: ref[l["who"]] = p
