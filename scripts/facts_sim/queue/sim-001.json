@@ -226,16 +226,24 @@
  ],
  "true_scale": "The balloon cloud is drawn to scale: 56,000 balls of 28 cm, loosely packed, next to a 2.5 m cow.",
  "fact_check": {
-  "date": "2026-12-23",
-  "pass": 1,
-  "by": "simulated-whatif-shorts builder (writer)"
+  "date": "2026-12-24",
+  "pass": 2,
+  "by": "sim-shorts-go-live, second check: every source opened, every number recalculated (Claude, not the writer)",
+  "key": "a213624918adf651"
  },
  "render": {
   "file": "sim-001.mp4",
-  "sha256": "bc8da1455ca73d364f4cc7684b05bfe29115a5fd1a00cb634130a55ac4aa5e33",
-  "key": "adb74ba58cc7e6a4",
+  "sha256": "fbed9b351ddd56c963738ddde84b2c6931738dc665e9170f1d5c26038ba136e5",
+  "key": "9d587f388e726499",
   "seconds": 27.2,
-  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
-  "heard": ""
- }
+  "looked": "Claude (sprint/sim-shorts-go-live) looked at the frames of this file, 2026-12-24; the lead approved the look on the render before it",
+  "heard": {
+   "how": "speech-to-text",
+   "by": "faster-whisper small.en and faster-whisper medium.en, no person listened",
+   "date": "2026-12-24",
+   "sha256": "fbed9b351ddd56c963738ddde84b2c6931738dc665e9170f1d5c26038ba136e5",
+   "misheard": []
+  }
+ },
+ "card_y": 1420
 }
