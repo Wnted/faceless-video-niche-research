@@ -1,0 +1,100 @@
+{
+ "id": "351",
+ "topic": "the human body and everyday science",
+ "title": "Do Newborn Babies Cry With an Accent?",
+ "hook": "Newborn babies already cry with an accent.",
+ "hook_text": "BABIES HAVE ACCENTS",
+ "pattern": "hidden_story",
+ "hook_visual": "newborn baby crying",
+ "claim": "The melody of a newborn's cry depends on the language its mother speaks",
+ "lines": [
+  {
+   "text": "Scientists recorded 30 French and 30 German babies shortly after birth.",
+   "visual": "newborn baby hospital",
+   "visual2": "microphone recording",
+   "label": "30 VS 30",
+   "clips": [
+    "pb:156076",
+    "pb:29482",
+    "pb:47179"
+   ]
+  },
+  {
+   "text": "The French cries mostly went up. The German cries mostly went down.",
+   "visual": "baby crying close up",
+   "visual2": "sound wave",
+   "label": "UP VS DOWN",
+   "clips": [
+    "pb:133686",
+    "pb:79155"
+   ],
+   "needs_visual": "No free clip shows it: a newborn crying up close"
+  },
+  {
+   "text": "They seem to pick it up before birth. In the last three months, a baby can already remember melodies it hears from outside.",
+   "visual": "pregnant woman belly",
+   "visual2": "pregnant woman talking",
+   "clips": [
+    "pb:304083",
+    "pb:245204",
+    "pb:136699"
+   ]
+  },
+  {
+   "text": "Later, the same lab compared Chinese and German babies. The Chinese cries went up and down more, just like the language.",
+   "visual": "chinese baby",
+   "visual2": "chinese family",
+   "label": "CHINESE VS GERMAN",
+   "clips": [
+    "pb:134438",
+    "pb:390431",
+    "pb:47177"
+   ]
+  },
+  {
+   "text": "That took 6,480 cries from 102 babies. About 64 each.",
+   "visual": "baby crying",
+   "visual2": "headphones listening",
+   "label": "6,480 CRIES",
+   "clips": [
+    "pb:304230",
+    "pb:131411"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "6,480 cries / 102 babies = 63.5, about 64 cries each."
+ },
+ "sources": [
+  {
+   "name": "Newborns' cry melody is shaped by their native language (Current Biology, 2009)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19896378/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Fundamental Frequency Variation in Crying of Mandarin and German Neonates (Journal of Voice, 2017)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27397111/",
+   "lines": [
+    0,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ },
+ "hook_clips": [
+  "pb:115458"
+ ]
+}
