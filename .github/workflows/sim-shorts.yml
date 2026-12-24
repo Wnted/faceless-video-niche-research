@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: for k in 1 2 3; do timeout 240 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg blender libegl1 libegl-mesa0' && break; done; pip install -q -r requirements.txt
+      - run: for k in 1 2 3; do sudo timeout -k 5 240 sh -c 'O=\"-qq -o Acquire::http::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60\"; dpkg --configure -a; apt-get update $O; DEBIAN_FRONTEND=noninteractive apt-get install -y $O ffmpeg blender libegl1 libegl-mesa0' && break; sleep 5; done; pip install -q -r requirements.txt
       - run: python src/sim_core.py
       - run: for f in scripts/facts_sim/queue/*.json; do python src/sim_shorts.py --id "$(basename "$f" .json)" --frames 6 --scale 0.5 --out look; done
       - uses: actions/upload-artifact@v4
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: for k in 1 2 3; do timeout 240 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg' && break; done; pip install -q -r requirements.txt
+      - run: for k in 1 2 3; do sudo timeout -k 5 240 sh -c 'O=\"-qq -o Acquire::http::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60\"; dpkg --configure -a; apt-get update $O; DEBIAN_FRONTEND=noninteractive apt-get install -y $O ffmpeg' && break; sleep 5; done; pip install -q -r requirements.txt
       - uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
       - run: |
@@ -58,12 +58,12 @@ jobs:
     needs: voice
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy: {max-parallel: 12, matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}}
+    strategy: {fail-fast: false, max-parallel: 14, matrix: {job: "${{ fromJSON(needs.voice.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: plans, path: work}
-      - run: for k in 1 2 3; do timeout 240 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq blender libegl1 libegl-mesa0' && break; done; blender --version | head -1
+      - run: for k in 1 2 3; do sudo timeout -k 5 240 sh -c 'O=\"-qq -o Acquire::http::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60\"; dpkg --configure -a; apt-get update $O; DEBIAN_FRONTEND=noninteractive apt-get install -y $O blender libegl1 libegl-mesa0' && break; sleep 5; done; blender --version | head -1
       - run: blender -b --factory-startup -noaudio -P src/sim_scenes.py -- --plan work/${{ matrix.job.id }}/plan.json --out frames/${{ matrix.job.id }}/frames --frames ${{ matrix.job.piece }}::8 --scale 1 | grep -E "SIM|rror|line "
         shell: bash
       - uses: actions/upload-artifact@v4
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: for k in 1 2 3; do timeout 240 sudo sh -c 'apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg' && break; done; pip install -q -r requirements.txt
+      - run: for k in 1 2 3; do sudo timeout -k 5 240 sh -c 'O=\"-qq -o Acquire::http::Timeout=20 -o Acquire::Retries=3 -o DPkg::Lock::Timeout=60\"; dpkg --configure -a; apt-get update $O; DEBIAN_FRONTEND=noninteractive apt-get install -y $O ffmpeg' && break; sleep 5; done; pip install -q -r requirements.txt
       - uses: actions/download-artifact@v4
         with: {name: plans, path: work}
       - uses: actions/download-artifact@v4
