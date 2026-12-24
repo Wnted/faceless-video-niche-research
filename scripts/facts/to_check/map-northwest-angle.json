@@ -1,0 +1,406 @@
+{
+ "id": "map-northwest-angle",
+ "topic": "maps and places",
+ "title": "Why a Piece of Minnesota Is Cut Off by Canada",
+ "hook": "A map mistake cut off this piece of Minnesota.",
+ "hook_text": "CUT OFF BY A MAP MISTAKE",
+ "pattern": "map_story",
+ "hook_visual": "lake of the woods minnesota",
+ "hook_clips": [
+  "map:angle-hook"
+ ],
+ "claim": "The Northwest Angle of Minnesota is cut off from the rest of the country because of an 18th-century mapping error",
+ "lines": [
+  {
+   "text": "In 1783, the new border had to run through this lake, to its northwest corner.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-corner",
+    "map:angle-corner@2",
+    "map:angle-corner@3"
+   ]
+  },
+  {
+   "text": "From there it would go straight west, until it met the Mississippi River.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-west",
+    "map:angle-west@2",
+    "map:angle-west@3"
+   ]
+  },
+  {
+   "text": "But the river does not reach that far. It starts down here, at Lake Itasca, well to the south.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-itasca",
+    "map:angle-itasca@2",
+    "map:angle-itasca@3"
+   ]
+  },
+  {
+   "text": "So in 1818 they fixed the line. From the corner, straight south to the 49th parallel, then west.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-fix",
+    "map:angle-fix@2",
+    "map:angle-fix@3"
+   ]
+  },
+  {
+   "text": "That left a corner of Minnesota on the wrong side of the lake. By road, you can only get there through Canada.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-left",
+    "map:angle-left@2",
+    "map:angle-left@3"
+   ]
+  },
+  {
+   "text": "Fewer than 200 Americans live there. And four fifths of the Angle is water.",
+   "visual": "lake of the woods minnesota",
+   "clips": [
+    "map:angle-water",
+    "map:angle-water@2",
+    "map:angle-water@3"
+   ]
+  }
+ ],
+ "maps": {
+  "angle-hook": {
+   "scene": "zoom",
+   "to": [
+    49.2,
+    -95.0
+   ],
+   "from": [
+    42,
+    -90
+   ],
+   "start_km": 5200,
+   "km": 330,
+   "detail": "woods",
+   "items": [
+    {
+     "t": "state",
+     "id": "MIN"
+    }
+   ]
+  },
+  "angle-corner": {
+   "scene": "zoom",
+   "to": [
+    49.1,
+    -94.9
+   ],
+   "from": [
+    44,
+    -85
+   ],
+   "start_km": 4200,
+   "km": 330,
+   "detail": "woods",
+   "items": [
+    {
+     "at": [
+      49.384,
+      -95.153
+     ],
+     "name": "NORTHWEST CORNER",
+     "side": "t",
+     "when": 0.6
+    },
+    {
+     "t": "text",
+     "at": [
+      49.02,
+      -94.5
+     ],
+     "name": "LAKE OF THE WOODS",
+     "when": 0.75,
+     "size": 36,
+     "color": "cyan"
+    }
+   ],
+   "label": {
+    "text": "1783",
+    "sub": "Treaty of Paris"
+   }
+  },
+  "angle-west": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    49.2,
+    -96.6
+   ],
+   "km": 480,
+   "detail": "woods",
+   "paths": [
+    {
+     "from": [
+      49.384,
+      -95.153
+     ],
+     "to": [
+      49.384,
+      -100.5
+     ],
+     "how": "straight",
+     "color": "red"
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      49.384,
+      -95.153
+     ]
+    }
+   ],
+   "label": {
+    "text": "DUE WEST",
+    "sub": "to the Mississippi?"
+   }
+  },
+  "angle-itasca": {
+   "scene": "borders",
+   "at": [
+    48.2,
+    -95.2
+   ],
+   "km": 680,
+   "detail": "woods",
+   "items": [
+    {
+     "t": "state",
+     "id": "MIN",
+     "color": [
+      140,
+      180,
+      146
+     ]
+    },
+    {
+     "t": "line",
+     "pts": [
+      [
+       49.384,
+       -95.153
+      ],
+      [
+       49.384,
+       -96.5
+      ],
+      [
+       49.384,
+       -98
+      ],
+      [
+       49.384,
+       -99.6
+      ]
+     ],
+     "color": "red",
+     "dash": true
+    },
+    {
+     "at": [
+      49.384,
+      -95.153
+     ]
+    },
+    {
+     "at": [
+      47.24,
+      -95.21
+     ],
+     "name": "LAKE ITASCA",
+     "side": "r",
+     "color": "cyan",
+     "when": 0.3
+    }
+   ],
+   "label": {
+    "num": 148,
+    "unit": "MILES",
+    "sub": "too far south"
+   }
+  },
+  "angle-fix": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    49.1,
+    -96.0
+   ],
+   "km": 330,
+   "detail": "woods",
+   "paths": [
+    {
+     "from": [
+      49.384,
+      -95.153
+     ],
+     "to": [
+      49.0,
+      -95.153
+     ],
+     "color": "yellow",
+     "when": 0.05,
+     "until": 0.45
+    },
+    {
+     "from": [
+      49.0,
+      -95.153
+     ],
+     "to": [
+      49.0,
+      -99.3
+     ],
+     "how": "straight",
+     "color": "yellow",
+     "when": 0.45,
+     "until": 0.95,
+     "name": "49TH PARALLEL",
+     "side": "b",
+     "name_at": 0.3
+    }
+   ],
+   "items": [
+    {
+     "t": "state",
+     "id": "MIN",
+     "color": [
+      140,
+      180,
+      146
+     ]
+    },
+    {
+     "at": [
+      49.384,
+      -95.153
+     ]
+    }
+   ],
+   "label": {
+    "text": "1818",
+    "sub": "the line is fixed"
+   }
+  },
+  "angle-left": {
+   "scene": "zoom",
+   "to": [
+    49.13,
+    -95.0
+   ],
+   "from": [
+    48,
+    -95
+   ],
+   "start_km": 900,
+   "km": 240,
+   "detail": "woods",
+   "items": [
+    {
+     "t": "state",
+     "id": "MIN"
+    },
+    {
+     "t": "text",
+     "at": [
+      49.35,
+      -96.0
+     ],
+     "name": "CANADA",
+     "when": 0.4
+    },
+    {
+     "t": "text",
+     "at": [
+      48.8,
+      -95.5
+     ],
+     "name": "MINNESOTA",
+     "when": 0.4
+    }
+   ],
+   "label": {
+    "text": "CUT OFF"
+   }
+  },
+  "angle-water": {
+   "scene": "zoom",
+   "to": [
+    49.28,
+    -95.0
+   ],
+   "from": [
+    49.2,
+    -95.0
+   ],
+   "start_km": 230,
+   "km": 120,
+   "detail": "woods",
+   "items": [
+    {
+     "t": "state",
+     "id": "MIN"
+    }
+   ],
+   "label": {
+    "num": 79,
+    "unit": "% WATER",
+    "sub": "473 of 596 square miles"
+   }
+  }
+ },
+ "insight": {
+  "line": 6,
+  "math": "473 square miles of water / 596 square miles = 0.79 = about four fifths. Lake Itasca (47.24 N) lies 2.14 degrees south of the corner (49.38 N): 2.14 x 69.1 miles = 148 miles"
+ },
+ "sources": [
+  {
+   "name": "NASA Earth Observatory, Northwest Angle, Minnesota",
+   "url": "https://science.nasa.gov/earth/earth-observatory/northwest-angle-minnesota-6357/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, An Unusual Angle",
+   "url": "https://science.nasa.gov/earth/earth-observatory/an-unusual-angle-91258/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "'By road only through Canada' is NASA's sentence; the page adds that you can also cross the water. Cross-read in Wikipedia (not a listed source): 119 people in the 2010 census, 149 in 2020; NASA says about 120, so 'fewer than 200'.",
+  "changed": [
+   "'About 120' -> 'Fewer than 200' (119 in 2010, 149 in 2020)"
+  ]
+ },
+ "visual_check": {
+  "date": "2026-12-24",
+  "by": "second reviewer of sprint/drawn-visuals-maps (final frames at phone size, 2026-12-24)",
+  "score": 8,
+  "of": "bf07ba3a856c"
+ }
+}

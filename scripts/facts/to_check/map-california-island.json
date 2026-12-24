@@ -1,0 +1,301 @@
+{
+ "id": "map-california-island",
+ "topic": "maps and places",
+ "title": "Why Old Maps Drew California as an Island",
+ "hook": "Maps once showed California as an island.",
+ "hook_text": "THE ISLAND OF CALIFORNIA",
+ "pattern": "map_story",
+ "hook_visual": "old map california",
+ "hook_clips": [
+  "map:california-island-hook"
+ ],
+ "claim": "Maps of the 1600s drew California as an island, until Eusebio Kino showed that it is joined to the mainland",
+ "lines": [
+  {
+   "text": "On this kind of map, from 1653, the whole coast floats free, with open sea behind it.",
+   "visual": "old map california",
+   "clips": [
+    "map:california-island-1653",
+    "map:california-island-1653@2",
+    "map:california-island-1653@3"
+   ]
+  },
+  {
+   "text": "It is an easy mistake. A long, narrow sea, the Gulf of California, really does cut off the southern half.",
+   "visual": "old map california",
+   "clips": [
+    "map:california-island-gulf",
+    "map:california-island-gulf@2",
+    "map:california-island-gulf@3"
+   ]
+  },
+  {
+   "text": "Then a priest named Eusebio Kino went to look. He explored from Tucson to the mouth of the Colorado River.",
+   "visual": "old map california",
+   "clips": [
+    "map:california-island-kino",
+    "map:california-island-kino@2",
+    "map:california-island-kino@3"
+   ]
+  },
+  {
+   "text": "There he found land, not sea. So the island has to go back to the coast.",
+   "visual": "old map california",
+   "clips": [
+    "map:california-island-back",
+    "map:california-island-back@2",
+    "map:california-island-back@3"
+   ]
+  },
+  {
+   "text": "The myth had lasted almost a century. His findings came out in 1705, 52 years after that map.",
+   "visual": "old map california",
+   "clips": [
+    "map:california-island-end",
+    "map:california-island-end@2",
+    "map:california-island-end@3"
+   ]
+  }
+ ],
+ "maps": {
+  "california-island-hook": {
+   "scene": "borders",
+   "at": [
+    35,
+    -114.5
+   ],
+   "km": 3600,
+   "detail": "california",
+   "shift": {
+    "km": [
+     -330,
+     40
+    ],
+    "when": 0,
+    "until": 0.75
+   }
+  },
+  "california-island-1653": {
+   "scene": "borders",
+   "at": [
+    35,
+    -114.5
+   ],
+   "km": 3600,
+   "detail": "california",
+   "shift": {
+    "km": [
+     -330,
+     40
+    ],
+    "when": -1,
+    "until": -0.5
+   },
+   "items": [
+    {
+     "t": "text",
+     "at": [
+      35.6,
+      -115.6
+     ],
+     "name": "SEA?",
+     "color": "cyan",
+     "when": 0.25,
+     "size": 56
+    }
+   ],
+   "label": {
+    "text": "1653",
+    "sub": "California as an island"
+   }
+  },
+  "california-island-gulf": {
+   "scene": "zoom",
+   "to": [
+    28.8,
+    -109.8
+   ],
+   "from": [
+    36,
+    -114
+   ],
+   "start_km": 4200,
+   "km": 1900,
+   "detail": "california",
+   "items": [
+    {
+     "t": "line",
+     "pts": [
+      [
+       31.3,
+       -114.3
+      ],
+      [
+       28.6,
+       -112.3
+      ],
+      [
+       25.6,
+       -110
+      ],
+      [
+       23.4,
+       -108
+      ]
+     ],
+     "color": "cyan",
+     "when": 0.35,
+     "name": "GULF OF CALIFORNIA",
+     "side": "r",
+     "name_at": 0.4
+    }
+   ],
+   "label": {
+    "text": "NARROW SEA",
+    "sub": "it only cuts off the south"
+   }
+  },
+  "california-island-kino": {
+   "scene": "route",
+   "still": true,
+   "at": [
+    31.7,
+    -112.9
+   ],
+   "km": 1150,
+   "detail": "california",
+   "paths": [
+    {
+     "from": [
+      32.22,
+      -110.97
+     ],
+     "to": [
+      31.75,
+      -114.75
+     ],
+     "color": "red"
+    }
+   ],
+   "items": [
+    {
+     "at": [
+      32.22,
+      -110.97
+     ],
+     "name": "TUCSON",
+     "side": "t"
+    },
+    {
+     "at": [
+      31.75,
+      -114.75
+     ],
+     "name": "COLORADO RIVER MOUTH",
+     "side": "b",
+     "when": 0.75
+    }
+   ],
+   "label": {
+    "text": "1687-1701",
+    "sub": "Kino explores the area"
+   }
+  },
+  "california-island-back": {
+   "scene": "borders",
+   "at": [
+    35,
+    -114.5
+   ],
+   "km": 3600,
+   "detail": "california",
+   "shift": {
+    "km": [
+     -330,
+     40
+    ],
+    "when": 0.1,
+    "until": 0.6,
+    "start": true
+   },
+   "label": {
+    "text": "NOT AN ISLAND",
+    "sub": "joined to the mainland"
+   }
+  },
+  "california-island-end": {
+   "scene": "zoom",
+   "out": true,
+   "to": [
+    33,
+    -115
+   ],
+   "from": [
+    30,
+    -100
+   ],
+   "km": 3000,
+   "start_km": 13500,
+   "detail": "california",
+   "glow": [],
+   "items": [
+    {
+     "at": [
+      31.75,
+      -114.75
+     ],
+     "name": "HERE IT JOINS",
+     "side": "r"
+    }
+   ],
+   "label": {
+    "num": 52,
+    "unit": "YEARS",
+    "sub": "from that map to his findings"
+   }
+  }
+ },
+ "insight": {
+  "line": 5,
+  "math": "1705 (Kino's findings in print) - 1653 (Jansson's map with California as an island) = 52 years"
+ },
+ "sources": [
+  {
+   "name": "Library of Congress, Rivers, Edens, Empires: Lewis & Clark and the Revealing of America, A Cartographic Myth Dispelled",
+   "url": "https://www.loc.gov/exhibits/lewisandclark/lewis-before.html",
+   "lines": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Library of Congress, exhibition list: Jan Jansson, America Septentrionales, 1653 [California as an Island]",
+   "url": "https://www.loc.gov/exhibits/lewisandclark/lewis-object.html",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, Isla Espiritu Santo, Baja California (the Gulf of California splits the peninsula from the mainland)",
+   "url": "https://science.nasa.gov/earth/earth-observatory/isla-espiritu-santo-baja-california-5028/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "by": "writer (drawn-visuals-maps): every listed page read on 2026-12-23",
+  "note": "Drawing: the island is today's shape of California and Baja California moved off the coast, not a copy of the 1653 map. Source 1 gives the area around Tucson, 1687 to 1701, as far as the mouth of the Colorado; the line on the map is a sketch of that, not his exact path.",
+  "changed": [
+   "label '52 years between the two maps' -> 'from that map to his findings'"
+  ]
+ }
+}
