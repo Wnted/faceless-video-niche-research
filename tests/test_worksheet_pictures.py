@@ -152,6 +152,6 @@ def test_unbalanced_packs_pick_same_as_before(pid):
     for s in range(60):
         a, b = random.Random(s), random.Random(s)
         got, old = WS.pick_questions(pk, a), _pick_before_balance(pk, b)
-        if not any(WS.gives_away(x, y) for i, x in enumerate(old) for y in old[i + 1:]):  # else a leaking row is swapped
+        if not any(WS.clash(x, y) for i, x in enumerate(old) for y in old[i + 1:]):  # else a leaking row is swapped
             assert got == old
         assert a.random() == b.random()  # same rng state after, so the rest of the video (title etc.) is unchanged

@@ -4464,7 +4464,8 @@
      "difficulty": "medium",
      "img": {
       "emoji": "♠️♥️♦️⭐"
-     }
+     },
+     "wrong": "Diamond"
     },
     {
      "q": "Odd one?",

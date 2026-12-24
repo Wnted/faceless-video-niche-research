@@ -342,8 +342,8 @@ class CluesScene(R.Scene):
                 f, lines = R.wrap(d, text, "Black", 66, 960 - 90, 2, min_size=48)
                 if len(lines) > 1: f, lines = R.wrap(d, text, "Black", 58, 960 - 90, 2, min_size=48)  # clear of the "CLUE 1" pill
                 if len(lines) == 2:  # even lines, no single short word below
-                    w = " ".join(lines).split(); wide = lambda k: max(d.textlength(" ".join(x), font=f) for x in (w[:k], w[k:]))
-                    k = min(range(1, len(w)), key=wide); lines = [" ".join(w[:k]), " ".join(w[k:])]
+                    w = " ".join(lines).split(); wide = lambda c: max(d.textlength(" ".join(x), font=f) for x in (w[:c], w[c:]))
+                    cut = min(range(1, len(w)), key=wide); lines = [" ".join(w[:cut]), " ".join(w[cut:])]
                 lh = f.size * 1.1; y0 = 20 + 84 + (self.ROW_H - 100) / 2 - lh * (len(lines) - 1) / 2
                 for j, l in enumerate(lines): R.text_layer(im, (im.width / 2, y0 + j * lh), l, f, R.INK)
             else:
