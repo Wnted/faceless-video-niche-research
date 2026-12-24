@@ -1,0 +1,17 @@
+name: tmp-format-medians
+# One-off study: format medians of narrated 3D Shorts. Starts only when tools/tmp_format_go.txt changes on this branch.
+on:
+  push: {branches: [tmp/format-medians], paths: [tools/tmp_format_go.txt]}
+permissions: {contents: read}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - env: {YT_API_KEY: "${{ secrets.YT_API_KEY }}"}
+        run: python tools/tmp_format_medians.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: out, path: out.json, retention-days: 3}
