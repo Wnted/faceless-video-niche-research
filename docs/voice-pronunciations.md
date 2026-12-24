@@ -36,4 +36,5 @@ For a person to listen to first (the phonemes match the stated sound, the speech
 
 - Venetian and Italian names were respelled to an English reading with the Italian sounds (own judgement, not looked up in a dictionary). A hyphen in "ba-oota", "peeay-ta" and "s-chow" costs a second stress.
 - Read as the voice does, no better spelling found: saor ("say-OR"), caveé ("cave-AY").
+- "degli" is respelled "del-yi" (it said "daily" at first).
 - For a person to listen to first: bauta, s'ciao, saor, Schiavoni, Pietro.

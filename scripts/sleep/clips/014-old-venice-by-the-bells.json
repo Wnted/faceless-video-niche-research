@@ -191,7 +191,7 @@
   ],
   "cups and saucers of the time": [
    "pd:met-186015",
-   "pd:met-201680",
+   "pd:met-436906-b",
    "pd:met-189002",
    "pd:met-209320-a",
    "pd:met-186015-b"
@@ -225,7 +225,7 @@
   "a hall of candles and cards": [
    "pd:met-438024-e",
    "pd:met-186217-b",
-   "pd:met-189164-b",
+   "pd:met-438024-d",
    "pd:met-438024-c"
   ],
   "figures in cloaks and lace": [
@@ -245,7 +245,6 @@
    "pd:met-436903-a",
    "pd:met-816419-a",
    "pd:met-436904-c",
-   "pd:met-816333-a",
    "pd:nga-205-d",
    "pd:nga-204"
   ],
@@ -330,7 +329,7 @@
   "a palace bedroom by candlelight": [
    "pd:nga-184098-c",
    "pd:nga-184097-b",
-   "pd:met-816333-b",
+   "pd:nga-182280-a",
    "pd:met-189164"
   ],
   "a carved bed and plaster angels": [
@@ -655,8 +654,8 @@
   "glasses and wine": [
    "pd:met-201677-a",
    "pd:met-186365-a",
-   "pd:met-335642.3-b",
-   "pd:met-193614-a"
+   "pd:met-334682-b",
+   "pd:met-335642.3-b"
   ],
   "a doctor's visit and a jar of medicine": [
    "pd:nga-204-b",
@@ -666,7 +665,6 @@
    "pd:nga-204-a"
   ],
   "an hour of rest": [
-   "pd:met-816333-a",
    "pd:met-459613-a",
    "pd:met-436904-c",
    "pd:met-189164-b",
@@ -761,9 +759,9 @@
   ],
   "masks around the straw": [
    "pd:met-335562-c",
-   "pd:nga-150687-a",
    "pd:met-335562-e",
-   "pd:met-335562-b"
+   "pd:met-335562-b",
+   "pd:met-335562-d"
   ],
   "Longhi and his rooms": [
    "pd:met-436905-b",
@@ -773,10 +771,10 @@
    "pd:met-436903-c"
   ],
   "evening straw and a sleeping animal": [
-   "pd:nga-150687-a",
    "pd:nga-139132-a",
    "pd:met-335562-d",
-   "pd:nga-139132-b"
+   "pd:nga-139132-b",
+   "pd:met-335562-a"
   ],
   "a church in the afternoon": [
    "pd:nga-162233",
@@ -789,8 +787,7 @@
    "pd:nga-2978-c",
    "pd:nga-3090-c",
    "pd:met-661921-a",
-   "pd:nga-3090-b",
-   "pd:nga-2978-a"
+   "pd:nga-3090-b"
   ],
   "a hall for music": [
    "pd:met-397542",
@@ -904,6 +901,41 @@
   "He is also a weather vane.": [
    "pd:met-459029-a",
    "pd:met-436597-d"
+  ],
+  "Pietro Longhi has come to paint her.": [
+   "pd:met-335562-e",
+   "pd:met-335562-d"
+  ],
+  "Behind her on the benches are the visitors": [
+   "pd:met-335562-c",
+   "pd:met-335562-b"
+  ],
+  "All of the players are women.": [
+   "pd:nga-162233-b"
+  ],
+  "People come from far away for this.": [
+   "pd:met-814991",
+   "pd:nga-81232-c"
+  ],
+  "Much of what he wrote was written for these girls": [
+   "pd:met-817028-a",
+   "pd:nga-162234"
+  ],
+  "There is another tower in this city": [
+   "pd:nga-184097-b",
+   "pd:nga-182280-a"
+  ],
+  "There may be eight to ten thousand of these boats": [
+   "pd:nga-35090-c",
+   "pd:met-692686"
+  ],
+  "The black stayed.": [
+   "pd:nga-184554-b",
+   "pd:nga-43611-a"
+  ],
+  "He also has very little say in anything.": [
+   "pd:met-459029-b",
+   "pd:nga-56285-b"
   ]
  },
  "clips": {
@@ -3503,25 +3535,6 @@
     "lift": 1.35
    }
   },
-  "pd:met-816333-a": {
-   "url": "https://images.metmuseum.org/CRDImages/dp/original/DP885487.jpg",
-   "sec": 0,
-   "by": "Charles Joseph Flipart",
-   "title": "A woman getting out of bed in an elegant interior, with two servants about to help her get dressed, while her husband sits in an armchair at right",
-   "date": "1748",
-   "collection": "The Metropolitan Museum of Art, New York",
-   "accession": "68.542.4",
-   "licence": "CC0 (Met Open Access, isPublicDomain true)",
-   "page": "https://www.metmuseum.org/art/collection/search/816333",
-   "frame": {
-    "crop": [
-     0.04,
-     0.3474,
-     0.96,
-     0.7526
-    ]
-   }
-  },
   "pd:nga-205-d": {
    "url": "https://api.nga.gov/iiif/f4d9085a-54a4-40a7-b7ca-dbf60ec77152/pct:2.00,51.71,38.00,26.58/1920,/0/default.jpg",
    "sec": 0,
@@ -4350,25 +4363,6 @@
    "licence": "CC0 (NGA Open Access)",
    "page": "https://www.nga.gov/artworks/184097",
    "frame": {}
-  },
-  "pd:met-816333-b": {
-   "url": "https://images.metmuseum.org/CRDImages/dp/original/DP885487.jpg",
-   "sec": 0,
-   "by": "Charles Joseph Flipart",
-   "title": "A woman getting out of bed in an elegant interior, with two servants about to help her get dressed, while her husband sits in an armchair at right",
-   "date": "1748",
-   "collection": "The Metropolitan Museum of Art, New York",
-   "accession": "68.542.4",
-   "licence": "CC0 (Met Open Access, isPublicDomain true)",
-   "page": "https://www.metmuseum.org/art/collection/search/816333",
-   "frame": {
-    "crop": [
-     0.06,
-     0.3179,
-     0.66,
-     0.5821
-    ]
-   }
   },
   "pd:met-189164": {
    "url": "https://images.metmuseum.org/CRDImages/es/original/DP248830.jpg",
@@ -7373,25 +7367,6 @@
     ]
    }
   },
-  "pd:met-193614-a": {
-   "url": "https://images.metmuseum.org/CRDImages/es/original/DP238557.jpg",
-   "sec": 0,
-   "by": "Unknown maker",
-   "title": "Goblet",
-   "date": "ca. 1475-1500 (modern foot)",
-   "collection": "The Metropolitan Museum of Art, New York",
-   "accession": "17.190.730a, b",
-   "licence": "CC0 (Met Open Access, isPublicDomain true)",
-   "page": "https://www.metmuseum.org/art/collection/search/193614",
-   "frame": {
-    "crop": [
-     0.05,
-     0.1401,
-     0.95,
-     0.5199
-    ]
-   }
-  },
   "pd:nga-204-b": {
    "url": "https://api.nga.gov/iiif/f31ccc83-58e4-4ea4-8333-5a70df5d2a44/pct:62.00,35.44,36.00,25.12/1920,/0/default.jpg",
    "sec": 0,
@@ -8996,6 +8971,25 @@
    "licence": "CC0 (NGA Open Access)",
    "page": "https://www.nga.gov/artworks/143813",
    "frame": {}
+  },
+  "pd:met-334682-b": {
+   "url": "https://images.metmuseum.org/CRDImages/dp/original/DP808196.jpg",
+   "sec": 0,
+   "by": "Bernardo Bellotto",
+   "title": "A Group of Figures Surrounding Two Bird-coops",
+   "date": "1742-68",
+   "collection": "The Metropolitan Museum of Art, New York",
+   "accession": "1997.454",
+   "licence": "CC0 (Met Open Access, isPublicDomain true)",
+   "page": "https://www.metmuseum.org/art/collection/search/334682",
+   "frame": {
+    "crop": [
+     0.49,
+     0.325,
+     0.91,
+     0.657
+    ]
+   }
   }
  },
  "avoid": []

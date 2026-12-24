@@ -39,6 +39,17 @@ sources:
 - Clara the rhinoceros: https://en.wikipedia.org/wiki/Clara_(rhinoceros)
 - Pietro Longhi: https://en.wikipedia.org/wiki/Pietro_Longhi
 - The Pieta: https://en.wikipedia.org/wiki/Ospedale_della_Piet%C3%A0
+- Horn of the doges: https://en.wikipedia.org/wiki/Corno_ducale
+- Coffee: https://en.wikipedia.org/wiki/History_of_coffee
+- Theatre: https://en.wikipedia.org/wiki/Teatro_San_Samuele
+- Armenian island: https://en.wikipedia.org/wiki/San_Lazzaro_degli_Armeni
+- Merchants' house: https://en.wikipedia.org/wiki/Fondaco_dei_Tedeschi
+- The quay: https://en.wikipedia.org/wiki/Riva_degli_Schiavoni
+- Sardines: https://en.wikipedia.org/wiki/Sarde_in_saor
+- Murano: https://en.wikipedia.org/wiki/Murano
+- Music houses: https://en.wikipedia.org/wiki/Ospedali_Grandi
+- Vivaldi: https://en.wikipedia.org/wiki/Antonio_Vivaldi
+- St Mark's Square: https://en.wikipedia.org/wiki/Piazza_San_Marco
 
 ## The Day Begins at Sunset
 visuals: sunset over the water at Venice
@@ -54,7 +65,7 @@ visuals: one city between two dates
 This is a story about one such day. It is a day in January, in the year seventeen fifty-one, and it is carnival time. We will begin where the Venetians began, at sunset, and we will let the bells of Saint Mark carry us through the night, through the morning and the long afternoon, until the sun goes down again.
 
 visuals: painters of the old republic
-One thing should be said quietly before we go on. No diary tells us what happened, hour by hour, on this particular day, or whether there was mist on the water. The people we meet without a name are imagined. The bells, the boats, the buildings, the food, the famous names, and one very large animal come from books and records that you will find listed with this film.
+One thing should be said quietly before we go on. No diary tells us what happened, hour by hour, on this particular day, or whether there was mist on the water. The people we meet without a name are imagined. The bells, the boats, the buildings, the food, the famous names, and one very large animal come from books and records, and the main pages we read are listed with this film.
 
 visuals: gondolas going home at dusk
 Now the last strokes fade over the roofs. A few boats are still moving, low and dark. An oar lifts, and drips, and goes in again. In the long pause that follows, you can hear how unusual this city is. There is no sound of wheels at all.
@@ -134,7 +145,7 @@ visuals: cups and saucers of the time
 Let us go in. It is warm, and smells of roasted beans and wet wool. The ceilings are low. People lift their small cups beneath the chins of their masks. There are women here as well as men, which is not usual in a coffee house, and all sorts of company besides. The playwright Goldoni drinks here. So does a young man named Giacomo Casanova, when he is in town.
 
 visuals: friends talking over a table
-There are more coffee shops each year. Their signs hang along the arches, Speranza, which is hope, Coraggio, which is courage, and Aurora, the dawn, which sounds hopeful too, for people who mean to stay up until they see it. By the year seventeen sixty-three, one count gives Venice more than two hundred. A hard, dry little biscuit is made in the city in this century, and it is good for dipping. It is named after a small fish, because it has the same shape.
+There are more coffee shops each year. In time their signs will hang all along the arches, Speranza, which is hope, Coraggio, which is courage, and Aurora, the dawn, which sounds hopeful too, for people who mean to stay up until they see it. By the year seventeen sixty-three, one count gives Venice more than two hundred. A hard, dry little biscuit is made in the city in this century, and it is good for dipping. It is named after a small fish, because it has the same shape.
 
 visuals: steam and quiet conversation
 Nobody hurries us. The cup is empty, and still warm to the hands. At the next table a pair of masks are talking so softly that their voices make one low sound, like water under a bridge. It would be easy to stay. But outside, a little way behind the church of Saint Moses, there is a door that opens only in the season of masks, and it is worth a glance before we go on.
@@ -151,7 +162,7 @@ visuals: a hall of candles and cards
 We may stand near the wall and look. There is a long entrance hall, and there are rooms for dining, and the tables are mostly on the upper floors. Players are asked for a mask and a hat with three corners. In theory the doors are open to all. In practice the stakes are so high that mostly nobles sit down.
 
 visuals: figures in cloaks and lace
-One of the games is called biribi. There are seventy squares, and you put your coin on one of them. Then the banker draws a number from a bag. If the number is yours, you are paid sixty-four times what you put down. It takes only a moment of thought to see who wins in the long run. It is the bag, slowly and politely, all winter.
+One of the games is called biribi. There are seventy squares, and you put your coin on one of them. Then the banker draws a number from a bag. If the number is yours, you are paid sixty-four times what you put down. It takes only a moment of thought to see who wins in the long run. It is the bag, slowly and politely, all carnival long.
 
 visuals: faces hidden in the half light
 What strikes a visitor is the hush. Nobody can read a white mask. A fortune may be sliding across the table, and the face above it says nothing whatever. There is the small click of a coin, the whisper of a card, and candle flames leaning when somebody passes.
@@ -231,7 +242,7 @@ visuals: channels winding through the shallows
 Between the flats run the channels, and only the people of the lagoon know them well. It is a kind of city wall, but made of mud and moonlight. A stranger with a deep ship could sit on the bottom before he ever saw a gate. The government knew the value of this. When important foreigners wished to climb the bell tower and admire the view, permission had to be given, and it was best given at high tide, when the channels could not be seen.
 
 visuals: monastery on an island
-There are islands out here with hardly anyone on them. On one, southeast of the city, a few Armenian monks have been living since seventeen seventeen. Their leader, a man named Mkhitar, drew the plan of the monastery himself. The republic gave him the island when nobody else had much use for it. At this hour a single window there is yellow, because monks, too, live by the bell.
+There are islands out here with hardly anyone on them. On one, southeast of the city, a few Armenian monks have been living since seventeen seventeen. Their founder, a man named Mkhitar, drew the plan of the monastery himself. The republic gave him the island when nobody else had much use for it. At this hour a single window there is yellow, because monks, too, live by the bell.
 
 visuals: market gardens and fishing boats
 On another island, Sant Erasmo, the ground is good for vegetables. On the Lido, the long sandbar toward the open sea, there is the sound of waves, very regular and very far off. It is the sort of sound that a person living there no longer notices. If it stopped, they would all sit up in bed.
@@ -242,7 +253,7 @@ And if you stand here long enough, in the cold, something happens in the east. I
 
 ## The Gates Open
 visuals: first light over the basin
-At the first sign of day, the Meza-terza rings, and at sunrise the Marangona answers her. In the Italian way of counting, this is not early in the day at all. In January the sun comes up when some fourteen hours are already gone. The clock begins to look tired just as the people wake up.
+At the first sign of day, the Meza-terza rings, and at sunrise the Marangona answers her. In the Italian way of counting, this is not early in the day at all. In January the sun comes up when nearly fifteen hours are already gone. The clock begins to look tired just as the people wake up.
 
 visuals: golden rooms of Saint Mark
 Now things open, one after another. The doors of Saint Mark open for prayer. Inside, it is darker than the street, until your eyes grow used to it. Then the gold begins to show. The domes and vaults and upper walls are covered in mosaic, saints and prophets on a gold ground, the work of about eight hundred years. On a winter morning the gold does not shine. It seems to breathe.
@@ -254,7 +265,7 @@ visuals: morning in a poor courtyard
 The same bell sounds gentle to one person, and quite different to another. It is worth remembering that. Through these gates now come merchants, and doctors, and dealers in old clothes, with their breath white in front of them, and behind them the smell of bread. It will be forty-six more years before the gates are taken away for good.
 
 visuals: the clock tower and its giants
-Back in the great square stands a tall blue and gold clock, and above it two bronze men with hammers. They are shepherds, really, each two and a half meters tall. The metal has gone so dark that people call them the Moors. For more than two hundred and fifty years they have been turning at the waist to strike the hour. The dial below them has all twenty-four, with the number one far out on the right.
+Back in the great square stands a tall blue and gold clock, and above it two bronze men with hammers. They are shepherds, really, each two and a half meters tall. The metal has gone so dark that people call them the Moors. For more than two hundred and fifty years they have been swinging those hammers to strike the hour. The dial below them has all twenty-four, with the number one far out on the right.
 
 visuals: early walkers in the square
 Next year a clockmaker will come to repair it. He will change the dial to the new style, with twelve hours, and take the old machinery home as part of his pay. The older way of counting the day will begin to fade from the square. But this morning it is still here, and the giant lifts his hammer.
@@ -299,7 +310,7 @@ Just along the shore, the ships from across the Adriatic are unloading. The quay
 
 ## The Bridge and the Market
 visuals: the Rialto bridge
-Now it is the middle of the morning, and everything leans toward the Rialto. There is one bridge over the Grand Canal in all these years, and this is it. It is a single arch of white stone, with a street of little shops climbing up one side and down the other. It was finished in fifteen ninety-one, by a builder whose name was, conveniently, Antonio of the Bridge.
+Now it is the middle of the morning, and everything leans toward the Rialto. There is one bridge over the Grand Canal in all these years, and this is it. It is a single arch of stone, with a street of little shops climbing up one side and down the other. It was finished in fifteen ninety-one, by a builder whose name was, conveniently, Antonio of the Bridge.
 
 visuals: under the arch of the bridge
 It was thought to be a reckless thing. A famous architect, Vincenzo Scamozzi, said that it would surely fall. It has had a very long time to do so, and has shown no interest. The wooden bridges before it were less steady. One of them came down in fourteen forty-four, under a crowd that had gathered to see a wedding procession go by.
@@ -371,10 +382,10 @@ visuals: glasses and wine
 There is wine too, in small glasses. In the wine shops such a glass will come to be called an ombra, a shadow, and people still argue about the reason. Some of the men have gone to one now, with a plate of little things to eat, standing up, elbow to elbow. There are few chairs, and nobody misses them.
 
 visuals: a doctor's visit and a jar of medicine
-If the meal sits badly, there is always the chemist. He sells theriac, which the English call Venice treacle. It is a dark, sticky paste of sixty-four ingredients. There is honey in it, and cinnamon, and also the flesh of vipers. Old doctors held that it was at its strongest when it had been left alone for six years. Many people felt better as soon as they had been told about the vipers.
+If the meal sits badly, there is always the chemist. He sells theriac, which the English call Venice treacle. It is a dark, sticky paste of sixty-four ingredients. There is honey in it, and cinnamon, and opium, and also the flesh of vipers. Old doctors held that it was at its strongest when it had been left alone for six years. Many people felt better as soon as they had been told about the vipers.
 
 visuals: an hour of rest
-After the Nona, half an hour of silence. After the silence, half an hour of the Trottiera, and then the work begins again. But for the moment the city is lying down. Shutters are pulled to. A cat has taken the warm place by the ashes. The tide has been creeping back in all this while, and has just now reached the step with the iron ring.
+After the Nona, half an hour of silence. After the silence, half an hour of the Trottiera, and then the work begins again. But for the moment the city is lying down. Shutters are pulled to. A cat has taken the warm place by the ashes. The tide came in again while the market was busy. Now it is slipping out once more, and has just uncovered the step with the iron ring.
 
 
 ## An Hour's Row to the North
@@ -422,7 +433,7 @@ visuals: the long road across Europe
 She has traveled by road, in a wagon of her own, pulled by at least eight horses. It has a very small window, so that nobody may look for free. An emperor and an empress have come to see her in Vienna, and a king in Berlin. In Dresden she stood still for a man who made her in porcelain. She does not appear to have been impressed by anyone, but she has been polite.
 
 visuals: masks around the straw
-Pietro Longhi has come to paint her. In his picture she stands in front, broad and brown and calm, eating hay. She has no horn just now, for she rubbed it off in Rome last year, and a new one will grow. Behind her on the benches are the visitors, some in white masks, some in black, stiff as a row of dolls. It is a little hard to say who has come to look at whom.
+Pietro Longhi has come to paint her. In his picture she stands in front, broad and brown and calm, eating hay. She has no horn just now, for she seems to have rubbed it off in Rome last year, and a new one will grow. Behind her on the benches are the visitors, some in white masks, some in black, stiff as a row of dolls. It is a little hard to say who has come to look at whom.
 
 visuals: Longhi and his rooms
 It is the way he sees everybody. Longhi was the son of a silversmith, and he paints small rooms, with small events in them. A lady is given a letter. A gentleman makes a bow. Bernard Berenson, a critic of a later time, said that in these pictures everybody dresses and dances and takes coffee, as if nothing else needed doing. On a soft gray afternoon in carnival, he might be right.
