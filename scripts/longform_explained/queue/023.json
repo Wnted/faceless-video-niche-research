@@ -31,7 +31,8 @@
      "visual2": "space station",
      "clips": [
       "pb:7",
-      "pb:97979"
+      "pb:97979",
+      "pb:46971"
      ],
      "hook_clips": [
       "pb:126663",
@@ -47,9 +48,9 @@
      "visual": "astronaut handrail",
      "visual2": "climbing carabiner",
      "clips": [
-      "pb:7",
-      "pb:126663",
-      "pb:73228"
+      "pb:233053",
+      "pb:73228",
+      "pb:222"
      ]
     },
     {
@@ -76,7 +77,7 @@
      "visual": "toddler walking",
      "visual2": "astronaut floating",
      "clips": [
-      "pb:126662",
+      "pb:218795",
       "pb:136916"
      ]
     },
@@ -86,8 +87,8 @@
      "visual2": "astronaut floating",
      "clips": [
       "pb:204738",
-      "pb:213648",
-      "pb:228976"
+      "pb:228976",
+      "pb:204739"
      ]
     },
     {
@@ -95,9 +96,9 @@
      "visual": "earth from space station",
      "visual2": "city lights from space",
      "clips": [
-      "pb:145367",
       "pb:216981",
-      "pb:2611"
+      "pb:2611",
+      "pb:175333"
      ]
     }
    ]
@@ -110,8 +111,8 @@
      "visual": "space station",
      "visual2": "steering wheel",
      "clips": [
-      "pb:83628",
-      "pb:133698"
+      "pb:133698",
+      "pb:216981"
      ],
      "hook_clips": [
       "pb:83628"
@@ -122,9 +123,9 @@
      "visual": "space shuttle orbit",
      "visual2": "space shuttle cockpit",
      "clips": [
-      "pb:106240",
       "pb:34053",
-      "pb:4"
+      "pb:4",
+      "pb:46971"
      ]
     },
     {
@@ -178,9 +179,9 @@
      "visual": "gas cylinder",
      "visual2": "air blowing dust",
      "clips": [
-      "pb:126663",
-      "pb:3068",
-      "pb:43629"
+      "pb:97979",
+      "pb:43629",
+      "pb:126257"
      ]
     },
     {
@@ -189,7 +190,8 @@
      "visual2": "life jacket",
      "clips": [
       "pb:213648",
-      "pb:162255"
+      "pb:162255",
+      "pb:233053"
      ]
     },
     {
@@ -197,9 +199,9 @@
      "visual": "space shuttle orbit",
      "visual2": "astronaut floating free",
      "clips": [
-      "pb:106240",
+      "pb:4",
       "pb:222",
-      "pb:46971"
+      "pb:7"
      ]
     },
     {
@@ -208,7 +210,8 @@
      "visual2": "earth spinning past",
      "clips": [
       "pb:126662",
-      "pb:21224"
+      "pb:21224",
+      "pb:65103"
      ]
     },
     {
@@ -227,7 +230,8 @@
      "visual2": "astronaut helmet",
      "clips": [
       "pb:48111",
-      "pb:170275"
+      "pb:170275",
+      "pb:49400"
      ]
     },
     {
@@ -236,8 +240,8 @@
      "visual2": "duct tape",
      "clips": [
       "pb:220",
-      "pb:222",
-      "pb:221"
+      "pb:221",
+      "pb:216987"
      ]
     },
     {
@@ -260,7 +264,7 @@
      "visual2": "calculator",
      "clips": [
       "pb:70400",
-      "pb:5438"
+      "pb:20122"
      ],
      "hook_clips": [
       "pb:5438"
@@ -318,7 +322,7 @@
      "clips": [
       "pb:321831",
       "pb:193",
-      "pb:54897"
+      "pb:128506"
      ]
     },
     {
@@ -342,7 +346,8 @@
      "visual2": "swimming pool",
      "clips": [
       "pb:9596",
-      "pb:28014"
+      "pb:28014",
+      "pb:43295"
      ],
      "hook_clips": [
       "pb:1343"
@@ -354,7 +359,8 @@
      "visual2": "swimmer gliding",
      "clips": [
       "pb:78059",
-      "pb:1343"
+      "pb:93705",
+      "pb:366825"
      ]
     },
     {
@@ -363,7 +369,7 @@
      "visual2": "earth orbit animation",
      "clips": [
       "pb:218494",
-      "pb:107991",
+      "pb:117427",
       "pb:145367"
      ]
     },
@@ -372,8 +378,9 @@
      "visual": "racing track",
      "visual2": "runner ahead",
      "clips": [
-      "pb:15748",
-      "pb:42479"
+      "pb:206632",
+      "pb:42479",
+      "pb:15748"
      ]
     },
     {
@@ -412,7 +419,8 @@
      "visual2": "clock ticking",
      "clips": [
       "pb:62004",
-      "pb:128506"
+      "pb:128506",
+      "pb:153015"
      ]
     }
    ]
@@ -507,8 +515,8 @@
      "visual2": "crooked arrow",
      "clips": [
       "pb:52430",
-      "pb:744",
-      "pb:19512"
+      "pb:19512",
+      "pb:29754"
      ]
     },
     {
@@ -527,7 +535,8 @@
      "visual2": "mission control",
      "clips": [
       "pb:175333",
-      "pb:103691"
+      "pb:137081",
+      "pb:83628"
      ]
     }
    ]
@@ -607,7 +616,8 @@
      "visual2": "storybook",
      "clips": [
       "pb:153962",
-      "pb:137085"
+      "pb:137085",
+      "pb:169017"
      ],
      "hook_clips": [
       "pb:170275"
@@ -619,7 +629,8 @@
      "visual2": "astronaut spacewalk",
      "clips": [
       "pb:233053",
-      "pb:175333"
+      "pb:175333",
+      "pb:126663"
      ]
     },
     {
@@ -627,9 +638,9 @@
      "visual": "ham radio",
      "visual2": "radio antenna",
      "clips": [
-      "pb:40041",
       "pb:179775",
-      "pb:26967"
+      "pb:26967",
+      "pb:42065"
      ]
     },
     {
@@ -638,7 +649,7 @@
      "visual2": "human silhouette",
      "clips": [
       "pb:37713",
-      "pb:187964"
+      "pb:97979"
      ]
     },
     {
@@ -647,7 +658,8 @@
      "visual2": "thin clouds from space",
      "clips": [
       "pb:73425",
-      "pb:204739"
+      "pb:204739",
+      "pb:308799"
      ]
     },
     {
@@ -681,7 +693,8 @@
      "visual2": "astronaut floating",
      "clips": [
       "pb:270022",
-      "pb:170790"
+      "pb:170790",
+      "pb:236653"
      ],
      "hook_clips": [
       "pb:213648"
@@ -704,7 +717,7 @@
      "clips": [
       "pb:28446",
       "pb:18491",
-      "pb:107991"
+      "pb:117427"
      ]
     },
     {
@@ -713,7 +726,8 @@
      "visual2": "astronaut floating free",
      "clips": [
       "pb:5598",
-      "pb:97979"
+      "pb:97979",
+      "pb:126662"
      ]
     },
     {
@@ -721,7 +735,8 @@
      "visual": "space shuttle orbit",
      "visual2": "astronaut jetpack",
      "clips": [
-      "pb:106240",
+      "pb:4",
+      "pb:46971",
       "pb:65103"
      ]
     },
@@ -740,9 +755,9 @@
      "visual": "astronaut spacewalk",
      "visual2": "open door light",
      "clips": [
-      "pb:213648",
-      "pb:6714",
-      "pb:7"
+      "pb:7",
+      "pb:222",
+      "pb:83628"
      ]
     }
    ]
