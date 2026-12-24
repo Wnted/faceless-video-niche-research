@@ -36,7 +36,7 @@ jobs:
           sys.path.insert(0, "src"); import facts, make_video
           f = Path(glob.glob(f"scripts/facts/*/{os.environ['ID']}.json")[0]); q = Path("scripts/facts/queue") / f.name
           if f.parent.name != "queue": f = f.rename(q)
-          facts.next_script = lambda ch="facts", now=None: (f, json.loads(f.read_text(encoding="utf-8")))
+          facts.next_script = lambda ch="facts", now=None, skip=(): (f, json.loads(f.read_text(encoding="utf-8")))
           sys.argv = ["make_video.py", "--channel", "facts", "--out", "out", "--opening", "std", "--visual-3d", "off"]; make_video.main()
           P
           time python /tmp/preview.py
