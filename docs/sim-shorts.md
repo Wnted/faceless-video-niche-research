@@ -37,9 +37,9 @@ The posting job never renders. It posts exactly the file that was looked at: ano
 The repository is public, so a video in scripts/facts_sim/ready/ can be downloaded by anyone before it is posted, and it stays in the git history. Commit only finished versions.
 
 ## How the first six look (2026-12-24)
-All six were rendered in run 51478218405 and are in ready/. Longest wait for one machine: 6 to 21 minutes per Short, so under 25 minutes in all when machines are free. Length 21.3 to 26.8 s.
+All six were rendered in run 51497995457, after the review points were fixed, and are in ready/. The slowest single job took 22 minutes. Six Shorts in one run took about 46 minutes, most of it waiting for free machines. Length 21.3 to 27.2 s, loudness -14.3 to -15.6 LUFS.
 
-Honest verdict on the frames: a clean, consistent toy look, not cheap, and the last frame runs into the first. It is simple cartoon 3D, not realistic 3D. Best first: the cow (sim-001), the stairs (sim-002) and the jump (sim-003). Weakest: the opening of the box (sim-005) is an empty field, the sea (sim-004) looks like a pool, and the grey Moon that opens sim-006 is plain. Nobody has listened to the sound yet, only its loudness was measured (-14.3 to -15.6 LUFS).
+Honest verdict on the frames: a clean, consistent toy look, not cheap, and the last frame runs into the first. It is simple cartoon 3D, not realistic 3D. Best first: the cow (sim-001), the stairs (sim-002) and the jump (sim-003). Weakest: the opening of the box (sim-005) is an empty field, and the sea (sim-004) looks like a pool. Nobody has listened to the sound yet, only its loudness was measured.
 
 ## Turn it on
 1. **Second fact check.** Someone who did not write the scripts opens the sources, repeats the calculations and runs `python src/sim_core.py --checked sim-001 "name"`. That also stores a fingerprint of the text, sources and calculation: any later edit of them needs a new check. The body weight table (World row, 4630 million adults, 62.0 kg) opens through the NCBI service: efetch.fcgi?db=pmc&id=3408371. Until this is done a script is skipped, also with the switch on.

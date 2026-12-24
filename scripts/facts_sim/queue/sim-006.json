@@ -241,9 +241,10 @@
  },
  "render": {
   "file": "sim-006.mp4",
-  "sha256": "aad227cbb44e70ccda0146a3ec1b3ae35bc8f09563169b0b498164d68325cf50",
+  "sha256": "a4b630ab46b29eb663530284df115b9b784b9a5b4950e52b0579a75e8b4925a4",
   "key": "ec1fd98730a63f6e",
   "seconds": 22.2,
-  "looked": "builder, 2026-12-24: 20 frames, the loop and every cut of run 51478218405. The sound was measured, nobody listened to it"
+  "looked": "fixer, 2026-12-24: one frame a second and the loop of run 51497995457. Nobody has listened to it",
+  "heard": ""
  }
 }
