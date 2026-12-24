@@ -1,1 +1,1 @@
-{"stage": "look", "scale": 0.4, "samples": 8, "machines": 16, "only": "rewrite,signed,hero,double,mails,office_,unread,card_lands,kill,court_,slide,realize,signature,clause,bill,wall,tweet,dropped,secret,newcard,readers"}
+{"stage": "look", "scale": 0.4, "samples": 8, "machines": 16, "only": "signed,creative,mails,unread,card_lands,kill,realize,clause,bill,tweet,secret,newcard,pays,readers,theend,wall"}
