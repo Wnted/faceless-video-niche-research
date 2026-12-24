@@ -386,3 +386,12 @@ def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):
     wf = report.WF_DIR / "longform-sleep.yml"
     assert sum(report.cron_fires(c, start, start + dt.timedelta(days=7)) for c in report.workflow_crons(wf)) == 2
     assert report.FORMAT_WF["longform_sleep"] == "longform-sleep.yml"
+
+
+def test_ancient_rome_is_fully_pinned_and_waits_for_its_day():
+    import datetime as dt
+    p = next((ROOT / "scripts/sleep").glob("003-*.md")); ep = L.load_episode(p); d = json.loads((ROOT / "scripts/sleep/clips" / f"{p.stem}.json").read_text())
+    used = {l["visual"] for c in ep["chapters"] for l in c["lines"] if l.get("visual")} | {ep["intro_visual"]}
+    assert used <= set(d["pins"]) and len(used) > 300 and "not_before: 2027-01-19" in p.read_text()
+    assert not [i for i in d["clips"] if not i.startswith(("art:", "pb:"))]  # drawings of our own and free stock clips only
+    assert all((ROOT / c["file"]).resolve().is_relative_to(ROOT / "assets/rome") for i, c in d["clips"].items() if i.startswith("art:"))
