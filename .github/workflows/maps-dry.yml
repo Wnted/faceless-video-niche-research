@@ -17,7 +17,7 @@ jobs:
   short:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: {fail-fast: false, matrix: {id: [map-california-island, map-date-line, map-greenland-africa, map-phantom-islands, map-longest-sail, map-africa-1960, "307", "308", sky-2027-02-mars]}}
+    strategy: {fail-fast: false, matrix: {id: [map-africa-1960, sky-2027-02-mars]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
