@@ -7,7 +7,7 @@ on:
     inputs:
       ids: {description: 'scripts to render, e.g. ["sim-001","sim-003"]', default: '["sim-001"]', type: string}
   push:   # a change only gets a look at a few frames of every script
-    branches: [main]
+    branches: [main, sprint/simulated-whatif-shorts]
     paths: [src/sim_scenes.py, src/sim_shorts.py, src/sim_core.py, "scripts/facts_sim/queue/**", assets/sim/**, .github/workflows/sim-shorts.yml]
 permissions: {contents: read}
 jobs:
@@ -44,7 +44,7 @@ jobs:
       - run: python src/sim_core.py
       - id: m
         env:
-          IDS: ${{ inputs.ids || '["sim-001","sim-002","sim-003"]' }}
+          IDS: ${{ inputs.ids || '["sim-001","sim-002","sim-003","sim-004","sim-005","sim-006"]' }}
         run: |
           python - <<'P' >> "$GITHUB_OUTPUT"
           import json, os, re

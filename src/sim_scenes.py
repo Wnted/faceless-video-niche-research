@@ -312,7 +312,7 @@ def scene_cow():
         x, y = rng.uniform(-22, 22), rng.uniform(-14, 40)
         if abs(x) > 1.7 or abs(y) > 1.0: pts.append((x, y, 0))
     tf.set(pts)
-    fl = Copies(join([ball(.055, mat("white", .7), None, (0, 0, .14), scale=(1, 1, .45), seg=10), ball(.028, mat("yellow", .7), None, (0, 0, .165), seg=8)])); fl.set([(p[0] + .4, p[1] + .3, 0) for p in pts[::7]])
+    fl = Copies(join([ball(.055, mat("white", .7), None, (0, 0, .14), scale=(1, 1, .45), seg=10), ball(.028, mat("yellow", .7), None, (0, 0, .165), seg=8), capsule(.010, .13, mat((.12, .36, .05), .9), None, (0, 0, .07), 6)])); fl.set([(p[0] + .4, p[1] + .3, 0) for p in pts[::7]])
     for i in range(13):
         box((.16, .16, 1.25), mat("wood", .8), None, (-15 + 2.5 * i, 7, .6), .02)
         if i < 12:
