@@ -112,7 +112,7 @@ A lot of the lesson was simply saying things aloud together until they stayed. T
 
 Many children never saw a classroom at all. Working parents passed their own skills on to their children, at the bench or in the shop. Girls were taught to run a house, and spinning and weaving were thought to be good work for women of every class.
 
-All of them played. There were dolls made of wood, clay, bone and ivory, some of them with arms and legs that moved. Children rolled hoops, played with balls, spun tops, and threw little bones in the air to catch them on the back of the hand. When you see these toys in a museum, they do not need any explaining.
+All of them played. There were dolls made of clay, wood and ivory, and softer ones made of rags. Children rolled hoops, played with balls, spun tops, and threw little bones in the air to catch them on the back of the hand. When you see these toys in a museum, they do not need any explaining.
 
 ## The Third Hour: Down to the Forum
 visuals: roman forum 6-1, roman forum 6-2, roman pb168742 6-3, roman pb33241 6-4, roman rostra 6-5, roman rostra 6-6, roman arch titus 6-7, roman arch titus 6-8, roman arch titus 6-9, roman rostra 6-10, roman golden stone 6-11, roman daily acts 6-12, roman daily acts 6-13, roman trajan column 6-14, roman column band 6-15, roman column band 6-16
