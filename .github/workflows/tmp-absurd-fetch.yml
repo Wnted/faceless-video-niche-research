@@ -1,0 +1,11 @@
+name: tmp-absurd-fetch
+on: {push: {branches: [tmp/absurd-fetch]}}
+permissions: {contents: write, actions: read}
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "abs-*", path: out, merge-multiple: true, run-id: 51545776931, github-token: "${{ github.token }}"}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "absurd-shorts-51545776931" out/* --repo "$GITHUB_REPOSITORY" --draft --title "Absurd 3D stories for review, run 1" --notes "Draft for review, never published. Delete when done."
