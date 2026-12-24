@@ -6,7 +6,8 @@ Sheets 2, 5, 8 are picture packs (flags, real-or-fake flags, emoji movies) when 
 Each sheet is a YouTube chapter. Native content (not recut Shorts), so no reused-content risk.
 Called by longform_quiz.py (lq_len arm "worksheet"); `python src/worksheet_long.py out/x.mp4 --sheets 2` = local preview.
 """
-import datetime as dt, itertools, json, math, random, subprocess, tempfile, time
+import datetime as dt, functools, itertools, json, math, random, re, subprocess, tempfile, time
+from collections import Counter
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -440,12 +441,73 @@ def mark_seen(keys, today=None):
     p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(d, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
 
 
+# ---- the same question in other words. The worksheet rows are short ("Chambers in the human heart?"), the themed and seasonal quizzes ask in
+# full sentences ("How many chambers does the human heart have?"): a viewer hears the same question twice.
+SEASON_BANKS = ("christmas", "newyear", "superbowl", "valentines", "stpatricks", "easter")
+_NUM = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())} | {"biggest": "largest"}
+_FILLER = set("""the a an of in on is are do does did was were which what who how many much to for with and that it its has have your you by at from as this
+name called be can most 1 first word week month earliest force s t""".split())
+
+
+def _words(s):
+    """Words without plural endings, numbers as digits."""
+    ws = [_NUM.get(w, w) for w in re.findall(r"[a-z0-9]+", str(s).lower().replace("\u2019", "'").replace("'s", ""))]
+    return {w[:-3] + "y" if w.endswith("ies") and len(w) > 5 else w[:-1] if w.endswith("s") and len(w) > 3 else w for w in ws}
+
+
+@functools.lru_cache(maxsize=None)
+def _parts(q, a): return frozenset(_words(q) - _FILLER), frozenset(_words(a) - {"the", "a", "an", "s"})
+
+
+@functools.lru_cache(maxsize=1)
+def bank_rows():
+    """[(question, answer)] of every themed and seasonal quiz (the pub quiz takes its text questions from the themed bank)."""
+    own = json.loads((Path(__file__).resolve().parent.parent / "data" / "original_trivia.json").read_text(encoding="utf-8"))
+    return [(q["q"], q["answer"]) for q in own + [q for n in SEASON_BANKS for q in season_bank(n)]]
+
+
+def season_asked(today=None):
+    """[(question, answer)] of the seasonal quizzes made less than SEEN_DAYS days ago (state/made_quiz_native.json, "special": "christmas-2026")."""
+    p = Q.STATE.with_name("made_quiz_native.json"); out = []; since = ((today or day_now()) - dt.timedelta(days=SEEN_DAYS)).isoformat()
+    for m in json.loads(p.read_text(encoding="utf-8")) if p.exists() else []:
+        kind = str(m.get("special") or (m.get("arms") or {}).get("special") or "").split("-")[0]
+        if kind in SEASON_BANKS and m.get("created", "")[:10] >= since: out += [(q["q"], q["answer"]) for q in season_bank(kind)]
+    return out
+
+
+def season_bank(kind):
+    f = Path(__file__).resolve().parent.parent / "data" / f"{kind}_trivia.json"; return [q for r in json.loads(f.read_text(encoding="utf-8")) for q in r["questions"]]
+
+
+@functools.lru_cache(maxsize=1)
+def _common():
+    """In how many questions of all banks a word stands: "guacamole" in three, "country" in dozens."""
+    rows = bank_rows() + [(q["q"], q["a"]) for p in WS.load_packs() if not WS.is_picture_pack(p) for q in p["questions"]]
+    return Counter(w for q, a in set(rows) for w in _parts(q, str(a))[0])
+
+
+def same_question(x, y):
+    """True when two (question, answer) pairs ask the same thing: the same answer (or one inside the other, "Dickens" / "Charles Dickens"),
+    and most of the shorter question's words in the other one, or one shared word that hardly any other question has. Rather once too often."""
+    (qx, ax), (qy, ay) = _parts(x[0], str(x[1])), _parts(y[0], str(y[1]))
+    both = qx & qy
+    if {"teddy", "bear", "named"} <= both: return True  # "A US president" / "Theodore Roosevelt": the one pair with two answers
+    if not ax or not ay or not (ax <= ay or ay <= ax): return False
+    return bool(both) and (len(both) >= 0.6 * min(len(qx), len(qy)) or any(_common()[w] <= 4 for w in both))
+
+
+def without(rows, asked):
+    """The worksheet rows that do not ask, in any wording, what stands in asked [(question, answer)]."""
+    return [q for q in rows if q.get("img") or not any(same_question((q["q"], q["a"]), x) for x in asked)]
+
+
 def fresh_packs(per, today=None):
-    """The packs of the season without what was seen lately; a pack that cannot fill a sheet any more is left out."""
-    gone = seen(today); out = []
-    for p in WS.load_packs():
-        p = {**p, "questions": [{**q, "key": seen_key(p, q)} for q in p["questions"]]}
-        p["questions"] = [q for q in p["questions"] if q["key"] not in gone]
+    """The packs of the season without what was seen lately; a pack that cannot fill a sheet any more is left out. A question that a themed
+    or seasonal quiz also asks is never in a long worksheet: those quizzes have fixed lists, the worksheets have questions to spare."""
+    gone = seen(today); out = []; packs = [{**p, "questions": [{**q, "key": seen_key(p, q)} for q in p["questions"]]} for p in WS.load_packs()]
+    asked = bank_rows() + [(q["q"], q["a"]) for p in packs for q in p["questions"] if q["key"] in gone and not q.get("img")]
+    for p in packs:
+        p["questions"] = without([q for q in p["questions"] if q["key"] not in gone], asked)
         if len(p["questions"]) >= per: out.append(p)
     return out
 
@@ -459,15 +521,20 @@ def pick_sheets(rng, n_sheets=10, per=WS.N_Q, pictures=True):
     rng.shuffle(pics)
     slots = [i for i in range(1, n_sheets, PICTURE_EVERY)][: len(pics)]
     if len(text) < n_sheets - len(slots): raise ValueError(f"only {len(text)} text packs with {per} questions not asked in the last {SEEN_DAYS} days")
-    chosen = rng.sample(text, n_sheets - len(slots))
-    out = [(p["name"], WS.pick_questions(p, rng, per)) for p in chosen]
+    asked, spare = [], rng.sample(text, len(text))
+    def sheet():
+        """The next text pack, without what an earlier sheet of this episode asks (Geography and Ocean Life share a question)."""
+        while spare:
+            p = spare.pop(0); left = without(p["questions"], asked)
+            if len(left) >= per: qs = WS.pick_questions({**p, "questions": left}, rng, per); asked.extend((q["q"], q["a"]) for q in qs); return p["name"], qs
+        raise ValueError(f"no text pack left with {per} questions of its own")
+    out = [sheet() for _ in range(n_sheets - len(slots))]
     for i, p in zip(slots, pics):
         qs = WS.pick_questions(p, rng, per)
         if picture_ok(qs):
             out.insert(min(i, len(out)), (p["name"], qs))
-        elif len(text) > len(chosen):  # keep the sheet count: one more text pack
-            extra = rng.choice([t for t in text if t not in chosen]); chosen.append(extra)
-            out.insert(min(i, len(out)), (extra["name"], WS.pick_questions(extra, rng, per)))
+        elif spare:  # keep the sheet count: one more text pack
+            out.insert(min(i, len(out)), sheet())
     return out
 
 

@@ -58,10 +58,10 @@ def thumbnail(path, title, rng):
 
 def chapter_script(sc, i, ch):
     """One facts.build script per chapter. Chapter 1 opens with the video hook; later ones with the spoken heading."""
-    lines = ch["lines"]
+    own = {"topic": sc.get("topic"), "lines": ch["lines"], **{k: sc[k] for k in ("maps", "cards") if sc.get(k)}}  # clips "map:<key>" and "card:<key>" look here
     if i == 0:
-        return {"topic": sc.get("topic"), "hook": sc["hook"], "hook_text": sc.get("hook_text") or sc["title"].upper(), "lines": lines}
-    return {"topic": sc.get("topic"), "hook": ch["heading"] + ".", "hook_text": ch["heading"].upper(), "lines": lines}
+        return {**own, "hook": sc["hook"], "hook_text": sc.get("hook_text") or sc["title"].upper()}
+    return {**own, "hook": ch["heading"] + ".", "hook_text": ch["heading"].upper()}
 
 
 def needs_check(sc):

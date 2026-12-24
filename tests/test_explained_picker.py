@@ -6,7 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
-import check_explained as C, longform_explained as L
+import check_explained as C, fact_cards as F, longform_explained as L
 
 NOW = dt.datetime(2027, 3, 20, 14, 17, tzinfo=dt.timezone.utc)
 E, S = [{"id": "x", "style": "explained"}], [{"id": "x", "style": "scene"}]
@@ -150,3 +150,27 @@ def test_sky_events_have_two_sources_and_match_their_shorts():
         p = next((ROOT / "scripts" / "facts" / d / name for d in ("to_check", "queue", "done", "parked") if (ROOT / "scripts" / "facts" / d / name).exists()), None)
         if p:
             s = json.loads(p.read_text(encoding="utf-8")); assert (s["post_from"], s["post_until"]) == (e["post_from"], e["post_until"]), name
+
+
+def test_every_chapter_carries_the_maps_and_cards_of_the_script():
+    s = {"topic": "t", "title": "T", "hook": "H", "maps": {"m": {"scene": "x"}}, "cards": {"c": {"card": "y"}}, "chapters": [{"heading": "A", "lines": []}, {"heading": "B", "lines": []}]}
+    for i, ch in enumerate(s["chapters"]):
+        got = L.chapter_script(s, i, ch)
+        assert got["maps"] == s["maps"] and got["cards"] == s["cards"]
+    assert "maps" not in L.chapter_script({"title": "T", "hook": "H"}, 0, s["chapters"][0])
+
+
+def test_a_drawing_must_be_defined_and_shown():
+    s = {"cards": {"a": F.DEMO["demo-share"]}, "chapters": [{"lines": [{"clips": ["card:a", "card:a@2", "pb:1"], "hook_clips": ["pb:2"]}]}]}
+    assert C.check_drawn(s) == []
+    s["chapters"][0]["lines"][0]["clips"] = ["card:b", "map:a"]
+    assert len(C.check_drawn(s)) == 3  # card b and map a are not defined, card a is never shown
+    for bad in ("card:a@4", "card:a@", "card:", "card:999/a"):
+        s["chapters"][0]["lines"][0]["clips"] = ["card:a", bad]; assert len(C.check_drawn(s)) == 1, bad
+    s["chapters"][0]["lines"][0]["clips"] = ["card:a"]; s["cards"]["a"] = {"card": "share", "parts": []}
+    assert len(C.check_drawn(s)) >= 1  # it is defined, but it cannot be drawn
+
+
+def test_every_waiting_script_has_its_drawings():
+    for f in sorted((ROOT / "scripts" / "longform_explained").glob("*/*.json")):
+        assert C.check_drawn(json.loads(f.read_text(encoding="utf-8"))) == [], f.name

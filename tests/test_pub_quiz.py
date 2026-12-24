@@ -296,6 +296,55 @@ def test_make_writes_the_episode_and_its_state(monkeypatch, tmp_path):
     assert (tmp_path / m["file"]).exists() and (tmp_path / m["thumbnail"]).exists() and (tmp_path / m["file"].replace(".mp4", ".json")).exists()
     assert m["arms"]["lq_len"] == "pub" and "special" not in m["arms"] and set(m["question_ids"]) == P.load_used() and json.loads((tmp_path / "made.json").read_text())[-1]["ep"] == 2
     n = P.make(a, 1, random.Random(1), 3, made, tmp_path / "made.json", tmp_path, now + dt.timedelta(minutes=1))
+    files = [Q.STATE.with_name(f) for f in (P.USED, "seen_long_quiz.json", "used_questions_original.json")] + [tmp_path / "made.json"]; old = [f.read_bytes() for f in files]
+    with monkeypatch.context() as mp:  # a fault between two state files: all of them as before
+        mp.setattr(P.json, "dumps", (lambda real: lambda x, **k: 1 / 0 if isinstance(x, list) and len(x) == 4 else real(x, **k))(json.dumps))
+        with pytest.raises(ZeroDivisionError): P.make(a, 1, random.Random(1), 4, made, tmp_path / "made.json", tmp_path, now + dt.timedelta(minutes=2))
+    assert [f.read_bytes() for f in files] == old and len(made) == 3
     assert not set(n["question_ids"]) & set(m["question_ids"]) and n["title"] != m["title"] and P.capacity()[1] == 4
     monkeypatch.setattr(P, "capacity", lambda *x: ({}, 0))
     with pytest.raises(SystemExit, match="write more"): P.make(a, 1, random.Random(1), 4, made, tmp_path / "made.json", tmp_path, now)
+
+
+# ---- the same question in other words (24 December: every simulated calendar had one within 60 days, and the check compared exact words only)
+TWINS = [("Chambers in the human heart?", "4", "How many chambers does the human heart have?", "4"), ("Vitamin you make in sunlight?", "Vitamin D", "Which vitamin does your skin make in sunlight?", "Vitamin D"),
+         ("Planets in our solar system?", "8", "How many planets are in our solar system?", "8"), ("Largest artery in the body?", "Aorta", "What is the biggest artery in the body, which carries blood out of the heart?", "Aorta"),
+         ("Points for a touchdown?", "6", "How many points is a touchdown worth in American football?", "6"), ("Main ingredient in guacamole?", "Avocado", "Guacamole, a favorite game day dip, is made mostly from which fruit?", "Avocado"),
+         ("Who was the teddy bear named after?", "A US president", "Which US president is the teddy bear named after?", "Theodore Roosevelt"),
+         ("First man to walk on the Moon?", "Neil Armstrong", "First man on the Moon?", "Armstrong")]
+
+
+def test_a_reworded_question_is_found_and_never_in_a_long_worksheet():
+    import worksheet_long as WL
+    sys.path.insert(0, str(ROOT / "tools")); import quiz_calendar as C
+    slot = lambda day, q, a: dict(date=dt.date.fromisoformat(day), qs=[C.name(dict(q=q, answer=a))])
+    for q, a, q2, a2 in TWINS:
+        assert WL.same_question((q, a), (q2, a2)), q
+        assert len(C.repeats([slot("2027-01-02", q, a), slot("2027-02-27", q2, a2)])) == 1 and not C.repeats([slot("2027-01-02", q, a), slot("2027-03-27", q2, a2)])
+    for x, y in ((("Largest planet?", "Jupiter"), ("Which planet has the shortest day?", "Jupiter")), (("Color of the Smurfs?", "Blue"), ("What color are the hottest stars?", "Blue")),
+                 (("First US president?", "Washington"), ("Capital of the USA?", "Washington, DC"))): assert not WL.same_question(x, y)
+    bank = WL.bank_rows(); assert set((q, a) for _, _, q, a in TWINS[:7]) <= set(bank)
+    text = [q for p in WL.fresh_packs(10, dt.date(2027, 1, 9)) if not WL.WS.is_picture_pack(p) for q in p["questions"]]
+    assert len(text) > 300 and not {t[0] for t in TWINS[:6]} & {q["q"] for q in text}
+    assert not [q["q"] for q in text for b in bank if WL.same_question((q["q"], q["a"]), b)]
+    # seen in one pack: gone from every pack, also with other words; and no question twice in one episode
+    moon = next(q for p in WL.fresh_packs(1) for q in p["questions"] if q["q"] == "First man on the Moon?"); WL.mark_seen([moon["key"]], dt.date(2027, 1, 9))
+    assert not [q for p in WL.fresh_packs(1, dt.date(2027, 1, 20)) for q in p["questions"] if q["a"] in ("Neil Armstrong", "Armstrong")]
+    for seed in range(5):
+        qs = [(q["q"], q["a"]) for _, sheet in WL.pick_sheets(random.Random(seed), 10, pictures=False) for q in sheet]
+        assert len(qs) == 100 and not [1 for i, x in enumerate(qs) for y in qs[:i] if WL.same_question(x, y)]
+
+
+def test_a_question_of_the_christmas_quiz_waits_sixty_days(monkeypatch):
+    import worksheet_long as WL
+    Q.STATE.with_name("made_quiz_native.json").write_text(json.dumps([dict(special="christmas-2026", arms={}, created="2026-12-20T14:04:00+00:00")]))
+    has = lambda: any("Play-Doh" in q["q"] for q in Q.theme_pool()["Everyday Inventions"])
+    monkeypatch.setattr(WL, "day_now", lambda: dt.date(2027, 1, 27)); assert not has() and not any(r["key"] == "inventions-12" for v in P.pools().values() for r in v)
+    monkeypatch.setattr(WL, "day_now", lambda: dt.date(2027, 2, 24)); assert has()
+
+
+def test_a_report_without_minutes_does_not_count():
+    vid = [dict(id="a", title="a", published="2027-01-01T15:00:00+00:00", arms={"lq_len": "pub"})]
+    day = lambda n, **k: {(dt.date(2027, 1, 1) + dt.timedelta(days=n)).isoformat(): k}
+    hist = day(28, quiz_long={"a": 50}) | day(29, quiz_long={"a": 52}, _watch_quiz_long={"b": 9.0}) | day(30, quiz_long={"a": 55}, _watch_quiz_long={"a": 70.0})
+    assert P.results(vid, hist)["pub"] == [("a", 55, 70.0)] and P.results(vid, day(28, quiz_long={"a": 50}))["pub"] == [] and P.results(vid, day(28, quiz_long={"a": 0}))["pub"] == [("a", 0, 0.0)]
