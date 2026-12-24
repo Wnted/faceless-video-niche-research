@@ -1,0 +1,32 @@
+{
+ "id": "bank-story",
+ "title": "He Rewrote the Bank's Contract. They Signed It.",
+ "voice": "am_fenrir",
+ "lines": [
+  ["He quietly rewrote the bank's contract, and the bank signed it.", 0.1],
+  ["Russia, 2008. A credit card offer lands in his mail.", 0],
+  ["He says the ad promised about thirteen percent interest, and the tiny print said forty-five.", 0],
+  ["Most people would throw it away. This guy owns a scanner.", 0.12],
+  ["So he scans the contract, and fixes it.", 0],
+  ["Interest? Zero. Fees? Zero. Credit limit? There isn't one.", 0.05],
+  ["Then he gets creative. Every time the bank breaks his rules, it owes him ninety thousand dollars.", 0],
+  ["And if they cancel him? Double.", 0.1],
+  ["He signs it, and mails it back.", 0],
+  ["And at the bank, somebody signs it too, and apparently doesn't read a fucking word.", 0.12],
+  ["They send him the card.", 0.08],
+  ["Two years later, he's behind on payments, so the bank kills the card and sues him for fourteen hundred bucks.", 0],
+  ["But in court, out comes the contract. HIS contract. With THEIR signature on it.", 0.08],
+  ["The judge says it counts.", 0.05],
+  ["So he only pays back what he spent. Under six hundred dollars.", 0],
+  ["He's won. A normal person goes home.", 0.18],
+  ["He turns the page.", 0.25],
+  ["Because the bank just cancelled him. And that costs double.", 0],
+  ["So now HE sues the BANK, for over seven hundred thousand dollars.", 0.05],
+  ["The bank's founder tweets that he'll get four years in prison instead, for fraud.", 0.08],
+  ["Four years. Over a scanner.", 0.2],
+  ["Then, days later, both sides drop everything. No judge ever ruled on the big money, and the deal is secret.", 0],
+  ["But the bank did give him a new card.", 0.08],
+  ["A debit card.", 0.25],
+  ["And this time, I'm guessing somebody read it.", 0.7]
+ ]
+}
