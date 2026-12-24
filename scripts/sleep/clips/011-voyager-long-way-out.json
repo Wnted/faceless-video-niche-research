@@ -5907,29 +5907,22 @@
    "frame": {}
   },
   "nasa:PIA00013": {
-   "url": "https://images-assets.nasa.gov/image/PIA00013/PIA00013~large.jpg",
+   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79091/earth_voy_1977261.jpg",
    "sec": 0,
    "by": "NASA/JPL",
-   "page": "https://images.nasa.gov/details/PIA00013",
+   "page": "https://science.nasa.gov/earth/earth-observatory/a-voyager-far-from-home-79091/",
    "title": "Crescent Earth and Moon",
    "frame": {
     "lift": 1.35
    }
   },
   "nasa:PIA01967": {
-   "url": "https://images-assets.nasa.gov/image/PIA01967/PIA01967~large.jpg",
+   "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79091/earth_voy_1977261_lrg.png",
    "sec": 0,
    "by": "NASA/JPL",
-   "page": "https://images.nasa.gov/details/PIA01967",
+   "page": "https://science.nasa.gov/earth/earth-observatory/a-voyager-far-from-home-79091/",
    "title": "Crescent-shaped Earth and Moon",
    "frame": {
-    "crop": [
-     0.14,
-     0.04,
-     0.7,
-     1
-    ],
-    "fit": "pad",
     "lift": 1.35
    }
   },
