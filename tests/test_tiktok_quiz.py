@@ -51,6 +51,10 @@ class TikTokQuiz(unittest.TestCase):
                 self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
                 self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
 
+    def test_easy_flags_are_fakes(self):
+        for code, kind in TQ.EASY[0] + TQ.EASY[1]:
+            r = TQ.easy_flag(code, kind); self.assertIsNone(F.real_match(r["odd"], code)); self.assertGreater(r["vis"], 38, r["key"])
+
     def test_one_fake_flag(self):
         for seed in range(5):
             for r in TQ.fake_rounds(random.Random(seed)):

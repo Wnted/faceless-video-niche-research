@@ -39,8 +39,8 @@ YEL, GREEN, RED = (255, 224, 40), (34, 197, 94), (239, 68, 68)
 
 # ---------------- questions ----------------
 def _history(fmt):
-    try: return json.loads(HIST.read_text()).get(fmt, [])
-    except (OSError, ValueError): return []
+    try: return json.loads(HIST.read_text())[fmt]
+    except (OSError, ValueError, KeyError): return []
 
 
 def _remember(fmt, keys, keep=90):
@@ -75,7 +75,7 @@ def emoji_pool():
 # "Hard" in the bank, but the two emojis simply spell the answer (angel + fish): middle levels here
 LITERAL = {"Honeymoon", "Cowboy", "Seahorse", "Eggplant", "Earring", "Buttermilk", "Rainforest", "Bell pepper", "Ghost pepper", "Rock candy", "Monkey bread",
            "Egg roll", "Cottage cheese", "Dark horse", "White elephant", "Spider monkey", "Wolf spider", "Honey badger", "Electric eel", "Horsefly",
-           "Silverfish", "Parrotfish", "Zebrafish", "Angelfish", "Top dog", "Dog sledding", "Lion tamer"}
+           "Silverfish", "Parrotfish", "Zebrafish", "Angelfish", "Top dog", "Dog sledding", "Lion tamer", "Kickboxing"}
 # the last level: people know it, but the emojis are a clue, not the words
 TOP = {"Interstellar", "Sri Lanka", "Iceland", "Finland", "Indonesia", "Turkey", "Cast Away", "Dune", "Holes", "Wolf Hall", "Cloud Atlas", "The Shining",
        "Rain check", "Cry wolf", "Bed of roses", "Money talks", "Time is money", "Biathlon", "Parkour", "Curling", "Architect", "Narnia", "Tailor",
@@ -116,8 +116,21 @@ def emoji_rounds(rng):
 SHORT = {"mirror": "Mirrored!", "vflip": "Upside down!", "turn": "Turned around!", "swap": "Colors swapped!", "shade": "Wrong shade!", "missing": "Detail missing!"}
 GRIDS = [2, 3, 3, 4, 4, 5, 5]  # tiles per side
 # upside down the US flag is a distress or protest sign (odd_flags.py leaves it out turned around for the same reason)
+# Lebanon without its tree reads as Austria, Ethiopia without its emblem is an old civil flag.
 # Austria with its colours swapped is white, red, white: the old flag of Belarus, still flown by the opposition there
-NOT_ME = {("us", "vflip"), ("us", "turn"), ("at", "swap")}
+NOT_ME = {("us", "vflip"), ("us", "turn"), ("at", "swap"), ("lb", "missing"), ("et", "missing")}
+
+
+# Levels 1 and 2: well-known flags with a change that jumps out (odd_flags.py leaves these out as too easy). Picked by eye from all 130, 24 Dec 2026.
+EASY = [[("ca", "swap"), ("de", "vflip"), ("fr", "mirror"), ("it", "mirror"), ("br", "swap"), ("jp", "swap"), ("es", "swap"), ("mx", "mirror"), ("nl", "vflip"),
+         ("pt", "mirror"), ("ar", "swap"), ("za", "mirror"), ("co", "vflip"), ("ro", "mirror"), ("be", "mirror")],
+        [("us", "mirror"), ("au", "mirror"), ("se", "mirror"), ("cl", "mirror"), ("pk", "mirror"), ("cu", "mirror"), ("my", "mirror"), ("fi", "mirror"),
+         ("gr", "mirror"), ("nz", "mirror"), ("dk", "mirror"), ("cz", "mirror"), ("sk", "mirror"), ("no", "mirror")]]
+
+
+def easy_flag(code, kind):
+    odd, _ = F.alter(code, kind, random.Random(0))
+    return {"code": code, "name": F.NAMES[code], "kind": kind, "odd": odd, "other": None, "vis": round(F._vis(code, kind, 0), 1), "key": f"{code}:{kind}"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -134,10 +147,13 @@ def flag_pool():
 
 def flag_rounds(rng):
     pool = flag_pool(); h = set(_history("flags")); out = []
-    bands = [(34, 45), (29, 45), (26, 36), (23, 32), (20, 28), (17, 24), (14, 20)]  # visibility: easy to see -> barely
-    for lv, (lo, hi) in enumerate(bands):
+    for lv in (0, 1):
+        ok = [x for x in EASY[lv] if x[0] not in {r["code"] for r in out}]; rng.shuffle(ok)
+        out.append(easy_flag(*min(ok, key=lambda x: f"{x[0]}:{x[1]}" in h)))
+    bands = [(26, 45), (23, 32), (20, 28), (17, 24), (14, 20)]  # visibility: easy to see -> barely
+    for lo, hi in bands:
         used, kinds = {x["code"] for x in out}, [x["kind"] for x in out]
-        ok = [r for r in pool if r["code"] not in used and (lv or r["kind"] in ("mirror", "vflip", "turn"))]
+        ok = [r for r in pool if r["code"] not in used]
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
         out.append(min(ok, key=lambda r: (r["key"] in h, kinds.count(r["kind"]), r["kind"] == "shade")))
