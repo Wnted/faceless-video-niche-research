@@ -5,11 +5,11 @@
   "topic": "the human body",
   "title": "How Long Can You Survive Without Water, and What Happens First?",
   "alt_title": "What Your Body Does When You Don't Drink Water",
-  "hook": "Imagine it has been a long, hot day, and you have not had anything to drink. Your mouth feels dry, your head begins to ache, and somewhere deep inside you, a hidden system is working hard. Here is what it does, and how long it can really keep you going.",
+  "hook": "Without food, people can last for weeks. Without water, you have days. Three to five is a common estimate, and in great heat it can be far less. But long before you are in danger, something small goes wrong first. It is your mood. Here is every step, in order, starting with a dry mouth.",
   "hook_text": "NO WATER",
   "thumb_text": "DAYS, NOT WEEKS",
   "thumb_subject": "tap",
-  "description": "What your body does when you don't drink water: thirst signals, vasopressin, how your kidneys concentrate urine, more concentrated blood, headaches, mood and focus at mild dehydration, heat, how long people survive, and how rehydration works.",
+  "description": "How long can you survive without water? A common estimate is three to five days, and far less in great heat. This is what happens on the way there, step by step: thirst, the hormone that tells your kidneys to save water, a heavy head, the drop in mood that comes surprisingly early, and what the first sip changes. This is general information, not medical advice.",
   "tags": [
     "dehydration",
     "water",
@@ -41,7 +41,7 @@
           "visual2": "sweat skin"
         },
         {
-          "text": "Normally, you replace it without thinking. But when you stop drinking, your body notices very quickly.",
+          "text": "Normally you replace it without thinking. But when you stop drinking, your body notices very quickly.",
           "visual": "empty glass",
           "visual2": "person at desk"
         },
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "heading": "What your kidneys do",
+      "heading": "Your kidneys close the tap",
       "lines": [
         {
           "text": "Think of your kidneys as two filters. Every day, they clean your blood, and they decide how much water goes out with the waste.",
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "heading": "Concentrated blood and a heavy head",
+      "heading": "Thicker blood, heavy head",
       "lines": [
         {
           "text": "As the hours pass, the water leaving your body has to come from somewhere. It comes from your blood, from the spaces between your cells, and from the cells themselves.",
@@ -196,7 +196,7 @@
       "heading": "Your brain on a little less water",
       "lines": [
         {
-          "text": "Here is something that surprises many people. You do not have to be badly dehydrated for your mood and focus to slip.",
+          "text": "You do not have to be badly dehydrated for your mood and your focus to slip.",
           "visual": "brain neurons",
           "visual2": "office worker"
         },
@@ -251,7 +251,7 @@
       "heading": "How long can you go?",
       "lines": [
         {
-          "text": "So how long can a person go without water? You have probably heard three days.",
+          "text": "So how long can you go without water? You have probably heard three days.",
           "visual": "calendar days",
           "visual2": "desert road"
         },
@@ -294,19 +294,14 @@
           "text": "In a real emergency, doctors use fluids through a vein, along with salts, to give the body back what it has lost.",
           "visual": "IV drip",
           "visual2": "hospital bed"
-        },
-        {
-          "text": "None of this is meant to frighten you. It is meant to show that your thirst is a gift, a message you can answer.",
-          "visual": "calm water",
-          "visual2": "glass lake"
         }
       ]
     },
     {
-      "heading": "Getting back to normal",
+      "heading": "The first sip",
       "lines": [
         {
-          "text": "Now imagine you finally drink. The first sips go down, and your brain starts to relax, even before the water reaches your blood.",
+          "text": "Now you finally drink. The first sips go down, and your brain starts to relax, even before the water reaches your blood.",
           "visual": "drinking water",
           "visual2": "relief face"
         },
@@ -351,7 +346,7 @@
           "visual2": "water carafe"
         },
         {
-          "text": "So here is a calm thing to remember. Your body has a quiet system watching your water every second, and it asks you for help with one simple feeling. You can answer it with a glass of water.",
+          "text": "So the next time your mouth feels dry, you know what it means. Your blood has become a little saltier, and your kidneys are already saving water. How many glasses have you had today? Tell me in the comments.",
           "visual": "glass of water sunlight",
           "visual2": "calm morning"
         }
