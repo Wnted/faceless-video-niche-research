@@ -225,7 +225,7 @@ def _():
     for x, c in ((-1.05, "teal"), (1.05, "orange")): box((.42, .3, .5), mat(c, .6), None, (x, .95, .91), .02); box((.3, .31, .15), mat("white", .8), None, (x, .945, .95), .005)
     f = [fig("grandma", (-.36, -.10, 0), PI - .15), fig("you", (.36, -.08, 0), PI + .15), fig("clerk", (1.0, .25, .3), PI * .25)]
     def look(u, s):
-        sg.rotation_euler = (0, .22 * math.exp(-s * 1.1) * math.cos(s * 7), 0)
+        q = u - .63; sg.location.z = 1.42 + 1.3 * drop(q / .12, .10) if q < .12 else 1.42; sg.rotation_euler = (0, .20 * math.exp(-max(0, q) * 9) * math.sin(max(0, q) * 40), 0)
         for i, d in enumerate(f[:2]): d["root"].location.z = .10 + .06 * math.sin(s * 1.3 + i * 2); d["root"].rotation_euler.y = .16 * math.sin(s + i * 2); flail(d, s, .3); d["head"].rotation_euler = (-.1, 0, .25 * math.sin(s * 2 + i))
         f[2]["root"].location = (2, 2, -9)
         return (.0, -2.9 + .8 * smooth(u), 1.15), (0, .5, .76 + .06 * u), 40
@@ -236,10 +236,10 @@ def _():
 def _():
     hs = street(2.1, 5, -6.9); k = fig("kevin", (0, .3, .02), 0); b, ring = gravity_ball(k["root"], (0, -.36, .34), .20); things = []; rng = random.Random(6)
     mk = [lambda: car("yellow", size=.75), lambda: car("blue", size=.75), lambda: football(None, r=.13), lambda: S.cow()["root"], lambda: tree((0, 0, 0), .8), lambda: car("teal", size=.7), lambda: hen()["root"], lambda: quad("dog")["root"], lambda: lamp_post(h=1.4), lambda: broccoli((0, 0, 0), .4), lambda: bowl(None, (0, 0, 0), .2, "teal")]
-    for i, f in enumerate(mk): e = empty(); o = f(); o.parent = e; o.location = (0, 0, -.4); a = -.35 + (PI + .7) * i / (len(mk) - 1); things.append((e, a, rng.uniform(.1, .5), i))
+    for i, f in enumerate(mk): e = empty(); o = f(); o.parent = e; o.location = (0, 0, -.4); a = -.35 + (PI + .7) * i / (len(mk) - 1); things.append((e, a, .02 + .06 * ((i * 7) % len(mk)), i))
     def look(u, s):
         reach(k, 1.15, 1.15, -.25, -.25); k["brows"](-.2, 1); k["mouth"](.045, .016); ring.rotation_euler = (.35, .25, s * 3); k["head"].rotation_euler = (-.05, .08 * math.sin(s * 3), .1 * math.sin(s * 2))
-        for e, a, d, i in things: x = min(1, max(0, (s - d) / .9)) ** 2; r = lerp(5.2, .98 + .22 * (i % 3), x); w = .02 * math.sin(s * 30 + i) * (x >= 1); e.location = (r * math.cos(a) * .80 + w, .55 + .25 * (i % 2), .62 + r * math.sin(a) * 1.0); e.rotation_euler = ((1 - x) * 5 + .4 * i, (1 - x) * 3 + .6 * i, i * 1.1); e.scale = (.62 if i in (0, 1, 3, 5) else .85,) * 3
+        for e, a, d, i in things: x = min(1, max(0, (s - d) / .55)) ** 1.6; r = lerp(4.4, .98 + .22 * (i % 3), x); w = .02 * math.sin(s * 30 + i) * (x >= 1); e.location = (r * math.cos(a) * .80 + w, .55 + .25 * (i % 2), .62 + r * math.sin(a) * 1.0); e.rotation_euler = ((1 - x) * 5 + .4 * i, (1 - x) * 3 + .6 * i, i * 1.1); e.scale = (.62 if i in (0, 1, 3, 5) else .85,) * 3
         return (.3 - .3 * u, -4.3, 1.05), (0, 0, .68), 40
     return look
 
@@ -247,7 +247,7 @@ def _():
 @shot("kevin_party", ROOM)
 def _():
     room("purple", "floor", d=1.7); cs = ["red", "yellow", "teal", "orange", "pink", "blue"]; fl = []
-    for i in range(16): x = -2.4 + .32 * i; o = cyl(.09, .012, mat(cs[i % 6], .7, emit=.2), None, (x, 1.62, 2.28 - .22 * abs(math.sin(x * 1.3))), seg=3); o.rotation_euler = (PI / 2, 0, PI / 2 if i % 1 else -PI / 2); fl.append(o)
+    for i in range(16): x = -2.4 + .32 * i; fl.append(ball(.075, mat(cs[i % 6], .4, emit=.5), None, (x, 1.60, 2.32 - .25 * abs(math.sin(x * 1.3))), scale=(1, 1, 1.25), seg=16))
     k = fig("kevin", (0, .5, .02), 0); b, ring = gravity_ball(k["root"], (0, -.33, .32), .19); g = []; W = ("a", "sister", "clerk", "b", "dad", "c", "you", "sock")
     def hat(d, c): o = cyl(.10, .22, mat(c, .6), d["head"], (0, .0, .27), seg=20, r2=.004); ball(.03, mat("white"), d["head"], (0, 0, .385), seg=10)
     hat(k, "yellow")
@@ -275,13 +275,13 @@ def _():
 
 @shot("all_down", DAY)
 def _():
-    hs = street(2.1, 5, -6.9); T = [(lambda: S.cow()["root"], -.15, 1.5, .10), (lambda: car("yellow", size=.8), .95, .1, .45), (lambda: football(None, r=.15), .15, -.5, .30), (lambda: hen()["root"], .30, .2, .62), (lambda: tree((0, 0, 0), .9), -1.3, .9, .75), (lambda: broccoli((0, 0, 0), .45), .75, -.7, .95), (lambda: car("blue", size=.8), -.75, -.75, 1.15), (lambda: football(None, r=.15), -.15, -.9, 1.35), (lambda: hen()["root"], .62, -.3, 1.45), (lambda: bowl(None, (0, 0, 0), .2, "teal"), 0, -.6, 1.7)]; ob = [(f(), x, y, d) for f, x, y, d in T]; ps = [(fig("kevin", (0, 0, 0)), .25, .9, .55), (fig("ref", (0, 0, 0)), -.35, .15, 1.05), (fig("a", (0, 0, 0)), 1.2, .75, 1.3)]; dust = [ball(.09, mat("white", .95), None, seg=10) for _ in range(40)]
+    hs = street(2.1, 5, -6.9); T = [(lambda: S.cow()["root"], -.15, 1.5, .10), (lambda: car("yellow", size=.8), .95, .1, .45), (lambda: football(None, r=.15), .15, -.5, .30), (lambda: hen()["root"], .30, .2, .62), (lambda: tree((0, 0, 0), .9), -1.3, .9, .75), (lambda: broccoli((0, 0, 0), .45), .75, -.7, .95), (lambda: car("blue", size=.8), -.75, -.75, 1.15), (lambda: football(None, r=.15), -.15, -.9, 1.35), (lambda: hen()["root"], .62, -.3, 1.45), (lambda: bowl(None, (0, 0, 0), .2, "teal"), 0, -.6, 1.7)]; ob = [(f(), x, y, d) for f, x, y, d in T]; ps = [(fig("kevin", (0, 0, 0)), .25, .9, .55), (fig("ref", (0, 0, 0)), -.35, .15, 1.05), (fig("a", (0, 0, 0)), 1.2, .75, 1.3)]; dust = [ball(.09, mat("white", .95), None, seg=10) for _ in range(40)]; cat = quad("cat", (0, 0, 0), .5, 1.3)
     def look(u, s):
         q = 0; n = 0
         for i, (o, x, y, d) in enumerate(ob): k = (s - d) / .55; z = 3.6 * drop(k, .10); o.location = (x, y, z + (.15 if i in (2, 7) else 0)); o.rotation_euler = ((1 - min(1, max(0, k))) * 1.2, (.4 if i in (4,) else 0) + (1 - min(1, max(0, k))) * .8, .5 * i); q += math.exp(-max(0, k - .6) * 5) * (k > .6)
         for i, (p, x, y, d) in enumerate(ps): k = (s - d) / .55; z = 3.6 * drop(k, .08); p["root"].location = (x, y, z + .12); f = k > .6; p["root"].rotation_euler = (-PI / 2 if f else s, 0, .8 * i); flail(p, s * 2, 1.0 if not f else .25); p["mouth"](.03, .03)
         for j, o in enumerate(dust): i = j // 4; r = ob[i] if i < 10 else ob[0]; k = (s - r[3]) / .55 - .6; a = j * 1.6; o.location = (r[1] + (.3 + .6 * k) * math.cos(a), r[2] + .4 * math.sin(a) * (1 + k), .08 + .25 * k) if 0 < k < .8 else (0, 0, -90); o.scale = (max(.01, 1.2 * (1 - k / .8)),) * 3
-        j = .035 * math.sin(s * 60) * min(1, q)
+        cat["root"].location = (.05, -1.75, 3.0 * (1 - smooth(u, .25, .86) ** .8)); gallop(cat, s, .4, .5 * (u < .86)); cat["head"].rotation_euler = (0, 0, -.45 * smooth(u, .88, .94)); j = .035 * math.sin(s * 60) * min(1, q)
         return (.1, -5.9, 1.35 + j), (0, 0, .82 + j), 38
     return look
 
@@ -569,12 +569,19 @@ def cold(x):
     ENV["strength"] = lerp(.30, .66, x); ENV["sun"] = lerp(.22, 2.1, x); ENV["amb"] = vlerp((.16, .26, .62), (.88, .92, 1.0), x)
 
 
-@shot("fridge_open", COLD, rot=(.55, .1, .2))
+@shot("fridge_open", ROOM)
 def _():
-    lamp = fridge(); pantry(); c = fig("colin", (-.42, .0, 0), -1.1); e, pull = lever((.12, .02, 0), 0.0)
+    """From the kitchen: you pull the door open and catch him at his switch."""
+    room("mint", "pave", d=1.9, h=5); box((3, .7, .9), mat("teal", .7), None, (-2.35, 1.5, .45), .02); box((3.1, .8, .06), mat("wood", .6), None, (-2.35, 1.48, .93), .01); f = empty(None, (.06, 1.35, 0)); w, ice = mat("white", .4), mat((.60, .76, .90), .5)
+    for a, p in (((.09, .95, 2.35), (-.62, 0, 1.18)), ((.09, .95, 2.35), (.62, 0, 1.18)), ((1.33, .95, .10), (0, 0, 2.33)), ((1.33, .95, .14), (0, 0, .07))): box(a, w, f, p, .02)
+    lm = bpy.data.materials.new("back"); lm.use_nodes = True; b = lm.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.55, .74, .92, 1); b.inputs["Emission Color"].default_value = (.95, .90, .72, 1); box((1.2, .06, 2.2), lm, f, (0, .42, 1.2))
+    for z in (.62, 1.06, 1.86): box((1.17, .72, .035), ice, f, (0, .02, z), .008)
+    for o, p in ((milk((0, 0, 0), .24, .2), (-.42, .15, .64)), (jar((0, 0, 0), size=.32), (.36, .1, .64)), (jar((0, 0, 0), (.1, .4, .12), .28, "PEAS"), (.02, .12, .64)), (cheese(None, (0, 0, 0), .36)[0], (.36, .1, 1.08)), (broccoli((0, 0, 0), .30), (-.34, .15, 1.88)), (jar((0, 0, 0), (.9, .5, .05), .26, "HONEY"), (.3, .1, 1.88)), (cheese(None, (0, 0, 0), .5)[0], (-.25, .05, .16)), (broccoli((0, 0, 0), .34), (.30, .05, .16))): o.parent = f; o.location = p
+    c = fig("colin", (-.17, 1.18, 1.08), 1.15, .56); e, pull = lever((.115, 1.20, 1.08)); e.scale = (.56,) * 3; d = empty(None, (.70, .86, 0)); box((1.30, .10, 2.35), w, d, (-.65, 0, 1.18), .04); box((.05, .07, .7), mat("grey", .3), d, (-1.18, -.08, 1.25), .02); y = fig("you", (-.72, .25, 0), PI - .5)
     def look(u, s):
-        x = smooth(s, .62, .78); cold(max(.10 * (1), x)); lamp(max(.02, x)); pull(x); c["root"].location = (-.40, -.02 + .0 * s, 0); c["root"].rotation_euler = (0, 0, 1.15 - .75 * smooth(s, 1.0, 1.4)); a = lerp(2.0, 1.05, x) if s < 1.1 else lerp(1.05, .1, smooth(s, 1.1, 1.4)); reach(c, .1, a, .1, -.10); c["brows"](0, .6 * (s < .7)); c["head"].rotation_euler = (0, 0, -.25 * smooth(s, 1.0, 1.4)); c["mouth"](.03, .006)
-        return (.15, -3.0 + .5 * smooth(u), .95), (-.06, .3, .60), 42
+        o = smooth(s, .0, .50); d.rotation_euler = (0, 0, 1.95 * o); x = smooth(s, .72, .84); b.inputs["Emission Strength"].default_value = .02 + .50 * x; pull(x); reach(c, .1, lerp(1.95, 1.1, x), .1, -.12); c["brows"](0, 1.0 * smooth(s, .3, .45)); c["head"].rotation_euler = (0, 0, -.9 * smooth(s, .95, 1.15)); c["mouth"](.03, .006 + .018 * (.3 < s < .8))
+        y["armR"].rotation_euler = (-1.5, -.2, 0); y["head"].rotation_euler = (-.12, 0, -.25); y["root"].location.x = -.72 - .45 * smooth(s, .4, 1.2); ENV["strength"] = .50 + .16 * x; q = smooth(s, .35, 1.5)
+        return (.25 * (1 - q) - .02, lerp(-3.0, -1.0, q), lerp(1.45, 1.55, q)), (lerp(.0, -.02, q), 1.0, lerp(1.12, 1.26, q)), 38
     return look
 
 
@@ -703,9 +710,9 @@ def _():
     for a, p in (((2.5, 1.7, .12), (0, 0, .06)), ((2.5, 1.7, .12), (0, 0, 1.62)), ((.12, 1.7, 1.6), (-1.22, 0, .84)), ((.75, 1.7, 1.6), (.90, 0, .84)), ((2.5, .1, 1.6), (0, .8, .84))): box(a, m, b, p, .02)
     box((1.72, .02, 1.4), mat((.95, .85, .55), .6, emit=.35), b, (-.33, .74, .84)); box((.52, .03, .26), mat("black", .2), b, (.90, -.86, 1.32), .01); dg = [text(x, .17, mat((.3, 1, .4), .5, emit=2), b, (.90, -.885, 1.32)) for x in ("0:01", "0:00")]
     for i in range(6): cyl(.075, .04, mat("black", .5), b, (.76 + .28 * (i % 2), -.86, 1.0 - .24 * (i // 2)), seg=18).rotation_euler = (PI / 2, 0, 0)
-    pl = cyl(.62, .05, M("ice", .2), b, (-.33, -.05, .16), seg=44, bevel=.01); d = fig("ping", (-.33, .35, .18), .1); be = empty(None, (.02, .12, .98)); bl = cyl(.13, .14, mat("yellow", .2, spec=.9), be, seg=28, r2=.05); ball(.03, mat("yellow", .3), be, (0, 0, -.08), seg=12); arcs = [mesh_ob(S.torus(.24 + .13 * i, .014), mat("yellow", .5, emit=1.2), None, (.02, .10, .98)) for i in range(2)]; pt = text("PING", .44, mat("red", .5, emit=.5), None, (-.33, -.52, 1.98))
+    pl = cyl(.62, .05, M("ice", .2), b, (-.33, -.05, .16), seg=44, bevel=.01); d = fig("ping", (-.33, .35, .18), .1); be = empty(None, (-.10, .12, .98)); tube((-.10, .12, .98), (-.10, .12, 1.6), .008, mat("wood")); bl = cyl(.13, .14, mat("yellow", .2, spec=.9), be, seg=28, r2=.05); ball(.03, mat("yellow", .3), be, (0, 0, -.08), seg=12); arcs = [mesh_ob(S.torus(.24 + .13 * i, .014), mat("yellow", .5, emit=1.2), None, (-.10, .05, .98)) for i in range(2)]; pt = text("PING", .44, mat("red", .5, emit=.5), None, (-.33, -.52, 1.98))
     def look(u, s):
-        t0 = .55; on = s > t0; q = max(0, s - t0); hit = math.exp(-q * 3) * math.sin(q * 26) * on; pull = smooth(s, .3, t0); reach(d, .3, 1.9 + .55 * pull * (not on) + .1 * hit, .1, .05); be.rotation_euler = (0, .45 * hit, 0); d["mouth"](.035, .012 + .035 * (0 < q < .6)); d["brows"](0, 1 if on else 0); dg[0].scale = (0 if on else 1,) * 3; dg[1].scale = (1 if on else 0,) * 3; pl.rotation_euler = (0, 0, s * .8); pt.scale = (pop(q / .2) if on else .001,) * 3
+        t0 = .45; on = s > t0; q = (s - t0) % .72 if on else 0; hit = math.exp(-q * 3) * math.sin(q * 26) * on; pull = max(pulse(s, t0, .2), pulse(q, .72, .2) * on); reach(d, .3, 1.75 + .75 * pull, .1, .0); be.rotation_euler = (0, .45 * hit, 0); d["mouth"](.035, .012 + .035 * (0 < q < .6)); d["brows"](0, 1 if on else 0); dg[0].scale = (0 if on else 1,) * 3; dg[1].scale = (1 if on else 0,) * 3; pl.rotation_euler = (0, 0, s * .8); pt.scale = (pop(q / .2) * (1 - .25 * smooth(q, .3, .72)) if on else .001,) * 3
         for i, o in enumerate(arcs): k = (q * 1.6 - .25 * i); o.rotation_euler = (PI / 2, 0, 0); o.scale = (max(.001, 1 + k) if on and 0 < k < .8 else .001,) * 3
         return (.05, -4.1 + .45 * u, 1.35), (.06, .2, .84), 36
     return look
