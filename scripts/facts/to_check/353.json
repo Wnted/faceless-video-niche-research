@@ -1,0 +1,103 @@
+{
+ "id": "353",
+ "topic": "the human body and everyday science",
+ "title": "Can You Follow a Scent Like a Dog?",
+ "hook": "People can follow a scent trail, like a dog.",
+ "hook_text": "TRACK IT LIKE A DOG",
+ "pattern": "hidden_story",
+ "hook_visual": "dog sniffing ground",
+ "claim": "Humans can track a scent trail, and get better with practice",
+ "lines": [
+  {
+   "text": "Scientists in California tested it. People really can track a smell, and they get better with practice.",
+   "visual": "person on grass hands knees",
+   "visual2": "walking on grass",
+   "clips": [
+    "pb:29447",
+    "pb:203923",
+    "pb:62827"
+   ],
+   "needs_visual": "No free clip shows it: a person on hands and knees following a scent through grass"
+  },
+  {
+   "text": "When the trail turns, they even zigzag to find it again, the way dogs do.",
+   "visual": "dog tracking scent",
+   "visual2": "grass field path",
+   "label": "ZIGZAG",
+   "clips": [
+    "pb:77503",
+    "pb:98821"
+   ]
+  },
+  {
+   "text": "Two nostrils help. Each one smells its own patch, about three and a half centimeters apart. That's barely the width of two fingers.",
+   "visual": "nose close up",
+   "visual2": "two fingers",
+   "label": "3.5 CM APART",
+   "clips": [
+    "pb:364779",
+    "pb:45283",
+    "pb:45287"
+   ]
+  },
+  {
+   "text": "So why do we think we smell badly? A review blames a 19th century myth.",
+   "visual": "old book anatomy",
+   "visual2": "brain model",
+   "label": "A MYTH",
+   "clips": [
+    "pb:113407",
+    "pb:207982",
+    "pb:111281"
+   ]
+  },
+  {
+   "text": "For some smells, we're even more sensitive than dogs.",
+   "visual": "woman smelling flower",
+   "visual2": "dog nose close up",
+   "clips": [
+    "pb:257927"
+   ]
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "3.5 cm between the two sampled patches. Our assumption for a finger is 1.75 cm: 2 x 1.75 cm = 3.5 cm."
+ },
+ "question": {
+  "text": "Who has the better nose?",
+  "a": "My dog",
+  "b": "Me"
+ },
+ "sources": [
+  {
+   "name": "Mechanisms of scent-tracking in humans (Nature Neuroscience, 2007)",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/17173046/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Poor Human Olfaction is a Nineteenth Century Myth (Science, 2017)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5512720/",
+   "lines": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-23",
+  "pass": 1,
+  "changed": []
+ },
+ "hook_clips": [
+  "pb:98822"
+ ]
+}
