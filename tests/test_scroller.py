@@ -149,13 +149,13 @@ def test_own_median_leaves_the_video_itself_out_and_flops():
     sc.take(ch, [vid("HIT", "A", 1_000_000, 5)] + [vid(f"A{i}", "A", 10 ** i, 10 + i) for i in range(1, 6)] + [vid("YOUNG", "A", 3, 1)], NOW)
     assert sc.stats(ch, NOW, skip="HIT") == {"n": 5, "median": 1000, "flops": 0.6}  # 10, 100, 1,000 are flops; 10,000 is not
     assert sc.stats({"videos": {"a": ch["videos"]["HIT"]}}, NOW) == {"n": 1, "median": None, "flops": None}
-    state = {"seeds": {"A": {**ch, "name": "A", "subs": 5}}}
+    state = {"seeds": {"A": {**ch, "name": "A", "subs": 5, "from": "search"}}}
     top = sc.fresh_rows(state, NOW, {"HIT": [["2026-12-22T05:00:00Z", 400_000], ["2026-12-24T05:00:00Z", 1_000_000]]})[0]
     assert (top["id"], top["per_day"], top["x_median"], top["growth_per_day"]) == ("HIT", 200_000, 1000.0, 300_000)
 
 
 def test_fresh_window_and_young_videos():
-    ch = {"videos": {}, "name": "A", "subs": None}
+    ch = {"videos": {}, "name": "A", "subs": None, "from": "search"}
     sc.take(ch, [vid("OLD", "A", 9, 15), vid("NOW", "A", 500, 0.1), vid("LONG", "A", 9, 1, sec=150)], NOW)
     rows = sc.fresh_rows({"seeds": {"A": ch}}, NOW, {})
     assert [(r["id"], r["per_day"], r["x_median"]) for r in rows] == [("NOW", 500, None)]  # two hours old: not blown up to 5,000 a day
