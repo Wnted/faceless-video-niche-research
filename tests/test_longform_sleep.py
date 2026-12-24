@@ -120,7 +120,7 @@ def test_short_episode_does_not_stall_the_queue(box, monkeypatch):
 
 def test_real_episodes_order_and_headers():
     eps = L.episodes(); ids = [e["id"][:3] for e in eps]
-    assert ids[:4] == ["002", "010", "001", "006"] and [i for i in ids if i in ("003", "004", "005")] == ids[-3:]
+    assert ids[:4] == ["002", "010", "001", "006"] and [i for i in ids if i in ("003", "004", "005")] == ["003", "004", "005"]
     subject = {"002": "Space", "001": "Ocean", "006": "Nature", "003": "History", "004": "History", "005": "History"}
     for e in eps:
         t = e["title"].replace("{length}", "1.5 Hour")
@@ -370,3 +370,11 @@ def test_two_crons_a_week_reach_catchup_and_report(monkeypatch):
     wf = report.WF_DIR / "longform-sleep.yml"
     assert sum(report.cron_fires(c, start, start + dt.timedelta(days=7)) for c in report.workflow_crons(wf)) == 2
     assert report.FORMAT_WF["longform_sleep"] == "longform-sleep.yml"
+
+
+def test_life_of_the_sun_waits_for_15_january_behind_rome(tmp_path, monkeypatch):
+    ids = {e["id"][:3]: e["id"] for e in L.episodes()}
+    monkeypatch.setattr(L, "STATE", tmp_path / "sleep.json")
+    order = [e["id"][:3] for e in L.episodes()]; assert order.index("003") < order.index("013") < order.index("004")
+    L.STATE.write_text(json.dumps({"made": [{"episode": e["id"]} for e in L.episodes() if e["order"] < 14]}))
+    assert L.next_episode("2027-01-14") is None and L.next_episode("2027-01-15")["id"] == ids["013"]
