@@ -1,0 +1,150 @@
+{
+ "name": "2-full-cast",
+ "engine": "qwen-design",
+ "cast": {
+  "N": {
+   "voice": "A hyperactive twelve year old American boy with a bright, high, squeaky voice, telling the craziest story of his life. Extremely expressive, exaggerated cartoon acting, huge jumps in pitch, very fast."
+  },
+  "G": {
+   "voice": "A tiny, furious ninety year old British grandmother with a high, croaky, scratchy cartoon voice."
+  },
+  "C": {
+   "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
+  },
+  "P": {
+   "voice": "A jolly very old grandfather with a deep, rumbling, wheezy voice."
+  },
+  "W": {
+   "voice": "A talking cartoon cow: a very deep, slow, booming woman's voice with a long moo in the vowels."
+  },
+  "K": {
+   "voice": "A cheerful, dim, very friendly teenage boy with a goofy, nasal, drawling voice."
+  }
+ },
+ "lines": [
+  {
+   "who": "N",
+   "text": "My grandmother found the receipt for gravity!",
+   "say": "My grandmother found the receipt... for GRAVITY?!",
+   "how": "Gasping with disbelief, he cannot believe it, the pitch jumps up very high on the last word.",
+   "pic": [
+    0,
+    0,
+    1
+   ],
+   "takes": 1
+  },
+  {
+   "who": "N",
+   "text": "",
+   "say": "So she returned it.",
+   "how": "Suddenly flat and dry, a tiny pause, then heavy stress on the word returned.",
+   "pic": [
+    1,
+    0,
+    0.42
+   ]
+  },
+  {
+   "who": "G",
+   "text": "",
+   "say": "I want my money BACK!",
+   "how": "Furious, banging on the counter, demanding.",
+   "pic": [
+    1,
+    0.42,
+    0.7
+   ]
+  },
+  {
+   "who": "C",
+   "text": "",
+   "say": "For... WHAT?!",
+   "how": "Utterly confused, voice cracks upward into panic.",
+   "pic": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "",
+   "say": "She got four fifty.",
+   "how": "Fast and gossipy, amused.",
+   "pic": [
+    2,
+    0,
+    0.55
+   ]
+  },
+  {
+   "who": "G",
+   "text": "",
+   "say": "Hey! Come BACK here!",
+   "how": "Yelling after something that is flying away, outraged.",
+   "pic": [
+    2,
+    0.55,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "",
+   "say": "Walking the dog... got HARDER!",
+   "how": "Out of breath, straining as if a rope pulls him up into the air, voice cracking.",
+   "pic": [
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "N",
+   "text": "",
+   "say": "At lunch... the soup... left.",
+   "how": "Whispering a scary secret very close to the microphone, slow.",
+   "pic": [
+    4,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "P",
+   "text": "",
+   "say": "Come here, soup!",
+   "how": "Hungry, cheerful and determined, chasing his lunch, shouting.",
+   "pic": [
+    5,
+    0,
+    1
+   ]
+  },
+  {
+   "who": "W",
+   "text": "",
+   "say": "I weigh NOTHING!",
+   "how": "Overjoyed, singing the last word very long and loud.",
+   "pic": [
+    8,
+    0.3,
+    0.9
+   ]
+  },
+  {
+   "who": "K",
+   "text": "Hi! I bought gravity!",
+   "say": "Hi! I bought gravity!",
+   "how": "Extremely proud and clueless, cheerful.",
+   "pic": [
+    14,
+    0.15,
+    1
+   ],
+   "takes": 8
+  }
+ ],
+ "seed": 500
+}
