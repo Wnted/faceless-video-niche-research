@@ -29,3 +29,12 @@ Input for sprint item `quiz-longform-rebuild` (docs/sprint-1222.json). Built in 
 
 ## How to prove the rebuild
 First frame at 0:00 is question 1; first chapter 0:00 and all chapters 10+ s; no "#", "General Knowledge" or untrue hook in 200 generated titles; no easy question in the last round; estimated length 9-14 min; contact sheet viewed by someone who did not build it.
+
+## The five-round pub quiz (24 December 2026, src/pub_quiz.py)
+Why: docs/longform-demand-2026-12-24.md, quizzes made of different rounds did better there than lists of 50 on small channels. An episode kind of its own, **off by default**: no date, no arm and no cron starts it.
+- **Start one:** Actions > longform-quiz > Run workflow > `special` = `pub`. Look first with `upload` = `false`. Or `python src/longform_quiz.py --special pub`.
+- **Rounds:** Quick Start (11, four answers, from the question bank), Emoji Code (12), Odd One Out (12: 6 picture rows, 6 flag rows), True or False (12 claims), Beat the Choices (8 hard questions: 3 points before the choices show, 1 after). 55 questions, 71 points. A score card and a spoken bridge after every round.
+- **Pace:** the only viewer numbers are averages (15 views, 262 s of 714 s; no retention curve). So the third game has to start before 262 s, and tests/test_pub_quiz.py holds it there. Clocks: `CLOCK` and `OPEN`.
+- **Material:** `python src/pub_quiz.py` prints how many whole episodes are left without a repeat (6 on 24 December 2026). Claims and odd-one-out rows are in data/pub_quiz.json, what was used is in state/used_pub_quiz.json. When a round is empty the run stops with an error, it does not repeat rows.
+- **The price:** the first pub quiz takes questions from five themes (`DONORS`: Movies and TV, Music, History's Strange Moments, Everyday Inventions, Inventions and Everyday Things). A themed episode needs all 50 questions of its theme, so those five themes then leave the themed queue.
+- **By hand:** end-screen elements go on the right half of the last card.

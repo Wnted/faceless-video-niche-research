@@ -594,7 +594,7 @@ def thumbnail(path, ep=0):
         if j == 2: d.ellipse((px, py, px + 86, py + 86), fill=GOLD)
         else: d.rounded_rectangle((px, py, px + 86, py + 86), 14, fill=(255, 255, 255))
     tick(d, mid[3] + 26, 140, 62, (255, 255, 255), 30); cross(d, mid[3] - 18, 325, 52, (255, 255, 255), 30)
-    d.text((mid[4] - 8, 235), "3", font=font("Black", 300), fill=GOLD, anchor="mm")
+    d.text((mid[4] + 2, 235), "3", font=font("Black", 270), fill=GOLD, anchor="mm")
     f = fit_lines(THUMB_LINE, "Black", 170, 1190, 200, 1)[0]; d.text((w / 2, 582), THUMB_LINE, font=f, fill=GOLD, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
     im.save(path, quality=92)
 
