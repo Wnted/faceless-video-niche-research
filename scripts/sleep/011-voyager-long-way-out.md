@@ -52,7 +52,7 @@ Nothing is pushing it. Nothing is pushing the spacecraft, either. The rocket tha
 The first hour has already begun. The signal is out of reach of the dish, and the dish has gone on to the next thing that it has to say. Ahead there is no landmark of any kind. This is as good a moment as any to leave it to itself, and go to California.
 
 ## Pasadena, the Summer of Sixty-Five
-visuals: Jet Propulsion Laboratory Pasadena, Outer planets montage NASA, Voyager flight path diagram, Jupiter as the first stop, Saturn as the second stop, Uranus as the third stop, Neptune as the fourth stop, Mariner spacecraft JPL
+visuals: Jet Propulsion Laboratory Pasadena, Outer planets montage NASA, Planets of the Grand Tour, Jupiter as the first stop, Saturn as the second stop, Uranus as the third stop, Neptune as the fourth stop, Mariner spacecraft JPL
 
 In the summer of nineteen sixty-five, a graduate student named Gary Flandro was working at the Jet Propulsion Laboratory, in the hills above Pasadena, California. His task sounded dull. He was to look into ways of reaching the outer planets.
 
@@ -83,7 +83,7 @@ Nobody promised anything. The door was simply left unlocked.
 In March of nineteen seventy-seven, a few months before launch, the project was given a new name. The two spacecraft would be called Voyager.
 
 ## Ten Sides, One Bowl, a Great Many Elbows
-visuals: Voyager spacecraft assembly JPL 1977, Voyager high gain antenna dish, Voyager magnetometer boom, Voyager RTG power source, Voyager scan platform cameras, Voyager clean room technicians, Voyager proof test model space simulator, Pioneer 10 at Jupiter illustration
+visuals: Voyager spacecraft assembly JPL 1977, Voyager high gain antenna dish, Voyager magnetometer boom, Voyager RTG power source, Voyager scan platform cameras, Voyager clean room technicians, Voyager proof test model space simulator
 
 Picture a clean, bright room, with a very high ceiling. People in white coats and caps move about slowly, because nothing here should be done quickly. In the middle of the floor stands a machine that looks, at first, like a large white bowl on a stand.
 
@@ -114,7 +114,7 @@ When it was finished, each spacecraft weighed about one thousand eight hundred p
 One more thing was fixed to the side of each of them. It had nothing to do with science, and nobody expected it to be of any practical use.
 
 ## What Does a Planet Sound Like
-visuals: Voyager Golden Record cover, Golden Record gold plated disc, Golden Record mounted on Voyager, Golden Record pulsar map, Humpback whale breaching Hawaii, Golden Record held by engineers, Earth from the Space Station
+visuals: Voyager Golden Record cover, Golden Record gold plated disc, Golden Record mounted on Voyager, Golden Record pulsar map, Humpback whale in the ocean, Golden Record held by engineers, Earth from the Space Station
 
 The passenger was a phonograph record. It was twelve inches across, made of copper, and plated with gold. If you had held it, it would have felt cool and rather heavy. It came with a cover, and tucked in beside it were a cartridge and a needle to play it with.
 
@@ -195,7 +195,7 @@ There is one thing here that it goes by without noticing. Three hours of light a
 Twenty-one hours are left. And in the older story it is still the autumn of nineteen seventy-seven. The smoke has blown away from two launch pads in Florida, and two new machines are finding out what it is like to be nowhere.
 
 ## Deaf for Seven Days
-visuals: Earth and Moon by Voyager 1 1977, Asteroid belt illustration NASA, Voyager 2 in cruise artist concept, Canberra Deep Space antenna, Asteroid Vesta or Ceres close view, Milky Way star field NASA
+visuals: Pioneer 10 in the asteroid belt painting, Asteroid belt illustration NASA, Voyager 2 in cruise artist concept, Canberra Deep Space antenna, Asteroid Ida Galileo, Milky Way star field NASA
 
 Thirteen days out, Voyager One turned its camera around. It was the eighteenth of September, nineteen seventy-seven, and the spacecraft was a little over seven million miles from home. It took a picture of the place it had come from.
 
@@ -228,7 +228,7 @@ It is pleasant to know that it is there.
 Ahead of both of them, a point of light had begun to show a shape.
 
 ## Nineteen Thousand Pictures of Jupiter
-visuals: Jupiter Voyager 1 approach image, Jupiter Great Red Spot Voyager 1, Jupiter Voyager 1 cloud detail, Jupiter cloud belts Voyager, Jupiter with Io and Europa Voyager 1, Jupiter ring Voyager, Jupiter lightning night side, Amalthea moon Voyager 1
+visuals: Jupiter Voyager 1 approach image, Jupiter Great Red Spot Voyager 1, Jupiter Voyager 1 cloud detail, Jupiter cloud belts Voyager, Jupiter with Io and Europa Voyager 1, Jupiter crescent Voyager 1, Jupiter white ovals Voyager
 
 On the sixth of January, nineteen seventy-nine, Voyager One began to watch Jupiter in earnest. The planet was still about thirty-six million miles away. In the pictures it was a small striped ball, no more alarming than a marble on a black cloth.
 
@@ -257,7 +257,7 @@ And all the while the planet was doing its other work. It had taken hold of Voya
 The striped ball became a crescent. The crescent grew thin. Everyone thought that the best of it was over, and that it was time to go home and sleep.
 
 ## Linda Morabito's Friday
-visuals: Io volcanic plume Morabito discovery image, Io Voyager 1 global mosaic, Io Pele plume Voyager, Io Loki plume limb, Io surface sulfur Voyager, Io volcanic vents Voyager 1, Jupiter and Io Voyager
+visuals: Io Voyager 1 global mosaic, Io Pele plume Voyager, Io Loki plume limb, Io surface sulfur Voyager, Io volcanic vents Voyager 1, Jupiter and Io Voyager
 
 Friday the ninth of March was a calm day at the laboratory. The great encounter had been over since Monday. Many people had gone to catch up on their rest.
 
@@ -311,7 +311,7 @@ In those pictures, close by the ring, a tiny unknown moon was found. It was late
 Then Jupiter let go. It had bent the path of Voyager Two as it had bent the other, and sent it onward. Ahead of both spacecraft was the same pale yellow point of light, a little brighter every month, and it was not quite round.
 
 ## Hour Seven: A Border Without a Fence
-visuals: Heliopause artist concept NASA, Heliosphere diagram Voyager 1 Voyager 2, Voyager 1 crossing the border artist concept, Solar wind leaving the Sun SOHO, Interstellar cloud around the Sun, Milky Way star field NASA
+visuals: Heliopause artist concept NASA, Heliosphere diagram Voyager 1 Voyager 2, Voyager 1 crossing the border artist concept, The Sun in ultraviolet light SDO, Interstellar cloud around the Sun, Milky Way star field NASA
 
 A little after the seventh hour, the signal crosses a border.
 
@@ -330,7 +330,7 @@ And in the house, so to speak, things have moved along. The Earth has turned a g
 In the older story, too, there is a lull. Jupiter is behind both of the travellers now, and the next stop is more than a year away. It is a good place for a quiet chapter, in which almost nothing happens, and only one thing goes wrong.
 
 ## The Wrong Star
-visuals: Voyager 1 cruise phase artist concept, Southern sky stars from orbit, Voyager spacecraft model JPL, Madrid Deep Space Station 63, Hot young stars in Orion, Milky Way star field NASA
+visuals: Voyager 1 cruise phase artist concept, Southern sky stars from orbit, Voyager spacecraft model JPL, Madrid Deep Space Station 63, Canopus star seen from orbit, Milky Way star field NASA
 
 The long parts between the planets are usually left out, because they have no events in them. Let us have one of them all the same. Most of this voyage has been made of days like the one that follows.
 
@@ -384,7 +384,7 @@ Four days later the spacecraft looked back over its shoulder. From the Earth we 
 But we have passed over something. Eighteen hours before it reached Saturn, Voyager One had kept another appointment. A good deal had been given up for it.
 
 ## Titan or Pluto
-visuals: Titan haze layers, Titan orange disk, Titan Huygens landing site surface, Titan methane lakes Cassini radar, Titan crescent atmosphere, Titan Voyager 1 image, Voyager 1 leaving Saturn
+visuals: Titan haze layers, Titan orange disk, Titan seen by Huygens on its way down, Titan methane lake artist concept, Titan crescent atmosphere, Titan Voyager 1 image, Voyager 1 leaving Saturn
 
 Titan is the largest of Saturn's moons. Even before the Voyagers, astronomers knew that it was strange, because it has air. That made it a place of special interest, and the planners bent the whole route so as to pass close beside it.
 
@@ -442,7 +442,7 @@ The happiest decision of the voyage had already been taken by then. Voyager One 
 No one had ever sent anything to either of them. The first leg would take nearly four and a half years.
 
 ## Hour Eleven: Two Years at a Time
-visuals: Termination shock and heliosheath illustration, Solar wind leaving the Sun SOHO, Voyager 1 in deep space artist concept, Heliosphere map with both Voyagers, Earth and Moon seen from space, Milky Way star field NASA
+visuals: Termination shock and heliosheath illustration, The Sun in ultraviolet light SDO, Voyager 1 in deep space artist concept, Heliosphere map with both Voyagers, Earth and Moon by Galileo 1992, Milky Way star field NASA
 
 For almost four hours now the signal has been wading through slack water. That is only a manner of speaking. It is a wide, stirred-up region just inside the border, where the Sun's wind has lost its push, and has nowhere much to go.
 
@@ -619,7 +619,7 @@ Thirty years later, somebody took the old numbers out again, and worked on them 
 Voyager could not tell that it was looking at anything special. It pointed where it had been asked to point. It opened the shutter for the right number of seconds, and closed it. And then, having seen the place it came from one last time, it went on.
 
 ## Like Water in a Kitchen Sink
-visuals: Heliosphere diagram Voyager 1 Voyager 2, Termination shock and heliosheath illustration, Solar wind leaving the Sun SOHO, Pioneer 10 at Jupiter illustration, Heliopause artist concept NASA, Voyager 1 in deep space artist concept
+visuals: Heliosphere diagram Voyager 1 Voyager 2, Termination shock and heliosheath illustration, The Sun in ultraviolet light SDO, Heliosphere map with both Voyagers, Heliopause artist concept NASA, Voyager 1 in deep space artist concept
 
 On the first day of nineteen ninety the mission had been given a new name. It was now the Voyager Interstellar Mission. The aim was to go on until they came to the end of the Sun's country, and to find out what lay on the other side.
 
@@ -646,7 +646,7 @@ Then for years there was only the slack water. By the middle of two thousand and
 It must be very near now, people said. They had been saying so for some time.
 
 ## A Doorway with a Curtain
-visuals: Voyager 1 entering interstellar space artist concept, Voyager 2 in interstellar space artist concept, Interstellar cloud around the Sun, Heliosphere map with both Voyagers, Milky Way star field NASA, Voyager 1 plasma measurements diagram
+visuals: Voyager 1 entering interstellar space artist concept, Voyager 2 in interstellar space artist concept, Interstellar cloud around the Sun, Heliosphere map with both Voyagers, Milky Way star field NASA, Voyager 1 plasma wave chart
 
 In the summer of two thousand and twelve, the numbers from Voyager One began to flicker.
 
@@ -729,7 +729,7 @@ That summer the team did something bolder with Voyager Two. In a single step the
 It is not a matter of rescue any longer. Everyone knows how it ends. It is more like looking after someone very old, whom you are fond of. You find a warmer blanket, and move the lamp a little closer, and sit with them.
 
 ## Hour Twenty-Four: Somebody Is Listening
-visuals: Canberra Deep Space antenna sunrise, JPL mission control, Voyager 1 in deep space artist concept, Goldstone dish at night, Madrid Deep Space Station 63, The Sun as a star among stars, Heliosphere map with both Voyagers
+visuals: Goldstone dish at sunrise, JPL mission control, Voyager 1 in deep space artist concept, Goldstone dish at night, Madrid Deep Space Station 63, The Sun as a star among stars, Heliosphere map with both Voyagers
 
 The signal comes down through the air. After a day in the emptiness it goes through the whole depth of the sky, clouds and all, in far less time than it takes to blink. It falls on the white dish and is gone. By now it carries only a fraction of a billion billionth of a watt. And yet the dish hears it.
 
@@ -756,7 +756,7 @@ It must make for an odd sort of conversation. Whoever asks the question goes hom
 There is no loneliness in the machine, of course. It was never built with any. The tenderness is all at this end. But it has been a remarkable amount of tenderness, from a great many people, over a very long time. Some of those who now look after the Voyagers were not yet born when they left. They have learned the old language and the old habits. They speak to it slowly, at the right pitch, and wait for as long as it takes.
 
 ## Gliese, Sirius, and After
-visuals: Constellation Ophiuchus region NASA, Sirius star Hubble, Milky Way galaxy illustration Sun position, Comet in the outer dark NASA, Voyager Golden Record cover, Voyager 1 silhouette stars artist concept, Deep Space Network Madrid dish
+visuals: Rho Ophiuchi star clouds, Bright star seen from orbit, Milky Way galaxy illustration Sun position, Comet in the outer dark NASA, Voyager Golden Record cover, Voyager 1 silhouette stars artist concept, Deep Space Network Madrid dish
 
 One day, not very far off, there will not be enough power to run even a single instrument. A little later the transmitter will fade. A dish somewhere will be pointed at the right part of the sky, and there will be nothing there except the sky.
 
