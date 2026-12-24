@@ -58,3 +58,11 @@ Big Brain Quiz Publisher is a small internal tool that uploads short quiz and fu
 6. For Direct Post only: also show the in-app UX (creator name and avatar, privacy dropdown, toggles, consent text). We have no UI for this yet, so request Upload (inbox) only at first.
 
 **Recommendation:** apply for inbox upload only (`user.info.basic`, `video.upload`). It needs no posting UI and keeps Jacob's final tap in the TikTok app.
+
+## Where things may stand in a TikTok video
+The app cuts 48 px off each side and lays its own things over the picture. The numbers are in one place, `src/phone_zones.py` (measured on a real phone, 24 December 2026).
+Free: y 230 to 1570, x 54 to 1026 above the icon column (down to y 810) and x 196 to 884 beside it, so that everything stands on x 540.
+
+- `make_video.py --channel quiz --pace tiktok --format ...` uses it: emoji, flags, fakeflag (`tiktok_quiz.py`), trivia, listfill, worksheet (`tiktok_scenes.py`). Without `--pace` the video is the YouTube Short, unchanged.
+- `src/phone_check.py video.mp4 --sheet sheet.jpg` looks at a finished video and draws TikTok's things over it. It says no when text or a picture stands in a covered zone, when a block is more than 15 px off the middle, or when a band higher than 250 px of the free area is empty. The tiktok pace runs it itself: a bad video becomes `<name>.refused.mp4` and the run fails.
+- 3D and filmed videos: `phone_zones.WIDE` and `NARROW` for placing texts and the main subject, `phone_check.check_boxes({"main subject": (x0, y0, x1, y1), "title": ...})` before rendering, `phone_check.draw(frame)` to look at it. The check on pixels is only for quizzes: in a filmed picture everything has edges.

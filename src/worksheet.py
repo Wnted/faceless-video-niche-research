@@ -86,7 +86,7 @@ GEO = {10: Rows(), 7: Rows(h=175, q_px=64, q_min=44, q_y=52, q2_px=46, q2_min=38
 # in big letters above it, no score circle, pictures above the answer line instead of beside it. phone_sheet() puts these numbers in place of the ones above for one render; the YouTube sheet never sees them.
 PHONE = None
 PHONE_SHEET = dict(
-    PHONE=dict(title_y=(236, 374), margin=84, note=(540, 312), pen_x=1130), PAPER=(192, 386, 888, 1574), ROW_Y0=393, NUM_X=234, Q_X=290, Q_MAXW=474, ANS_X=300, TICK_X=828,
+    PHONE=dict(title_y=(236, 374), margin=84, note=(551, 315), pen_x=1130), PAPER=(192, 386, 888, 1574), ROW_Y0=393, NUM_X=234, Q_X=290, Q_MAXW=474, ANS_X=300, TICK_X=828,
     ANS_MAXW=462, LINE_X1=764, RING_D=104, IMG_RIGHT=764, EMOJI_MAXW=250, FLAG_BOX=(170, 104),
     GEO={**GEO, 7: Rows(h=168, q_px=52, q_min=44, q_y=46, q2_px=44, q2_min=34, q2_y=28, num_px=54, num_y=48, tag_px=24, tag_y=102, letter_px=60, letter_y=48,
                  ans_y=128, ans_k=1.1, line_y=158, mid=84, pic_k=0.92, think=GEO[7].think)})
@@ -480,7 +480,7 @@ def pen():
     return im, shadow, tx, ty
 
 
-def sticky(text, sub=TIERS[N_Q], w=800, h=236, lines_max=2):
+def sticky(text, sub=TIERS[N_Q], w=800, h=236, lines_max=2, rot=-3):
     """Yellow sticky note (end card) that lands over the title block, so all 10 answers stay visible."""
     def make():
         im = Image.new("RGBA", (w + 50, h + 50), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
@@ -492,8 +492,8 @@ def sticky(text, sub=TIERS[N_Q], w=800, h=236, lines_max=2):
         for k, ln in enumerate(lines): d.text((w / 2 + 14, y + k * f.size * 1.12), ln, font=f, fill=INK, anchor="mm")
         fs = fit_font(d, sub, "Bold", 30, w - 50, 22)
         d.text((w / 2 + 14, h - 18), sub, font=fs, fill=RED_INK, anchor="mm")
-        return im.rotate(-3, resample=Image.BICUBIC, expand=True)
-    return R.cached(("ws_sticky", text, sub, w, h, lines_max), make)
+        return im.rotate(rot, resample=Image.BICUBIC, expand=True)
+    return R.cached(("ws_sticky", text, sub, w, h, lines_max, rot), make)
 
 
 def scribble(dur, seed):
@@ -691,7 +691,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                     if st["what"] == "strike": return wx, wy + 22 * math.sin(lt * 95), 0.0
                     return wx, wy + 9 * math.sin(lt * 70) - 6 * math.sin(lt * 23), 0.0
                 prev, prev_t = write_tip(j, st["what"], 1), st["t0"] + st["dur"]
-            k = A.ease_out_cubic(A.prog(lt, prev_t, 0.3)); px, py = pen_rest(j)
+            k = (A.ease_in_cubic if PHONE else A.ease_out_cubic)(A.prog(lt, prev_t, 0.3)); px, py = pen_rest(j)  # phone: slow off the paper, quick past the icons
             return A.lerp(prev[0], px, k), A.lerp(prev[1], py, k) - 30 * math.sin(math.pi * k), k
         k = A.ease_out_cubic(A.prog(lt, 0, 0.4)); px, py = pen_rest(n - 1)
         return px, A.lerp(py, 1500, k), 1.0
@@ -754,7 +754,7 @@ def build(title, qs, voice, out_path, tts, seed, music="bed", hook_style="challe
                 if s_ > 0.02: sprites.append(A.Sprite(sticky(R.CTA_TEXT, sub=CTA_SUB), 455, 228, scale=s_))
             else:
                 s_ = A.ease_out_back(A.prog(lt, 0.15, 0.3))
-                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q]), 760, 150, 1), *PHONE["note"], scale=s_) if PHONE else A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q])), 455, 228, scale=s_))
+                if s_ > 0.02: sprites.append(A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q]), 930, 146, 1, -1), *PHONE["note"], scale=s_) if PHONE else A.Sprite(sticky(CLOSING_NOTE, TIERS.get(n, TIERS[N_Q])), 455, 228, scale=s_))
         return A.compose(img, sprites + top)
 
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",

@@ -307,11 +307,20 @@ def tile(img, w, h, border=6):
     im.paste(img.convert("RGB").resize((w, h), Image.LANCZOS), (border, border), R.rr_mask(w, h, r)); return im
 
 
+def big_emoji(ch, size):
+    """One emoji enlarged with clean edges. Pillow draws the glyph onto see-through black, so its soft pixels come out dark: that is the same as colours
+    already multiplied by their alpha ("RGBa"), and read like that they enlarge without a dark rim."""
+    c = Image.new("RGBA", (220, 220), (0, 0, 0, 0)); ImageDraw.Draw(c).text((20, 20), ch, font=QF.emoji_font(), embedded_color=True)
+    e = c.crop(c.getchannel("A").point(lambda v: 255 * (v > 60)).getbbox()); s = size / max(e.size)
+    return Image.frombytes("RGBa", e.size, e.tobytes()).resize((max(1, round(e.width * s)), max(1, round(e.height * s))), Image.BICUBIC).convert("RGBA")
+
+
 def sticker(e, b=8):
     """An emoji with a white edge like the flags have: a pale one (steam, ice, a ghost) stands out from the light rays as well."""
     m = Image.new("L", (e.width + 4 * b, e.height + 4 * b + 12), 0); m.paste(e.getchannel("A").point(lambda v: 255 * (v > 60)), (2 * b, 2 * b))
     m = m.filter(ImageFilter.MaxFilter(2 * b + 1)).filter(ImageFilter.GaussianBlur(1.2)); o = Image.new("RGBA", m.size, (0, 0, 0, 0))
-    sh = Image.new("L", m.size, 0); sh.paste(m, (0, 12)); o.paste((0, 0, 0, 120), (0, 0), sh); o.paste((255, 255, 255, 255), (0, 0), m); o.alpha_composite(e, (2 * b, 2 * b)); return o
+    sh = Image.new("L", m.size, 0); sh.paste(m, (0, 12)); o.paste((0, 0, 0, 120), (0, 0), sh); o.paste((255, 255, 255, 255), (0, 0), m)
+    o.alpha_composite(e, (2 * b, 2 * b)); return o
 
 
 def layers(q):
@@ -319,7 +328,7 @@ def layers(q):
     mid = (PIC[0] + PIC[1]) / 2
     if q["kind"] == "emoji":
         n = len(q["emoji"]); size = {2: 456, 3: 350, 4: 318}[n]; gap = 26
-        ims = [QF.emoji_img(c, size) for c in q["emoji"]]; pics = []; y = mid if n == 2 else PIC[0] + size / 2 + 12
+        ims = [big_emoji(c, size) for c in q["emoji"]]; pics = []; y = mid if n == 2 else PIC[0] + size / 2 + 12
         for r in (ims[:2], ims[2:]):  # two in a row, each row on the middle; the third one or the second pair stands lower
             x = CX - (sum(i.width for i in r) + gap * (len(r) - 1)) / 2
             for k, e in enumerate(r):
@@ -348,7 +357,7 @@ def sprites(q, L, lv, lt, think):
         amp = 9 if q["kind"] == "emoji" else 3
         dy = amp * math.sin(2 * math.pi * lt / (2 * BEAT) + k * 1.7); hit = 1 + 0.05 * math.exp(-rev * 7) if done and q["kind"] == "emoji" else 1
         if done and "pair" in L:  # the whole grid fades, also the place of the odd one: a hole there pulled the picture to one side
-            out.append(A.Sprite(im, x, y, 1.0, 0.3 if rev > 0.08 else 0.6)); continue
+            out.append(A.Sprite(im, x, y, 1.0, 0.15 if rev > 0.08 else 0.5)); continue
         out.append(A.Sprite(im, x, y + dy, s * (pulse if len(L["pics"]) < 17 else 1) * hit))
     if done and "pair" in L:  # the odd tile jumps out of the grid, next to the right flag
         im, x, y = L["pics"][q["pos"]]; k = A.prog(rev, 0, 0.12); mid = (PIC[0] + PIC[1]) / 2
