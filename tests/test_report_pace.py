@@ -84,7 +84,7 @@ def test_cadence_counts(tmp_path):
     assert "| longform-sleep.yml | facts | 0 | 0 | - | - |" in out
     assert "| (unattributed) | facts | - | 1 | - | - |" in out
     assert "Plan quiz: 2/week · scheduled 3 · uploaded 2" in out and "uploaded 2 SHORT" not in out  # Sunday compilation paused
-    assert "Plan facts: 3/week · scheduled 4 · uploaded 3" in out and "uploaded 3 SHORT" not in out
+    assert "Plan facts: 4/week · scheduled 4 · uploaded 3 SHORT" in out
     assert report.cron_fires("0 14 * * 6", NOW - dt.timedelta(days=7), NOW) == 1
 
 
