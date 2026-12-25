@@ -1,0 +1,725 @@
+{
+ "name": "craig-1-cook",
+ "engine": "qwen-design",
+ "lines": [
+  {
+   "line": 0,
+   "who": "Y",
+   "text": "Well, shit.",
+   "take": 3,
+   "heard": "Well, shit.",
+   "words": [
+    [
+     "Well,",
+     0,
+     0.34
+    ],
+    [
+     "shit.",
+     0.8,
+     0.98
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.49,
+   "long": 1.52,
+   "clip": 0.0,
+   "sure": 0.86,
+   "pitch_hz": 241.9,
+   "range_st": 27.3,
+   "spread_st": 11.23,
+   "loud_db": 7.7,
+   "same": null,
+   "score": 13.97,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.4
+      ],
+      [
+       "shit.",
+       1.3,
+       1.4
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.72,
+     "long": 1.75,
+     "clip": 0.0,
+     "sure": 0.84,
+     "pitch_hz": 178.6,
+     "range_st": 1.0,
+     "spread_st": 0.33,
+     "loud_db": 10.7,
+     "same": null,
+     "score": 12.49
+    },
+    {
+     "take": 1,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.48
+      ],
+      [
+       "shit.",
+       1.18,
+       1.32
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.71,
+     "long": 1.74,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 176.6,
+     "range_st": 6.1,
+     "spread_st": 1.92,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 12.49
+    },
+    {
+     "take": 2,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.3
+      ],
+      [
+       "shit.",
+       0.56,
+       0.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.3,
+     "long": 1.32,
+     "clip": 0.0,
+     "sure": 0.85,
+     "pitch_hz": 248.3,
+     "range_st": 19.6,
+     "spread_st": 7.4,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 13.95
+    },
+    {
+     "take": 3,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.34
+      ],
+      [
+       "shit.",
+       0.8,
+       0.98
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.49,
+     "long": 1.52,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 241.9,
+     "range_st": 27.3,
+     "spread_st": 11.23,
+     "loud_db": 7.7,
+     "same": null,
+     "score": 13.97
+    },
+    {
+     "take": 4,
+     "heard": "Oh, shit.",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.32
+      ],
+      [
+       "shit.",
+       0.64,
+       0.8
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.2,
+     "long": 1.22,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 180.7,
+     "range_st": 1.1,
+     "spread_st": 0.43,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 7.45
+    },
+    {
+     "take": 5,
+     "heard": "Ah, well, shit.",
+     "words": [
+      [
+       "Ah,",
+       0,
+       0.38
+      ],
+      [
+       "well,",
+       0.66,
+       1.0
+      ],
+      [
+       "shit.",
+       1.46,
+       1.62
+      ]
+     ],
+     "match": 0.8,
+     "seconds": 1.95,
+     "long": 1.98,
+     "clip": 0.0,
+     "sure": 0.77,
+     "pitch_hz": 439.8,
+     "range_st": 15.3,
+     "spread_st": 6.92,
+     "loud_db": 6.3,
+     "same": null,
+     "score": 10.78
+    },
+    {
+     "take": 6,
+     "heard": "Oh, shit.",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.34
+      ],
+      [
+       "shit.",
+       0.88,
+       0.94
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.31,
+     "long": 1.33,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 714.5,
+     "range_st": 0.2,
+     "spread_st": 0.09,
+     "loud_db": 6.8,
+     "same": null,
+     "score": 7.11
+    },
+    {
+     "take": 7,
+     "heard": "Oh, oh shit.",
+     "words": [
+      [
+       "Oh,",
+       0,
+       0.54
+      ],
+      [
+       "oh",
+       0.76,
+       1.5
+      ],
+      [
+       "shit.",
+       1.5,
+       1.98
+      ]
+     ],
+     "match": 0.4,
+     "seconds": 2.19,
+     "long": 2.23,
+     "clip": 0.0,
+     "sure": 0.48,
+     "pitch_hz": 237.0,
+     "range_st": 14.0,
+     "spread_st": 5.0,
+     "loud_db": 8.3,
+     "same": null,
+     "score": 5.29
+    }
+   ]
+  },
+  {
+   "line": 1,
+   "who": "G",
+   "text": "Well, shit.",
+   "take": 2,
+   "heard": "Well, shit.",
+   "words": [
+    [
+     "Well,",
+     0,
+     0.28
+    ],
+    [
+     "shit.",
+     0.58,
+     0.7
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 1.04,
+   "long": 1.06,
+   "clip": 0.0,
+   "sure": 0.86,
+   "pitch_hz": 405.6,
+   "range_st": 12.6,
+   "spread_st": 5.56,
+   "loud_db": 6.4,
+   "same": null,
+   "score": 13.6,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Ah, shit.",
+     "words": [
+      [
+       "Ah,",
+       0,
+       0.36
+      ],
+      [
+       "shit.",
+       0.36,
+       0.82
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 1.15,
+     "long": 1.17,
+     "clip": 0.0,
+     "sure": 0.6,
+     "pitch_hz": 230.3,
+     "range_st": 6.9,
+     "spread_st": 2.68,
+     "loud_db": 3.6,
+     "same": null,
+     "score": 7.3
+    },
+    {
+     "take": 1,
+     "heard": "Well, shit!",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.38
+      ],
+      [
+       "shit!",
+       0.74,
+       0.9
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.18,
+     "long": 1.2,
+     "clip": 0.0,
+     "sure": 0.71,
+     "pitch_hz": 573.7,
+     "range_st": 3.8,
+     "spread_st": 1.49,
+     "loud_db": 6.5,
+     "same": null,
+     "score": 12.44
+    },
+    {
+     "take": 2,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.28
+      ],
+      [
+       "shit.",
+       0.58,
+       0.7
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.04,
+     "long": 1.06,
+     "clip": 0.0,
+     "sure": 0.86,
+     "pitch_hz": 405.6,
+     "range_st": 12.6,
+     "spread_st": 5.56,
+     "loud_db": 6.4,
+     "same": null,
+     "score": 13.6
+    },
+    {
+     "take": 3,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.52
+      ],
+      [
+       "shit.",
+       1.0,
+       1.16
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.49,
+     "long": 1.52,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 169.6,
+     "range_st": 5.5,
+     "spread_st": 1.87,
+     "loud_db": 8.6,
+     "same": null,
+     "score": 12.95
+    },
+    {
+     "take": 4,
+     "heard": "Well shit",
+     "words": [
+      [
+       "Well",
+       0,
+       0.38
+      ],
+      [
+       "shit",
+       0.38,
+       0.86
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.04,
+     "long": 1.06,
+     "clip": 0.0,
+     "sure": 0.55,
+     "pitch_hz": 221.2,
+     "range_st": 3.2,
+     "spread_st": 1.2,
+     "loud_db": 7.4,
+     "same": null,
+     "score": 12.03
+    },
+    {
+     "take": 5,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       0.86
+      ],
+      [
+       "shit.",
+       1.4,
+       1.52
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.83,
+     "long": 1.86,
+     "clip": 0.0,
+     "sure": 0.75,
+     "pitch_hz": 264.5,
+     "range_st": 6.9,
+     "spread_st": 2.51,
+     "loud_db": 7.5,
+     "same": null,
+     "score": 12.39
+    },
+    {
+     "take": 6,
+     "heard": "Wow, shit!",
+     "words": [
+      [
+       "Wow,",
+       0,
+       0.24
+      ],
+      [
+       "shit!",
+       0.58,
+       0.68
+      ]
+     ],
+     "match": 0.5,
+     "seconds": 0.98,
+     "long": 1.0,
+     "clip": 0.0,
+     "sure": 0.65,
+     "pitch_hz": 275.5,
+     "range_st": 9.6,
+     "spread_st": 3.51,
+     "loud_db": 5.5,
+     "same": null,
+     "score": 7.76
+    },
+    {
+     "take": 7,
+     "heard": "Well, shit.",
+     "words": [
+      [
+       "Well,",
+       0,
+       1.1
+      ],
+      [
+       "shit.",
+       1.62,
+       1.76
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 2.08,
+     "long": 2.12,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 245.4,
+     "range_st": 6.9,
+     "spread_st": 2.43,
+     "loud_db": 7.3,
+     "same": null,
+     "score": 11.75
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "who": "Y",
+   "text": "Shit.",
+   "take": 3,
+   "heard": "Shit.",
+   "words": [
+    [
+     "Shit.",
+     0,
+     0.52
+    ]
+   ],
+   "match": 1.0,
+   "seconds": 0.94,
+   "long": 1.61,
+   "clip": 0.0,
+   "sure": 0.81,
+   "pitch_hz": 164.3,
+   "range_st": 2.8,
+   "spread_st": 1.08,
+   "loud_db": 6.7,
+   "same": 0.7,
+   "score": 12.49,
+   "all": [
+    {
+     "take": 0,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       0.4
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.71,
+     "long": 1.22,
+     "clip": 0.0,
+     "sure": 0.79,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 6.1,
+     "same": 0.64,
+     "score": 11.8
+    },
+    {
+     "take": 1,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       1.2
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.5,
+     "long": 2.57,
+     "clip": 0.0,
+     "sure": 0.44,
+     "pitch_hz": 485.2,
+     "range_st": 0.6,
+     "spread_st": 0.19,
+     "loud_db": 7.8,
+     "same": 0.74,
+     "score": 8.93
+    },
+    {
+     "take": 2,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       0.66
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.95,
+     "long": 1.63,
+     "clip": 0.0,
+     "sure": 0.69,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 5.1,
+     "same": 0.65,
+     "score": 11.56
+    },
+    {
+     "take": 3,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       0.52
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 0.94,
+     "long": 1.61,
+     "clip": 0.0,
+     "sure": 0.81,
+     "pitch_hz": 164.3,
+     "range_st": 2.8,
+     "spread_st": 1.08,
+     "loud_db": 6.7,
+     "same": 0.7,
+     "score": 12.49
+    },
+    {
+     "take": 4,
+     "heard": "Huh. Shit.",
+     "words": [
+      [
+       "Huh.",
+       0,
+       0.42
+      ],
+      [
+       "Shit.",
+       1.1,
+       1.46
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 1.75,
+     "long": 3.0,
+     "clip": 0.0,
+     "sure": 0.67,
+     "pitch_hz": 183.8,
+     "range_st": 4.6,
+     "spread_st": 1.67,
+     "loud_db": 8.4,
+     "same": 0.63,
+     "score": 4.77
+    },
+    {
+     "take": 5,
+     "heard": "Pah! Shit!",
+     "words": [
+      [
+       "Pah!",
+       0,
+       0.26
+      ],
+      [
+       "Shit!",
+       1.02,
+       1.6
+      ]
+     ],
+     "match": 0.67,
+     "seconds": 2.04,
+     "long": 3.5,
+     "clip": 0.0,
+     "sure": 0.7,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 10.2,
+     "same": 0.67,
+     "score": 3.2
+    },
+    {
+     "take": 6,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       0.62
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.12,
+     "long": 1.92,
+     "clip": 0.0,
+     "sure": 0.82,
+     "pitch_hz": 151.1,
+     "range_st": 10.0,
+     "spread_st": 3.21,
+     "loud_db": 8.2,
+     "same": 0.65,
+     "score": 12.28
+    },
+    {
+     "take": 7,
+     "heard": "Shit.",
+     "words": [
+      [
+       "Shit.",
+       0,
+       0.76
+      ]
+     ],
+     "match": 1.0,
+     "seconds": 1.01,
+     "long": 1.73,
+     "clip": 0.0,
+     "sure": 0.73,
+     "pitch_hz": 0,
+     "range_st": 0.0,
+     "spread_st": 0.0,
+     "loud_db": 7.4,
+     "same": 0.63,
+     "score": 11.56
+    }
+   ]
+  }
+ ]
+}
