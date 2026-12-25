@@ -7,10 +7,10 @@ from series_potato import *
 import series_potato
 
 series_potato.PFACE.update(
-    dread=dict(lids=((74, -66), (74, -66)), brow=(.006, 26, .006, 26), pupil=.66, smile=-.75, wide=1.0, skew=0, mouth=0, press=.4),      # he knows
-    burst=dict(lids=((88, -88), (88, -88)), brow=(.012, 14, .012, 14), pupil=.40, smile=-.40, wide=.80, skew=.10, mouth=0, press=1),      # four years of it, about to come out
-    shout=dict(lids=((88, -84), (88, -84)), brow=(.012, 30, .012, 30), pupil=.55, smile=-.55, wide=1.35, skew=0, mouth=1.35, press=0),
-    sob=dict(lids=((10, -7), (10, -7)), brow=(.008, 38, .008, 38), pupil=1.0, smile=-.95, wide=1.75, skew=0, mouth=1.0, press=0))
+    dread=dict(grin=0, lids=((74, -66), (74, -66)), brow=(.006, 26, .006, 26), pupil=.66, smile=-.75, wide=1.0, skew=0, mouth=0, press=.4),      # he knows
+    burst=dict(grin=0, lids=((88, -88), (46, -38)), brow=(.016, 22, -.003, 2), pupil=.34, smile=-.72, wide=1.2, skew=.26, mouth=0, press=.5),      # four years of it, about to come out
+    shout=dict(grin=0, lids=((88, -84), (88, -84)), brow=(.012, 30, .012, 30), pupil=.55, smile=-.55, wide=1.35, skew=0, mouth=1.35, press=0),
+    sob=dict(grin=0, lids=((-1, 1), (-1, 1)), brow=(.008, 38, .008, 38), pupil=1.0, smile=-.95, wide=1.75, skew=0, mouth=1.0, press=0))
 
 
 def wobble(A, key, f): B = A.B[key] = A.B[key].copy(); n = len(B); B += np.array([np.atleast_1d(f(i / HZ - .6)) for i in range(n)], float).reshape(n, -1)
