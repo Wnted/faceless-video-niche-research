@@ -2,7 +2,7 @@
 
 One finished 3D Short, 1080x1920, 75.4 s, for grown-ups. It has no slot, no queue and no switch: nothing here uploads anything.
 
-The finished video: run 51735836675 (private draft release `bank-story-51735836675`: the video, `-quiet` = the same with the music almost gone, `-phone` = 720 wide).
+The finished video: run 51742865686 (private draft release `bank-story-51742865686`: the video, `-quiet` = the same with the music almost gone, `-phone` = 720 wide).
 
 ## Files
 `scripts/bank/bank-story.json` the text, `captions.json` the captions, `words.json` when each word is said (read from the voice model itself), `plan.json` where each shot begins and ends, `drawn.json` for which times and in which run the frames of each shot were drawn.
