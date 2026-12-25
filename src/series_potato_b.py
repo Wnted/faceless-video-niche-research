@@ -7,7 +7,7 @@ hands = {L/R: (wrist, where the palm looks, shape, where the fingers point)} in 
 p.tears = [(from, L/R, speed)] single drops that run down his face; Fountain(p, from, to) = jets from both eyes."""
 from series_ep1 import *
 
-SKIN, DARK, SPROUT = "#D8A45C", "#8A5A2B", "#EBDDC0"
+SKIN, DARK, SPROUT = "#D6A25C", "#8A5A28", "#EBDDC0"
 PFACE = dict(calm=dict(lids=(52, -52), roll=(8, 8), pupil=1.0, brow=(.000, 8), mouth=0, curve=-.10, wide=.85, skew=0, press=0),
              dread=dict(lids=(72, -66), roll=(20, 20), pupil=.62, brow=(.010, 26), mouth=0, curve=-.55, wide=.90, skew=0, press=.6),       # he knows
              hold=dict(lids=(88, -88), roll=(10, 10), pupil=.36, brow=(.014, 12), mouth=0, curve=-.30, wide=.70, skew=.10, press=1),        # four years of it, about to come out
@@ -47,16 +47,18 @@ class PotatoRig(Actor):
              hold_on=(6, .8), handL=(4.6, .45), handR=(4.9, .45), curlL=(6, .6), curlR=(5.6, .6))
     STRAIGHT = ("press", "mouth", "gazeL", "gazeR", "lidL", "lidR", "teeth", "wet", "hold_on", "shake")
     blink_at = (); blinks = CraigRig.blinks
-    SPROUTS = ((-.058, .262, -.75, .70, .12, 1), (-.012, .292, -.22, 1, .17, 2), (.050, .280, .45, .95, .135, 3), (-.098, .185, -1, .40, .085, 4), (.102, .228, 1, .50, .10, 5), (.024, .294, .12, 1, .085, 6), (-.040, .284, -.45, .9, .07, 7))
+    SPROUTS = ((-.090, .165, -1, .22, .095, 1), (-.080, .232, -.85, .62, .13, 2), (-.034, .286, -.42, .95, .125, 3), (.016, .298, .16, 1, .19, 4), (.056, .286, .34, 1, .125, 5), (.098, .205, .95, .55, .115, 6))
     def expand(s, k, v):
         if k == "face": return sum((s.expand(a, b) for a, b in PFACE[v].items()), [])
         if k == "brow": v = (*v, *v) if len(v) == 2 else v
         return CraigRig.expand(s, k, v)
     def __init__(s, at_=(0, 0, 0), seed=0, size=1.0, sprouts=False, h=.0020):
         super().__init__(seed); s.at, s.size = V(at_), size; s.root = empty(at_, size=size); s.up = empty(parent=s.root); s.tears, s.grip = [], {}; mz, mw = s.MZ, s.MW
-        C = Clay(SKIN); C.add(ell((0, 0, .138), (.112, .098, .140))).add(ell((.022, .004, .215), (.088, .082, .085)), k=.07).add(ell((-.040, -.012, .075), (.080, .080, .070)), k=.05); C.bump(lambda P: .0060 * wob(P, .075, 3) + .0016 * wob(P, .022, 4))
-        for x, z in ((-.082, .150), (.086, .105), (.062, .272), (-.020, .040)): C.bump(lambda P, x=x, z=z: -.0045 * np.exp(-((P[:, 0] - x) ** 2 + (P[:, 2] - z) ** 2) / .008 ** 2))   # the little hollows a potato has
-        C.tint(half((0, 0, .070), (0, 0, -1)), "#B47F40", .08, .75); C.tint(free(lambda P: dots(P, .022, 5, .02, .15) - .0008, *anything), DARK, .003, .75); C.tint(free(lambda P: .30 - np.abs(wob(P, .05, 8)) - .22, *anything), "#B47C3A", .10, .55)
+        C = Clay(SKIN); C.add(ell((0, .004, .135), (.112, .092, .135))).add(ell((.016, .004, .220), (.088, .080, .090)), k=.07).add(ell((-.075, 0, .085), (.045, .060, .050)), k=.05).add(ell((.082, .010, .150), (.035, .050, .045)), k=.05); C.bump(lambda P: .0050 * wob(P, .065, 3) + .0014 * wob(P, .018, 4))   # the shape team C drew, so that nobody sees two potatoes
+        for x, z, r in ((-.084, .162, .008), (.070, .055, .009), (-.052, .042, .007), (.022, .280, .008), (.094, .112, .007)): C.bump(lambda P, x=x, z=z, r=r: -.0050 * np.exp(-((P[:, 0] - x) ** 2 + (P[:, 2] - z) ** 2) / r ** 2) * (P[:, 1] < .02)); C.tint(free(lambda P, x=x, z=z, r=r: np.abs(np.hypot(P[:, 0] - x, P[:, 2] - z) - r * .9) - .0006, *anything), "#7c4d1f", .005, .55)
+        C.tint(free(lambda P: dots(P, .024, 5, .03, .15) - .0006, *anything), DARK, .003, .75); C.tint(half((0, 0, .040), (0, .2, -1)), "#94662F", .06, .55); C.tint(free(lambda P: .30 - np.abs(wob(P, .05, 8)) - .22, *anything), "#B47C3A", .12, .35)
+        if sprouts: C.tint(half((0, 0, .262), (0, 0, 1)), "#A9A552", .05, .5)
+        [C.tint(ell((q * .080, -.07, .158), (.026, .06, .018)), "#DD6A3E", .026, .5) for q in (-1, 1)]
         gx, gz = np.linspace(-.125, .125, 61), np.linspace(-.01, .31, 79); X, Z = np.meshgrid(gx, gz, indexing="ij"); Y = np.asarray(C.front(X.ravel(), Z.ravel())).reshape(X.shape); Y = np.where(Y > .06, .03, Y); s.map = (gx, gz, Y); y0 = s.surf(0, mz); s.y0 = y0
         for q in (-1, 1): C.add(ell((q * s.EX, s.surf(q * s.EX, s.EZ) + .010, s.EZ), (s.ER * 1.16, .018, s.ER * 1.14)), k=.014)   # soft rims the eyes sit in
         C.cut(rbox((0, y0 + .010, mz), (mw, .034, s.SLOT / 2), .0022), "#3b0f0d", k=.0012); s.body = Skin(C.mesh(mat(None, .60, sss=.08, radius=.007, feel="skin", amount=3.0, scale=.8), h, s.up, "potato")); v = s.body.v
@@ -68,7 +70,7 @@ class PotatoRig(Actor):
         T = ell; g = [(a, b, c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]; o = box((1, 1, 1), mat("#fffdf6", .10, coat=1), parent=s.up, bev=.22); s.tooth = [o] + [o.copy() for _ in range(31)]; [link(q, s.up) for q in s.tooth[1:]]
         A = mat(None, .55, sss=.06, radius=.005); s.sh = {"L": V(-.098, -.030, .128), "R": V(.100, -.030, .130)}; s.arm, s.fing, s.palm = {}, {}, {}
         for n in "LR": s.arm[n] = Rope(15, A, (SKIN, "#C08A48", "#B98443"), s.up, 10); s.fing[n] = [Rope(8, A, "#C08A48", s.up, 8) for _ in range(4)]; s.palm[n] = ball(1.0, mat("#C08A48", .55, sss=.06, radius=.005), parent=s.up, n=20)
-        s.leg = {n: Rope(14, A, (SKIN, "#B98443"), s.root, 10) for n in "LR"}; s.sp = [(q, Rope(18, mat(None, .38, sss=.18, coat=.25, radius=.004), (SPROUT, "#E3D3B4", "#B98FA6", "#8FAE4E"), None, 8), [ball(1.0, mat("#8DB84A", .4, coat=.3, sss=.1), n=14) for _ in range(2)]) for q in (s.SPROUTS if sprouts else ())]; s.drops = []
+        s.leg = {n: Rope(14, A, (SKIN, "#B98443"), s.root, 10) for n in "LR"}; s.sp = [(q, Rope(18, mat(None, .38, sss=.18, coat=.25, radius=.004), (SPROUT, "#E3D3B4", "#D8DBA0", "#A9C860"), None, 8), [ball(1.0, mat("#8DB84A", .4, coat=.3, sss=.1), n=14) for _ in range(2)]) for q in (s.SPROUTS if sprouts else ())]; s.drops = []
     def surf(s, x, z):   # y of his skin seen from the front
         gx, gz, Y = s.map; a = np.clip((np.asarray(x, float) - gx[0]) / (gx[1] - gx[0]), 0, len(gx) - 1.001); b = np.clip((np.asarray(z, float) - gz[0]) / (gz[1] - gz[0]), 0, len(gz) - 1.001); i, j = a.astype(int), b.astype(int); a, b = a - i, b - j; return (Y[i, j] * (1 - a) + Y[i + 1, j] * a) * (1 - b) + (Y[i, j + 1] * (1 - a) + Y[i + 1, j + 1] * a) * b
     # ---- how he bends: every height has its own turn
@@ -121,7 +123,7 @@ class PotatoRig(Actor):
             f0 = V(np.array(R.inverted() @ Matrix(W) @ Vector(wp((q * .046, -.020, .022))[0]))); s.leg[n].set(bez([f0 + (0, .01, .02), f0, (q * .056, -.050, .022), (q * .058, -.070, .009), (q * .064, -.112, .008)], 14), np.interp(np.linspace(0, 1, 14), (0, .4, .75, 1), (.015, .0105, .0115, .0085)))
         for (q, r, lv), X in zip(s.sp, s.whips):
             P = at(X, t); r.set(P, np.linspace(.0066, .0030, 18) * s.size); d = unit(P[-1] - P[-2])
-            for j, l in enumerate(lv): sd_ = unit(np.cross(d, (0, 1, 0)) + (0, -.3, 0)) * (1 - 2 * j); l.matrix_basis = Matrix.LocRotScale(Vector(P[-1] + (sd_ * .55 + d * .45) * .010 * s.size), Matrix(frame(x=unit(sd_ + d * .5), y=np.cross(d, sd_))).to_quaternion(), Vector((.0125 * s.size, .0045 * s.size, .0062 * s.size)))
+            for j, l in enumerate(lv): sd_ = unit(np.cross(d, (0, 1, 0)) + (0, -.3, 0)) * (1 - 2 * j); l.matrix_basis = Matrix.LocRotScale(Vector(P[-1] + (sd_ * .55 + d * .45) * .012 * s.size), Matrix(frame(x=unit(sd_ + d * .5), y=np.cross(d, sd_))).to_quaternion(), Vector((.0150 * s.size, .0050 * s.size, .0085 * s.size)))
         while len(s.drops) < len(s.tears): s.drops.append(drop(1.0, s.up))
         for o, (t0, n, v) in zip(s.drops, s.tears):   # out of the eye, waits, runs, falls off his chin
             q = -1 if n == "L" else 1; a = t - t0; o.hide_render = not 0 < a < 2.0 / v
