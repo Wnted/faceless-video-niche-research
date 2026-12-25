@@ -41,10 +41,11 @@ R=[
 ("N","|Craig thinks sales are up,",0,"KITCHEN","BCU","Craig between the sacks, applauding with both big claws. Proudest boss alive. A banknote on his forehead."),
 ("N","|and buys the moon.",0.1,"MOON","EWS","Grey moon, black sky, Earth behind. Craig, small on a ridge, sets down one yellow traffic cone."),
 ("N","For parking.",0.25,"MOON","WS","White parking lines and family cars to the horizon. A red and white barrier goes up. (SIGN 3) STAFF PARKING: DARK SIDE."),
-("N","Craig's on TV:",0,"DINING","CU","A television on the dining room wall, Craig's face fills it. Below it the mustard man with dust on his shoulders and a candle stub, still at table six, watching politely."),
-("N","|one day, somebody picks you.",0.1,"TANK","CU","Dennis in the dark tank, the television mirrored in the glass above him. He listens, then beams: this is about him."),
-("N","Dennis writes that down.",0.55,"TANK","BCU","The pebble in Dennis's hands, pink marker on the last line: ONE DAY SOMEBODY PICKS YOU. Then he holds it up, sure of it. No music. Held."),
-("N","Four years in, the potato finally says it:",0.2,"OFFICE","WS","Top floor, night, city lights below, the moon in the window. Craig and the potato from behind on the edge of a desk, legs hanging. The potato has long green sprouts now."),
+("N","Craig says the secret to success is standing still.",0.1,"DINING","BCU","A television fills the picture, Craig's face big on it, talking: his lips say the words, one tiny finger up like a man with a book out. Banner below him: LOBSTER BUYS MOON. Small at the bottom edge the mustard man with dust on his shoulders and a candle stub, still at table six, watching politely. Slow push in on Craig's mouth."),
+("N","Dennis writes",0,"TANK","CU","Dennis in the dark tank, the light of the television on his face. Mouth shut, eyes up, taking it all in. He is already standing very still."),
+("N","|that down.",0.35,"TANK","BCU","The pebble in Dennis's hands, two big words in marker: STAND STILL. He finishes the last L, then holds it up, sure of it. No music. Held."),
+("N","Four years in,",0,"TANK","BCU","Jump cut, same camera, same pose, same proud face, same pebble: Dennis hasn't moved. Green algae on his shoulders, claws and pebble, a snail on his head. STAND STILL can still be read."),
+("N","|the potato snaps:",0.0,"OFFICE","BCU","Opens on the potato's face, filling the picture: long green sprouts, eyes wide, one of them twitching. Behind him, soft, Craig on the edge of the desk, happy, legs swinging. Night, city lights, the moon in the window."),
 ("P","\"Craig, we're fucking food.\"",0.45,"OFFICE","BCU","The potato looks away, turns to Craig and says it with his arms up, then sinks. Four years of holding it in."),
 ("N","Craig says everybody feels like that on Sundays.",0.35,"OFFICE","CU","Side by side. Craig listens with his head tilted, lays one tiny hand on the potato's back, warm and wise. The potato looks at us."),
 ("P","\"The dental's good, though.\"",0.6,"OFFICE","BCU","The potato thinks, says it, and smiles for the first time: thirty-two perfect big white human teeth. Hold it."),
@@ -65,10 +66,10 @@ R=[
 ("N","So he puts on a tie,",0,"KITCHEN","CU","A rust-coloured tie under the round face. Yvonne's big finger comes in and straightens it."),
 ("N","|walks the guy to the tank,",0,"TANK","WS","From inside the tank through green water. Outside, bent by the glass, Craig on the ledge and the dusty man come walking."),
 ("N","|and puts in a good word",0,"TANK","CU","Craig on the ledge in his tie brushes the guest's sleeve clean, so the mustard cuff is back for the last picture. Then he looks up, completely sincere."),
-("N","|for his best friend.",0.1,"TANK","MS","From outside. The three others step back together, just like picture 3. Dennis is alone in front with his pebble: SOMEBODY PICKS YOU."),
+("N","|for his best friend.",0.1,"TANK","MS","From outside. The three others step back together, just like picture 3. Dennis is alone in front, not moving a feeler, with his pebble: STAND STILL."),
 ("N","He even gets the name right.",0.35,"TANK","BCU","Craig presses a new badge flat on the glass. In marker, spelled right: DENNIS. Behind it Dennis reads it."),
 ("N","Dennis thinks he got the job.",0.55,"TANK","CU","LAST PICTURE = FIRST FRAME, same camera, light, finger and cuff, but Dennis in Craig's place. His eye stalks shoot straight up. Cut there, so it loops into \"Craig's a lobster\"."),
 ]
-# still files keep the numbers of the first rough cut, so shot lists stay valid: 10 became 10 and 69 (shown as 10b), 41 is gone
-ID=[*range(1,11),69,*range(11,41),*range(42,69)]
-LABEL={10:'10a',69:'10b'}
+# still files keep the numbers of the first rough cut, so shot lists stay valid: 10 became 10 and 69 (shown as 10b), 41 is gone, 70 (44b) came with version 5
+ID=[*range(1,11),69,*range(11,41),42,43,44,70,*range(45,69)]
+LABEL={10:'10a',69:'10b',70:'44b'}

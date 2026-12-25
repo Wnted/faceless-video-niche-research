@@ -1,6 +1,8 @@
 # python build.py a.json voice.wav words.json   (chars/Y0.wav P0.wav P1.wav C0.wav = side characters, 24 kHz)
 import sys,subprocess as sp;from voice import *;from ear import *
 import pyloudnorm as L
+import kk
+sounds=lambda w:kk.G[False](re.sub(r"[^\w'’-]","",w))[0].strip()   # what the mouth has to do
 cfg,wout,jout=sys.argv[1:4];C=json.load(open(cfg));spec=C["spec"]
 G=groups();cnt={}
 def lvl(x,db=-20):
@@ -36,7 +38,7 @@ for gi,g in enumerate(G):
     st[0]=0.0;known=[i for i in range(len(A)) if st[i] is not None];D=g["b"]-g["a"]
     ln=np.array([len(a)+1 for a in A],float);cum=np.concatenate([[0],np.cumsum(ln)])
     kx=[cum[i] for i in known]+[cum[-1]];ky=[st[i] for i in known]+[D];s=np.interp(cum,kx,ky)
-    for i,w in enumerate(tx): WW.append(dict(w=w,a=round(g["a"]+float(s[i]),2),b=round(g["a"]+float(s[i+1]),2),who=dict(N="narrator",Y="yvonne",P="potato",C="customer")[g["who"]],line=gi,**({"swear":True} if re.match("fuck|shit",A[i]) else {})))
+    for i,w in enumerate(tx): WW.append(dict(w=w,a=round(g["a"]+float(s[i]),2),b=round(g["a"]+float(s[i+1]),2),who=dict(N="narrator",Y="yvonne",P="potato",C="customer")[g["who"]],line=gi,ph=sounds(w),**({"swear":True} if re.match("fuck|shit",A[i]) else {})))
 for p,q in zip(WW,WW[1:]):  # a first word shorter than the recogniser's 80 ms grid
     if p['b']-p['a']<.07 and q['b']-p['a']>.2: p['b']=q['a']=round(p['a']+.09,2)
 # pictures
