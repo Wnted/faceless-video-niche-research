@@ -3,7 +3,7 @@
     st = kitchen("pass")    the other way: heat lamps over the pass, order tickets, the swing door with its round window  (also built towards +Y, so the camera never has to turn)
     s = Stove((.16, .75)); p = Pot((.16, .75, .11)); both have apply(t): flames flicker, water boils, the lid rattles; p.boil = function of t from 0 (off) to 1 (about to jump), p.steam likewise
 Dark by itself: every shot brings its own key light."""
-from series_potato_b import *
+from series_ep1 import *
 
 FLOOR = -.9
 STEEL = lambda: mat("#8f9399", .30, metal=1, feel="brushed")
