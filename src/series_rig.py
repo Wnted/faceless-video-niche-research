@@ -248,7 +248,7 @@ class CraigRig(Actor):
             for P, X in zip(s.arm[n].D0, s.fingers(q, s.g("curl" + n, t))): M = chain(P, X); M[0] = np.eye(4); Ms += [N_ @ m_ @ I_ for m_ in M]
             s.arm[n].pose(Ms)
             for o, at_, e_ in s.grab.get(n, []): M = np.eye(4); M[:3, :3] = HOLD @ e_; M[:3, 3] = V(0, HANDL * GRIP[0], -q * HANDL * GRIP[1]) + HOLD @ at_; o.matrix_basis = Matrix(N_ @ M)
-        if s.bd: w = at(s.swing, t); s.bd.rotation_euler = (-.08 + w[0], .10 + w[1], 0)
+        if s.bd: w = at(s.swing, t); s.bd.rotation_euler = (-.08 + min(w[0], .10 * math.tanh(max(w[0], 0) / .10)), .10 + w[1], 0)
         if s.ties and not s.ties[0].hide_render:   # hangs from the knot
             M = np.eye(4); M[:3, :3] = rot((min(at(s.swing, t)[0], 0) * .5, at(s.swing, t)[1] * .45, 0)); p = V(0, -.075, .165); M[:3, 3] = p - M[:3, :3] @ p; [setattr(o, "matrix_basis", Matrix(M)) for o in s.ties]
         for f in s.after: f(s, t)
