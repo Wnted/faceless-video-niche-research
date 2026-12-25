@@ -74,6 +74,7 @@ jobs:
           mkdir -p work; cp scripts/bank/words.json scripts/bank/plan.json work/; [ -n "$FROM" ] && cp scripts/bank/drawn.json work/; ffmpeg -loglevel error -i assets/bank_story/voice.flac work/voice.wav
           python src/bank_finish.py --work work --frames frames --out out --only "$ONLY"; python src/bank_align.py work/words.json out/bank-story.mp4 out/heard.txt
       - uses: actions/upload-artifact@v4
+        if: always()   # also when a limit is broken, to see why
         with: {name: video, path: out, retention-days: 30}
   review:   # like absurd-shorts: a private draft release with everything to look at, never published. Delete it after the review
     needs: [plan, frames, video]

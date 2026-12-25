@@ -1,1 +1,1 @@
-{"stage": "look", "scale": 0.5, "samples": 14, "machines": 1, "look": 14, "only": "page"}
+{"stage": "full", "scale": 1, "samples": 14, "machines": 13, "frames_from": "drawn", "only": "page,card_lands,door"}
