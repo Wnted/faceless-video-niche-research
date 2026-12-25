@@ -85,7 +85,7 @@ def s1(T):   # his face, and a finger that comes down for him. All he feels is h
     c.act([(0, base), (.14, dict(gaze=((24, 20), (4, 20)), head=(-4, 0, 5), stalks=((-.08, -.22, 1), (.20, -.26, 1)))), (.24, dict(face="hope", stalks=((-.06, -.34, 1), (.16, -.36, 1)), reach=1.12)), (.56, dict(mouth=.42, curve=.55, head=(-7, 0, 6), lean=(-2, 0, 0)))], T)
     e, big = pointing((-.66, .16, -.76), 1.0); f = Move(e, lambda t: (V(lerp(.050, .022, sm((t + .15) / .85)), -.268, lerp(.585, .522, sm((t + .15) / .85))) + V(.002 * math.sin(9 * t), 0, .002 * math.sin(7 * t)), None, big))
     r = tank_light(); area((.10, -1.0, .95), (.10, -.27, .50), 7, .25, "#fff0dc")
-    return dict(act=[c, f, Bubbles(14), Sway(w, [r])], cam=lambda t: ((.0, lerp(-1.50, -1.40, sm(t / T * .8 + .1)), .30), (.0, 0, lerp(.418, .424, t / T)), 71, 0), focus=(0, -.10, .40), fstop=5.6)
+    return dict(act=[c, f, Bubbles(14), Sway(w, [r])], cam=lambda t: ((.0, lerp(-1.50, -1.40, sm(t / T * .8 + .1)), .30), (.0, 0, lerp(.418, .424, t / T)), 71, 0), focus=(0, -.06, .42), fstop=2.2)
 
 
 GLASS = -.262
