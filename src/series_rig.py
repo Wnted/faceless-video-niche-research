@@ -169,6 +169,7 @@ class CraigRig(Actor):
         s.P = {**s.P, **{"curl" + q: V(CURL[nm[q]]) for q in "LR"}}; s.grab = {}
         # lips: a rim that is laid round the opening again for every picture
         u = np.linspace(-1, 1, 33); s.lipy = r["front"](u * MW, 0 * u - .017); f = [(i_ * 10 + j_, i_ * 10 + (j_ + 1) % 10, i_ * 10 + 10 + (j_ + 1) % 10, i_ * 10 + 10 + j_) for i_ in range(32) for j_ in range(10)]; f = np.array(f + [(a_ + 330, b_ + 330, c_ + 330, d_ + 330) for a_, b_, c_, d_ in f]); s.lip = Skin(mesh("lips", s.lipline(0, .1, 1, 0, 0), f, mat(None, .30, coat=.45, sss=.12, radius=.004), np.tile(V(col(lipc)), (660, 1)), s.he)); s.objs.append(s.lip.o)
+        v = s.head.v; deep = v[:, 1] - np.interp(v[:, 0], u * MW, s.lipy); k_ = (np.abs(v[:, 0]) < MW * 1.06) & (np.abs(v[:, 2] + .017) < .0085); s.head.colour(lambda C: (C.__setitem__((slice(None), slice(0, 3)), C[:, :3] + (V(col("#1c0f10")) - C[:, :3]) * (k_ * sm((deep - .0010) / .0012))[:, None]), C)[1].astype(np.float32)); s.head.col = None   # the walls of the mouth are dark, so no light edge shows when it opens
         s.ties = by("tie"); s.short = short
     def tie(s, on=True): [setattr(o, "hide_render", not on) for o in s.ties]; return s   # needs CraigRig(tie_=True)
     @staticmethod
