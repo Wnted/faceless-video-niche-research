@@ -417,5 +417,30 @@
    "first_clip": null
   },
   "created": "2026-12-25T02:46:56.602271+00:00"
+ },
+ {
+  "ep": 24,
+  "title": "Life of Jesus Quiz: Can You Get 7/7? \ud83d\udcdd",
+  "arms": {
+   "category": "Life of Jesus",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Life of Jesus Quiz: Can You Get 10/10?",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme"
+  },
+  "fp": {
+   "title_pattern": "life of jesus|L2",
+   "hook_layout": "Life of Jesus Quiz: Can You Get 10/10?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-25T17:34:46.995513+00:00"
  }
 ]
