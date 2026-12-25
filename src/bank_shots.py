@@ -6,7 +6,7 @@ A shot is a function that builds its set once and returns up(q, t): q runs from 
 import argparse, json, math, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bpy
+import bmesh, bpy
 import numpy as np
 from mathutils import Vector
 from bank_props import *
@@ -126,7 +126,7 @@ def percent():
     """Close on the number he was promised; on the last word the look drops to the line under it."""
     c, hold = advert_()
     def up(q, t):
-        k = ph(q, .66, .90); hold(t, FACES["smile"]); a = mix((.05, -.93, 1.17), (.035, -.80, 1.135), ez(q / .66)); b = (.012, -.70, .985); aim(c, mix(a, b, k), mix((.004, -.355, 1.020), (.0, -.398, .858), k), roll=mix(mix(-6, -3, q), 2, k), fstop=5, focus=mix((0, -.35, 1.02), (0, -.398, .858), k), lens=mix(60, 82, k))
+        k = ph(q, .66, .90); hold(t, FACES["smile"]); a = mix((.05, -.93, 1.17), (.035, -.80, 1.135), ez(q / .66)); b = (.012, -.70, .985); aim(c, mix(a, b, k), mix((.012, -.355, 1.020), (.0, -.398, .858), k), roll=mix(mix(-6, -3, q), 2, k), fstop=5, focus=mix((0, -.35, 1.02), (0, -.398, .858), k), lens=mix(60, 82, k))
     return up
 
 def glass(parent, r=.05):
@@ -421,7 +421,9 @@ class Leaf:
     def __init__(s, d, w=.21, h=.297, z=.0024):
         s.w, s.h, s.z, s.o = w, h, z, []; bpy.data.objects.remove(d["sheet"]); sheet(w, h, paper(), parent=d["root"], n=60); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); inv = d["root"].matrix_world.inverted()
         for o in [x for x in d["root"].children_recursive if x.type in ("MESH", "FONT", "CURVE")]:
-            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(inv @ o.matrix_world); n = link(bpy.data.objects.new("leaf", me)); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); s.o.append((me, v.reshape(-1, 3).copy())); bpy.data.objects.remove(o)
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(inv @ o.matrix_world)
+            if len(me.vertices) < 60: b = bmesh.new(); b.from_mesh(me); bmesh.ops.subdivide_edges(b, edges=[x for x in b.edges if x.calc_length() > .01], cuts=30, use_grid_fill=True); b.to_mesh(me); b.free()   # a long line needs points to bend
+             n = link(bpy.data.objects.new("leaf", me)); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); s.o.append((me, v.reshape(-1, 3).copy())); bpy.data.objects.remove(o)
     def bend(s, p, k):
         """p = points on the flat page, k = 0 flat .. 1 turned. The outer lower corner goes first, the fold follows."""
         p = np.asarray(p, float); a = np.clip(p[:, 0] + s.w / 2, 0, s.w); v = p[:, 1] / s.h + .5; u = (np.arange(24) + .5) / 24
@@ -433,12 +435,15 @@ class Leaf:
 @shot
 def page():
     """He turns page one: his fingers take the corner, and PAGE TWO lies under it."""
-    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); contract(**PAGE2); one = Leaf(contract(rows=HISROWS, signed=2)); f = Figure("man", "court", loc=(.10, -.64, -1.02), turn=180, hair=False); area((-.35, .35, .50), (0, 0, 0), 8, .25, "#ffdca8"); area((.5, -.1, .5), (0, 0, 0), 4, .4, "#8fb0f0"); c = cam(50)
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); two, d1 = contract(**PAGE2), contract(rows=HISROWS, signed=2)
+    for d in (two, d1):
+        for o in d["root"].children: o.location.z -= .0009 * (o != d["sheet"])   # flat paper: the print lies on it and throws no shadow
+    one = Leaf(d1); f = Figure("man", "court", loc=(.36, -.42, -1.04), turn=-125, hair=False); area((-.35, .35, .50), (0, 0, 0), 6, .25, "#ffdca8"); area((.5, -.1, .5), (0, 0, 0), 2.6, .4, "#8fb0f0"); c = cam(50)
     def up(q, t):
-        k = ph(q, .12, .66); one.turn(k); w = Vector(one.bend([(.099, -.120, 0)], k)[0]); off = ph(q, .62, .86); w += Vector((-.10, -.34, .06)) * off; h = w + Vector((.05, -.10, .06)); pose = body(t, 34, 10)
+        k = mix(.14, 1, ph(q, .08, .60)); one.turn(k); off = ph(q, .40, .74); w = Vector(one.bend([(.099, -.120, 0)], min(k, .60))[0]) + Vector((.42, -.20, .10)) * off; h = w + Vector((.12, -.04, .05)); pose = body(t, 30, 8)   # past the top he lets go and the page falls by itself
         for _ in range(4):   # thumb under the page, first two fingers on it
-            f.pose(pose, {"R": dict(to=f.L(h), pole=f.L((.75, -.45, .10)), dir=f.Ld(mix((-.45, .80, -.40), (-.80, .60, -.10), k)), palm=f.Ld(mix((-.15, -.45, -.88), (-.60, -.60, -.50), k)), curl=[.25, .38, .42, .55, .60], thumb=.75), "L": dict(to=(.5, 0, .9))}); h += w - f._m() @ Vector((f.p.tip("finger1-3.R") + (f.p.tip("finger2-3.R") + f.p.tip("finger3-3.R")) / 2) / 2)
-        aim(c, mix((.03, -.33, .55), (.0, -.21, .47), ez(q)), mix((.02, -.012, .01), (0, .012, 0), ez(q)), roll=mix(-5, 2, ez(q)), fstop=8, focus=(0, .02, .01))
+            f.pose(pose, {"R": dict(to=f.L(h), pole=f.L((.75, .15, .15)), dir=f.Ld((-.90, .22, -.30)), palm=f.Ld((-.25, -.25, -.93)), curl=[.25, .40, .44, .58, .64], thumb=.75), "L": dict(to=(.5, 0, .9))}); h += w - f._m() @ Vector((f.p.tip("finger1-3.R") + (f.p.tip("finger2-3.R") + f.p.tip("finger3-3.R")) / 2) / 2)
+        aim(c, mix((.02, -.33, .55), (.0, -.21, .47), ez(q)), mix((.02, -.012, .01), (0, .012, 0), ez(q)), roll=mix(-5, 2, ez(q)), fstop=8, focus=(0, .02, .01))
     return up
 
 @shot
@@ -456,7 +461,7 @@ def bill():
     def up(q, t):
         a = [.0, W(0, 0) + .10, W(3) - .02, W(3) + .10]; tt = W(7) - .01; bt = W(8) - .01
         for g, x in zip(rows, a): u = lin(q, x, x + .05); g.scale = (1, 1, 1) if q >= x or x == 0 else (.001,) * 3; g.location = (0, 0, .05 * (1 - u) ** 2 if x else 0)
-        ln.scale = (max(.001, lin(q, tt - .05, tt)), 1, 1); u = lin(q, bt, bt + .05); T_.scale = (1, 1, 1) if q >= bt else (.001,) * 3; T_.location = (0, 0, .08 * (1 - u) ** 2); s = hit(q, bt + .05, .12); v = ph(q, tt - .08, bt + .06)
+        ln.scale = (max(.001, lin(q, tt - .05, tt)), 1, 1); ln.hide_render = q < tt - .05; u = lin(q, bt, bt + .05); T_.scale = (1, 1, 1) if q >= bt else (.001,) * 3; T_.location = (0, 0, .08 * (1 - u) ** 2); s = hit(q, bt + .05, .12); v = ph(q, tt - .08, bt + .06)
         aim(c, mix(mix((-.03, -.10, .60), (.0, -.06, .57), lin(q, 0, tt)), (.0, -.12, .550 - .018 * lin(q, bt, 1)), v), (.003 * s * math.sin(t * 90), mix(.034, .006, v) + .003 * s * math.sin(t * 73), 0), roll=mix(3, -2, v), fstop=11, focus=(0, .02, 0))   # the whole width of the sheet stays in the picture
     return up
 

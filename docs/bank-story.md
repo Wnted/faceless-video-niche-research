@@ -1,18 +1,19 @@
 # The bank contract Short (bank-story)
 
-One finished 3D Short, 1080x1920, 71.0 s, for grown-ups. It has no slot, no queue and no switch: nothing here uploads anything.
+One finished 3D Short, 1080x1920, 75.3 s, for grown-ups. It has no slot, no queue and no switch: nothing here uploads anything.
 
-The finished video: run 51712469320, with the frames of run 51686069214 for every shot but unread and evidence (private draft release of the same name).
+The finished video: run @RUN@ (private draft release `bank-story-@RUN@`: the video, `-quiet` = the same with the music almost gone, `-phone` = 720 wide).
 
 ## Files
-`scripts/bank/bank-story.json` the text, `captions.json` the captions, `words.json` when each word is said (from the voice run), `plan.json` where each shot begins and ends.
-`src/bank_looks.py` hair, stubble and skin masks (single strands, made in code), `src/bank_people.py` poses the figures (own skinning), `bank_kit.py` materials, light, camera, `bank_props.py` things and rooms, `bank_shots.py` the 44 shots, `bank_voice.py` and `bank_align.py` the voice, `bank_finish.py` captions, sound, video. Licences: `assets/bank_story/LICENSE.md`.
+`scripts/bank/bank-story.json` the text, `captions.json` the captions, `words.json` when each word is said (read from the voice model itself), `plan.json` where each shot begins and ends, `drawn.json` for which times and in which run the frames of each shot were drawn.
+`src/bank_looks.py` hair, stubble and skin masks (single strands, made in code), `src/bank_people.py` poses the figures (own skinning), `bank_kit.py` materials, light, camera, `bank_props.py` things and rooms, `bank_shots.py` the 45 shots, `bank_voice.py` the voice, `bank_align.py` checks with speech-to-text that every word is heard, `bank_finish.py` captions, sound, video. Licences: `assets/bank_story/LICENSE.md`.
 
 ## Render
-Change `scripts/bank/run.json` on the branch `sprint/bank-story` and push. Never more than 16 `machines`: 20 blocks every other job in the repository. Stages: `voice`; `look` (two frames of every shot); `full`. `frames_from: RUN` takes the frames of an earlier run, for a change of sound or captions; with `only` (shot names) just those shots are drawn anew. The results come as a private draft release; delete it after the review.
-Narrator: am_fenrir at his own pitch. The raised pitch of the first version was rejected as too high; another job chooses the final narrator and the music.
-Another voice over the same pictures: new words.json, voice.flac and plan.json, leave `drawn.json` (the plan the frames were drawn for) and use `frames_from`; each shot is stretched to its new length. After a new render copy plan.json to drawn.json.
-After a new voice: put words.json in scripts/bank/, voice.wav as `assets/bank_story/voice.flac`, then `python src/bank_shots.py --words scripts/bank/words.json --plan`.
+Change `scripts/bank/run.json` on the branch `sprint/bank-story` and push. Never more than 16 `machines`: 20 blocks every other job in the repository. Stages: `voice`; `look` (two frames of every shot); `full`. `frames_from: "drawn"` takes the frames that `drawn.json` names, for a change of sound or captions; with `only` (shot names) just those shots are drawn anew. `look: 7` gives seven pictures of each shot in a look. The results come as a private draft release; delete it after the review. Frames live 14 days as run artifacts, after that everything must be drawn again.
+Narrator: Kokoro am_michael at his own pitch, model speed 1.25. The raised pitch of the first version was rejected as too high; never raise it by playing faster. `say` in bank-story.json holds the two lines that needed help to be heard right.
+Music: "Patron Saint of Heists", placed by `cues()` in `bank_finish.py` on the words, 13 to 19 dB under the voice, three full stops ("fucking word", "He turns the page", "A debit card"). Effects: 2 to 4 clear ones in ten seconds, table `CUE`. The video job fails if the voice is less than 10 dB over the rest, or the loudness is not -14 LUFS with a true peak under -1 dB.
+Another voice over the same pictures: new words.json, voice.flac and plan.json, leave `drawn.json`; each shot is stretched to its new length. Draw a shot anew when it gets more than a tenth longer. After a new render write the new times and the run into drawn.json for the shots that were drawn.
+After a new voice (`python src/bank_voice.py work`, or stage `voice`): put words.json in scripts/bank/, voice.wav as `assets/bank_story/voice.flac`, then `python src/bank_shots.py --words scripts/bank/words.json --plan`.
 At home: `pip install bpy==5.3.1 numpy` (Python 3.13), `python src/bank_shots.py --words scripts/bank/words.json --look 2 --scale .25 --samples 6 --only hook,terms`.
 
 ## Facts and sources (2026-12-24)
