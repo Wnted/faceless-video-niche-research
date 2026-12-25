@@ -42,8 +42,8 @@ for p,q in zip(WW,WW[1:]):  # a first word shorter than the recogniser's 80 ms g
 # pictures
 k=0;pic=[];gl={i:g for g in G for i in g["rows"]}
 for i,r in enumerate(R):
-    n=len(disp(r[1].lstrip("|")));a=WW[k]["a"] if n else gl[i]["a"];pic.append(dict(n=i+1,a=round(a,2),words=r[1].lstrip("|"),place=r[3],size=r[4]));k+=n
-assert k==len(WW);pic[0]["a"]=0.0;T=len(mas)/ms
+    n=len(disp(r[1].lstrip("|")));a=WW[k]["a"] if n else gl[i]["a"];pic.append(dict(n=ID[i],id=LABEL.get(ID[i],str(ID[i])),a=round(a,2),words=r[1].lstrip("|"),place=r[3],size=r[4]));k+=n
+assert len(ID)==len(R) and k==len(WW);pic[0]["a"]=0.0;T=len(mas)/ms
 for p,q in zip(pic,pic[1:]+[dict(a=T)]): p["len"]=round(q["a"]-p["a"],2)
 json.dump(dict(audio=os.path.basename(wout),voice=spec,seconds=round(T,2),words=WW,pictures=pic),open(jout,"w"),indent=0,ensure_ascii=False)
 full=norm(" ".join(g["text"] for g in G))
