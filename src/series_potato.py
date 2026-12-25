@@ -59,7 +59,7 @@ class PotatoRig(Actor):
     def __init__(s, at=(0, 0, 0), seed=0, sprouts=1.0, size=1.0, h=.0022, stand=False):
         super().__init__(seed); s.at, s.size, s.er = V(at), size, .0315; s.root = empty(at, size=size); s.up = empty(parent=s.root); C = Clay(SKIN_)
         wide = lambda p: Prim(p.f, p.lo - .08, p.hi + .08)   # soft joins reach far: tell the clay so, or it leaves a flat spot
-        C.add(wide(ell((0, .004, .135), (.112, .092, .135)))).add(wide(ell((.016, .004, .225), (.086, .080, .088))), k=.07).add(wide(ell((-.075, .0, .085), (.045, .060, .050))), k=.05).add(wide(ell((.082, .010, .150), (.035, .050, .045))), k=.05).add(wide(ell((.012, .006, .268), (.052, .052, .052))), k=.05)
+        C.add(wide(ell((0, .004, .135), (.112, .092, .135)))).add(wide(ell((.016, .004, .225), (.086, .080, .088))), k=.07).add(wide(ell((-.075, .0, .085), (.045, .060, .050))), k=.05).add(wide(ell((.082, .010, .150), (.035, .050, .045))), k=.05).add(wide(ell((.012, .006, .290), (.038, .040, .054))), k=.045)
         body = Clay(); body.ops = list(C.ops); fy = lambda x, z: body.front(x, z); s.eo = {}
         for q, n, z in ((-1, "L", .203), (1, "R", .206)): x = q * .040; o = V(x + .004, float(fy(x, z)) + s.er * .30, z); s.eo[n] = o; C.add(ell(o + (0, .006, 0), s.er * 1.10), k=.022); C.tint(ell(o + (0, 0, -.012), (s.er * 1.42, .08, s.er * 1.35)), "#A9743C", .022, .75)
         C.bump(lambda P: (.0048 * wob(P, .060, 3) + .0014 * wob(P, .018, 4)) * np.clip(np.min([np.linalg.norm((P - o) * (1, .5, 1), axis=1) for o in s.eo.values()], 0) / .05 - .5, .15, 1))
@@ -130,7 +130,7 @@ class PotatoRig(Actor):
         R, U, sq = s.body_at(t); s.root.matrix_basis, s.up.matrix_basis = R, U; A, S = s.alive, s.seed * 23 + 3; g = s.g; gr = float(g("grin", t)); op = max(g("mouth", t), 0) * (1 - np.clip(gr, 0, 1)); cu = g("smile", t) + A * drift(t, S + 20, .04); wi, sk, pr = g("wide", t), g("skew", t), g("press", t); m = s.shape(op, wi, cu, sk, gr)
         for k, n in s.hole.items(): n.outputs[0].default_value = float(m[k])
         s.lips.set(s.liplines(op, wi, cu, sk, pr, gr)); s.tongue.hide_render = bool(op < .12); s.tongue.location = (0, float(s.y(0, MZ)) + .026, MZ - m["o"] * .60); s.tongue.scale = (.022 * wi, .018, .003 + op * .010)
-        for e in s.teeth: e.location = (0, 0, 0); [setattr(o, "hide_render", bool(gr < .06)) for o in e.children]
+        for e, q_ in zip(s.teeth, (1, -1)): z_ = float(np.clip(1 - gr, 0, 1)); e.location = (0, .024 * z_, .012 * z_ if q_ < 0 else 0); [setattr(o, "hide_render", bool(gr < .06)) for o in e.children]
         k = {a: at(b, t) for a, b in s.B.items()}; j = A * np.array([drift(t, S + 30 + i, .003 if i < 3 else .04, .55) for i in range(9)]); k["handL"] = k["handL"] + j; k["handR"] = k["handR"] + j[::-1][[6, 7, 8, 3, 4, 5, 0, 1, 2]] * ([1] * 9)
         s.arms.set(s.armlines(k)); [place(s.palm[q], frame(x=np.cross(n, d) * i, y=d), w + d * HL * .30) for q, (w, d, n, i) in s.H.items()]
         for q in "LR": s.palm[q].matrix_basis = s.palm[q].matrix_basis @ Matrix.Diagonal((HL * .27, HL * .34, HL * .16, 1)); k["foot" + q] = k["foot" + q] + ((0, 0, 0) if s.stand else A * V(drift(t, S + 41, .004), .014 * math.sin(2 * PI * .8 * t + (q == "L") * 2.6), 0))

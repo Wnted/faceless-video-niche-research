@@ -60,9 +60,9 @@ def office(light=1.0, sound=None):
     return [cr, *P]
 
 
-def sit(c, swing=1.0, hz=.9):   # legs over the edge, swinging out of step; after c = CraigRig((x, 0, SEAT))
+def sit(c, swing=1.0, hz=.9):   # legs over the edge, swinging out of step; loc z .070 = he stands on the desk; after c = CraigRig((x, 0, SEAT))
     def f(s, t):
         U = np.array(s.up.matrix_basis); M = []
-        for q in (-1, 1): a0, k0, f0 = s.L0[q]; a1 = (U @ np.append(a0 - V(0, 0, .10), 1))[:3]; w = swing * math.sin(2 * PI * hz * t + (q > 0) * 2.3); f1 = a1 + V(q * .010, -.062 - .018 * w, -.050 + .012 * max(w, 0)); m1, m2, f1 = leg(a0, k0, f0, a1, f1, (q * .25, -1, .9)); M += [m1, m2, aff(rot((-.75 - .25 * w, 0, 0)), f0, f1)]
+        for q in (-1, 1): a0, k0, f0 = s.L0[q]; a1 = (U @ np.append(a0 - V(0, 0, .10), 1))[:3]; w = swing * math.sin(2 * PI * hz * t + (q > 0) * 2.3); f1 = a1 + V(q * .010, -.062 - .018 * w, -.050 + .012 * max(w, 0)); up = float(np.clip(s.g('loc', t)[2] / .070, 0, 1)); w *= 1 - up; f1 = lerp(f1, V(a1[0] + q * .012, a1[1] - .012, max(a1[2] - .094, .010)), up); m1, m2, f1 = leg(a0, k0, f0, a1, f1, (q * .25, -1, .9)); M += [m1, m2, aff(rot((-.75 * (1 - up) - .25 * w, 0, 0)), f0, f1)]
         s.legs.pose(M)
     c.after = c.after + [f]; return c
