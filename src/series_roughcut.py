@@ -10,13 +10,13 @@ from series_kit import caption_layer, grade
 import absurd_sfx as fx
 
 FPS, SR = 30, fx.SR
-STILL = {18, 61, 62}                                     # the camera does not move
+STILL = {18, 44, 61, 62}                                     # the camera does not move
 PUSH = {19: .10, 56: .10, 30: .0, 9: .02, 52: .02}      # how much it moves in; everything else .05, every second picture outwards
 HIGH = {}                                                 # caption height in a picture where the usual one covers something
-HOT = "lobster job. Dennis. hourly. pot. tub. potato department nineteen stove. lobster? chickens managers. heads. six motivated. finance. banks moon. parking. rush. stadium: food. Sundays. dental's people. gone, towed. pot, Yvonne. hiring. tie, name dinner, freezer, picks".split()
-STOPS = [(8.24, 10.15), (23.43, 27.32), (39.40, 40.83), (67.9, 71.08), (73.75, 75.39), (80.62, 89.48), (95.35, 97.06)]   # no music: Dennis, thank you, no heads, dental, people, the pot to hiring, the right name
-SFX = [(1.42, "tap", -9), (1.86, "tap", -9), (4.09, "zip_up", -13), (7.52, "squeak", -13), (15.62, "splash", -11), (16.2, "bubbles", -15), (28.20, "switch", -8), (31.93, "whip", -13), (32.74, "creak", -12), (36.52, "switch", -9), (43.74, "slam", -7), (49.76, "stamp", -7), (50.86, "slam", -8), (51.72, "zip_up", -13), (56.76, "crowd", -15),
-       (69.90, "bell", -14), (75.42, "fall", -15), (77.0, "creak", -13), (89.50, "zip_up", -11), (94.70, "thud", -8), (95.44, "tap", -8), (97.10, "tap", -10), (97.90, "zip_up", -11)]
+HOT = "lobster job. Dennis. hourly. pot. tub. potato department nineteen stove. lobster? chickens managers. heads. six motivated. finance. banks. sales moon. parking. TV: food. Sundays. dental's people. gone, towed. pot, Yvonne. hiring. tie, name dinner, freezer, dollars. Dennis picks".split()
+STOPS = [(8.24, 10.15), (23.43, 27.32), (39.40, 40.83), (58.29, 60.15), (66.9, 70.06), (72.73, 74.37), (79.60, 88.46), (94.33, 96.04)]   # no music: Dennis, thank you, no heads, the pebble, dental, people, the pot to hiring, the right name
+SFX = [(1.42, "tap", -9), (1.85, "tap", -9), (4.09, "zip_up", -13), (7.52, "squeak", -13), (15.62, "splash", -11), (16.2, "bubbles", -15), (28.20, "switch", -8), (31.93, "whip", -13), (32.74, "creak", -12), (36.52, "switch", -9), (43.74, "slam", -7), (49.76, "stamp", -7), (50.72, "coins", -14), (52.48, "tap", -10), (53.13, "tap", -10), (55.67, "switch", -12),
+       (68.94, "bell", -14), (74.40, "steps", -13), (75.98, "creak", -13), (88.48, "zip_up", -11), (93.68, "thud", -8), (94.42, "tap", -8), (96.08, "tap", -10), (96.88, "zip_up", -11)]
 
 
 def sound(name):
@@ -47,7 +47,7 @@ def chunks(W, P):   # one to three words at a time, never across a cut or a full
 def source(a, P, J, f):   # which picture belongs to this moment: (files with weights, number, place in the picture 0..1, age of the still)
     t = (f + .5) / FPS; i = max(k for k, p in enumerate(P) if p["a"] <= t); p = P[i]; u = (t - p["a"]) / p["len"]; n = p["n"]
     if n <= 4:
-        N = (24, 42, 33, 60)[n - 1]; x = (t - p["a"]) * FPS - .5; x = x * N / (p["len"] * FPS) if n < 4 else x; x = min(max(x, 0), N - 1); j = int(x); k = x - j if n == 1 else round(x - j); S = lambda j: str(Path(a.shots) / f"s{n}-{min(j, N - 1):04d}.png"); return [(S(j), 1 - k), (S(j + 1), k)], n, u, 9
+        N = (36, 36, 27, 42)[n - 1]; x = f - round(p["a"] * FPS); return [(str(Path(a.shots) / f"s{n}-{min(max(x, 0), N - 1):04d}.png"), 1)], n, u, 9   # rendered at the length of the voice, so one picture for one picture
     T = J[str(n)]; k = max(j for j, x in enumerate(T) if x <= u); return [(str(Path(a.stills) / f"p{n:02d}-{k}.png"), 1)], n, u, (u - T[k]) * p["len"] if k else 9
 @lru_cache(4)
 def big(files, tmp):

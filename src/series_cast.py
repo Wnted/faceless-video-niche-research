@@ -65,12 +65,12 @@ def person(sp, hair, seed, hands=None, h=.0065, extra=None):
 def guy_(at, **d):   # a young man in a shirt: the one with the whiteboard, and the other cook
     sp = dict(w=.27, h=.33, d=.28, skin="#b98058", jaw=.82, eye=(.42, .10, .036), hc=1.48, top="#dfe6ee", bottom="#2b3350", brow=("#1c1410", .009, 1.0), nose=(.026, .045, -.12))
     return man(at, rig=lib("guy", lambda: person(sp, cap_hair("#2a1a12", d=.03, wave=.006), 8, dict(L="hold", R="open"))), **d)
-def bag(parent, loc=(0, 0, 0), k=1.0, words=True):   # brown takeaway bag, two torn holes, the wrong way up
+def bag(parent, loc=(0, 0, 0), k=1.0, words=True):   # brown takeaway bag, two torn holes
     e = empty(loc, parent=parent); C = Clay("#b98a52"); C.add(rbox((0, 0, 0), (.185, .150, .235), .018)); C.bump(lambda P: .010 * wob(P * (1, 1, 2.0), .10, 5) + .004 * wob(P, .035, 6) - (1 - k) * .09 * np.exp(-((P[:, 2] + .06) / .13) ** 2) * (P[:, 1] < 0))
     for q in (-1, 1): C.cut(ell((q * .068, -.15, .045), (.040, .06, .031), (0, q * .15, 0)), "#17100a", .004)
     C.mesh(mat(None, .75, feel="paper"), .005, e, "bag")
     for q in (-1, 1): ball(.026, eye_mat(iris="#5a3418"), (q * .068, -.098, .045), parent=e, n=24)
-    if words: text("ENJOY\nYOUR MEAL", .056, mat("#8e1d1d", .7), (0, -.163 + (1 - k) * .075, -.10), (PI / 2, PI, 0), e, line=.9)
+    if words: text("ENJOY\nYOUR MEAL", .056, mat("#8e1d1d", .7), (0, -.163 + (1 - k) * .075, -.10), (PI / 2, 0, 0), e, line=.9)
     return e
 def bagman_(at, suit=False, k=1.0, **d):
     sp = dict(w=.30, h=.34, d=.28, skin="#c49070", hc=1.66, sh=(.245, 1.40, .085), chest=(.235, .155), belly=(.215, .160), hip=(.18, .92), arm=(.31, .30), armr=(.070, .058, .044), hand=.215, neck=(.075, .10), top="#23242b" if suit else "#3f4a3a", bottom="#23242b")
@@ -134,6 +134,31 @@ def chicken(kind, at, turn=0, size=1.0, e=(0, 0)): lib("hen " + kind, lambda: ch
 
 def arm(wrist, d, n, shape="hold", side=1, skin_="#C48A66", sleeve="#23232a", L=.17, long=.45, nail="#9A3348", bare=.10):   # one big hand that comes into the picture
     e = empty(); d = unit(d); w = V(wrist); A = Clay(skin_); hand(A, w, d, n, shape, side, L, nail=nail); A.add(cap(w - d * (bare + .05), w + d * .01, .036, .030), k=.02).mesh(skin(), .003, e); S = Clay(sleeve); S.add(cap(w - d * long, w - d * bare, .062, .048)); folds(S, .004, .06, 2).mesh(mat(None, .7, feel="cloth"), .004, e); return e
+
+
+def sack(at, turn=0, size=1.0, e=(0, 0), full=1.0, words="BANK"):   # a money sack with its name on the belly and a tied neck; the opening is at the top
+    r = empty(at, (math.radians(e[0]), math.radians(e[1]), math.radians(turn)), size=size); C = Clay("#c9b088"); C.add(ell((0, 0, .115), (.125, .095 * full, .115))).add(ell((0, 0, .055), (.130, .100 * full, .060)), k=.05).add(cap((0, 0, .20), (0, 0, .262), .040, .032), k=.05).add(ring((0, 0, .285), .038, .012), k=.02)
+    C.bump(lambda P: .005 * wob(P, .05, 3) + .003 * np.sin(np.arctan2(P[:, 0], P[:, 1]) * 11) * np.clip((P[:, 2] - .16) / .08, 0, 1)); C.mesh(mat(None, .85, feel="cloth"), .0045, r, "sack"); Clay("#6b4a2a").add(ring((0, 0, .245), .037, .008)).mesh(mat(None, .7), .003, r, "string"); text(words, .062, mat("#1c1524", .7), (0, float(C.front(0, .105)) - .004, .105), parent=r); return r
+def notes(P, seed=0, parent=None, size=(.105, .050)):   # banknotes, one box each, every one turned its own way unless a turn is given
+    rn = np.random.RandomState(seed); g = [mat(c, .7, feel="paper") for c in ("#6f9a62", "#86ab74", "#5d8a58")]; w = mat("#e8edd6", .7)
+    for i, p in enumerate(P):
+        e = empty(p[:3], p[3] if len(p) > 3 else (rn.uniform(-.5, .5), rn.uniform(-.5, .5), rn.uniform(0, 6.3)), parent); box((*size, .0016), g[i % 3], parent=e, bev=0); box((size[0] * .30, size[1] * .62, .0026), w, parent=e, bev=0)
+def front(st, y=-.215, xs=(-1.2, -.6, 0, .6, 1.2), towel_=.6):   # drawers under the counter: something to look at below the captions
+    d = mat("#454b54", .32, metal=.7, feel="brushed")
+    for x in xs:
+        for z, h in ((-.17, .17), (-.42, .27), (-.72, .27)): box((.56, .03, h), d, (x, y - .012, z), bev=.008); tubes([(np.array([(x - .13, y - .03, z + h * .22), (x - .13, y - .065, z + h * .22), (x + .13, y - .065, z + h * .22), (x + .13, y - .03, z + h * .22)]), .008, "#d3d7dc")], mat(None, .2, metal=1), 10)
+    if towel_ is not None: box((.17, .02, .30), mat("#e9e4d6", .9, feel="cloth"), (towel_, y - .072, -.255), (.03, 0, 0), bev=.008); [box((.172, .022, .014), mat("#8a2c4e", .9), (towel_, y - .073, z), (.03, 0, 0), bev=.002) for z in (-.37, -.345)]
+def oven(x, y, on=False, towel_=True):   # the oven door under the stove
+    f_ = y - .40; box((.74, .05, .50), mat("#2a2d33", .3, metal=.6), (x, f_, -.45), bev=.015); box((.50, .02, .24), mat("#ff9a3c" if on else "#11151b", .08, coat=1, emit=.55 if on else 0), (x, f_ - .022, -.49), bev=.01); [box((.48, .012, .006), mat("#8f9399", .3, metal=1), (x, f_ - .030, z), bev=0) for z in (-.45, -.53)]
+    tubes([(np.array([(x - .30, f_ - .02, -.27), (x - .30, f_ - .07, -.27), (x + .30, f_ - .07, -.27), (x + .30, f_ - .02, -.27)]), .011, "#d3d7dc")], mat(None, .2, metal=1), 10)
+    if towel_: box((.17, .022, .27), mat("#e9e4d6", .9, feel="cloth"), (x + .16, f_ - .082, -.385), (.02, 0, 0), bev=.008); [box((.172, .024, .014), mat("#8a2c4e", .9), (x + .16, f_ - .083, z), (.02, 0, 0), bev=.002) for z in (-.49, -.465)]
+def potlid(at, e=(0, 0, 0), r=.20): q = empty(at, e); lathe([(1e-3, .040), (r * .5, .034), (r * .92, .012), (r, .006), (r, -.004), (r * .93, -.002), (r * .5, .020), (1e-3, .026)], mat("#8f9399", .25, metal=1, feel="brushed"), parent=q); lathe([(1e-3, .040), (.012, .042), (.012, .060), (.030, .066), (.032, .080), (.020, .088), (1e-3, .090)], mat("#17181c", .35, coat=.5), parent=q, n=28); return q
+def clean(objs, at_, r, old_dust):   # wipes the dust off one spot again
+    for o in objs:
+        a = o.type == "MESH" and o.data.color_attributes.get("Col")
+        if not a or o.name not in old_dust: continue
+        n = len(o.data.vertices); v = np.empty(n * 3, np.float32); o.data.vertices.foreach_get("co", v); M = np.array(o.matrix_world); w = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]; k = (1 - sm((np.linalg.norm((w - V(at_)) / V(r), axis=1) - .75) / .3))[:, None]; C = np.empty(n * 4, np.float32); a.data.foreach_get("color", C); C = C.reshape(-1, 4); C[:, :3] += (old_dust[o.name][:, :3] - C[:, :3]) * k.astype(np.float32); a.data.foreach_set("color", C.ravel()); o.data.update(); print("clean", o.name, int((k > .9).sum()), "of", n, flush=True)
+def colours(objs): return {o.name: (lambda C, a: (a.data.foreach_get("color", C), C.reshape(-1, 4))[1])(np.empty(len(o.data.vertices) * 4, np.float32), o.data.color_attributes["Col"]) for o in objs if o.type == "MESH" and o.data.color_attributes.get("Col")}
 
 
 # ---------------------------------------------------------------- places

@@ -97,6 +97,7 @@ FACE = dict(calm=dict(lids=(36, -58), roll=(0, 0), pupil=(1, 1), mouth=0, curve=
             hope=dict(lids=(40, -64), roll=(26, 26), pupil=(1.32, 1.32), mouth=.26, curve=.42, wide=.86, skew=0),
             joy=dict(lids=(86, -86), roll=(8, 8), pupil=(1.45, 1.45), mouth=1.0, curve=.42, wide=1.10, skew=0),
             pride=dict(lids=(26, -22), roll=(-8, -8), pupil=(1.05, 1.05), mouth=0, curve=.80, wide=1.16, skew=.05),
+            proud=dict(lids=(74, -78), roll=(4, 4), pupil=(1.22, 1.22), mouth=0, curve=.85, wide=1.20, skew=0),   # proud and clueless: eyes wide open, a big shut smile. "pride" above has heavy lids and reads as sleepy
             doubt=dict(lids=((14, -40), (58, -62)), roll=(-14, 20), pupil=(.72, .72), mouth=0, curve=-.45, wide=.80, skew=.38),
             fear=dict(lids=(88, -88), roll=(16, 16), pupil=(.42, .42), mouth=.35, curve=-.75, wide=.95, skew=0))
 class CraigRig(Actor):
