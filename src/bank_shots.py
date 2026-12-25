@@ -289,7 +289,7 @@ def office_():
 def unread():
     ck = office(); office_light(); towers(); st = stamp(); f = Figure("clerk", loc=(0, 0, SZ + .02)); d = contract(); d["root"].location = (0, -.52, .7625); c = cam(66)
     def up(q, t):
-        k = abs(math.sin(t * 5.2 + .6)); z = .005 + .10 * k; st.location = (-.02, -.55, .762 + z); g = ph(q, .1, .3); fc = {**FACES["dead"], "mouth-open": .75 * ph(q, .52, .68) * (1 - ph(q, .82, .95)), "eye-left-closure": .42 + .4 * ph(q, .5, .7) * (1 - ph(q, .85, .95)), "eye-right-closure": .42 + .4 * ph(q, .5, .7) * (1 - ph(q, .85, .95))}
+        k = abs(math.sin(t * 5.2 + .6)); z = .005 + .10 * k; st.location = (-.02, -.55, .762 + z); g = ph(q, .1, .3); fc = {**FACES["dead"], "eye-left-closure": .42 + .4 * ph(q, .5, .7) * (1 - ph(q, .85, .95)), "eye-right-closure": .42 + .4 * ph(q, .5, .7) * (1 - ph(q, .85, .95))}
         grip(f, Vector((-.02, -.55, .762 + z + .068)), FIST, rest("L", .22, -.4, 1.27), pose=body(t, 8, mix(8, -8, g), -24 * g, -8 * g, True), face=fc, gaze=(-22 * g, -10 * g)); aim(c, mix((-.32, -1.62, 1.22), (-.24, -1.32, 1.22), ez(q)), (-.02, -.12, 1.07), roll=-3, fstop=4, focus=(0, -.15, 1.18))
     return up
 
@@ -469,7 +469,7 @@ def bars():
 
 @shot
 def evidence():
-    dim("#07090d", .2); box(5, .1, 4, mat("#3c4340", .95, bump=.2, scale=9), (0, 1.6, 1.5), bev=0); box(1.3, .9, .04, mat("#6f7470", .35, .8, bump=.05, scale=90), (0, 0, .74), bev=.01); s = scanner(loc=(0, 0, .76), rot=.30, open_=-34); area((.0, .05, .86), (0, -.5, .8), 1.2, .2, "#a8ecff"); tg = plate(.13, .072, .0008, .004, paper("#d8b45c"), (-.03, -.285, .795), (1.15, 0, .30)); tg.scale = (1, 1, 1); text("EVIDENCE", .0205, ink("#8c1610"), (0, .012, .001), parent=tg, f=BLACK); text("A", .028, ink(), (0, -.016, .001), parent=tg, f=BLACK); h = empty((0, 0, 2.1)); lathe([(.03, .10), (.05, .08), (.19, -.05), (.185, -.05), (.045, .07), (0, .08)], mat("#1e2a26", .4, .5), parent=h); lathe([(0, -.06), (.03, -.04), (.03, 0), (0, .03)], emis("#ffe2b0", 60), parent=h, n=20); tube([(0, 0, .1), (0, 0, 1.4)], .006, mat("#0a0a0a", .8), h); l = spot((0, 0, 2.02), (0, 0, .7), 260, 78, "#ffdca4", r=.03); area((1.6, 1.0, 1.4), (0, 0, .8), 14, .5, "#5f8ae0"); c = cam(44)
+    dim("#07090d", .2); box(5, .1, 4, mat("#3c4340", .95, bump=.2, scale=9), (0, 1.6, 1.5), bev=0); box(2.6, 1.9, .04, mat("#6f7470", .35, .8, bump=.05, scale=90), (0, -.5, .74), bev=.01); s = scanner(loc=(0, 0, .76), rot=.30, open_=-34); area((.0, .05, .86), (0, -.5, .8), 1.2, .2, "#a8ecff"); tg = plate(.13, .072, .0008, .004, paper("#d8b45c"), (-.03, -.285, .795), (1.15, 0, .30)); tg.scale = (1, 1, 1); text("EVIDENCE", .0205, ink("#8c1610"), (0, .012, .001), parent=tg, f=BLACK); text("A", .028, ink(), (0, -.016, .001), parent=tg, f=BLACK); h = empty((0, 0, 2.1)); lathe([(.03, .10), (.05, .08), (.19, -.05), (.185, -.05), (.045, .07), (0, .08)], mat("#1e2a26", .4, .5), parent=h); lathe([(0, -.06), (.03, -.04), (.03, 0), (0, .03)], emis("#ffe2b0", 60), parent=h, n=20); tube([(0, 0, .1), (0, 0, 1.4)], .006, mat("#0a0a0a", .8), h); l = spot((0, 0, 2.02), (0, 0, .7), 260, 78, "#ffdca4", r=.03); area((1.6, 1.0, 1.4), (0, 0, .8), 14, .5, "#5f8ae0"); c = cam(44)
     def up(q, t): a = .06 * math.sin(t * 2.4); h.location = (a, 0, 2.1); l.location = (a, 0, 2.02); l.rotation_euler = (0, -a * .8, 0); aim(c, mix((-.42, -1.55, 1.50), (-.26, -1.08, 1.26), ez(q)), (0, 0, mix(1.02, .88, ez(q))), roll=-2)
     return up
 

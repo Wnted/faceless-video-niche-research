@@ -9,6 +9,7 @@
 github.com/makehuman-js/makehuman-data. Those are the same files of the MakeHuman team. The copy still carries the old AGPL notice in its json;
 the team released its assets again as CC0 1.0 in September 2020. No asset made by other users (often CC-BY) is in here.
 The faces are mixed with sliders. They show nobody: not the man of the story, not anybody of the bank.
+Hair, stubble and skin detail are made in code (`src/bank_looks.py`). The three suits (tex/suit_*.png) are recoloured copies of the CC0 male_elegantsuit01 texture.
 The emblem on the shirt in the MakeHuman texture is painted over.
 
 Props, rooms, sounds and music are made in code (`src/bank_kit.py`, `src/bank_props.py`, `src/bank_finish.py`, `src/absurd_sfx.py`): our own work.
