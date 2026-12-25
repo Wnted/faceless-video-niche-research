@@ -20,7 +20,7 @@ Springs make the movement, with a wind-up 0.1 s before each time. Small numbers 
 | `loc` `turn` `lean` `head` | metres from his place; degrees; (forward, side, twist) in degrees; head -5 = chin up = sure of himself |
 | `squash` | -.07 crouch before a jump, +.07 stretched |
 | `stalks` `reach` | (left, right) directions, `up` `lean` `cross` `back` `droop`; 1 = normal length, 1.4 = shot up |
-| `gaze` `pupil` | degrees (right, up); size (1, 1) |
+| `gaze` `pupil` | degrees (right, up), at most 18 up or the pupil sits on the rim; size (1, 1) |
 | `mouth` `curve` `wide` `skew` | 0 to 1 open; -1 sad to 1 smile; width; crooked |
 | `claws` | `{L/R: (wrist, direction)}`. L = left in the picture, the big one |
 | `hands` | `{L/R: (wrist, where the palm looks, shape, where the fingers point)}` |
@@ -30,7 +30,7 @@ Springs make the movement, with a wind-up 0.1 s before each time. Small numbers 
 **Awake, always.** The lids never cover his pupils, whatever you ask for (`guard=1`). So `lids` below his gaze do nothing. Don't switch it off: half-shut eyes read as sleepy or smug.
 **Hands.** Shapes: `flat open offer relax hold grip point count pinch fist thumb`. They bend during a shot. The arms are short: keep the wrist within 10 cm of (±.05, -.05, .21), or the hand stops on the way.
 ```python
-hands=dict(R=point(tip, direction, palm, "R"))            # the fingertip touches tip
+hands=dict(R=point_at(tip, direction, palm, "R"))            # the fingertip touches tip
 hands=dict(R=grip(middle, along, palm, "R"))              # closes round a stick up to 1 cm thick; along = towards the thumb
 c.hold("R", thing)                                        # an empty() with things on it stays in the hand; its z runs along the stick; c.drop("R")
 ```

@@ -111,8 +111,8 @@ FACE = dict(calm=dict(lids=(58, -62), roll=(0, 0), pupil=(1, 1), mouth=0, curve=
 def grip(p, axis, palm, side):
     """hands={side: grip(...)}: the hand closes round a stick through p. axis = along the stick, towards the thumb; palm = where the palm looks; side = "L" or "R". For sticks up to 5 mm thick (radius); thicker ones: say "hold" as fourth word of the result."""
     q = -1 if side == "L" else 1; s = unit(axis); n = unit(V(palm) - s * (V(palm) @ s)); d = np.cross(s, n) * q; return (tuple(V(p) - d * HANDL * GRIP[0] - n * HANDL * GRIP[1]), tuple(n), "grip", tuple(d))
-def point(tip, d, palm, side):
-    """hands={side: point(...)}: the tip of the first finger touches tip and points along d."""
+def point_at(tip, d, palm, side):
+    """hands={side: point_at(...)}: the tip of the first finger touches tip and points along d."""
     q = -1 if side == "L" else 1; d = unit(d); n = unit(V(palm) - d * (V(palm) @ d)); P = digits(V(0, 0, 0), d, n, q, HANDL, CURL["point"], 1.5)[0][0]; f = unit(P[-1] - P[0]); d2 = align(f, d) @ d; P = digits(V(0, 0, 0), d2, unit(n - d2 * (n @ d2)), q, HANDL, CURL["point"], 1.5)[0][0]; return (tuple(V(tip) - P[-1] - d * HANDL * .070), tuple(n), "point", tuple(d2))
 HOLD = np.stack([(0, 0, -1), (0, 1, 0), (1, 0, 0)], 1).astype(float)
 GRIP = (.50, .235)   # middle of the closed hand, in hand lengths from the wrist: along the hand, out of the palm
@@ -174,7 +174,7 @@ class CraigRig(Actor):
     @staticmethod
     def fingers(q, cu): return [np.array(P) for P, _, _ in digits(V(0, 0, 0), V(0, 1, 0), V(0, 0, -q), q, HANDL, cu, 1.5)]
     def lipline(s, op, cu, wi, sk, pr):   # points of the upper and the lower lip
-        u = np.linspace(-1, 1, 33); a2 = np.maximum(1 - np.abs(u) ** 2.4, 0); c = -.017 + cu * MW * (u * u - .4) + sk * MW * u - op * .15 * a2; h = (.0017 - .0009 * pr) * np.maximum(1 - np.abs(u) ** 6, 0) + op / 2 * a2; out = []; pout = max(1 - wi, 0); a = np.arange(10) * PI / 5
+        u = np.linspace(-1, 1, 33); a2 = np.maximum(1 - np.abs(u) ** 2.4, 0); c = -.017 + cu * MW * (u * u - .4) + sk * MW * u - op * .15 * a2; h = (.0023 - .0017 * pr) * np.maximum(1 - np.abs(u) ** 6, 0) + op / 2 * a2; out = []; pout = max(1 - wi, 0); a = np.arange(10) * PI / 5
         for q, r0 in ((1, .0019), (-1, .0032)):
             r = r0 * (1 + .9 * pout) * (1 - .35 * pr) * (.34 + .66 * np.maximum(1 - np.abs(u) ** 5, 0)); P = np.stack([u * MW * wi, s.lipy - .0004 - pout * .006 * a2 + pr * .0012, c + q * (h + r * .75 * (1 - .4 * pr))], 1); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.cross(T, (0, 1, 0)); A /= np.linalg.norm(A, axis=1)[:, None]; B = np.cross(T, A); out.append((P[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * A[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3))
         return np.concatenate(out)
@@ -228,7 +228,7 @@ class CraigRig(Actor):
         s.legs.pose(M)
         # face
         op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); cu *= min(wi, 1) ** 2.5; mw = MW; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
-        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0013 + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); s.lip.set(s.lipline(op, cu, wi, sk, s.g("press", t))); Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0205, mz - op * .52 + cu * mw * -.4); s.tongue.scale = (.0185 * wi, .0065, .001 + to * .28)
+        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0019 * (1 - .75 * s.g('press', t)) + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); s.lip.set(s.lipline(op, cu, wi, sk, s.g("press", t))); Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0205, mz - op * .52 + cu * mw * -.4); s.tongue.scale = (.0185 * wi, .0065, .001 + to * .28)
         if s.coll: M = np.array(H) @ np.linalg.inv(np.array(Matrix.LocRotScale(s.he.location, None, Vector((s.hs,) * 3)))); [k_.set(k_.v + (k_.v @ M[:3, :3].T + M[:3, 3] - k_.v) * k_.k) for k_ in s.coll]
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))):
             d = unit(s.g("stalk" + n, t)) + A * V(drift(t, S + 80 + i, .035, .7), drift(t, S + 84 + i, .035, .6), 0); re = s.g("reach", t) * (1 + A * drift(t, S + 88 + i, .015, .8)); p = s.stalkline(q, d, re); tl = align(unit(STALKS["up"][i]), unit(d)); tl = np.array(Matrix(tl).to_quaternion().slerp(Matrix(np.eye(3)).to_quaternion(), .75).to_matrix()); Ms += chain(s.S0[n], p, tl)
