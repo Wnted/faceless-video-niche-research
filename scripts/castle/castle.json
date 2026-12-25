@@ -1,0 +1,89 @@
+{
+"id": "castle",
+"title": "Why Would You Hide a Castle in a Haystack?",
+"voice": "am_michael",
+"speed": 1.25,
+"lines": [
+[
+"Why would you build a castle, and then hide it in a haystack?",
+0.12
+],
+[
+"Because if the council sees it, they can make you tear it down.",
+0.05
+],
+[
+"England, early 2000s. This farmer wants a house, but he hasn't got permission.",
+0.05
+],
+[
+"So he builds a four-bedroom castle, with a cannon, and stacks straw bales until nobody can see it.",
+0.08
+],
+[
+"He's counting on a four-year rule, as he understands it: if nobody objects, it can stay.",
+0.05
+],
+[
+"His family moves in. Lovely view.",
+0.3
+],
+[
+"About four years, not a word, so down come the bales.",
+0.1
+],
+[
+"And that's how the council learns it has a castle.",
+0.2
+],
+[
+"They want it gone. He says too late, it's been four years.",
+0.1
+],
+[
+"But a judge says the straw counts as part of the building. So until it came down, the castle wasn't finished, and the four years never started.",
+0.12
+],
+[
+"So all that hiding is worth exactly fuck all, and he still won't budge.",
+0.15
+],
+[
+"Years later a court gives him until June. June goes by.",
+0.2
+],
+[
+"Then he tells a judge it has to stay, because of protected bats and newts.",
+0.2
+],
+[
+"So the castle is now hiding behind a newt.",
+0.3
+],
+[
+"The judge doesn't buy it. Three months in prison, unless it's gone by next June.",
+0.1
+],
+[
+"Three days before the deadline it's mostly down, and the council asks for another month, for the patio.",
+0.12
+],
+[
+"So now nobody can see his castle.",
+0.4
+],
+[
+"Which, to be fair, was the plan.",
+1.0
+]
+],
+"say": {
+"14": {
+"parts": [
+"The judge doesn't buy it.",
+"Three months in prison, unless it's gone by next June."
+],
+"pause": 0.3
+}
+}
+}

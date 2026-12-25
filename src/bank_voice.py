@@ -1,9 +1,10 @@
 """Voice of the bank story: Kokoro am_michael at his own pitch. SPEED is the reading speed of the model; nothing is played faster (the listener found the raised pitch too high).
   python src/bank_voice.py work/   -> voice.wav (48 kHz, mono, equalised and compressed, -15 LUFS) and words.json
+  STORY=scripts/castle/castle.json python src/bank_voice.py work/   another story in the same voice (not with --keep)
   python src/bank_voice.py work/ --keep   the same, but only the lines whose text changed since scripts/bank/words.json are new; every other line is copied sample for sample from voice.flac (no two machines read alike) and moves a whole number of frames
 The words are spoken from Kokoro's own pronunciation tool (misaki), and their times are read from the model itself: the length it gives every sound, 25 ms steps. No speech-to-text guess.
 Needs models/kokoro.onnx and models/voices.bin (github.com/thewh1teagle/kokoro-onnx, model-files-v1.0) and ffmpeg."""
-import json, re, subprocess, sys, wave
+import json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent.parent; GAP, SR0, SR, MAXQ = .12, 24000, 48000, .22; DUR = "/encoder/Clip_output_0"   # MAXQ: no silence inside a line is longer
@@ -57,7 +58,7 @@ def splice(old_words, lines, new):
     return y
 
 def main(out, keep=False):
-    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads((ROOT / "scripts/bank/bank-story.json").read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []; old = json.loads((ROOT / "scripts/bank/words.json").read_text()) if keep else None; assert not old or len(old["lines"]) == len(s["lines"])
+    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads((ROOT / os.environ.get("STORY", "scripts/bank/bank-story.json")).read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []; old = json.loads((ROOT / "scripts/bank/words.json").read_text()) if keep else None; assert not old or len(old["lines"]) == len(s["lines"])
     for i, (text, hold) in enumerate(s["lines"]):
         o = s.get("say", {}).get(str(i), {}); y, ws = np.zeros(0, np.float32), []   # "say": {line: sounds of a word; parts = said one by one with a pause between, so that every answer stays with its question}
         for n, part in enumerate(o.get("parts", [text])):
