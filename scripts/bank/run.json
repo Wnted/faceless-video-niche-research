@@ -1,1 +1,1 @@
-{"stage": "full", "scale": 1, "samples": 14, "machines": 15, "frames_from": "drawn", "only": "rewrite,signed,advert,percent,terms,fine,cash9,cut,double,signs,office_,overdue,evidence,bin_,bill,dropped,theend,debit,page"}
+{"stage": "look", "scale": 0.5, "samples": 14, "machines": 1, "look": 10, "only": "page"}

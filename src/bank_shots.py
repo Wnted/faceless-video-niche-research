@@ -6,7 +6,8 @@ A shot is a function that builds its set once and returns up(q, t): q runs from 
 import argparse, json, math, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import bmesh, bpy
+import bpy
+import bmesh   # comes with bpy, so after it
 import numpy as np
 from mathutils import Vector
 from bank_props import *
