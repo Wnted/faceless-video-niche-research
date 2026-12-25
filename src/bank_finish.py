@@ -74,7 +74,7 @@ def sfx():
 # shot -> [(place 0..1 or ("w", word of the shot, later), sound, level in dB: the loudest 50 ms against the middle level of the voice)]. Few and clear: 2 to 4 in ten seconds, each on a joke or a turn
 CUE = {"rewrite": [(.50, "stamp", 1)], "signed": [(.36, "stamp", 3)], "letter": [(.38, "paper1", 0)], "scanlight": [(.02, "hum", -4)], "terms": [(("w", i), "switch", 1) for i in (2, 5, 9)], "fine": [(.38, "slam", 2)], "cash9": [(x, "thud", 3 if i == 0 else -9) for i, x in enumerate((0, .16, .30, .43, .55, .66))], "cut": [(.62, "snip", 2)], "double": [(.18, "thud", 4)],
        "unread": [(.75, "stamp", 3)], "card_lands": [(.42, "tap", 2)], "kill": [(.1, "grind", -1)], "slide": [(.14, "paper3", 0)], "judge_": [(("w", 4, .05), "knock", 3)], "pays": [(("w", 8, .16 + .12 * i), f"coin{i}", (0, -5, -5)[i]) for i in range(3)],
-       "page": [(.14, "paper2", 1)], "clause": [(.2, "boom", 1)], "bill": [(("w", 8), "stamp", 3)], "tweet": [(0, "buzz", -1)], "bars": [(0, "steel", 1)], "evidence": [(0, "switch", 1)], "secret": [(.47, "steel", 0)], "debit": [(0, "tap", 2)]}
+       "page": [(.18, "paper2", 1)], "clause": [(.2, "boom", 1)], "bill": [(("w", 8), "stamp", 3)], "tweet": [(0, "buzz", -1)], "bars": [(0, "steel", 1)], "evidence": [(0, "switch", 1)], "secret": [(.47, "steel", 0)], "debit": [(0, "tap", 2)]}
 rms = lambda x: np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(int(.05 * SR)) / int(.05 * SR), "same")[::240])
 MUSIC, PART2 = "assets/bank_story/music.mp3", 32.0   # "Patron Saint of Heists", Bryan Teoh, CC0; second where the fuller part begins
 

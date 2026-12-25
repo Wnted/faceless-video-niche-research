@@ -439,11 +439,11 @@ def page():
     dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); two, d1 = contract(**PAGE2), contract(rows=HISROWS, signed=2)
     for d in (two, d1):
         for o in d["root"].children: o.location.z -= .0009 * (o != d["sheet"])   # flat paper: the print lies on it and throws no shadow
-    one = Leaf(d1); f = Figure("man", "court", loc=(.36, -.42, -1.04), turn=-125, hair=False); area((-.35, .35, .50), (0, 0, 0), 6, .25, "#ffdca8"); area((.5, -.1, .5), (0, 0, 0), 2.6, .4, "#8fb0f0"); c = cam(50)
+    one = Leaf(d1); f = Figure("man", "court", loc=(.15, -.57, -1.04), turn=172, hair=False); area((-.35, .35, .50), (0, 0, 0), 6, .25, "#ffdca8"); area((.5, -.1, .5), (0, 0, 0), 2.6, .4, "#8fb0f0"); c = cam(50)
     def up(q, t):
-        k = mix(.14, 1, ph(q, .08, .60)); one.turn(k); off = ph(q, .40, .74); w = Vector(one.bend([(.099, -.120, 0)], min(k, .60))[0]) + Vector((.42, -.20, .10)) * off; h = w + Vector((.12, -.04, .05)); pose = body(t, 30, 8)   # past the top he lets go and the page falls by itself
+        k = mix(.14, 1, ph(q, .0, .80)); one.turn(k); off = ph(q, .28, .66); w = Vector(one.bend([(.099, -.120, 0)], min(k, .46))[0]) + Vector((.22, -.30, .02)) * off; h = w + Vector((.08, -.10, .05)); pose = body(t, 38, 8)   # past the top he lets go and the page falls by itself
         for _ in range(4):   # thumb under the page, first two fingers on it
-            f.pose(pose, {"R": dict(to=f.L(h), pole=f.L((.75, .15, .15)), dir=f.Ld((-.90, .22, -.30)), palm=f.Ld((-.25, -.25, -.93)), curl=[.25, .40, .44, .58, .64], thumb=.75), "L": dict(to=(.5, 0, .9))}); h += w - f._m() @ Vector((f.p.tip("finger1-3.R") + (f.p.tip("finger2-3.R") + f.p.tip("finger3-3.R")) / 2) / 2)
+            f.pose(pose, {"R": dict(to=f.L(h), pole=f.L((1.0, -.35, .0)), dir=f.Ld((-.60, .70, -.30)), palm=f.Ld((-.20, -.35, -.90)), curl=[.25, .40, .44, .58, .64], thumb=.75), "L": dict(to=(.5, 0, .9))}); h += w - f._m() @ Vector((f.p.tip("finger1-3.R") + (f.p.tip("finger2-3.R") + f.p.tip("finger3-3.R")) / 2) / 2)
         aim(c, mix((.02, -.33, .55), (.0, -.21, .47), ez(q)), mix((.02, -.012, .01), (0, .012, 0), ez(q)), roll=mix(-5, 2, ez(q)), fstop=8, focus=(0, .02, .01))
     return up
 
