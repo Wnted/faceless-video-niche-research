@@ -37,10 +37,10 @@ def tidy(x, ws):
     return y, [(w, float(m[min(len(x), int(t * SR0))])) for w, t in ws]
 
 def master(x, out, target=-15.0):
-    """The chain of the narrator report: high-pass 70 Hz, a little less at 300 Hz, more at 3.2 and 8 kHz, light compression, a peak limiter; the gain is one number, nothing rides."""
+    """The chain of the narrator report: high-pass 70 Hz, a little less at 300 Hz, more at 3.2 and 8 kHz, light compression, two shelves that bring everything above 2 kHz back to where the football narrator has it, a peak limiter; the gain is one number, nothing rides."""
     import pyloudnorm as L
     lu = lambda y: L.Meter(SR).integrated_loudness(y); ff = lambda y, r, af: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(r), "-ac", "1", "-i", "-", "-af", af, "-ar", str(SR), "-f", "f32le", "-"], input=y.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
-    y = ff(x, SR0, "aresample=48000"); n = len(y); y = ff(y * 10 ** ((-18 - lu(y)) / 20), SR, "highpass=f=70,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=2.5,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:knee=4"); g = target - lu(y)
+    y = ff(x, SR0, "aresample=48000"); n = len(y); y = ff(y * 10 ** ((-18 - lu(y)) / 20), SR, "highpass=f=70,equalizer=f=300:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1:g=2.5,treble=g=2:f=8000,acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:knee=4,highshelf=f=1900:t=q:w=0.6:g=-2.4,highshelf=f=7000:t=q:w=0.7:g=-0.8"); g = target - lu(y)
     for _ in range(3): z = ff(y * 10 ** (g / 20), SR, "aresample=192000,alimiter=limit=0.84:attack=4:release=60:level=0:latency=1,aresample=48000"); g += target - lu(z)
     z = z[:n]; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", str(out)], input=z.tobytes(), check=True); return lu(z), float(20 * np.log10(np.abs(z).max()))
 
