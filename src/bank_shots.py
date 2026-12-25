@@ -212,7 +212,7 @@ def fine():
     [box(1.5, .06, 2.4, wm if x > 0 else gl, (x, 1.19, 1.6), bev=0) for x in (-2.9, 2.9)]; box(4.4, .6, .15, st2, (0, .75, .07), bev=.02); [box(1.1, .7, .55 + .1 * i, mat("#c5cedb", .95, bump=.6, scale=5), (x, .2, .2), bev=.2) for i, x in enumerate((-3.2, 3.4))]
     e = empty(); box(.86, .012, 1.12, mat("#e4ddc6", .85, emit=.22), parent=e, bev=0); r = mat("#a9140d", .7, emit=.1); z = -.0075; e.scale = (1.35, 1, 1.35); text("FINE", .24, r, (0, z, .33), (PI / 2, 0, 0), e, BLACK); text("$90,000", .175, ink(), (0, z, .04), (PI / 2, 0, 0), e, BLACK); text("each time the Bank\nbreaks the rules", .07, ink(), (0, z, -.28), (PI / 2, 0, 0), e, SERIFB)
     spot((-2.5, -4, 5), (0, 1, 2.0), 1300, 60, "#ffb56a", r=.2); spot((4, -5, 7), (0, 1, 3), 1300, 70, "#7ba4f0", r=.4); area((0, .2, 3.2), (0, .5, 0), 60, 2.4, "#ffe0b8", .3); sn = snow(300, (-4, -4.5, 0), (4, .1, 6), r=.013); c = cam(42)
-    def up(q, t): sn(t); k = lin(q, .25, .38); e.location = (.02, mix(-4.0, 1.00, k * k), mix(1.6, 1.95, k)); e.rotation_euler = (0, mix(-1.2, .07, k), 0); s = hit(q, .38, .15); x = ph(q, .42, .8); aim(c, mix((-.7 + .02 * s * math.sin(t * 80), -8.4, 1.2), (-.15, -2.5 + .35 * lin(q, .6, 1), 1.75), x), mix((0, .5, 2.95), (0, .8, 1.80), x), roll=mix(-3, 1, x), fstop=11, focus=(0, .9, 2))
+    def up(q, t): sn(t); k = lin(q, -.04, .38); e.location = (.02, mix(-4.0, 1.00, k * k), mix(1.6, 1.95, k)); e.rotation_euler = (0, mix(-1.2, .07, k), 0); s = hit(q, .38, .15); x = ph(q, .42, .8); aim(c, mix((-.7 + .02 * s * math.sin(t * 80), -8.4, 1.2), (-.15, -2.5 + .35 * lin(q, .6, 1), 1.75), x), mix((0, .5, 2.95), (0, .8, 1.80), x), roll=mix(-3, 1, x), fstop=11, focus=(0, .9, 2))
     return up
 
 def pile(n, seed):
@@ -309,7 +309,7 @@ def unread():
 @shot
 def card_lands():
     """He tips the bank's envelope, the card slides out on the desk."""
-    desk(mon=False, kb=False); k = card(); e = empty((0, -.33, .905), (math.radians(30), 0, 0)); en = envelope(e, w=.20, h=.105); f = Figure("man", loc=(0, .06, SZ - .02)); c = cam(48); spot((.5, -.4, 1.5), (0, -.5, .80), 16, 40, "#ffe0b0"); area((0, -1.2, 1.3), (0, -.4, .9), 4, .4, "#dfe9ff")
+    desk(mon=False, kb=False); k = card(); e = empty((0, -.33, .905), (math.radians(30), 0, 0)); en = envelope(e, w=.20, h=.105); f = Figure("man", loc=(0, .06, SZ - .02)); c = cam(48); spot((.5, -.4, 1.5), (0, -.5, .80), 16, 40, "#ffe0b0").visible_glossy = False; area((0, -1.2, 1.3), (0, -.4, .9), 4, .4, "#dfe9ff")
     def up(q, t):
         x = lin(q, .10, .30); y = lin(q, .30, .42); a, b, d_ = Vector((0, -.335, .897)), Vector((0, -.425, .845)), Vector((-.01, -.47, .7612)); k.location = a.lerp(b, x * x) if q < .30 else b.lerp(d_, y); k.rotation_euler = (math.radians(30) * (1 - y), 0, .12 * y); k.scale = (1.15,) * 3; g = ph(q, .42, .62); tilt = 30 + 6 * math.sin(t * 16) * (q < .3); e.rotation_euler = (math.radians(mix(tilt, 8, ph(q, .5, .8))), 0, 0)
         f.pose(body(t, 14, 16, 0, 0, True), {sd: dict(to=(s_ * .150, -.235, 1.385 + .01), pole=(s_ * .6, .1, 1.0), dir=(-s_ * .25, -.95, -.05), palm=(-s_ * .9, 0, -.35), curl=.40, thumb=.55) for sd, s_ in (("L", 1), ("R", -1))}, blink(fmix("focus", {"eyebrows-left-up": .9, "eyebrows-right-up": .8, "mouth-corner-puller": .35, "eye-left-opened-up": .3, "eye-right-opened-up": .3}, g), t, (.95,)), (0, 20)); aim(c, mix((.20, -1.46, 1.36), (.10, -1.24, 1.26), ez(q)), (0, -.15, 1.00), roll=4)

@@ -9,10 +9,11 @@ ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "sr
 
 # ---------------------------------------------------------------- captions
 def F_(s): return ImageFont.truetype(str(ROOT / "assets/fonts/Inter-Black.otf"), s)
-def cap_times(words):
+def cap_times(words, cuts=()):
     caps = json.loads((ROOT / "scripts/bank/captions.json").read_text()); out = []
     for l, c in zip(words["lines"], caps, strict=True):
         for i, (w, s) in enumerate(c): out.append([l["words"][w][1], l["words"][c[i + 1][0]][1] if i + 1 < len(c) else l["b"] + .28, s])
+    for x in out: x[0] = next((c for c in cuts if 0 <= x[0] - c < .07), x[0])   # a caption that begins with a shot begins on its first frame, so the old one never hangs over the cut
     for x, y in zip(out, out[1:]): x[1] = min(x[1], y[0])
     return out
 def parse(s):   # a star at the end colours a word; at the end of a short caption it colours all of it
@@ -72,9 +73,9 @@ def sfx():
     return {k: room(v) for k, v in out.items()}
 
 # shot -> [(place 0..1 or ("w", word of the shot, later), sound, level in dB: the loudest 50 ms against the middle level of the voice)]. Few and clear: 2 to 4 in ten seconds, each on a joke or a turn
-CUE = {"rewrite": [(.50, "stamp", 1)], "signed": [(.36, "stamp", 3)], "letter": [(.38, "paper1", 0)], "scanlight": [(.02, "hum", -4)], "terms": [(("w", i), "switch", 1) for i in (2, 5, 9)], "fine": [(.38, "slam", 2)], "cash9": [(x, "thud", 3 if i == 0 else -9) for i, x in enumerate((0, .16, .30, .43, .55, .66))], "cut": [(.62, "snip", 2)], "double": [(.18, "thud", 4)],
+CUE = {"rewrite": [(.50, "stamp", 1)], "signed": [(.36, "stamp", 3)], "letter": [(.38, "paper1", 0)], "scanlight": [(.02, "hum", -4)], "terms": [(("w", i), "switch", 1) for i in (2, 5, 9)], "fine": [(.38, "slam", 2)], "cash9": [(x, "thud", 3 if i == 0 else -9) for i, x in enumerate((0, .16, .30, .43, .55, .66))], "cut": [(.62, "snip", 2)], "double": [(.18, "thud", 1)],
        "unread": [(.75, "stamp", 3)], "card_lands": [(.42, "tap", 2)], "kill": [(.1, "grind", -1)], "slide": [(.14, "paper3", 0)], "judge_": [(("w", 4, .05), "knock", 3)], "pays": [(("w", 8, .16 + .12 * i), f"coin{i}", (0, -5, -5)[i]) for i in range(3)],
-       "page": [(.18, "paper2", 1)], "clause": [(.2, "boom", 1)], "bill": [(("w", 8), "stamp", 3)], "tweet": [(0, "buzz", -1)], "bars": [(0, "steel", 1)], "evidence": [(0, "switch", 1)], "secret": [(.47, "steel", 0)], "debit": [(0, "tap", 2)]}
+       "page": [(.18, "paper2", -2)], "clause": [(.2, "boom", 1)], "bill": [(("w", 8), "stamp", 3)], "tweet": [(0, "buzz", -1)], "bars": [(0, "steel", 1)], "evidence": [(0, "switch", -2)], "secret": [(.47, "steel", 0)], "debit": [(0, "tap", 2)]}
 rms = lambda x: np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(int(.05 * SR)) / int(.05 * SR), "same")[::240])
 MUSIC, PART2 = "assets/bank_story/music.mp3", 32.0   # "Patron Saint of Heists", Bryan Teoh, CC0; second where the fuller part begins
 
@@ -137,7 +138,7 @@ def sheet(ims, p, cols=10):
     for i, (im, s) in enumerate(ims): x, y = i % cols * w, i // cols * (h + 26); sh.paste(im, (x, y)); d.text((x + 6, y + h + 3), s, font=F_(16), fill=(230, 230, 230))
     sh.save(p, quality=88)
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--work", default="work"); a.add_argument("--frames", default="frames"); a.add_argument("--out", default="out"); a.add_argument("--only", default=""); a.add_argument("--sound", action="store_true", help="only the two sound tracks"); a = a.parse_args(); work, out = Path(a.work), Path(a.out); out.mkdir(parents=True, exist_ok=True); words = json.loads((work / "words.json").read_text()); pl = json.loads((work / "plan.json").read_text()); N = pl[-1]["f1"]; caps = cap_times(words)
+    a = argparse.ArgumentParser(); a.add_argument("--work", default="work"); a.add_argument("--frames", default="frames"); a.add_argument("--out", default="out"); a.add_argument("--only", default=""); a.add_argument("--sound", action="store_true", help="only the two sound tracks"); a = a.parse_args(); work, out = Path(a.work), Path(a.out); out.mkdir(parents=True, exist_ok=True); words = json.loads((work / "words.json").read_text()); pl = json.loads((work / "plan.json").read_text()); N = pl[-1]["f1"]; caps = cap_times(words, [p["f0"] / FPS for p in pl])
     # drawn.json = for which plan and in which run the frames of a shot were drawn: another voice can be laid over them, each shot is stretched to its new length. Shots named in --only were drawn just now, for this plan
     new = set(a.only.split(",")) - {""}; dr = {p["shot"]: p for p in json.loads((work / "drawn.json").read_text())} if (work / "drawn.json").exists() else {}; O = {p["shot"]: {**p, "run": "new"} if p["shot"] in new or not dr else dr[p["shot"]] for p in pl}
     snd, rep = mix(work, pl, words, O); [wav(work / f"{k}.wav", x) for k, x in snd.items()]
