@@ -575,5 +575,28 @@
    "first_clip": null
   },
   "title": "Guess it from the emojis \u2705"
+ },
+ {
+  "id": "9NMNHeEbfLc",
+  "published": "2026-12-25T02:46:59.163701+00:00",
+  "arms": {
+   "hook": "Round {n} is the hardest",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "flags round n|L1",
+   "hook_layout": "Round {n} is the hardest|question_first",
+   "caption_look": "flags",
+   "voice": "af_bella",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9"
  }
 ]
