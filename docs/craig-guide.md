@@ -60,6 +60,7 @@ Soft and warm from the left in front (`area(where, at, watts, size, colour)`), a
 def x47(T): ...; return dict(act=[c, ...], cam=lambda t: ((0, -1.4, .36), (0, 0, .33), 62, 0), focus=(0, -.08, .4), fstop=5.6)
 SHOTS = dict(x47=x47); WORDS = VO.captions([47, 48], hot=("sundays",))      # cam = place, point it looks at, lens, tilt
 ```
+One processor for each team: `taskset -c 1` for A, 2 for B, 3 for C.
 Face and signs in the top 60%, captions at 71%, nothing that matters in the right 15% or the bottom 20%. One action per picture.
 ```bash
 taskset -c 3 python src/series_film.py NAME --out OUT --shots x47 --only 0,12,30 --size .3 --samples 6      # a look, 5 to 15 s a picture
