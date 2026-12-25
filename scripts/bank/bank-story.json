@@ -3,7 +3,7 @@
  "title": "He Rewrote the Bank's Contract. They Signed It.",
  "voice": "am_michael",
  "speed": 1.25,
- "say": {"1": {"sounds": {"card": "kˌɑɹd", "offer": "ˈɑfəɹ", "his": "hˌɪz"}}, "6": {"sounds": {"Then": "ðˈɛːn"}}, "5": {"parts": ["The interest? Zero.", "The fees? Zero.", "The credit limit? There isn't one."], "pause": 0.25}},
+ "say": {"1": {"sounds": {"card": "kˌɑɹd", "offer": "ˈɑfəɹ", "his": "hˌɪz"}}, "6": {"sounds": {"Then": "ˈðɛn"}}, "5": {"parts": ["The interest? Zero.", "The fees? Zero.", "The credit limit? There isn't one."], "pause": 0.25}},
  "lines": [
   ["He quietly rewrote the bank's contract, and the bank signed it.", 0.15],
   ["Russia, 2008. A credit card offer lands in his mail.", 0],

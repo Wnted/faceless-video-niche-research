@@ -127,7 +127,7 @@ def percent():
     """Close on the number he was promised; on the last word the look drops to the line under it."""
     c, hold = advert_()
     def up(q, t):
-        k = ph(q, .66, .90); hold(t, FACES["smile"]); a = mix((.05, -.93, 1.17), (.035, -.80, 1.135), ez(q / .66)); b = (.012, -.70, .985); aim(c, mix(a, b, k), mix((.012, -.355, 1.020), (.0, -.398, .858), k), roll=mix(mix(-6, -3, q), 2, k), fstop=5, focus=mix((0, -.35, 1.02), (0, -.398, .858), k), lens=mix(60, 82, k))
+        k = ph(q, .66, .90); hold(t, FACES["smile"]); a = mix((.05, -.99, 1.18), (.035, -.88, 1.145), ez(q / .66)); b = (.012, -.70, .985); aim(c, mix(a, b, k), mix((.008, -.355, 1.020), (.0, -.398, .858), k), roll=mix(mix(-6, -3, q), 2, k), fstop=5, focus=mix((0, -.35, 1.02), (0, -.398, .858), k), lens=mix(60, 82, k))
     return up
 
 def glass(parent, r=.05):
@@ -212,7 +212,7 @@ def fine():
     [box(1.5, .06, 2.4, wm if x > 0 else gl, (x, 1.19, 1.6), bev=0) for x in (-2.9, 2.9)]; box(4.4, .6, .15, st2, (0, .75, .07), bev=.02); [box(1.1, .7, .55 + .1 * i, mat("#c5cedb", .95, bump=.6, scale=5), (x, .2, .2), bev=.2) for i, x in enumerate((-3.2, 3.4))]
     e = empty(); box(.86, .012, 1.12, mat("#e4ddc6", .85, emit=.22), parent=e, bev=0); r = mat("#a9140d", .7, emit=.1); z = -.0075; e.scale = (1.35, 1, 1.35); text("FINE", .24, r, (0, z, .33), (PI / 2, 0, 0), e, BLACK); text("$90,000", .175, ink(), (0, z, .04), (PI / 2, 0, 0), e, BLACK); text("each time the Bank\nbreaks the rules", .07, ink(), (0, z, -.28), (PI / 2, 0, 0), e, SERIFB)
     spot((-2.5, -4, 5), (0, 1, 2.0), 1300, 60, "#ffb56a", r=.2); spot((4, -5, 7), (0, 1, 3), 1300, 70, "#7ba4f0", r=.4); area((0, .2, 3.2), (0, .5, 0), 60, 2.4, "#ffe0b8", .3); sn = snow(300, (-4, -4.5, 0), (4, .1, 6), r=.013); c = cam(42)
-    def up(q, t): sn(t); k = lin(q, .25, .38); e.location = (.02, mix(-4.0, 1.00, k * k), mix(1.6, 1.95, k)); e.rotation_euler = (0, mix(-1.2, .07, k), 0); s = hit(q, .38, .15); x = ph(q, .42, .8); aim(c, mix((-.7 + .02 * s * math.sin(t * 80), -8.4, 1.2), (-.15, -2.5, 1.75), x), mix((0, .5, 2.95), (0, .8, 1.80), x), roll=mix(-3, 1, x), fstop=11, focus=(0, .9, 2))
+    def up(q, t): sn(t); k = lin(q, .25, .38); e.location = (.02, mix(-4.0, 1.00, k * k), mix(1.6, 1.95, k)); e.rotation_euler = (0, mix(-1.2, .07, k), 0); s = hit(q, .38, .15); x = ph(q, .42, .8); aim(c, mix((-.7 + .02 * s * math.sin(t * 80), -8.4, 1.2), (-.15, -2.5 + .35 * lin(q, .6, 1), 1.75), x), mix((0, .5, 2.95), (0, .8, 1.80), x), roll=mix(-3, 1, x), fstop=11, focus=(0, .9, 2))
     return up
 
 def pile(n, seed):
@@ -494,7 +494,7 @@ def tweet():
     plate(.068, .100, .0003, .005, emis("#1d2733", 1), (0, .010, z), parent=po, bev=0); cyl(.0052, .0004, emis("#3e8edb", 1.2), (-.0265, .050, z + .0004), parent=po, bev=0); text("the bank's founder", .0062, wh, (-.019, .050, z + .0006), parent=po, f=SANS, align="LEFT"); text("NOT 24 MILLION", .0080, wh, (0, .0345, z + .0006), parent=po, f=BLACK); text("RUBLES.", .0080, wh, (0, .0245, z + .0006), parent=po, f=BLACK); e2 = text("4 YEARS", .0165, rd, (0, .0075, z + .0006), parent=po, f=BLACK); e3 = text("FOR FRAUD", .0112, rd, (0, -.0090, z + .0006), parent=po, f=BLACK); text("translated, shortened", .0056, emis("#a9b7c6", 1), (0, -.0265, z + .0004), parent=po, f=SANS)
     area((-.03, -.30, 1.62), (.05, -.2, 1.35), 1.0, .1, "#a8ccff"); area((-1.6, -1.2, 2.3), (0, -.2, 1.4), 14, .5, "#ffc490"); area((1.4, .6, 2.3), (.2, -.4, 1.5), 30, .6, "#5c86dc"); c = cam(58)
     def up(q, t):
-        f.pose(body(t, 0, 10, 12, 0), {"L": dict(to=f.L((-.040, -.095, 1.350)), pole=f.L((-.5, -.5, 1.0)), dir=f.Ld((.28, .12, .95)), palm=f.Ld((.15, -.97, .1)), curl=[.55, .42, .42, .42, .42]), "R": dict(to=(-.27, -.05, .86))}); e2.hide_render = q < W(6, .55); e3.hide_render = q < W(8, .8) - .01; aim(c, mix((-.10, -.66, 1.585), (-.035, -.510, 1.540), ez(q * 1.6)), mix((-.02, -.13, 1.475), (-.03, -.165, 1.488), ez(q * 1.6)), roll=-3, fstop=6.3, focus=(-.03, -.165, 1.5))
+        f.pose(body(t, 0, 10, 12, 0), {"L": dict(to=f.L((-.040, -.095, 1.350)), pole=f.L((-.5, -.5, 1.0)), dir=f.Ld((.28, .12, .95)), palm=f.Ld((.15, -.97, .1)), curl=[.55, .42, .42, .42, .42]), "R": dict(to=(-.27, -.05, .86))}); e2.hide_render = q < W(8, .7) - .01; e3.hide_render = q < W(9, .85) - .01; aim(c, mix((-.10, -.66, 1.585), (-.035, -.510 + .035 * lin(q, .4, 1), 1.540), ez(q * 1.6)), mix((-.02, -.13, 1.475), (-.03, -.165, 1.488), ez(q * 1.6)), roll=-3, fstop=6.3, focus=(-.03, -.165, 1.5))
     return up
 
 @shot
