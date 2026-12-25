@@ -58,7 +58,8 @@ class PotatoRig(Actor):
         return [(k, v)]
     def __init__(s, at=(0, 0, 0), seed=0, sprouts=1.0, size=1.0, h=.0022, stand=False):
         super().__init__(seed); s.at, s.size, s.er = V(at), size, .0315; s.root = empty(at, size=size); s.up = empty(parent=s.root); C = Clay(SKIN_)
-        C.add(ell((0, .004, .135), (.112, .092, .135))).add(ell((.016, .004, .225), (.086, .080, .088)), k=.07).add(ell((-.075, .0, .085), (.045, .060, .050)), k=.05).add(ell((.082, .010, .150), (.035, .050, .045)), k=.05)
+        wide = lambda p: Prim(p.f, p.lo - .08, p.hi + .08)   # soft joins reach far: tell the clay so, or it leaves a flat spot
+        C.add(wide(ell((0, .004, .135), (.112, .092, .135)))).add(wide(ell((.016, .004, .225), (.086, .080, .088))), k=.07).add(wide(ell((-.075, .0, .085), (.045, .060, .050))), k=.05).add(wide(ell((.082, .010, .150), (.035, .050, .045))), k=.05).add(wide(ell((.012, .006, .268), (.052, .052, .052))), k=.05)
         body = Clay(); body.ops = list(C.ops); fy = lambda x, z: body.front(x, z); s.eo = {}
         for q, n, z in ((-1, "L", .203), (1, "R", .206)): x = q * .040; o = V(x + .004, float(fy(x, z)) + s.er * .30, z); s.eo[n] = o; C.add(ell(o + (0, .006, 0), s.er * 1.10), k=.022); C.tint(ell(o + (0, 0, -.012), (s.er * 1.42, .08, s.er * 1.35)), "#A9743C", .022, .75)
         C.bump(lambda P: (.0048 * wob(P, .060, 3) + .0014 * wob(P, .018, 4)) * np.clip(np.min([np.linalg.norm((P - o) * (1, .5, 1), axis=1) for o in s.eo.values()], 0) / .05 - .5, .15, 1))
@@ -67,7 +68,7 @@ class PotatoRig(Actor):
         C.tint(free(lambda P: dots(P, .026, 5, .04, .15) - .0004, *anything), "#8A5A28", .003, .75); C.tint(half((0, 0, .035), (0, .2, -1)), "#8B5F30", .05, .55); C.tint(half((0, 0, .262), (0, 0, 1)), "#A9A552", .05, .55 * min(sprouts, 1)); [C.tint(ell((q * .078, -.07, .150), (.026, .05, .018)), "#D9703C", .024, .45) for q in (-1, 1)]
         m, s.hole = potato_skin(); s.body = C.mesh(m, h, s.up, "potato"); s.gx, s.gz = np.linspace(-.105, .105, 43), np.linspace(.03, .27, 49); X, Z = np.meshgrid(s.gx, s.gz, indexing="ij"); s.gy = np.array([C.front(X[:, i], Z[:, i]) for i in range(len(s.gz))]).T; s.gy = np.where(s.gy > .02, .02, s.gy)
         # throat, tongue, teeth
-        t = np.linspace(.02, PI / 2, 12); y0 = float(s.y(0, MZ)); s.bag = lathe([(max(math.cos(a), 1e-3), math.sin(a)) for a in t], mat("#5a1216", .55, sss=.1), (0, y0 + .020, MZ - .004), (-PI / 2, 0, 0), s.up, 40); s.bag.modifiers.clear(); s.bag.scale = (.092, .050, .060); s.tongue = ball(1, mat("#C4524E", .35, coat=.5, sss=.2, radius=.006), parent=s.up, n=24); s.teeth = [s.row(1), s.row(-1)]
+        t = np.linspace(.02, PI / 2, 12); y0 = float(s.y(0, MZ)); s.bag = lathe([(max(math.cos(a), 1e-3), math.sin(a)) for a in t], mat("#5a1216", .55, sss=.1), (0, y0 + .020, MZ - .004), (-PI / 2, 0, 0), s.up, 40); s.bag.modifiers.clear(); s.bag.scale = (.074, .040, .046); me = s.bag.data; [setattr(v, 'co', (v.co.x, v.co.y, v.co.z + (float(s.y(v.co.x * .074, MZ - v.co.y * .040)) - y0 - .004) / .046)) for v in me.vertices]; s.tongue = ball(1, mat("#C4524E", .35, coat=.5, sss=.2, radius=.006), parent=s.up, n=24); s.teeth = [s.row(1), s.row(-1)]
         lm = mat(None, .42, sss=.15, radius=.006, coat=.15); s.lips = Strands(s.liplines(0, 1, 0, 0, 0, 0), lm, ["#9C6229", "#A96C30"], s.up, 12, "lips")
         E = round_eye(); lidm = mat("#B9803F", .5, sss=.12, radius=.006, feel="skin"); s.eye = {n: ball(s.er, E, o, parent=s.up, n=48) for n, o in s.eo.items()}; s.gl = {n: [ball(s.er * k, glowing("#ffffff", 2.6), parent=s.up, n=14) for k in (.19, .09)] for n in s.eo}; s.lids = {n: (lid(s.er, lidm, s.up, 1.11), lid(s.er, lidm, s.up, 1.10)) for n in s.eo}; s.brows = Strands(s.browlines((0, 17, 0, 17)), mat(None, .7, feel="hair"), [BROW] * 2, s.up, 10, "brows")
         limb = mat(None, .55, sss=.12, radius=.006, feel="skin"); c1, c2 = "#B9813F", "#C99250"; s.sh = {q: V(i * .100, float(s.y(i * .092, .128)) + .030, .128) for q, i in (("L", -1), ("R", 1))}; s.hip = {q: V(i * .046, -.052, .026) for q, i in (("L", -1), ("R", 1))}; s.legl = (.112, .112) if stand else (.082, .092)
@@ -84,7 +85,7 @@ class PotatoRig(Actor):
     def y(s, x, z):   # the front of his face, from a table
         a = np.clip((np.asarray(x, float) - s.gx[0]) / (s.gx[1] - s.gx[0]), 0, len(s.gx) - 1.001); b = np.clip((np.asarray(z, float) - s.gz[0]) / (s.gz[1] - s.gz[0]), 0, len(s.gz) - 1.001); i, j = a.astype(int), b.astype(int); a, b = a - i, b - j; g = s.gy; return (g[i, j] * (1 - a) + g[i + 1, j] * a) * (1 - b) + (g[i, j + 1] * (1 - a) + g[i + 1, j + 1] * a) * b
     @staticmethod
-    def shape(op, wi, cu, sk, gr): g = np.clip(gr, -.1, 1.15); return dict(w=lerp(.034 * wi, .072, g), o=max(lerp(.0016 + op * OP, .050, g), .0012), cu=lerp(cu, .50, g), sk=sk * (1 - g), p=lerp(2.4, 3.4, np.clip(g, 0, 1)))
+    def shape(op, wi, cu, sk, gr): g = np.clip(gr, -.1, 1.07); return dict(w=lerp(.034 * wi, .072, g), o=max(lerp(.0016 + op * OP, .050, g), .0012), cu=lerp(cu, .50, g), sk=sk * (1 - g), p=lerp(2.4, 3.4, np.clip(g, 0, 1)))
     def edge(s, u, q, m): a = np.maximum(1 - np.abs(u) ** m["p"], 0); return MZ + m["cu"] * m["w"] * (u * u - .35) + m["sk"] * m["w"] * u + (.42 if q > 0 else -.58) * m["o"] * a
     def liplines(s, op, wi, cu, sk, pr, gr):
         m = s.shape(op, wi, cu, sk, gr); u = np.sin(np.linspace(-1, 1, 25) * PI / 2); L = []; pout = max(1 - wi, 0) * (1 - np.clip(gr, 0, 1))
@@ -105,9 +106,9 @@ class PotatoRig(Actor):
         for i, q in ((-1, "L"), (1, "R")): kn, f = elbow(s.hip[q], V(k["foot" + q]), *s.legl, (i * .15, -1, .75)); s.K[q] = f; h = s.hip[q]; L.append((bez([h + V(0, .02, 0), h, kn, f], 14), np.linspace(.0125, .0088, 14)))
         return L
     def row(s, q):   # sixteen teeth on the bow of the grin, wide ones in the middle, with gum above or below
-        W = np.array([1.12, .92, .96, .92, .90, .95, .92, .85]); H = np.array([1.06, .97, 1.03, .94, .92, .90, .86, .80]); W = np.concatenate([W[::-1], W]); H = np.concatenate([H[::-1], H]); X = np.linspace(-.080, .080, 200); m = s.shape(0, 1, 0, 0, 1); zc = lambda x: MZ + m["cu"] * m["w"] * ((x / m["w"]) ** 2 - .35) - .001; Y = s.y(X * .92, zc(X)) + .010; A = np.concatenate([[0], np.cumsum(np.hypot(np.diff(X), np.diff(Y)))]); W = W / W.sum() * A[-1]; e = np.concatenate([[0], np.cumsum(W)]); T = Clay("#FFFBF0"); G = []; hh = .0245 if q > 0 else .0215
+        W = np.array([1.42, 1.14, 1.16, 1.00, .92, .84, .70, .58]); H = np.array([1.08, .98, 1.04, .94, .90, .84, .76, .66]); W = np.concatenate([W[::-1], W]); H = np.concatenate([H[::-1], H]); X = np.linspace(-.0735, .0735, 200); m = s.shape(0, 1, 0, 0, 1); zc = lambda x: MZ + m["cu"] * m["w"] * ((x / m["w"]) ** 2 - .35) - .001; Y = s.y(X, zc(X)) + .009 + .010 * (X / .072) ** 4; A = np.concatenate([[0], np.cumsum(np.hypot(np.diff(X), np.diff(Y)))]); W = W / W.sum() * A[-1]; e = np.concatenate([[0], np.cumsum(W)]); T = Clay("#FFFBF0"); G = []; hh = .0245 if q > 0 else .0215
         for i in range(16): a = (e[i] + e[i + 1]) / 2; x, y = np.interp(a, A, X), np.interp(a, A, Y); an = math.atan2(np.interp(a + .001, A, Y) - np.interp(a - .001, A, Y), np.interp(a + .001, A, X) - np.interp(a - .001, A, X)); h = hh * H[i]; T.add(rbox((x, y, zc(x) + q * h / 2), (W[i] * .497, .0048, h / 2), .0034, (0, 0, an), -.05 * q), k=.0003); G.append((x, y, zc(x) + q * h * .98))
-        T.add(path(V(G), .0062, .002), "#D5686A", k=.0035, kc=.0012); e_ = empty(parent=s.up); T.mesh(mat(None, .12, coat=1, sss=.12, radius=.003), .0011, e_, "teeth"); return e_
+        T.add(path(V(G) + (0, 0 if q > 0 else .013, q * .003), .0062 if q > 0 else .0090, .002), "#D5686A", k=.0035, kc=.0012); e_ = empty(parent=s.up); T.mesh(mat(None, .12, coat=1, sss=.12, radius=.003), .0011, e_, "teeth"); return e_
     def body_at(s, t):
         A, S = s.alive, s.seed * 23 + 3; sq = s.g("squash", t) + A * .011 * math.sin(2 * PI * (.45 * t + S * .1)); R = Matrix.LocRotScale(Vector(s.at + s.g("loc", t)), Euler((0, 0, math.radians(s.g("turn", t)))), Vector((s.size,) * 3)); l = [math.radians(a + b + A * drift(t, S + i, (1.0, 1.2, .9)[i], .4)) for i, (a, b) in enumerate(zip(s.g("lean", t), s.g("head", t)))]
         return R, Matrix.LocRotScale(None, Euler(l), Vector((1 - sq * .55, 1 - sq * .55, 1 + sq))), sq
@@ -115,19 +116,21 @@ class PotatoRig(Actor):
         if not s.sp: return
         n = len(s.B["loc"]); t = np.arange(n) / HZ - .6; W = np.array([np.array((lambda q: q[0] @ q[1])(s.body_at(x))) for x in t]); s.sim = []
         for i, p in enumerate(s.sp):
-            m = len(p); k = np.linspace(0, 1, m); pk = np.array([at(s.B["perk"], x)[0] for x in t]); L = np.repeat(p[None], n, 0); up = p[0] + (p - p[0]) * (.55, .6, 1.22); L = L + (up - p)[None] * pk[:, None, None]; L[:, :, 0] += .010 * s.alive * (k ** 1.6)[None] * np.array([drift(x, s.seed * 23 + 50 + i, 1, .5) for x in t])[:, None]; G = np.einsum("tij,tnj->tni", W[:, :3, :3], L) + W[:, None, :3, 3]
-            f = np.concatenate([[99, 99], np.linspace(11, 2.6 + .25 * (i % 3), m - 2)])[:, None]; w = 2 * PI * f; X = G[0].copy(); U = np.zeros_like(X); out = np.empty_like(G); ln = np.linalg.norm(np.diff(p, axis=0), axis=1) * s.size
-            for a in range(n):
-                for _ in range(3): U = U + (w * w * (G[a] - X) - 2 * .22 * w * U) / HZ / 3; X = X + U / HZ / 3
-                X[:2], U[:2] = G[a][:2], 0
-                for j in range(2, m): d = X[j] - X[j - 1]; X[j] = X[j - 1] + d / (np.linalg.norm(d) + 1e-9) * ln[j - 1]
-                out[a] = X
+            m = len(p); k = np.linspace(0, 1, m); pk = np.array([at(s.B["perk"], x)[0] for x in t]); D = np.diff(p, axis=0); ld = np.linalg.norm(D, axis=1)[:, None]; D = (D / ld)[None] + pk[:, None, None] * V(0, 0, 1.1) * np.clip(np.arange(1, m) / 5, 0, 1)[None, :, None]; D = D / np.linalg.norm(D, axis=2, keepdims=True) * ld[None]; L = p[0] + np.concatenate([np.zeros((n, 1, 3)), np.cumsum(D, 1)], 1); L[:, :, 0] += .010 * s.alive * (k ** 1.6)[None] * np.array([drift(x, s.seed * 23 + 50 + i, 1, .5) for x in t])[:, None]; G = np.einsum("tij,tnj->tni", W[:, :3, :3], L) + W[:, None, :3, 3]
+            ln = np.linalg.norm(np.diff(p, axis=0), axis=1) * s.size; h = m // 2; Lg = ln.sum(); o = [G[0][h].copy(), G[0][-1].copy()]; u = [np.zeros(3), np.zeros(3)]; out = np.empty_like(G); k2 = k[:, None]
+            for a in range(n):   # two springs, one in the middle and a slower one at the tip; everything between them is one smooth bend, so nothing can fold
+                E = []
+                for j, (c, f, z, top) in enumerate(((h, 6.2 + .5 * (i % 3), .26, .16), (-1, 3.0 + .3 * (i % 3), .20, .55))):
+                    w = 2 * PI * f
+                    for _ in range(2): u[j] = u[j] + (w * w * (G[a, c] - o[j]) - 2 * z * w * u[j]) / HZ / 2; o[j] = o[j] + u[j] / HZ / 2
+                    e = o[j] - G[a, c]; E.append(e * min(1, top * Lg / (np.linalg.norm(e) + 1e-9)))
+                X = G[a] + (8 * E[0] - E[1]) * k2 ** 2 + (2 * E[1] - 8 * E[0]) * k2 ** 3; D = np.diff(X, axis=0); out[a] = X[0] + np.vstack([[0, 0, 0], np.cumsum(D / (np.linalg.norm(D, axis=1)[:, None] + 1e-9) * ln[:, None], 0)])
             I = np.linalg.inv(W); s.sim.append(np.einsum("tij,tnj->tni", I[:, :3, :3], out) + I[:, None, :3, 3])
     def apply(s, t):
         R, U, sq = s.body_at(t); s.root.matrix_basis, s.up.matrix_basis = R, U; A, S = s.alive, s.seed * 23 + 3; g = s.g; gr = float(g("grin", t)); op = max(g("mouth", t), 0) * (1 - np.clip(gr, 0, 1)); cu = g("smile", t) + A * drift(t, S + 20, .04); wi, sk, pr = g("wide", t), g("skew", t), g("press", t); m = s.shape(op, wi, cu, sk, gr)
         for k, n in s.hole.items(): n.outputs[0].default_value = float(m[k])
-        s.lips.set(s.liplines(op, wi, cu, sk, pr, gr)); s.tongue.hide_render = op < .12; s.tongue.location = (0, float(s.y(0, MZ)) + .026, MZ - m["o"] * .60); s.tongue.scale = (.022 * wi, .018, .003 + op * .010)
-        for e in s.teeth: e.location = (0, 0, 0); [setattr(o, "hide_render", gr < .06) for o in e.children]
+        s.lips.set(s.liplines(op, wi, cu, sk, pr, gr)); s.tongue.hide_render = bool(op < .12); s.tongue.location = (0, float(s.y(0, MZ)) + .026, MZ - m["o"] * .60); s.tongue.scale = (.022 * wi, .018, .003 + op * .010)
+        for e in s.teeth: e.location = (0, 0, 0); [setattr(o, "hide_render", bool(gr < .06)) for o in e.children]
         k = {a: at(b, t) for a, b in s.B.items()}; j = A * np.array([drift(t, S + 30 + i, .003 if i < 3 else .04, .55) for i in range(9)]); k["handL"] = k["handL"] + j; k["handR"] = k["handR"] + j[::-1][[6, 7, 8, 3, 4, 5, 0, 1, 2]] * ([1] * 9)
         s.arms.set(s.armlines(k)); [place(s.palm[q], frame(x=np.cross(n, d) * i, y=d), w + d * HL * .30) for q, (w, d, n, i) in s.H.items()]
         for q in "LR": s.palm[q].matrix_basis = s.palm[q].matrix_basis @ Matrix.Diagonal((HL * .27, HL * .34, HL * .16, 1)); k["foot" + q] = k["foot" + q] + ((0, 0, 0) if s.stand else A * V(drift(t, S + 41, .004), .014 * math.sin(2 * PI * .8 * t + (q == "L") * 2.6), 0))
@@ -136,7 +139,7 @@ class PotatoRig(Actor):
         for i, n in enumerate("LR"):
             ul, ll = g("lid" + n, t); gx, gy = g("gaze" + n, t) + A * V(1.4 * round(drift(t, S + 60, 1, .8)), round(drift(t, S + 61, 1, .7))); tw = g("twitch", t) * (i == 1) * (.5 + .5 * math.sin(2 * PI * 13 * t)); ul, ll = lerp(ul + gy * .45, -6, max(bl, tw * .5)), lerp(ll, -10, max(bl, tw * .3)); a, c = lid_turn(ul, ll); o = s.eo[n]; place(s.lids[n][0], a, o); place(s.lids[n][1], c, o); E = s.eye[n]; E.rotation_euler = (math.radians(-gy), 0, math.radians(gx)); E.color = (min(.40 * pu, .62), 0, 0, 1)
             for x, (d, h_) in zip(s.gl[n], (((-.40, -.82, min(.44, math.sin(math.radians(max(ul - 14, 2))))), ul < 18), ((.40, -.84, -.34), bl > .3))): x.location = o + unit(d) * s.er * .985; x.hide_render = bool(h_)
-            v = float(td[i]); D = s.drops[n]; D.hide_render = v < .02 or v > .97; q = -1 if n == "L" else 1; x, z = o[0] + q * (.012 + .012 * v), o[2] - s.er * .86 - v * .105; D.location = (x, float(s.y(x, z)) - .004, z); e = min(v * 14, 1); D.scale = (.0085 * e, .0065 * e, (.0115 + .003 * math.sin(v * 3)) * e)
+            v = float(td[i]); D = s.drops[n]; D.hide_render = bool(v < .02 or v > .97); q = -1 if n == "L" else 1; x, z = o[0] + q * (.012 + .012 * v), o[2] - s.er * .86 - v * .105; D.location = (x, float(s.y(x, z)) - .004, z); e = min(v * 14, 1); D.scale = (.0085 * e, .0065 * e, (.0115 + .003 * math.sin(v * 3)) * e)
         if s.sp:
             P = [at(q, t) for q in s.sim]; s.sprouts.set([(p, np.linspace(.0072, .0034, 13)) for p in P])
             for o, i, n, tw, a, z in s.leaf: p = P[i]; d = unit(p[n] - p[n - 2]); e = unit(np.cross(d, (0, 1, .2))); f = np.cross(d, e); sd = math.cos(tw) * e + math.sin(tw) * f; q = unit(d * math.cos(a) + sd * math.sin(a)); M = frame(x=unit(np.cross((0, -1, 0), q)), z=q); place(o, M * z, p[n])
