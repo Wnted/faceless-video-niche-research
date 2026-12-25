@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1042,
-  "ripe": 19,
+  "baseline": 1015.5,
+  "ripe": 21,
   "judged": true,
   "hits": [],
   "flops": [
@@ -63,11 +63,11 @@
   "idea_switch": false,
   "judged_on": "engaged",
   "baseline_engaged": 477,
-  "last_updated": "2026-12-24T12:31:00.430775+00:00"
+  "last_updated": "2026-12-25T12:16:10.274685+00:00"
  },
  "facts": {
-  "baseline": 549.0,
-  "ripe": 14,
+  "baseline": 537.0,
+  "ripe": 16,
   "judged": true,
   "hits": [
    {
@@ -121,7 +121,7 @@
   "idea_switch": false,
   "judged_on": "engaged",
   "baseline_engaged": 121.5,
-  "last_updated": "2026-12-24T12:31:00.824010+00:00"
+  "last_updated": "2026-12-25T12:16:10.656064+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -130,7 +130,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-24T12:31:00.922787+00:00"
+  "last_updated": "2026-12-25T12:16:10.751032+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -139,6 +139,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-24T12:31:01.021296+00:00"
+  "last_updated": "2026-12-25T12:16:10.818158+00:00"
  }
 }
