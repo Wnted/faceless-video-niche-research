@@ -1,5 +1,6 @@
 """Craig part one, team C: pictures 47 and 48 (the office), then the rest of the list in docs/craig-guide.md.
-  taskset -c 3 python src/series_film.py c --out OUT --shots x47,x48 --samples 8 --blur .35"""
+  taskset -c 3 python src/series_film.py c --out OUT --shots x47,x48 --samples 8 --blur .35
+  the sounds of x47 and x48 (series_tools.py sound --pictures 47,48 --fx ...): 0.04:squish:-22,0.52:whip:-15,0.62:whip:-17,0.74:low_blup:-12,0.84:pat:-7,1.31:pat:-7,1.70:pat:-7,1.38:tap:-24,1.84:tap:-24,2.12:low_blup:-14,2.24:blup:-19,2.30:tap:-20,2.76:tap:-17,3.33:blup:-17,4.20:squish:-13,4.36:zip_up:-12,4.50:bell:-9,4.773:tap:-19"""
 from series_office import *
 from series_voice import Voice
 
