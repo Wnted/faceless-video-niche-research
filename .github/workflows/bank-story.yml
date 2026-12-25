@@ -10,7 +10,7 @@ jobs:
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    outputs: {stage: "${{ steps.r.outputs.stage }}", scale: "${{ steps.r.outputs.scale }}", samples: "${{ steps.r.outputs.samples }}", only: "${{ steps.r.outputs.only }}", from: "${{ steps.r.outputs.frames_from }}", parts: "${{ steps.r.outputs.parts }}", n: "${{ steps.r.outputs.n }}"}
+    outputs: {stage: "${{ steps.r.outputs.stage }}", scale: "${{ steps.r.outputs.scale }}", samples: "${{ steps.r.outputs.samples }}", only: "${{ steps.r.outputs.only }}", from: "${{ steps.r.outputs.frames_from }}", parts: "${{ steps.r.outputs.parts }}", n: "${{ steps.r.outputs.n }}", look: "${{ steps.r.outputs.look }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -21,7 +21,7 @@ jobs:
           import json
           r = json.load(open("scripts/bank/run.json")); n = int(r.get("machines", 8)); assert r["stage"] in ("voice", "look", "full")
           for k in ("stage", "scale", "samples", "only", "frames_from"): print(f"{k}={r.get(k, '')}")
-          print(f"n={n}"); print("parts=" + json.dumps(list(range(n))))
+          print(f"n={n}"); print(f"look={r.get('look', 2)}"); print("parts=" + json.dumps(list(range(n))))
           P
       - if: steps.r.outputs.stage == 'voice'
         run: |
@@ -43,11 +43,11 @@ jobs:
         with: {python-version: "3.13"}
       - run: APT_LIMITS="200 300" bash scripts/apt_install.sh libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
       - run: pip install -q bpy==5.3.1 numpy
-      - env: {STAGE: "${{ needs.plan.outputs.stage }}", SCALE: "${{ needs.plan.outputs.scale }}", SAMPLES: "${{ needs.plan.outputs.samples }}", ONLY: "${{ needs.plan.outputs.only }}", N: "${{ needs.plan.outputs.n }}", PART: "${{ matrix.part }}"}
+      - env: {STAGE: "${{ needs.plan.outputs.stage }}", SCALE: "${{ needs.plan.outputs.scale }}", SAMPLES: "${{ needs.plan.outputs.samples }}", ONLY: "${{ needs.plan.outputs.only }}", N: "${{ needs.plan.outputs.n }}", PART: "${{ matrix.part }}", LOOK: "${{ needs.plan.outputs.look }}"}
         shell: bash
         run: |
           mkdir -p frames; A="--words scripts/bank/words.json --out frames --scale $SCALE --samples $SAMPLES"; [ -n "$ONLY" ] && A="$A --only $ONLY"
-          if [ "$STAGE" = look ]; then A="$A --look 2 --part $PART/$N"; else A="$A --frames $PART::$N"; fi
+          if [ "$STAGE" = look ]; then A="$A --look $LOOK --part $PART/$N"; else A="$A --frames $PART::$N"; fi
           set -o pipefail; python src/bank_shots.py $A 2>&1 | grep -v -E "Saved|WARN"
       - uses: actions/upload-artifact@v4
         if: always()

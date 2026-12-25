@@ -1,1 +1,1 @@
-{"stage": "full", "scale": 1, "samples": 14, "machines": 16, "only": "unread,evidence", "frames_from": "51686069214"}
+{"stage": "look", "scale": 0.5, "samples": 14, "machines": 4, "look": 7, "only": "cash9,page,bill,percent"}

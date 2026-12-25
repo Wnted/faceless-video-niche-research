@@ -109,13 +109,24 @@ def letter():
         f.pose(body(t)); aim(c, mix((-.40, -1.15, .80), (-.26, -.88, .62), ez(q)), (.05, .06, mix(.22, .09, ez(q * 1.6))), fstop=5.6, focus=(0, .1, .03))
     return up
 
-@shot
-def advert():
+def advert_():
     dim("#141a22", .6); flat(); e = empty((.0, -.36, .985), (math.radians(74), 0, 0)); w, h = .21, .297; sheet(w, h, mat("#b8191b", .35, coat=.5), parent=e, curl=.05); z = .012
     text("A CARD FOR YOU", .0165, mat("#f4e9d2", .5, emit=.15), (0, .118, z), parent=e, f=BLACK); text("ONLY", .017, mat("#ffd66b", .5, emit=.2), (0, .086, z), parent=e, f=BLACK); text("12.9%", .058, mat("#ffffff", .5, emit=.35), (-.007, .040, z), parent=e, f=BLACK); text("*", .04, mat("#ffd66b", .5, emit=.3), (.088, .050, z), parent=e, f=BLACK); k = card(e); k.location = (0, -.052, z + .004); k.rotation_euler = (0, 0, .14); text("* see the tiny print", .0062, mat("#f0c9bd", .6, emit=.1), (0, -.135, z), parent=e, f=SANS)
     f = Figure("man", loc=(0, 0, SZ)); area((-.6, -1.2, 1.7), (0, -.2, 1.1), 14, .5, "#ffd9b0"); area((.9, .5, 1.9), (0, 0, 1.2), 22, .5, "#6b9cf2"); c = cam(60)
+    return c, lambda t, face: f.pose(body(t, 4, 12, 0, 6, True), {sd: dict(to=(s * .150, -.225, 1.40), pole=(s * .6, .1, 1.0), dir=(-s * .15, -.75, .65), palm=(-s * 1, 0, .1), curl=.45, thumb=.5) for sd, s in (("L", 1), ("R", -1))}, face, (0, 14))
+
+@shot
+def advert():
+    c, hold = advert_()
+    def up(q, t): hold(t, fmix("hm", "smile", ph(q, .3, .9))); aim(c, mix((.14, -1.62, 1.30), (.05, -1.32, 1.24), ez(q)), (0, -.3, 1.04), roll=mix(-3, 1, q), fstop=5, focus=(0, -.34, 1.05))
+    return up
+
+@shot
+def percent():
+    """Close on the number he was promised; on the last word the look drops to the line under it."""
+    c, hold = advert_()
     def up(q, t):
-        f.pose(body(t, 4, 12, 0, 6, True), {sd: dict(to=(s * .150, -.225, 1.40), pole=(s * .6, .1, 1.0), dir=(-s * .15, -.75, .65), palm=(-s * 1, 0, .1), curl=.45, thumb=.5) for sd, s in (("L", 1), ("R", -1))}, blink(fmix("hm", "smile", ph(q, .2, .7)), t, (.9,)), (0, 14)); aim(c, mix((.14, -1.62, 1.30), (.05, -1.32, 1.24), ez(q)), (0, -.3, 1.04), roll=mix(-3, 1, q), fstop=5, focus=(0, -.34, 1.05))
+        k = ph(q, .66, .90); hold(t, FACES["smile"]); a = mix((.05, -.93, 1.17), (.035, -.80, 1.135), ez(q / .66)); b = (.012, -.70, .985); aim(c, mix(a, b, k), mix((.004, -.355, 1.020), (.0, -.398, .858), k), roll=mix(mix(-6, -3, q), 2, k), fstop=5, focus=mix((0, -.35, 1.02), (0, -.398, .858), k), lens=mix(60, 82, k))
     return up
 
 def glass(parent, r=.05):
@@ -209,11 +220,12 @@ def pile(n, seed):
 def cash_table():
     dim("#0e131b", .4); box(4, 3, .04, wood("#3b2314", .32), (0, 0, -.021), bev=0); area((-.9, -.4, 1.1), (0, 0, .1), 26, .35, "#ffcf95"); area((1.0, .5, .9), (0, 0, .1), 24, .5, "#6d9bf0")
 
+CASH = (0, .16, .30, .43, .55, .66)   # when each bundle lands; the first one on the cut, so the table is never empty
 @shot
 def cash9():
     cash_table(); pl = pile(6, 1); o = [cash(None, i) for i in range(6)]; c = cam(50)
     def up(q, t):
-        for i, (x, y, z, r) in enumerate(pl): at = .10 + .11 * i; h = drop(q, at, .6, .16); o[i].location = (x, y, z + h); o[i].rotation_euler = (h * .8, h * .5, r + h)
+        for i, (x, y, z, r) in enumerate(pl): at = CASH[i]; h = drop(q, at, .6, .14); o[i].location = (x, y, z + h); o[i].rotation_euler = (h * .8, h * .5, r + h)
         aim(c, mix((-.30, -.52, .40), (-.20, -.38, .30), ez(q)), (0, 0, .025), roll=-3)
     return up
 
@@ -403,31 +415,49 @@ def door():
         k = ph(q, .0, .5); y = mix(-1.35, -.75, k); f.root.location = (-.05, y, .02 * abs(math.sin(q * 14)) * (1 - k)); tw = ph(q, .66, .95); f.pose(body(t, 2, 2, 62 * tw, 0, twist=14 * tw), {"L": dict(to=(.27, -.05, .86)), "R": dict(to=(-.25, -.16, .92), dir=(0, -.5, -1), palm=(1, 0, 0), curl=.5)}, FACES["sly"], (22 * tw, 0)); d["root"].location = (.25, y + .14, .80); d["root"].rotation_euler = (PI / 2, 0, PI / 2 + .3); aim(c, mix((.0, -3.9, 1.35), (.0, -3.3, 1.38), ez(q)), (0, -.5, 1.28))
     return up
 
+PAGE2 = dict(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO")
+class Leaf:
+    """A page that can be turned over its left side like in a book. Everything printed on it bends with it."""
+    def __init__(s, d, w=.21, h=.297, z=.0024):
+        s.w, s.h, s.z, s.o = w, h, z, []; bpy.data.objects.remove(d["sheet"]); sheet(w, h, paper(), parent=d["root"], n=60); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); inv = d["root"].matrix_world.inverted()
+        for o in [x for x in d["root"].children_recursive if x.type in ("MESH", "FONT", "CURVE")]:
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(inv @ o.matrix_world); n = link(bpy.data.objects.new("leaf", me)); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); s.o.append((me, v.reshape(-1, 3).copy())); bpy.data.objects.remove(o)
+    def bend(s, p, k):
+        """p = points on the flat page, k = 0 flat .. 1 turned. The outer lower corner goes first, the fold follows."""
+        p = np.asarray(p, float); a = np.clip(p[:, 0] + s.w / 2, 0, s.w); v = p[:, 1] / s.h + .5; u = (np.arange(24) + .5) / 24
+        def ang(r, v): x = np.clip(k * 2.0 - .30 * v - .70 * (1 - r), 0, 1); return math.pi * x * x * (3 - 2 * x)
+        A = ang(a[:, None] * u / s.w, v[:, None]); e = ang(a / s.w, v); return np.stack([-s.w / 2 + a * np.cos(A).mean(1) - p[:, 2] * np.sin(e), p[:, 1], s.z + a * np.sin(A).mean(1) + p[:, 2] * np.cos(e)], 1)
+    def turn(s, k):
+        for me, v in s.o: me.vertices.foreach_set("co", s.bend(v, k).astype(np.float32).ravel()); me.update()
+
 @shot
 def page():
-    dim("#100e0c", .35); box(6, .1, 5, mat("#3e372d", .9, var=.2), (0, 1.6, 2), bev=0); f = Figure("man", "court", loc=(0, 0, 0)); d = contract(signed=0, curl=-.10); d2 = contract(curl=-.10, rows=[("CANCEL ME", "$180,000", "#8c1610")], title="PAGE TWO"); [x["sheet"].data.materials.__setitem__(0, mat(PAPER, .85, emit=.10)) for x in (d, d2)]; area((-1.0, -1.0, 2.0), (0, -.1, 1.70), 7, .4, "#ffd6a8"); area((1.1, .7, 2.0), (0, 0, 1.6), 30, .4, "#6d97ee"); l = area((0, -.5, 1.28), (0, -.1, 1.6), 1, .2, "#fff0d0"); c = cam(68)
+    """He turns page one: his fingers take the corner, and PAGE TWO lies under it."""
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); contract(**PAGE2); one = Leaf(contract(rows=HISROWS, signed=2)); f = Figure("man", "court", loc=(.10, -.64, -1.02), turn=180, hair=False); area((-.35, .35, .50), (0, 0, 0), 8, .25, "#ffdca8"); area((.5, -.1, .5), (0, 0, 0), 4, .4, "#8fb0f0"); c = cam(50)
     def up(q, t):
-        k = ph(q, .22, .55); base = Vector((0, -.34, 1.31)); d2["root"].location = base; d2["root"].rotation_euler = (math.radians(32), 0, PI); d["root"].location = base + Vector((mix(0, .13, k), -.004 - .05 * math.sin(k * 3.1), .005 + .05 * math.sin(k * 3.1))); d["root"].rotation_euler = (math.radians(32), 2.4 * k, PI); d["root"].scale = (1, 1, 1) if k < .97 else (.001,) * 3; l.data.energy = .7 * k
-        f.pose(body(t, 5, 17, 0, 0), {"R": dict(to=(-.13, -.22, 1.27), pole=(-.6, .1, .9), dir=(.1, -.85, .45), palm=(.9, 0, .5), curl=.5), "L": dict(to=mix((.13, -.22, 1.27), (.19, -.26, 1.33), k), pole=(.6, .1, .9), dir=(-.1, -.85, .45), palm=(-.9, 0, .5), curl=.45)}, fmix("hm", "sly", ph(q, .55, .8)), (mix(9, -9, ph(q, .55, .85)), 17)); aim(c, mix((-.16, -1.45, 1.60), (-.08, -1.05, 1.60), ez(q)), (0, -.08, 1.50), fstop=3.5, focus=(0, -.13, 1.6))
+        k = ph(q, .12, .66); one.turn(k); w = Vector(one.bend([(.099, -.120, 0)], k)[0]); off = ph(q, .62, .86); w += Vector((-.10, -.34, .06)) * off; h = w + Vector((.05, -.10, .06)); pose = body(t, 34, 10)
+        for _ in range(4):   # thumb under the page, first two fingers on it
+            f.pose(pose, {"R": dict(to=f.L(h), pole=f.L((.75, -.45, .10)), dir=f.Ld(mix((-.45, .80, -.40), (-.80, .60, -.10), k)), palm=f.Ld(mix((-.15, -.45, -.88), (-.60, -.60, -.50), k)), curl=[.25, .38, .42, .55, .60], thumb=.75), "L": dict(to=(.5, 0, .9))}); h += w - f._m() @ Vector((f.p.tip("finger1-3.R") + (f.p.tip("finger2-3.R") + f.p.tip("finger3-3.R")) / 2) / 2)
+        aim(c, mix((.03, -.33, .55), (.0, -.21, .47), ez(q)), mix((.02, -.012, .01), (0, .012, 0), ez(q)), roll=mix(-5, 2, ez(q)), fstop=8, focus=(0, .02, .01))
     return up
 
 @shot
 def clause():
-    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(rows=[("IF THE BANK BREAKS A RULE", "$90,000", "#15161a"), ("IF THE BANK CANCELS", "DOUBLE", "#a5140e")], title="PAGE TWO"); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(41)
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); d = contract(**PAGE2); hl = box(.192, .022, .0004, mat("#e8b92e", .8, emit=.25), (0, .297 * .13, .0008), bev=0); sp = spot((-.25, -.15, .5), (0, .04, 0), 5, 26, "#ffe2ae", r=.02); c = cam(41)
     def up(q, t): k = ph(q, .18, .45); hl.scale = (max(.001, k), 1, 1); hl.location = (-.096 * (1 - k), .297 * .13, .0008); aim(c, mix((-.05, -.24, .40), (.0, -.13, .335), ez(q)), mix((0, .035, 0), (0, .032, 0), ez(q)), roll=mix(6, -2, q), fstop=8, focus=(0, .04, 0))
     return up
 
 @shot
 def bill():
     """Page two adds up: cancelling, plus every rule he says they broke, is the total he sues for. How many rules is not shown, the sources differ."""
-    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); e = empty(); sheet(.21, .297, paper(), parent=e, curl=.004); z = .0014; k, r = ink(), ink("#b3120d"); text("WHAT THE BANK OWES ME", .0112, k, (0, .108, z), parent=e, f=BLACK); box(.188, .0008, .0002, k, (0, .098, z), parent=e, bev=0); rows = []
-    for a, b, y, sz in (("CANCELLED ME", "$180,000", .074, .0150), ("BROKEN RULES", "+ $90,000", .040, .0150), ("", "+ $90,000", .020, .0150), ("", "+ ...", .000, .0150)): g = empty(parent=e); text(a, .0086, k, (-.092, y, z), parent=g, f=SANS, align="LEFT"); text(b, sz, k, (.092, y, z), parent=g, f=BLACK, align="RIGHT"); rows.append(g)
-    text("each time", .0066, k, (-.092, .028, z), parent=rows[1], f=SERIF, align="LEFT"); ln = box(.188, .0016, .0003, r, (0, -.016, z), parent=e, bev=0); T_ = empty(parent=e); text("TOTAL", .0135, r, (-.092, -.036, z), parent=T_, f=BLACK, align="LEFT"); text("OVER", .0085, r, (.092, -.029, z), parent=T_, f=BLACK, align="RIGHT"); text("$700,000", .0320, r, (0, -.062, z), parent=T_, f=BLACK); area((-.35, .30, .42), (0, .02, 0), 6.5, .18, "#ffdca8"); area((.4, -.2, .4), (0, 0, 0), 2.6, .3, "#8fb0f0"); c = cam(50)
+    dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); e = empty(); sheet(.21, .297, paper(), parent=e); z = .0003; k, r = ink(), ink("#b3120d"); text("WHAT THE BANK OWES ME", .0124, k, (0, .116, z), parent=e, f=BLACK); box(.186, .0010, .0002, k, (0, .104, z), parent=e, bev=0); rows = []
+    for a, b, y in (("CANCELLED ME", "$180,000", .084), ("BROKEN RULES", "+ $90,000", .052), ("", "+ $90,000", .030), ("", "+ ...", .010)): g = empty(parent=e); text(a, .0112, k, (-.092, y, z), parent=g, f=BLACK, align="LEFT"); text(b, .0158, k, (.092, y, z), parent=g, f=BLACK, align="RIGHT"); rows.append(g)
+    text("each time", .0105, k, (-.092, .037, z), parent=rows[1], f=SERIFB, align="LEFT"); ln = box(.186, .0018, .0003, r, (0, -.006, z), parent=e, bev=0); T_ = empty(parent=e); text("TOTAL: OVER", .0215, r, (0, -.027, z), parent=T_, f=BLACK); text("$700,000", .0360, r, (0, -.060, z), parent=T_, f=BLACK); area((-.35, .30, .42), (0, .02, 0), 6.5, .18, "#ffdca8"); area((.4, -.2, .4), (0, 0, 0), 2.6, .3, "#8fb0f0"); c = cam(50)
     def up(q, t):
         a = [.0, W(0, 0) + .10, W(3) - .02, W(3) + .10]; tt = W(7) - .01; bt = W(8) - .01
         for g, x in zip(rows, a): u = lin(q, x, x + .05); g.scale = (1, 1, 1) if q >= x or x == 0 else (.001,) * 3; g.location = (0, 0, .05 * (1 - u) ** 2 if x else 0)
         ln.scale = (max(.001, lin(q, tt - .05, tt)), 1, 1); u = lin(q, bt, bt + .05); T_.scale = (1, 1, 1) if q >= bt else (.001,) * 3; T_.location = (0, 0, .08 * (1 - u) ** 2); s = hit(q, bt + .05, .12); v = ph(q, tt - .08, bt + .06)
-        aim(c, mix(mix((-.03, -.10, .52), (.01, -.05, .475), lin(q, 0, tt)), (-.010, -.21, .435 - .03 * lin(q, bt, 1)), v), (0 + .003 * s * math.sin(t * 90), mix(.050, -.048, v) + .003 * s * math.sin(t * 73), 0), roll=mix(3, -2, v), fstop=9, focus=(0, mix(.05, -.05, v), 0))
+        aim(c, mix(mix((-.03, -.10, .60), (.0, -.06, .57), lin(q, 0, tt)), (.0, -.12, .550 - .018 * lin(q, bt, 1)), v), (.003 * s * math.sin(t * 90), mix(.034, .006, v) + .003 * s * math.sin(t * 73), 0), roll=mix(3, -2, v), fstop=11, focus=(0, .02, 0))   # the whole width of the sheet stays in the picture
     return up
 
 @shot
@@ -533,7 +563,7 @@ def theend():
 
 
 # (line, word) where each shot begins
-CUTS = [("rewrite", 0, 0), ("signed", 0, 3), ("hero", 0, 7), ("block", 1, 0), ("letter", 1, 2), ("advert", 1, 8), ("tiny", 2, 9), ("bin_", 3, 0), ("scanner_", 3, 6), ("scanlight", 4, 0), ("terms", 5, 0), ("creative", 6, 0), ("fine", 6, 4), ("cash9", 6, 11), ("cut", 7, 0), ("double", 8, 0), ("signs", 9, 0),
+CUTS = [("rewrite", 0, 0), ("signed", 0, 3), ("hero", 0, 7), ("block", 1, 0), ("letter", 1, 2), ("advert", 1, 8), ("percent", 2, 4), ("tiny", 2, 9), ("bin_", 3, 0), ("scanner_", 3, 6), ("scanlight", 4, 0), ("terms", 5, 0), ("creative", 6, 0), ("fine", 6, 4), ("cash9", 6, 11), ("cut", 7, 0), ("double", 8, 0), ("signs", 9, 0),
         ("mails", 9, 4), ("office_", 10, 0), ("unread", 10, 8), ("card_lands", 11, 0), ("overdue", 12, 0), ("kill", 12, 7), ("court_", 12, 13), ("slide", 13, 0), ("realize", 13, 5), ("signature", 13, 9), ("judge_", 14, 0), ("pays", 15, 0), ("door", 16, 0), ("page", 17, 0), ("clause", 18, 0), ("bill", 18, 4), ("lookup", 19, 5),
         ("wall", 19, 9), ("tweet", 20, 0), ("bars", 20, 10), ("evidence", 21, 0), ("dropped", 22, 0), ("secret", 22, 7), ("newcard", 23, 0), ("debit", 24, 0), ("theend", 25, 0), ("readers", 25, 4)]
 
@@ -543,7 +573,7 @@ def plan(words):
     return [{"shot": c[0], "f0": a, "f1": b, "q": [round((w[1] * FPS - a) / (b - a), 3) for w in ws if a - 2 <= w[1] * FPS < b - 1]} for c, a, b in zip(CUTS, f, f[1:])]
 
 # The picture moved up (part of its height) and the lens widened, so that what matters stays over the captions and the app's own text
-FRAME = {"hero": (.10, 1), "unread": (.13, 1), "rewrite": (.07, 1), "signed": (.10, 1), "realize": (.11, 1), "signature": (.10, 1), "bill": (.12, 1), "clause": (.06, 1), "mails": (.05, 1), "double": (.04, 1), "advert": (.06, 1), "scanner_": (.20, .74), "creative": (.12, 1), "signs": (.08, 1), "office_": (.13, 1), "card_lands": (.27, .84), "overdue": (.05, 1), "kill": (.24, .80), "readers": (.10, 1), "slide": (.12, 1), "judge_": (.17, 1), "wall": (.10, 1), "evidence": (.17, 1), "dropped": (.12, 1), "theend": (.06, 1), "newcard": (.18, 1)}
+FRAME = {"hero": (.10, 1), "unread": (.13, 1), "rewrite": (.07, 1), "signed": (.10, 1), "realize": (.11, 1), "signature": (.10, 1), "bill": (.12, 1), "clause": (.06, 1), "mails": (.05, 1), "double": (.04, 1), "advert": (.06, 1), "percent": (.10, 1), "page": (.08, 1), "scanner_": (.20, .74), "creative": (.12, 1), "signs": (.08, 1), "office_": (.13, 1), "card_lands": (.27, .84), "overdue": (.05, 1), "kill": (.24, .80), "readers": (.10, 1), "slide": (.12, 1), "judge_": (.17, 1), "wall": (.10, 1), "evidence": (.17, 1), "dropped": (.12, 1), "theend": (.06, 1), "newcard": (.18, 1)}
 
 def render(pl, ks, out, scale, samples, only=()):
     out = Path(out); out.mkdir(parents=True, exist_ok=True); by = {}
