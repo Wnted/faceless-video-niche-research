@@ -8,10 +8,22 @@ on:
 permissions: {contents: read}
 concurrency: {group: series-voice, cancel-in-progress: true}
 jobs:
+  pick:   # only the readings this push changed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {r: "${{ steps.p.outputs.r }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - id: p
+        run: |
+          f=$(git diff --name-only HEAD~1 HEAD -- scripts/series/voice | xargs -r -n1 basename -s .json)
+          echo "r=$(printf '%s\n' ${f:-$(ls scripts/series/voice | sed 's/.json$//')} | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
   speak:
+    needs: pick
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    strategy: {fail-fast: false, matrix: {r: [craig-1-cook, craig-1-guest, craig-1-potato]}}
+    strategy: {fail-fast: false, matrix: {r: "${{ fromJSON(needs.pick.outputs.r) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

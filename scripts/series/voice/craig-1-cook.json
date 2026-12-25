@@ -5,20 +5,26 @@
  "cast": {
   "G": {
    "voice": "A tiny, furious ninety year old British grandmother with a croaky, scratchy, bossy cartoon voice. Talks fast."
+  },
+  "Y": {
+   "voice": "A broad, dead tired forty-six year old head chef: a low, rough, raspy female voice, dry as dust. Deep for a woman, never sweet."
   }
  },
  "lines": [
   {
-   "who": "G",
-   "text": "Shit.",
-   "say": "Shit.",
-   "how": "Now dead tired after nineteen years in a kitchen: quiet, low, flat, one word, muttered to herself. Not shouting."
+   "who": "Y",
+   "text": "Well, shit.",
+   "how": "She mutters it to herself after nineteen years in the same kitchen: quiet, flat, resigned. Not shouting, no laugh."
   },
   {
    "who": "G",
+   "text": "Well, shit.",
+   "how": "She mutters it to herself after nineteen years in the same kitchen: quiet, flat, resigned. Not shouting, no laugh."
+  },
+  {
+   "who": "Y",
    "text": "Shit.",
-   "say": "Oh... shit.",
-   "how": "Now dead tired after nineteen years in a kitchen: quiet, low, flat, a word muttered to herself. Not shouting."
+   "how": "She mutters it to herself after nineteen years in the same kitchen: quiet, flat, resigned. Not shouting, no laugh."
   }
  ]
 }
