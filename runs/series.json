@@ -1,57 +1,9 @@
 {
  "ep": "ep1",
- "tests": [
-  [
-   "old-full-20",
-   "--shots s4 --only 30,31,32,33,34 --size 1 --samples 20 --slow"
-  ],
-  [
-   "full-16",
-   "--shots s4 --only 30,31,32,33,34 --size 1 --samples 16"
-  ],
-  [
-   "full-8",
-   "--shots s4 --only 30,31,32,33,34 --size 1 --samples 8"
-  ],
-  [
-   "s67-16",
-   "--shots s4 --only 30,31,32,33,34 --size .6667 --samples 16"
-  ],
-  [
-   "s67-8",
-   "--shots s4 --only 30,31,32,33,34 --size .6667 --samples 8"
-  ],
-  [
-   "s67-4",
-   "--shots s4 --only 30,31,32,33,34 --size .6667 --samples 4"
-  ],
-  [
-   "s50-16",
-   "--shots s4 --only 30,31,32,33,34 --size .5 --samples 16"
-  ],
-  [
-   "s67-8-blur",
-   "--shots s4 --only 30,31,32,33,34 --size .6667 --samples 8 --blur .5"
-  ],
-  [
-   "s67-8-s1",
-   "--shots s1 --only 8,9,10,11 --size .6667 --samples 8"
-  ],
-  [
-   "s67-8-s2",
-   "--shots s2 --only 24,25,26,27 --size .6667 --samples 8"
-  ],
-  [
-   "s67-8-s3",
-   "--shots s3 --only 12,13,14,15 --size .6667 --samples 8"
-  ],
-  [
-   "eevee-full-16",
-   "--shots s4 --only 30,31,32 --size 1 --samples 16 --engine BLENDER_EEVEE"
-  ],
-  [
-   "eevee-67-8",
-   "--shots s4 --only 30,31,32 --size .6667 --samples 8 --engine BLENDER_EEVEE"
-  ]
- ]
+ "shots": "s1,s2,s3,s4",
+ "size": 0.6667,
+ "samples": 8,
+ "step": 1,
+ "blur": 0.35,
+ "machines": 16
 }

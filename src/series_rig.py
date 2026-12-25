@@ -101,7 +101,7 @@ class CraigRig(Actor):
     def expand(s, k, v):
         two = lambda x: x if hasattr(x[0], "__len__") else (x, x)
         if k == "stalks": v = STALKS[v] if isinstance(v, str) else v; return [("stalkL", unit(v[0])), ("stalkR", unit(v[1]))]
-        if k == "feel": v = (v, v) if isinstance(v, str) or not isinstance(v, (tuple, list)) or np.ndim(v) == 2 else v; return [("feel" + q, np.ravel(V(FEEL[x] if isinstance(x, str) else x) * (i, 1, 1))) for q, i, x in zip("LR", (-1, 1), v)]
+        if k == "feel": v = (v, v) if isinstance(v, str) or len(v) != 2 else v; return [("feel" + q, np.ravel(V(FEEL[x] if isinstance(x, str) else x) * (i, 1, 1))) for q, i, x in zip("LR", (-1, 1), v)]
         if k == "gaze": v = two(v); return [("gazeL", v[0]), ("gazeR", v[1])]
         if k == "lids": v = two(v); return [("lidL", v[0]), ("lidR", v[1])]
         if k == "roll": return [("rollL", v[0]), ("rollR", v[1])]
@@ -124,7 +124,7 @@ class CraigRig(Actor):
         # head: mouth, stalks, eyes with lids, feelers
         s.head = Skin(by("head")[0]); s.y0 = float(s.head.v[(np.abs(s.head.v[:, 0]) < .02) & (np.abs(s.head.v[:, 2] + .017) < .02)][:, 1].min()); s.er = .0290; s.eye = {}; sh = mat(shell, .34, coat=.5, sss=.05, radius=.004); V_ = Skin(by("stalks")[0]); J_ = Skin(by("stalk joints")[0]); eyes, gl = by("eye"), by("glint"); s.stalk, s.S0, s.lids = {}, {}, {}
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))): s.S0[n] = s.stalkline(q, unit(STALKS["up"][i])); s.eye[n] = (eyes[i], gl[i]); s.lids[n] = (lid(s.er, sh, s.he), lid(s.er, sh, s.he, 1.06))
-        def sw(P): out = np.zeros((len(P), 14)); [out.__setitem__((slice(None), slice(i * 7, i * 7 + 7)), (lambda A: (A.__setitem__(np.linalg.norm(P - s.S0[n][-1], axis=1) < s.er * 1.18, np.eye(7)[6]), A)[1])(along(P, s.S0[n])) * ((P[:, 0] < 0) == (i == 0))[:, None]) for i, n in enumerate("LR")]; return out
+        def sw(P): out = np.zeros((len(P), 14)); [out.__setitem__((slice(None), slice(i * 7, i * 7 + 7)), (lambda A, k: A * (1 - k) + np.eye(7)[6] * k)(along(P, s.S0[n]), sm((s.er * 1.50 - np.linalg.norm(P - s.S0[n][-1], axis=1)) / (s.er * .32))[:, None]) * ((P[:, 0] < 0) == (i == 0))[:, None]) for i, n in enumerate("LR")]; return out
         s.stalks = V_; s.sj = J_; V_.W, J_.W = sw(V_.v), sw(J_.v); w = [o for o in by("tubes") if o.parent == s.he]; s.whip, s.F0 = {}, {}
         for i, n in enumerate("LR"): s.F0[n] = s.feelerline(n, np.ravel(V(FEEL["rest"]) * ((-1, 1)[i], 1, 1)), cut=False); s.whip[n] = Skin(w[i * 2], along(np.empty((0, 3)), s.F0[n])); s.whip[n].W = along(s.whip[n].v, s.F0[n])
         s.objs += [o for q in s.lids.values() for o in q]
@@ -144,7 +144,7 @@ class CraigRig(Actor):
             if isinstance(x, Skin): k = copy.copy(x); k.o = new[x.o]; return k
             if isinstance(x, dict): return {a: m(b) for a, b in x.items()}
             return type(x)(m(b) for b in x) if isinstance(x, (tuple, list)) else x
-        [setattr(n, a, m(b)) for a, b in vars(s).items() if a not in ("objs", "after", "B", "fee", "swing")]; n.objs = list(new.values()); return n
+        [setattr(n, a, m(b)) for a, b in vars(s).items() if a not in ("objs", "after", "B", "fee", "swing", "seed", "at", "short", "size")]; n.objs = list(new.values()); return n
     def stalkline(s, q, d, reach=1.0): a = V(q * .047, -.026, .044); d = unit(d); e = a + d * .056 * reach + V(0, -.008, 0) * sm((d[2] - .3) / .4); o = e + d * .017; m = (a + e) / 2 + V(q * .004, .004, 0); return np.vstack([bez([a, m, e], 6), o])
     def feelerline(s, n, w, cut=True):
         q = -1 if n == "L" else 1; w = V(w).reshape(-1, 3); a = V(q * .066, -.040, -.004); m = lerp(a, w[0], .52) + V(q * .010, -.008, -.004); p = bez(w, 14)
@@ -164,7 +164,8 @@ class CraigRig(Actor):
             L = np.array([s.feelerline(q, at(s.B["feel" + q], x) + s.alive * .010 * np.repeat(np.linspace(0, 1, 5) ** 1.5, 3) * [drift(x, s.seed * 17 + 40 + 5 * i + j % 3, 1, .5) for j in range(15)]) for x in t]); G = np.einsum("tij,tnj->tni", H[:, :3, :3], L) + H[:, None, :3, 3]; m = L.shape[1]
             f = np.concatenate([[99, 99, 99], np.linspace(9, 2.3, m - 3)])[:, None]; w = 2 * PI * f; X = G[0].copy(); U = np.zeros_like(X); out = np.empty_like(G); ln = np.linalg.norm(np.diff(L, axis=1), axis=2) * s.hs * s.size
             for k in range(n):
-                for _ in range(3): dt = 1 / HZ / 3; U = U + (w * w * (G[k] - X) - 2 * .26 * w * U) * dt; X = X + U * dt
+                for _ in range(3): dt = 1 / HZ / 3; U = U + (w * w * (G[k] - X) - 2 * .34 * w * U) * dt; X = X + U * dt
+                e = X - G[k]; e[3:-1] = .25 * e[2:-2] + .5 * e[3:-1] + .25 * e[4:]; X = G[k] + e   # stiff enough to bend in one arc, never in a zigzag
                 X[:3], U[:3] = G[k][:3], 0
                 for j in range(3, m): d = X[j] - X[j - 1]; X[j] = X[j - 1] + d / (np.linalg.norm(d) + 1e-9) * ln[k, j - 1]
                 out[k] = X
@@ -218,6 +219,8 @@ class HumanRig(Actor):
         if by("legs") and by("shoes"):
             hw, hz = bs["hip"]; f = bs["feet"]; s.legs, s.shoes = Skin(by("legs")[0]), Skin(by("shoes")[0]); s.L0 = {q: (V(q * hw * .52, 0, hz - .06), V(lerp(q * hw * .5, q * f, .5), -.02, hz * .52), V(q * f, 0, .09)) for q in (-1, 1)}
             D = []; [D.extend([seg(s.legs.v, *s.L0[q][:2], bs["leg"][0]), seg(s.legs.v, *s.L0[q][1:], bs["leg"][1])]) for q in (-1, 1)]; X = soft(D, .012); side = s.legs.v[:, 0] > 0; X[side, :2] = 0; X[~side, 2:] = 0; X /= X.sum(1, keepdims=True) + 1e-9; k = sm((hz + .02 - s.legs.v[:, 2]) / .16)[:, None]; s.legs.W = np.concatenate([1 - k, X * k], 1); s.shoes.W = np.stack([s.shoes.v[:, 0] < 0, s.shoes.v[:, 0] >= 0], 1).astype(float)
+        s.skirt = Skin(by("skirt")[0]) if s.legs and by("skirt") else None
+        if s.skirt: v = s.skirt.v; k = sm((bs["hip"][1] - .04 - v[:, 2]) / .30); q = sm((v[:, 0] + .10) / .20); s.skirt.W = np.stack([1 - k, k * (1 - q), k * q], 1)   # an apron is carried by the thighs
         R = by("head")[0].parent; s.head = Skin(by("head")[0]); a, b, c = sp["w"] / 2, sp["d"] / 2, sp["h"] / 2; s.er = sp["eye"][2]; s.mz, s.mw = sp["mouth"][0] * c, sp["mouth"][1] / 2; s.y0 = float(s.head.v[(np.abs(s.head.v[:, 0]) < s.mw) & (np.abs(s.head.v[:, 2] - s.mz) < .02)][:, 1].min()); ey = R["ey"]; s.eo = {n: V(q * sp["eye"][0] * a, ey, sp["eye"][1] * c) for q, n in ((-1, "L"), (1, "R"))}; m = mat(tuple(V(col(sp["skin"])) * .82) if not sp["shadow"] else sp["shadow"], .5, sss=.1)
         s.lids = {n: (lid(s.er, m, R, 1.10), lid(s.er, m, R, 1.09)) for n in "LR"}; e = sorted([o for o in new if o.parent == R and o.type == "MESH" and abs(o.scale[0] - s.er) < 1e-5], key=lambda o: o.location.x); s.eyes = dict(L=e[0], R=e[1]); s.gl = [o for o in new if o.parent == R and o.name.startswith("lathe") and o.scale[0] < s.er * .2]; s.brows = {n: [Skin(o) for k in ("brow", "hairs") for o in by(k) if (np.mean([v.co.x for v in o.data.vertices]) < 0) == (n == "L")] for n in "LR"}
     def bones(s, q, k): sw, sz, sr = s.bs["sh"]; i = -1 if q == "L" else 1; a = V(i * sw, 0, sz - sr * .25); e, w = elbow(a, k[:3], *s.bs["arm"], k[3:6]); d = unit(k[6:9]); n = unit(V(k[9:12]) - d * (V(k[9:12]) @ d)); Z = s.r["Z"]; return Z(a), Z(e), Z(w), frame(x=np.cross(n, d) * i, y=d)
@@ -233,6 +236,7 @@ class HumanRig(Actor):
             up = np.array(U); M, F = [aff(np.eye(3), (0, 0, 0), V(0, 0, bob))], []
             for q in (-1, 1): a0, k0, f0 = s.L0[q]; y, z = gait(ph + (q > 0) * .5, wk, .42, .10); m1, m2, f1 = leg(a0, k0, f0, a0 + V(0, 0, bob), f0 + V(0, y, z), (0, -1, 0)); M += [m1, m2]; F.append(aff(rot((-z * 3.5, 0, 0)), f0, f1))
             s.legs.pose(M); s.shoes.pose(F)
+            if s.skirt: s.skirt.pose([M[0], M[1], M[3]])
         op = max(s.g("mouth", t), 0) * s.OP; sm_, sk, wi = s.g("smile", t) + A * drift(t, S + 50, .03), s.g("skew", t), s.g("wide", t); mw, mz = s.mw, s.mz; ar = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0); s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.OP * .12 * ar(u), lambda u: .0012 + s.OP / 2 * ar(u), lambda u: mz + sm_ * mw * (u * u - .35) + sk * mw * u - op * .12 * ar(u), lambda u: .0009 + op / 2 * ar(u), s.y0 + .045, s.y0 + .085, wi, .045)); bl = s.blinks(t)
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))):
             ul, ll = s.g("lid" + n, t); gx, gy = s.g("gaze" + n, t) + A * V(1.5 * round(drift(t, S + 60, 1, .7)), round(drift(t, S + 61, 1, .6))); ul, ll = lerp(ul + gy * .4, -26, bl), lerp(ll, -28, bl); a, b = lid_turn(ul, ll); place(s.lids[n][0], a, s.eo[n]); place(s.lids[n][1], b, s.eo[n]); s.eyes[n].rotation_euler = (math.radians(-gy), 0, math.radians(gx)); dz, an = s.g("brow", t)[i * 2:i * 2 + 2]; dz += bl * -.003 + A * drift(t, S + 70 + i, .0012, .5)

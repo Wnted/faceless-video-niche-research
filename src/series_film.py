@@ -27,10 +27,13 @@ def frames(ep, a):
     D = Path(a.out) / "raw"; D.mkdir(parents=True, exist_ok=True); k, n = map(int, a.piece.split("/")); mod = importlib.import_module("series_" + ep); todo = [(x, i) for x in (a.shots.split(",") if a.shots else mod.SHOTS) for i in range(0, round(mod.LENGTH[x] * FPS), a.step)]
     m = len(todo); todo = todo[m * k // n:m * (k + 1) // n]; todo = [(x, i) for x, i in todo if (not a.only or i in a.only) and not (D / f"{x}-{i:04d}.png").exists()]   # neighbours stay together, so a machine builds few places
     for x in dict.fromkeys(x for x, _ in todo):
-        reset(); MATS.clear(); t0 = time.time(); S = mod.SHOTS[x](mod.LENGTH[x]); cam = Cam(S["cam"], S.get("focus"), S.get("fstop"), S.get("hand", 1)); setup(a.size, a.samples, a.blur, not a.slow, a.engine); s = bpy.context.scene
+        reset(); MATS.clear(); t0 = time.time(); S = {**mod.SHOTS, **getattr(mod, 'TESTS', {})}[x](mod.LENGTH[x]); cam = Cam(S["cam"], S.get("focus"), S.get("fstop"), S.get("hand", 1)); setup(a.size, a.samples, a.blur, not a.slow, a.engine); s = bpy.context.scene
         for o in S["act"]:
             if hasattr(o, "B") is False and hasattr(o, "act"): raise SystemExit("a figure without act()")
-        def go(sc, _=None): t = sc.frame_current_final / FPS; [o.apply(t) for o in S["act"]]; cam.apply(t)
+        last = [None]
+        def go(sc, _=None):   # Blender asks up to three times for the same moment
+            t = sc.frame_current_final / FPS
+            if t != last[0]: last[0] = t; [o.apply(t) for o in S["act"]]; cam.apply(t)
         bpy.app.handlers.frame_change_pre.clear(); bpy.app.handlers.frame_change_pre.append(go); print(f"BUILD {x} {time.time() - t0:.0f}s", flush=True); L = []
         for y, i in todo:
             if y != x: continue
