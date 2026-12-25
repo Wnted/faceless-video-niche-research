@@ -87,5 +87,20 @@
   "fp": null,
   "title": "Why You Can't Sleep, and Why You Wake Up at 3 AM",
   "alt_title": "What Your Brain Does When You Can't Sleep"
+ },
+ {
+  "id": "_2NPFumofRs",
+  "published": "2026-12-25T21:58:46.353113+00:00",
+  "arms": {
+   "voice": "bf_emma",
+   "format": "longform_sleep",
+   "lf_len": "sleep",
+   "thumb_style": "subject",
+   "episode": "002-how-stars-live-and-die",
+   "slot": "18-23"
+  },
+  "fp": null,
+  "title": "How Stars Are Born, Live and Die | 1 Hour Space Documentary for Sleep",
+  "alt_title": "What Happens When a Star Dies | 1 Hour Space Documentary for Sleep"
  }
 ]
