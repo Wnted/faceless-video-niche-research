@@ -3,7 +3,7 @@ from series_film import *
 from series_donna import cap_hair
 
 LENGTH = dict(s1=.8, s2=1.4, s3=1.1, s4=2.0, talk=2.6, faces=3.0)
-WORDS = [(0, "Craig's a"), (.36, "lobster", "lobster"), (.8, "some guy's"), (1.28, "just picked"), (1.72, "just picked him"), (2.2, "for", None, None, 1470), (2.36, "for fucking", None, "fucking", 1470), (2.86, "dinner", "dinner", None, 1470), (3.3, "and he thinks"), (4.0, "he got"), (4.32, "the job", "job"), (5.05, "")]
+WORDS = [(0, "Craig's a"), (.36, "lobster", "lobster"), (.8, "some guy's"), (1.28, "just picked"), (1.72, "just picked him"), (2.2, "for", None, None, 1470), (2.36, "for fucking", None, "fucking", 1470), (2.86, "dinner", "dinner", None, 1470), (3.3, "and he thinks", None, None, 1440), (4.0, "he got", None, None, 1440), (4.32, "the job", "job", None, 1440), (5.05, "")]
 MUSTARD = "#C98A1E"
 FACEUP = dict(L=((-.150, -.050, .165), (-.16, -.05, 1)), R=((.146, -.050, .085), (.16, -.05, 1)))
 
