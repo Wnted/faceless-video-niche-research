@@ -61,7 +61,7 @@ def x6(T):   # a speech to the whole tank: arms round everybody, then the heart,
     return dict(act=[*env, c, *[a for a, _ in L], Tear(c, 1.06), Bubbles(16, 4, (.10, .34), (-.2, .3))], cam=camera_path([(0, dict(p=(0, -.10, .40), w=.52, v=.42, az=-11, el=-2, roll=-2)), (.05, dict(az=2, w=.48, roll=1)), (.50, dict(w=.40, az=6, el=1, roll=2)), (.92, dict(w=.44, az=3, roll=0)), (1.22, dict(w=.37, v=.43, roll=-2))], T), focus=(0, -.12, .44), fstop=4.0)
 
 
-SQUEEZE = dict(L=((-.075, -.125, .185), (.62, -.80, .10)), R=((.085, -.120, .205), (-.45, -.90, .10)))   # both claws round the other one's back
+SQUEEZE = dict(L=((-.075, -.125, .185), (.62, -.80, .10)), R=((.105, -.110, .205), (.05, -.98, .10)))   # both claws round the other one's back
 UPARMS = dict(L=((-.170, -.010, .270), (-.55, .10, .85)), R=((.165, -.010, .270), (.55, .10, .85)))
 def near_of(a, turn, p): return tuple(rot((0, 0, -math.radians(turn))) @ (V(p) - a.at) / a.size)   # a place in the room, in the numbers of a figure that is turned
 def away(turn, d): return tuple(rot((0, 0, -math.radians(turn))) @ V(d))
@@ -71,7 +71,7 @@ def x7(T):   # he flies in, picks him up and wrings the air out of him
     c.act([(-.5, dict(face="joy", mouth=.9, turn=46, loc=(-.30, -.03, .015), lean=(-8, 0, 0), squash=.05, claws=fly, hands=WIDEH, stalks=((-.10, -.45, .9), (.10, -.45, .9)), feel="back", gaze=(10, 0), reach=1.15)),
         (-.04, dict(loc=(0, 0, 0), lean=(12, 0, 0), turn=50)), (hit - .06, dict(claws=SQUEEZE, hands=hug_)), (hit + .02, dict(face="proud", curve=1.0, wide=1.25, pupil=(1.4, 1.4), squash=-.07, stalks=((-.50, .02, 1), (-.22, .02, 1)), reach=1.0, blush=.6, gaze=(-6, 0))),
         (hit + .16, dict(squash=.06, lean=(-8, 4, 0), head=(2, 8, -18), feel=("up", "stiff"), wag=16, reach=1.12)), (.62, dict(lean=(-5, -9, 0), head=(4, 14, -20), squash=-.04, wag=-16, gaze=(4, 0))), (.90, dict(lean=(-4, 3, 0), squash=.05, head=(2, 10, -20), wag=12, gaze=(-8, 0), reach=1.2))], T)
-    d.act([(-.5, dict(face="calm", turn=-24, claws=LOWC, gaze=(-16, 2), stalks=CLOSE, curve=0)), (.0, dict(face="fear", mouth=.2, stalks=((.10, .30, 1), (.26, .30, 1)), lean=(-10, 0, 0), squash=-.05, turn=-44)),
+    d.act([(-.5, dict(face="calm", turn=-24, claws=LOWC, gaze=(-16, 2), stalks=CLOSE, curve=0)), (.0, dict(face="fear", mouth=.2, stalks=((.10, .30, 1), (.26, .30, 1)), lean=(-10, 0, 0), squash=-.05, turn=-44, claws=UPARMS)),
         (hit, dict(squash=.13, mouth=.85, wide=.60, curve=0, claws=UPARMS, stalks=((-.12, .10, 1), (.70, .10, .8)), reach=1.34, pupil=(.42, .42), feel="stiff", lean=(-3, 0, 0), gaze=(0, 0), turn=-14)),
         (hit + .16, dict(loc=(.012, 0, .066), lean=(0, 9, 0), squash=.06, wag=-20, head=(0, 4, 4))), (.62, dict(lean=(0, -6, 0), mouth=.22, stalks=((-.02, -.05, 1), (.30, -.05, 1)), reach=1.05, wag=24, squash=.0, gaze=(12, 0))),
         (.86, dict(squash=.15, lean=(0, 10, 0), stalks=((-.30, .0, 1), (.75, .0, .8)), reach=1.42, mouth=.95, wide=.62, pupil=(.38, .38), wag=-18, gaze=((-6, 2), (6, 2)), claws=dict(L=((-.180, -.010, .285), (-.8, .10, .7)), R=((.175, -.010, .285), (.8, .10, .7)))))], T)
@@ -79,7 +79,7 @@ def x7(T):   # he flies in, picks him up and wrings the air out of him
     def puff(t):   # the air that leaves him
         m = V((d.root.matrix_basis @ d.up.matrix_basis @ d.he.matrix_basis) @ Vector((0, -.095, -.02)))
         for o, a, x, z, r, y in B: k = t - a; o.hide_render = k <= 0; o.location = m + (x * (1 - math.exp(-k * 7)) * 1.6, y - .03, z * k * 2.2 + .5 * k * k); o.scale = (r * min(max(k, .001) / .05, 1),) * 3
-    return dict(act=[*env, c, d, Follow(puff), Bubbles(14, 6, (.16, .36), (-.2, .3))], cam=camera_path([(-.3, dict(p=(-.03, 0, .40), w=.58, v=.44, az=-9, el=0, roll=-3)), (hit - .05, dict(p=(.035, 0, .43), w=.46, v=.42, az=2, roll=2, el=2)), (.60, dict(az=6, roll=-1)), (.88, dict(az=4, w=.42, roll=2, p=(.045, 0, .46)))], T, 1.7, shake=((hit, .014), (.90, .007))), focus=(0, -.04, .42), fstop=5.6)
+    return dict(act=[*env, c, d, Follow(puff), Bubbles(14, 6, (.16, .36), (-.2, .3))], cam=camera_path([(-.3, dict(p=(-.03, 0, .40), w=.58, v=.44, az=-9, el=0, roll=-3)), (hit - .05, dict(p=(.022, 0, .43), w=.54, v=.455, az=2, roll=2, el=2)), (.60, dict(az=6, roll=-1)), (.88, dict(az=4, w=.50, roll=2, v=.45, p=(.022, 0, .455)))], T, 1.7, shake=((hit, .014), (.90, .007))), focus=(0, -.04, .42), fstop=5.6)
 
 
 def x8(T):   # arm's length, one look at him, and out with the wrong name

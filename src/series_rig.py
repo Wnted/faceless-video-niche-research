@@ -169,6 +169,7 @@ class CraigRig(Actor):
         s.P = {**s.P, **{"curl" + q: V(CURL[nm[q]]) for q in "LR"}}; s.grab = {}
         # lips: a rim that is laid round the opening again for every picture
         u = np.linspace(-1, 1, 33); s.lipy = r["front"](u * MW, 0 * u - .017); f = [(i_ * 10 + j_, i_ * 10 + (j_ + 1) % 10, i_ * 10 + 10 + (j_ + 1) % 10, i_ * 10 + 10 + j_) for i_ in range(32) for j_ in range(10)]; f = np.array(f + [(a_ + 330, b_ + 330, c_ + 330, d_ + 330) for a_, b_, c_, d_ in f]); s.lip = Skin(mesh("lips", s.lipline(0, .1, 1, 0, 0), f, mat(None, .30, coat=.45, sss=.12, radius=.004), np.tile(V(col(lipc)), (660, 1)), s.he)); s.objs.append(s.lip.o)
+        g = 33; s.maw = Skin(mesh("maw", s.mawsheet(.1, 0, 1, 0), [(j * g + i_, j * g + i_ + 1, j * g + g + i_ + 1, j * g + g + i_) for j in range(6) for i_ in range(g - 1)], mat("#3a1216", .75), parent=s.he)); s.objs.append(s.maw.o)   # a smooth dark throat right behind the lips, whatever the shell does there
         v = s.head.v; deep = v[:, 1] - np.interp(v[:, 0], u * MW, s.lipy); k_ = (np.abs(v[:, 0]) < MW * 1.06) & (np.abs(v[:, 2] + .017) < .0085) & (deep < .045); s.head.colour(lambda C: (C.__setitem__((slice(None), slice(0, 3)), C[:, :3] + (V(col("#1c0f10")) - C[:, :3]) * (k_ * sm((deep - .0010) / .0012))[:, None]), C)[1].astype(np.float32)); s.head.col = None   # the walls of the mouth are dark, so no light edge shows when it opens
         s.ties = by("tie"); s.short = short
     def tie(s, on=True): [setattr(o, "hide_render", not on) for o in s.ties]; return s   # needs CraigRig(tie_=True)
@@ -179,6 +180,8 @@ class CraigRig(Actor):
         for q, r0 in ((1, .0019), (-1, .0032)):
             r = r0 * (1 + .9 * pout) * (1 - .35 * pr) * (.34 + .66 * np.maximum(1 - np.abs(u) ** 5, 0)); P = np.stack([u * MW * wi, s.lipy - .0004 - pout * .006 * a2 + pr * .0012, c + q * (h + r * .75 * (1 - .4 * pr))], 1); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.cross(T, (0, 1, 0)); A /= np.linalg.norm(A, axis=1)[:, None]; B = np.cross(T, A); out.append((P[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * A[:, None] + np.sin(a)[None, :, None] * B[:, None])).reshape(-1, 3))
         return np.concatenate(out)
+    def mawsheet(s, op, cu, wi, sk):
+        u = np.linspace(-1, 1, 33); a2 = np.maximum(1 - np.abs(u) ** 2.4, 0); c = -.017 + cu * MW * (u * u - .4) + sk * MW * u - op * .15 * a2; h = op / 2 * a2 + .0008; return np.concatenate([np.stack([u * MW * wi, s.lipy + .0025 + .016 * a2 * math.sqrt(1 - q * q) * min(op / .02, 1), c + q * h], 1) for q in np.linspace(1, -1, 7)])
     def hold(s, side, o, at=(0, 0, 0), e=(0, 0, 0)):
         """The thing o stays in that hand from now on: its own origin sits in the middle of the grip, its own z runs along the stick towards the thumb."""
         o.parent = s.up; s.grab[side] = s.grab.get(side, []) + [(o, V(at), rot(e))]; return s
@@ -229,7 +232,7 @@ class CraigRig(Actor):
         s.legs.pose(M)
         # face
         op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); cu *= min(wi, 1) ** 2.5; mw = MW; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
-        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0019 * (1 - .75 * s.g('press', t)) + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); s.lip.set(s.lipline(op, cu, wi, sk, s.g("press", t))); Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0205, mz - op * .52 + cu * mw * -.4); s.tongue.scale = (.0185 * wi, .0065, .001 + to * .28)
+        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0019 * (1 - .75 * s.g('press', t)) + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); s.lip.set(s.lipline(op, cu, wi, sk, s.g("press", t))); s.maw.set(s.mawsheet(op, cu, wi, sk)); s.maw.o.hide_render = op < .0012; Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0150, mz - op * .55 + cu * mw * -.4); s.tongue.scale = (.0200 * wi, .0075, .001 + to * .38)
         if s.coll: M = np.array(H) @ np.linalg.inv(np.array(Matrix.LocRotScale(s.he.location, None, Vector((s.hs,) * 3)))); [k_.set(k_.v + (k_.v @ M[:3, :3].T + M[:3, 3] - k_.v) * k_.k) for k_ in s.coll]
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))):
             d = unit(s.g("stalk" + n, t)) + A * V(drift(t, S + 80 + i, .035, .7), drift(t, S + 84 + i, .035, .6), 0); re = s.g("reach", t) * (1 + A * drift(t, S + 88 + i, .015, .8)); p = s.stalkline(q, d, re); tl = align(unit(STALKS["up"][i]), unit(d)); tl = np.array(Matrix(tl).to_quaternion().slerp(Matrix(np.eye(3)).to_quaternion(), .75).to_matrix()); Ms += chain(s.S0[n], p, tl)
