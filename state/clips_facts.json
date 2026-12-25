@@ -881,5 +881,133 @@
    }
   ],
   "first": "map:moon-hook"
+ },
+ {
+  "id": "facts-20261225-0642",
+  "script": "343",
+  "created": "2026-12-25T06:44:12+00:00",
+  "clips": [
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:364779",
+    "how": "pinned",
+    "line": "One of your nostrils is doing most of the breathing.",
+    "t": 0.0,
+    "creator": "deluxevision",
+    "url": "https://pixabay.com/videos/id-364779/",
+    "shows": "woman, portrait, close-up, face, profile, eye, eyelash, eyeliner, makeup, smile, beauty, c"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:45287",
+    "how": "pinned",
+    "line": "Close one side of your nose and breathe in. Then try the other. One side usually lets more air through.",
+    "t": 3.04,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-45287/",
+    "shows": "woman, portrait, face, touching-face, cheek, closed-eyes, wet-hair, brunette, beauty, emot"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:45284",
+    "how": "pinned",
+    "line": "Close one side of your nose and breathe in. Then try the other. One side usually lets more air through.",
+    "t": 5.26,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-45284/",
+    "shows": "portrait, woman, model, face, beauty, expression, gesture, hair, curly hair, wet hair, han"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:62827",
+    "how": "pinned",
+    "line": "Close one side of your nose and breathe in. Then try the other. One side usually lets more air through.",
+    "t": 7.47,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-62827/",
+    "shows": "woman, red rose, flower, smelling, fragrance, portrait, brunette, closed eyes, romance, lo"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:57691",
+    "how": "pinned",
+    "line": "Nothing is wrong with it. Soft tissue on that side has swollen with blood, so less air gets through.",
+    "t": 9.68,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-57691/",
+    "shows": "blood vessel, circulatory system, vascular system, human body, anatomy, artery, vein, capi"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:26799",
+    "how": "pinned",
+    "line": "Nothing is wrong with it. Soft tissue on that side has swollen with blood, so less air gets through.",
+    "t": 11.74,
+    "creator": "motionstock",
+    "url": "https://pixabay.com/videos/id-26799/",
+    "shows": "red blood cell, erythrocyte, bloodstream, blood vessel, vein, blood flow, circulation, 3D "
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:79390",
+    "how": "pinned",
+    "line": "Nothing is wrong with it. Soft tissue on that side has swollen with blood, so less air gets through.",
+    "t": 13.8,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-79390/",
+    "shows": "woman, portrait, close-up, face, closed eyes, brunette, hair, neck, head tilted back, pale"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:29649",
+    "how": "pinned",
+    "line": "Then they swap. In one study, people wore a tiny sensor for a whole day. Awake, one side led for about two hours. Asleep, for four and a half.",
+    "t": 15.87,
+    "creator": "pauldaley1977",
+    "url": "https://pixabay.com/videos/id-29649/",
+    "shows": "Liverpool, city center, pedestrian street, crowd, walking, shopping, historic building, ar"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:25429",
+    "how": "pinned",
+    "line": "Then they swap. In one study, people wore a tiny sensor for a whole day. Awake, one side led for about two hours. Asleep, for four and a half.",
+    "t": 19.2,
+    "creator": "Eartvideos",
+    "url": "https://pixabay.com/videos/id-25429/",
+    "shows": "clock, time, analog clock, clock face, clock hand, hour hand, minute hand, second hand, co"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:151295",
+    "how": "pinned",
+    "line": "Then they swap. In one study, people wore a tiny sensor for a whole day. Awake, one side led for about two hours. Asleep, for four and a half.",
+    "t": 22.54,
+    "creator": "ghasoub",
+    "url": "https://pixabay.com/videos/id-151295/",
+    "shows": "woman, sleep, bed, bedroom, pillow, duvet, blanket, morning, lying down, turning over, fac"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:2144",
+    "how": "pinned",
+    "line": "Sixteen hours awake and eight asleep makes roughly ten swaps a day, and you never notice one.",
+    "t": 25.88,
+    "creator": "FindingFootage",
+    "url": "https://pixabay.com/videos/id-2144/",
+    "shows": "full moon, moon, night, cloud, cloud movement, time-lapse, fast motion, moonlight, glow, n"
+   },
+   {
+    "part": "facts-20261225-0642",
+    "spec": "pb:364779",
+    "how": "loop",
+    "line": "Sixteen hours awake and eight asleep makes roughly ten swaps a day, and you never notice one.",
+    "t": 29.64,
+    "creator": "deluxevision",
+    "url": "https://pixabay.com/videos/id-364779/",
+    "shows": "woman, portrait, close-up, face, profile, eye, eyelash, eyeliner, makeup, smile, beauty, c"
+   }
+  ],
+  "first": "pb:364779"
  }
 ]
