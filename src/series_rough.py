@@ -113,9 +113,9 @@ def oldman(at, **d):
     u = cust_(at, 1.0, **d); bib(u, 0); snow(u, 1.6); return u
 @pic(57)
 def p57():
-    rest_(1); area((-1.8, -1.0, 1.8), (0, .5, .1), 26, .5, "#8fb0d8"); area((.6, -.6, 1.7), (0, .3, .1), 24, .3, "#ffd9a0")
+    rest_(1); area((-1.8, -1.0, 1.8), (0, .5, .1), 60, .5, "#8fb0d8"); area((.6, -.6, 1.7), (.1, .7, .3), 55, .3, "#ffd9a0")
     for x, y in ((-1.25, 1.2), (1.2, 1.35), (-1.0, -.35)): table((x, y), False, 0); chair((x - .16, y, .33), 20, True); chair((x + .24, y + .1, .33), 150, True)
-    table((.15, .3), candle=.035, flame=True, wax=1.0); u = oldman((.15, .82, FLOOR), hands=dict(L=FISTS["L"], R=((.27, -.02, .72), (1, .5, 0), (0, -.1, -1), (-.8, -.4, 0)))); shoot((.1, .4, .32), 2.3, 0, 7, 45, v=.36); yield 0
+    table((.15, .3), candle=.035, flame=True, wax=1.0); u = oldman((.15, .82, FLOOR), hands=dict(L=FISTS["L"], R=((.27, -.02, .72), (1, .5, 0), (0, -.1, -1), (-.8, -.4, 0)))); shoot((.12, .4, .40), 1.75, 0, 6, 45, v=.42); yield 0
     pose(u, u.at, None, smile=.45, hands=dict(L=FISTS["L"], R=((.21, -.20, 1.62), (1, .3, -.3), (.03, -.05, 1), (-.1, -1, 0)))); yield .4
 @pic(58)
 def p58():
@@ -235,8 +235,8 @@ def lastface(hired):
     k = dict(claws=LOW, face="joy", curve=.55, reach=1.12, stalks=((-.13, -.02, 1), (.13, -.02, 1)), feel="up", blush=1.0, gaze=(0, 4)) if hired else dict(claws=LOW, face="fear", mouth=0, curve=-.55, wide=.8, pupil=(.9, .9), lids=(30, -46), roll=(24, 24), stalks=((-.50, -.45, .52), (.50, -.45, .52)), reach=.86, feel="droop", gaze=(0, 0), head=(7, 0, 0))
     c = craig_((0, 0, 0), 1.0, **k)
     if not hired:   # a small pot shines in each eye
-        for q in "LR": e = c.eye[q][0]; p = empty(parent=c.he); p.matrix_basis = e.matrix_basis.copy(); p.scale = (1, 1, 1); g = glowing("#ffd9a0", 1.6); box((.0105, .001, .0075), g, (.0, -.0300, .0125), parent=p, bev=.001); box((.0135, .001, .0014), g, (.0, -.0300, .0172), parent=p, bev=0); [box((.0024, .001, .0016), g, (s * .0070, -.0300, .0150), parent=p, bev=0) for s in (-1, 1)]
-    shoot((0, 0, .44), .42, 0, 2, 62, v=.40)
+        for q in "LR": e = c.eye[q][0]; p = empty(parent=c.he); p.matrix_basis = e.matrix_basis.copy(); p.scale = (1, 1, 1); g = glowing("#ffd9a0", 1.8); box((.0110, .001, .0068), g, (0, -.0302, -.0012), parent=p, bev=.001); box((.0140, .001, .0013), g, (0, -.0302, .0030), parent=p, bev=0); [box((.0024, .001, .0016), g, (s * .0070, -.0302, .0008), parent=p, bev=0) for s in (-1, 1)]
+    shoot((0, 0, .44), .38, 0, 2, 62, v=.40)
 @pic(61)
 def p61():
     kit_(.0, .3, .22); hide(); [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if not any(o in L for L in ALL.values())]; lastface(False); craig_((0, 0, 0), 1.0, claws=LOW, face="calm", gaze=(8, 0), stalks=((-.15, -.10, 1), (.15, -.10, 1))); [setattr(o, "hide_render", True) for o in CAST["craig"].he.children_recursive if o.name.startswith("box")]; yield 0
@@ -273,7 +273,7 @@ def p26():
 @pic(27)
 def p27():
     freezer_(); box((1.2, .05, 1.2), mat("#b9cbe0", .35, metal=.6), (-.20, .52, .35)); e = empty((.00, .47, .50)); cyl(.115, .03, mat("#f4f7fa", .3, coat=.6), e=(PI / 2, 0, 0), parent=e); t18 = text("-18", .085, mat("#1c3f8a", .5), (0, -.034, .030), parent=e); hand_ = box((.012, .012, .055), mat("#e23b2e", .4), (0, -.036, -.045), (0, -.7, 0), e, bev=.003); [box((.004, .006, .014), mat("#17130e", .6), (.098 * math.sin(a), -.032, .098 * math.cos(a)), (0, a, 0), e, bev=0) for a in np.linspace(-2.3, 2.3, 11)]
-    box((.6, .5, .03), mat("#8fa3bd", .3, metal=.8), (.60, .62, .10)); [chicken("scarf", p, t, 1.0) for p, t in (((.42, .52, .115), -10), ((.70, .54, .115), -16), ((.42, .50, -.38), -12), ((.70, .54, -.38), -16))]; box((.6, .5, .03), mat("#8fa3bd", .3, metal=.8), (.60, .62, -.395)); area((-.6, -1.2, 1.0), (0, .3, .35), 26, .5, "#fff1dc"); k = dict(turn=128, claws=LOW, feel="droop"); c = craig_((-.27, .22, 0.02), .95, face="doubt", stalks=((-.1, -.3, 1), (.1, -.3, 1)), hands=dict(L=((-.04, -.115, .235), (1, 0, 0), (0, -.4, .9)), R=((.04, -.12, .245), (-1, 0, 0), (0, -.4, .9))), **k); box((.5, .5, .5), mat("#a9bfd8", .4, metal=.3), (-.27, .22, -.23)); shoot((.10, .4, .40), 1.12, 0, 6, v=.38); yield 0
+    box((.6, .5, .03), mat("#8fa3bd", .3, metal=.8), (.60, .62, .10)); [chicken("scarf", p, t, 1.0) for p, t in (((.42, .52, .115), -10), ((.70, .54, .115), -16), ((.42, .50, -.38), -12), ((.70, .54, -.38), -16))]; box((.6, .5, .03), mat("#8fa3bd", .3, metal=.8), (.60, .62, -.395)); area((-.6, -1.2, 1.0), (0, .3, .35), 26, .5, "#fff1dc"); k = dict(turn=118, claws=dict(L=((-.10, -.17, .27), (.1, -1, .5)), R=LOW["R"]), feel="droop"); c = craig_((-.17, .26, .03), .95, face="doubt", stalks=((-.1, -.3, 1), (.1, -.3, 1)), hands=dict(L=((-.04, -.115, .235), (1, 0, 0), (0, -.4, .9)), R=((.04, -.12, .245), (-1, 0, 0), (0, -.4, .9))), **k); box((.5, .5, .5), mat("#a9bfd8", .4, metal=.3), (-.27, .22, -.23)); shoot((.10, .4, .40), 1.12, 0, 6, v=.38); yield 0
     hand_.rotation_euler = (0, .9, 0); t18.data.body = "+21"; yield .5
 
 
@@ -332,7 +332,7 @@ def p43():
             L.mesh(mat(None, .5), .004, r["up"], "lanyard"); box((.085, .006, .11), mat("#ffffff", .4), (0, float(Y[-1]) - .008, Z((0, 0, .96))[2]), parent=r["up"], bev=.004); a, c = r["s"]["w"] / 2, r["s"]["h"] / 2
             for k in (-1, 1): X = k * np.array([.44, .47, .50, .50]) * a; ZZ = np.array([-.10, -.30, -.52, -.68]) * c; tubes([(np.stack([X, r["base"].front(X, ZZ) - .002, ZZ], 1), (.005, .007, .008, .006), "#d8f2ff")], t, 8, r["head"])
         human(sp, dict(head=(4 if i % 3 else -4, q * 14, q * 12), lean=(0, q * 4, 0), hands=dict(L=((-.34, -.10, 1.24), (-1, .3, -.6), (-.5, .2, .4), (0, 1, 0), "open") if i else (L_, (-1, .5, 0), (.3, -.3, 1), (.5, .5, 0), "relax"), R=((.34, -.10, 1.24), (1, .3, -.6), (.5, .2, .4), (0, 1, 0), "open") if i < 3 else (R_, (1, .5, 0), (-.3, -.3, 1), (-.5, .5, 0), "relax"))), dict(up=-10 if i != 2 else 30, lo=-10 if i != 2 else -20, brow=(.012, -20), open=.030 if i in (1, 3) else .006, smile=-.6, wide=1.1, gaze=(0, 14)), (x, .06 * (i % 2), FLOOR + (z - 1) * 1.2), 0, .007, extra=extra)
-    box((4, .10, 1.2), mat(PINK, .4, coat=.4), (0, -.42, -.52)); box((4, .16, .05), mat("#f4f2ee", .3, coat=.5), (0, -.42, .10)); shoot((0, 0, .60), 1.55, 0, 3, 50, v=.34); yield 0
+    box((4, .10, 1.2), mat(PINK, .4, coat=.4), (0, -.42, -.52)); box((4, .16, .05), mat("#f4f2ee", .3, coat=.5), (0, -.42, .10)); shoot((0, 0, .60), 1.42, 0, 3, 50, v=.47); yield 0
 
 
 # ---------------------------------------------------------------- office, lobby, the end of the company
@@ -411,9 +411,9 @@ def through():   # the dining room seen from inside the tank
 def ledge(): box((4, .42, .05), mat("#6b3f24", .35, coat=.4, feel="wood"), (0, .12, -.025)); box((4, .36, .85), mat("#4a2a18", .4, coat=.3), (0, .14, -.48))
 @pic(64)
 def p64():
-    through(); ledge(); pebbles(900, (-.8, .8), (-.95, -.45), z=-.12, cs=("#6f6a60", "#4d4f50", "#8b8171")); weed((-.42, -.60, -.12), 6, .34, ("#1b4a33", "#5f8f45")); weed((.46, -.62, -.12), 6, .30, ("#1b4a33", "#5f8f45"), 3); Bubbles(16, 3, (.05, .40), (-.9, -.5)).apply(.4); area((-1.0, -.35, 1.6), (0, .8, .4), 60, .6, "#ffe0b8"); area((1.2, .2, 1.4), (0, .8, .4), 24, .5, "#ffd0a0")
-    f = dict(claws=LOW, feel="back", stalks=((-.1, -.2, 1), (.1, -.2, 1))); c = craig_((-.62, .10, 0), 1.0, tie=True, turn=62, face="calm", walk=1, phase=.12, **f); u = cust_((-.35, 1.05, FLOOR), 1.0, turn=48, walk=1, phase=.1, smile=.6); snow(u, 1.2); shoot((-.05, .5, .52), 1.50, 0, 3, 45, v=.38); yield 0
-    pose(c, (-.24, .10, 0), None, turn=56, face="pride", walk=1, phase=.62, **f); pose(u, (.12, 1.05, FLOOR), None, turn=30, walk=1, phase=.6, smile=.6); yield .5
+    through(); ledge(); pebbles(900, (-.8, .8), (-.95, -.45), z=-.12, cs=("#6f6a60", "#4d4f50", "#8b8171")); weed((-.60, -.60, -.12), 6, .34, ("#1b4a33", "#5f8f45")); weed((.60, -.62, -.12), 6, .30, ("#1b4a33", "#5f8f45"), 3); Bubbles(16, 3, (.05, .40), (-.9, -.5)).apply(.4); area((-1.0, -.35, 1.6), (0, .8, .4), 150, .6, "#ffe0b8"); area((1.2, .2, 1.4), (0, .8, .4), 60, .5, "#ffd0a0")
+    f = dict(claws=LOW, feel="back", stalks=((-.1, -.2, 1), (.1, -.2, 1))); c = craig_((-.44, .10, 0), 1.25, tie=True, turn=50, face="calm", walk=1, phase=.12, **f); u = cust_((.10, 1.05, FLOOR), 1.0, turn=38, walk=1, phase=.1, smile=.6); snow(u, 1.2); shoot((-.03, .5, .42), 1.22, 0, 3, 45, v=.42); yield 0
+    pose(c, (-.22, .10, 0), None, turn=44, face="pride", walk=1, phase=.62, **f); pose(u, (.30, 1.05, FLOOR), None, turn=26, walk=1, phase=.6, smile=.6); yield .5
 @pic(65)
 def p65():
     rest_(1); ledge(); area((-1.0, -1.4, 1.3), (0, .3, .4), 46, .6, "#ffe0b8"); area((1.2, -.6, .5), (.1, .3, .4), 16, .5, "#7fe0c8"); u = cust_((.32, .66, FLOOR), 1.0, turn=-24, gaze=(-12, -26), head=(10, 0, 0), smile=.5); snow(u, 1.2); k = dict(turn=30, claws=LOW, hands=HEART); c = craig_((-.20, .04, 0), 1.0, tie=True, face="hope", gaze=(14, 22), stalks=((.0, -.2, 1), (.28, -.2, 1)), head=(-8, 0, 0), **k); shoot((.02, .3, .52), 1.0, 0, 4, v=.36); yield 0

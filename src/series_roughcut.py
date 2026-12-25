@@ -1,6 +1,6 @@
 """Puts the rough cut together: the four finished shots, the stills of series_rough.py, captions, voice, a few effects, music that stops before the punch lines.
   python src/series_roughcut.py --words words.json --voice voice.wav --shots DIR --stills DIR --music Goodnightmare.mp3 --out rough.mp4 [--frames 0,100]"""
-import argparse, json, math, subprocess, sys
+import os, argparse, json, math, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -54,7 +54,7 @@ def big(files, tmp):
     im = None
     for f, w in files:
         if w > .02: q = np.asarray(Image.open(f).convert("RGB").resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2)), float) * w; im = q if im is None else im + q
-    p = f"{tmp}/g-{abs(hash(files))}.png"; Image.fromarray(np.clip(im, 0, 255).astype("uint8")).save(p, compress_level=1); grade(p, .30, 1.14); o = Image.open(p).convert("RGB"); o.load(); Path(p).unlink(); return o
+    p = f"{tmp}/g-{os.getpid()}-{abs(hash(files))}.png"; Image.fromarray(np.clip(im, 0, 255).astype("uint8")).save(p, compress_level=1); grade(p, .30, 1.14); o = Image.open(p).convert("RGB"); o.load(); Path(p).unlink(); return o
 @lru_cache(8)
 def words(w, y, s, hot, sw): return caption_layer(w, y=y, fs=s, hot=hot, swear=sw)
 def one(q):
