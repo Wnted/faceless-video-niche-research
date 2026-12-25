@@ -397,7 +397,7 @@ def pays():
     for i in range(7): v_, a_, b_ = ("5000", "#b0604a", "#c98a70") if i < 3 else ("1000", "#4f8a86", "#7fb0a8"); n = box(.157, .069, .0006, mat(a_, .85), (0, 0, 0), bev=0); box(.149, .061, .0002, mat(b_, .85), (0, 0, .0004), parent=n, bev=0); text(v_, .0215, ink("#2a1c18"), (-.0475, 0, .0008), parent=n, f=BLACK); box(.040, .045, .0002, mat(a_, .85), (.045, 0, .0006), parent=n, bev=0); note.append(n)
     coins = [cyl(.0125, .002, mat("#b9a46a", .3, 1), (0, 0, -9), bev=0) for _ in range(5)]; area((-1.2, -2.0, 2.0), (0, 0, 1.3), 50, .7, "#ffd9ac"); c = cam(42); AT = [(-.17 + .072 * i + (.0 if i < 3 else .01), -.60 - .012 * (i % 2)) for i in range(7)]; AT = [(-.15 + .062 * i, -.60 - .010 * (i % 2)) for i in range(7)]
     def up(q, t):
-        near = q >= W(8) - .012; w8 = W(8); n = cl(q / max(.05, w8 - .02)) * 7
+        near = q >= W(7) - .012; w8 = W(7); n = cl(q / max(.05, w8 - .02)) * 7
         for i, o in enumerate(note): k = cl(n - i); o.location = mix((-.10, -.36, 1.00), (AT[i][0], AT[i][1], .7875 + .0010 * i), ez(k)); o.rotation_euler = (0, 0, -.20 + .07 * i); o.location.z -= 9 * (k <= 0)
         for i, o in enumerate(coins): at = w8 + (1 - w8) * (.16 + .12 * i); x = cl((q - at) / .035); h = .20 * (1 - x * x) + .015 * max(0, math.sin((q - at - .035) * 60)) * math.exp(-(q - at) * 30) * (x >= 1); o.location = (.085 + .022 * math.sin(i * 2.1), -.70 + .018 * math.cos(i * 2.1), .7885 + .0021 * (i // 2) + h); o.hide_render = q < at
         if near: arm = dict(to=(.02, -.50, 1.10), pole=(-.7, .1, 1.0), dir=(.35, -.75, -.60), palm=(.3, .35, -.9), curl=[.25, .45, .5, .55, .55], thumb=.6); grip(f, Vector((.085, -.70, .7885 + .215)), arm, dict(to=(.28, -.24, .98), pole=(.7, .1, .9), dir=(-.2, -.8, -.5), palm=(0, 0, -1), curl=.3), pose=body(t, 18, 16), face=FACES["smug"], gaze=(-6, 18))
@@ -455,7 +455,7 @@ def clause():
 
 @shot
 def bill():
-    """Page two adds up: cancelling, plus every rule he says they broke, is the total he sues for. How many rules is not shown, the sources differ."""
+    """Page two adds up: cancelling, plus every rule he says they broke, is the total he demands. How many rules is not shown, the sources differ."""
     dim("#0e1016", .35); box(3, 3, .04, wood("#43230f", .33), (0, 0, -.021), bev=0); e = empty(); sheet(.21, .297, paper(), parent=e); z = .0003; k, r = ink(), ink("#b3120d"); text("WHAT THE BANK OWES ME", .0124, k, (0, .116, z), parent=e, f=BLACK); box(.186, .0010, .0002, k, (0, .104, z), parent=e, bev=0); rows = []
     for a, b, y in (("CANCELLED ME", "$180,000", .084), ("BROKEN RULES", "+ $90,000", .052), ("", "+ $90,000", .030), ("", "+ ...", .010)): g = empty(parent=e); text(a, .0112, k, (-.092, y, z), parent=g, f=BLACK, align="LEFT"); text(b, .0158, k, (.092, y, z), parent=g, f=BLACK, align="RIGHT"); rows.append(g)
     text("each time", .0105, k, (-.092, .037, z), parent=rows[1], f=SERIFB, align="LEFT"); ln = box(.186, .0018, .0003, r, (0, -.006, z), parent=e, bev=0); T_ = empty(parent=e); text("TOTAL: OVER", .0215, r, (0, -.027, z), parent=T_, f=BLACK); text("$700,000", .0360, r, (0, -.060, z), parent=T_, f=BLACK); area((-.35, .30, .42), (0, .02, 0), 6.5, .18, "#ffdca8"); area((.4, -.2, .4), (0, 0, 0), 2.6, .3, "#8fb0f0"); c = cam(50)
@@ -475,7 +475,7 @@ def lookup():
 
 @shot
 def wall():
-    bench_side(); L = [Figure(n, loc=(x, .10, 0), turn=t_) for n, x, t_ in (("lawyer", -.34, 8), ("junior", .34, -8))]; area((-1.6, -1.9, 2.2), (0, 0, 1.3), 70, .8, "#ffd9ac"); K_ = 2.3; N_ = 48; q0 = random.Random(4); bundles = []   # 48 bundles of 100 notes of 5,000 rubles are the 24 million he sued for; drawn larger than life
+    bench_side(); L = [Figure(n, loc=(x, .10, 0), turn=t_) for n, x, t_ in (("lawyer", -.34, 8), ("junior", .34, -8))]; area((-1.6, -1.9, 2.2), (0, 0, 1.3), 70, .8, "#ffd9ac"); K_ = 2.3; N_ = 48; q0 = random.Random(4); bundles = []   # 48 bundles of 100 notes of 5,000 rubles are the 24 million he demanded; drawn larger than life
     for i in range(N_): e = cash(None, i % 5); e.scale = (K_,) * 3; row = i // 6; bundles.append((e, (i % 6 - 2.5) * .158 * K_ * .98, row * .0168 * K_, q0.uniform(-.012, .012), row, i % 6))
     c = cam(40)
     def up(q, t):

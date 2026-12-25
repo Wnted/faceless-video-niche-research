@@ -1,8 +1,9 @@
 """Voice of the bank story: Kokoro am_michael at his own pitch. SPEED is the reading speed of the model; nothing is played faster (the listener found the raised pitch too high).
   python src/bank_voice.py work/   -> voice.wav (48 kHz, mono, equalised and compressed, -15 LUFS) and words.json
+  python src/bank_voice.py work/ --keep   the same, but only the lines whose text changed since scripts/bank/words.json are new; every other line is copied sample for sample from voice.flac (no two machines read alike) and moves a whole number of frames
 The words are spoken from Kokoro's own pronunciation tool (misaki), and their times are read from the model itself: the length it gives every sound, 25 ms steps. No speech-to-text guess.
 Needs models/kokoro.onnx and models/voices.bin (github.com/thewh1teagle/kokoro-onnx, model-files-v1.0) and ffmpeg."""
-import json, re, subprocess, sys
+import json, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parent.parent; GAP, SR0, SR, MAXQ = .12, 24000, 48000, .22; DUR = "/encoder/Clip_output_0"   # MAXQ: no silence inside a line is longer
@@ -44,16 +45,32 @@ def master(x, out, target=-15.0):
     for _ in range(3): z = ff(y * 10 ** (g / 20), SR, "aresample=192000,alimiter=limit=0.84:attack=4:release=60:level=0:latency=1,aresample=48000"); g += target - lu(z)
     z = z[:n]; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "pcm_s16le", str(out)], input=z.tobytes(), check=True); return lu(z), float(20 * np.log10(np.abs(z).max()))
 
-def main(out):
-    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads((ROOT / "scripts/bank/bank-story.json").read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []
+def splice(old_words, lines, new):
+    """The changed lines from new, all others sample for sample from voice.flac. Cuts lie .03 s before a line, in the silence."""
+    old = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/bank_story/voice.flac"), "-f", "s16le", "-"], capture_output=True, check=True).stdout, np.int16); y = new.copy(); L = old_words["lines"]; at = lambda q: max(0, round((q - .03) * SR)); i = 0
+    while i < len(lines):   # runs of kept lines go over in one piece
+        j = i
+        while j < len(lines) and lines[j]["text"] == L[j]["text"]: j += 1
+        if j > i:
+            a, b, k = at(L[i]["a"]), at(L[j]["a"]) if j < len(L) else len(old), at(lines[i]["a"]); y[k:k + b - a] = old[a:b][:len(y) - k]
+        i = j + 1
+    return y
+
+def main(out, keep=False):
+    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads((ROOT / "scripts/bank/bank-story.json").read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []; old = json.loads((ROOT / "scripts/bank/words.json").read_text()) if keep else None; assert not old or len(old["lines"]) == len(s["lines"])
     for i, (text, hold) in enumerate(s["lines"]):
         o = s.get("say", {}).get(str(i), {}); y, ws = np.zeros(0, np.float32), []   # "say": {line: sounds of a word; parts = said one by one with a pause between, so that every answer stays with its question}
         for n, part in enumerate(o.get("parts", [text])):
             if n: y = np.concatenate([y, np.zeros(int(o["pause"] * SR0), np.float32)])
             z, w_ = tidy(*say(K, part, s["voice"], s["speed"], o.get("sounds"))); ws += [(w, q + len(y) / SR0) for w, q in w_]; y = np.concatenate([y, z])
         assert [w for w, _ in ws] == text.split(); d = len(y) / SR0; at = [0.0] + [q for _, q in ws[1:]] + [d]
-        lines.append({"text": text, "a": round(t, 3), "b": round(t + d, 3), "words": [[w, round(t + at[j], 3), round(t + at[j + 1], 3)] for j, (w, _) in enumerate(ws)]}); g = np.zeros(int((GAP + hold) * SR0), np.float32); mix += [y, g]; t += d + len(g) / SR0
+        lines.append({"text": text, "a": round(t, 3), "b": round(t + d, 3), "words": [[w, round(t + at[j], 3), round(t + at[j + 1], 3)] for j, (w, _) in enumerate(ws)]}); g = np.zeros(int((GAP + hold) * SR0), np.float32)
+        if old and text != old["lines"][i]["text"]: n = (d + len(g) / SR0 - (old["lines"] + [{"a": old["total"]}])[i + 1]["a"] + old["lines"][i]["a"]) * 30; g = np.zeros(len(g) + round((round(n) - n) / 30 * SR0), np.float32)   # the pause gives or takes up to half a frame
+        mix += [y, g]; t += d + len(g) / SR0
     print("voice LUFS %.1f, peak %.1f dB" % master(np.concatenate(mix), out / "voice.wav"))
+    if old:
+        with wave.open(str(out / "voice.wav")) as f: y = np.frombuffer(f.readframes(f.getnframes()), np.int16)
+        with wave.open(str(out / "voice.wav"), "wb") as f: f.setparams((1, 2, SR, 0, "NONE", "")); f.writeframes(splice(old, lines, y).tobytes())
     nw = sum(len(l["words"]) for l in lines); (out / "words.json").write_text(json.dumps({"total": round(t, 3), "lines": lines, "words": nw, "wpm": round(nw / t * 60, 1), "wpm_speech": round(nw / sum(l["b"] - l["a"] for l in lines) * 60, 1)}, indent=0)); print(nw, "words", round(t, 2), "s", round(nw / t * 60, 1), "wpm")
 
-if __name__ == "__main__": main(sys.argv[1])
+if __name__ == "__main__": main(sys.argv[1], "--keep" in sys.argv)

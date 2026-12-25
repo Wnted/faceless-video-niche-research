@@ -74,7 +74,7 @@ def sfx():
 
 # shot -> [(place 0..1 or ("w", word of the shot, later), sound, level in dB: the loudest 50 ms against the middle level of the voice)]. Few and clear: 2 to 4 in ten seconds, each on a joke or a turn
 CUE = {"rewrite": [(.50, "stamp", 1)], "signed": [(.36, "stamp", 3)], "letter": [(.38, "paper1", 0)], "scanlight": [(.02, "hum", -4)], "terms": [(("w", i), "switch", 1) for i in (2, 5, 9)], "fine": [(.38, "slam", 2)], "cash9": [(x, "thud", 3 if i == 0 else -9) for i, x in enumerate((0, .16, .30, .43, .55, .66))], "cut": [(.62, "snip", 2)], "double": [(.18, "thud", 1)],
-       "unread": [(.75, "stamp", 3)], "card_lands": [(.42, "tap", 2)], "kill": [(.1, "grind", -1)], "slide": [(.14, "paper3", 0)], "judge_": [(("w", 4, .05), "knock", 3)], "pays": [(("w", 8, .16 + .12 * i), f"coin{i}", (0, -5, -5)[i]) for i in range(3)],
+       "unread": [(.75, "stamp", 3)], "card_lands": [(.42, "tap", 2)], "kill": [(.1, "grind", -1)], "slide": [(.14, "paper3", 0)], "judge_": [(("w", 4, .05), "knock", 3)], "pays": [(("w", 7, .16 + .12 * i), f"coin{i}", (0, -5, -5)[i]) for i in range(3)],
        "page": [(.18, "paper2", -2)], "clause": [(.2, "boom", 1)], "bill": [(("w", 8), "stamp", 3)], "tweet": [(0, "buzz", -1)], "bars": [(0, "steel", 1)], "evidence": [(0, "switch", -2)], "secret": [(.47, "steel", 0)], "debit": [(0, "tap", 2)]}
 rms = lambda x: np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(int(.05 * SR)) / int(.05 * SR), "same")[::240])
 MUSIC, PART2 = "assets/bank_story/music.mp3", 32.0   # "Patron Saint of Heists", Bryan Teoh, CC0; second where the fuller part begins
@@ -106,13 +106,24 @@ def bed(n, words, vl, lower=0.0):
         src += e - x
     print("music", rep); return out
 
+def variants(k, name):
+    """Playing speeds for k plays of one sound: 0.93 to 1.07, no two alike, neighbours at least .04 apart; always the same for the same name."""
+    if k < 2: return [1.0] * k
+    g = np.random.default_rng([11, *name.encode()]); v = np.round(np.linspace(.93, 1.07, k), 3)
+    for _ in range(100000):
+        v = g.permutation(v)
+        if np.abs(np.diff(v)).min() >= .04: return [float(x) for x in v]
+    raise SystemExit(f"{name}: no order for {k} plays")
+
 def effects(n, pl, drawn, mid):
+    from scipy.signal import resample_poly
     X = sfx(); fx = np.zeros(n + 3 * SR); at = {p["shot"]: p for p in pl}; log = []
     for name, cs in CUE.items():
         p = at[name]; a, d, qs = p["f0"] / FPS, (p["f1"] - p["f0"]) / FPS, drawn[name]["q"]   # the words as the frames were drawn for: the sound belongs to the picture
-        for x, s, db in cs:
-            q = x if not isinstance(x, tuple) else (qs[x[1]] if x[1] < len(qs) else .7) + (x[2] if len(x) > 2 else 0); i = int((a + q * d) * SR); g = X[s] * (mid * 10 ** ((db - 2.5) / 20) / rms(X[s]).max()); fx[i:i + len(g)] += g; log.append((round(i / SR, 2), s, db))
-    return fx[:n], sorted(log)
+        for x, s, db in cs: q = x if not isinstance(x, tuple) else (qs[x[1]] if x[1] < len(qs) else .7) + (x[2] if len(x) > 2 else 0); log.append((int((a + q * d) * SR), s, db))
+    log.sort(); speed = {s: iter(variants(sum(l[1] == s for l in log), s)) for s in {l[1] for l in log}}; out = []   # a sound that comes back never sounds exactly the same
+    for i, s, db in log: v = next(speed[s]); x = X[s] if v == 1 else resample_poly(X[s], 1000, round(1000 * v)); g = x * (mid * 10 ** ((db - 2.5) / 20) / rms(x).max()); fx[i:i + len(g)] += g; out.append((round(i / SR, 2), s, db, v))
+    return fx[:n], out
 
 def loud(x, target=-14.0):
     """One gain for the whole video and a limiter that looks at four times the rate; nothing rides up and down."""
@@ -125,7 +136,7 @@ def mix(work, pl, words, drawn):
     """-> {"full": sound with the music, "quiet": the same with the music almost gone} and the measured levels."""
     import pyloudnorm as L
     w = wave.open(str(work / "voice.wav")); v = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float64) / 32768; n = int(pl[-1]["f1"] / FPS * SR); v = np.pad(v, (0, max(0, n - len(v))))[:n]; vr = rms(v); mid = float(np.median(vr[vr > vr.max() * .06])); dv = kdb(v); act = dv > np.percentile(dv, 90) - 15; vl = 10 * np.log10((10 ** (dv[act] / 10)).mean())
-    fx, log = effects(n, pl, drawn, mid); st = lambda x: np.stack([x, x], 1); lu = lambda x: L.Meter(SR).integrated_loudness(x); out, rep = {}, {"effects": log, "effects_per_10s": round(sum(d > -5 for _, _, d in log) / (n / SR) * 10, 1)}
+    fx, log = effects(n, pl, drawn, mid); st = lambda x: np.stack([x, x], 1); lu = lambda x: L.Meter(SR).integrated_loudness(x); out, rep = {}, {"effects": log, "effects_per_10s": round(sum(d > -5 for _, _, d, _ in log) / (n / SR) * 10, 1)}
     for k, lower in (("full", 0), ("quiet", 14)):
         b = bed(n, words, vl, lower); o = b + st(fx); do = kdb(o); m = len(act); out[k] = loud(st(v) + o); rep[k] = {"voice_over_rest_dB": round(lu(st(v)) - lu(o), 1), "voice_over_music_dB": round(lu(st(v)) - lu(b), 1), "while_talking_dB": round(vl - 10 * np.log10((10 ** (do[:m][act] / 10)).mean()), 1)}
     print(json.dumps(rep)); return out, rep
