@@ -375,5 +375,30 @@
   },
   "script": "343",
   "created": "2026-12-25T06:44:15.107894+00:00"
+ },
+ {
+  "ep": 19,
+  "title": "The Moon Is Rusting #spacefacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "off",
+   "pinned": "yes",
+   "opening": "guess"
+  },
+  "fp": {
+   "title_pattern": "the moon is|L0",
+   "hook_layout": "0|guess",
+   "caption_look": "0",
+   "voice": "am_adam",
+   "theme_format": "0",
+   "first_clip": "pb:209892"
+  },
+  "script": "332",
+  "created": "2026-12-25T21:13:58.648115+00:00"
  }
 ]
