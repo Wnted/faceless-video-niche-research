@@ -27,6 +27,6 @@ def main():
     if "say" in a.only:   # the mouth on eight sounds of the line he says on television
         from series_voice import Voice
         W = Voice().said(42, "the"); t0 = W[0]["a"] - .3; c.act([(0, dict(face="proud", claws=LOWC))], W[-1]["b"] - t0 + .3); c.say(W, t0); F = []; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == "CAMERA"]; camera((0, -1.12, .40), (0, 0, .385), 105); setup(a.size, a.samples); s = bpy.context.scene; s.render.resolution_y = int(s.render.resolution_x * .75 / 2) * 2
-        for i, x in enumerate(np.linspace(W[0]["a"] + .03, W[-1]["b"] + .05, 16)): c.apply(x - t0); f = str(D / f"say-{i:02d}.png"); s.render.filepath = f; bpy.ops.render.render(write_still=True); grade(f, .30, 1.14); F.append(f); print("SAY", i, round(x, 2), next((w["w"] for w in W if w["a"] <= x < w["b"]), "-"), flush=True)
+        for i, x in enumerate(sorted([w['a'] + (w['b'] - w['a']) * k for w in W for k in ((.22, .62) if len(w['ph']) > 4 else (.5,))] + [W[-1]['b'] + .25])): c.apply(x - t0); f = str(D / f"say-{i:02d}.png"); s.render.filepath = f; bpy.ops.render.render(write_still=True); grade(f, .30, 1.14); F.append(f); print("SAY", i, round(x, 2), next((w["w"] for w in W if w["a"] <= x < w["b"]), "-"), flush=True)
         rows(F, D / "say.jpg", 4, .4)
 if __name__ == "__main__": main()

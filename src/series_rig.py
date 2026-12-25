@@ -92,7 +92,7 @@ class Actor:
     def say(s, words, t0=0.0, amp=1.0, nod=1.0):
         """After act(): the mouth says these words. words = Voice().words(...): dicts with a, b (seconds in the film) and ph (sounds); t0 = where this shot starts in the film. The look of the face stays, only the mouth is taken over while he speaks."""
         n = len(s.B["mouth"]); t = np.arange(n) / HZ - .6; k, op, wi, pr = visemes(words, t + t0); s.B = {a: b.copy() for a, b in s.B.items()}; mix = lambda a, v, w=1.0: s.B.__setitem__(a, s.B[a] + (v - s.B[a]) * (k * w)[:, None])
-        mix("mouth", (op * amp)[:, None]); mix("wide", s.B["wide"] ** .5 * wi[:, None]); "press" in s.B and mix("press", pr[:, None]); mix("curve" if "curve" in s.B else "smile", 0, .45); s.B["head"][:, 0] -= 3.2 * nod * k * np.convolve(op, np.ones(13) / 13, "same"); s.B["squash"][:, 0] += .012 * nod * k * np.convolve(op, np.ones(13) / 13, "same"); s.simulate(); return s
+        mix("mouth", (op * amp)[:, None]); mix("wide", s.B["wide"] ** .5 * wi[:, None]); "press" in s.B and mix("press", pr[:, None]); mix("curve" if "curve" in s.B else "smile", 0, .60); s.B["head"][:, 0] -= 3.2 * nod * k * np.convolve(op, np.ones(13) / 13, "same"); s.B["squash"][:, 0] += .012 * nod * k * np.convolve(op, np.ones(13) / 13, "same"); s.simulate(); return s
 
 
 # ---------------------------------------------------------------- Craig
@@ -227,7 +227,7 @@ class CraigRig(Actor):
             a0, k0, f0 = s.L0[q]; y, z = gait(ph + (q > 0) * .5, wk, .075, .026); sw = V(0, 0, 0); a1 = (up @ np.append(a0 - V(0, 0, .10), 1))[:3]; m1, m2, f1 = leg(a0, k0, f0, a1, f0 + V(0, y, z), (q * .5, -1, 0)); M += [m1, m2, aff(rot((-z * 14, 0, 0)), f0, f1)]
         s.legs.pose(M)
         # face
-        op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); mw = MW; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
+        op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); cu *= min(wi, 1) ** 2.5; mw = MW; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
         s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0013 + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); s.lip.set(s.lipline(op, cu, wi, sk, s.g("press", t))); Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0205, mz - op * .52 + cu * mw * -.4); s.tongue.scale = (.0185 * wi, .0065, .001 + to * .28)
         if s.coll: M = np.array(H) @ np.linalg.inv(np.array(Matrix.LocRotScale(s.he.location, None, Vector((s.hs,) * 3)))); [k_.set(k_.v + (k_.v @ M[:3, :3].T + M[:3, 3] - k_.v) * k_.k) for k_ in s.coll]
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))):
@@ -245,6 +245,8 @@ class CraigRig(Actor):
             s.arm[n].pose(Ms)
             for o, at_, e_ in s.grab.get(n, []): M = np.eye(4); M[:3, :3] = HOLD @ e_; M[:3, 3] = V(0, HANDL * GRIP[0], -q * HANDL * GRIP[1]) + HOLD @ at_; o.matrix_basis = Matrix(N_ @ M)
         if s.bd: w = at(s.swing, t); s.bd.rotation_euler = (-.08 + w[0], .10 + w[1], 0)
+        if s.ties and not s.ties[0].hide_render:   # hangs from the knot
+            M = np.eye(4); M[:3, :3] = rot((min(at(s.swing, t)[0], 0) * .5, at(s.swing, t)[1] * .45, 0)); p = V(0, -.075, .165); M[:3, 3] = p - M[:3, :3] @ p; [setattr(o, "matrix_basis", Matrix(M)) for o in s.ties]
         for f in s.after: f(s, t)
     blink_at = ()
     def blinks(s, t): return max([0] + [1 - abs(t - b) / .075 for b in s.blink_at if abs(t - b) < .075])

@@ -21,6 +21,13 @@ def speckle(C, m, amt=.0, size=.0105): return C.tint(free(lambda P: dots(P, size
 def shade(C, z0, z1, c, a): return C.tint(free(lambda P: P[:, 2] - (z0 + z1) / 2, *anything), c, abs(z1 - z0), a)   # colour that fades in downwards
 
 
+def necktie(parent, base, c="#8E2F1C", stripe="#E9C9A4"):   # a flat woven tie: slim under the knot, broad and pointed below, a dent where it is tied
+    zs = np.linspace(.040, .172, 23); y0 = np.minimum.accumulate((base.front(0 * zs, zs) - np.interp(zs, (.084, .112), (.0215, .0125)))[::-1])[::-1]; T = Clay(c); wide = lambda z: np.interp(z, (.040, .058, .150, .172), (0, .0195, .0078, .0070))
+    T.add(free(lambda P: (lambda q: np.sqrt((np.maximum(q, 0) ** 2).sum(1)) + np.minimum(q.max(1), 0) - .0011)(np.stack([(np.maximum(np.abs(P[:, 0]) - wide(P[:, 2]), P[:, 2] - .165) + .0011) * .80, np.abs(P[:, 1] - np.interp(P[:, 2], zs, y0) - 9 * P[:, 0] ** 2 - .0022 * np.exp(-(P[:, 0] / .0028) ** 2) * np.clip((P[:, 2] - .120) / .03, 0, 1)) - .0009], 1)), (-.024, float(y0.min()) - .006, .038), (.024, float(y0.max()) + .012, .172)))
+    band = lambda P: np.abs(((P[:, 2] + P[:, 0] * .9) / .026) % 1 - .5) * .026 - .0032; T.tint(free(lambda P: np.where(P[:, 2] < .1575, band(P), 1.0), *anything), stripe, .0009)
+    y = float(np.interp(.166, zs, y0)); T.add(rbox((0, y - .0025, .1655), (.0108, .0058, .0088), .0034, (.10, 0, 0), -.30), k=.0008); T.mesh(mat(None, .55, feel="cloth", scale=4, amount=.5), .0009, parent, "tie")
+
+
 def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(0, 0), mouth=(.0, .0), hands=None, claws=None, tie_=False, h=.0013, blush=0.0, feel="rest", lean=(0, 0, 0), size=1.0, head_e=(0, 0, 0), wide=1.0, badge="name", skew=0.0, naked=False, rig=False):
     """mouth = (open, curve), closed and straight as he stands. lids = (upper, lower) edge of the shell cups in degrees, one pair or one for each eye; roll tips them.
     hands = {L/R: (wrist, palm, name[, the way the fingers point])}. claws = {L/R: (wrist, direction)}. stalks and feel = a name, or numbers for each side. badge = name, back or none.
@@ -58,7 +65,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         fl = grow(poly([(q * .004, .180), (q * .030, .196), (q * .062, .176), (q * .047, .124)][::q]), .0015); K.add(free(lambda P, fl=fl: np.maximum(np.abs(base.field(P) - .0060) - .0024 - .0022 * np.clip((.160 - P[:, 2]) / .03, 0, 1), fl.f(P)), (fl.lo[0], -.10, fl.lo[2]), (fl.hi[0], .0, fl.hi[2])), k=.004); K.tint(free(lambda P, fl=fl: np.maximum(np.abs(fl.f(P) + .0045) - .0006, base.field(P) - .02), fl.lo, fl.hi), "#9b9a94", .0010, .8)
     K.add(ell(Z(0, -.002, .287), (.056, .056, .022)), k=.004).add(ell(Z(0, -.004, .268), (.040, .060, .024)), k=.004)   # closed all the way round the neck, so nothing shows when he puts his head back
     if not naked: K.mesh(cloth, min(h, .0011), up, "collar")
-    if tie_: tie(up, base, .162, .050, "#A8442A", .020, .0105, "#d9793f")
+    if tie_: necktie(up, base)
     # lanyard and badge
     if badge != "none":
         zz = np.linspace(.168, .078, 9); L = Clay(PINK)

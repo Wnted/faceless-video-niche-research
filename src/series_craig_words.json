@@ -1,0 +1,3116 @@
+{
+"audio": "voice.flac",
+"voice": "am_michael",
+"seconds": 97.27,
+"words": [
+{
+"w": "Craig's",
+"a": 0.05,
+"b": 0.47,
+"who": "narrator",
+"line": 0,
+"ph": "kɹˈAɡz"
+},
+{
+"w": "a",
+"a": 0.47,
+"b": 0.63,
+"who": "narrator",
+"line": 0,
+"ph": "ɐ"
+},
+{
+"w": "lobster,",
+"a": 0.63,
+"b": 1.19,
+"who": "narrator",
+"line": 0,
+"ph": "lˈɑbstəɹ"
+},
+{
+"w": "some",
+"a": 1.19,
+"b": 1.43,
+"who": "narrator",
+"line": 0,
+"ph": "sˌʌm"
+},
+{
+"w": "guy's",
+"a": 1.43,
+"b": 1.75,
+"who": "narrator",
+"line": 0,
+"ph": "ɡˈIz"
+},
+{
+"w": "just",
+"a": 1.75,
+"b": 1.91,
+"who": "narrator",
+"line": 0,
+"ph": "ʤˈʌst"
+},
+{
+"w": "picked",
+"a": 1.91,
+"b": 2.23,
+"who": "narrator",
+"line": 0,
+"ph": "pˈɪkt"
+},
+{
+"w": "him",
+"a": 2.23,
+"b": 2.39,
+"who": "narrator",
+"line": 0,
+"ph": "hˌɪm"
+},
+{
+"w": "for",
+"a": 2.39,
+"b": 2.55,
+"who": "narrator",
+"line": 0,
+"ph": "fɔɹ"
+},
+{
+"w": "fucking",
+"a": 2.55,
+"b": 2.87,
+"who": "narrator",
+"line": 0,
+"ph": "fˈʌkɪŋ",
+"swear": true
+},
+{
+"w": "dinner,",
+"a": 2.87,
+"b": 3.27,
+"who": "narrator",
+"line": 0,
+"ph": "dˈɪnəɹ"
+},
+{
+"w": "and",
+"a": 3.27,
+"b": 3.51,
+"who": "narrator",
+"line": 0,
+"ph": "ænd"
+},
+{
+"w": "he",
+"a": 3.51,
+"b": 3.59,
+"who": "narrator",
+"line": 0,
+"ph": "hi"
+},
+{
+"w": "thinks",
+"a": 3.59,
+"b": 3.83,
+"who": "narrator",
+"line": 0,
+"ph": "θˈɪŋks"
+},
+{
+"w": "he",
+"a": 3.83,
+"b": 3.91,
+"who": "narrator",
+"line": 0,
+"ph": "hi"
+},
+{
+"w": "got",
+"a": 3.91,
+"b": 4.07,
+"who": "narrator",
+"line": 0,
+"ph": "ɡˈɑt"
+},
+{
+"w": "the",
+"a": 4.07,
+"b": 4.23,
+"who": "narrator",
+"line": 0,
+"ph": "ðə"
+},
+{
+"w": "job.",
+"a": 4.23,
+"b": 4.53,
+"who": "narrator",
+"line": 0,
+"ph": "ʤˈɑb"
+},
+{
+"w": "He",
+"a": 4.64,
+"b": 4.74,
+"who": "narrator",
+"line": 1,
+"ph": "hˌi"
+},
+{
+"w": "tells",
+"a": 4.74,
+"b": 4.98,
+"who": "narrator",
+"line": 1,
+"ph": "tˈɛlz"
+},
+{
+"w": "the",
+"a": 4.98,
+"b": 5.14,
+"who": "narrator",
+"line": 1,
+"ph": "ðə"
+},
+{
+"w": "tank",
+"a": 5.14,
+"b": 5.54,
+"who": "narrator",
+"line": 1,
+"ph": "tˈæŋk"
+},
+{
+"w": "he'll",
+"a": 5.54,
+"b": 5.78,
+"who": "narrator",
+"line": 1,
+"ph": "hil"
+},
+{
+"w": "never",
+"a": 5.78,
+"b": 6.02,
+"who": "narrator",
+"line": 1,
+"ph": "nˈɛvəɹ"
+},
+{
+"w": "forget",
+"a": 6.02,
+"b": 6.42,
+"who": "narrator",
+"line": 1,
+"ph": "fəɹɡˈɛt"
+},
+{
+"w": "any",
+"a": 6.42,
+"b": 6.58,
+"who": "narrator",
+"line": 1,
+"ph": "ˈɛni"
+},
+{
+"w": "of",
+"a": 6.58,
+"b": 6.74,
+"who": "narrator",
+"line": 1,
+"ph": "ʌv"
+},
+{
+"w": "them.",
+"a": 6.74,
+"b": 6.95,
+"who": "narrator",
+"line": 1,
+"ph": "ðˌɛm"
+},
+{
+"w": "He",
+"a": 7.02,
+"b": 7.12,
+"who": "narrator",
+"line": 2,
+"ph": "hˌi"
+},
+{
+"w": "hugs",
+"a": 7.12,
+"b": 7.52,
+"who": "narrator",
+"line": 2,
+"ph": "hˈʌɡz"
+},
+{
+"w": "his",
+"a": 7.52,
+"b": 7.68,
+"who": "narrator",
+"line": 2,
+"ph": "hˌɪz"
+},
+{
+"w": "best",
+"a": 7.68,
+"b": 7.92,
+"who": "narrator",
+"line": 2,
+"ph": "bˈɛst"
+},
+{
+"w": "friend,",
+"a": 7.92,
+"b": 8.24,
+"who": "narrator",
+"line": 2,
+"ph": "fɹˈɛnd"
+},
+{
+"w": "Dan.",
+"a": 8.24,
+"b": 8.61,
+"who": "narrator",
+"line": 2,
+"ph": "dˈæn"
+},
+{
+"w": "It's",
+"a": 8.86,
+"b": 9.12,
+"who": "narrator",
+"line": 3,
+"ph": "ˌɪts"
+},
+{
+"w": "Dennis.",
+"a": 9.12,
+"b": 9.7,
+"who": "narrator",
+"line": 3,
+"ph": "dˈɛnɪs"
+},
+{
+"w": "The",
+"a": 10.15,
+"b": 10.25,
+"who": "narrator",
+"line": 4,
+"ph": "ðə"
+},
+{
+"w": "menu",
+"a": 10.25,
+"b": 10.57,
+"who": "narrator",
+"line": 4,
+"ph": "mˈɛnju"
+},
+{
+"w": "says",
+"a": 10.57,
+"b": 10.89,
+"who": "narrator",
+"line": 4,
+"ph": "sˈɛz"
+},
+{
+"w": "lobster,",
+"a": 10.89,
+"b": 11.53,
+"who": "narrator",
+"line": 4,
+"ph": "lˈɑbstəɹ"
+},
+{
+"w": "forty-two",
+"a": 11.53,
+"b": 12.06,
+"who": "narrator",
+"line": 4,
+"ph": "fˈɔɹTitˌu"
+},
+{
+"w": "dollars.",
+"a": 12.06,
+"b": 12.53,
+"who": "narrator",
+"line": 4,
+"ph": "dˈɑləɹz"
+},
+{
+"w": "He",
+"a": 12.6,
+"b": 12.7,
+"who": "narrator",
+"line": 5,
+"ph": "hˌi"
+},
+{
+"w": "really",
+"a": 12.7,
+"b": 13.02,
+"who": "narrator",
+"line": 5,
+"ph": "ɹˈiᵊli"
+},
+{
+"w": "hopes",
+"a": 13.02,
+"b": 13.34,
+"who": "narrator",
+"line": 5,
+"ph": "hˈOps"
+},
+{
+"w": "that's",
+"a": 13.34,
+"b": 13.66,
+"who": "narrator",
+"line": 5,
+"ph": "ðˈæts"
+},
+{
+"w": "hourly.",
+"a": 13.66,
+"b": 14.09,
+"who": "narrator",
+"line": 5,
+"ph": "ˈWəɹli"
+},
+{
+"w": "The",
+"a": 14.34,
+"b": 14.43,
+"who": "narrator",
+"line": 6,
+"ph": "ðə"
+},
+{
+"w": "chef,",
+"a": 14.43,
+"b": 14.76,
+"who": "narrator",
+"line": 6,
+"ph": "ʃˈɛf"
+},
+{
+"w": "Yvonne,",
+"a": 14.76,
+"b": 15.32,
+"who": "narrator",
+"line": 6,
+"ph": "ɪvˈɑn"
+},
+{
+"w": "puts",
+"a": 15.32,
+"b": 15.48,
+"who": "narrator",
+"line": 6,
+"ph": "pˌʊts"
+},
+{
+"w": "him",
+"a": 15.48,
+"b": 15.56,
+"who": "narrator",
+"line": 6,
+"ph": "hˌɪm"
+},
+{
+"w": "in",
+"a": 15.56,
+"b": 15.72,
+"who": "narrator",
+"line": 6,
+"ph": "ˈɪn"
+},
+{
+"w": "a",
+"a": 15.72,
+"b": 15.8,
+"who": "narrator",
+"line": 6,
+"ph": "ɐ"
+},
+{
+"w": "pot.",
+"a": 15.8,
+"b": 16.0,
+"who": "narrator",
+"line": 6,
+"ph": "pˈɑt"
+},
+{
+"w": "He",
+"a": 16.07,
+"b": 16.17,
+"who": "narrator",
+"line": 7,
+"ph": "hˌi"
+},
+{
+"w": "can't",
+"a": 16.17,
+"b": 16.49,
+"who": "narrator",
+"line": 7,
+"ph": "kˈænt"
+},
+{
+"w": "believe",
+"a": 16.49,
+"b": 16.81,
+"who": "narrator",
+"line": 7,
+"ph": "bəlˈiv"
+},
+{
+"w": "there's",
+"a": 16.81,
+"b": 16.97,
+"who": "narrator",
+"line": 7,
+"ph": "ðˈɛɹz"
+},
+{
+"w": "a",
+"a": 16.97,
+"b": 17.13,
+"who": "narrator",
+"line": 7,
+"ph": "ɐ"
+},
+{
+"w": "hot",
+"a": 17.13,
+"b": 17.37,
+"who": "narrator",
+"line": 7,
+"ph": "hˈɑt"
+},
+{
+"w": "tub.",
+"a": 17.37,
+"b": 17.66,
+"who": "narrator",
+"line": 7,
+"ph": "tˈʌb"
+},
+{
+"w": "There's",
+"a": 17.79,
+"b": 17.97,
+"who": "narrator",
+"line": 8,
+"ph": "ðˈɛɹz"
+},
+{
+"w": "a",
+"a": 17.97,
+"b": 18.05,
+"who": "narrator",
+"line": 8,
+"ph": "ɐ"
+},
+{
+"w": "potato",
+"a": 18.05,
+"b": 18.53,
+"who": "narrator",
+"line": 8,
+"ph": "pətˈATO"
+},
+{
+"w": "in",
+"a": 18.53,
+"b": 18.69,
+"who": "narrator",
+"line": 8,
+"ph": "ˈɪn"
+},
+{
+"w": "there,",
+"a": 18.69,
+"b": 18.93,
+"who": "narrator",
+"line": 8,
+"ph": "ðˈɛɹ"
+},
+{
+"w": "sweating.",
+"a": 18.93,
+"b": 19.34,
+"who": "narrator",
+"line": 8,
+"ph": "swˈɛTɪŋ"
+},
+{
+"w": "Craig",
+"a": 19.43,
+"b": 19.93,
+"who": "narrator",
+"line": 9,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "asks",
+"a": 19.93,
+"b": 20.17,
+"who": "narrator",
+"line": 9,
+"ph": "ˈæsks"
+},
+{
+"w": "what",
+"a": 20.17,
+"b": 20.33,
+"who": "narrator",
+"line": 9,
+"ph": "wˌʌt"
+},
+{
+"w": "department",
+"a": 20.33,
+"b": 20.81,
+"who": "narrator",
+"line": 9,
+"ph": "dəpˈɑɹtmənt"
+},
+{
+"w": "he's",
+"a": 20.81,
+"b": 21.13,
+"who": "narrator",
+"line": 9,
+"ph": "hiz"
+},
+{
+"w": "in.",
+"a": 21.13,
+"b": 21.28,
+"who": "narrator",
+"line": 9,
+"ph": "ˈɪn"
+},
+{
+"w": "He",
+"a": 21.43,
+"b": 21.53,
+"who": "narrator",
+"line": 10,
+"ph": "hˌi"
+},
+{
+"w": "thanks",
+"a": 21.53,
+"b": 21.85,
+"who": "narrator",
+"line": 10,
+"ph": "θˈæŋks"
+},
+{
+"w": "Yvonne",
+"a": 21.85,
+"b": 22.41,
+"who": "narrator",
+"line": 10,
+"ph": "ɪvˈɑn"
+},
+{
+"w": "for",
+"a": 22.41,
+"b": 22.57,
+"who": "narrator",
+"line": 10,
+"ph": "fɔɹ"
+},
+{
+"w": "believing",
+"a": 22.57,
+"b": 22.97,
+"who": "narrator",
+"line": 10,
+"ph": "bᵻlˈivɪŋ"
+},
+{
+"w": "in",
+"a": 22.97,
+"b": 23.13,
+"who": "narrator",
+"line": 10,
+"ph": "ˈɪn"
+},
+{
+"w": "him.",
+"a": 23.13,
+"b": 23.28,
+"who": "narrator",
+"line": 10,
+"ph": "hˌɪm"
+},
+{
+"w": "Nobody's",
+"a": 23.43,
+"b": 23.93,
+"who": "narrator",
+"line": 11,
+"ph": "nˈObˌɑdiz"
+},
+{
+"w": "thanked",
+"a": 23.93,
+"b": 24.25,
+"who": "narrator",
+"line": 11,
+"ph": "θˈæŋkt"
+},
+{
+"w": "her",
+"a": 24.25,
+"b": 24.41,
+"who": "narrator",
+"line": 11,
+"ph": "hˌɜɹ"
+},
+{
+"w": "in",
+"a": 24.41,
+"b": 24.57,
+"who": "narrator",
+"line": 11,
+"ph": "ˈɪn"
+},
+{
+"w": "nineteen",
+"a": 24.57,
+"b": 25.05,
+"who": "narrator",
+"line": 11,
+"ph": "nˌIntˈin"
+},
+{
+"w": "years.",
+"a": 25.05,
+"b": 25.34,
+"who": "narrator",
+"line": 11,
+"ph": "jˈɪɹz"
+},
+{
+"w": "Well,",
+"a": 25.79,
+"b": 26.61,
+"who": "yvonne",
+"line": 12,
+"ph": "wˈɛl"
+},
+{
+"w": "shit,",
+"a": 26.61,
+"b": 27.25,
+"who": "yvonne",
+"line": 12,
+"ph": "ʃˈɪt",
+"swear": true
+},
+{
+"w": "she",
+"a": 27.32,
+"b": 27.5,
+"who": "narrator",
+"line": 13,
+"ph": "ʃi"
+},
+{
+"w": "says,",
+"a": 27.5,
+"b": 27.9,
+"who": "narrator",
+"line": 13,
+"ph": "sˈɛz"
+},
+{
+"w": "and",
+"a": 27.9,
+"b": 28.06,
+"who": "narrator",
+"line": 13,
+"ph": "ænd"
+},
+{
+"w": "turns",
+"a": 28.06,
+"b": 28.38,
+"who": "narrator",
+"line": 13,
+"ph": "tˈɜɹnz"
+},
+{
+"w": "off",
+"a": 28.38,
+"b": 28.54,
+"who": "narrator",
+"line": 13,
+"ph": "ˈɔf"
+},
+{
+"w": "the",
+"a": 28.54,
+"b": 28.7,
+"who": "narrator",
+"line": 13,
+"ph": "ðə"
+},
+{
+"w": "stove.",
+"a": 28.7,
+"b": 29.07,
+"who": "narrator",
+"line": 13,
+"ph": "stˈOv"
+},
+{
+"w": "Now",
+"a": 29.22,
+"b": 29.48,
+"who": "narrator",
+"line": 14,
+"ph": "nˈW"
+},
+{
+"w": "he",
+"a": 29.48,
+"b": 29.64,
+"who": "narrator",
+"line": 14,
+"ph": "hi"
+},
+{
+"w": "works",
+"a": 29.64,
+"b": 29.96,
+"who": "narrator",
+"line": 14,
+"ph": "wˈɜɹks"
+},
+{
+"w": "there,",
+"a": 29.96,
+"b": 30.28,
+"who": "narrator",
+"line": 14,
+"ph": "ðˈɛɹ"
+},
+{
+"w": "and",
+"a": 30.28,
+"b": 30.52,
+"who": "narrator",
+"line": 14,
+"ph": "ænd"
+},
+{
+"w": "nobody's",
+"a": 30.52,
+"b": 31.0,
+"who": "narrator",
+"line": 14,
+"ph": "nˈObˌɑdiz"
+},
+{
+"w": "got",
+"a": 31.0,
+"b": 31.16,
+"who": "narrator",
+"line": 14,
+"ph": "ɡˈɑt"
+},
+{
+"w": "the",
+"a": 31.16,
+"b": 31.24,
+"who": "narrator",
+"line": 14,
+"ph": "ðə"
+},
+{
+"w": "heart",
+"a": 31.24,
+"b": 31.48,
+"who": "narrator",
+"line": 14,
+"ph": "hˈɑɹt"
+},
+{
+"w": "to",
+"a": 31.48,
+"b": 31.64,
+"who": "narrator",
+"line": 14,
+"ph": "tu"
+},
+{
+"w": "tell",
+"a": 31.64,
+"b": 31.8,
+"who": "narrator",
+"line": 14,
+"ph": "tˈɛl"
+},
+{
+"w": "him",
+"a": 31.8,
+"b": 32.04,
+"who": "narrator",
+"line": 14,
+"ph": "hˌɪm"
+},
+{
+"w": "as",
+"a": 32.04,
+"b": 32.28,
+"who": "narrator",
+"line": 14,
+"ph": "æz"
+},
+{
+"w": "what.",
+"a": 32.28,
+"b": 32.47,
+"who": "narrator",
+"line": 14,
+"ph": "wˌʌt"
+},
+{
+"w": "He",
+"a": 32.72,
+"b": 32.82,
+"who": "narrator",
+"line": 15,
+"ph": "hˌi"
+},
+{
+"w": "finds",
+"a": 32.82,
+"b": 33.22,
+"who": "narrator",
+"line": 15,
+"ph": "fˈIndz"
+},
+{
+"w": "eleven",
+"a": 33.22,
+"b": 33.7,
+"who": "narrator",
+"line": 15,
+"ph": "əlˈɛvᵊn"
+},
+{
+"w": "chickens",
+"a": 33.7,
+"b": 34.1,
+"who": "narrator",
+"line": 15,
+"ph": "ʧˈɪkənz"
+},
+{
+"w": "in",
+"a": 34.1,
+"b": 34.18,
+"who": "narrator",
+"line": 15,
+"ph": "ˈɪn"
+},
+{
+"w": "the",
+"a": 34.18,
+"b": 34.26,
+"who": "narrator",
+"line": 15,
+"ph": "ðə"
+},
+{
+"w": "freezer,",
+"a": 34.26,
+"b": 34.74,
+"who": "narrator",
+"line": 15,
+"ph": "fɹˈizəɹ"
+},
+{
+"w": "and",
+"a": 34.74,
+"b": 34.98,
+"who": "narrator",
+"line": 15,
+"ph": "ænd"
+},
+{
+"w": "asks",
+"a": 34.98,
+"b": 35.3,
+"who": "narrator",
+"line": 15,
+"ph": "ˈæsks"
+},
+{
+"w": "who",
+"a": 35.3,
+"b": 35.46,
+"who": "narrator",
+"line": 15,
+"ph": "hˌu"
+},
+{
+"w": "the",
+"a": 35.46,
+"b": 35.62,
+"who": "narrator",
+"line": 15,
+"ph": "ðə"
+},
+{
+"w": "fuck",
+"a": 35.62,
+"b": 35.94,
+"who": "narrator",
+"line": 15,
+"ph": "fˈʌk",
+"swear": true
+},
+{
+"w": "turned",
+"a": 35.94,
+"b": 36.18,
+"who": "narrator",
+"line": 15,
+"ph": "tˈɜɹnd"
+},
+{
+"w": "off",
+"a": 36.18,
+"b": 36.34,
+"who": "narrator",
+"line": 15,
+"ph": "ˈɔf"
+},
+{
+"w": "the",
+"a": 36.34,
+"b": 36.42,
+"who": "narrator",
+"line": 15,
+"ph": "ðə"
+},
+{
+"w": "heating.",
+"a": 36.42,
+"b": 36.8,
+"who": "narrator",
+"line": 15,
+"ph": "hˈiTɪŋ"
+},
+{
+"w": "By",
+"a": 37.1,
+"b": 37.28,
+"who": "narrator",
+"line": 16,
+"ph": "bˈI"
+},
+{
+"w": "Friday",
+"a": 37.28,
+"b": 37.64,
+"who": "narrator",
+"line": 16,
+"ph": "fɹˈIdˌA"
+},
+{
+"w": "they're",
+"a": 37.64,
+"b": 38.0,
+"who": "narrator",
+"line": 16,
+"ph": "ðɛɹ"
+},
+{
+"w": "managers.",
+"a": 38.0,
+"b": 38.48,
+"who": "narrator",
+"line": 16,
+"ph": "mˈænɪʤəɹz"
+},
+{
+"w": "Nobody's",
+"a": 38.61,
+"b": 39.11,
+"who": "narrator",
+"line": 17,
+"ph": "nˈObˌɑdiz"
+},
+{
+"w": "noticed",
+"a": 39.11,
+"b": 39.51,
+"who": "narrator",
+"line": 17,
+"ph": "nˈOTəst"
+},
+{
+"w": "they",
+"a": 39.51,
+"b": 39.67,
+"who": "narrator",
+"line": 17,
+"ph": "ðA"
+},
+{
+"w": "don't",
+"a": 39.67,
+"b": 39.91,
+"who": "narrator",
+"line": 17,
+"ph": "dˈOnt"
+},
+{
+"w": "have",
+"a": 39.91,
+"b": 40.07,
+"who": "narrator",
+"line": 17,
+"ph": "hˈæv"
+},
+{
+"w": "heads.",
+"a": 40.07,
+"b": 40.48,
+"who": "narrator",
+"line": 17,
+"ph": "hˈɛdz"
+},
+{
+"w": "The",
+"a": 40.83,
+"b": 40.93,
+"who": "narrator",
+"line": 18,
+"ph": "ðə"
+},
+{
+"w": "guy",
+"a": 40.93,
+"b": 41.17,
+"who": "narrator",
+"line": 18,
+"ph": "ɡˈI"
+},
+{
+"w": "at",
+"a": 41.17,
+"b": 41.33,
+"who": "narrator",
+"line": 18,
+"ph": "æt"
+},
+{
+"w": "table",
+"a": 41.33,
+"b": 41.65,
+"who": "narrator",
+"line": 18,
+"ph": "tˈAbᵊl"
+},
+{
+"w": "six",
+"a": 41.65,
+"b": 42.05,
+"who": "narrator",
+"line": 18,
+"ph": "sˈɪks"
+},
+{
+"w": "is",
+"a": 42.05,
+"b": 42.21,
+"who": "narrator",
+"line": 18,
+"ph": "ɪz"
+},
+{
+"w": "still",
+"a": 42.21,
+"b": 42.45,
+"who": "narrator",
+"line": 18,
+"ph": "stˈɪl"
+},
+{
+"w": "waiting",
+"a": 42.45,
+"b": 42.69,
+"who": "narrator",
+"line": 18,
+"ph": "wˈATɪŋ"
+},
+{
+"w": "for",
+"a": 42.69,
+"b": 42.85,
+"who": "narrator",
+"line": 18,
+"ph": "fɔɹ"
+},
+{
+"w": "his",
+"a": 42.85,
+"b": 43.01,
+"who": "narrator",
+"line": 18,
+"ph": "hˌɪz"
+},
+{
+"w": "lobster.",
+"a": 43.01,
+"b": 43.56,
+"who": "narrator",
+"line": 18,
+"ph": "lˈɑbstəɹ"
+},
+{
+"w": "A",
+"a": 43.71,
+"b": 43.81,
+"who": "narrator",
+"line": 19,
+"ph": "ɐ"
+},
+{
+"w": "man",
+"a": 43.81,
+"b": 44.05,
+"who": "narrator",
+"line": 19,
+"ph": "mˈæn"
+},
+{
+"w": "with",
+"a": 44.05,
+"b": 44.21,
+"who": "narrator",
+"line": 19,
+"ph": "wɪð"
+},
+{
+"w": "a",
+"a": 44.21,
+"b": 44.29,
+"who": "narrator",
+"line": 19,
+"ph": "ɐ"
+},
+{
+"w": "bag",
+"a": 44.29,
+"b": 44.53,
+"who": "narrator",
+"line": 19,
+"ph": "bˈæɡ"
+},
+{
+"w": "on",
+"a": 44.53,
+"b": 44.69,
+"who": "narrator",
+"line": 19,
+"ph": "ˌɔn"
+},
+{
+"w": "his",
+"a": 44.69,
+"b": 44.85,
+"who": "narrator",
+"line": 19,
+"ph": "hˌɪz"
+},
+{
+"w": "head",
+"a": 44.85,
+"b": 45.17,
+"who": "narrator",
+"line": 19,
+"ph": "hˈɛd"
+},
+{
+"w": "wants",
+"a": 45.17,
+"b": 45.49,
+"who": "narrator",
+"line": 19,
+"ph": "wˈɑnts"
+},
+{
+"w": "all",
+"a": 45.49,
+"b": 45.65,
+"who": "narrator",
+"line": 19,
+"ph": "ˈɔl"
+},
+{
+"w": "the",
+"a": 45.65,
+"b": 45.73,
+"who": "narrator",
+"line": 19,
+"ph": "ðə"
+},
+{
+"w": "fucking",
+"a": 45.73,
+"b": 46.13,
+"who": "narrator",
+"line": 19,
+"ph": "fˈʌkɪŋ",
+"swear": true
+},
+{
+"w": "money.",
+"a": 46.13,
+"b": 46.46,
+"who": "narrator",
+"line": 19,
+"ph": "mˈʌni"
+},
+{
+"w": "Craig's",
+"a": 46.57,
+"b": 47.15,
+"who": "narrator",
+"line": 20,
+"ph": "kɹˈAɡz"
+},
+{
+"w": "never",
+"a": 47.15,
+"b": 47.39,
+"who": "narrator",
+"line": 20,
+"ph": "nˈɛvəɹ"
+},
+{
+"w": "met",
+"a": 47.39,
+"b": 47.55,
+"who": "narrator",
+"line": 20,
+"ph": "mˈɛt"
+},
+{
+"w": "anybody",
+"a": 47.55,
+"b": 48.03,
+"who": "narrator",
+"line": 20,
+"ph": "ˈɛnibˌɑdi"
+},
+{
+"w": "so",
+"a": 48.03,
+"b": 48.19,
+"who": "narrator",
+"line": 20,
+"ph": "sˌO"
+},
+{
+"w": "motivated.",
+"a": 48.19,
+"b": 48.81,
+"who": "narrator",
+"line": 20,
+"ph": "mˈOTəvˌATᵻd"
+},
+{
+"w": "He",
+"a": 48.94,
+"b": 49.04,
+"who": "narrator",
+"line": 21,
+"ph": "hˌi"
+},
+{
+"w": "makes",
+"a": 49.04,
+"b": 49.36,
+"who": "narrator",
+"line": 21,
+"ph": "mˌAks"
+},
+{
+"w": "him",
+"a": 49.36,
+"b": 49.52,
+"who": "narrator",
+"line": 21,
+"ph": "hˌɪm"
+},
+{
+"w": "head",
+"a": 49.52,
+"b": 49.76,
+"who": "narrator",
+"line": 21,
+"ph": "hˈɛd"
+},
+{
+"w": "of",
+"a": 49.76,
+"b": 49.92,
+"who": "narrator",
+"line": 21,
+"ph": "ʌv"
+},
+{
+"w": "finance.",
+"a": 49.92,
+"b": 50.45,
+"who": "narrator",
+"line": 21,
+"ph": "fˈInˌæns"
+},
+{
+"w": "Finance",
+"a": 50.56,
+"b": 51.06,
+"who": "narrator",
+"line": 22,
+"ph": "fˈInˌæns"
+},
+{
+"w": "robs",
+"a": 51.06,
+"b": 51.46,
+"who": "narrator",
+"line": 22,
+"ph": "ɹˈɑbz"
+},
+{
+"w": "four",
+"a": 51.46,
+"b": 51.7,
+"who": "narrator",
+"line": 22,
+"ph": "fˈɔɹ"
+},
+{
+"w": "banks.",
+"a": 51.7,
+"b": 52.1,
+"who": "narrator",
+"line": 22,
+"ph": "bˈæŋks"
+},
+{
+"w": "Craig",
+"a": 52.1,
+"b": 52.58,
+"who": "narrator",
+"line": 22,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "thinks",
+"a": 52.58,
+"b": 52.82,
+"who": "narrator",
+"line": 22,
+"ph": "θˈɪŋks"
+},
+{
+"w": "sales",
+"a": 52.82,
+"b": 53.06,
+"who": "narrator",
+"line": 22,
+"ph": "sˈAlz"
+},
+{
+"w": "are",
+"a": 53.06,
+"b": 53.22,
+"who": "narrator",
+"line": 22,
+"ph": "ɑɹ"
+},
+{
+"w": "up,",
+"a": 53.22,
+"b": 53.46,
+"who": "narrator",
+"line": 22,
+"ph": "ˌʌp"
+},
+{
+"w": "and",
+"a": 53.46,
+"b": 53.62,
+"who": "narrator",
+"line": 22,
+"ph": "ænd"
+},
+{
+"w": "buys",
+"a": 53.62,
+"b": 53.86,
+"who": "narrator",
+"line": 22,
+"ph": "bˈIz"
+},
+{
+"w": "the",
+"a": 53.86,
+"b": 54.02,
+"who": "narrator",
+"line": 22,
+"ph": "ðə"
+},
+{
+"w": "moon.",
+"a": 54.02,
+"b": 54.35,
+"who": "narrator",
+"line": 22,
+"ph": "mˈun"
+},
+{
+"w": "For",
+"a": 54.5,
+"b": 54.76,
+"who": "narrator",
+"line": 23,
+"ph": "fˌɔɹ"
+},
+{
+"w": "parking.",
+"a": 54.76,
+"b": 55.35,
+"who": "narrator",
+"line": 23,
+"ph": "pˈɑɹkɪŋ"
+},
+{
+"w": "Craig",
+"a": 55.65,
+"b": 56.07,
+"who": "narrator",
+"line": 24,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "says",
+"a": 56.07,
+"b": 56.31,
+"who": "narrator",
+"line": 24,
+"ph": "sˈɛz"
+},
+{
+"w": "the",
+"a": 56.31,
+"b": 56.47,
+"who": "narrator",
+"line": 24,
+"ph": "ðə"
+},
+{
+"w": "secret",
+"a": 56.47,
+"b": 56.79,
+"who": "narrator",
+"line": 24,
+"ph": "sˈikɹət"
+},
+{
+"w": "to",
+"a": 56.79,
+"b": 56.95,
+"who": "narrator",
+"line": 24,
+"ph": "tu"
+},
+{
+"w": "success",
+"a": 56.95,
+"b": 57.35,
+"who": "narrator",
+"line": 24,
+"ph": "səksˈɛs"
+},
+{
+"w": "is",
+"a": 57.35,
+"b": 57.67,
+"who": "narrator",
+"line": 24,
+"ph": "ɪz"
+},
+{
+"w": "standing",
+"a": 57.67,
+"b": 58.15,
+"who": "narrator",
+"line": 24,
+"ph": "stˈændɪŋ"
+},
+{
+"w": "still.",
+"a": 58.15,
+"b": 58.43,
+"who": "narrator",
+"line": 24,
+"ph": "stˈɪl"
+},
+{
+"w": "Dennis",
+"a": 58.58,
+"b": 59.0,
+"who": "narrator",
+"line": 25,
+"ph": "dˈɛnɪs"
+},
+{
+"w": "writes",
+"a": 59.0,
+"b": 59.4,
+"who": "narrator",
+"line": 25,
+"ph": "ɹˈIts"
+},
+{
+"w": "that",
+"a": 59.4,
+"b": 59.56,
+"who": "narrator",
+"line": 25,
+"ph": "ðæt"
+},
+{
+"w": "down.",
+"a": 59.56,
+"b": 59.84,
+"who": "narrator",
+"line": 25,
+"ph": "dˌWn"
+},
+{
+"w": "Four",
+"a": 60.24,
+"b": 60.5,
+"who": "narrator",
+"line": 26,
+"ph": "fˈɔɹ"
+},
+{
+"w": "years",
+"a": 60.5,
+"b": 60.74,
+"who": "narrator",
+"line": 26,
+"ph": "jˈɪɹz"
+},
+{
+"w": "in,",
+"a": 60.74,
+"b": 60.98,
+"who": "narrator",
+"line": 26,
+"ph": "ˈɪn"
+},
+{
+"w": "the",
+"a": 60.98,
+"b": 61.06,
+"who": "narrator",
+"line": 26,
+"ph": "ðə"
+},
+{
+"w": "potato",
+"a": 61.06,
+"b": 61.46,
+"who": "narrator",
+"line": 26,
+"ph": "pətˈATO"
+},
+{
+"w": "snaps:",
+"a": 61.46,
+"b": 61.91,
+"who": "narrator",
+"line": 26,
+"ph": "snˈæps"
+},
+{
+"w": "Craig,",
+"a": 61.96,
+"b": 62.78,
+"who": "potato",
+"line": 27,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "we're",
+"a": 62.78,
+"b": 63.1,
+"who": "potato",
+"line": 27,
+"ph": "wɪɹ"
+},
+{
+"w": "fucking",
+"a": 63.1,
+"b": 63.58,
+"who": "potato",
+"line": 27,
+"ph": "fˈʌkɪŋ",
+"swear": true
+},
+{
+"w": "food.",
+"a": 63.58,
+"b": 64.12,
+"who": "potato",
+"line": 27,
+"ph": "fˈud"
+},
+{
+"w": "Craig",
+"a": 64.62,
+"b": 65.04,
+"who": "narrator",
+"line": 28,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "says",
+"a": 65.04,
+"b": 65.36,
+"who": "narrator",
+"line": 28,
+"ph": "sˈɛz"
+},
+{
+"w": "everybody",
+"a": 65.36,
+"b": 65.76,
+"who": "narrator",
+"line": 28,
+"ph": "ˈɛvɹibədi"
+},
+{
+"w": "feels",
+"a": 65.76,
+"b": 66.08,
+"who": "narrator",
+"line": 28,
+"ph": "fˈilz"
+},
+{
+"w": "like",
+"a": 66.08,
+"b": 66.24,
+"who": "narrator",
+"line": 28,
+"ph": "lˈIk"
+},
+{
+"w": "that",
+"a": 66.24,
+"b": 66.4,
+"who": "narrator",
+"line": 28,
+"ph": "ðæt"
+},
+{
+"w": "on",
+"a": 66.4,
+"b": 66.64,
+"who": "narrator",
+"line": 28,
+"ph": "ˌɔn"
+},
+{
+"w": "Sundays.",
+"a": 66.64,
+"b": 67.16,
+"who": "narrator",
+"line": 28,
+"ph": "sˈʌndˌAz"
+},
+{
+"w": "The",
+"a": 67.56,
+"b": 67.66,
+"who": "potato",
+"line": 29,
+"ph": "ðə"
+},
+{
+"w": "dental's",
+"a": 67.66,
+"b": 68.38,
+"who": "potato",
+"line": 29,
+"ph": "dˈɛntᵊlz"
+},
+{
+"w": "good,",
+"a": 68.38,
+"b": 68.7,
+"who": "potato",
+"line": 29,
+"ph": "ɡˈʊd"
+},
+{
+"w": "though.",
+"a": 68.7,
+"b": 68.91,
+"who": "potato",
+"line": 29,
+"ph": "ðˌO"
+},
+{
+"w": "A",
+"a": 69.56,
+"b": 69.66,
+"who": "narrator",
+"line": 30,
+"ph": "ɐ"
+},
+{
+"w": "health",
+"a": 69.66,
+"b": 69.98,
+"who": "narrator",
+"line": 30,
+"ph": "hˈɛlθ"
+},
+{
+"w": "inspector",
+"a": 69.98,
+"b": 70.54,
+"who": "narrator",
+"line": 30,
+"ph": "ɪnspˈɛktəɹ"
+},
+{
+"w": "asks",
+"a": 70.54,
+"b": 70.86,
+"who": "narrator",
+"line": 30,
+"ph": "ˈæsks"
+},
+{
+"w": "what",
+"a": 70.86,
+"b": 71.1,
+"who": "narrator",
+"line": 30,
+"ph": "wˌʌt"
+},
+{
+"w": "they",
+"a": 71.1,
+"b": 71.26,
+"who": "narrator",
+"line": 30,
+"ph": "ðA"
+},
+{
+"w": "serve.",
+"a": 71.26,
+"b": 71.61,
+"who": "narrator",
+"line": 30,
+"ph": "sˈɜɹv"
+},
+{
+"w": "Craig",
+"a": 71.72,
+"b": 72.14,
+"who": "narrator",
+"line": 31,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "says:",
+"a": 72.14,
+"b": 72.54,
+"who": "narrator",
+"line": 31,
+"ph": "sˈɛz"
+},
+{
+"w": "people.",
+"a": 72.54,
+"b": 72.87,
+"who": "narrator",
+"line": 31,
+"ph": "pˈipᵊl"
+},
+{
+"w": "By",
+"a": 73.87,
+"b": 74.05,
+"who": "narrator",
+"line": 33,
+"ph": "bˈI"
+},
+{
+"w": "lunch",
+"a": 74.05,
+"b": 74.37,
+"who": "narrator",
+"line": 33,
+"ph": "lˈʌnʧ"
+},
+{
+"w": "the",
+"a": 74.37,
+"b": 74.53,
+"who": "narrator",
+"line": 33,
+"ph": "ðə"
+},
+{
+"w": "company's",
+"a": 74.53,
+"b": 75.01,
+"who": "narrator",
+"line": 33,
+"ph": "kˈʌmpᵊniz"
+},
+{
+"w": "gone,",
+"a": 75.01,
+"b": 75.41,
+"who": "narrator",
+"line": 33,
+"ph": "ɡˈɔn"
+},
+{
+"w": "and",
+"a": 75.41,
+"b": 75.57,
+"who": "narrator",
+"line": 33,
+"ph": "ænd"
+},
+{
+"w": "the",
+"a": 75.57,
+"b": 75.65,
+"who": "narrator",
+"line": 33,
+"ph": "ðə"
+},
+{
+"w": "fucking",
+"a": 75.65,
+"b": 76.05,
+"who": "narrator",
+"line": 33,
+"ph": "fˈʌkɪŋ",
+"swear": true
+},
+{
+"w": "moon",
+"a": 76.05,
+"b": 76.37,
+"who": "narrator",
+"line": 33,
+"ph": "mˈun"
+},
+{
+"w": "gets",
+"a": 76.37,
+"b": 76.61,
+"who": "narrator",
+"line": 33,
+"ph": "ɡˈɛts"
+},
+{
+"w": "towed.",
+"a": 76.61,
+"b": 77.04,
+"who": "narrator",
+"line": 33,
+"ph": "tˈOd"
+},
+{
+"w": "So",
+"a": 77.44,
+"b": 77.54,
+"who": "narrator",
+"line": 34,
+"ph": "sˌO"
+},
+{
+"w": "it's",
+"a": 77.54,
+"b": 77.7,
+"who": "narrator",
+"line": 34,
+"ph": "ɪts"
+},
+{
+"w": "just",
+"a": 77.7,
+"b": 77.86,
+"who": "narrator",
+"line": 34,
+"ph": "ʤˈʌst"
+},
+{
+"w": "Craig",
+"a": 77.86,
+"b": 78.26,
+"who": "narrator",
+"line": 34,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "and",
+"a": 78.26,
+"b": 78.42,
+"who": "narrator",
+"line": 34,
+"ph": "ænd"
+},
+{
+"w": "Yvonne.",
+"a": 78.42,
+"b": 78.85,
+"who": "narrator",
+"line": 34,
+"ph": "ɪvˈɑn"
+},
+{
+"w": "And",
+"a": 79.1,
+"b": 79.36,
+"who": "narrator",
+"line": 35,
+"ph": "ˌænd"
+},
+{
+"w": "the",
+"a": 79.36,
+"b": 79.52,
+"who": "narrator",
+"line": 35,
+"ph": "ðə"
+},
+{
+"w": "pot.",
+"a": 79.52,
+"b": 79.98,
+"who": "narrator",
+"line": 35,
+"ph": "pˈɑt"
+},
+{
+"w": "Then,",
+"a": 80.33,
+"b": 80.67,
+"who": "narrator",
+"line": 36,
+"ph": "ðˈɛn"
+},
+{
+"w": "from",
+"a": 80.67,
+"b": 80.83,
+"who": "narrator",
+"line": 36,
+"ph": "fɹʌm"
+},
+{
+"w": "table",
+"a": 80.83,
+"b": 81.23,
+"who": "narrator",
+"line": 36,
+"ph": "tˈAbᵊl"
+},
+{
+"w": "six:",
+"a": 81.23,
+"b": 81.51,
+"who": "narrator",
+"line": 36,
+"ph": "sˈɪks"
+},
+{
+"w": "I",
+"a": 81.62,
+"b": 81.72,
+"who": "customer",
+"line": 37,
+"ph": "ˌI"
+},
+{
+"w": "ordered",
+"a": 81.72,
+"b": 82.04,
+"who": "customer",
+"line": 37,
+"ph": "ˈɔɹdəɹd"
+},
+{
+"w": "a",
+"a": 82.04,
+"b": 82.2,
+"who": "customer",
+"line": 37,
+"ph": "ɐ"
+},
+{
+"w": "lobster.",
+"a": 82.2,
+"b": 82.77,
+"who": "customer",
+"line": 37,
+"ph": "lˈɑbstəɹ"
+},
+{
+"w": "Yvonne",
+"a": 83.27,
+"b": 83.69,
+"who": "narrator",
+"line": 38,
+"ph": "ɪvˈɑn"
+},
+{
+"w": "looks",
+"a": 83.69,
+"b": 83.85,
+"who": "narrator",
+"line": 38,
+"ph": "lˈʊks"
+},
+{
+"w": "at",
+"a": 83.85,
+"b": 84.01,
+"who": "narrator",
+"line": 38,
+"ph": "æt"
+},
+{
+"w": "Craig.",
+"a": 84.01,
+"b": 84.42,
+"who": "narrator",
+"line": 38,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "Craig",
+"a": 84.53,
+"b": 84.95,
+"who": "narrator",
+"line": 39,
+"ph": "kɹˈAɡ"
+},
+{
+"w": "looks",
+"a": 84.95,
+"b": 85.11,
+"who": "narrator",
+"line": 39,
+"ph": "lˈʊks"
+},
+{
+"w": "at",
+"a": 85.11,
+"b": 85.27,
+"who": "narrator",
+"line": 39,
+"ph": "æt"
+},
+{
+"w": "the",
+"a": 85.27,
+"b": 85.35,
+"who": "narrator",
+"line": 39,
+"ph": "ðə"
+},
+{
+"w": "pot.",
+"a": 85.35,
+"b": 85.63,
+"who": "narrator",
+"line": 39,
+"ph": "pˈɑt"
+},
+{
+"w": "And",
+"a": 85.88,
+"b": 85.98,
+"who": "narrator",
+"line": 40,
+"ph": "ˌænd"
+},
+{
+"w": "he",
+"a": 85.98,
+"b": 86.22,
+"who": "narrator",
+"line": 40,
+"ph": "hi"
+},
+{
+"w": "finally",
+"a": 86.22,
+"b": 86.54,
+"who": "narrator",
+"line": 40,
+"ph": "fˈInᵊli"
+},
+{
+"w": "gets",
+"a": 86.54,
+"b": 86.86,
+"who": "narrator",
+"line": 40,
+"ph": "ɡˈɛts"
+},
+{
+"w": "it.",
+"a": 86.86,
+"b": 86.96,
+"who": "narrator",
+"line": 40,
+"ph": "ɪt"
+},
+{
+"w": "They're",
+"a": 87.96,
+"b": 88.3,
+"who": "narrator",
+"line": 41,
+"ph": "ðˌɛɹ"
+},
+{
+"w": "hiring.",
+"a": 88.3,
+"b": 88.85,
+"who": "narrator",
+"line": 41,
+"ph": "hˈIəɹɪŋ"
+},
+{
+"w": "So",
+"a": 89.25,
+"b": 89.35,
+"who": "narrator",
+"line": 42,
+"ph": "sˌO"
+},
+{
+"w": "he",
+"a": 89.35,
+"b": 89.51,
+"who": "narrator",
+"line": 42,
+"ph": "hi"
+},
+{
+"w": "puts",
+"a": 89.51,
+"b": 89.75,
+"who": "narrator",
+"line": 42,
+"ph": "pˌʊts"
+},
+{
+"w": "on",
+"a": 89.75,
+"b": 89.91,
+"who": "narrator",
+"line": 42,
+"ph": "ˌɔn"
+},
+{
+"w": "a",
+"a": 89.91,
+"b": 89.99,
+"who": "narrator",
+"line": 42,
+"ph": "ɐ"
+},
+{
+"w": "tie,",
+"a": 89.99,
+"b": 90.47,
+"who": "narrator",
+"line": 42,
+"ph": "tˈI"
+},
+{
+"w": "walks",
+"a": 90.47,
+"b": 90.79,
+"who": "narrator",
+"line": 42,
+"ph": "wˈɔks"
+},
+{
+"w": "the",
+"a": 90.79,
+"b": 90.87,
+"who": "narrator",
+"line": 42,
+"ph": "ðə"
+},
+{
+"w": "guy",
+"a": 90.87,
+"b": 91.11,
+"who": "narrator",
+"line": 42,
+"ph": "ɡˈI"
+},
+{
+"w": "to",
+"a": 91.11,
+"b": 91.19,
+"who": "narrator",
+"line": 42,
+"ph": "tu"
+},
+{
+"w": "the",
+"a": 91.19,
+"b": 91.35,
+"who": "narrator",
+"line": 42,
+"ph": "ðə"
+},
+{
+"w": "tank,",
+"a": 91.35,
+"b": 91.67,
+"who": "narrator",
+"line": 42,
+"ph": "tˈæŋk"
+},
+{
+"w": "and",
+"a": 91.67,
+"b": 91.83,
+"who": "narrator",
+"line": 42,
+"ph": "ænd"
+},
+{
+"w": "puts",
+"a": 91.83,
+"b": 92.07,
+"who": "narrator",
+"line": 42,
+"ph": "pˌʊts"
+},
+{
+"w": "in",
+"a": 92.07,
+"b": 92.23,
+"who": "narrator",
+"line": 42,
+"ph": "ˈɪn"
+},
+{
+"w": "a",
+"a": 92.23,
+"b": 92.31,
+"who": "narrator",
+"line": 42,
+"ph": "ɐ"
+},
+{
+"w": "good",
+"a": 92.31,
+"b": 92.47,
+"who": "narrator",
+"line": 42,
+"ph": "ɡˈʊd"
+},
+{
+"w": "word",
+"a": 92.47,
+"b": 92.71,
+"who": "narrator",
+"line": 42,
+"ph": "wˈɜɹd"
+},
+{
+"w": "for",
+"a": 92.71,
+"b": 92.87,
+"who": "narrator",
+"line": 42,
+"ph": "fɔɹ"
+},
+{
+"w": "his",
+"a": 92.87,
+"b": 93.11,
+"who": "narrator",
+"line": 42,
+"ph": "hˌɪz"
+},
+{
+"w": "best",
+"a": 93.11,
+"b": 93.35,
+"who": "narrator",
+"line": 42,
+"ph": "bˈɛst"
+},
+{
+"w": "friend.",
+"a": 93.35,
+"b": 93.74,
+"who": "narrator",
+"line": 42,
+"ph": "fɹˈɛnd"
+},
+{
+"w": "He",
+"a": 93.89,
+"b": 93.99,
+"who": "narrator",
+"line": 43,
+"ph": "hˌi"
+},
+{
+"w": "even",
+"a": 93.99,
+"b": 94.31,
+"who": "narrator",
+"line": 43,
+"ph": "ˈivən"
+},
+{
+"w": "gets",
+"a": 94.31,
+"b": 94.55,
+"who": "narrator",
+"line": 43,
+"ph": "ɡˈɛts"
+},
+{
+"w": "the",
+"a": 94.55,
+"b": 94.63,
+"who": "narrator",
+"line": 43,
+"ph": "ðə"
+},
+{
+"w": "name",
+"a": 94.63,
+"b": 94.95,
+"who": "narrator",
+"line": 43,
+"ph": "nˈAm"
+},
+{
+"w": "right.",
+"a": 94.95,
+"b": 95.14,
+"who": "narrator",
+"line": 43,
+"ph": "ɹˈIt"
+},
+{
+"w": "Dennis",
+"a": 95.54,
+"b": 95.96,
+"who": "narrator",
+"line": 44,
+"ph": "dˈɛnɪs"
+},
+{
+"w": "thinks",
+"a": 95.96,
+"b": 96.2,
+"who": "narrator",
+"line": 44,
+"ph": "θˈɪŋks"
+},
+{
+"w": "he",
+"a": 96.2,
+"b": 96.36,
+"who": "narrator",
+"line": 44,
+"ph": "hi"
+},
+{
+"w": "got",
+"a": 96.36,
+"b": 96.52,
+"who": "narrator",
+"line": 44,
+"ph": "ɡˈɑt"
+},
+{
+"w": "the",
+"a": 96.52,
+"b": 96.6,
+"who": "narrator",
+"line": 44,
+"ph": "ðə"
+},
+{
+"w": "job.",
+"a": 96.6,
+"b": 96.92,
+"who": "narrator",
+"line": 44,
+"ph": "ʤˈɑb"
+}
+],
+"pictures": [
+{
+"n": 1,
+"id": "1",
+"a": 0.0,
+"words": "Craig's a lobster,",
+"place": "TANK",
+"size": "CU",
+"len": 1.19
+},
+{
+"n": 2,
+"id": "2",
+"a": 1.19,
+"words": "some guy's just picked him",
+"place": "TANK",
+"size": "BCU",
+"len": 1.2
+},
+{
+"n": 3,
+"id": "3",
+"a": 2.39,
+"words": "for fucking dinner,",
+"place": "TANK",
+"size": "MS",
+"len": 0.88
+},
+{
+"n": 4,
+"id": "4",
+"a": 3.27,
+"words": "and he thinks he got the job.",
+"place": "TANK",
+"size": "BCU",
+"len": 1.37
+},
+{
+"n": 5,
+"id": "5",
+"a": 4.64,
+"words": "He tells the tank",
+"place": "TANK",
+"size": "MS",
+"len": 0.9
+},
+{
+"n": 6,
+"id": "6",
+"a": 5.54,
+"words": "he'll never forget any of them.",
+"place": "TANK",
+"size": "CU",
+"len": 1.48
+},
+{
+"n": 7,
+"id": "7",
+"a": 7.02,
+"words": "He hugs his best friend,",
+"place": "TANK",
+"size": "CU",
+"len": 1.22
+},
+{
+"n": 8,
+"id": "8",
+"a": 8.24,
+"words": "Dan.",
+"place": "TANK",
+"size": "BCU",
+"len": 0.62
+},
+{
+"n": 9,
+"id": "9",
+"a": 8.86,
+"words": "It's Dennis.",
+"place": "TANK",
+"size": "BCU",
+"len": 1.29
+},
+{
+"n": 10,
+"id": "10a",
+"a": 10.15,
+"words": "The menu says lobster,",
+"place": "DINING",
+"size": "BCU",
+"len": 1.38
+},
+{
+"n": 69,
+"id": "10b",
+"a": 11.53,
+"words": "forty-two dollars.",
+"place": "DINING",
+"size": "CU",
+"len": 1.07
+},
+{
+"n": 11,
+"id": "11",
+"a": 12.6,
+"words": "He really hopes that's hourly.",
+"place": "DINING",
+"size": "CU",
+"len": 1.74
+},
+{
+"n": 12,
+"id": "12",
+"a": 14.34,
+"words": "The chef, Yvonne,",
+"place": "KITCHEN",
+"size": "CU",
+"len": 0.98
+},
+{
+"n": 13,
+"id": "13",
+"a": 15.32,
+"words": "puts him in a pot.",
+"place": "KITCHEN",
+"size": "MS",
+"len": 0.75
+},
+{
+"n": 14,
+"id": "14",
+"a": 16.07,
+"words": "He can't believe there's a hot tub.",
+"place": "KITCHEN",
+"size": "WS",
+"len": 1.72
+},
+{
+"n": 15,
+"id": "15",
+"a": 17.79,
+"words": "There's a potato in there, sweating.",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.64
+},
+{
+"n": 16,
+"id": "16",
+"a": 19.43,
+"words": "Craig asks what department he's in.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 2.0
+},
+{
+"n": 17,
+"id": "17",
+"a": 21.43,
+"words": "He thanks Yvonne",
+"place": "KITCHEN",
+"size": "CU",
+"len": 0.98
+},
+{
+"n": 18,
+"id": "18",
+"a": 22.41,
+"words": "for believing in him.",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.02
+},
+{
+"n": 19,
+"id": "19",
+"a": 23.43,
+"words": "Nobody's thanked her in nineteen years.",
+"place": "KITCHEN",
+"size": "WS",
+"len": 2.36
+},
+{
+"n": 20,
+"id": "20",
+"a": 25.79,
+"words": "\"Well, shit,\"",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.53
+},
+{
+"n": 21,
+"id": "21",
+"a": 27.32,
+"words": "she says, and turns off the stove.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.9
+},
+{
+"n": 22,
+"id": "22",
+"a": 29.22,
+"words": "Now he works there,",
+"place": "KITCHEN",
+"size": "MS",
+"len": 1.06
+},
+{
+"n": 23,
+"id": "23",
+"a": 30.28,
+"words": "and nobody's got the heart",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.2
+},
+{
+"n": 24,
+"id": "24",
+"a": 31.48,
+"words": "to tell him as what.",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.24
+},
+{
+"n": 25,
+"id": "25",
+"a": 32.72,
+"words": "He finds eleven chickens in the freezer,",
+"place": "FREEZER",
+"size": "WS",
+"len": 2.02
+},
+{
+"n": 26,
+"id": "26",
+"a": 34.74,
+"words": "and asks who the fuck",
+"place": "FREEZER",
+"size": "BCU",
+"len": 1.2
+},
+{
+"n": 27,
+"id": "27",
+"a": 35.94,
+"words": "turned off the heating.",
+"place": "FREEZER",
+"size": "MS",
+"len": 1.16
+},
+{
+"n": 28,
+"id": "28",
+"a": 37.1,
+"words": "By Friday they're managers.",
+"place": "KITCHEN",
+"size": "WS",
+"len": 1.51
+},
+{
+"n": 29,
+"id": "29",
+"a": 38.61,
+"words": "Nobody's noticed",
+"place": "KITCHEN",
+"size": "MS",
+"len": 0.9
+},
+{
+"n": 30,
+"id": "30",
+"a": 39.51,
+"words": "they don't have heads.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.32
+},
+{
+"n": 31,
+"id": "31",
+"a": 40.83,
+"words": "The guy at table six",
+"place": "DINING",
+"size": "BCU",
+"len": 1.22
+},
+{
+"n": 32,
+"id": "32",
+"a": 42.05,
+"words": "is still waiting for his lobster.",
+"place": "DINING",
+"size": "MS",
+"len": 1.66
+},
+{
+"n": 33,
+"id": "33",
+"a": 43.71,
+"words": "A man with a bag on his head",
+"place": "DINING",
+"size": "MS",
+"len": 1.46
+},
+{
+"n": 34,
+"id": "34",
+"a": 45.17,
+"words": "wants all the fucking money.",
+"place": "DINING",
+"size": "BCU",
+"len": 1.4
+},
+{
+"n": 35,
+"id": "35",
+"a": 46.57,
+"words": "Craig's never met anybody so motivated.",
+"place": "DINING",
+"size": "CU",
+"len": 2.37
+},
+{
+"n": 36,
+"id": "36",
+"a": 48.94,
+"words": "He makes him head of finance.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.62
+},
+{
+"n": 37,
+"id": "37",
+"a": 50.56,
+"words": "Finance robs four banks.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.54
+},
+{
+"n": 38,
+"id": "38",
+"a": 52.1,
+"words": "Craig thinks sales are up,",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.36
+},
+{
+"n": 39,
+"id": "39",
+"a": 53.46,
+"words": "and buys the moon.",
+"place": "MOON",
+"size": "EWS",
+"len": 1.04
+},
+{
+"n": 40,
+"id": "40",
+"a": 54.5,
+"words": "For parking.",
+"place": "MOON",
+"size": "WS",
+"len": 1.15
+},
+{
+"n": 42,
+"id": "42",
+"a": 55.65,
+"words": "Craig says the secret to success is standing still.",
+"place": "DINING",
+"size": "BCU",
+"len": 2.93
+},
+{
+"n": 43,
+"id": "43",
+"a": 58.58,
+"words": "Dennis writes",
+"place": "TANK",
+"size": "CU",
+"len": 0.82
+},
+{
+"n": 44,
+"id": "44",
+"a": 59.4,
+"words": "that down.",
+"place": "TANK",
+"size": "BCU",
+"len": 0.84
+},
+{
+"n": 70,
+"id": "44b",
+"a": 60.24,
+"words": "Four years in,",
+"place": "TANK",
+"size": "BCU",
+"len": 0.74
+},
+{
+"n": 45,
+"id": "45",
+"a": 60.98,
+"words": "the potato snaps:",
+"place": "OFFICE",
+"size": "BCU",
+"len": 0.98
+},
+{
+"n": 46,
+"id": "46",
+"a": 61.96,
+"words": "\"Craig, we're fucking food.\"",
+"place": "OFFICE",
+"size": "BCU",
+"len": 2.66
+},
+{
+"n": 47,
+"id": "47",
+"a": 64.62,
+"words": "Craig says everybody feels like that on Sundays.",
+"place": "OFFICE",
+"size": "CU",
+"len": 2.94
+},
+{
+"n": 48,
+"id": "48",
+"a": 67.56,
+"words": "\"The dental's good, though.\"",
+"place": "OFFICE",
+"size": "BCU",
+"len": 2.0
+},
+{
+"n": 49,
+"id": "49",
+"a": 69.56,
+"words": "A health inspector asks",
+"place": "LOBBY",
+"size": "MS",
+"len": 1.3
+},
+{
+"n": 50,
+"id": "50",
+"a": 70.86,
+"words": "what they serve.",
+"place": "LOBBY",
+"size": "BCU",
+"len": 0.86
+},
+{
+"n": 51,
+"id": "51",
+"a": 71.72,
+"words": "Craig says: people.",
+"place": "LOBBY",
+"size": "CU",
+"len": 1.2
+},
+{
+"n": 52,
+"id": "52",
+"a": 72.92,
+"words": "",
+"place": "LOBBY",
+"size": "BCU",
+"len": 0.95
+},
+{
+"n": 53,
+"id": "53",
+"a": 73.87,
+"words": "By lunch the company's gone,",
+"place": "STREET",
+"size": "WS",
+"len": 1.54
+},
+{
+"n": 54,
+"id": "54",
+"a": 75.41,
+"words": "and the fucking moon gets towed.",
+"place": "STREET",
+"size": "EWS",
+"len": 2.03
+},
+{
+"n": 55,
+"id": "55",
+"a": 77.44,
+"words": "So it's just Craig and Yvonne.",
+"place": "KITCHEN",
+"size": "WS",
+"len": 1.66
+},
+{
+"n": 56,
+"id": "56",
+"a": 79.1,
+"words": "And the pot.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.23
+},
+{
+"n": 57,
+"id": "57",
+"a": 80.33,
+"words": "Then, from table six:",
+"place": "DINING",
+"size": "WS",
+"len": 1.29
+},
+{
+"n": 58,
+"id": "58",
+"a": 81.62,
+"words": "\"I ordered a lobster.\"",
+"place": "DINING",
+"size": "CU",
+"len": 1.65
+},
+{
+"n": 59,
+"id": "59",
+"a": 83.27,
+"words": "Yvonne looks at Craig.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.26
+},
+{
+"n": 60,
+"id": "60",
+"a": 84.53,
+"words": "Craig looks at the pot.",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.35
+},
+{
+"n": 61,
+"id": "61",
+"a": 85.88,
+"words": "And he finally gets it.",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 2.08
+},
+{
+"n": 62,
+"id": "62",
+"a": 87.96,
+"words": "They're hiring.",
+"place": "KITCHEN",
+"size": "BCU",
+"len": 1.29
+},
+{
+"n": 63,
+"id": "63",
+"a": 89.25,
+"words": "So he puts on a tie,",
+"place": "KITCHEN",
+"size": "CU",
+"len": 1.22
+},
+{
+"n": 64,
+"id": "64",
+"a": 90.47,
+"words": "walks the guy to the tank,",
+"place": "TANK",
+"size": "WS",
+"len": 1.2
+},
+{
+"n": 65,
+"id": "65",
+"a": 91.67,
+"words": "and puts in a good word",
+"place": "TANK",
+"size": "CU",
+"len": 1.04
+},
+{
+"n": 66,
+"id": "66",
+"a": 92.71,
+"words": "for his best friend.",
+"place": "TANK",
+"size": "MS",
+"len": 1.18
+},
+{
+"n": 67,
+"id": "67",
+"a": 93.89,
+"words": "He even gets the name right.",
+"place": "TANK",
+"size": "BCU",
+"len": 1.65
+},
+{
+"n": 68,
+"id": "68",
+"a": 95.54,
+"words": "Dennis thinks he got the job.",
+"place": "TANK",
+"size": "CU",
+"len": 1.73
+}
+]
+}
