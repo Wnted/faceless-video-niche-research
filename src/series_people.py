@@ -85,18 +85,23 @@ def head(sp, face=None, parent=None, h=.0028):
 
 
 # ---------------------------------------------------------------- hands and limbs
-CURL = dict(fist=(78, 86, 88, 88, 60), open=(6, 4, 5, 9, 5), relax=(24, 32, 38, 44, 20), point=(4, 82, 88, 88, 60), hold=(48, 50, 52, 54, 34), flat=(2, 2, 2, 2, 0), pinch=(58, 40, 30, 24, 48), thumb=(80, 88, 88, 88, -35))
+CURL = dict(fist=(78, 86, 88, 88, 60), open=(6, 4, 5, 9, 5), relax=(24, 32, 38, 44, 20), point=(4, 82, 88, 88, 60), hold=(48, 50, 52, 54, 34), flat=(2, 2, 2, 2, 0), pinch=(58, 40, 30, 24, 48), thumb=(80, 88, 88, 88, -35), grip=(62, 64, 66, 68, 52), offer=(14, 20, 26, 32, 8), count=(4, 6, 88, 88, 60))
+def digits(w, d, n, side, L, cu, spread=1.0):   # the four fingers and the thumb as (points, radii, back of the last joint) for the curls cu
+    s = np.cross(n, d) * side; out = []
+    for i in range(4):
+        r = L * (.082, .086, .082, .070)[i]; l = L * (.46, .50, .46, .36)[i]; o = w + d * L * (.50, .53, .51, .46)[i] + s * L * (.185, .062, -.062, -.18)[i]; D = unit(d + s * (.16, .05, -.06, -.18)[i] * spread); P = [o - D * L * .06]; q = 0
+        for j, z in enumerate((.42, .32, .26)): q += math.radians(cu[i]) * (.75, 1.0, .75)[j]; P.append(P[-1] + (D * math.cos(q) + n * math.sin(q)) * l * z)
+        out.append((P, [r * 1.05, r, r * .96, r * .84], unit(D * math.sin(q) - n * math.cos(q))))
+    q = math.radians(cu[4]); D = unit(s * .85 + d * .75); a = w + d * L * .14 + s * L * .16; b = a + unit(s * .75 + d * .6 + n * .15) * L * .20; e = b + unit(D * math.cos(q) + (n * .7 - s * .7) * math.sin(q)) * L * .18; g = e + unit(D * math.cos(q * 1.6) + (n * .6 - s * .8) * math.sin(q * 1.6)) * L * .13
+    out.append(([a, b, e, g], [L * .10, L * .098, L * .088, L * .075], None)); return out
 def hand(C, w, d, n, pose="relax", side=1, L=.17, c=None, spread=1.0, k=.006, nail=None):
     """Adds a hand to a clay. w wrist, d the way the fingers point, n the way the palm looks, side +1 = thumb on n x d's side."""
     d = unit(d); n = unit(V(n) - d * (V(n) @ d)); s = np.cross(n, d) * side; cu = CURL[pose] if isinstance(pose, str) else pose; w = V(w); F = frame(x=s, y=d)
     C.add(ell(w + d * L * .27, (L * .235, L * .30, L * .125), F), c, k=.016); C.add(ell(w + d * L * .42, (L * .25, L * .13, L * .105), F), c, k=.010)
-    for i in range(4):
-        r = L * (.082, .086, .082, .070)[i]; l = L * (.46, .50, .46, .36)[i]; o = w + d * L * (.50, .53, .51, .46)[i] + s * L * (.185, .062, -.062, -.18)[i]; D = unit(d + s * (.16, .05, -.06, -.18)[i] * spread); P = [o - D * L * .06]; q = 0
-        for j, z in enumerate((.42, .32, .26)): q += math.radians(cu[i]) * (.75, 1.0, .75)[j]; P.append(P[-1] + (D * math.cos(q) + n * math.sin(q)) * l * z)
-        C.add(path(P, [r * 1.05, r, r * .96, r * .84], r * .3), c, k=k)
-        if nail: e = P[-1]; g = unit(-D * -math.sin(q) - n * math.cos(q)); C.add(ell(e + g * r * .55 + (D * math.cos(q) + n * math.sin(q)) * r * .3, (r * .62, r * .9, r * .42), frame(y=D * math.cos(q) + n * math.sin(q), z=g)), nail, k=.001)
-    q = math.radians(cu[4]); D = unit(s * .85 + d * .75 - n * 0); a = w + d * L * .14 + s * L * .16; b = a + unit(s * .75 + d * .6 + n * .15) * L * .20; e = b + unit(D * math.cos(q) + (n * .7 - s * .7) * math.sin(q)) * L * .18; g = e + unit(D * math.cos(q * 1.6) + (n * .6 - s * .8) * math.sin(q * 1.6)) * L * .13
-    C.add(path([a, b, e, g], [L * .10, L * .098, L * .088, L * .075], L * .03), c, k=.010); return C
+    for P, rr, g in (F5 := digits(w, d, n, side, L, cu, spread))[:4]:
+        r = rr[2] / .96; C.add(path(P, rr, r * .3), c, k=k)
+        if nail: f = unit(P[-1] - P[-2]); C.add(ell(P[-1] + g * r * .55 + f * r * .3, (r * .62, r * .9, r * .42), frame(y=f, z=g)), nail, k=.001)
+    C.add(path(F5[4][0], F5[4][1], L * .03), c, k=.010); return C
 
 
 def elbow(a, t, l1, l2, hint):   # where the elbow goes so that the hand reaches t

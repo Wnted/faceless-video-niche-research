@@ -7,7 +7,9 @@ FEEL = dict(rest=((.120, -.064, .060), (.150, -.050, .150), (.205, -.030, .205),
             droop=((.118, -.076, .010), (.165, -.080, .030), (.205, -.080, -.020), (.222, -.078, -.100), (.214, -.070, -.175)), fwd=((.112, -.084, .050), (.118, -.150, .110), (.130, -.230, .130), (.150, -.300, .110), (.175, -.350, .060)),
             stiff=((.104, -.064, .074), (.112, -.056, .150), (.118, -.050, .220), (.124, -.044, .262), (.114, -.040, .300)), back=((.118, -.040, .046), (.165, .020, .095), (.215, .100, .110), (.255, .180, .085), (.280, .240, .040)))
 anything = ([-9] * 3, [9] * 3)
-MW, PUPIL = .035, (.46, .27)   # half the width of his mouth; half width and height of the lying pupil at rest (the eye reads them from its object colour, so they can grow and shrink)
+MW, PUPIL, LIP = .035, (.36, .46), "#A5825F"   # half the width of his mouth; half width and height of the standing pupil at rest (the eye reads them from its object colour, so they can grow and shrink); his lips
+
+HANDL = .054   # length of his hand
 
 
 def dots(P, size, seed, lo=.10, hi=.42):   # distance to the nearest of many scattered spots, every one its own size
@@ -39,7 +41,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     speckle(G, 0).mesh(sh, h, root, "legs")
     # shirt
     cloth = mat(None, .66, feel="cloth", scale=3.2, amount=.8); S = Clay(SHIRT); S.add(rbox(Z(0, .004, .205), (.075, .064, .088), .058, (0, 0, 0), .12)); S.cut(half(Z(0, 0, .128), (0, 0, -1)), k=.002)
-    for q in (-1, 1): S.add(cap(Z(q * .050, .004, .262), Z(q * .104, -.012, .236), .030, .034), k=.018); S.cut(both(half(Z(q * .110, -.014, .232), (q * .9, -.1, -.35)), half(Z(q * .06, 0, .2), (q, 0, 0))), "#4e4d49", k=.0015)
+    for q in (-1, 1): S.add(cap(Z(q * .050, .004, .262), Z(q * .104, -.012, .236), .030, .034), k=.018); S.cut(both(half(Z(q * .110, -.014, .232), (q * .9, -.1, -.35)), half(Z(q * .06, 0, .2), (q, 0, 0))), k=.0015); S.cut(cap(Z(q * .088, -.007, .243), Z(q * .150, -.026, .216), .0275), "#77746c", k=.002)
     base = Clay(SHIRT); base.ops = list(S.ops); S.add(path([V(0, base.front(0, z), z) for z in np.linspace(.026, .165, 9)], .0035), k=.003)
     y = base.front(.040, .108); S.add(rbox((.040, y, .108), (.019, .0025, .020), .002, (0, 0, .42)), k=.0015).add(rbox((.040, y - .0008, .125), (.0195, .003, .003), .002, (0, 0, .42)), k=.0008)
     S.tint(ell((.034, y, .090), (.008, .02, .010)), "#27408F", .006, .85)   # the pen has leaked and nobody has told him
@@ -72,7 +74,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     H.bump(lambda P: -.0030 * np.exp(-((P[:, 1] - .016 - 3.2 * P[:, 0] ** 2) / .0035) ** 2) * np.clip(P[:, 2] / .02 + .8, 0, 1)); H.tint(free(lambda P: np.where(P[:, 2] > -.012, np.abs(P[:, 1] - .016 - 3.2 * P[:, 0] ** 2) - .002, .1), *anything), SPOT, .005, .7)
     H.tint(half((0, 0, .062), (0, .3, 1)), "#1E3F54", .05, .7); shade(H, .010, -.040, CREAM, .92); H.tint(ell((0, -.112, .084), .020), RUST, .020, .8); speckle(H, 0)
     op, sm = mouth; mw, mz = MW * wide, -.017; mid = lambda u: mz + sm * mw * (u * u - .4) + skew * mw * u; hb = Clay(); hb.ops = list(H.ops); arch = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); yy = float(hb.front(0, mz))
-    U = np.linspace(-1, 1, 13); H.add(path(np.stack([U * mw * 1.08, hb.front(U * mw * 1.08, mid(U) - op * .6) + .001, mid(U) - op * .55 * arch(U) - .003], 1), .0032), "#B9A880", k=.004)
+    U = np.linspace(-1, 1, 13); rig or H.add(path(np.stack([U * mw * 1.08, hb.front(U * mw * 1.08, mid(U) - op * .6) + .001, mid(U) - op * .55 * arch(U) - .003], 1), .0032), "#B9A880", k=.004)
     H.cut(free(lambda P: np.max([np.abs(P[:, 2] - mid(np.clip(P[:, 0] / mw, -1.1, 1.1)) + op * .1) - (.0015 + op / 2) * np.maximum(arch(np.clip(P[:, 0] / mw, -1.1, 1.1)), .02), np.abs(P[:, 0]) - mw, P[:, 1] - yy - .020], 0) * .8, (-mw, yy - .03, mz - .03), (mw, yy + .02, mz + .03)), "#1c0f10", .0025)
     H.mesh(sh, min(h, .0011), he, "head")
     D = STALKS[stalks] if isinstance(stalks, str) else stalks; em = eye_mat("#F4E7BE", box_=True, gloss=.02); F_ = Clay(SHELL); er = .0290; ld = lids if hasattr(lids[0], "__len__") else (lids, lids); joints = []
@@ -95,7 +97,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     cw = {**dict(L=((-.156, -.040, .215), (-.22, -.05, 1)), R=((.152, -.040, .225), (.22, -.05, 1))), **(claws or {})}
     for q, n, w, hh in ((-1, "L", .130, .195), (1, "R", .056, .150)):
         o, d = cw[n]; o, d = Z(o), unit(d); M = frame(y=unit(V(0, 1, 0) - d * d[1]), z=d) if abs(d[1]) < .9 else frame(x=(1, 0, 0), z=d); s_ = Z(q * .100, -.012, .238); C = Clay(SHELL); e = (s_ + o) / 2 + V(q * .010, .004, -.034); fat = w > .1
-        C.add(cap(s_, e, .013, .0145)).add(ell(e, .0165), RUST, k=.004).add(cap(e, o, .014, .016), k=.004); n0 = len(C.ops); g = lambda x, y, z: o + M @ V(x, y, z)
+        C.add(ell(s_ + V(q * -.004, 0, .001), .0245)).add(cap(s_, e, .0165, .0145), k=.012).add(ell(e, .0165), RUST, k=.004).add(cap(e, o, .014, .016), k=.004); n0 = len(C.ops); g = lambda x, y, z: o + M @ V(x, y, z)
         C.add(ell(g(0, 0, hh * .34), (w * .47, w * .27, hh * .34), M), k=.008).add(ell(g(q * w * .12, 0, hh * .66), (w * .33, w * .215, hh * .345), M @ rot((0, q * -.10, 0))), k=.012); C.add(ell(g(-q * w * .26, -.002, hh * .64), (w * .19, w * .17, hh * .30), M @ rot((0, q * .10, 0))), k=.010)   # hand, big finger, thumb
         whole = Clay(); whole.ops = C.ops[n0:]; zz = hh * .60; loc = lambda P, o=o, M=M: (P - o) @ M
         line = path([(-q * w * .02, 0, hh * .30), (-q * w * .13, 0, hh * .50), (-q * w * .12, 0, hh * .66), (-q * w * .04, 0, hh * .99)], .0010); flat_ = lambda P, l=line, loc=loc: l.f(loc(P) * (1, 0, 1)) 
@@ -110,8 +112,8 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     hd = {**dict(L=((-.027, -.112, .190), (1, -.1, -.3), "flat", (.42, -.10, .9)), R=((.027, -.112, .190), (-1, -.1, -.3), "flat", (-.42, -.10, .9))), **(hands or {})}
     for q, n in ((-1, "L"), (1, "R")):
         t, pn, nm, *fd = hd[n]; A = Clay(CREAM); s_ = V(q * .052, base.front(q * .052, .115) + .004, .115); t = Z(t); e, w = elbow(s_, t, .052, .050, (q, -.3, -.8)); A.add(cap(s_, e, .0095, .0085), SHELL, k=.003).add(ell(e, .0098), RUST, k=.002).add(cap(e, w, .0082, .0065), k=.003)
-        hand(A, w, unit(fd[0]) if fd else unit(w - e), pn, nm, q, .054, k=.0008, spread=1.5); A.mesh(mat(None, .38, coat=.4, sss=.15, radius=.004), .0009, up, "little arm")
-    return dict(root=root, up=up, head=he, base=base, bd=None if badge == "none" else bd)
+        hand(A, w, unit(fd[0]) if fd else unit(w - e), pn, nm, q, HANDL, k=.0008, spread=1.5); A.mesh(mat(None, .38, coat=.4, sss=.15, radius=.004), .0009, up, "little arm")
+    return dict(root=root, up=up, head=he, base=base, bd=None if badge == "none" else bd, front=hb.front)
 
 
 # ---------------------------------------------------------------- places
