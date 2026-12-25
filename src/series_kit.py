@@ -366,16 +366,19 @@ def grade(p, bloom=.35, sat=1.12, vig=.16):   # glow around bright things, a lit
     ImageEnhance.Color(Image.fromarray((np.clip(a, 0, 1) * 255).astype("uint8"))).enhance(sat).save(p)
 
 
-def caption(p, words, y=1375, size=104, hot=None, hot_color="#ffd23c", cx=520, swear=None):
-    """One to three words in the round font, white with a dark edge; the word in `hot` is bigger and coloured, the one in `swear` red, in capitals, bigger still and tilted."""
+def caption_layer(words, size=(1080, 1920), y=1375, fs=104, hot=None, hot_color="#ffd23c", cx=520, swear=None):
+    """One to three words in the round font, white with a dark edge; the word in `hot` is bigger and coloured, the one in `swear` red, in capitals, bigger still and tilted. Returns two clear pictures: shadow, words."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
-    im = Image.open(p).convert("RGBA"); k = im.width / 1080; F = lambda s: (lambda f: (f.set_variation_by_axes([800]), f)[1])(ImageFont.truetype(str(FONTS / "Baloo2-Variable.ttf"), int(s * k))); W = []
+    k = size[0] / 1080; F = lambda s: (lambda f: (f.set_variation_by_axes([800]), f)[1])(ImageFont.truetype(str(FONTS / "Baloo2-Variable.ttf"), int(s * k))); W = []
     for w in words.split():   # every word is its own little picture, so one of them can be tilted
-        bad = w == swear; f = F(size * (1.50 if bad else 1.28 if w == hot else 1)); t = w.upper() if bad else w; c = "#ff2338" if bad else hot_color if w == hot else "#ffffff"; m = int(40 * k); l = f.getlength(t); q = Image.new("RGBA", (int(l) + 2 * m, int(size * 2.4 * k))); by = int(size * 1.6 * k)
+        bad = w == swear; f = F(fs * (1.50 if bad else 1.28 if w == hot else 1)); t = w.upper() if bad else w; c = "#ff2338" if bad else hot_color if w == hot else "#ffffff"; m = int(40 * k); l = f.getlength(t); q = Image.new("RGBA", (int(l) + 2 * m, int(fs * 2.4 * k))); by = int(fs * 1.6 * k)
         ImageDraw.Draw(q).text((m, by), t, font=f, fill=c, anchor="ls", stroke_width=int(10 * k), stroke_fill="#1a1024"); W.append((q.rotate(4.5, Image.BICUBIC, center=(q.width / 2, by)) if bad else q, l, m, by))
-    gap = size * .24 * k; x = cx * k - (sum(w[1] for w in W) + gap * (len(W) - 1)) / 2; lay = Image.new("RGBA", im.size)
+    gap = fs * .24 * k; x = cx * k - (sum(w[1] for w in W) + gap * (len(W) - 1)) / 2; lay = Image.new("RGBA", size)
     for q, l, m, by in W: lay.alpha_composite(q, (max(0, int(x - m)), max(0, int(y * k - by)))); x += l + gap
-    sh = Image.new("RGBA", im.size); sh.paste((0, 0, 0, 150), (0, int(9 * k)), lay.getchannel("A").point(lambda v: v * 150 // 255)); sh = sh.filter(ImageFilter.GaussianBlur(9 * k)); Image.alpha_composite(Image.alpha_composite(im, sh), lay).convert("RGB").save(p)
+    sh = Image.new("RGBA", size); sh.paste((0, 0, 0, 150), (0, int(9 * k)), lay.getchannel("A").point(lambda v: v * 150 // 255)); return sh.filter(ImageFilter.GaussianBlur(9 * k)), lay
+def caption(p, words, y=1375, size=104, **k):
+    from PIL import Image
+    im = Image.open(p).convert("RGBA"); sh, lay = caption_layer(words, im.size, y, size, **k); Image.alpha_composite(Image.alpha_composite(im, sh), lay).convert("RGB").save(p)
 
 
 # ---------------------------------------------------------------- pictures of one character
