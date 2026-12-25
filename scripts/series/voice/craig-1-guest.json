@@ -1,0 +1,17 @@
+{
+ "name": "craig-1-guest",
+ "engine": "qwen-design",
+ "seed": 40,
+ "cast": {
+  "C": {
+   "voice": "A nervous young shop assistant, thin nasal male voice, always close to panic."
+  }
+ },
+ "lines": [
+  {
+   "who": "C",
+   "text": "I ordered a lobster.",
+   "how": "Now extremely polite and small, a little apologetic, as if he does not want to be a bother. Not fast."
+  }
+ ]
+}

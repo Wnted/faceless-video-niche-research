@@ -1,0 +1,24 @@
+{
+ "name": "craig-1-cook",
+ "engine": "qwen-design",
+ "seed": 40,
+ "cast": {
+  "G": {
+   "voice": "A tiny, furious ninety year old British grandmother with a croaky, scratchy, bossy cartoon voice. Talks fast."
+  }
+ },
+ "lines": [
+  {
+   "who": "G",
+   "text": "Shit.",
+   "say": "Shit.",
+   "how": "Now dead tired after nineteen years in a kitchen: quiet, low, flat, one word, muttered to herself. Not shouting."
+  },
+  {
+   "who": "G",
+   "text": "Shit.",
+   "say": "Oh... shit.",
+   "how": "Now dead tired after nineteen years in a kitchen: quiet, low, flat, a word muttered to herself. Not shouting."
+  }
+ ]
+}

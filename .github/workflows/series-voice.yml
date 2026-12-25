@@ -1,0 +1,35 @@
+name: series-voice
+# Short lines of the side characters in the 3D series (scripts/series/voice/*.json), spoken by the free engines of src/absurd_voice.py, one machine per file.
+# Starts when a reading is pushed to a sprint/series-voice branch. Publishes nothing: the takes go to the branch sprint/series-voice-out-takes, never merged.
+on:
+  push:
+    branches: [sprint/series-voice]
+    paths: ["scripts/series/voice/*.json", .github/workflows/series-voice.yml]
+permissions: {contents: read}
+concurrency: {group: series-voice, cancel-in-progress: true}
+jobs:
+  speak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {r: [craig-1-cook, craig-1-guest, craig-1-potato]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: bash scripts/apt_install.sh ffmpeg sox && bash scripts/absurd_voice_setup.sh "$(python -c "import json;print(json.load(open('scripts/series/voice/${{ matrix.r }}.json'))['engine'])")"
+      - run: python src/absurd_voice.py speak scripts/series/voice/${{ matrix.r }}.json --takes 8 --out takes/${{ matrix.r }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "voice-${{ matrix.r }}", path: takes, retention-days: 7}
+  collect:
+    needs: speak
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {contents: write}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "voice-*", path: takes, merge-multiple: true}
+      - run: |
+          cd takes && git init -q -b x && git add -A && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "takes of run $GITHUB_RUN_ID, never merge"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "x:sprint/series-voice-out-takes"

@@ -1,0 +1,38 @@
+{
+ "name": "craig-1-potato",
+ "engine": "chatterbox",
+ "seed": 1,
+ "cast": {
+  "W": {
+   "prompt": {
+    "blend": {
+     "bf_alice": 1
+    },
+    "text": "Oh my goodness, you will never believe what just happened! I was standing right there, and then, whoosh, everything went up! Stop laughing, this is serious! What are we going to do now?",
+    "speed": 0.85,
+    "semis": -5,
+    "expand": 1.4
+   }
+  }
+ },
+ "lines": [
+  {
+   "who": "W",
+   "text": "Craig, we're fucking food.",
+   "exaggeration": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "who": "W",
+   "text": "Dental's good, though.",
+   "exaggeration": 0.6,
+   "cfg": 0.4
+  },
+  {
+   "who": "W",
+   "text": "The dental's good, though.",
+   "exaggeration": 0.5,
+   "cfg": 0.5
+  }
+ ]
+}
