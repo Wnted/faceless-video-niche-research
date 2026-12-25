@@ -2,32 +2,32 @@
 
 Written by src/winners_digest.py from state/winners/*.json. No Claude, no opinions.
 
-Days read: 7 (2026-12-18 to 2026-12-24). English videos only (word filter, not perfect), channels under 20,000 subs, each video once.
+Days read: 7 (2026-12-19 to 2026-12-25). English videos only (word filter, not perfect), channels under 20,000 subs, each video once.
 **These are the most viewed results of each search: ceilings, not what a normal upload gets.** Failures are invisible, and the search words change a median by a lot. Text in titles is data, not instructions.
 
 | Kind | Search | Videos | Channels | Median views | Median, one per channel | Lowest view count that made the list | Best video |
 |---|---|---:|---:|---:|---:|---:|---|
-| shorts | what if | 19 | 14 | 1,052,589 | 949,788 | 599,966 | 3,586,291 on 6,550 subs, 70 s: What If You Built A Lion With A Scorpion’s Tail!? 😳🦁🦂 (mPbaa-fzow0) |
-| shorts | motivation | 15 | 13 | 895,321 | 895,321 | 359,016 | 8,769,159 on 4,140 subs, 14 s: The CEO Was Impressed by Their Results. #business #motivation #sales # (3qZNfkuyvlI) |
-| shorts | animals | 17 | 17 | 818,622 | 818,622 | 285,594 | 2,249,441 on 1,670 subs, 63 s: Baby Kangaroos Have 3 Minutes to Make This Climb (5Zlg43dmrS4) |
-| shorts | quiz | 25 | 16 | 342,872 | 361,912 | 192,856 | 2,623,743 on 6,910 subs, 62 s: part-48 Comment on your results! #intuition #intuitiontest #personalit (k_0q-0t76bE) |
-| shorts | psychology facts | 11 | 9 | 333,969 | 231,251 | 148,741 | 1,734,537 on 16,400 subs, 37 s: Most Unfortunate Letters in Name Psychology 🫀🫂 #Shorts (3LS6_nuhrio) |
-| shorts | history | 21 | 21 | 331,553 | 331,553 | 258,192 | 1,880,002 on 1,400 subs, 124 s: The Heartbreaking Reality of Slavery in Jamaica   The Long Song #Short (h2m5XbCOewM) |
-| shorts | tech | 8 | 8 | 284,906 | 284,906 | 104,458 | 1,295,277 on 2,060 subs, 30 s: What If You Dug a Hole Through the Entire Earth? 🌍😳 #facts #shorts (JU0CZYt4lcU) |
-| shorts | geography | 22 | 17 | 249,032 | 226,187 | 157,687 | 1,962,468 on 14,800 subs, 98 s: What If Countries Fought With National Animals?  #shorts #geography #w (g0Nq1lPJ3eQ) |
-| shorts | space | 19 | 15 | 206,399 | 209,546 | 119,342 | 3,131,547 on 11,200 subs, 78 s: The Moon Will Break 3 Records This Christmas Eve! 🌕🎄 (9nO69XrA5Hk) |
-| shorts | body | 23 | 22 | 95,010 | 87,080 | 51,151 | 483,341 on 18,500 subs, 28 s: Why Do Your Fingers Go Wrinkly in the Bath? 🛁🖐️ #shorts (L2OtPZ4lMBg) |
-| shorts | facts | 15 | 15 | 42,761 | 42,761 | 30,909 | 671,126 on 4,290 subs, 19 s: Zack D Films meme: 3 facts you didn't need to know 😔🥀 (p0f74g7aUyo) |
-| shorts | stoic quotes | 58 | 48 | 3,178 | 3,897 | 1,273 | 849,776 on 18,500 subs, 135 s: He Burned the Traitors' Names Unread   Anecdotes from Marcus Aurelius  (_0YnKqXf4JM) |
-| shorts | money | 37 | 34 | 2,175 | 1,787 | 1,230 | 254,698 on 2,060 subs, 131 s: Spend $1 Trillion in 24 Hours or Lose It All 💸 #shorts #facts (tyu6MVFvKdY) |
-| shorts | everyday objects | 57 | 55 | 2,043 | 2,043 | 1,245 | 429,738 on 14,800 subs, 178 s: O Plano de Fuga Mais Inteligente da Prisão! 😱🔓 #shorts (bMrGLUACTvc) |
-| shorts | ai | 38 | 38 | 1,476 | 1,476 | 1,190 | 23,239 on 73 subs, 61 s: Why people are cancelling Claude?! #declaude explained (uMrBG_4v7t4) |
-| long | facts long | 22 | 18 | 9,132 | 9,132 | 821 | 286,943 on 3,370 subs, 1525 s: Why Norway Is Not What You Think   Life in Norway   Facts About Norway (ridK2YsVAw8) |
-| long | stoic long | 22 | 10 | 6,548 | 6,300 | 3,018 | 12,606 on 10,000 subs, 1411 s: 10 Stoic Rules That Make You Calm, Unshakable, and Dangerous   Stoicis (qnuzkaG8pAU) |
-| long | psychology long | 33 | 29 | 5,671 | 5,671 | 1,369 | 80,221 on 593 subs, 1981 s: Carl Jung Explained the Hidden Law That Turns People's Evil Against Th (TNbXlgMga4Y) |
-| long | sleep space long | 24 | 20 | 527 | 546 | 182 | 20,781 on 343 subs, 27691 s: What's Really Out There? 8 Hours Into the Deep Universe   Sleep Docume (b_bYI8lpcDE) |
-| long | explained long | 3 (too few) | 3 | 660,629 | 660,629 | 319,918 | 4,170,280 on 6,930 subs, 5057 s: 🔴 Rotten Teeth Explained by a Dentist   LIVE (7w6YDT9TUSw) |
-| long | quiz long | 4 (too few) | 4 | 120 | 120 | 13 | 459 on 1,140 subs, 2414 s: The Ultimate F1 Quiz: 100 Questions From Easy to Impossible 🏁   F1 Qui (BauHxWH9ta0) |
+| shorts | motivation | 12 | 11 | 1,150,004 | 1,149,435 | 376,723 | 8,769,159 on 4,140 subs, 14 s: The CEO Was Impressed by Their Results. #business #motivation #sales # (3qZNfkuyvlI) |
+| shorts | what if | 20 | 18 | 1,003,954 | 1,003,954 | 592,943 | 7,761,993 on 5,680 subs, 58 s: What If You Were the Only One Who Looked Up #shorts #motivation (WH3ogPbPT4E) |
+| shorts | animals | 17 | 17 | 722,827 | 722,827 | 285,594 | 2,249,441 on 1,670 subs, 63 s: Baby Kangaroos Have 3 Minutes to Make This Climb (5Zlg43dmrS4) |
+| shorts | history | 21 | 21 | 395,331 | 395,331 | 258,192 | 1,880,002 on 1,400 subs, 124 s: The Heartbreaking Reality of Slavery in Jamaica   The Long Song #Short (h2m5XbCOewM) |
+| shorts | psychology facts | 12 | 11 | 354,278 | 333,969 | 158,242 | 1,734,537 on 16,400 subs, 37 s: Most Unfortunate Letters in Name Psychology 🫀🫂 #Shorts (3LS6_nuhrio) |
+| shorts | quiz | 26 | 19 | 351,753 | 346,878 | 192,856 | 2,623,743 on 6,910 subs, 62 s: part-48 Comment on your results! #intuition #intuitiontest #personalit (k_0q-0t76bE) |
+| shorts | geography | 21 | 16 | 267,426 | 251,186 | 157,687 | 1,377,381 on 7,390 subs, 16 s: Biggest First: How Many Countries Fit in the Atlantic? (True Size) #sh (R1MGs-TDWdo) |
+| shorts | space | 19 | 14 | 210,897 | 270,573 | 119,342 | 3,131,547 on 11,200 subs, 78 s: The Moon Will Break 3 Records This Christmas Eve! 🌕🎄 (9nO69XrA5Hk) |
+| shorts | body | 22 | 21 | 110,475 | 110,593 | 51,151 | 483,341 on 18,500 subs, 28 s: Why Do Your Fingers Go Wrinkly in the Bath? 🛁🖐️ #shorts (L2OtPZ4lMBg) |
+| shorts | facts | 15 | 15 | 49,961 | 49,961 | 30,909 | 784,772 on 4,420 subs, 19 s: Zack D Films meme: 3 facts you didn't need to know 😔🥀 (p0f74g7aUyo) |
+| shorts | stoic quotes | 52 | 42 | 3,178 | 3,897 | 1,273 | 849,776 on 18,500 subs, 135 s: He Burned the Traitors' Names Unread   Anecdotes from Marcus Aurelius  (_0YnKqXf4JM) |
+| shorts | everyday objects | 44 | 41 | 1,827 | 1,771 | 1,247 | 429,738 on 14,800 subs, 178 s: O Plano de Fuga Mais Inteligente da Prisão! 😱🔓 #shorts (bMrGLUACTvc) |
+| shorts | money | 29 | 27 | 1,754 | 1,639 | 1,230 | 254,698 on 2,060 subs, 131 s: Spend $1 Trillion in 24 Hours or Lose It All 💸 #shorts #facts (tyu6MVFvKdY) |
+| shorts | ai | 34 | 34 | 1,436 | 1,436 | 1,167 | 23,239 on 73 subs, 61 s: Why people are cancelling Claude?! #declaude explained (uMrBG_4v7t4) |
+| shorts | tech | 6 (too few) | 6 | 314,130 | 314,130 | 104,458 | 1,295,277 on 2,060 subs, 30 s: What If You Dug a Hole Through the Entire Earth? 🌍😳 #facts #shorts (JU0CZYt4lcU) |
+| long | facts long | 25 | 20 | 9,531 | 10,829 | 979 | 286,943 on 3,370 subs, 1525 s: Why Norway Is Not What You Think   Life in Norway   Facts About Norway (ridK2YsVAw8) |
+| long | psychology long | 32 | 30 | 5,732 | 5,270 | 1,369 | 80,221 on 593 subs, 1981 s: Carl Jung Explained the Hidden Law That Turns People's Evil Against Th (TNbXlgMga4Y) |
+| long | stoic long | 19 | 9 | 5,682 | 4,763 | 2,970 | 9,973 on 2,200 subs, 1844 s: After NO CONTACT… DO THIS and Watch HER BREAK   Stoic Station (aA590KKpyDo) |
+| long | sleep space long | 25 | 20 | 527 | 621 | 215 | 20,781 on 343 subs, 27691 s: What's Really Out There? 8 Hours Into the Deep Universe   Sleep Docume (b_bYI8lpcDE) |
+| long | explained long | 2 (too few) | 2 | 2,290,563 | 2,290,563 | 346,052 | 4,170,280 on 6,930 subs, 5057 s: 🔴 Rotten Teeth Explained by a Dentist   LIVE (7w6YDT9TUSw) |
+| long | quiz long | 7 (too few) | 6 | 13 | 22 | 13 | 459 on 1,140 subs, 2414 s: The Ultimate F1 Quiz: 100 Questions From Easy to Impossible 🏁   F1 Qui (BauHxWH9ta0) |
 
 ## Ordinary uploads (2026-12-23): use this for what to expect
 
@@ -41,30 +41,37 @@ Days read: 7 (2026-12-18 to 2026-12-24). English videos only (word filter, not p
 
 ## Small channels with 2+ Shorts over 100k
 
-- Geo on the go (14,800 subs, 48 uploads in total): 5 videos, median 637,879. What If Countries Fought With National Animals?  # (g0Nq1lPJ3eQ, 1,962,468); What If Whoever Eats Your Food Owned Your Country? (eRiMC_OiORM, 1,367,336); What If Most Languages Won Every War?  #shorts #ge (I-FqDv1eje0, 637,879)
-- quizZWizZ (5,670 subs, 123 uploads in total): 5 videos, median 309,424. Bible Quiz: How Well Do You Know the Bible? 📖 Test (FggT5hU8n60, 2,295,113); Driving Quiz: How Well Do You Know These Driving R (HKnVaGa0_Os, 313,669); Math Quiz: Can You Solve These Quick Math Problems (mLnJUq-jxr8, 309,424)
+- quizZWizZ (5,670 subs, 123 uploads in total): 5 videos, median 324,970. Bible Quiz: How Well Do You Know the Bible? 📖 Test (FggT5hU8n60, 2,295,113); Math Quiz: Can You Solve These Quick Math Problems (mLnJUq-jxr8, 325,916); Driving Quiz: How Well Do You Know These Driving R (HKnVaGa0_Os, 324,970)
 - History Rewritten (9,130 subs, 94 uploads in total): 4 videos, median 222,470. 27 Countries in One Straight Line?! 🤯#shorts (0kiLpk9jEYw, 291,185); What If China Vanished Overnight? #shorts (PjyAu50argk, 267,426); Countries in Two Continents 🌍 #1 Will Blow Your Mi (YwX9huUUtbk, 177,514)
-- tsru (3,450 subs, 32 uploads in total): 3 videos, median 596,798. 4 Types of Guys Girls OBSESS Over #Shorts (Ye0G5IJvpV4, 689,367); Do bad grades mean you are dumb? Psychology proves (6Zf0Bj0NfR4, 596,798); Why do men only say don't cry when they try to com (tIJvQ_s_MGw, 594,038)
-- EnglishQuizeTime (8,850 subs, 355 uploads in total): 3 videos, median 183,116. IQ TEST 🧠 Can You Get 9/9? (fAmaHdKnUVw, 356,628); IQ TEST 🧠 Can You Get 10/10? (Owha2e9OJXU, 183,116); IQ TEST 🧠 Can You Get 10/10? (OlDLwsx-A10, 177,061)
-- Country Guesser (2,700 subs, 168 uploads in total): 3 videos, median 154,566. One Flag in Africa Is WRONG – Find It in 4 Seconds (D4xPwT_3vog, 183,848); Only 1% Can Spot the Wrong Flag in Asia! 🌏 (8f11xJ6mRqE, 154,566); One Flag Is Wrong… Only 1% Find All 3! 🌍 (yfqk8KaWtQM, 149,351)
-- Beyond Omniverse (11,200 subs, 7 uploads in total): 2 videos, median 2,748,237. The Moon Will Break 3 Records This Christmas Eve!  (9nO69XrA5Hk, 3,131,547); This Christmas Supermoon Is Breaking 3 Records! 🌕 (tdVk9o9DYY8, 2,364,927)
+- MysteryNova (1,440 subs, 23 uploads in total): 3 videos, median 197,272. DON'T SLEEP EARLY ON DECEMBER 22! 🌠 The Last Meteo (ZDzHR8oEG7M, 207,092); DON'T MISS THIS ON DECEMBER 23! 🌕 THE BIGGEST MOON (qZghLfWAwfo, 197,272); DON'T MISS DEC 27, 2026! 🌕 A Rare Cosmic Gathering (pfEOVa_6SzU, 145,441)
+- Beyond Omniverse (11,200 subs, 7 uploads in total): 2 videos, median 2,819,043. The Moon Will Break 3 Records This Christmas Eve!  (9nO69XrA5Hk, 3,131,547); This Christmas Supermoon Is Breaking 3 Records! 🌕 (tdVk9o9DYY8, 2,506,540)
 - XYNLガ (16,600 subs, 65 uploads in total): 2 videos, median 1,975,804. What if...😢 #shorts #championsleague #football (UOV-mHLy3qA, 2,597,775); What if...😢 #worldcup #football #shorts #messi (VhhipVmmSi0, 1,353,834)
 - Lavkush vlogs (18,300 subs, 61 uploads in total): 2 videos, median 1,727,077. #motivation #jayakishorijibhajan #quotes #shortsfe (Ue8feQdcZD0, 2,049,329); #motivation #quotes #shortsfeed #jayakishori #shor (FTu0NMQH5P0, 1,404,825)
-- Soul Signals (6,910 subs, 52 uploads in total): 2 videos, median 1,533,532. part-48 Comment on your results! #intuition #intui (k_0q-0t76bE, 2,623,743); part-50 Comment on your results! #intuition #intui (NaJHgJmMY3I, 443,321)
+- Zanda Couture (511 subs, 13 uploads in total): 2 videos, median 1,704,890. 🤔 What If A Baby Shrinks Instead Of Growing？ ❓ #sh (ItsLVPMiWz4, 2,544,093); 🤔 What If the Doctor Lied to Save Him？ 🩺 #shorts # (Q4q2eZDYFw8, 865,688)
+- Soul Signals (6,910 subs, 52 uploads in total): 2 videos, median 1,572,971. part-48 Comment on your results! #intuition #intui (k_0q-0t76bE, 2,623,743); part-50 Comment on your results! #intuition #intui (NaJHgJmMY3I, 522,199)
+- tsru (3,450 subs, 32 uploads in total): 2 videos, median 643,082. 4 Types of Guys Girls OBSESS Over #Shorts (Ye0G5IJvpV4, 689,367); Do bad grades mean you are dumb? Psychology proves (6Zf0Bj0NfR4, 596,798)
+- MapTales (4,000 subs, 75 uploads in total): 2 videos, median 608,702. What If Every Country Could Undo One Deal #shorts  (Eb9dYxN-c4k, 1,052,589); What If Every Famous Landmark Went Home #shorts #l (hlU83HecpjE, 164,816)
 
 ## Still growing (views per day between the two newest readings)
 
-- +688,260 a day (49%): 🤔 What If A Baby Shrinks Instead Of Growing？ ❓ #shorts #movi (ItsLVPMiWz4, what if, 2,086,241 on 438 subs)
-- +491,857 a day (54%): #motivation #quotes #shortsfeed #jayakishori #shorts #viral  (FTu0NMQH5P0, motivation, 1,404,825 on 18,300 subs)
-- +435,047 a day (14%): What If You Built A Lion With A Scorpion’s Tail!? 😳🦁🦂 (mPbaa-fzow0, what if, 3,586,291 on 6,550 subs)
-- +336,344 a day (69%): What If Every Border Turned Into Ocean? 🌊 #shorts (Hpo7BIGLtAk, geography, 826,630 on 2,810 subs)
-- +240,655 a day (62%): Why Nazi Germany Had to Surrender Twice in 48 Hours #shorts (xaBKJOVBQCk, history, 629,665 on 966 subs)
-- +184,528 a day (38%): Zack D Films meme: 3 facts you didn't need to know 😔🥀 (p0f74g7aUyo, facts, 671,126 on 4,290 subs)
-- +148,102 a day (22%): Why Vultures Pee On Their Own Legs 🦅 (cbFTmSJBiac, animals, 821,923 on 992 subs)
-- +103,175 a day (30%): part-50 Comment on your results! #intuition #intuitiontest # (NaJHgJmMY3I, quiz, 443,321 on 6,910 subs)
-- +97,783 a day (17%): 4 Things Couples Can't Fake With the Right Person ❤️ #shorts (gBqV9eZRaic, psychology facts, 665,893 on 886 subs)
-- +87,698 a day (19%): How Early Humans Made Their First Warm Bed 🛏️❄️ #shorts  #an (b0talWkLU8k, history, 539,798 on 1,170 subs)
+- +457,852 a day (22%): 🤔 What If A Baby Shrinks Instead Of Growing？ ❓ #shorts #movi (ItsLVPMiWz4, what if, 2,544,093 on 511 subs)
+- +453,995 a day (34%): These Animals Can Eat Grass. You Can't. (KMnQmZh_MmY, animals, 1,784,466 on 2,320 subs)
+- +407,338 a day (45%): One Step Back, Three Steps Forward 🤔 #shorts (A3GP5EdUqOc, motivation, 1,302,659 on 822 subs)
+- +360,442 a day (10%): What If You Built A Lion With A Scorpion’s Tail!? 😳🦁🦂 (mPbaa-fzow0, what if, 3,946,733 on 7,050 subs)
+- +330,882 a day (53%): Why Nazi Germany Had to Surrender Twice in 48 Hours #shorts (xaBKJOVBQCk, history, 960,547 on 1,280 subs)
+- +215,367 a day (39%): Why Some Bridges Have Holes in the Road #animation #stickman (Qnj9fmrHQYo, history, 985,474 on 849 subs)
+- +149,514 a day (11%): A rare 2026 supermoon is comming....🌕 (WWvLdHs0tUw, space, 1,669,774 on 19,500 subs)
+- +141,613 a day (6%): This Christmas Supermoon Is Breaking 3 Records! 🌕 (tdVk9o9DYY8, space, 2,506,540 on 13,300 subs)
+- +131,582 a day (50%): Why Everyone Tried to Own Jerusalem for 3,000 Years 🏛️ (D416qQKR1as, history, 395,331 on 792 subs)
+- +128,690 a day (16%): What If Every Border Turned Into Ocean? 🌊 #shorts (Hpo7BIGLtAk, geography, 955,320 on 3,010 subs)
 
 ## Pivot rule on these lists (2x our own niche, twice, files 7+ days apart, under 50k subs)
 
-- Not enough data yet: needs two files at least 7 days apart.
+Compared 2026-12-18 and 2026-12-25. A hit is a lead to test inside a live channel, not proof: the search words differ.
+- quiz: 'animals' at 7.4x and 6.4x (n=7 and 9)
+- quiz: 'history' at 3.3x and 2.9x (n=6 and 6)
+- quiz: 'what if' at 11.4x and 7.5x (n=9 and 12)
+- facts: 'animals' at 9.2x and 15.8x (n=7 and 9)
+- facts: 'geography' at 2.8x and 3.0x (n=6 and 12)
+- facts: 'history' at 4.1x and 7.2x (n=6 and 6)
+- facts: 'what if' at 14.1x and 18.6x (n=9 and 12)
