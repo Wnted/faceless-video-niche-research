@@ -6,7 +6,7 @@ on:
     branches: [sprint/series]
     paths: [runs/series.json]
 permissions: {contents: read, actions: read}
-concurrency: {group: series-render, cancel-in-progress: true}
+concurrency: {group: series-render, cancel-in-progress: false}   # a new push waits for the render that is running (GitHub keeps one waiting, the newest)
 jobs:
   plan:
     runs-on: ubuntu-24.04
@@ -43,7 +43,8 @@ jobs:
           test -n "$(ls out/raw)"
         shell: bash
       - uses: actions/upload-artifact@v4
-        with: {name: "raw-${{ matrix.job.name }}", path: out/raw, retention-days: 3}
+        if: always()   # a piece that fails halfway still hands over the pictures it made
+        with: {name: "raw-${{ matrix.job.name }}", path: out/raw, retention-days: 3, if-no-files-found: warn}
   film:
     needs: [plan, frames]
     if: needs.plan.outputs.film == 'yes'

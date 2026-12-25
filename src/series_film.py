@@ -41,7 +41,7 @@ def frames(ep, a):
         q = L[1:] or L; print(f"SHOT {x} {len(L)} pictures, first {L[0]:.1f}s, after that {np.mean(q):.1f}s each", flush=True); bpy.app.handlers.frame_change_pre.clear()
 
 
-def words_at(W, t):   # W = [(from, words, hot, swear)]
+def words_at(W, t):   # W = [(from, words, hot, swear, height)]
     q = [w for w in W if w[0] <= t]; return (q[-1], t - q[-1][0]) if q and q[-1][1] else (None, 0)
 def finish(ep, a):
     from PIL import Image, ImageFilter
@@ -62,7 +62,7 @@ def one(q):
     im.save(dst); grade(dst, .30, 1.14)
     if W:
         w, age = words_at(W, t)
-        if w: pop = 1 + .16 * math.exp(-age * 26) * math.cos(age * 30); caption(dst, w[1], size=104 * pop, hot=w[2] if len(w) > 2 else None, swear=w[3] if len(w) > 3 else None)
+        if w: pop = 1 + .16 * math.exp(-age * 26) * math.cos(age * 30); caption(dst, w[1], size=104 * pop, hot=w[2] if len(w) > 2 else None, swear=w[3] if len(w) > 3 else None, y=w[4] if len(w) > 4 else 1375)
 
 
 if __name__ == "__main__":

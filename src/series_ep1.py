@@ -2,8 +2,8 @@
 from series_film import *
 from series_donna import cap_hair
 
-LENGTH = dict(s1=.8, s2=1.4, s3=1.1, s4=2.0, talk=2.6)
-WORDS = [(0, "Craig's a"), (.36, "lobster", "lobster"), (.8, "a customer's"), (1.32, "just picked"), (1.72, "just picked him"), (2.2, "out of"), (2.55, "out of the tank"), (3.3, "and he thinks"), (4.0, "he got"), (4.32, "the job", "job"), (5.05, "")]
+LENGTH = dict(s1=.8, s2=1.4, s3=1.1, s4=2.0, talk=2.6, faces=3.0)
+WORDS = [(0, "Craig's a"), (.36, "lobster", "lobster"), (.8, "some guy's"), (1.28, "just picked"), (1.72, "just picked him"), (2.2, "for", None, None, 1470), (2.36, "for fucking", None, "fucking", 1470), (2.86, "dinner", "dinner", None, 1470), (3.3, "and he thinks"), (4.0, "he got"), (4.32, "the job", "job"), (5.05, "")]
 MUSTARD = "#C98A1E"
 FACEUP = dict(L=((-.150, -.050, .165), (-.16, -.05, 1)), R=((.146, -.050, .085), (.16, -.05, 1)))
 
@@ -29,11 +29,11 @@ class Move:   # one thing on a path: f(t) -> (place, turn, size) or any of them 
         if z is not None: s.o.scale = z if hasattr(z, "__len__") else (z,) * 3
 
 
-def aquarium(wide=.80, n=5200, plants=True, front=-.50):
+def aquarium(wide=.80, n=5200, plants=True, front=-.50, sides=True):
     x = wide - .02; pebbles(n, (-x + .18, x - .18) if wide <= .8 else (-x, x), (front, .42), cs=("#6f6a60", "#4d4f50", "#8b8171", "#39434a", "#a3957c")); box((2 * wide + .1, .75 - front + .2, .05), mat("#5d5344", .8), (0, (.55 + front) / 2 - .05, -.028)); w = []
     if plants: castle((-.150, .27, 0), .66, "#9A6F72", .25); w = [weed((.200, .27, 0), 7, .22, ("#1b4a33", "#5f8f45"), seed=1), weed((-.245, .18, 0), 5, .16, ("#1b4a33", "#6d8a3c"), 4)]
     Clay("#8c9aa3").add(ell((.125, -.115, .012), (.034, .027, .018))).tint(free(lambda P: np.abs(np.hypot(P[:, 0] - .121, P[:, 1] + .122) - .014) - .0020, *anything), "#4a2a16", .001).mesh(mat(None, .4, coat=.3), .0015)
-    for q in (-wide, wide): box((.03, .92, 1.0), mat("#0f2a2c", .3), (q, .05, .4))
+    for q in (-wide, wide) if sides else (): box((.03, .92, 1.0), mat("#0f2a2c", .3), (q, .05, .4))
     return w
 def notice(x=.010, y=.16, z=.652, k=1.0):
     r = sign("NOBODY\nLEAVES HERE", .200 * k, .076 * k, "#d8bd88", "#1c1524", (x, y, z), (.06, -.05, 0), font="PermanentMarker.ttf", size=.034 * k, thick=.004, line=.80); [tubes([(np.array([(q * k, 0, .038 * k), (q * k * .9, 0, .15)]), .0013, "#e8e2d0")], mat(None, .6), parent=r) for q in (-.08, .08)]; return Move(r, lambda t: (None, (.06 + drift(t, 31, .02, .5), -.05 + drift(t, 32, .03, .4), 0), None))
@@ -45,8 +45,17 @@ def back_kitchen(steam_=True):
         def apply(s, t):
             for o, p, i in S: h = (p[2] - .60 + .16 * t) % .60; o.location = p * (1, 1, 0) + (.03 * math.sin(4 * h * 5 + i), 0, .60 + h); o.scale = (.09 * (1 + 2.0 * h),) * 3
     return St()
-def tank_light(front=1.0):
-    r = ripples((-.25, -.55, 1.5), (0, 0, .25), 20); area((-.65, -1.1, .85), (0, 0, .36), 21 * front, .40, "#fff3e2"); area((.55, -1.0, .20), (0, 0, .30), 5 * front, .7, "#ffe0c8"); area((.42, .46, .62), (0, 0, .34), 17, .24, "#ff8a3a"); area((-.45, .44, .55), (0, 0, .36), 6, .24, "#bfe6ff"); area((0, .5, .72), (0, .15, 0), 2.5, .8, "#3FA58A"); return r
+def haze(y=.47, w=4, top=.90, a=(1, 1)):   # the back of the tank: green water that hides the kitchen, so nothing behind him asks for attention
+    N = Nodes("haze"); z = N.n("SeparateXYZ", {0: N.n("NewGeometry").outputs["Position"]}).outputs[2]; k = N.n("MapRange", {0: z, 1: 0.0, 2: top}, clamp=True).outputs[0]; c = N.n("Mix", {0: k, 6: (*col("#0b2523"), 1), 7: (*col("#2f6a5c"), 1)}, data_type="RGBA").outputs[2]
+    m = N.done(N.n("MixShader", {0: N.n("MapRange", {0: k, 3: a[1], 4: a[0]}).outputs[0], 1: N.n("BsdfTransparent").outputs[0], 2: N.n("Emission", {"Color": c, "Strength": .55}).outputs[0]})); return mesh("haze", [(-w, y, -.6), (w, y, -.6), (w, y, 1.4), (-w, y, 1.4)], [(0, 1, 2, 3)], m, smooth=False)
+def pointing(d, big, seed=0):   # the customer's hand, finger, ribbed cuff and sleeve. The fingertip is the middle; d = where the finger points
+    e = empty(); d = unit(d); A = Clay("#d99f7c"); L = .120; q = -d * L * 1.02; hand(A, q, d, (-.25, .85, -.35), "point", 1, L, nail="#f2c9b4", k=.004); A.add(cap(q - d * .10, q + d * .01, .0215, .0195), k=.02).mesh(skin(), .0016, e)
+    B = Clay(MUSTARD); f = frame(x=np.cross(d, (0, 1, .1)), z=d); u = q - d * .020; B.add(cap(u - d * .22, u - d * .030, .040, .029)); B.bump(lambda P: .0022 * np.sin(P @ d * 95 + 2 * np.sin(P[:, 0] * 40))); K = Clay("#A86F14"); K.add(cap(u - d * .034, u, .0275, .0265), k=.004)
+    K.bump(lambda P: .0011 * np.sin(np.arctan2((P - u) @ f[:, 0], (P - u) @ f[:, 1]) * 24)); m = mat(None, .8, feel="cloth", scale=2); B.mesh(m, .0016, e); K.mesh(m, .0012, e); return e, big
+def tank_light(front=1.0, back=True):
+    r = ripples((-.25, -.55, 1.5), (0, 0, .25), 20); area((-.65, -1.1, .85), (0, 0, .36), 21 * front, .40, "#fff3e2"); area((.55, -1.0, .20), (0, 0, .30), 5 * front, .7, "#ffe0c8")
+    if not back: return r
+    area((.42, .46, .62), (0, 0, .34), 17, .24, "#ff8a3a"); area((-.45, .44, .55), (0, 0, .36), 6, .24, "#bfe6ff"); area((0, .5, .72), (0, .15, 0), 2.5, .8, "#3FA58A"); return r
 def yv(at, h=.005, **k): return HumanRig(lambda p, f: yvonne((0, 0, 0), 0, p, f, h=h), at, **k)
 
 
@@ -62,7 +71,7 @@ def customer(p, f, h=.0036):
         tubes([(np.array([(-.019, y, e[1] * s["h"] / 2 + .006), (0, y - .004, e[1] * s["h"] / 2 + .011), (.019, y, e[1] * s["h"] / 2 + .006)]), .003, "#5b3a22")], gl, 8, r["head"])
     return human(sp, p, f, (0, 0, 0), 0, h, extra=extra)
 def dining(y=-2.9, z=-.90):   # the guests' side, seen through the glass: green walls, white cloths, small lamps
-    box((7, .1, 4), mat("#1f4a3a", .7, feel="paper"), (0, y, z + 1.7)); box((7, .06, .9), mat("#4a2a18", .4, coat=.3, feel="wood"), (0, y + .06, z + .45)); box((7, .09, .05), mat("#b98a4a", .3, metal=.7), (0, y + .08, z + .92)); box((7, 5, .04), mat("#3a2216", .35, coat=.3), (0, y + 2, z - .02))
+    box((18, .1, 8), mat("#1f4a3a", .7, feel="paper"), (0, y, z + 3.7)); box((18, .06, .9), mat("#4a2a18", .4, coat=.3, feel="wood"), (0, y + .06, z + .45)); box((18, .09, .05), mat("#b98a4a", .3, metal=.7), (0, y + .08, z + .92)); box((18, 5, .04), mat("#3a2216", .35, coat=.3), (0, y + 2, z - .02))
     for i, (x, q) in enumerate(((-1.05, .55), (.95, .45), (-.10, .22))):
         cyl(.36, .03, mat("#f2ede2", .8, feel="cloth"), (x, y + .5 + q, z + .74)); cyl(.38, .30, mat("#e9e3d5", .8, feel="cloth"), (x, y + .5 + q, z + .45), r2=.36); cyl(.012, .16, mat("#f6ecd6", .5, sss=.3), (x, y + .5 + q, z + .77)); ball((.010, .010, .026), glowing("#ffb347", 26), (x, y + .5 + q, z + .96), n=12); point((x, y + .62 + q, z + 1.02), 3.5, "#ffb060", .04)
     for x in (-1.0, 0, 1.0): lathe([(.02, .16), (.05, .14), (.17, 0), (.165, 0), (.045, .13)], mat("#b98a4a", .3, metal=.8), (x, y + .75, z + 1.95)); ball(.05, glowing("#ffc27a", 12), (x, y + .75, z + 1.97), n=16); spot((x, y + .75, z + 1.95), (x, y + .6, z), 60, 110, "#ffbe7a", .8, .06)
@@ -70,25 +79,22 @@ def dining(y=-2.9, z=-.90):   # the guests' side, seen through the glass: green 
 
 
 # ---------------------------------------------------------------- shots
-def s1(T):   # his face, the sign, and a finger that comes for him
-    ambient("#2c5560", .22); w = aquarium(); st = back_kitchen(); water(.738, 2.4, 1.0, .15); n = notice(z=.668)
-    c = CraigRig((0, 0, 0), seed=1); base = dict(turn=-3, lean=(3, 0, 0), stalks=((-.14, -.08, 1), (.20, -.08, 1)), lids=(30, -58), gaze=(-14, 2), claws=FACEUP, feel=(((.128, -.070, .004), (.150, -.064, .034), (.176, -.040, .100), (.186, -.020, .200), (.160, .0, .300)), ((.108, -.064, .076), (.118, -.050, .130), (.106, -.030, .190), (.124, -.010, .238), (.175, .010, .252))))
-    c.blink_at = (.10,); c.act([(0, base), (.20, dict(gaze=(26, -8), head=(0, 4, 7), lean=(2, 2, 0))), (.34, dict(lids=(50, -64), stalks=((-.02, -.18, 1), (.40, -.20, 1)))), (.62, dict(gaze=((14, -2), (10, -2))))], T)
-    y = yv((-.325, 1.90, -.90), seed=3); y.blink_at = (.46,); y.act([(0, dict(turn=14, head=(8, 0, 0), lids=(28, -34), gaze=(6, -14), brow=(-.003, -7, -.003, -7), smile=-.10)), (.35, dict(gaze=(26, -10), head=(8, 0, 10), brow=(.004, -9, -.004, -6)))], T)
-    e = empty(); A = Clay("#d99f7c"); q = V(.207, -.270, .262); d = unit((-1, .10, .28)); hand(A, q, d, (-.1, .75, -.7), "point", 1, .120, nail="#f2c9b4", k=.004); A.add(cap(q - d * .13, q + d * .01, .023, .020), k=.02); A.mesh(skin(), .0018, e)
-    B = Clay(MUSTARD); B.add(cap(q - d * .20, q - d * .040, .038, .031)).add(ring(q - d * .036, .0265, .0075, frame(x=np.cross(d, (0, 1, .1)), z=d)), "#A86F14", k=.004); B.bump(lambda P: .0012 * np.sin(np.arctan2((P - q) @ np.cross(d, (0, 1, 0)), P[:, 1] - q[1]) * 26)).mesh(mat(None, .75, feel="cloth", scale=2), .0016, e)
-    tip, big = V(.088, -.258, .295), 1.45   # huge, and low enough to be clear of his face and of the app's buttons
-    f = Move(e, lambda t: ((lambda k: tip * (1 - big) + V(lerp(-.004, -.050, k) + .004 * math.sin(9 * t), -.03 * (1 - k), lerp(-.040, -.030, k) + .003 * math.sin(7 * t)))(sm((t + .10) / .9)), None, big))
-    r = tank_light(); area((-1.05, 1.0, 1.05), (-.325, 1.88, .80), 38, .4, "#fff0dc"); area((.15, 2.45, 1.05), (-.325, 1.88, .80), 12, .3, "#ff8a3a")
-    return dict(act=[c, y, f, st, n, Bubbles(), Sway(w, [r])], cam=lambda t: ((.010, lerp(-1.47, -1.36, sm(t / T * .8 + .1)), .165), (.010, 0, lerp(.320, .330, t / T)), 72, 0), focus=(0, -.05, .38), fstop=8.0)
+def s1(T):   # his face, and a finger that comes down for him. All he feels is hope
+    ambient("#2c5560", .22); w = aquarium(); haze(); water(.90, 2.4, 1.0, .15)
+    c = CraigRig((-.020, 0, 0), seed=1); base = dict(face="calm", turn=2, lean=(2, 0, 0), stalks=((-.16, -.10, 1), (.16, -.10, 1)), gaze=(4, 4), claws=FACEUP, feel=(((.128, -.040, .004), (.156, -.030, .034), (.186, .0, .100), (.206, .030, .180), (.200, .06, .260)), ((.118, -.030, .010), (.160, -.010, .030), (.200, .030, .070), (.240, .070, .130), (.262, .10, .190))))
+    c.act([(0, base), (.14, dict(gaze=((24, 20), (4, 20)), head=(-4, 0, 5), stalks=((-.08, -.22, 1), (.20, -.26, 1)))), (.24, dict(face="hope", stalks=((-.06, -.34, 1), (.16, -.36, 1)), reach=1.12)), (.56, dict(mouth=.42, curve=.55, head=(-7, 0, 6), lean=(-2, 0, 0)))], T)
+    e, big = pointing((-.66, .16, -.76), 1.0); f = Move(e, lambda t: (V(lerp(.050, .022, sm((t + .15) / .85)), -.268, lerp(.585, .522, sm((t + .15) / .85))) + V(.002 * math.sin(9 * t), 0, .002 * math.sin(7 * t)), None, big))
+    r = tank_light(); area((.10, -1.0, .95), (.10, -.27, .50), 7, .25, "#fff0dc")
+    return dict(act=[c, f, Bubbles(14), Sway(w, [r])], cam=lambda t: ((.0, lerp(-1.50, -1.40, sm(t / T * .8 + .1)), .30), (.0, 0, lerp(.418, .424, t / T)), 71, 0), focus=(0, -.10, .40), fstop=5.6)
 
 
 GLASS = -.262
-def s2(T):   # over his shoulder: the fingertip lands on the glass
-    ambient("#3a4a3c", .30); aquarium(1.2, 11000, False, -.24); dining(); c = CraigRig((-.050, .02, 0), seed=2); over = ((.098, -.064, .060), (.060, -.060, .120), (-.010, -.050, .150), (-.080, -.040, .140), (-.140, -.030, .100)); low = dict(L=((-.160, -.040, .165), (-.45, -.05, 1)), R=((.150, .010, .120), (.60, .10, .55))); c.act([(0, dict(turn=0, claws=low, lean=(0, 0, 0), stalks=((-.16, -.10, 1), (.20, -.10, 1)), gaze=(0, 4), feel=("rest", over), lids=(46, -60))), (.36, dict(stalks=((-.34, .30, .9), (.34, .30, .9)), lean=(-9, 0, 0), feel=("up", over), squash=-.05)), (.80, dict(stalks=((-.05, -.62, .85), (.12, -.62, .85)), lean=(4, 0, 0), head=(5, 0, 0), loc=(-.030, 0, 0), squash=.02))], T)
-    u = HumanRig(customer, (-.25, -.818, -.86), seed=5, hands=dict(R="point", L="relax")); touch = .27; taps, spot_ = (.27, .74), V(-.024, GLASS + .002, .368)
-    d_ = unit((.60, -.75, -.16)); hold = lambda y, x=0: dict(hands=dict(R=((-.318 + x, y, 1.365), (-.2, .1, -1), tuple(d_), (-.1, -.25, -1)))); back, there = hold(-.29, -.08), hold(-.44)
-    u.blink_at = (.95,); u.act([(0, dict(turn=172, head=(6, 0, 8), lean=(8, 0, 0), lids=(40, -34), gaze=(0, -10), smile=.25, brow=(.004, 4, .004, 4), **back)), (.14, there), (.50, hold(-.36)), (.60, there), (.64, dict(smile=.62, lids=(30, -20), head=(4, 0, 2), brow=(.012, 6, .012, 6), mouth=.35)), (1.0, dict(head=(6, 0, 12)))], T)
+def s2(T):   # from the side: him, the glass, the man. The fingertip lands right in front of his face
+    ambient("#3a4a3c", .30); aquarium(1.2, 11000, False, -.24, False); dining(); area((-2.2, -1.4, 1.4), (-2.4, -2.9, .4), 60, 1.2, "#ffcf9a"); c = CraigRig((-.045, .0, 0), seed=2); flat_ = ((.090, .02, -.02), (.110, .10, .0), (.135, .19, .03), (.150, .27, .05), (.160, .34, .05)); low = dict(L=((-.170, .030, .120), (-.55, .10, .6)), R=((.128, .070, .090), (.35, .55, .35)))
+    c.act([(0, dict(face="hope", turn=54, claws=low, stalks=((-.16, -.20, 1), (.16, -.20, 1)), gaze=(0, 6), feel=(flat_, flat_), mouth=.1)), (.30, dict(face="joy", mouth=.55, stalks=((-.20, .10, 1), (.20, .10, 1)), lean=(-3, 0, 0), squash=-.04)), (.62, dict(face="hope", gaze=(-14, -4), stalks=((-.12, -.42, .9), (.02, -.42, .9)), lean=(3, 0, 0), head=(3, 0, 0), squash=.02)), (1.0, dict(mouth=.5, curve=.6))], T)
+    man, turn = V(-.34, -.86, -.90), 160; u = HumanRig(customer, man, seed=5, hands=dict(L="point", R="relax")); u.F = {**u.F, "handL": (4.2, .8)}; touch = .27; taps, spot_ = (.27, .74), V(-.050, GLASS + .002, .375)
+    d_ = unit((.22, 1, .06)); I = rot((0, 0, -math.radians(turn))); hold = lambda gap: dict(hands=dict(L=(tuple(I @ (spot_ + (.028, 0, .030) - d_ * (.231 + gap) - man)), (-1, .1, -.8), tuple(I @ d_), (.35, .2, -1)))); back, there = hold(.13), hold(-.004)
+    u.blink_at = (.95,); back["hands"]["R"] = ((.27, -.02, .72), (1, .5, 0), (0, -.1, -1), (-.8, -.4, 0)); u.act([(0, dict(turn=turn, head=(4, 0, 8), lean=(4, 0, 0), lids=(40, -34), gaze=(0, -6), smile=.25, brow=(.004, 4, .004, 4), **back)), (.14, there), (.50, hold(.07)), (.60, there), (.64, dict(smile=.62, lids=(30, -20), head=(4, 0, 2), brow=(.012, 6, .012, 6), mouth=.35)), (1.0, dict(head=(6, 0, 12)))], T)
     N = Nodes("mark"); mk = N.done(N.n("MixShader", {0: .42, 1: N.n("BsdfTransparent").outputs[0], 2: N.n("Emission", {"Color": (*col("#fff1e4"), 1), "Strength": .95}).outputs[0]})); a_ = np.arange(40) * PI / 20; ringed = lambda r0, r1, m: mesh("mark", np.concatenate([np.stack([r_ * np.cos(a_), 0 * a_, r_ * np.sin(a_)], 1) for r_ in (r0, r1)]), [(i, (i + 1) % 40, 40 + (i + 1) % 40, 40 + i) for i in range(40)], m, smooth=False); rings = [ringed(.80, 1.0, mk), ringed(.88, 1.0, mk)]   # what a tap does to the glass
     pale = V(col("#f4d8c4"))
     def flat(s, t):   # what would go through the glass is pressed flat against it, wider and paler
@@ -102,25 +108,30 @@ def s2(T):   # over his shoulder: the fingertip lands on the glass
     for x, w in ((.115, .050), (.045, .016)): mesh("glare", [(x, GLASS - .006, .72), (x + w, GLASS - .006, .72), (x + w - .22, GLASS - .006, .02), (x - .22, GLASS - .006, .02)], [(0, 1, 2, 3)], gl, smooth=False)
     box((2.4, .022, .040), mat("#8f9399", .28, metal=1, feel="brushed"), (0, GLASS - .012, .012), bev=.004)
     r = ripples((.3, .55, 1.4), (0, -.1, .30), 9, "#d9fff2"); area((.75, -.75, 1.25), (.05, -.90, .52), 26, .45, "#fff0dc"); area((-.8, -.6, .8), (.05, -.90, .52), 8, .4, "#ffb070"); area((.45, .50, .85), (-.1, 0, .38), 11, .35, "#e6fff4"); area((-.55, -.10, .75), (-.1, 0, .36), 9, .25, "#ffcf9a"); area((-.22, -.12, .62), (0, GLASS, .39), 1.6, .15, "#fff4e6")
-    return dict(act=[c, u, Bubbles(26, 3, (.02, .24), (-.22, .10)), Sway([], [r])], cam=lambda t: ((lerp(.36, .335, sm(t / T)), lerp(.36, .31, sm(t / T)) + .010 * math.exp(-max(t - touch, 0) * 9) * math.sin(max(t - touch, 0) * 60), .48), (-.005, GLASS, lerp(.350, .362, t / T)), 36, 1.0), focus=lambda t: (0, GLASS, .40), fstop=5.0)
+    return dict(act=[c, u, Bubbles(26, 3, (.02, .24), (-.22, .10)), Sway([], [r])], cam=lambda t: ((lerp(.68, .64, sm(t / T)), lerp(.36, .33, sm(t / T)) + .008 * math.exp(-max(t - touch, 0) * 9) * math.sin(max(t - touch, 0) * 60), .45), (-.085, GLASS, .405), 35, 0), focus=lambda t: (-.05, GLASS + .04, .40), fstop=5.6)
 
 
-def s3(T):   # five in a row, and four of them know
-    ambient("#2c5560", .26); w = aquarium(1.05, 14000, False, -1.15); w = [weed((-.62, .30, 0), 7, .26, ("#1b4a33", "#5f8f45"), seed=1), weed((.66, .24, 0), 6, .22, ("#1b4a33", "#6d8a3c"), 4)]; castle((-.60, -.05, 0), .62, "#9A6F72", .35); st = back_kitchen(); water(1.02, 3.2, 1.2, .35); n = notice(.0, .36, .80, 1.5); c = CraigRig((0, -.10, 0), seed=1); g = CraigRig((-.225, .0, 0), seed=11, naked=True, badge="none", pal=dict(SHELL="#5A4A3E", SPOT="#201812", CREAM="#B8A688"), h=.0018, size=.93); d = CraigRig((.225, .0, 0), seed=14, naked=True, badge="none", pal=dict(SHELL="#4F5E33", SPOT="#1c2114", CREAM="#C2B98C"), h=.0018, size=.90, short="R")
-    L = [g, d, g.copy((-.40, .10, 0), 21, size=.97), g.copy((.41, .10, 0), 27, size=1.0)]
-    c.blink_at = (.16,); c.act([(0, dict(lids=(38, -58), gaze=(0, 2), claws=dict(L=((-.140, -.060, .205), (-.10, -.05, 1)), R=((.140, -.060, .215), (.12, -.05, 1))), feel="up")), (.62, dict(squash=.05, lean=(-5, 0, 0), stalks=((-.10, .06, 1), (.10, .06, 1)), lids=(52, -62), claws=dict(L=((-.150, -.050, .235), (-.10, -.05, 1)), R=((.150, -.050, .245), (.12, -.05, 1)))))], T)
+def s3(T):   # five in a row, and four of them know: one hard step back, together
+    ambient("#2c5560", .26); aquarium(1.05, 9000, False, -.30); w = [weed((-.52, .40, 0), 7, .30, ("#1b4a33", "#5f8f45"), seed=1), weed((.50, .42, 0), 6, .26, ("#1b4a33", "#6d8a3c"), 4)]; haze(.70); water(.92, 3.2, 1.2, .15)
+    box((3, .030, .050), mat("#8f9399", .28, metal=1, feel="brushed"), (0, -.330, -.012), bev=.004); box((3, .05, .9), mat("#4a2a18", .5, coat=.2, feel="wood"), (0, -.330, -.488), bev=.004)   # the tank's steel edge and the counter it stands on: a quiet place for the words
+    c = CraigRig((0, -.08, 0), seed=1, size=1.05); g = CraigRig((-.232, -.14, 0), seed=11, naked=True, badge="none", pal=dict(SHELL="#5A4A3E", SPOT="#201812", CREAM="#B8A688"), h=.0018, size=.60); d = CraigRig((.232, -.14, 0), seed=14, naked=True, badge="none", pal=dict(SHELL="#4F5E33", SPOT="#1c2114", CREAM="#C2B98C"), h=.0018, size=.58, short="R")
+    L = [g, d, g.copy((-.352, -.12, 0), 21, size=.61), g.copy((.352, -.12, 0), 27, size=.62)]; hug = dict(L=((-.072, -.088, .150), (.10, -.10, 1)), R=((.078, -.084, .160), (-.12, -.10, 1))); up = dict(L=((-.122, -.040, .192), (-.12, -.12, -1)), R=((.124, -.040, .192), (.18, -.12, -1))); stiff = ((.092, -.05, .074), (.096, -.04, .150), (.098, -.03, .220), (.100, -.02, .262), (.092, -.01, .300))
+    tall = ((.112, -.05, .070), (.128, -.04, .140), (.142, -.03, .200), (.152, -.02, .245), (.150, -.01, .285))
+    c.blink_at = (.62,); c.act([(0, dict(face="calm", curve=.35, gaze=(0, 2), claws=up, feel=(tall, tall))), (.52, dict(face="doubt", gaze=(-26, -2), head=(0, 0, 7), stalks=((-.42, .04, 1), (.02, -.05, 1)))), (.80, dict(gaze=(26, -2), head=(0, 0, -7), stalks=((-.02, -.05, 1), (.42, .04, 1))))], T)
     for i, a in enumerate(L):
-        s_ = .22 + .03 * (i % 3); f = -1 if a.at[0] < 0 else 1; a.blink_at = (.08 + .5 * i / 4,); low = dict(L=((-.128, -.070, .165), (-.05, -.15, 1)), R=((.126, -.070, .175), (.05, -.15, 1)))
-        a.act([(0, dict(turn=-6 * f, claws=low, lids=(34, -56), gaze=(-10 * f, 3), feel="stiff" if i > 1 else "rest", stalks=((-.14, -.1, 1), (.14, -.1, 1)))), (s_ - .10, dict(gaze=(-26 * f, 0), lids=(70, -70), stalks=((-.30, .05, 1), (.30, .05, 1)))), (s_, dict(loc=(-.02 * f, .36, 0), walk=1, phase=0, lean=(-7, 0, 0))), (s_ + .34, dict(walk=0, lean=(2, 0, 0), lids=(48, -60))), (.78, dict(gaze=(-22 * f, -4), stalks=((-.14 - .5 * f, -.1, 1), (.14 - .5 * f, -.1, 1))))], T); a.B["phase"] = np.interp(np.arange(len(a.B["phase"])) / HZ - .6, (s_, s_ + .42), (0, 2.0))[:, None]; a.simulate()
-    r = tank_light(1.0); area((-1.0, -1.2, 1.1), (-.4, .1, .3), 9, .5, "#fff3e2"); area((1.0, -1.2, 1.1), (.4, .1, .3), 9, .5, "#ffe9d0"); area((.9, .75, .6), (.3, .1, .3), 14, .3, "#ff8a3a"); area((-.9, .75, .6), (-.3, .1, .3), 9, .3, "#bfe6ff")
-    return dict(act=[c, *L, st, n, Bubbles(40, 5, (.10, .55), (-.1, .30)), Sway(w, [r])], cam=lambda t: ((lerp(-.03, .02, sm(t / T)), lerp(-2.30, -2.14, sm(t / T)), .74), (0, 0, .325), 66, -.6), focus=(0, -.12, .35), fstop=8.0)
+        s_ = .24; f = -1 if a.at[0] < 0 else 1; far = abs(a.at[0]) > .25; to = V(f * (.402 if far else .262), .42, 0) - a.at; a.blink_at = (.06 + .04 * i,)
+        a.act([(0, dict(face="calm", turn=0, claws=hug, gaze=(-8 * f, 3), feel=(stiff, stiff), stalks=((-.08, -.1, 1), (.08, -.1, 1)))), (.12, dict(face="fear", squash=-.05, gaze=(-20 * f, 0))), (s_, dict(loc=tuple(to), walk=1, phase=0, lean=(-10, 0, 0), squash=.07)), (s_ + .20, dict(walk=0, lean=(3, 0, 0), squash=-.05)), (s_ + .34, dict(squash=0, lean=(0, 0, 0), stalks=((-.08 - .30 * f, -.1, 1), (.08 - .30 * f, -.1, 1))))], T); a.B["loc"] = bake([(-9, V(0, 0, 0)), (s_, to)], T, 4.6, .82, .05); a.B["phase"] = np.interp(np.arange(len(a.B["phase"])) / HZ - .6, (s_, s_ + .20), (0, 1.0))[:, None]; a.simulate()
+    r = tank_light(1.0, False); area((-.30, .10, .85), (0, -.1, .35), 5, .2, "#bfe6ff"); area((-.8, -1.2, 1.1), (-.3, .0, .3), 6, .5, "#e8f6ea"); area((.8, -1.2, 1.1), (.3, .0, .3), 6, .5, "#e8f6ea"); area((0, -1.3, -.2), (0, -.33, -.25), 9, .8, "#ffcf9a")
+    hit = lambda t: .012 * math.exp(-max(t - .36, 0) * 11) * math.sin(max(t - .36, 0) * 55)
+    return dict(act=[c, *L, Bubbles(18, 5, (.10, .50), (-.1, .30)), Sway(w, [r])], cam=lambda t: ((0, lerp(-2.02, -1.88, sm(t / T)), .20), (0, 0, lerp(.275, .285, sm(t / T)) + hit(t)), 52, 0), focus=(0, -.12, .35), fstop=5.6)
 
 
-def s4(T):   # only his face: the best moment of his life
-    ambient("#2c5560", .22); w = aquarium(); st = back_kitchen(); water(.80, 2.4, 1.0, .15); c = CraigRig((0, 0, 0), seed=1, hands=dict(L="flat", R="flat")); tips = dict(L=((-.128, -.095, .185), (-.02, -.10, 1)), R=((.122, -.095, .205), (-.04, -.10, 1)))
-    c.blink_at = (.16, 1.52); c.act([(0, dict(stalks=((-.30, -.55, .62), (.30, -.55, .62)), lids=(18, -46), gaze=(0, 0), feel="rest", claws=tips, reach=.92, head=(3, 0, 0), curve=0)), (.42, dict(squash=-.07, stalks=((-.55, -.50, .35), (.55, -.50, .35)), lids=(8, -34), reach=.82, feel="droop")), (.70, dict(squash=.06, stalks=((-.10, .02, 1), (.10, .02, 1)), reach=1.42, lids=(84, -84), feel="up", head=(-5, 0, 0), blush=1.0, curve=.30, wide=1.15, claws=dict(L=((-.132, -.090, .225), (.06, -.12, 1)), R=((.126, -.090, .245), (-.10, -.12, 1))))), (1.15, dict(squash=.02, reach=1.22, lids=(60, -64), head=(-2, 0, 5), gaze=(4, 8))), (1.60, dict(head=(-2, 0, -4), lids=(40, -52), curve=.36))], T)
-    b = ball(1.0, film_mat(), n=32); bu = Move(b, lambda t: ((lambda k: ((.012 + .010 * math.sin(k * 9), -.105 - .02 * min(k * 4, 1), .349 + .05 * k + .30 * k * k), None, .0001 if t < 1.0 else (.0125 * sm((t - 1.0) / .18) * (1 + .15 * math.sin(k * 24)), .0125 * sm((t - 1.0) / .18), .0125 * sm((t - 1.0) / .18) * (1 - .15 * math.sin(k * 24)))))(max(t - 1.12, 0))))
-    r = tank_light(); return dict(act=[c, bu, st, Bubbles(), Sway(w, [r])], cam=lambda t: ((0, lerp(-1.12, -1.02, sm(t / T)) + .03 * math.exp(-max(t - .72, 0) * 7) * (t > .72), .30), (0, 0, lerp(.395, .425, sm((t - .5) / .5))), 70, 0), focus=(0, -.06, .42), fstop=7.0)
+def s4(T):   # only his face. A second of doubt, then it dawns on him, then he's proud
+    ambient("#2c5560", .22); w = aquarium(); haze(); water(1.0, 2.4, 1.0, .15); c = CraigRig((0, 0, 0), seed=1); tips = dict(L=((-.140, -.060, .190), (-.10, -.10, 1)), R=((.136, -.060, .205), (.10, -.10, 1))); back = ((.118, -.030, .010), (.160, -.010, .040), (.196, .030, .090), (.225, .070, .160), (.235, .10, .230))
+    c.blink_at = (.30,); c.act([(0, dict(face="doubt", stalks=((-.34, -.15, .80), (.10, -.10, 1)), reach=1.0, gaze=(-16, 4), head=(3, 0, 7), feel=(back, back), claws=tips)), (.34, dict(gaze=(16, 12), head=(2, 0, -6), stalks=((-.10, -.10, 1), (.34, -.15, .80)))), (.62, dict(squash=-.07, stalks=((-.22, -.40, .60), (.22, -.40, .60)), reach=.84, lids=(12, -34), roll=(0, 0), pupil=(.8, .8), curve=.05, skew=0, gaze=(0, 0), head=(5, 0, 0))),
+        (.82, dict(face="joy", squash=.07, stalks=((-.10, .02, 1), (.10, .02, 1)), reach=1.40, feel="up", head=(-5, 0, 0), blush=1.0, claws=dict(L=((-.144, -.060, .230), (-.02, -.12, 1)), R=((.140, -.060, .245), (.02, -.12, 1))))), (1.38, dict(face="pride", squash=.03, reach=1.12, head=(-8, 0, 4), lean=(-4, 0, 0), stalks=((-.20, .05, 1), (.20, .05, 1)), gaze=(0, -6)))], T)
+    b = ball(1.0, film_mat(), n=32); bu = Move(b, lambda t: ((lambda k: ((.020 + .014 * math.sin(k * 9), -.135, .345 + .10 * k + .34 * k * k), None, .0001 if t < .95 else (.0125 * sm((t - .95) / .18) * (1 + .15 * math.sin(k * 24)), .0125 * sm((t - .95) / .18), .0125 * sm((t - .95) / .18) * (1 - .15 * math.sin(k * 24)))))(max(t - 1.0, 0))))
+    r = tank_light(); return dict(act=[c, bu, Bubbles(14), Sway(w, [r])], cam=lambda t: ((0, lerp(-1.18, -1.04, sm(t / T)) + .03 * math.exp(-max(t - .84, 0) * 7) * (t > .84), .33), (0, 0, lerpx, focus=(0, -.08, .42), fstop=5.6)
 
 
 SHOTS = dict(s1=s1, s2=s2, s3=s3, s4=s4)
@@ -132,4 +143,7 @@ def talk(T):   # not in the film: Yvonne walks in and speaks, to test legs, arms
     v = os.environ.get("VOICE"); L = loudness(v) if v else np.zeros(1); y.B["mouth"] = np.interp(t - step - .25, np.arange(len(L)) / HZ, L, 0, 0)[:, None]
     box((.62, .5, .94), mat("#b9b4a8", .5), (-.42, .05, .47), bev=.02); c = CraigRig((-.42, -.06, .94), seed=1, size=1.15, h=.002, hands=dict(R="open")); c.blink_at = (1.0,); c.act([(0, dict(turn=18, gaze=(30, 10), stalks=((.05, -.1, 1), (.40, -.1, 1)))), (step, dict(gaze=(22, 16), lids=(56, -62), head=(-6, 0, 6))), (step + .6, dict(stalks="lean", feel="up", hands=dict(R=((.075, -.110, .240), (-.2, -1, 0), (.3, -.2, 1))))), (step + .9, dict(hands=dict(R=((.085, -.110, .245), (-.2, -1, 0), (-.2, -.2, 1))))), (step + 1.1, dict(hands=dict(R=((.075, -.110, .240), (-.2, -1, 0), (.4, -.2, 1)))))], T)
     return dict(act=[y, c], cam=lambda t: ((0, -4.6, 1.25), (.05, 0, 1.08), 62, 0), hand=.6)
-TESTS = dict(talk=talk)
+def faces(T):   # not in the film: his faces one after another, half a second each
+    ambient("#2c5560", .3); tank_light(); box((4, .02, 4), mat("#1d3a3e", .8), (0, .8, 0)); c = CraigRig((0, 0, 0), seed=1); c.act([(.5 * i, dict(face=f)) for i, f in enumerate(("calm", "hope", "joy", "pride", "doubt", "fear"))], T)
+    return dict(act=[c], cam=lambda t: ((0, -1.12, .36), (0, 0, .40), 66, 0), hand=0)
+TESTS = dict(talk=talk, faces=faces)

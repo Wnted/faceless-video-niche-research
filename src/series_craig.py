@@ -7,6 +7,7 @@ FEEL = dict(rest=((.120, -.064, .060), (.150, -.050, .150), (.205, -.030, .205),
             droop=((.118, -.076, .010), (.165, -.080, .030), (.205, -.080, -.020), (.222, -.078, -.100), (.214, -.070, -.175)), fwd=((.112, -.084, .050), (.118, -.150, .110), (.130, -.230, .130), (.150, -.300, .110), (.175, -.350, .060)),
             stiff=((.104, -.064, .074), (.112, -.056, .150), (.118, -.050, .220), (.124, -.044, .262), (.114, -.040, .300)), back=((.118, -.040, .046), (.165, .020, .095), (.215, .100, .110), (.255, .180, .085), (.280, .240, .040)))
 anything = ([-9] * 3, [9] * 3)
+MW, PUPIL = .035, (.46, .27)   # half the width of his mouth; half width and height of the lying pupil at rest (the eye reads them from its object colour, so they can grow and shrink)
 
 
 def dots(P, size, seed, lo=.10, hi=.42):   # distance to the nearest of many scattered spots, every one its own size
@@ -53,6 +54,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
     K = Clay("#D6D4CB"); K.add(ring(Z(0, .002, .290), .052, .0085, (0, 0, 0), (1, .9)))   # collar: a band round the neck and two flaps that lie on the shirt
     for q in (-1, 1):
         fl = grow(poly([(q * .004, .180), (q * .030, .196), (q * .062, .176), (q * .047, .124)][::q]), .0015); K.add(free(lambda P, fl=fl: np.maximum(np.abs(base.field(P) - .0060) - .0024 - .0022 * np.clip((.160 - P[:, 2]) / .03, 0, 1), fl.f(P)), (fl.lo[0], -.10, fl.lo[2]), (fl.hi[0], .0, fl.hi[2])), k=.004); K.tint(free(lambda P, fl=fl: np.maximum(np.abs(fl.f(P) + .0045) - .0006, base.field(P) - .02), fl.lo, fl.hi), "#9b9a94", .0010, .8)
+    K.add(ell(Z(0, -.002, .287), (.056, .056, .022)), k=.004).add(ell(Z(0, -.004, .268), (.040, .060, .024)), k=.004)   # closed all the way round the neck, so nothing shows when he puts his head back
     if not naked: K.mesh(cloth, min(h, .0011), up, "collar")
     if tie_: tie(up, base, .162, .050, "#A8442A", .020, .0105, "#d9793f")
     # lanyard and badge
@@ -64,23 +66,23 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
         if badge == "name":
             box((.080, .0045, .020), mat(PINK, .35, coat=.5), (0, -.0004, -.0162), parent=bd, bev=.002); ink = mat("#14131f", .6); text("CRAI", .0270, ink, (-.0085, -.0032, -.058), (PI / 2, .05, 0), bd, "PermanentMarker.ttf"); text("G", .0240, ink, (.0238, -.0032, -.0565), (PI / 2, -.22, 0), bd, "PermanentMarker.ttf")
     # head: a real lobster's front end, with a beak between the eyes and a groove across the back of it
-    HS = 1.22; he = empty(Z(0, -.004, .362), [math.radians(k) for k in head_e], up, HS); H = Clay(SHELL); H.add(ell((0, .004, .008), (.082, .074, .058))).add(ell((0, -.016, -.024), (.070, .058, .034)), k=.02).add(cap((0, .006, -.03), (0, .006, -.070), .042), CREAM, k=.01)
+    HS = 1.22; he = empty(Z(0, -.004, .362), [math.radians(k) for k in head_e], up, HS); H = Clay(SHELL); H.add(ell((0, .004, .008), (.082, .074, .058))).add(ell((0, -.016, -.024), (.070, .058, .034)), k=.02).add(cap((0, .006, -.03), (0, .006, -.064), .034), CREAM, k=.01)
     H.add(path([(0, .060, .048), (0, .010, .062), (0, -.040, .060)], [.004, .010, .012], .01), k=.012).add(path([(0, -.034, .058), (0, -.080, .066), (0, -.112, .084)], [.0135, .0080, .0022], .004), k=.010)
     for q in (-1, 1): H.add(cap((q * .010, -.070, .066), (q * .017, -.082, .078), .0036, .0010), k=.003).add(cap((q * .028, -.050, .050), (q * .034, -.068, .062), .0046, .0010), k=.004).add(ell((q * .064, -.030, -.010), (.017, .020, .015)), k=.010)
     H.bump(lambda P: -.0030 * np.exp(-((P[:, 1] - .016 - 3.2 * P[:, 0] ** 2) / .0035) ** 2) * np.clip(P[:, 2] / .02 + .8, 0, 1)); H.tint(free(lambda P: np.where(P[:, 2] > -.012, np.abs(P[:, 1] - .016 - 3.2 * P[:, 0] ** 2) - .002, .1), *anything), SPOT, .005, .7)
     H.tint(half((0, 0, .062), (0, .3, 1)), "#1E3F54", .05, .7); shade(H, .010, -.040, CREAM, .92); H.tint(ell((0, -.112, .084), .020), RUST, .020, .8); speckle(H, 0)
-    op, sm = mouth; mw, mz = .027 * wide, -.017; mid = lambda u: mz + sm * mw * (u * u - .4) + skew * mw * u; hb = Clay(); hb.ops = list(H.ops); arch = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); yy = float(hb.front(0, mz))
+    op, sm = mouth; mw, mz = MW * wide, -.017; mid = lambda u: mz + sm * mw * (u * u - .4) + skew * mw * u; hb = Clay(); hb.ops = list(H.ops); arch = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); yy = float(hb.front(0, mz))
     U = np.linspace(-1, 1, 13); H.add(path(np.stack([U * mw * 1.08, hb.front(U * mw * 1.08, mid(U) - op * .6) + .001, mid(U) - op * .55 * arch(U) - .003], 1), .0032), "#B9A880", k=.004)
     H.cut(free(lambda P: np.max([np.abs(P[:, 2] - mid(np.clip(P[:, 0] / mw, -1.1, 1.1)) + op * .1) - (.0015 + op / 2) * np.maximum(arch(np.clip(P[:, 0] / mw, -1.1, 1.1)), .02), np.abs(P[:, 0]) - mw, P[:, 1] - yy - .020], 0) * .8, (-mw, yy - .03, mz - .03), (mw, yy + .02, mz + .03)), "#1c0f10", .0025)
     H.mesh(sh, min(h, .0011), he, "head")
-    D = STALKS[stalks] if isinstance(stalks, str) else stalks; em = eye_mat("#F4E7BE", box_=(.46, .27), gloss=.02); F_ = Clay(SHELL); er = .0290; ld = lids if hasattr(lids[0], "__len__") else (lids, lids); joints = []
+    D = STALKS[stalks] if isinstance(stalks, str) else stalks; em = eye_mat("#F4E7BE", box_=True, gloss=.02); F_ = Clay(SHELL); er = .0290; ld = lids if hasattr(lids[0], "__len__") else (lids, lids); joints = []
     for i, (q, d) in enumerate(zip((-1, 1), D)):
         a, d = V(q * .047, -.026, .044), unit(d); e = a + d * .056 + V(0, -.008, 0) * (d[2] > .5); o = e + d * .017; m = (a + e) / 2 + V(q * .004, .004, 0)
         F_.add(ell(a, (.016, .016, .011)), k=.006).add(path(bez([a, m, e], 6), np.linspace(.0120, .0108, 6), .004), k=.004); joints.append(ring(a + d * .012, .0112, .0030, frame(x=np.cross(d, (0, 1, .1)), z=d)))
         ul, ll, ro = math.radians(ld[i][0]), math.radians(ld[i][1]), math.radians(roll[i]) * q; M = rot((0, ro, 0)); F_.add(ell(o, er * 1.13), k=.008)   # shell cup round the eye: its upper edge does the work of a lid
         def slot(P, o=o, M=M, ul=ul, ll=ll): r = (P - o) @ M; return np.max([r[:, 2] * math.cos(ul) + r[:, 1] * math.sin(ul), -r[:, 2] * math.cos(ll) - r[:, 1] * math.sin(ll), np.linalg.norm(r, axis=1) - er * 1.6, r[:, 1] + er * .12], 0)
         F_.tint(free(lambda P, sl=slot: sl(P) - .0035, o - er * 2, o + er * 2), "#1E3F54", .003, .8); F_.cut(free(slot, o - er * 1.6, o + er * 1.6), SPOT, .0022)
-        g = V(gaze[i]) if hasattr(gaze[0], "__len__") else V(gaze); ball(er, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64).name = "eye"; gl = ball(er * .13, glowing("#ffffff", 2.4), o + unit((-.50, -.80, .34 if ld[i][0] > 24 else .04)) * er * .97, parent=he, n=16); gl.name = "glint"
+        g = V(gaze[i]) if hasattr(gaze[0], "__len__") else V(gaze); E_ = ball(er, em, o, (math.radians(-g[1]), 0, math.radians(g[0])), he, 64); E_.name, E_.color = "eye", (*PUPIL, 0, 1); gl = ball(er * .13, glowing("#ffffff", 2.4), o + unit((-.50, -.80, .34 if ld[i][0] > 24 else .04)) * er * .97, parent=he, n=16); gl.name = "glint"
     speckle(F_, 0).mesh(sh, h * .9, he, "stalks"); JJ = Clay(RUST); [JJ.add(j) for j in joints]; JJ.mesh(sh, .0010, he, "stalk joints")
     # feelers: three thick joints, then a whip that bends over and hangs; two pairs of short ones by the beak
     fe = [FEEL[f] if isinstance(f, str) else f for f in ((feel, feel) if isinstance(feel, str) else feel)]; P_ = Clay(RUST)
@@ -114,7 +116,7 @@ def craig(at=(0, 0, 0), turn=0, stalks="up", gaze=(0, 0), lids=(34, -62), roll=(
 
 # ---------------------------------------------------------------- places
 def pebbles(n, x, y, z=0, cs=("#d8b27a", "#a56a43", "#5b7f86", "#e9d9b4", "#3f5d66"), seed=1, r=(.006, .014)):
-    rnd = np.random.RandomState(seed); u = np.stack([(math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)) for b in np.linspace(-1.4, 1.4, 5) for a in np.linspace(0, 2 * PI, 8, endpoint=False)]); F = [(i * 8 + j, i * 8 + (j + 1) % 8, i * 8 + 8 + (j + 1) % 8, i * 8 + 8 + j) for i in range(4) for j in range(8)]; vv, ff, cc = [], [], []
+    rnd = np.random.RandomState(seed); u = np.stack([(math.cos(b) * math.cos(a), math.cos(b) * math.sin(a), math.sin(b)) for b in np.linspace(-1.4, 1.4, 5) for a in np.linspace(0, 2 * PI, 8, endpoint=False)]); u = np.vstack([u, (0, 0, -1), (0, 0, 1)]); F = [(i * 8 + j, i * 8 + (j + 1) % 8, i * 8 + 8 + (j + 1) % 8, i * 8 + 8 + j) for i in range(4) for j in range(8)] + [(40, (2 * j + 2) % 8, 2 * j + 1, 2 * j) for j in range(4)] + [(41, 32 + 2 * j, 33 + 2 * j, 32 + (2 * j + 2) % 8) for j in range(4)]; vv, ff, cc = [], [], []
     for i in range(n): s = rnd.uniform(*r); vv.append(u * s * rnd.uniform(.6, 1.1, 3) * (1, 1, .7) + (rnd.uniform(*x), rnd.uniform(*y), z + s * .3 * rnd.rand())); ff.append(np.array(F) + i * len(u)); cc.append(np.tile(V(col(cs[rnd.randint(len(cs))])) * rnd.uniform(.7, 1.2), (len(u), 1)))
     return mesh("pebbles", np.concatenate(vv), np.concatenate(ff), mat(None, .3, coat=.4), np.concatenate(cc))
 

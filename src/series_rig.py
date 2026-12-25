@@ -92,14 +92,22 @@ class Actor:
 
 # ---------------------------------------------------------------- Craig
 HAND = dict(clasp=dict(L=((-.028, -.116, .200), (1, -.1, -.3), (.42, -.10, .9)), R=((.028, -.116, .200), (-1, -.1, -.3), (-.42, -.10, .9))))
+# What his face says. He has no brows: the upper lids tilt instead (roll + = the outer ends hang down, worried or hopeful), the pupils grow when he wants something and shrink when he is scared.
+FACE = dict(calm=dict(lids=(36, -58), roll=(0, 0), pupil=(1, 1), mouth=0, curve=.10, wide=1.0, skew=0),
+            hope=dict(lids=(40, -64), roll=(26, 26), pupil=(1.32, 1.32), mouth=.26, curve=.42, wide=.86, skew=0),
+            joy=dict(lids=(86, -86), roll=(8, 8), pupil=(1.45, 1.45), mouth=1.0, curve=.42, wide=1.10, skew=0),
+            pride=dict(lids=(26, -22), roll=(-8, -8), pupil=(1.05, 1.05), mouth=0, curve=.80, wide=1.16, skew=.05),
+            doubt=dict(lids=((14, -40), (58, -62)), roll=(-14, 20), pupil=(.72, .72), mouth=0, curve=-.45, wide=.80, skew=.38),
+            fear=dict(lids=(88, -88), roll=(16, 16), pupil=(.42, .42), mouth=.35, curve=-.75, wide=.95, skew=0))
 class CraigRig(Actor):
-    P = dict(loc=(0, 0, 0), turn=0, squash=0, lean=(0, 0, 0), head=(0, 0, 0), stalks="up", reach=1.0, gaze=(0, 0), lids=(34, -58), roll=(0, 0), mouth=0.0, curve=0.0, wide=1.0, skew=0.0, claws=dict(L=((-.156, -.040, .215), (-.22, -.05, 1)), R=((.152, -.040, .225), (.22, -.05, 1))),
+    P = dict(loc=(0, 0, 0), turn=0, squash=0, lean=(0, 0, 0), head=(0, 0, 0), stalks="up", reach=1.0, gaze=(0, 0), lids=(34, -58), roll=(0, 0), pupil=(1, 1), mouth=0.0, curve=0.0, wide=1.0, skew=0.0, claws=dict(L=((-.156, -.040, .215), (-.22, -.05, 1)), R=((.152, -.040, .225), (.22, -.05, 1))),
              hands=HAND["clasp"], feel="rest", wag=0, blush=0, walk=0, phase=0)
-    F = dict(loc=(2.6, .75), turn=(3, .7), squash=(5, .32), lean=(2.8, .45), head=(3.4, .45), stalkL=(4.2, .34), stalkR=(3.9, .34), reach=(4.6, .33), gazeL=(11, .9), gazeR=(11, .9), lidL=(9, .62), lidR=(8.4, .62), rollL=(5, .6), rollR=(5, .6), mouth=(0, 1), curve=(6, .6), wide=(8, .7), skew=(6, .6),
+    F = dict(loc=(2.6, .75), turn=(3, .7), squash=(5, .32), lean=(2.8, .45), head=(3.4, .45), stalkL=(4.2, .34), stalkR=(3.9, .34), reach=(4.6, .33), gazeL=(11, .9), gazeR=(11, .9), lidL=(9, .62), lidR=(8.4, .62), rollL=(5, .6), rollR=(5, .6), pupil=(6, .55), mouth=(9, .8), curve=(6, .6), wide=(8, .7), skew=(6, .6),
              clawL=(2.6, .42), clawR=(3.1, .42), handL=(4.4, .5), handR=(4.7, .5), feelL=(3.0, .5), feelR=(2.8, .5), wag=(2, .4), blush=(1.6, 1), walk=(5, 1), phase=(0, 1))
     STRAIGHT = ("mouth", "gazeL", "gazeR", "lidL", "lidR", "blush", "walk", "phase", "loc", "feelL", "feelR")
     def expand(s, k, v):
         two = lambda x: x if hasattr(x[0], "__len__") else (x, x)
+        if k == "face": return sum((s.expand(a, b) for a, b in FACE[v].items()), [])
         if k == "stalks": v = STALKS[v] if isinstance(v, str) else v; return [("stalkL", unit(v[0])), ("stalkR", unit(v[1]))]
         if k == "feel": v = (v, v) if isinstance(v, str) or len(v) != 2 else v; return [("feel" + q, np.ravel(V(FEEL[x] if isinstance(x, str) else x) * (i, 1, 1))) for q, i, x in zip("LR", (-1, 1), v)]
         if k == "gaze": v = two(v); return [("gazeL", v[0]), ("gazeR", v[1])]
@@ -108,7 +116,7 @@ class CraigRig(Actor):
         if k in ("claws", "hands"): return [(k[:-1] + q, np.ravel(V(x[0]).tolist() + sum([unit(y).tolist() for y in x[1:] if not isinstance(y, str)], []))) for q, x in v.items()]
         return [(k, v)]
     REST = dict(claws=dict(L=((-.185, -.050, .205), (-.45, -.05, 1)), R=((.180, -.050, .215), (.40, -.05, 1))), wrist=dict(L=((-.060, -.125, .165), (.9, -.2, -.3), (-.05, -.75, .65)), R=((.060, -.125, .165), (-.9, -.2, -.3), (.05, -.75, .65))))
-    OP, SLOT = .024, .005   # widest opening; opening he is built with (nearly shut, so the shut mouth is the clean one)
+    OP, SLOT = .036, .005   # widest opening; opening he is built with (nearly shut, so the shut mouth is the clean one)
     def __init__(s, at=(0, 0, 0), hands=None, seed=0, short=None, pal=None, size=1.0, h=.0013, **k):
         """hands = names of the hand shapes, {L/R: name}. short = side of a feeler that is only half as long. pal = other colours, {"SHELL": ...}."""
         super().__init__(seed); G = globals(); import series_craig as mod; old = {a: getattr(mod, a) for a in (pal or {})}; [setattr(mod, a, b) for a, b in (pal or {}).items()]; have = set(bpy.data.objects); nm = {**dict(L="flat", R="flat"), **(hands or {})}; s.short = short
@@ -129,6 +137,8 @@ class CraigRig(Actor):
         for i, n in enumerate("LR"): s.F0[n] = s.feelerline(n, np.ravel(V(FEEL["rest"]) * ((-1, 1)[i], 1, 1)), cut=False); s.whip[n] = Skin(w[i * 2], along(np.empty((0, 3)), s.F0[n])); s.whip[n].W = along(s.whip[n].v, s.F0[n])
         s.objs += [o for q in s.lids.values() for o in q]
         s.fj = Skin(by("feeler joints")[0]); s.fj.W = np.concatenate([along(s.fj.v, s.F0[n]) * ((s.fj.v[:, 0] < 0) == (n == "L"))[:, None] for n in "LR"], 1)
+        s.tongue = ball(1.0, mat("#a8483c", .35, coat=.5, sss=.2, radius=.004), parent=s.he, n=24); s.objs.append(s.tongue); s.coll = [Skin(o) for n in ("collar", "lanyard") for o in by(n)]
+        for k_ in s.coll: k_.k = sm((k_.v[:, 2] - Z(0, 0, .262)[2]) / .030)[:, None]   # the band round the neck goes with the head, the points stay on the shirt
         # claws and the tiny arms
         s.claw, s.band, s.arm = {}, {}, {}; c, b, a = by("claw"), by("band"), by("little arm"); base = r["base"]
         for i, (q, n, w, hh) in enumerate(((-1, "L", .130, .195), (1, "R", .056, .150))):
@@ -181,12 +191,13 @@ class CraigRig(Actor):
             a0, k0, f0 = s.L0[q]; y, z = gait(ph + (q > 0) * .5, wk, .075, .026); sw = V(0, 0, 0); a1 = (up @ np.append(a0 - V(0, 0, .10), 1))[:3]; m1, m2, f1 = leg(a0, k0, f0, a1, f0 + V(0, y, z), (q * .5, -1, 0)); M += [m1, m2, aff(rot((-z * 14, 0, 0)), f0, f1)]
         s.legs.pose(M)
         # face
-        op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); mw = .027; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
-        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0013 + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); Ms = []
+        op = max(s.g("mouth", t), 0) * s.OP; cu = s.g("curve", t) + A * drift(t, S + 70, .03); wi, sk = s.g("wide", t), s.g("skew", t); mw = MW; mz = -.017; ar = lambda u: np.maximum(1 - np.abs(u) ** 5, 0); a2 = lambda u: np.maximum(1 - np.abs(u) ** 2.4, 0)
+        s.head.set(mouth_warp(s.head.v, mw, lambda u: mz - s.SLOT * .1 + 0 * u, lambda u: .0015 + s.SLOT / 2 * ar(u), lambda u: mz + cu * mw * (u * u - .4) + sk * mw * u - op * .15 * a2(u), lambda u: .0013 + op / 2 * a2(u), s.y0 + .024, s.y0 + .046, wi)); Ms = []; to = max(op - .010, 0); s.tongue.hide_render = to <= 0; s.tongue.location = (sk * .01, s.y0 + .0205, mz - op * .52 + cu * mw * -.4); s.tongue.scale = (.0185 * wi, .0065, .001 + to * .28)
+        if s.coll: M = np.array(H) @ np.linalg.inv(np.array(Matrix.LocRotScale(s.he.location, None, Vector((s.hs,) * 3)))); [k_.set(k_.v + (k_.v @ M[:3, :3].T + M[:3, 3] - k_.v) * k_.k) for k_ in s.coll]
         for i, (q, n) in enumerate(((-1, "L"), (1, "R"))):
             d = unit(s.g("stalk" + n, t)) + A * V(drift(t, S + 80 + i, .035, .7), drift(t, S + 84 + i, .035, .6), 0); re = s.g("reach", t) * (1 + A * drift(t, S + 88 + i, .015, .8)); p = s.stalkline(q, d, re); tl = align(unit(STALKS["up"][i]), unit(d)); tl = np.array(Matrix(tl).to_quaternion().slerp(Matrix(np.eye(3)).to_quaternion(), .75).to_matrix()); Ms += chain(s.S0[n], p, tl)
             o = p[-1]; ul, ll = s.g("lid" + n, t); blink = s.blinks(t); ro = math.radians(s.g("roll" + n, t)) * q; ul, ll = lerp(ul, -8, blink), lerp(ll, -10, blink); up_, lo_ = lid_turn(ul, ll, ro); place(s.lids[n][0], tl @ up_, o); place(s.lids[n][1], tl @ lo_, o)
-            gx, gy = s.g("gaze" + n, t) + A * V(1.2 * round(drift(t, S + 90, 1, .9)), .8 * round(drift(t, S + 91, 1, .8))); E, G = s.eye[n]; place(E, tl @ rot((math.radians(-gy), 0, math.radians(gx))), o); E.scale = (s.er,) * 3; h_ = min(.50, math.sin(math.radians(max(ul - 13, 3)))); G.location = o + tl @ unit((-.50, -.80, h_)) * s.er * .97; G.hide_render = bool(ul < 16)
+            gx, gy = s.g("gaze" + n, t) + A * V(1.2 * round(drift(t, S + 90, 1, .9)), .8 * round(drift(t, S + 91, 1, .8))); E, G = s.eye[n]; place(E, tl @ rot((math.radians(-gy), 0, math.radians(gx))), o); E.scale = (s.er,) * 3; pu = s.g("pupil", t)[i]; E.color = (min(PUPIL[0] * pu ** .7, .72), min(PUPIL[1] * pu, .62), 0, 1); h_ = min(.50, math.sin(math.radians(max(ul - 13, 3)))); G.location = o + tl @ unit((-.50, -.80, h_)) * s.er * .97; G.hide_render = bool(ul < 16)
         s.stalks.pose(Ms); s.sj.pose(Ms); Ms = []
         for n in "LR": m = chain(s.F0[n], at(s.fee[n], t)); s.whip[n].pose(m); Ms += m
         s.fj.pose(Ms); bl = s.g("blush", t)

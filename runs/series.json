@@ -5,5 +5,6 @@
  "samples": 8,
  "step": 1,
  "blur": 0.35,
- "machines": 16
+ "machines": 16,
+ "note": "repair round 2"
 }

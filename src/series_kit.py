@@ -308,11 +308,12 @@ def tiles(a, b, size=.3, gap="#222222", rough=.25, checker=True, width=.012):   
 
 
 def eye_mat(white="#fbf7ee", iris="#7a4a1e", pupil=.36, ring=.62, box_=None, gloss=1.0):
-    """Eyeball that looks towards its own -Y. ring = edge of the iris, pupil = edge of the pupil, as sine of the angle. box_ = lying rectangle (half width, half height)."""
+    """Eyeball that looks towards its own -Y. ring = edge of the iris, pupil = edge of the pupil, as sine of the angle. box_ = lying rectangle (half width, half height), or True to read both from the object colour."""
     N = Nodes("eye"); p = N.n("VectorMath", {0: N.n("TexCoord").outputs["Object"]}, operation="NORMALIZE").outputs[0]; x, y, z = N.n("SeparateXYZ", {0: p}).outputs; F = N.math("LESS_THAN", y, 0.0)
-    st = lambda v, e, w=.012: N.n("MapRange", {0: v, 1: e - w, 2: e + w, 3: 1.0, 4: 0.0}, clamp=True).outputs[0]; mix = lambda f, a, b: N.n("Mix", {0: f, 6: a, 7: b}, data_type="RGBA").outputs[2]
+    st = lambda v, e, w=.012: N.n("MapRange", {0: v, 1: N.math("SUBTRACT", e, w), 2: N.math("ADD", e, w), 3: 1.0, 4: 0.0}, clamp=True).outputs[0]; mix = lambda f, a, b: N.n("Mix", {0: f, 6: a, 7: b}, data_type="RGBA").outputs[2]
     rgb = lambda c, k=1: (*[q * k for q in col(c)], 1)
-    if box_: c = mix(N.math("MULTIPLY", F, N.math("MULTIPLY", st(N.math("ABSOLUTE", x), box_[0]), st(N.math("ABSOLUTE", z), box_[1]))), rgb(white), rgb("#17130e"))
+    if box_: bw, bh = N.n("SeparateColor", {0: N.n("ObjectInfo").outputs["Color"]}).outputs[:2] if box_ is True else box_   # True: the size comes from the colour of the object
+    if box_: c = mix(N.math("MULTIPLY", F, N.math("MULTIPLY", st(N.math("ABSOLUTE", x), bw), st(N.math("ABSOLUTE", z), bh))), rgb(white), rgb("#17130e"))
     else:
         r = N.math("SQRT", N.math("ADD", N.math("MULTIPLY", x, x), N.math("MULTIPLY", z, z))); a = N.math("ARCTAN2", z, x)
         fib = N.n("TexNoise", {"Vector": N.n("CombineXYZ", {0: N.math("MULTIPLY", N.math("SINE", a), 6.0), 1: N.math("MULTIPLY", N.math("COSINE", a), 6.0), 2: N.math("MULTIPLY", r, 1.5)}).outputs[0], "Scale": 3.0, "Detail": 3.0}).outputs[0]
