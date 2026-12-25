@@ -1009,5 +1009,103 @@
    }
   ],
   "first": "pb:364779"
+ },
+ {
+  "id": "facts-20261225-2113",
+  "script": "332",
+  "created": "2026-12-25T21:13:57+00:00",
+  "clips": [
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:209892",
+    "how": "pinned",
+    "line": "The Moon is rusting. Real or fake?",
+    "t": 0.0,
+    "creator": "43413641",
+    "url": "https://pixabay.com/videos/id-209892/",
+    "shows": "moon, full moon, lunar, night sky, star, celestial, astronomy, space, moonlight, glow, cra"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:32742",
+    "how": "pinned",
+    "line": "It's real. Rust normally needs oxygen and water, and the Moon has almost no air. The oxygen may be drifting over from Earth.",
+    "t": 2.26,
+    "creator": "MasterTux",
+    "url": "https://pixabay.com/videos/id-32742/",
+    "shows": "gear, rusty, mechanics, mechanism, machine, metal, industrial, steampunk, gear-train, rota"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:71663",
+    "how": "pinned",
+    "line": "It's real. Rust normally needs oxygen and water, and the Moon has almost no air. The oxygen may be drifting over from Earth.",
+    "t": 4.72,
+    "creator": "ds-films",
+    "url": "https://pixabay.com/videos/id-71663/",
+    "shows": "Moon, Lunar surface, Crater, Close-up, Zoom-in, Full moon, Gibbous moon, Space, Astronomy,"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:204738",
+    "how": "pinned",
+    "line": "It's real. Rust normally needs oxygen and water, and the Moon has almost no air. The oxygen may be drifting over from Earth.",
+    "t": 7.18,
+    "creator": "Vlad_Aivazovsky",
+    "url": "https://pixabay.com/videos/id-204738/",
+    "shows": "Earth, planet, space, Earth from space, blue planet, globe, horizon, atmosphere, cloud, oc"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:208579",
+    "how": "pinned",
+    "line": "It also has a tail, like a comet. Around every new moon, about twelve times a year, it sweeps past Earth.",
+    "t": 9.64,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-208579/",
+    "shows": "comet, space, outer space, universe, star, starfield, comet tail, cosmic dust, celestial b"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:216038",
+    "how": "pinned",
+    "line": "It also has a tail, like a comet. Around every new moon, about twelve times a year, it sweeps past Earth.",
+    "t": 12.64,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-216038/",
+    "shows": "planet, Earth, moon, orbit, space, outer space, universe, cosmos, astronomy, celestial bod"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:30960",
+    "how": "pinned",
+    "line": "It's slowly shrinking too, and its crust cracks as it cools down.",
+    "t": 15.64,
+    "creator": "ds-films",
+    "url": "https://pixabay.com/videos/id-30960/",
+    "shows": "moon, lunar, crater, lunar-surface, space, outer-space, astronomy, celestial-body, natural"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:166382",
+    "how": "pinned",
+    "line": "And when the Moon shakes, it can keep ringing for an hour.",
+    "t": 19.48,
+    "creator": "VFS_World",
+    "url": "https://pixabay.com/videos/id-166382/",
+    "shows": "sound wave, audio waveform, audio spectrum, music visualizer, sound visualizer, audio equa"
+   },
+   {
+    "part": "facts-20261225-2113",
+    "spec": "pb:209892",
+    "how": "loop",
+    "line": "And when the Moon shakes, it can keep ringing for an hour.",
+    "t": 20.48,
+    "creator": "43413641",
+    "url": "https://pixabay.com/videos/id-209892/",
+    "shows": "moon, full moon, lunar, night sky, star, celestial, astronomy, space, moonlight, glow, cra"
+   }
+  ],
+  "first": "pb:209892"
  }
 ]
