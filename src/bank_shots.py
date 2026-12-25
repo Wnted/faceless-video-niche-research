@@ -423,7 +423,7 @@ class Leaf:
         for o in [x for x in d["root"].children_recursive if x.type in ("MESH", "FONT", "CURVE")]:
             me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(inv @ o.matrix_world)
             if len(me.vertices) < 60: b = bmesh.new(); b.from_mesh(me); bmesh.ops.subdivide_edges(b, edges=[x for x in b.edges if x.calc_length() > .01], cuts=30, use_grid_fill=True); b.to_mesh(me); b.free()   # a long line needs points to bend
-             n = link(bpy.data.objects.new("leaf", me)); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); s.o.append((me, v.reshape(-1, 3).copy())); bpy.data.objects.remove(o)
+            n = link(bpy.data.objects.new("leaf", me)); v = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", v); s.o.append((me, v.reshape(-1, 3).copy())); bpy.data.objects.remove(o)
     def bend(s, p, k):
         """p = points on the flat page, k = 0 flat .. 1 turned. The outer lower corner goes first, the fold follows."""
         p = np.asarray(p, float); a = np.clip(p[:, 0] + s.w / 2, 0, s.w); v = p[:, 1] / s.h + .5; u = (np.arange(24) + .5) / 24
