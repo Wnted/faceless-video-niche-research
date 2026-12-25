@@ -11,6 +11,9 @@ def setup(size, samples, blur=0.0, quick=True, engine="CYCLES"):
     for k in ("AgX - Medium High Contrast", "Medium High Contrast"):
         try: s.view_settings.look = k; break
         except TypeError: pass
+    for m in bpy.data.materials if quick else ():   # light that goes a little way into shell, claws and cloth costs a quarter of the time and cannot be seen at this size; skin keeps it
+        for n in m.node_tree.nodes if m.node_tree else ():
+            if n.type == "BSDF_PRINCIPLED" and not n.inputs["Subsurface Weight"].is_linked and n.inputs["Subsurface Weight"].default_value <= .2: n.inputs["Subsurface Weight"].default_value = 0
     r.use_persistent_data = True; r.use_motion_blur = blur > 0; r.motion_blur_shutter = blur or .5
     if engine != "CYCLES": s.eevee.taa_render_samples = samples; return
     c = s.cycles; c.samples, c.use_adaptive_sampling, c.adaptive_threshold, c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = samples, True, .03 if quick else .02, 4, False, False; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = QUICK["bounces"] if quick else (6, 3, 3, 6); c.transparent_max_bounces = QUICK["clear"] if quick else 40; c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
