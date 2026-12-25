@@ -2,7 +2,7 @@
 
 One finished 3D Short, 1080x1920, 71.0 s, for grown-ups. It has no slot, no queue and no switch: nothing here uploads anything.
 
-The finished video: run RUNID (private draft release of the same name).
+The finished video: run 51712469320, with the frames of run 51686069214 for every shot but unread and evidence (private draft release of the same name).
 
 ## Files
 `scripts/bank/bank-story.json` the text, `captions.json` the captions, `words.json` when each word is said (from the voice run), `plan.json` where each shot begins and ends.
