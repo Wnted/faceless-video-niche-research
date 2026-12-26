@@ -131,7 +131,7 @@ def render(numbers, threads=2, samples=None, noise=None, fresh=False, part=None)
         for k, f in enumerate(todo): _make(s, frame, f, path(n, f), base, sm, nl, threads); print(f"picture {n} frame {f} ({k + 1}/{len(todo)}), {(time.time() - t) / (k + 1):.1f}s a frame", flush=True)
 
 
-def _quality(s, samples, noise): return samples or (11 if s["boxes"] else 10), noise or (.07 if s["boxes"] else .08)
+def _quality(s, samples, noise): return samples or (11 if s["boxes"] else 8 if FILM == "short" else 10), noise or (.07 if s["boxes"] else .08)
 
 
 def still(n, times, out, scale=1.0, samples=None, noise=None, threads=2, crop=None):

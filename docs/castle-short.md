@@ -330,6 +330,8 @@ Silent without captions 7 and 6 of 10, with sound 7 and 7 ("how much would you w
 First check, numbers only: the points that matter were projected through every new camera (5 to 21) with the sizes from the code. "Alike" is the rule of `castle-shots.md`. From 4 to 21 no two neighbours are alike, except 19 to 20 (now separated by 19b). 2 and 3 are alike too, but finished. Tight: START and the cross in 6, 8 and 16 at 64 to 66 % (the caption is counted from 66.5 %, with a margin); the lower edge of the letter box in 7 touches the caption, its lettering at 61 % does not; the label in 14 at 56 to 64 %; in 9 his cheek is 1 to 4 % from the left edge and STAYS ends at 82 %; in 11 her head is at 87 %, half under TikTok's buttons, which is fine; the wig in 16 begins at 14 %, right under the text. In 21 the seat lies under the caption, his face at 43 %.
 
 # Render
+
+**8 samples a frame instead of 10** (26 December, `_quality()` in `castle_film.py`, short film only; 18 and 20 keep 11 because only part of them is drawn). One frame at 720x1280, 2 threads, nothing else running: with 10 samples 27.6 to 36.2 s (nine pictures measured), with 8 samples 1 = 28.4, 11 = 28.2, 12 = 26.6 s. Side by side at twice the size no difference to see; the flicker test on 13 gives 0.101 against 0.098 of 255.
 | What | Frames to render | At 12 to 18 s a frame |
 |---|---|---|
 | 1 to 4 again (the single frames are not kept anywhere, only the finished film; 3 and 4 change anyway: 90 of them) | 177 | 35 to 53 min |
