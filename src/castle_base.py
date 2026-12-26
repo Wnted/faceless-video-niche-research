@@ -325,6 +325,7 @@ def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H
             x += L; i += 1
     for q in extra: P.append((*q[:3], 1)); R.append(q[3:] if len(q) == 6 else (0, 0, q[3]))
     if holes: q = [not any(a < p[0] + L * p[3] / 2 and p[0] - L * p[3] / 2 < b and lo <= int(p[2] / H) <= hi for a, b, lo, hi in holes) for p in P]; P, R = [p for p, k in zip(P, q) if k], [e for e, k in zip(R, q) if k]
+    if not P: return None   # everything here is loose or a hole
     P = np.array(P, float); return scatter(bale_patterns(), P[:, :3], np.array(R, float), np.stack([P[:, 3] * L * .985, P[:, 3] * 0 + W / .5, P[:, 3] * 0 + .93 * H / .42], 1), r.randint(0, 4, len(P)), name="wall", old=r.uniform(*(old if hasattr(old, "__len__") else (old, old)), len(P)))
 
 

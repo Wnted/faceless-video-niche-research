@@ -102,9 +102,27 @@ def little_castle(w=.27, parent=None, m=None):
     cyl(.0028, .110, metal_mat("#c9973c"), (.090, 0, .186), parent=e, n=8); x = np.linspace(0, .068, 9); f = [(.090 - u, .006 * math.sin(u * 90), z) for z in (.250, .294) for u in x]; mesh("flag", f, [(i, i + 1, i + 10, i + 9) for i in range(8)], cloth_mat("#b01c1c", 400), None, e); return g
 
 
+def castle_rider(w=.30, parent=None):
+    """The rider of the short tower: the big castle in small, so that everybody sees it is the same one. Two round towers of grey blocks, brick with a lit window, plaster gable with dark beams and a tiled roof, black cannon on the left tower, red flag on the right. Origin: middle of its foot."""
+    g = empty(parent=parent); e = empty(parent=g, size=w / .30); st = cast_stone("#cfc6ae", "#a2977f", "#4b4337"); bk = cast_stone("#a8432c", "#8a3222", "#c7b496", (.016, .0075), .0009); dk = K.mat("#3a2415", .7); pl = K.mat("#eadfc4", .85); rf = K.mat("#8a4a30", .7); iron = K.mat("#0f1012", .32, .7); hole = K.mat("#15110d", .9)
+    for sg, h in ((-1, .190), (1, .182)):
+        x = sg * .098; lathe([(1e-4, 0), (.054, 0), (.052, .010), (.047, .014), (.046, h - .030), (.055, h - .018), (.055, h), (.036, h), (.036, h - .010), (1e-4, h - .010)], st, (x, 0, 0), parent=e, n=40)
+        for i in range(7): a = i * 2 * PI / 7 + .22; box((.021, .015, .030), st, (x + .046 * math.cos(a), .046 * math.sin(a), h + .013), (0, 0, a + PI / 2), e, .003)
+        box((.0085, .006, .046), hole, (x, -.0440, .100), parent=e, bev=.001); box((.028, .006, .0085), hole, (x, -.0436, .104), parent=e, bev=.001)
+    box((.120, .062, .092), bk, (0, .004, .046), parent=e, bev=.002); glow = K.glowing("#ffb43c", 2.6); box((.062, .006, .050), dk, (0, -.029, .052), parent=e, bev=.002)
+    for x in (-.0145, .0145): box((.024, .004, .040), glow, (x, -.0315, .052), parent=e, bev=.001)
+    mesh("gable", [(-.066, -.034, .092), (.066, -.034, .092), (.066, -.034, .112), (0, -.034, .178), (-.066, -.034, .112), (-.066, .036, .092), (.066, .036, .092), (.066, .036, .112), (0, .036, .178), (-.066, .036, .112)], [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5), (0, 5, 6, 1), (1, 6, 7, 2), (0, 4, 9, 5)], pl, None, e, False)
+    beam = lambda a, b, k=.0085: box((math.hypot(b[0] - a[0], b[1] - a[1]) + k * .6, .007, k), dk, ((a[0] + b[0]) / 2, -.0365, (a[1] + b[1]) / 2), (0, -math.atan2(b[1] - a[1], b[0] - a[0]), 0), e, .0012)
+    for q in (((-.066, .095), (.066, .095)), ((-.050, .122), (.050, .122)), ((-.036, .096), (-.036, .140)), ((0, .096), (0, .170)), ((.036, .096), (.036, .140))): beam(*q)
+    for sg in (-1, 1): l = math.hypot(.078, .078); box((l + .008, .092, .011), rf, (sg * .037, .000, .1475), (0, sg * math.atan2(.066, .066), 0), e, .002)
+    box((.018, .018, .046), bk, (.024, .020, .176), parent=e, bev=.002)
+    c = empty((-.098, -.004, .226), (.10, 0, .50), e); lathe([(1e-4, -.045), (.016, -.043), (.0185, -.030), (.0165, 0), (.0135, .050), (.0175, .058), (.0170, .066), (.0100, .066), (1e-4, .060)], iron, (0, 0, .012), (PI / 2, 0, 0), c, 24); red = K.mat("#8e241d", .6); box((.026, .060, .012), red, (0, .008, -.006), parent=c, bev=.002); [cyl(.0155, .007, iron, (q * .0165 - .0035, 0, -.004), (0, PI / 2, 0), c, n=20) for q in (-1, 1)]
+    cyl(.0032, .125, K.mat("#e8e2d2", .4), (.098, .004, .172), parent=e, n=10); x = np.linspace(0, .080, 9); f = [(.098 + u, .004 + .007 * math.sin(u * 80), z) for z in (.240, .292) for u in x]; mesh("flag", f, [(i, i + 1, i + 10, i + 9) for i in range(8)], cloth_mat("#d3201a", 400), None, e); return g
+
+
 @memo
-def cast_stone(a="#efe3c4", b="#d6c49c", gap="#75664a"):   # painted stone blocks for small models
-    N = Nodes("cast"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; t = N.n("TexBrick", {"Vector": N.n("CombineXYZ", {0: x, 1: z}).outputs[0], "Color1": rgb(a), "Color2": rgb(b), "Mortar": rgb(gap), "Scale": 1.0, "Mortar Size": .0016, "Mortar Smooth": .2, "Brick Width": .034, "Row Height": .0165}, offset=.5)
+def cast_stone(a="#efe3c4", b="#d6c49c", gap="#75664a", size=(.034, .0165), joint=.0016):   # painted stone blocks for small models
+    N = Nodes("cast"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; t = N.n("TexBrick", {"Vector": N.n("CombineXYZ", {0: x, 1: z}).outputs[0], "Color1": rgb(a), "Color2": rgb(b), "Mortar": rgb(gap), "Scale": 1.0, "Mortar Size": joint, "Mortar Smooth": .2, "Brick Width": size[0], "Row Height": size[1]}, offset=.5)
     n = noise(N, v, 70, 5); c = tint(N, t.outputs[0], n, .72, 1.22); return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .6, "Specular IOR Level": .4, "Normal": bump(N, N.math("SUBTRACT", N.math("MULTIPLY", n, .4), t.outputs[1]), .7, .002)}))
 
 
@@ -157,7 +175,7 @@ class YearTower:
             tubes([([(-w / 2 + .032, -.045, bz + .125), (-w / 2 - .02, by * .72, bz + .130), (bx, by, bz + .105), (bx, by, bz + .008)], .012, "#222222"), ([(-w / 2 + .032, -.045, bz - .010), (-w / 2 + .010, by * .55, bz + .030), (bx + .055, by * .86, bz + .112)], .008, "#222222")], iron, 10, g)
         lathe([(1e-4, 0), (.030, -.002), (.066, -.022), (.086, -.060), (.094, -.105), (.118, -.150), (.121, -.160), (.112, -.160), (.086, -.112), (.074, -.060), (1e-4, -.02)], metal_mat("#d3a13f", .22, .35), parent=s.bell, n=48); ball(.026, iron, (0, 0, -.150), parent=s.bell, n=20); ball(.018, metal_mat("#d3a13f", .22, .35), (0, 0, .006), parent=s.bell, n=16)
         for x in (-.47, .47): cyl(.010, .006, screw, (x, -.046, zp + .150 if x > 9 else zp - .150), (PI / 2, 0, 0), g, n=10)
-        s.rider = little_castle(.278, g); box((.10, .05, .05), iron, (0, .034, .06), parent=s.rider, bev=.006)
+        s.rider = castle_rider(.300, g) if short else little_castle(.278, g); box((.10, .05, .05), iron, (0, .034, .06), parent=s.rider, bev=.006)
         if mud: s._mud(g, w)
         s.set()
 
@@ -454,12 +472,14 @@ class OakDoor:
 
 class LetterBox:
     """Painted steel box on an oak post, PERMISSION on its front, empty. .lid(0 shut to 1 open). Middle of the box at z = 1.32."""
-    def __init__(s, loc=(0, 0, 0), yaw=0, parent=None, words="PERMISSION", c="#7f2119"):
+    def __init__(s, loc=(0, 0, 0), yaw=0, parent=None, words="PERMISSION", c="#7f2119", inside=False):   # inside: one can look down to its bare bottom
         s.root = g = empty(loc, (0, 0, math.radians(yaw)), parent); m = paint_mat(c, "#7c4a2c", .42, 0, fade=.30, dirt=0, rough=.38); w, d, h = .62, .34, .34; z = 1.32; post = B.timber_mat("#4a3420", "#94714a", 1.0, 2); box((.11, .11, 1.36), post, (0, .02, .48), parent=g, bev=.010); box((.40, .11, .06), B.timber_mat("#4a3420", "#94714a", 1.0, 0), (0, .02, z - h / 2 - .03), parent=g, bev=.008)
         for x, y, a, b in ((0, -d / 2, w, .012), (0, d / 2, w, .012), (-w / 2, 0, .012, d), (w / 2, 0, .012, d)): box((a, b, h), m, (x, y, z), parent=g, bev=.004)
-        box((w, d, .012), m, (0, 0, z - h / 2), parent=g, bev=.003); box((w - .03, d - .03, h - .02), K.mat("#0c0806", .95), (0, 0, z - .012), parent=g, bev=0).scale = (1, 1, .02); s.hinge = empty((0, d / 2, z + h / 2), parent=g); n = 18; a = np.linspace(0, PI, n); prof = [(-d / 2 - (d / 2 + .018) * math.cos(q), .105 * math.sin(q)) for q in a]
+        box((w, d, .012), m, (0, 0, z - h / 2), parent=g, bev=.003); s._inside(g, w, d, h, z) if inside else setattr(box((w - .03, d - .03, h - .02), K.mat("#0c0806", .95), (0, 0, z - .012), parent=g, bev=0), "scale", (1, 1, .02)); s.hinge = empty((0, d / 2, z + h / 2), parent=g); n = 18; a = np.linspace(0, PI, n); prof = [(-d / 2 - (d / 2 + .018) * math.cos(q), .105 * math.sin(q)) for q in a]
         v = [(x, y, zz) for x in (-w / 2 - .02, w / 2 + .02) for y, zz in prof]; f = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)] + [tuple(range(n))[::-1], tuple(range(n, 2 * n))]; mesh("lid", v, f, m, None, s.hinge, False); box((.10, .02, .03), metal_mat("#b98d42", .35), (0, -d - .022, .012), parent=s.hinge, bev=.006)
         ink = K.mat("#f1e6cb", .6); o = text(words, .1, ink, (0, -d / 2 - .0075, z + .055), parent=g); bpy.context.view_layer.update(); o.data.size = .1 * (w * .88) / max(.01, o.dimensions.x); box((.34, .006, .035), K.mat("#0d0a08", .8), (0, -d / 2 - .005, z - .085), parent=g, bev=.002); box((.38, .010, .012), metal_mat("#b98d42", .35), (0, -d / 2 - .009, z - .058), parent=g, bev=.003); s.lid(0)
+    def _inside(s, g, w, d, h, z):   # dark walls, a pale worn bottom with dust in the corners: nothing in it
+        dk, fl = K.mat("#1b1512", .85), metal_mat("#c9c2b2", .55, .45, "#6a5f50", 0.0); [box(q, dk, p, parent=g, bev=0) for q, p in (((w - .014, .003, h - .03), (0, -d / 2 + .009, z - .010)), ((w - .014, .003, h - .03), (0, d / 2 - .009, z - .010)), ((.003, d - .014, h - .03), (-w / 2 + .009, 0, z - .010)), ((.003, d - .014, h - .03), (w / 2 - .009, 0, z - .010)))]; box((w - .02, d - .02, .004), fl, (0, 0, z - h / 2 + .165), parent=g, bev=0)   # the bottom lies high, or a camera could not see it over the rim
     def lid(s, k=0.0): s.hinge.rotation_euler = (-math.radians(100) * k, 0, 0); return s
 
 
@@ -646,6 +666,8 @@ def v_short():   # both states of the short tower side by side
 def v_shortstart(): cam, aim = (0, -2.6, .75), (-.02, 0, .62); lawn(cam, aim); YearTower((0, 0), short=True).set(0, 0, 1, 0, cross=1, label=True); B.camera(cam, aim, 50)
 def v_shortprops():
     cam, aim = (0, -3.0, 1.35), (0, 0, 1.0); lawn(cam, aim); finished_plate((-.27, 0, 1.52)); building_label((.27, 0, 1.52), (0, 0, 0)); r = LabelRoll(); r.root.location = (-.30, -.05, 1.12); r.pull((.42, -.32, 1.12), .02); Label(torn=True).along([(-.50, 0, .72), (-.22, .05, .66), (.02, 0, .74)]); binoculars((.20, .1, .74), (.15, 0, .35), size=1.3); B.camera(cam, aim, 60)
+def v_yard():   # everything new for pictures 5 to 12 side by side
+    cam, aim = (0, -5.2, 1.25), (0, 0, 1.25); lawn(cam, aim); b = law_book(); b.location = (-.95, 0, 2.05); b.rotation_euler = (.0, 0, .30); demolish_notice().location = (-.05, 0, 2.05); council_order().location = (.72, 0, 2.05); roof_tile((1.10, -.3, 1.45), (1.0, .2, .4)); x = LetterBox((-.80, 0, 0), words="OBJECTIONS"); Cobweb(x).set(1); YearTower((.55, 0), short=True).set(1, 1); B.camera(cam, aim, 48)
 def v_door(): cam, aim = (.25, -5.6, 1.2), (0, 0, 1.15); lawn(cam, aim); d = OakDoor(doormat=True); notice(("DEMOLISH",), loc=(0, -.05, 1.42), e=(0, .035, 0), parent=d.leaf); B.camera(cam, aim, 46)
 def v_letterbox(): cam, aim = (.75, -3, 1.72), (-.05, 0, 1.22); lawn(cam, aim); LetterBox().lid(.85); B.camera(cam, aim, 48)
 def v_calendar(): cam, aim = (-.3, -3.4, 1.3), (0, 0, 1.25); lawn(cam, aim); [calendar(*q[:2], ring=q[2], cross=q[3], note=q[4], loc=(x, 0, z), w=.56) for q, x, z in ((("JUNE", 2015, 24, (), None), -.33, 1.75), (("JULY", 2015, None, (), None), .33, 1.75), (("JUNE", 2016, 6, (1, 2, 3), "3 DAYS LEFT"), 0, .92))]; B.camera(cam, aim, 50)
@@ -659,6 +681,121 @@ def v_chair(): cam, aim = (.2, -7, 2.0), (.1, 0, .8); lawn(cam, aim); armchair((
 def v_evidence(): court(pews=False, back=False, chair=False); toy_castle((-.14, -1.58, .85), 8); [toy_bale(l, e, i) for i, (l, e) in enumerate((((.47, -1.72, .90), (0, 0, .3)), ((.50, -1.55, .90), (0, 0, .1)), ((.49, -1.64, 1.0), (0, 0, .25)), ((-.10, -1.80, .955), (-.35, 0, .1))))]; helmet((-.60, -1.72, .90), (0, 0, .5), size=.42); gavel((.20, -1.86, .85), (0, 0, .7)); B.camera((-.75, -4.0, 1.75), (.02, -1.6, 1.0), 50)
 def v_court(): court(); B.camera((1.7, -5.6, 1.7), (-.45, -.3, 1.5), 34)
 def v_courtback(): court(view="back", bench=False, table=False, chair=False, front=False); B.camera((.05, 1.7, 1.45), (.05, -2.5, 1.12), 34)
+
+
+# ================================================================ the short version: book, thought cloud, cobweb, papers of the council, one tile
+def law_book(parent=None, w=.56, h=.68, d=.15):
+    """Ridiculously thick red law book, cover to -y, spine at -x. PLANNING / LAW in cream, both 0.50 m wide, on red cloth with a gold line; brass corners, cream pages, a ribbon. Origin: its middle."""
+    g = empty(parent=parent); red = cloth_mat("#a3161a", 220, .2, .16, .22); cream = K.mat("#fff3d2", .5, emit=.05); gold = metal_mat("#d9a93c", .28, .25); N = Nodes("pages"); v = attr(N, "rest"); k = N.n("SeparateXYZ", {0: v}).outputs[1]; l = noise(N, N.n("CombineXYZ", {0: 0.0, 1: k, 2: 0.0}).outputs[0], 420, 3); pg = N.done(N.n("BsdfPrincipled", {"Base Color": mix(N, l, rgb("#b99f6d"), rgb("#fff4d6")), "Roughness": .85, "Normal": bump(N, l, .6, .003)}))
+    box((w - .030, d - .034, h - .036), pg, (.004, 0, 0), parent=g, bev=.004)
+    for q in (-1, 1): box((w, .018, h), red, (.004, q * (d / 2 - .009), 0), parent=g, bev=.007)
+    n = 18; a = np.linspace(-PI / 2, PI / 2, n); arc = np.r_[np.stack([-w / 2 + .012 - .030 * np.cos(a), d / 2 * np.sin(a)], 1), np.stack([-w / 2 + .016 - .014 * np.cos(a[::-1]), (d / 2 - .014) * np.sin(a[::-1])], 1)]; m = len(arc); mesh("spine", [(x, y, z) for z in (-h / 2, h / 2) for x, y in arc], [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)] + [(i, m - 1 - i, m - 2 - i, i + 1) for i in range(n - 1)] + [(m + i + 1, 2 * m - 2 - i, 2 * m - 1 - i, m + i) for i in range(n - 1)], red, None, g)
+    for z in (-.27, -.13, .13, .27): tubes([(np.stack([-w / 2 + .012 - .033 * np.cos(a), (d / 2 + .002) * np.sin(a), a * 0 + z], 1), .0075, "#a3161a")], gold, 8, g)
+    y = -d / 2 - .0008
+    for a_, b_, x, z in ((w - .050, .006, 0, h / 2 - .030), (w - .050, .006, 0, -h / 2 + .030), (.006, h - .056, -w / 2 + .028, 0), (.006, h - .056, w / 2 - .022, 0)): box((a_, .003, b_), gold, (x + .003, y, z), parent=g, bev=.001)
+    for t, z, ww in (("PLANNING", .165, .455), ("LAW", .0, .455)): o = text(t, .1, cream, (.004, y - .001, z), parent=g, ext=.0025); bpy.context.view_layer.update(); o.data.size = .1 * ww / o.dimensions.x
+    lathe([(1e-4, -.004), (.050, -.004), (.052, 0), (.050, .004), (1e-4, .004)], gold, (.004, y, -.205), (PI / 2, 0, 0), g, 40); sc = K.mat("#8d1417", .5); box((.006, .004, .058), sc, (.004, y - .005, -.205), parent=g, bev=.001); box((.056, .004, .006), sc, (.004, y - .005, -.187), parent=g, bev=.001); [lathe([(1e-4, 0), (.013, .002), (.010, .009), (1e-4, .010)], sc, (.004 + q * .024, y - .005, -.214), parent=g, n=16) for q in (-1, 1)]; [box((.0016, .003, .022), sc, (.004 + q * .024, y - .005, -.198), parent=g, bev=0) for q in (-1, 1)]
+    for sx in (1,):
+        for sz in (-1, 1): mesh("corner", [(w / 2 + .006, yy, sz * (h / 2 + .002)) if i == 0 else (w / 2 - .070, yy, sz * (h / 2 + .002)) if i == 1 else (w / 2 + .006, yy, sz * (h / 2 - .074)) for yy in (y - .003, y + .012) for i in range(3)], [(0, 1, 2) if sz > 0 else (0, 2, 1), (0, 3, 4, 1), (0, 2, 5, 3), (1, 4, 5, 2)], gold, None, g, False)
+    tubes([([(-.10, -.010, -h / 2 + .02), (-.10, -.014, -h / 2 - .045), (-.085, -.030, -h / 2 - .095)], .008, "#e8c14a")], cloth_mat("#e2b43a", 200), 8, g); return g
+
+
+@memo
+def cloud_mat():   # thick white thought: soft, blueish in its hollows, a little light of its own
+    N = Nodes("thought"); v = attr(N, "rest"); n = noise(N, v, 9, 4); k = mix(N, n, rgb("#e6eefb"), rgb("#ffffff")); return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .95, "Specular IOR Level": .1, "Subsurface Weight": .25, "Subsurface Radius": (.05, .06, .08), "Emission Color": rgb("#eef4ff"), "Emission Strength": .16, "Normal": bump(N, noise(N, v, 16, 4), .22, .02)}))
+
+
+class ThoughtCloud:
+    """Fat white thought cloud, about 1.6 x 1.3 m, faces -y, with a moving picture in it and two small puffs that lead down to a head.
+    files: the pictures of the little film inside. set(film=0 to 1 which of them, push=(x, z) dent and lean when something hits it, burst=seconds since it burst or None, puffs=((x, y, z), (x, y, z)) in the world)."""
+    RX, RZ = .78, .68
+    def __init__(s, loc, files, parent=None, yaw=0.0, seed=5):
+        s.loc = V(loc); s.root = empty(loc, (0, 0, yaw), parent); r = np.random.RandomState(seed); C = B.Clay("#ffffff"); m = cloud_mat(); s.balls = []; C.add(B.ell((0, .10, 0), (s.RX * .86, .20, s.RZ * .86)))
+        n = 13
+        for i in range(n):   # fat puffs all round the picture, the big ones at the bottom
+            a = 2 * PI * (i + r.uniform(-.16, .16)) / n + .10; q = r.uniform(.150, .225) * (1.08 if math.sin(a) < -.3 else 1.0); p = V(math.cos(a) * (s.RX - .13), .02 + r.uniform(-.03, .03), math.sin(a) * (s.RZ - .115)); s.balls.append((p, q)); C.add(B.ell(tuple(p), (q * 1.10, q * .92, q)), k=.035)
+        s.body = C.mesh(m, .014, s.root, "thought cloud"); s.wob = [q for q in r.uniform(0, 6, 3)]
+        im = [bpy.data.images.load(str(f), check_existing=True) for f in files]; s.im = im
+        for q in im: q.colorspace_settings.name = "Filmic sRGB"
+        w, h = im[0].size; N = Nodes("film"); uv = attr(N, "uvw"); x, z, _ = N.n("SeparateXYZ", {0: uv}).outputs; s.tex = N.n("TexImage", {"Vector": uv}, image=im[0], extension="EXTEND"); d = N.math("SQRT", N.math("ADD", N.math("POWER", N.math("MULTIPLY", N.math("SUBTRACT", x, .5), 2.0), 2.0), N.math("POWER", N.math("MULTIPLY", N.math("SUBTRACT", z, .5), 2.0), 2.0))); d = N.math("ADD", d, N.math("MULTIPLY", N.math("SUBTRACT", noise(N, attr(N, "rest"), 5, 4), .5), .22))
+        f = N.n("MapRange", {0: d, 1: .86, 2: 1.0}, clamp=True, interpolation_type="SMOOTHSTEP").outputs[0]; s.fade = N.n("Value"); s.fade.outputs[0].default_value = 0; f = N.math("MAXIMUM", f, s.fade.outputs[0]); c = mix(N, f, s.tex.outputs[0], rgb("#ffffff", 1.2)); card = N.done(N.n("Emission", {"Color": c, "Strength": .56}))
+        cw, ch = s.RX * 1.70, s.RZ * 1.66; nn = 40; a, b = np.meshgrid(np.linspace(0, 1, nn), np.linspace(0, 1, nn), indexing="ij"); a, b = a.ravel(), b.ravel(); X, Z = (a - .5) * 2, (b - .5) * 2; k = np.maximum(np.abs(X), np.abs(Z)) / np.maximum(np.hypot(X, Z), 1e-6); X, Z = X * k, Z * k   # a square bent to a disc
+        i, j = np.meshgrid(np.arange(nn - 1), np.arange(nn - 1), indexing="ij"); q = (i * nn + j).ravel(); s.card = mesh("film", np.stack([X * cw / 2, -.125 + .05 * (X ** 2 + Z ** 2), Z * ch / 2], 1), np.stack([q, q + nn, q + nn + 1, q + 1], 1).astype(np.int32), card, None, s.root); asp = (cw / ch) / (w / h); u = X * .5 * min(1, asp); t = Z * .5 * min(1, 1 / asp); at = s.card.data.attributes.new("uvw", "FLOAT_VECTOR", "POINT"); at.data.foreach_set("vector", np.stack([u * 1.06 + .565, t * 1.06 + .50, u * 0], 1).astype(np.float32).ravel()); s.card.visible_shadow = False
+        s.card.data.update(); s.puffs = [ball((q * 1.12, q, q), m, n=28) for q in (.125, .075)]
+        s.bits = []   # what flies off when it bursts
+        for i in range(40):
+            p, q = s.balls[i % n] if i < 2 * n else (V(r.uniform(-.55, .55), r.uniform(-.1, .1), r.uniform(-.45, .45)), .16); z = q * r.uniform(.30, .80); D = B.Clay("#ffffff")
+            if i < 6: [D.add(B.ell(tuple(r.normal(size=3) * .5), tuple(r.uniform(.45, .8, 3))), k=.2) for _ in range(5)]; o = D.mesh(m, .07, None, "wisp"); s._w = getattr(s, "_w", []) + [o.data]
+            else: o = K.link(bpy.data.objects.new("wisp", s._w[i % 6]))
+            s.bits.append((o, p + r.normal(size=3) * .05, z, r.normal(size=3), r.uniform(0, 6, 3), r.uniform(.55, 1.0)))
+        s.set()
+    def set(s, film=0.0, push=(0, 0), burst=None, puffs=None, t=0.0, white=0.0, wind=(-1.7, -.35, .55)):
+        on = burst is None; s.tex.image = s.im[int(round(min(1, max(0, film)) * (len(s.im) - 1)))]; s.fade.outputs[0].default_value = white; w = s.wob
+        for o in (s.body, s.card, *s.puffs): o.hide_render = not on
+        s.root.location = tuple(s.loc + [push[0], 0, push[1] + .012 * math.sin(t * 5)]); s.root.scale = (1 - .55 * abs(push[0]) + .006 * math.sin(t * 7 + w[0]), 1 + .4 * abs(push[0]), 1 + .35 * abs(push[0]) + .008 * math.sin(t * 6 + w[1])); s.root.rotation_euler = (0, -.8 * push[0], 0)
+        if puffs is not None:
+            for o, p in zip(s.puffs, puffs): o.location = tuple(p)
+        for o, p, z, v, e, life in s.bits:
+            x = 0 if on else burst; o.hide_render = on or x > .33 * life; tau = .16; go = tau * (1 - math.exp(-x / tau)); o.location = tuple(s.loc + [push[0], 0, push[1]] + p + (unit3(p) * 2.6 + V(wind) * 1.5 + v * [1.0, .8, .9]) * go); o.rotation_euler = tuple(e + v * x * 3); k = z * (1 + .35 * go / tau) * max(0, 1 - x / (.33 * life)) ** .55; o.scale = (k * 1.25, k * .9, k * .8)
+        return s
+
+
+def unit3(p): return p / (np.linalg.norm(p) + 1e-6)
+
+
+class Cobweb:
+    """Old cobwebs on the letter box: one over its slot, one from the box to its post on either side, with a fat little spider on a thread. box: the LetterBox. set(0 to 1) how far they have grown, sway=degrees."""
+    def __init__(s, box_, seed=3):
+        r = np.random.RandomState(seed); g = s.root = empty(parent=box_.root); s.parts = []; m = K.mat("#fbfbf6", .55, emit=.22); z = 1.32
+        def web(c, ends, rings, bow, y0):   # c: its middle, ends: where the threads are tied, sagging rings between them
+            c = V(c); E = [V(e) for e in ends]; q = [(.0, [([c + (e - c) * u for u in np.linspace(0, 1, 6)], .0021, "#fff")]) for e in E]; n = len(E); full = all(np.linalg.norm(E[0] - E[-1]) < 9 for _ in (0,))
+            for j in range(rings):
+                k = (j + 1.0) / (rings + .35); P = []
+                for i in range(n if bow else n - 1): a, b = c + (E[i] - c) * k * r.uniform(.95, 1.04), c + (E[(i + 1) % n] - c) * k * r.uniform(.95, 1.04); mid = (a + b) / 2; mid = mid + (c - mid) * .16; P.append(([a, mid, b], .0016, "#fff"))
+                q.append((k, P))
+            for k, P in q: s.parts.append((.15 + .80 * k + r.uniform(0, .05), tubes([(K.bez(p, 9) if len(p) == 3 else p, w, cc) for p, w, cc in P], m, 5, g, "web")))
+        yf = -.17 - .020
+        web((.02, yf - .004, z - .088), [(x, yf, zz) for x, zz in ((-.235, z - .035), (-.12, z - .018), (.03, z - .020), (.17, z - .022), (.255, z - .040), (.26, z - .115), (.15, z - .160), (.02, z - .166), (-.12, z - .160), (-.25, z - .125))], 6, True, yf)
+        for sg in (-1, 1): web((sg * .060, -.02, z - .215), [(sg * .055, -.02, z - .62), (sg * .13, -.04, z - .46), (sg * .21, -.08, z - .32), (sg * .28, -.12, z - .20), (sg * .30, -.10, z - .176)], 7, False, 0)
+        s.spider = empty((-.20, yf - .015, z - .17), parent=g); bl = K.mat("#1d1512", .35, coat=.5); ball((.026, .024, .030), bl, (0, 0, -.004), parent=s.spider, n=20); ball(.015, bl, (0, -.004, -.034), parent=s.spider, n=16); [ball(.0052, K.mat("#ffffff", .2), (q * .007, -.017, -.037), parent=s.spider, n=10) for q in (-1, 1)]; tubes([([(q * .012, -.004, -.018 + i * .006), (q * (.045 + .006 * (i % 2)), -.012, -.004 + (i - 1.5) * .024), (q * (.058 + .004 * i), -.004, -.030 + (i - 1.5) * .034)], .0030, "#1d1512") for q in (-1, 1) for i in range(4)], bl, 6, s.spider)
+        s.thread = tubes([([(0, 0, 0), (0, 0, .5), (0, 0, 1)], .0018, "#fff")], m, 5, g); s.z0, s.yf = z - .17, yf; s.set(0)
+    def set(s, k=1.0, sway=0.0):
+        for a, o in s.parts: o.hide_render = k < a
+        d = .30 * min(1, max(0, (k - .55) / .40)); s.spider.hide_render = s.thread.hide_render = k < .56
+        for o in s.spider.children: o.hide_render = k < .56
+        x = math.sin(math.radians(sway)) * d; s.spider.location = (-.20 + x, s.yf - .012, s.z0 - d); s.thread.location = (-.20 + x, s.yf - .012, s.z0 - d); s.thread.scale = (1, 1, max(.01, d + .01)); return s
+
+
+def cross_mark(r=.17, parent=None, loc=(0, 0, 0), back=None):
+    """The red round mark with the white cross, printed on paper: the same as on the giant's sign and the tower. Faces -y."""
+    g = empty(loc, parent=parent); red, wh = K.mat("#d31510", .55), K.mat("#fffaf0", .6); disc = lambda q, m, y: mesh("disc", [(math.cos(a) * q, y, math.sin(a) * q) for a in np.linspace(0, 2 * PI, 65)[:-1]], [tuple(range(64))], m, None, g, False)
+    if back: disc(r * 1.13, K.mat(back, .6), -.0008)
+    disc(r, red, -.0016); w, l = r * .17, r * .72
+    for q in (-1, 1): c, s_ = math.cos(q * PI / 4), math.sin(q * PI / 4); y = -.0024 - .0004 * q; mesh("bar", [(x * c - z * s_, y, x * s_ + z * c) for x, z in ((-l, -w), (l, -w), (l, w), (-l, w))], [(0, 1, 2, 3)], wh, None, g, False)
+    return g
+
+
+def _wide(t, w, m, loc, g, font="Inter-Black.otf"): o = text(t, .1, m, loc, parent=g, font=font); bpy.context.view_layer.update(); o.data.size = .1 * w / o.dimensions.x; return o
+
+
+def demolish_notice(parent=None, w=.75, h=.72):
+    """The council's red notice: COUNCIL small on a white strip, the round red mark with the white cross, DEMOLISH 0.64 m wide. Origin: its middle, faces -y; one lower corner lifts off."""
+    g = empty(parent=parent); n = 40; x, z = np.meshgrid(np.linspace(-w / 2, w / 2, n), np.linspace(-h / 2, h / 2, n)); u, q = x / w + .5, z / h + .5; y = -.045 * np.clip(u - .80, 0, 1) / .20 * np.clip(.09 - q, 0, 1) / .09 - .003 * np.sin(u * 9) * (1 - q); i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing="ij"); k = (i * n + j).ravel(); mesh("notice", np.stack([x, y, z], -1).reshape(-1, 3), np.stack([k, k + 1, k + n + 1, k + n], 1).astype(np.int32), paper_mat("#c4150f", .10), None, g)
+    wh, ink = K.mat("#fffaf0", .6), K.mat("#15120f", .6); strip = lambda a, b, zz, m, yy: mesh("strip", [(-a / 2, yy, zz - b / 2), (a / 2, yy, zz - b / 2), (a / 2, yy, zz + b / 2), (-a / 2, yy, zz + b / 2)], [(0, 1, 2, 3)], m, None, g, False)
+    strip(w - .05, .130, h / 2 - .090, wh, -.0045); _wide("COUNCIL", .62, ink, (0, -.0058, h / 2 - .090), g); cross_mark(.145, g, (0, -.0045, .030), "#fffaf0"); _wide("DEMOLISH", .665, wh, (0, -.0070, -.235), g); [strip(a, b, zz, wh, -.0045) for a, b, zz in ((w - .05, .007, h / 2 - .012), (w - .30, .007, -h / 2 + .030))]; return g
+
+
+def council_order(parent=None, w=.46, h=.62):
+    """Clipboard with the council's order: white paper, COUNCIL, the big red cross, small print. Origin: its middle, faces -y."""
+    g = empty(parent=parent); box((w, .012, h), wood_mat("#6d4423", "#a3713f", 1.0, 2), (0, .008, 0), parent=g, bev=.004); a, b = w - .044, h - .072; zc = -.018; n = 12; x, z = np.meshgrid(np.linspace(-a / 2, a / 2, n), np.linspace(-b / 2, b / 2, n)); y = -.002 - .022 * np.clip(x / a - .22, 0, 1) * np.clip(-z / b - .25, 0, 1) * 8; i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing="ij"); k = (i * n + j).ravel(); mesh("order", np.stack([x, y, z + zc], -1).reshape(-1, 3), np.stack([k, k + 1, k + n + 1, k + n], 1).astype(np.int32), paper_mat("#fbf8ef", .06), None, g)
+    ink = K.mat("#15120f", .6); _wide("COUNCIL", .375, ink, (0, -.0042, .175), g); cross_mark(.158, g, (0, -.003, -.035)); grey = K.mat("#6d6a63", .7); [mesh("line", [(-a / 2 + .03, -.0042, zz), (-a / 2 + .03 + l, -.0042, zz), (-a / 2 + .03 + l, -.0042, zz + .008), (-a / 2 + .03, -.0042, zz + .008)], [(0, 1, 2, 3)], grey, None, g, False) for zz, l in ((-.228, .30), (-.250, .22))]
+    st = metal_mat("#c9ccd0", .22, .25, "#5c5f63"); box((.170, .022, .040), st, (0, -.010, h / 2 - .020), parent=g, bev=.006); box((.120, .030, .016), st, (0, -.014, h / 2 - .044), parent=g, bev=.005); box((.070, .014, .040), st, (0, -.004, h / 2 + .012), parent=g, bev=.005); return g
+
+
+def roof_tile(loc=(0, 0, 0), e=(0, 0, 0), parent=None, size=1.0, c="#a35a38"):   # one loose clay tile, 0.16 x 0.20 m, a little curved, with its nib and a chipped corner
+    g = empty(loc, e, parent, size); n = 9; x = np.linspace(-.08, .08, n); up = .012 * np.cos(x / .08 * PI / 2); v = [(a, b * (1 if i < 7 or b < 0 else .72), h + q) for q in (0, .016) for b in (-.10, .10) for i, (a, h) in enumerate(zip(x, up))]; f = []
+    for i in range(n - 1): f += [(i, n + i, n + i + 1, i + 1), (2 * n + i, 2 * n + i + 1, 3 * n + i + 1, 3 * n + i), (i, i + 1, 2 * n + i + 1, 2 * n + i), (n + i, 3 * n + i, 3 * n + i + 1, n + i + 1)]
+    f += [(0, 2 * n, 3 * n, n), (n - 1, 2 * n - 1, 4 * n - 1, 3 * n - 1)]; mesh("tile", v, f, B.roof_mat(), np.tile(col(c), (4 * n, 1)), g, False); box((.040, .014, .018), B.roof_mat(), (0, .090, -.004), parent=g, bev=.002).data.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.tile((*col(c), 1), (8, 1)).astype(np.float32).ravel()); return g
 
 
 # ================================================================ the seven silent pictures: the whole rule without a word

@@ -42,9 +42,9 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ## Where things stand (metres, x right, y away from us, z up)
 - Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 12 at (0.10, -1.95).
-- Farmer: 5 (-0.42, -2.20); 6 (-0.52, -2.13); 7 (-0.20, -2.45); 8 (-0.44, -1.93); 9 (-0.52, -2.06); 10 (0.40, -1.42); 12 (0.90, -1.93); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 36 degrees so that its front looks at the camera; 8 (-1.08, -2.12), turned 12 degrees.
+- Farmer: 5 (-0.42, -2.20); 6 (-0.52, -2.13); 7 (-0.20, -2.45); 8 (-0.44, -1.93); 9 (-0.52, -2.06); 10 (0.36, -1.42); 12 (0.90, -1.93); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 36 degrees so that its front looks at the camera; 8 (-1.08, -2.12), turned 12 degrees.
 - 5: thought cloud 1.56 m wide, middle (0.36, -2.30, 2.86).
-- 11: council woman (0.82, -0.66); notice, 0.75 wide, middle (0, -0.18, 1.55), top at 1.91; pile of two old bales (-0.93, -0.72), its top at 0.84. 12: council woman (-0.90, -1.80), order (-0.505, -2.30, 1.735); it hides the low bell, which is only heard there.
+- 11: council woman (0.80, -0.66); notice, 0.75 wide, middle (0, -0.18, 1.55), top at 1.91; pile of two old bales (-0.93, -0.72), its top at 0.84. 12: council woman (-0.90, -1.80), order (-0.505, -2.30, 1.735); it hides the low bell, which is only heard there.
 - Court (13 to 16 as built, constants in `src/castle_short_court.py`, class `Toy`): toy castle 0.54 m wide ON the bench at (-0.475, 0.02); its drawbridge turns at (-0.475, -0.082, 2.222) and carries the straw; when it is up, its underside is the plate, middle at z 2.40, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.12) in 13 and 15 (0.11 higher in 16, where toy and tower both stand on oak blocks 0.06 high); in 14 at (0.44, -0.12, 3.05). In 14 the farmer stands at (-0.30, -0.46) on a step 0.35 m high, label from 1.38 to 1.65 (below his chin). In 16 the tower stands on the bench at (0.40, 0.16) at 0.85 of its size.
 - 19: farmer (0.02, 0.02), last tower at (-1.13, 0.30), sign far behind it (-2.42, 2.6). 21: he sits at (0, -1.45), seat 0.42.
 
@@ -126,7 +126,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 8. 9.88 to 10.72 (26 frames, move ends at 10.63) "About four years,"
 - **From:** `castle-shots.md` 18
 - **In it:** Tower, farmer and letter box side by side in time-lapse: box left, he in the middle with folded arms, tower right. The straw turns pale, long grass grows up round his boots and the post, and a cobweb closes the slot of the letter box: nobody has ever written.
-- **Camera:** 4.5 m away, 0.66 m high, 7 degrees to the right, looking up 5 degrees. `cam (0.38, -6.45, 0.66) aim (-0.13, -1.98, 1.02) lens 36`, a bale near the lens at the bottom right (nearly from the front: from the side the stone crown sat on his head like a hat)
+- **Camera:** 4.5 m away, 0.66 m high, 7 degrees to the right, looking up 5 degrees. `cam (0.38, -6.45, 0.66) aim (-0.165, -1.98, 1.02) lens 36`, a bale near the lens at the bottom right (nearly from the front: from the side the stone crown sat on his head like a hat)
 - **Move:** The little castle climbs START, 1, 2, 3, 4, one step on each click, and arrives on "years" (10.40 to 10.58). Each step lights up green; the red cross goes out as it reaches 4. One long shadow sweeps once over the lawn. No flickering days and nights.
 - **Face:** frozen smile, nothing of him moves but his shadow
 - **Sound:** four rising clicks, wind
