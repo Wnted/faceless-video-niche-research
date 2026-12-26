@@ -90,9 +90,9 @@ def picture_12b():
 # ================================================================ 12c
 def picture_12c():
     """Only the foot of the tower. He has crawled up to it on all fours, his whole face beside the START board. A flat hand slaps the label under START and strokes it smooth; he reads it, snaps his eyes to us, and his jaw drops."""
-    X, Y = .10, -1.95; yard("open"); d = 3.4; cam, aim = (X + .32, Y - .04 - d, .62), (X - .050, Y - .04, .465); a_ = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a_, angle=26, near=.9, holes=((-6, 6, -.6, 4),), flowers=16, clear=((X, Y - .15, .46), (X - .45, Y - .75, .40)))
+    X, Y = .10, -1.95; yard("open"); d = 3.4; cam, aim = (X + .32, Y - .04 - d, .62), (X - .050, Y - .04, .465); a_ = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a_, angle=26, near=.9, holes=((-6, 6, -.6, 4),), flowers=16, clear=((X, Y - .15, .46), (X - .45, Y - .75, .40), (X + .08, Y - 2.12, .36)))
     tw = Q.YearTower((X, Y), short=True); tw.set(4, 4, 0, 1, label=True); arm = Arm(); lab = tw.label; f = Q.grips(Farmer(head_size=.98), l="flat", r="flat"); SLAP, SMOOTH, SNAP = 17.72, 17.95, 18.10; camera(cam, aim, 42, focus=(X - .1, Y - .3, .4), fstop=5.6); glow((X + .15, Y - 2.0, 1.15), (X - .35, Y - .5, .45), 14, .6)
-    small_bale = O.small_bale; small_bale(X + .52, Y - 1.45, .35, .60); loose_straw([(X - .1, Y - .9, .8, .3, 260), (X + .4, Y - 1.4, .5, .25, 200)], z=.03)
+    small_bale = O.small_bale; small_bale(X + .52, Y - 1.45, .35, .60); small_bale(X + .08, Y - 2.12, -.22, .62); loose_straw([(X - .1, Y - .9, .8, .3, 260), (X + .4, Y - 1.4, .5, .25, 200)], z=.03)
 
     def frame(t):
         on = t >= SLAP; a = ease(t, 17.42, SLAP, "in"); s = ease(t, SLAP + .05, SMOOTH + .02); off = ease(t, SMOOTH + .01, SMOOTH + .15); hit = keys(t, (SLAP - .001, 0), (SLAP + .03, 1, "out"), (SLAP + .20, 0)); q = V(.66, -.30, .16) * (1 - a); shiver = math.exp(-max(0, t - SLAP) * 6) * math.sin(max(0, t - SLAP) * 30) * on
@@ -119,7 +119,7 @@ def stalks(b, seed, n=230):   # thick single stalks lying across a bale; from fa
 
 def picture_17():
     """From above: the bare castle, and in front of it all the straw that hid it. He stands in it to his knees; the armful he flung up comes down on his cap."""
-    cam, aim = (-1.95, -6.55, 3.95), (-.06, -1.75, 1.00); c = yard("open"); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a, angle=34, holes=((-6, 6, -.6, 4),), flowers=16, near=2.0, clear=((0, -2.6, 2.2),))
+    cam, aim = (-1.95, -6.55, 3.95), (-.06, -1.75, 1.27); c = yard("open"); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a, angle=34, holes=((-6, 6, -.6, 4),), flowers=16, near=2.0, clear=((0, -2.6, 2.2),))
     X, Y = -.50, -2.45; f = Q.grips(Farmer(), l="open", r="open"); r = np.random.RandomState(4)
     door = Q.OakDoor((.80, -.52, 0), size=.98); nt = Q.demolish_notice(door.leaf); nt.location, nt.scale = (0, -.10, 1.62), (1.2,) * 3   # the one she slapped on in 11
     for i in range(34):   # the bales as they fell, thrown over each other, thicker towards the castle
@@ -127,7 +127,7 @@ def picture_17():
         if math.hypot(x - X, (y - Y) * 1.1) < .74 or (x < -.9 and y < -3.0): continue
         stalks(bale((x, y, .20 + .26 * r.rand() * (y > -2.2) + .05), (r.normal() * .22, r.normal() * .20, r.uniform(0, PI)), i, size=r.uniform(.72, .92), old=r.uniform(.3, .9)), i)
     for x, y, rx, ry, h, n in ((X, Y - .10, .78, .62, .40, 2600), (-1.0, -2.75, .75, .55, .30, 1500), (1.0, -2.65, .75, .60, .32, 1500), (.1, -3.25, .95, .45, .22, 1500), (-.6, -1.55, .9, .5, .42, 1500), (.9, -1.6, .8, .5, .42, 1300)): straw_heap((x, y, .02), (rx, ry, h), n, seed=int(n + x * 10), hang=.10)
-    loose_straw([(0, -2.6, 1.3, .75, 2600), (0, -3.6, 1.2, .35, 700)], z=.03, thick=1.3); camera(cam, aim, 48.5)
+    loose_straw([(0, -2.6, 1.3, .75, 2600), (0, -3.6, 1.2, .35, 700)], z=.03, thick=1.3); camera(cam, aim, 57)
     fall = Falling([(25.02, (X - .04, Y + .02, 2.45), (.30, .16, .14), (-.15, -.2, 1.3), (.55, .4, .5), 230), (25.06, (X - .06, Y + .04, 2.70), (.26, .16, .12), (-.15, -.2, 1.3), (.5, .4, .5), 90)], seed=11, thick=1.9, sink=(2.9, 4.2), floor=.36)
     CAP = [(Vector((-.10, -.10, .600)), .5), (Vector((.12, -.16, .575)), -.7), (Vector((.02, .08, .640)), 1.5), (Vector((-.02, -.33, .505)), .1)]; bits = strands(np.zeros((4, 3)), np.array([(math.cos(a_), math.sin(a_), -.10) for _, a_ in CAP]), np.tile((0, 0, 1.0), (4, 1)), np.array([.30, .26, .28, .32]), np.full(4, .0062), straw_colours(r, 4), straw_mat(), .02, name="straw on his cap", rings=5, parent=f.head)
     v0 = np.empty(len(bits.data.vertices) * 3, np.float32); bits.data.vertices.foreach_get("co", v0); v0 = v0.reshape(4, -1, 3); LAND = [25.62, 25.74, 25.88, 26.02]
@@ -329,7 +329,7 @@ def picture_20():
 
     def frame(t):
         k = ease(t, 31.20, STOP, "lin"); k = 1 - (1 - k) ** 1.25; at = P0 + way * k; us = ease(t, STOP + .02, STOP + .12, "out"); shut = keys(t, (STOP + .20, 0), (STOP + .24, 1), (STOP + .29, 0)); to = math.degrees(math.atan2(CAM20[0] - at[0], -(CAM20[1] - at[1]))); d = (to - yaw + 180) % 360 - 180
-        h.put(at, yaw + .55 * d * us, long_ * k, .45 * d * us, us, shut, -14 * us)
+        h.put(at, yaw + .55 * d * us, long_ * k, .45 * d * us, us, shut, -14 * us); BIG = 1.28; h.root.scale = (BIG,) * 3; h.root.location = tuple(V(*at, float(ground_z(*at)) + .03) * (1 - BIG))   # a big hen: she is the only one in the picture
         for i, (o, t0, y, v, hh, sp) in enumerate(S): u = t - t0; x = -1.35 + v * u + .10 * math.sin(u * 7 + i); hop = abs(math.sin(u * 4.6 + i * 1.3)); o.location = (x, y + .12 * math.sin(u * 3 + i), float(ground_z(x, y)) + .09 + hh * hop); o.rotation_euler = (sp * u * .4, sp * u, .5 * math.sin(u * 5 + i))
     return frame
 

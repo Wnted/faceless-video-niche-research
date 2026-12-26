@@ -41,8 +41,8 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 **The ruling is now two pictures:** 15 = why (last bale gone, JUST FINISHED, time to read), 16 = what follows (STAYS out, castle falls to START and her label, cross on, the farmer sees it). The plate is not repeated in 16; her label under START says the same.
 
 ## Where things stand (metres, x right, y away from us, z up)
-- Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 7 (0.20, -1.95); 8 (0.52, -1.86) at 0.86 of its size; 9 (0.50, -1.96), 0.16 higher; 12 (0.03, -1.95) at 0.86 of its size.
-- Farmer: 5 (-0.42, -2.20); 6 (-0.52, -2.13); 7 (-0.20, -2.45); 8 (1.27, -2.62); 9 (0.60, -2.52); 10 from (0.28, -1.50) to (0.28, -2.42); 12 (0.84, -1.82); 17 (-0.50, -2.45); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 36 degrees so that its front looks at the camera; 8 (1.90, -2.98), turned 36 degrees.
+- Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 7 (0.20, -1.95); 8 (0.445, -1.86) at 0.80 of its size, 0.50 higher on a straw bale; 9 (0.50, -1.96), 0.16 higher; 12 (-0.04, -1.95) at 0.86 of its size.
+- Farmer: 5 (-0.42, -2.20); 6 (-0.52, -2.13); 7 (-0.20, -2.45); 8 (1.27, -2.62); 9 (0.60, -2.52); 10 from (0.28, -1.50) to (0.28, -2.42); 12 (0.77, -1.82); 17 (-0.50, -2.45); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 36 degrees so that its front looks at the camera; 8 (1.755, -2.98), turned 30 degrees, 0.60 of its size.
 - 5: thought cloud 1.56 m wide, middle (0.36, -2.30, 2.86).
 - 11: council woman (-0.55, -0.88); notice, 0.75 wide, middle (0.215, -0.315, 1.56); pile of two old bales (0.93, -0.62), its top at 0.84. 12: council woman (-0.70, -1.90), order (-0.47, -2.27, 1.215).
 - Court (13 to 16 as built, constants in `src/castle_short_court.py`): function `room()` puts deep green panels and dark oak on the court; two law books on the bench (top at 2.50) carry the toy castle, 0.54 m wide, at (-0.475, 0.02); its drawbridge turns at (-0.475, -0.082, 2.522) and carries the straw; when it is up, its underside is the plate, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.37) in 13 and 15, in 14 at (0.355, -0.10, 2.87). In 14 the farmer stands at (-0.32, -0.46) on a step 0.35 m high. In 16 the tower stands at (0.14, -1.10) on two law books on the table (z 1.15) at 0.885 of its size.
@@ -59,6 +59,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Face:** strained, smirk, "oh", then the grin at us with too many teeth
 - **Sound:** straw push, bale thud 0.60, straw burst 0.79, thud 1.07 (in the code)
 - **Needs:** `last_bale()`, finished
+- **Arms:** shorter since the second draft: in the first 0.4 s both hands hold the bale nearer to his body (0.55 to 0.67 m from shoulder to wrist instead of up to 1.01), at the end he stands nearer to the new hole (0.62 to 0.69). Still too long: his left arm while he pushes the bale home (0.58 to 0.98 s, up to 0.84). `castle_shots_open.py` is shared with the long film, so its picture 1 and 3 change with it.
 
 ### 2. 1.36 to 2.89 (46 frames, move ends at 2.89) "and then hide it in a haystack?"
 - **From:** `castle-shots.md` 2
@@ -79,6 +80,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Sound:** in the code, plus one soft "whoomp" as the cloud opens (2.89)
 - **On screen:** **a thought cloud's edge all round the picture:** white puffs, soft, laid on afterwards by `castle_film.py` (`cloud()`). It opens out of the farmer's head in 4 frames and starts at 91 % of its size: at 70 % the first frame was almost white. Then 3 to 6 % wide at top and bottom and almost nothing at the sides; it breathes a little and runs on into 4 without a jump. **Built**
 - **Needs:** `the_council()`; COUNCIL across the front of her jacket (only with `--film short`). **Built**
+- **Arms:** nearer since the second draft: farmer at most 0.62 m, council woman 0.62 (before 0.71 and 0.69).
 
 ### 4. 4.45 to 5.91 (43 frames, move ends at 5.91) "they can make you tear it down."
 - **From:** `castle-shots.md` 4
@@ -126,7 +128,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 8. 9.88 to 10.72 (26 frames, move ends at 10.72) "About four years,"
 - **From:** new (the time-lapse of 18 in `castle-shots.md`, but on him instead of in the yard; two readers of the first draft took 6, 8 and 9 for the same picture)
 - **In it:** Low in the grass, looking up. His face in the middle, 44 % of the width, the tower close behind his shoulder at the left with its numbers beside his cheek, the letter box at the right edge. This time the tower stands on the other side of him than in 6.
-- **Camera:** 2.4 m away, 0.70 m high, looking up 17 degrees. `cam (1.25, -5.02, 0.70) aim (1.24, -2.4, 1.52) lens 33`. He stands at (1.27, -2.62), the tower at (0.52, -1.86) at 0.86 of its size, the letter box at (1.90, -2.98) at 0.85
+- **Camera:** 2.4 m away, 0.70 m high, looking up 17 degrees. `cam (1.25, -5.02, 0.70) aim (1.24, -2.4, 1.52) lens 33`. He stands at (1.27, -2.62), the tower at (0.445, -1.86) at 0.80 of its size, 0.50 m up on a straw bale (so the lit 1 stays above the caption), the letter box at (1.755, -2.98) at 0.60 (so the whole word OBJECTIONS is in the picture)
 - **Move:** Four years fall on his head, one every 5 to 6 frames, each with one jolt of the camera and another light and sky: 10.00 white winter, snow on cap, brows, moustache and shoulders, icicles, flakes; 10.17 yellow heat, he is red as a lobster and sweats; 10.37 pink spring, a bird's nest on his cap with a robin in it; 10.53 violet evening, a cobweb with a spider from the tip of his nose to the letter box. The little castle jumps one step up with each, the step lights up, the red cross goes out at 4. Weeds grow before the lens, the straw pales.
 - **Face:** the same frozen grin in every frame, eyes on us. That is the joke
 - **Sound:** a rising click for every step and with it: soft heap of snow, sizzle, two robin notes, one plucked thread
@@ -187,7 +189,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ### 12c. 17.19 to 18.78 (47 frames, move ends at 18.62) "start when the building's finished."
 - **From:** new, changed after the first draft (half a face, a huge pale hand and the reel in front)
-- **In it:** The foot of the tower: 3, 2, 1, the dark START board. Left of it the farmer on hands and knees, his whole face just above the grass, at the height of the label, 3 to 44 % of the width. One bale in the grass in front.
+- **In it:** The foot of the tower: 3, 2, 1, the dark START board. Left of it the farmer on hands and knees, his whole face just above the grass, at the height of the label, 3 to 44 % of the width. One bale in the grass in front, and a second close to the lens that fills the lowest fifth instead of empty grass.
 - **Camera:** 3.4 m away, 5 degrees to the right, 0.62 m high. `cam (X + .32, Y - 3.44, .62) aim (X - .050, Y - .04, .465) lens 42`, X, Y = the tower; label from 49 to 83 % of the width
 - **Move:** Her flat hand comes in from the right and slaps a white label right under START (17.72, on "building's"): **WHEN IT'S FINISHED**. The tower shivers, he blinks. The palm strokes it smooth to the right and is gone (18.10). He reads it (to 18.02); at 18.10 head and eyes snap to the lens, and his jaw drops (18.16 to 18.32) and goes on sinking a little to 18.62.
 - **Face:** smug, a blink at the slap, reading with a frown, then wide eyes, brows up, mouth open
@@ -230,7 +232,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 16. 23.40 to 25.35 (58 frames, move ends at 25.10) "and the four years have only just started."
 - **From:** `castle-shots.md` 28, second half, and 29; new: the farmer instead of the judge
 - **In it:** The year tower on the two law books on a dark table, 30 % nearer than before, in front of the dark wall: castle on 4, steps green, STAYS lit, red cross dark, her label WHEN IT'S FINISHED under START. No toy castle and no JUST FINISHED plate, 15 has just shown them, and no judge. From the left the farmer, still in the helmet, looks round the edge of the board: his face is 40 % of the width of the picture.
-- **Camera:** 3.6 m away, level, goes down 0.73 m together with the little castle. `lens 55.6, cam (0.07, -4.7, 2.465) at 23.52 to (-0.01, -4.7, 1.74) at 24.46` (tower at (0.14, -1.10), z 1.15, 0.885 of its size; at this distance it is taller than the picture, so STAYS leaves at the top once it is dark). In this picture only, the cross lamp hangs 0.23 m farther forward, in front of his chest, and the bell 0.19 m higher, above his helmet.
+- **Camera:** 3.6 m away, level, goes down 0.73 m together with the little castle. `lens 55.6, cam (0.07, -4.7, 2.465) at 23.52 to (-0.01, -4.7, 1.74) at 24.46` (tower at (0.14, -1.10), z 1.15, 0.885 of its size; at this distance it is taller than the picture, so STAYS leaves at the top once it is dark). In this picture only, the cross lamp hangs 0.34 m farther forward, in front of his chest, and the bell 0.19 m higher, above his helmet.
 - **Move:** STAYS goes dark (23.49). The little castle falls year by year and stops with a jolt of the whole board at 3 (23.72), 2 (23.94) and 1 (24.16), each step going dark as it passes, and slams on START (24.40): hard shake, board and camera. The red cross lights up (24.42), on "started" the word START (24.70); his mouth falls open and the helmet slips over one eye (24.74 to 24.94). Hold.
 - **Face:** farmer: his eyes and his head follow the castle down, sweat from 2 on, brows higher and higher, then mouth open
 - **Sound:** lamp "tink" 23.49, a click and a dull knock on each year, thud 24.40, lamp 24.42, one dull bell 24.70, helmet 24.93
@@ -241,7 +243,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 17. 25.35 to 26.67 (40 frames, move ends at 26.34) "So all that hiding is worth"
 - **From:** `castle-shots.md` 30
 - **In it:** From above: the bare castle, before it all the fallen straw, he in it to his knees, left of the middle in front of the lit window. Right above him on the door the same red notice as in 11 (1.2 times as large, middle 1.62 m up): COUNCIL, cross and DEMOLISH are free of his cap in every frame.
-- **Camera:** 5 m away, 3.95 m high, 22 degrees to the left, looking down 32 degrees. `cam (-1.95, -6.55, 3.95) aim (-.06, -1.75, 1.00) lens 48.5`. He stands at (-.50, -2.45)
+- **Camera:** 5 m away, 3.95 m high, 22 degrees to the left, looking down 32 degrees. `cam (-1.95, -6.55, 3.95) aim (-.06, -1.75, 1.27) lens 57` (nearer since the second draft: his face is 38 % of the width). He stands at (-.50, -2.45)
 - **Move:** The armful of straw he has flung up hangs over his head from the first frame, his arms are still up; it comes down round him and on his cap, is off the notice by 25.70 and down by 25.95; four stalks stay on the cap, and his arms sink.
 - **Face:** sad, mouth flat
 - **Sound:** straw rustle, a crow at 26.19
@@ -279,7 +281,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 49, camera and action new
 - **In it:** The same place, light and hedge as in picture 1: no haystack, no castle, no farmer. The pale floor plan of the castle goes from edge to edge of the picture at 45 to 62 % of the height, above the caption. In the grass in front lie his mallet and his yellow helmet: he is done.
 - **Camera:** from the side of picture 1, but closer and looking down on the floor: `CAM20, AIM20, LENS20` = `(.55, -4.55, 1.50), (.04, -1.30, .36), 25.5` in `src/castle_short_end.py`; sky only in the top fifth
-- **Move:** A white hen is walking into the castle from the first frame, over the edge where the front was; she stops (32.04), turns her head to us (32.06 to 32.16) and blinks (32.24 to 32.33). Two straws blow past.
+- **Move:** A white hen, 0.72 m high (1.28 times the size she was built in), is walking into the castle from the first frame, over the edge where the front was; she stops (32.04), turns her head to us (32.06 to 32.16) and blinks (32.24 to 32.33). Two straws blow past.
 - **Face:** the hen
 - **Sound:** wind, two clucks 31.50 and 32.08
 - **Needs:** **Built** (26 December, `src/castle_short_end.py`: `Hen`). The patch (towers, house, doorstep and side walls of the castle) lies 1.3 m nearer to us than the castle stood. The same patch in 21
