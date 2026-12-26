@@ -126,7 +126,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 8. 9.88 to 10.72 (26 frames, move ends at 10.63) "About four years,"
 - **From:** `castle-shots.md` 18
 - **In it:** Tower, farmer and letter box side by side in time-lapse: box left, he in the middle with folded arms, tower right. The straw turns pale, long grass grows up round his boots and the post, and a cobweb closes the slot of the letter box: nobody has ever written.
-- **Camera:** 4.5 m away, 0.66 m high, 7 degrees to the right, looking up 5 degrees. `cam (0.38, -6.45, 0.66) aim (-0.165, -1.98, 1.02) lens 36`, a bale near the lens at the bottom right (nearly from the front: from the side the stone crown sat on his head like a hat)
+- **Camera:** 4.5 m away, 0.66 m high, 7 degrees to the right, looking up 5 degrees. `cam (0.38, -6.45, 0.66) aim (-0.215, -1.98, 1.02) lens 36`, a bale near the lens at the bottom right (nearly from the front: from the side the stone crown sat on his head like a hat)
 - **Move:** The little castle climbs START, 1, 2, 3, 4, one step on each click, and arrives on "years" (10.40 to 10.58). Each step lights up green; the red cross goes out as it reaches 4. One long shadow sweeps once over the lawn. No flickering days and nights.
 - **Face:** frozen smile, nothing of him moves but his shadow
 - **Sound:** four rising clicks, wind
@@ -270,7 +270,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 50, without the gate
 - **In it:** Close: the council woman, COUNCIL on her jacket, with big binoculars at her eyes, turned half towards us. Behind her only lawn, hedge and sky.
 - **Camera:** 2.3 m away, 1.30 m high, 16 degrees to the right, looking up 3 degrees. `cam (.63, -2.21, 1.30) aim (0, -.05, 1.395) lens 43.5`; she stands at (0, 0), COUNCIL under the lowered binoculars at 62 % of the height
-- **Move:** She sweeps quickly from left to right (30.18 to 30.66), stops, lowers the binoculars (30.74 to 30.96) and looks at us; on "see" (31.19) one brow goes up. Lowered earlier than planned: with 31.21 she would have looked at us for a sixth of a second only.
+- **Move:** She sweeps quickly from left to right (30.18 to 30.66), stops, lowers the binoculars (30.74 to 30.96) and looks at us; on "can see" (31.06) one brow goes up. Lowered earlier than planned: with 31.21 she would have looked at us for a sixth of a second only.
 - **Face:** mouth a small "oh", then one brow up; her face in the light
 - **Sound:** the boom of 19 cut off, wind, tiny squeak of the binoculars
 - **Needs:** **Built** (26 December, `src/castle_short_end.py`).

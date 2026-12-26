@@ -99,7 +99,7 @@ def picture_7():
     def frame(t):
         wave_flags(t); k = keys(t, (8.38, 0), (8.59, 1, "over")); joy = ease(t, 9.24, 9.40); inn = keys(t, (8.38, .5), (8.66, 1, "out"), (9.12, 1), (9.36, .30)); box_.lid(1.04 * k)
         hr = W(.30, -.03, 1.505) + R @ V(-.02, .02, .10) * math.sin(PI * ease(t, 8.38, 8.60, "lin")) * .32
-        f.pose(at=tuple(W(.735, .35, 0)[:2]), yaw=-33, lean=5 + 5 * inn, side=-6 - 9 * inn, head=(lerp(-30 * inn, 6, joy), lerp(-6 + 2 * inn, -22, joy), lerp(-12, 7, joy)), hand_r=(tuple(hr), (0, 0, -1), tuple(R @ V(-1, .15, 0))), elbow_r=tuple(R @ V(.1, -.7, -1)))
+        f.pose(at=tuple(W(.735, .35, 0)[:2]), yaw=-33, lean=5 + 5 * inn, side=-6 - 3 * inn, head=(lerp(-30 * inn, 6, joy), lerp(-6 + 2 * inn, -22, joy), lerp(-12, 7, joy)), hand_r=(tuple(hr), (0, 0, -1), tuple(R @ V(-1, .15, 0))), elbow_r=tuple(R @ V(.1, -.7, -1)))
         m = keys(t, (8.69, 0), (9.21, 1, "out")); u = m + .10 * max(0, t - 9.21); p = W(.02, .0, 1.27) + (R @ V(-.12, -.02, 0) + V(0, 0, .62)) * u + V(.05 * math.sin(t * 13), 0, .035 * math.sin(t * 17)) * min(1, m * 3); q = unit(V(cam) - p); moth.pose(tuple(p), (.75, .1, -.55 + .3 * math.sin(t * 7)), 14 + 34 * math.sin(t * 2 * PI * 11)); moth.root.scale = (3.0 if t >= 8.60 else 1e-4,) * 3
         f.face(look=(-.2, -.8), wide=1.0, pupil=lerp(.80, 1.0, joy), lid=.04 * joy, low=.30 * joy, brow=blend((.9, 1.0), (1.35, .25), joy), mouth="beam" if t >= 9.34 else "wobble"); eyes_to(f, blend(tuple(W(-.05, .0, 1.18) if t < 8.72 else p), tuple(V(cam)), ease(t, 9.20, 9.34)))
         reach(7, f)
@@ -109,7 +109,7 @@ def picture_7():
 # ================================================================ 8
 def picture_8():
     """Four years in time-lapse: letter box, folded arms, tower. The little castle climbs from START to 4, everything grows and fades, he does not move."""
-    X, Y = -.44, -1.93; cam, aim = (.38, -6.45, .66), (-.165, -1.98, 1.02); c = yard("buried"); view(cam, aim, 36, focus=(-.1, -2.1, 1.4), fstop=6, clear=((X, Y, .4), (.45, -2.1, .5), (-1.10, -2.2, .3))); loose_straw([(-.4, -1.5, 1.1, .25, 420)], z=.03)
+    X, Y = -.44, -1.93; cam, aim = (.38, -6.45, .66), (-.215, -1.98, 1.02); c = yard("buried"); view(cam, aim, 36, focus=(-.1, -2.1, 1.4), fstop=6, clear=((X, Y, .4), (.45, -2.1, .5), (-1.10, -2.2, .3))); loose_straw([(-.4, -1.5, 1.1, .25, 420)], z=.03)
     tw = Q.YearTower((.45, -2.0), short=True); lb = Q.LetterBox((-1.08, -2.12, 0), 12, words="OBJECTIONS"); web = Q.Cobweb(lb); f = grip(Farmer(), l="fold", r="fold"); Q.arms_folded(f, (X, Y), 8, lean=3, head=(2, 0, 0)); Q.near_things(("bale", .62, -4.75, -.35, .60)); weed = [Q.weeds([(X - .20, Y - .04, .17, .56), (X + .20, Y - .06, .17, .60)], n=90), Q.weeds([(-1.08, -2.16, .15, .95), (.10, -2.06, .15, .52), (.86, -2.10, .16, .70)], 9, 95), Q.weeds([(-.75, -2.55, .30, .34), (.42, -2.45, .30, .30)], 11, 90), Q.weeds([(.62, -5.02, .30, .36), (.18, -4.75, .16, .42), (-.30, -4.9, .22, .22)], 13, 80)]
     hay = bpy.data.objects["haystack"]; at = hay.data.attributes["old"]; o0 = np.empty(len(at.data), np.float32); at.data.foreach_get("value", o0); s0 = bpy.data.objects["sun"]; e0 = V(SUN["sun"]); CL = (10.03, 10.17, 10.31, 10.50)
 

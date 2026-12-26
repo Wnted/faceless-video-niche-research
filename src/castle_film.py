@@ -23,6 +23,7 @@ THE SHORT VERSION (35 s, docs/castle-short.md): put --film short behind any job,
     HOLD_SHORT = {"18": dict(push=0)}    only if the held frame should not get the usual push of 2 %: push, at, boxes, alive as in shot()
     python3 src/castle_film.py render --film short --shots 5,6        frames go to out/castle/short
     python3 src/castle_film.py draft --film short --shots 12b --out DIR
+    python3 src/castle_film.py join --film short --drafts DIR --out film.mp4      the whole film out of the drafts
 """
 import argparse, hashlib, importlib, json, math, os, subprocess, sys, time
 from pathlib import Path
@@ -132,10 +133,10 @@ def still(n, times, out, scale=1.0, samples=None, noise=None, threads=2, crop=No
     for t in times: frame(t); B.render(out / f"p{n:0>2}_{t:05.2f}.png", W, H, samples=sm, scale=scale, threads=threads, noise_limit=nl, crop=crop)
 
 
-def picture(s, f):
-    """The finished frame f of the film at 1080x1920, without words: enlarged, held and pushed in as the plan says."""
+def picture(s, f, drafts=None):
+    """The finished frame f of the film at 1080x1920, without words: enlarged, held and pushed in as the plan says. drafts: folder of a `draft` job, the newest drawn frame stands for the ones between."""
     from PIL import Image, ImageFilter
-    g = min(f, s["last"]); im = Image.open(path(s["n"], f if s["alive"] else g)).convert("RGB"); hold = s["f1"] - 1 - s["last"]; x = (f - g) / hold if hold > 0 else 0; z = 1 + s["push"] * x * x * (3 - 2 * x) if hold > 0 else 1
+    g = min(f, s["last"]); q = max(p for p in (Path(drafts) / str(s["n"])).glob("[0-9]*.png") if int(p.stem) <= g) if drafts else path(s["n"], f if s["alive"] else g); im = Image.open(q).convert("RGB"); hold = s["f1"] - 1 - s["last"]; x = (f - g) / hold if hold > 0 else 0; z = 1 + s["push"] * x * x * (3 - 2 * x) if hold > 0 else 1
     w, h = im.width / z, im.height / z; l, t = (im.width - w) * s["at"][0], (im.height - h) * s["at"][1]
     return im.resize((1080, 1920), Image.LANCZOS, box=(l, t, l + w, t + h)).filter(ImageFilter.UnsharpMask(1.6, 55, 2))
 
@@ -155,7 +156,7 @@ SILENT = [(5.91, 7.56)]   # picture 5 shows ENGLAND, EARLY 2000s at the top inst
 # Extra text of the plan: from, to, words, middle (share of the height), size, colour, box behind it
 EXTRA = [(5.91, 7.56, "ENGLAND", .10, 104, "#ffffff", None), (6.36, 7.56, "EARLY 2000s", .155, 84, "#ffd23c", None),
          (51.62, 54.59, "SUSPENDED SENTENCE", .11, 84, "#ffd23c", "#0c0a10"), (58.26, 59.31, "1 MORE MONTH?", .11, 104, "#ffd23c", None)]
-CAPS_SHORT = [*CAPS[:2], "HE'S COUNTING|ON A ~RULE:|~FOUR ~YEARS|WITHOUT ANYONE|OBJECTING,|AND IT|CAN ~STAY.", CAPS[6], "THEY WANT|IT ~GONE.|HE SAYS|~TOO ~LATE,|IT'S BEEN|~FOUR ~YEARS.", "BUT THE|~FOUR ~YEARS|ONLY|~START WHEN|THE BUILDING'S|~FINISHED.",
+CAPS_SHORT = [*CAPS[:2], "HE'S COUNTING|ON A ~RULE:|~FOUR ~YEARS|WITHOUT ANYONE|OBJECTING,|AND IT CAN|~STAY.", CAPS[6], "THEY WANT|IT ~GONE.|HE SAYS|~TOO ~LATE,|IT'S BEEN|~FOUR ~YEARS.", "BUT THE|~FOUR ~YEARS|ONLY|~START WHEN|THE BUILDING'S|~FINISHED.",
               "AND A|~JUDGE SAYS|TAKING DOWN|THE ~STRAW|WAS PART|OF THE ~BUILD.", "SO IT'S ONLY|JUST ~FINISHED,|AND THE|FOUR YEARS|HAVE ONLY|JUST ~STARTED.", "SO ALL|THAT ~HIDING|IS WORTH|EXACTLY ~F*CK ~ALL,", "~YEARS ~LATER,|HE HAS TO|KNOCK IT ~DOWN.", *CAPS[-2:]]
 EXTRA_SHORT = [(1.36, 2.89, (("ENGLAND,", "#ffffff"), ("EARLY 2000s", "#ffd23c")), .09, 84, None, None)]
 CLOUD, CLOUD_SHORT = None, (2.89, 5.91, (.62, .45))   # thought cloud round pictures 3 and 4: from, to, the head it opens out of (share of width, height)
@@ -328,15 +329,15 @@ def mix(f0, f1, target=-15.0):
     return z
 
 
-def join(numbers, out, draft=False):
-    """Frames, words and sound of the given pictures (side by side in time) as one mp4."""
+def join(numbers, out, drafts=None):
+    """Frames, words and sound of the given pictures (side by side in time) as one mp4. drafts: folder of the `draft` job, to see the whole film before the real frames exist."""
     ss = sorted((SHOTS[n] for n in numbers), key=lambda s: s["f0"]); assert all(a["f1"] == b["f0"] for a, b in zip(ss, ss[1:])), "there is a hole between these pictures"
-    miss = [(s["n"], f) for s in ss for f in range(s["f0"], _end(s)) if not path(s["n"], f).exists()]; assert not miss, f"{len(miss)} frames are not rendered yet, first: {miss[0]}"
+    miss = [(s["n"], f) for s in ss for f in ((s["f0"], s["last"]) if drafts else range(s["f0"], _end(s))) if not (Path(drafts) / str(s["n"]) / f"{f:05d}.png" if drafts else path(s["n"], f)).exists()]; assert not miss, f"{len(miss)} frames are not rendered yet, first: {miss[0]}"
     import tempfile
     f0, f1 = ss[0]["f0"], ss[-1]["f1"]; caps = captions(); out = Path(out); out.parent.mkdir(parents=True, exist_ok=True); a = tempfile.NamedTemporaryFile(suffix=".f32"); z = mix(f0, f1); a.write(z.astype(np.float32).tobytes()); a.flush()
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", a.name, "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-t", f"{(f1 - f0) / FPS:.4f}", "-movflags", "+faststart", str(out)], stdin=subprocess.PIPE)
     for s in ss:
-        for f in range(s["f0"], s["f1"]): p.stdin.write(words_on(picture(s, f), f, caps).tobytes())
+        for f in range(s["f0"], s["f1"]): p.stdin.write(words_on(picture(s, f, drafts), f, caps).tobytes())
     p.stdin.close(); assert p.wait() == 0; l = lufs(file=out); print(f"{out}: {f1 - f0} frames, {(f1 - f0) / FPS:.2f} s, {l[0]} LUFS, peak {l[1]} dBTP"); return out
 
 
@@ -382,14 +383,14 @@ def check(n, threads=2, samples=None, noise=None):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check", "words", "draft")); a.add_argument("modules", nargs="*"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a.add_argument("--film", choices=("long", "short"), default="long"); a.add_argument("--step", type=int, default=3); a = a.parse_args(); film(a.film)
+    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check", "words", "draft")); a.add_argument("modules", nargs="*"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--drafts"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a.add_argument("--film", choices=("long", "short"), default="long"); a.add_argument("--step", type=int, default=3); a = a.parse_args(); film(a.film)
     for m in a.modules: importlib.import_module(m)
     if a.job == "words": return words_check()
     if a.film == "short": load_short()
     ns = ([k if a.film == "short" else int(k) for k in a.shots.split(",")]) if a.shots else list(SHOTS) if a.film == "short" else sorted(SHOTS)
     if a.job == "render": render(ns, a.threads, a.samples, a.noise, a.fresh)
     elif a.job == "still": still(ns[0], [float(k) for k in a.at.split(",")], a.out, a.scale, a.samples, a.noise, a.threads, a.crop)
-    elif a.job == "join": join(ns, a.out)
+    elif a.job == "join": join(ns, a.out, a.drafts)
     elif a.job == "draft": draft(ns, a.out, a.step, a.scale if a.scale != 1 else .5625, a.samples or 6, a.noise or .14, a.threads)
     else: [check(n, a.threads, a.samples, a.noise) for n in ns]
 

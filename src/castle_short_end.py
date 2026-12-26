@@ -184,7 +184,7 @@ def picture_19():
 def picture_19b():
     """She looks for the castle with big binoculars. Lawn, hedge, sky. She lowers them, a small "oh", one brow goes up, and she looks at us."""
     a = math.radians(16); cam, aim = (2.30 * math.sin(a), -2.30 * math.cos(a), 1.30), (.0, -.05, 1.395); sky(**SUN); ground(); countryside(); lane_side(); grass(cam[:2], aim=PI / 2 + a, angle=26, flowers=26, far=30)
-    w = P.Council(front=True); b = Q.binoculars(size=1.25, strap=False); camera(cam, aim, 43.5); GO, STOP, DOWN, BROW = 30.18, 30.66, 30.96, 31.19; glow((.15, -1.75, 1.95), (0, -.1, 1.78), 9, .6); small = None
+    w = P.Council(front=True); b = Q.binoculars(size=1.25, strap=False); camera(cam, aim, 43.5); GO, STOP, DOWN, BROW = 30.18, 30.66, 30.96, 31.06; glow((.15, -1.75, 1.95), (0, -.1, 1.78), 9, .6); small = None
 
     def frame(t):
         sw = keys(t, (GO, -34), (STOP, 30, "io"), (30.76, 30), (DOWN, 10)); k = ease(t, 30.74, DOWN); w.pose(at=(0, 0), yaw=2 + sw * .35, lean=2 - 2 * k, head=(sw * .65 + 6 * k, 2 - 4 * k, 6 * ease(t, BROW - .04, BROW + .08))); H = w.head.matrix_world; R = np.array(H.to_3x3()); R /= np.linalg.norm(R[:, 0]); eye = V(H @ Vector((0, -.262, .305))); low = V(w.torso.matrix_world @ Vector((.0, -.250, 1.385)))
