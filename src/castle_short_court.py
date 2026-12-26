@@ -177,7 +177,7 @@ def picture_16():
     """The verdict, close to the year tower: STAYS goes dark, the little castle falls to START and stops with a jolt at every year; the camera goes down with it. The farmer, still in the helmet, looks round the left edge of the board and follows it with his eyes; when START lights up his mouth falls open and the helmet slips."""
     room(rim=(-1.5, 1.7, 4.6), aim=(-.4, -1, 2.4), beam=(-.3, -1.9)); dyed(Q.evidence_table, loc=(.42, -1.06), size=(1.5, .84), top=.85, baize=False); K.area((-1.7, -3.3, 3.3), (-.4, -1.3, 2.1), 16, .8, "#ffe6c8"); bale((-.72, -.80, .315), (0, 0, .1), 1, old=.2)   # the straw he stands on
     for o in books(.14, -.95): o.location.z -= TOP - .85
-    tw = Q.YearTower((.14, Y16), z=Z16, mud=False, legs=False, short=True); tw.root.scale = (K16,) * 3; q = .84; tw.label.root.scale = (q, 1, q); tw.label.root.location = (.155 - .215 * q, 0, .315 - .285 * q); f = P.Farmer(); hat = Q.helmet(); hat.scale = (1.07, 1.07, 1.22); lamp = empty((0, -.26, 0), parent=tw.root); up = empty((0, 0, .22), parent=tw.root)
+    tw = Q.YearTower((.14, Y16), z=Z16, mud=False, legs=False, short=True); tw.root.scale = (K16,) * 3; q = .84; tw.label.root.scale = (q, 1, q); tw.label.root.location = (.180 - .215 * q, 0, .315 - .285 * q); f = P.Farmer(); hat = Q.helmet(); hat.scale = (1.07, 1.07, 1.22); lamp = empty((0, -.26, 0), parent=tw.root); up = empty((0, 0, .22), parent=tw.root)
     for o in list(tw.root.children):   # the cross lamp comes forward on its bracket, so that it hangs in front of his chest; the bell goes up, out of the way of the helmet
         c = Matrix(o.matrix_basis) @ (sum((Vector(q) for q in o.bound_box), Vector()) / 8) if o.type != "EMPTY" else o.location
         if o in (lamp, up): continue
