@@ -464,5 +464,29 @@
    "first_clip": null
   },
   "created": "2026-12-26T02:38:57.790958+00:00"
+ },
+ {
+  "ep": 26,
+  "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd",
+  "arms": {
+   "category": "Christmas",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Pass This Christmas Quiz?",
+   "ws_loop": "real_test",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet"
+  },
+  "fp": {
+   "title_pattern": "christmas can you|L2",
+   "hook_layout": "Can You Pass This Christmas Quiz?|question_first|real_test",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-26T16:42:46.538872+00:00"
  }
 ]

@@ -695,5 +695,30 @@
    "first_clip": null
   },
   "title": "Can you find the wrong flag? \ud83d\udea9"
+ },
+ {
+  "id": "Avb0_w6eWTk",
+  "published": "2026-12-26T16:42:49.217304+00:00",
+  "arms": {
+   "category": "Christmas",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Pass This Christmas Quiz?",
+   "ws_loop": "real_test",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet",
+   "slot": "12-17"
+  },
+  "fp": {
+   "title_pattern": "christmas can you|L2",
+   "hook_layout": "Can You Pass This Christmas Quiz?|question_first|real_test",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd"
  }
 ]
