@@ -1,0 +1,63 @@
+name: tiktok-daily
+# The quiz Jacob posts on TikTok by hand: one new video a day on one fixed page, without any AI (src/tiktok_daily.py).
+# Page: https://wnted.github.io/faceless-video-niche-research/tiktok/ (built by pages.yml, which runs after this)
+# Files: https://github.com/Wnted/faceless-video-niche-research/releases/tag/tiktok-today
+on:
+  schedule: [{cron: "23 3 * * *"}, {cron: "23 7 * * *"}, {cron: "23 11 * * *"}]   # GitHub fires 3 to 6 h late and drops some: the first one that lands makes the video, the others see it and stop
+  workflow_dispatch:
+    inputs:
+      again: {description: 'make a new one although today has one', default: false, type: boolean}
+      dry: {description: 'only make it: keep the files with the run, change nothing', default: false, type: boolean}
+permissions: {contents: write}
+concurrency: {group: tiktok-daily}
+env: {GH_TOKEN: "${{ github.token }}", TAG: tiktok-today}
+jobs:
+  make:
+    if: vars.PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref }}"}
+      - name: Does today have one already?
+        id: have
+        run: |
+          D=$(date -u +%F); echo "day=$D" >> $GITHUB_OUTPUT
+          mkdir -p old; gh release download "$TAG" -p info.json -D old 2>/dev/null || echo "no page yet"
+          if [ "$(jq -r .day old/info.json 2>/dev/null)" = "$D" ] && [ "${{ inputs.again || inputs.dry }}" != true ]; then echo "today's quiz is there"; echo skip=true >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-python@v5
+        if: steps.have.outputs.skip != 'true'
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/apt_install.sh ffmpeg fonts-noto-color-emoji
+        if: steps.have.outputs.skip != 'true'
+      - uses: actions/cache@v4
+        if: steps.have.outputs.skip != 'true'
+        with: {path: models, key: kokoro-v1.0-int8}
+      - if: steps.have.outputs.skip != 'true'
+        run: |
+          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
+          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+      - run: pip install -q -r requirements.txt
+        if: steps.have.outputs.skip != 'true'
+      - run: python src/tiktok_daily.py make --out today --day "${{ steps.have.outputs.day }}"
+        if: steps.have.outputs.skip != 'true'
+      - uses: actions/upload-artifact@v4
+        if: steps.have.outputs.skip != 'true'
+        with: {name: tiktok-today, path: today, retention-days: 14}
+      - name: Remember what was asked (before it is published, so nothing comes twice)
+        if: steps.have.outputs.skip != 'true' && inputs.dry != true && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add state/recent_tiktok_quiz.json state/tiktok_daily.json; git commit -qm "state: TikTok quiz of the day"
+          bash scripts/push_state.sh
+      - name: Put it on the fixed page
+        if: steps.have.outputs.skip != 'true' && inputs.dry != true && github.ref == 'refs/heads/main'
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --latest=false --title "TikTok quiz of today" --notes "new"
+          for f in quiz.mp4 cover.jpg sheet.jpg caption.txt info.json; do   # info.json last: it carries the date, so a run that broke off is done again
+            for n in 1 2 3; do gh release upload "$TAG" "today/$f" --clobber && continue 2; sleep $((n * 10)); done
+            echo "::error::could not upload $f"; exit 1
+          done
+          { echo "Made for $(date -u '+%A %-d %B'). Easy page for the phone: https://wnted.github.io/faceless-video-niche-research/tiktok/"; echo; cat today/caption.txt; } > notes.md
+          gh release edit "$TAG" --latest=false --notes-file notes.md
