@@ -68,7 +68,7 @@ jobs:
           [ -f assets/fonts/Baloo2-Variable.ttf ] || git fetch -q --depth 1 origin 9598324779edec6b7c15cd878509408c482b1c34
           A=(join --film short --out out/castle-short.mp4); [ "$PICTURES" = all ] || A+=(--shots "${PICTURES// /}")
           set -o pipefail; python src/castle_film.py "${A[@]}" 2>&1 | { grep -v -E "WARN|^$" || true; }
-          for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=3,scale=270:-1,tile=8x14" -frames:v 1 "${f%.mp4}.jpg"; done; mkdir -p out/frames; ls frames/*/*.png | awk '{a[NR]=$0} END {n=NR<8?NR:8; for (i=0;i<n;i++) print a[int(i*(NR-1)/(n>1?n-1:1))+1]}' | while read -r f; do cp "$f" "out/frames/$(basename "$(dirname "$f")")_$(basename "$f")"; done; ls -la out out/frames
+          for f in out/*.mp4; do rows=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 "$f" | awk '{n=int($1*3+.5); if (n<1) n=1; print int((n+7)/8)}'); ffmpeg -v error -y -i "$f" -vf "fps=3,scale=270:-1,tile=8x$rows" -frames:v 1 "${f%.mp4}.jpg"; done; mkdir -p out/frames; ls frames/*/*.png | awk '{a[NR]=$0} END {n=NR<8?NR:8; for (i=0;i<n;i++) print a[int(i*(NR-1)/(n>1?n-1:1))+1]}' | while read -r f; do cp "$f" "out/frames/$(basename "$(dirname "$f")")_$(basename "$f")"; done; ls -la out out/frames
       - uses: actions/upload-artifact@v4
         with: {name: castle-short, path: out, retention-days: 30, if-no-files-found: error}
   review:   # a private draft release with the film, the contact sheet and up to eight frames as they were drawn, never published

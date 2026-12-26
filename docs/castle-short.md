@@ -64,7 +64,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 2
 - **In it:** He leans on two bales, the cannon high above him under a bale.
 - **Camera:** in the code: full, low, 11 degrees to the left, slow push in; aimed so that his face stays between 45 and 80 % of the width
-- **Move:** Elbow down (1.56), whistling, the bale slides off the cannon and lands on his head (2.18), knocks the cap over his eyes, bounces off to his right, over on its end like a cartwheel, never in front of his face, and lies in the grass (2.52); one finger lifts the cap (2.50), grin.
+- **Move:** Elbow down (1.56), whistling, the bale slides off the cannon and lands on his head (2.18), knocks the cap over his eyes, bounces off to his right, over on its end like a cartwheel, never in front of his face, and lies in the grass (2.52); his flat left hand comes up beside his cheek and shoves the cap back up from the side (2.47 to 2.56), both eyes free, grin.
 - **Face:** smirk, whistling "oh", clenched, grin
 - **Sound:** in the code
 - **On screen:** **ENGLAND, EARLY 2000s**, 1.36 to 2.89, one line at 9 %, size 74, from 10 to 84 % of the width, laid on afterwards. Tried on the finished frames: it stands in the blue sky and touches neither bale nor cannon. The one exception to "no text in the first 3 seconds": at 6 s it came too late and looked like a jump in time
@@ -288,7 +288,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 51+52, without the newt
 - **In it:** On the pale patch he sits on one straw bale, grey moustache, green cap, hands on his knees, cut just below the knees; empty field all round him.
 - **Camera:** 2.7 m away, 1.24 m high, 17 degrees to the left. `cam (-.78, -3.98, 1.24) aim (.02, -1.45, 1.150) lens 50`; the lens follows the bale, so the straw is sharp to the last frame
-- **Move:** He turns his head to us on "fair" (32.98 to 33.28); on "plan" (33.55) the small smile opens into a warm one, brows up, and he nods. Then he takes the bale beside him (33.94), lifts it before his chest (34.34) and throws it into the lens (34.38 to 34.65). Straw from edge to edge until 34.90. **From 34.80 on it is the yard of picture 1 behind the straw: the bale flies on from the lens and lands in the arms of the young farmer, in the last frame one frame before the place where it lies in the first frame of picture 1.** So the film runs round without a join.
+- **Move:** He turns his head to us on "fair" (32.98 to 33.28); on "plan" (33.55) the small smile opens into a warm one, brows up, and he nods. Then he reaches to a stack at his side, just outside the picture (33.94; his face stays left of 85 %), pulls the top bale across in front of his chest by its near edge (34.14 to 34.34) and throws it into the lens (34.38 to 34.65). Straw from edge to edge until 34.90. **From 34.80 on it is the yard of picture 1 behind the straw: the bale flies on from the lens and lands in the arms of the young farmer, in the last frame one frame before the place where it lies in the first frame of picture 1.** So the film runs round without a join.
 - **Face:** calm, a small satisfied smile, then a big warm one
 - **Sound:** one plucked note 32.98, dry nod "tok" 33.70, straw 34.06, shove 34.40, straw 34.92, thud 35.00
 - **Needs:** **Built** (26 December, `src/castle_short_end.py`; `_landing()` uses `last_bale()` of `src/castle_shots_open.py`).
