@@ -365,7 +365,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ### 38. 45.58 to 46.86 (39 frames, move ends at 46.65) "because of protected bats"
 - **In it:** His face from the side. From the peak of his cap hangs a small bat, upside down, asleep, wrapped in its wings.
-- **Camera:** very close, from the side. 2.1 m away, 1.6 m high, from the bench side, looking back, 57 degrees off to the right, level. `cam (1.75, -1.35, 1.6) aim (0, -2.47, 1.66) lens 45`
+- **Camera:** very close, from the side. 2.1 m away, 1.6 m high, from the bench side, looking back, 59 degrees off to the right, level. `cam (1.75, -1.35, 1.6) aim (0, -2.42, 1.64) lens 39`
 - **Move:** The bat opens one yellow eye on 'bats' (46.51).
 - **Face:** farmer squints at the bat, cross-eyed, mouth flat
 - **Sound:** soft snore, 'squeak' at 46.51
