@@ -53,5 +53,20 @@
   },
   "special": "newyear-2027",
   "created": "2026-12-23T15:23:23.554161+00:00"
+ },
+ {
+  "ep": 5,
+  "title": "Bible Quiz: 50 Questions and Answers, Easy to Hard",
+  "arms": {
+   "hook": "How many of these {n} {adj} questions can you get?",
+   "voice": "am_michael",
+   "theme": "3",
+   "format": "longform_native",
+   "thumb_style": "quiz_grid",
+   "lq_len": "std",
+   "lt_title": "easyhard",
+   "quiz_theme": "bible"
+  },
+  "created": "2026-12-26T18:39:33.062586+00:00"
  }
 ]

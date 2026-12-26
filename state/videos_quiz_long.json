@@ -97,5 +97,23 @@
   },
   "watch_min": 15.0,
   "reward": 2.773
+ },
+ {
+  "id": "PMoLcxO605w",
+  "published": "2026-12-26T18:39:38.596864+00:00",
+  "arms": {
+   "hook": "How many of these {n} {adj} questions can you get?",
+   "voice": "am_michael",
+   "theme": "3",
+   "format": "longform_native",
+   "thumb_style": "quiz_grid",
+   "lq_len": "std",
+   "lt_title": "easyhard",
+   "quiz_theme": "bible",
+   "slot": "18-23"
+  },
+  "fp": null,
+  "title": "Bible Quiz: 50 Questions and Answers, Easy to Hard",
+  "alt_title": "How Many of These 50 Bible Questions Can You Answer?"
  }
 ]
