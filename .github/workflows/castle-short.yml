@@ -1,6 +1,6 @@
 name: castle-short
 # The short castle film (docs/castle-short.md, src/castle_film.py --film short) at 720x1280 on about 20 free machines at once; each draws an equal share of the frames, the last job joins them with voice, captions and sounds.
-# Only by hand: gh api repos/OWNER/REPO/actions/workflows/castle-short.yml/dispatches -f ref=sprint/build-story -F 'inputs[pictures]=12c' -F 'inputs[draft]=yes'. Never uploads anything: the result is the artifact "castle-short" (mp4 and contact sheet).
+# Only by hand: gh api repos/OWNER/REPO/actions/workflows/castle-short.yml/dispatches -f ref=sprint/build-story -F 'inputs[pictures]=12c' -F 'inputs[draft]=yes'. Never publishes anything: the result is the artifact "castle-short" (mp4 and contact sheet), and the same files, with some whole frames, in a private draft release for review, as bank-story does it. Delete the draft after the review.
 # The same file stands on main, or it could not be started by hand. Change both.
 on:
   workflow_dispatch:
@@ -68,6 +68,16 @@ jobs:
           [ -f assets/fonts/Baloo2-Variable.ttf ] || git fetch -q --depth 1 origin 9598324779edec6b7c15cd878509408c482b1c34
           A=(join --film short --out out/castle-short.mp4); [ "$PICTURES" = all ] || A+=(--shots "${PICTURES// /}")
           set -o pipefail; python src/castle_film.py "${A[@]}" 2>&1 | { grep -v -E "WARN|^$" || true; }
-          for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=3,scale=270:-1,tile=8x14" -frames:v 1 "${f%.mp4}.jpg"; done; ls -la out
+          for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=3,scale=270:-1,tile=8x14" -frames:v 1 "${f%.mp4}.jpg"; done; mkdir -p out/frames; ls frames/*/*.png | awk '{a[NR]=$0} END {n=NR<8?NR:8; for (i=0;i<n;i++) print a[int(i*(NR-1)/(n>1?n-1:1))+1]}' | while read -r f; do cp "$f" "out/frames/$(basename "$(dirname "$f")")_$(basename "$f")"; done; ls -la out out/frames
       - uses: actions/upload-artifact@v4
         with: {name: castle-short, path: out, retention-days: 30, if-no-files-found: error}
+  review:   # a private draft release with the film, the contact sheet and up to eight frames as they were drawn, never published
+    needs: [plan, film]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: castle-short, path: out}
+      - env: {GH_TOKEN: "${{ github.token }}", WHAT: "${{ inputs.pictures }}, draft ${{ inputs.draft }}"}
+        run: gh release create "castle-short-$GITHUB_RUN_ID" $(find out -type f) --repo "$GITHUB_REPOSITORY" --draft --title "Castle film for review ($WHAT)" --notes "Draft for review, never published. Delete when done."
