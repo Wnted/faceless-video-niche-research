@@ -57,7 +57,14 @@
 "cn:vflip",
 "md:shade",
 "kr:vflip",
-"br:vflip"
+"br:vflip",
+"ro:mirror",
+"cl:mirror",
+"nz:swap",
+"si:shade",
+"es:mirror",
+"sg:mirror",
+"kr:mirror"
 ],
 "fakeflag": [
 "us:missing",
