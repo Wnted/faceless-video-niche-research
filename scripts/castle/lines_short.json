@@ -1,0 +1,56 @@
+{
+"id": "castle-short-lines",
+"title": "New lines for the short castle story; make_short.py takes only these from it: 3, 6, 7, 8, 10",
+"voice": "am_michael",
+"speed": 1.25,
+"lines": [
+[
+"Why would you build a castle, and then hide it in a haystack?",
+0.12
+],
+[
+"Because if the council sees it, they can make you tear it down.",
+0.05
+],
+[
+"He's counting on a rule: four years without anyone objecting, and it can stay.",
+0.1
+],
+[
+"About four years, not a word, so down come the bales.",
+0.1
+],
+[
+"They want it gone. He says too late, it's been four years.",
+0.1
+],
+[
+"But the four years only start when the building's finished.",
+0.1
+],
+[
+"And a judge says taking down the straw was part of the build.",
+0.1
+],
+[
+"So it's only just finished, and the four years have only just started.",
+0.12
+],
+[
+"So all that hiding is worth exactly fuck all, and he still won't budge.",
+0.15
+],
+[
+"Years later, he has to knock it down.",
+0.3
+],
+[
+"So now nobody can see his castle.",
+0.4
+],
+[
+"Which, to be fair, was the plan.",
+1.0
+]
+]
+}
