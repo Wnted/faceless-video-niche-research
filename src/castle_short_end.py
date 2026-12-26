@@ -117,7 +117,7 @@ def picture_17():
     """From above: the bare castle, and in front of it all the straw that hid it. He stands in it to his knees; the armful he flung up comes down on his cap."""
     cam, aim = (-1.95, -6.55, 3.95), (.02, -1.75, .98); c = yard("open"); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a, angle=34, holes=((-6, 6, -.6, 4),), flowers=16, near=2.0, clear=((0, -2.6, 2.2),))
     X, Y = .02, -2.45; f = Q.grips(Farmer(), l="open", r="open"); r = np.random.RandomState(4)
-    door = Q.OakDoor((.80, -.52, 0), size=.98); Q.notice(("DEMOLISH",), 1.0, .86, (0, -.088, 1.45), (0, .03, 0), door.leaf)
+    door = Q.OakDoor((.80, -.52, 0), size=.98); nt = Q.demolish_notice(door.leaf); nt.location, nt.scale = (0, -.10, 1.62), (1.2,) * 3   # the one she slapped on in 11
     for i in range(34):   # the bales as they fell, thrown over each other, thicker towards the castle
         x, y = r.uniform(-1.75, 1.75), r.uniform(-3.35, -1.15)
         if math.hypot(x - X, (y - Y) * 1.1) < .74 or (x < -.9 and y < -3.0): continue

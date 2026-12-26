@@ -240,7 +240,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ## Lines 7 to 9: worth nothing, and the plan
 ### 17. 25.35 to 26.67 (40 frames, move ends at 26.34) "So all that hiding is worth"
 - **From:** `castle-shots.md` 30
-- **In it:** From above: the bare castle, before it all the fallen straw, he in it to his knees. The red notice on the door behind him.
+- **In it:** From above: the bare castle, before it all the fallen straw, he in it to his knees. On the door behind him the same red notice as in 11 (1.2 times as large, middle 1.62 m up), so that COUNCIL, the cross and, once he has sunk, DEMOLISH stand above his cap.
 - **Camera:** 5 m away, 3.95 m high, 22 degrees to the left, looking down 32 degrees. `cam (-1.95, -6.55, 3.95) aim (.02, -1.75, .98) lens 45`: closer than in the long film, he fills a third of the height. He stands at (.02, -2.45)
 - **Move:** The armful of straw he has flung up hangs over his head from the first frame, his arms are still up; it comes down round him and on his cap (25.49 to 26.09), four stalks stay on it, and his arms sink.
 - **Face:** sad, mouth flat

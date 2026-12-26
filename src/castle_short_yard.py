@@ -99,7 +99,7 @@ def picture_7():
     def frame(t):
         wave_flags(t); k = keys(t, (8.38, 0), (8.59, 1, "over")); joy = ease(t, 9.24, 9.40); inn = keys(t, (8.38, .5), (8.66, 1, "out"), (9.12, 1), (9.36, .30)); box_.lid(1.04 * k)
         hr = W(.30, -.03, 1.505) + R @ V(-.02, .02, .10) * math.sin(PI * ease(t, 8.38, 8.60, "lin")) * .32
-        f.pose(at=tuple(W(.735, .35, 0)[:2]), yaw=-33, lean=5 + 5 * inn, side=-6 - 3 * inn, head=(lerp(-30 * inn, 6, joy), lerp(-6 + 2 * inn, -22, joy), lerp(-12, 7, joy)), hand_r=(tuple(hr), (0, 0, -1), tuple(R @ V(-1, .15, 0))), elbow_r=tuple(R @ V(.1, -.7, -1)))
+        f.pose(at=tuple(W(.735, .35, 0)[:2]), yaw=-33, lean=1 - 3 * inn, side=-1 + 2 * inn, head=(lerp(-30 * inn, 6, joy), lerp(-6 + 2 * inn, -22, joy), lerp(-12, 7, joy)), hand_r=(tuple(hr), (0, 0, -1), tuple(R @ V(-1, .15, 0))), elbow_r=tuple(R @ V(.1, -.7, -1)))
         m = keys(t, (8.69, 0), (9.21, 1, "out")); u = m + .10 * max(0, t - 9.21); p = W(.02, .0, 1.27) + (R @ V(-.12, -.02, 0) + V(0, 0, .62)) * u + V(.05 * math.sin(t * 13), 0, .035 * math.sin(t * 17)) * min(1, m * 3); q = unit(V(cam) - p); moth.pose(tuple(p), (.75, .1, -.55 + .3 * math.sin(t * 7)), 14 + 34 * math.sin(t * 2 * PI * 11)); moth.root.scale = (3.0 if t >= 8.60 else 1e-4,) * 3
         f.face(look=(-.2, -.8), wide=1.0, pupil=lerp(.80, 1.0, joy), lid=.04 * joy, low=.30 * joy, brow=blend((.9, 1.0), (1.35, .25), joy), mouth="beam" if t >= 9.34 else "wobble"); eyes_to(f, blend(tuple(W(-.05, .0, 1.18) if t < 8.72 else p), tuple(V(cam)), ease(t, 9.20, 9.34)))
         reach(7, f)
