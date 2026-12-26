@@ -24,7 +24,7 @@
    "topic": "space"
   },
   "views": 1989,
-  "reward": 7.706,
+  "reward": 8.283,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.133,
+  "reward": 1.187,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.931,
+  "reward": 4.033,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 3.666,
+  "reward": 4.077,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.111,
+  "reward": 5.244,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,11 +193,11 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.772,
+  "reward": 3.999,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
-  "eng_share": 0.315
+  "eng_share": 0.316
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -228,7 +228,7 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.561,
+  "reward": 3.652,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
@@ -263,7 +263,7 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 4.427,
+  "reward": 5.025,
   "avg_s": 16.0,
   "avg_pct": 66.7,
   "engaged": 116,
@@ -297,11 +297,11 @@
    1
   ],
   "age_24h": 36.9,
-  "reward": 10.532,
+  "reward": 11.155,
   "avg_s": 51.0,
   "avg_pct": 171.3,
   "engaged": 418,
-  "eng_share": 0.418
+  "eng_share": 0.417
  },
  {
   "id": "OXtD_lvlfoE",
@@ -336,8 +336,8 @@
   "avg_s": 18.0,
   "avg_pct": 53.7,
   "engaged": 365,
-  "eng_share": 0.464,
-  "reward": 6.162
+  "eng_share": 0.467,
+  "reward": 6.135
  },
  {
   "id": "69IToXxRiC0",
@@ -368,11 +368,11 @@
    0
   ],
   "age_24h": 33.2,
-  "avg_s": 18.0,
-  "avg_pct": 79.8,
-  "engaged": 140,
-  "eng_share": 0.306,
-  "reward": 5.582
+  "avg_s": 19.0,
+  "avg_pct": 84.7,
+  "engaged": 146,
+  "eng_share": 0.312,
+  "reward": 6.251
  },
  {
   "id": "WpOcK3sbS44",
@@ -403,11 +403,11 @@
    0
   ],
   "age_24h": 27.1,
-  "avg_s": 24.0,
-  "avg_pct": 69.4,
-  "engaged": 429,
-  "eng_share": 0.509,
-  "reward": 7.287
+  "avg_s": 23.0,
+  "avg_pct": 66.5,
+  "engaged": 494,
+  "eng_share": 0.508,
+  "reward": 7.069
  },
  {
   "id": "sE_lIANWiEM",
@@ -438,11 +438,11 @@
    0
   ],
   "age_24h": 33.7,
-  "avg_s": 22.0,
-  "avg_pct": 88.7,
-  "engaged": 162,
-  "eng_share": 0.395,
-  "reward": 6.461
+  "avg_s": 21.0,
+  "avg_pct": 85.8,
+  "engaged": 212,
+  "eng_share": 0.404,
+  "reward": 6.827
  },
  {
   "id": "63g25EzAkUI",
@@ -475,7 +475,12 @@
    5,
    0
   ],
-  "age_24h": 39.0
+  "age_24h": 39.0,
+  "avg_s": 10.0,
+  "avg_pct": 44.8,
+  "engaged": 161,
+  "eng_share": 0.461,
+  "reward": 4.514
  },
  {
   "id": "TRZi1jMmXSk",
@@ -507,7 +512,12 @@
    1,
    0
   ],
-  "age_24h": 28.9
+  "age_24h": 28.9,
+  "avg_s": 15.0,
+  "avg_pct": 50.6,
+  "engaged": 29,
+  "eng_share": 0.46,
+  "reward": 4.677
  },
  {
   "id": "BvOMJOJbpvk",
@@ -564,7 +574,7 @@
   },
   "script": "343",
   "title": "Why Does One Nostril Always Feel Blocked? #humanbodyfacts #shorts",
-  "views": 841,
+  "views": 959,
   "views_24h": 841,
   "eng_24h": [
    3,

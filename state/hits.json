@@ -6,15 +6,6 @@
   "hits": [],
   "flops": [
    {
-    "id": "i0cu8xBcM98",
-    "title": "",
-    "script_id": null,
-    "views": 1141,
-    "engaged": 236,
-    "x": 0.5,
-    "published": "2026-12-16T19:26:30.705584+00:00"
-   },
-   {
     "id": "Fz84t1vnk9E",
     "title": "",
     "script_id": null,
@@ -42,15 +33,6 @@
     "published": "2026-12-17T14:35:40.526910+00:00"
    },
    {
-    "id": "Cco8qaiD3_s",
-    "title": "",
-    "script_id": null,
-    "views": 519,
-    "engaged": 231,
-    "x": 0.5,
-    "published": "2026-12-17T19:40:09.003674+00:00"
-   },
-   {
     "id": "7ll8h5_pm9A",
     "title": "",
     "script_id": null,
@@ -62,8 +44,8 @@
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 478,
-  "last_updated": "2026-12-26T09:09:34.175677+00:00"
+  "baseline_engaged": 461.5,
+  "last_updated": "2026-12-26T11:43:09.990180+00:00"
  },
  "facts": {
   "baseline": 572.5,
@@ -76,7 +58,7 @@
     "script_id": null,
     "views": 1989,
     "engaged": 898,
-    "x": 6.4,
+    "x": 6.2,
     "published": "2026-12-17T22:49:24.801274+00:00"
    },
    {
@@ -85,7 +67,7 @@
     "script_id": "182",
     "views": 1109,
     "engaged": 564,
-    "x": 4.0,
+    "x": 3.9,
     "published": "2026-12-19T06:06:02.017954+00:00"
    },
    {
@@ -93,8 +75,8 @@
     "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts",
     "script_id": "152",
     "views": 969,
-    "engaged": 429,
-    "x": 3.1,
+    "engaged": 494,
+    "x": 3.4,
     "published": "2026-12-22T07:32:28.967044+00:00"
    }
   ],
@@ -123,7 +105,7 @@
     "script_id": "181",
     "views": 237,
     "engaged": 65,
-    "x": 0.5,
+    "x": 0.4,
     "published": "2026-12-18T20:27:03.371609+00:00"
    },
    {
@@ -138,8 +120,8 @@
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 140,
-  "last_updated": "2026-12-26T09:09:34.655817+00:00"
+  "baseline_engaged": 145.5,
+  "last_updated": "2026-12-26T11:43:10.445913+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -148,7 +130,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-26T09:09:34.751242+00:00"
+  "last_updated": "2026-12-26T11:43:10.549466+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -157,6 +139,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-26T09:09:34.812732+00:00"
+  "last_updated": "2026-12-26T11:43:10.682144+00:00"
  }
 }

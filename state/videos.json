@@ -9,7 +9,7 @@
    "format": "flags"
   },
   "views": 1141,
-  "reward": 5.526,
+  "reward": 5.552,
   "avg_s": 39.0,
   "avg_pct": 57.1,
   "engaged": 236,
@@ -25,7 +25,7 @@
    "format": "flags"
   },
   "views": 789,
-  "reward": 4.99,
+  "reward": 5.013,
   "avg_s": 35.0,
   "avg_pct": 54.0,
   "engaged": 168,
@@ -42,7 +42,7 @@
    "format": "trivia"
   },
   "views": 491,
-  "reward": 5.302,
+  "reward": 5.319,
   "avg_s": 41.0,
   "avg_pct": 57.9,
   "engaged": 176,
@@ -59,7 +59,7 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.752,
+  "reward": 2.765,
   "avg_s": 20.0,
   "avg_pct": 26.2,
   "engaged": 47,
@@ -77,7 +77,7 @@
    "format": "trivia"
   },
   "views": 519,
-  "reward": 5.352,
+  "reward": 5.378,
   "avg_s": 22.0,
   "avg_pct": 70.6,
   "engaged": 231,
@@ -95,7 +95,7 @@
    "format": "trivia"
   },
   "views": 442,
-  "reward": 4.634,
+  "reward": 4.64,
   "avg_s": 20.0,
   "avg_pct": 57.3,
   "engaged": 173,
@@ -111,7 +111,7 @@
    "format": "emoji"
   },
   "views": 1077,
-  "reward": 6.63,
+  "reward": 6.627,
   "avg_s": 22.0,
   "avg_pct": 76.7,
   "engaged": 533,
@@ -142,7 +142,7 @@
    2
   ],
   "age_24h": 43.1,
-  "reward": 6.787,
+  "reward": 6.796,
   "avg_s": 26.0,
   "avg_pct": 79.2,
   "engaged": 672,
@@ -173,7 +173,7 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.485,
+  "reward": 5.51,
   "avg_s": 39.0,
   "avg_pct": 55.0,
   "engaged": 330,
@@ -204,7 +204,7 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.7,
+  "reward": 5.727,
   "avg_s": 29.0,
   "avg_pct": 47.8,
   "engaged": 518,
@@ -239,7 +239,7 @@
    0
   ],
   "age_24h": 31.1,
-  "reward": 4.805,
+  "reward": 4.93,
   "avg_s": 21.0,
   "avg_pct": 49.7,
   "engaged": 371,
@@ -271,10 +271,10 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.624,
+  "reward": 6.613,
   "avg_s": 25.0,
-  "avg_pct": 78.5,
-  "engaged": 478,
+  "avg_pct": 78.4,
+  "engaged": 477,
   "eng_share": 0.458
  },
  {
@@ -305,11 +305,11 @@
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.45,
+  "reward": 6.476,
   "avg_s": 37.0,
   "avg_pct": 60.4,
-  "engaged": 507,
-  "eng_share": 0.436
+  "engaged": 513,
+  "eng_share": 0.438
  },
  {
   "id": "v7fDnK94-A0",
@@ -338,10 +338,10 @@
    0
   ],
   "age_24h": 38.1,
-  "reward": 8.007,
+  "reward": 7.983,
   "avg_s": 31.0,
-  "avg_pct": 105.6,
-  "engaged": 487,
+  "avg_pct": 105.2,
+  "engaged": 486,
   "eng_share": 0.435
  },
  {
@@ -372,11 +372,11 @@
    0
   ],
   "age_24h": 31.8,
-  "reward": 6.411,
+  "reward": 6.409,
   "avg_s": 22.0,
   "avg_pct": 69.8,
-  "engaged": 630,
-  "eng_share": 0.548
+  "engaged": 629,
+  "eng_share": 0.547
  },
  {
   "id": "gn997ZO9p8g",
@@ -409,10 +409,10 @@
   ],
   "age_24h": 36.2,
   "avg_s": 36.0,
-  "avg_pct": 57.4,
-  "engaged": 598,
-  "eng_share": 0.537,
-  "reward": 6.494
+  "avg_pct": 58.4,
+  "engaged": 617,
+  "eng_share": 0.54,
+  "reward": 6.582
  },
  {
   "id": "8xUlvgCdrvc",
@@ -443,10 +443,10 @@
   ],
   "age_24h": 31.1,
   "avg_s": 20.0,
-  "avg_pct": 70.2,
-  "engaged": 568,
-  "eng_share": 0.508,
-  "reward": 6.159
+  "avg_pct": 70.3,
+  "engaged": 590,
+  "eng_share": 0.513,
+  "reward": 6.088
  },
  {
   "id": "CG4O57TAc_E",
@@ -477,10 +477,10 @@
   ],
   "age_24h": 36.8,
   "avg_s": 20.0,
-  "avg_pct": 52.9,
-  "engaged": 212,
-  "eng_share": 0.525,
-  "reward": 5.02
+  "avg_pct": 52.0,
+  "engaged": 375,
+  "eng_share": 0.543,
+  "reward": 5.005
  },
  {
   "id": "a3JV0XbkyW4",
@@ -512,11 +512,11 @@
    1
   ],
   "age_24h": 30.6,
-  "avg_s": 38.0,
-  "avg_pct": 58.8,
-  "engaged": 254,
-  "eng_share": 0.488,
-  "reward": 6.233
+  "avg_s": 36.0,
+  "avg_pct": 56.4,
+  "engaged": 446,
+  "eng_share": 0.498,
+  "reward": 6.117
  },
  {
   "id": "JAHMTIKSFdU",
@@ -545,7 +545,12 @@
    4,
    0
   ],
-  "age_24h": 42.1
+  "age_24h": 42.1,
+  "avg_s": 21.0,
+  "avg_pct": 63.7,
+  "engaged": 390,
+  "eng_share": 0.519,
+  "reward": 5.689
  },
  {
   "id": "sS20OLvo9Fg",
@@ -575,7 +580,12 @@
    6,
    1
   ],
-  "age_24h": 33.3
+  "age_24h": 33.3,
+  "avg_s": 18.0,
+  "avg_pct": 75.4,
+  "engaged": 515,
+  "eng_share": 0.524,
+  "reward": 6.432
  },
  {
   "id": "gXLZCKEHntg",
@@ -629,7 +639,7 @@
    "first_clip": null
   },
   "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9",
-  "views": 1322,
+  "views": 1326,
   "views_24h": 1322,
   "eng_24h": [
    5,
