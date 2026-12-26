@@ -86,12 +86,13 @@ def strands(P, D, U, L, W, C, m, bend=0.0, name="straw", rings=3, seg=3, tip=1.0
     return mesh(name, v, F.astype(np.int32), m, cc, parent)
 
 
-def scatter(protos, pos, rot, size, pick=None, parent=None, name="many"):
+def scatter(protos, pos, rot, size, pick=None, parent=None, name="many", old=None):
     """Copies of patterns on points without extra memory. protos: hidden objects, rot: turns (x, y, z), size: one number or three per point."""
     n = len(pos); size = np.asarray(size, float); size = np.repeat(size[:, None], 3, 1) if size.ndim == 1 else size
     pick = np.random.RandomState(1).randint(0, len(protos), n) if pick is None else pick
     me = bpy.data.meshes.new(name); me.vertices.add(n); me.vertices.foreach_set("co", np.asarray(pos, np.float32).ravel())
     for k, v in (("rot", rot), ("size", size)): me.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.asarray(v, np.float32).ravel())
+    if old is not None: me.attributes.new("old", "FLOAT", "POINT").data.foreach_set("value", np.asarray(old, np.float32))
     me.attributes.new("pick", "INT", "POINT").data.foreach_set("value", np.asarray(pick, np.int32)); o = link(bpy.data.objects.new(name, me), parent)
     c = bpy.data.collections.new(name + "_p")
     for i, p in enumerate(protos): p.name = f"{name}_{i:03d}"; c.objects.link(p)
@@ -131,9 +132,13 @@ def attr(N, k, out="Vector"): return N.n("Attribute", attribute_name=k).outputs[
 def dull(N, c, k=.65): return mix(N, N.math("MULTIPLY", N.n("LightPath").outputs["Is Diffuse Ray"], k), c, (.155, .150, .115, 1))   # the lawn throws less green light on faces than it really would
 
 
+OLD = (.55, .50, .53)   # what a bale loses when it has stood outside for a year
+
+
 @memo
 def straw_mat(glow=.30):
-    N = Nodes("straw"); c = tint(N, attr(N, "Col", "Color"), N.n("ObjectInfo").outputs["Random"], .72, 1.12)
+    N = Nodes("straw"); c = tint(N, attr(N, "Col", "Color"), N.n("ObjectInfo").outputs["Random"], .80, 1.08)
+    old = N.n("Attribute", attribute_name="old", attribute_type="INSTANCER").outputs["Fac"]; c = mix(N, old, c, mix(N, 1.0, c, (*OLD, 1), "MULTIPLY"))   # weathered bales, see scatter(old=...)
     p = N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .42, "Specular IOR Level": .45}); t = N.n("BsdfTranslucent", {"Color": c}); return N.done(N.n("MixShader", {0: glow, 1: p.outputs[0], 2: t.outputs[0]}))
 
 
@@ -197,6 +202,22 @@ def vinyl(c=None, rough=.38, coat=.25, sss=0.0, spec=.5):   # smooth toy surface
 
 
 @memo
+def skin_mat(stubble=0.0):   # blotches, tiny pores, on the head a day of beard along the jaw
+    N = Nodes("skin"); v = attr(N, "rest"); c = attr(N, "Col", "Color"); a = noise(N, v, 9, 4); b = noise(N, v, 55, 4); c = tint(N, c, b, .93, 1.07); c = mix(N, ramp(N, a, [(.42, 0.0), (.66, .30)]), c, rgb("#cf6f54")); h = noise(N, v, 170, 3)
+    if stubble:
+        x, y, z = N.n("SeparateXYZ", {0: v}).outputs; ax = N.math("ABSOLUTE", x); top = N.math("MULTIPLY_ADD", N.math("POWER", ax, 2.0), 1.5, .115); m = N.n("MapRange", {0: N.math("SUBTRACT", z, top), 1: -.035, 2: .035, 3: 1.0, 4: 0.0}, clamp=True).outputs[0]; m = N.math("MULTIPLY", m, N.n("MapRange", {0: y, 1: .06, 2: .12, 3: 1.0, 4: 0.0}, clamp=True).outputs[0])
+        d = ramp(N, noise(N, v, 210, 1), [(.50, .30), (.60, 1.0)]); c = mix(N, N.math("MULTIPLY", N.math("MULTIPLY", m, d), stubble), c, rgb("#54392e"))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .50, "Specular IOR Level": .42, "Subsurface Weight": .14, "Subsurface Radius": (1, .35, .2), "Subsurface Scale": .02, "Normal": bump(N, h, .16, .003)}))
+
+
+@memo
+def boot_mat(mud=.13):   # rubber boot, wet mud up to the ankle and dried splashes above it
+    N = Nodes("boot"); v = attr(N, "rest"); z = N.n("SeparateXYZ", {0: v}).outputs[2]; n = noise(N, v, 16, 5); e = N.math("ADD", N.math("SUBTRACT", mud, z), N.math("MULTIPLY", N.math("SUBTRACT", n, .5), .22)); m = N.n("MapRange", {0: e, 1: -.006, 2: .010}, clamp=True).outputs[0]
+    m = N.math("MAXIMUM", m, N.math("MULTIPLY", ramp(N, noise(N, v, 48, 2), [(.66, 0.0), (.69, .85)]), N.n("MapRange", {0: z, 1: .14, 2: .30, 3: 1.0, 4: 0.0}, clamp=True).outputs[0])); g = noise(N, v, 60, 4)
+    return N.done(N.n("BsdfPrincipled", {"Base Color": mix(N, m, tint(N, attr(N, "Col", "Color"), n, .8, 1.15), tint(N, rgb("#5a4128"), g, .6, 1.3)), "Roughness": N.math("MULTIPLY_ADD", m, .5, .30), "Coat Weight": N.math("MULTIPLY_ADD", m, -.4, .4), "Normal": bump(N, N.math("MULTIPLY", m, N.math("ADD", g, .8)), .7, .010)}))
+
+
+@memo
 def shirt_mat(base="#c3201c", dark="#3a0d14", line="#f4dfae", R=.40, period=.0967):
     """Checks that follow the body: around it (angle times R) and along it. 2 pi R / period must be a whole number or the check breaks at the back."""
     N = Nodes("shirt"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; k = max(1, round(2 * PI * R / period))
@@ -208,10 +229,12 @@ def shirt_mat(base="#c3201c", dark="#3a0d14", line="#f4dfae", R=.40, period=.096
 
 
 @memo
-def denim_mat(c=None, wear=.8):
+def denim_mat(c=None, wear=.8, hem=0.0):   # hem: from this far down the trouser leg it gets muddy
     N = Nodes("denim"); v = attr(N, "rest"); b = attr(N, "Col", "Color") if c is None else rgb(c); x, y, z = N.n("SeparateXYZ", {0: v}).outputs
     tw = N.n("TexWave", {"Vector": v, "Scale": 70.0, "Distortion": .5, "Detail": 1.0}, bands_direction="DIAGONAL").outputs[1]; n = noise(N, v, 8, 5)
-    k = tint(N, b, n, 1 - .35 * wear, 1 + .45 * wear); k = tint(N, k, noise(N, v, 1, 4, (260, 260, 60)), .62, 1.36); return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .85, "Specular IOR Level": .2, "Sheen Weight": .15, "Normal": bump(N, N.math("ADD", N.math("MULTIPLY", tw, .10), N.math("MULTIPLY", noise(N, v, 200, 4), 1.0)), .55, .004)}))
+    k = tint(N, b, n, 1 - .35 * wear, 1 + .45 * wear); k = tint(N, k, noise(N, v, 1, 4, (260, 260, 60)), .62, 1.36); k = mix(N, ramp(N, noise(N, v, 5.5, 6), [(.52, 0.0), (.80, .22 * wear)]), k, rgb("#8c98a8")); k = mix(N, ramp(N, noise(N, v, 3.1, 6, dis=.8), [(.52, 0.0), (.72, .55 * wear)]), k, rgb("#4a4236"))
+    if hem: m = N.n("MapRange", {0: N.math("MULTIPLY_ADD", noise(N, v, 13, 6), .34, N.math("SUBTRACT", z, hem + .17)), 1: -.03, 2: .09, 3: 0.0, 4: .85}, clamp=True).outputs[0]; k = mix(N, m, k, tint(N, rgb("#5f4a30"), n, .6, 1.35))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .85, "Specular IOR Level": .2, "Sheen Weight": .15, "Normal": bump(N, N.math("ADD", N.math("MULTIPLY", tw, .10), N.math("MULTIPLY", noise(N, v, 200, 4), 1.0)), .55, .004)}))
 
 
 @memo
@@ -228,7 +251,7 @@ def glow_mat(c, s): return K.glowing(c, s)
 STRAW = ["#ffd868", "#f9bf45", "#ffefae", "#eda935", "#f6c152", "#d99431", "#ffe28a", "#cfa648"]
 
 
-def straw_colours(r, n): c = pal(STRAW)[r.choice(len(STRAW), n, p=[.19, .19, .13, .14, .14, .09, .09, .03])]; return c * r.uniform(.80, 1.16, (n, 1))
+def straw_colours(r, n): c = pal(STRAW)[r.choice(len(STRAW), n, p=[.19, .19, .13, .14, .14, .09, .09, .03])]; return c * r.uniform(.80, 1.16, (n, 1)) * [1.08, .93, .78]
 
 
 @memo
@@ -271,17 +294,17 @@ def join(obs, name="joined"):   # one mesh out of several, keeps the materials
 
 
 def bale(loc=(0, 0, 0), e=(0, 0, 0), kind=0, parent=None, size=1.0):   # one bale that can be moved, loc = its middle
-    p = bale_patterns()[kind % 4]; o = link(bpy.data.objects.new("bale", p.data), parent); o.location, o.rotation_euler, o.scale = loc, e, (size,) * 3; return o
+    p = bale_patterns()[kind % 4]; o = link(bpy.data.objects.new("bale", p.data), parent); o.location, o.rotation_euler, o.scale = loc, e, size if hasattr(size, "__len__") else (size,) * 3; return o
 
 
-def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H=.42, step=0, skip=(), ends=.25):
-    """Wall of stacked bales. gap: (x from, x to, lowest row that is open). step: how many bales shorter every row gets at the right end. x1: right end, one number or one per row. extra: ((x, y, z, turn), ...) loose ones. skip: ((row, number), ...)."""
+def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H=.42, step=0, skip=(), ends=.25, old=0.0):
+    """Wall of stacked bales. L, W, H: size of one bale. old: 0 fresh to 1 weathered, one number or (low, high). gap: (x from, x to, lowest row that is open[, highest]). step: how many bales shorter every row gets at the right end. x1: right end, one number or one per row. extra: ((x, y, z, turn), ...) loose ones. skip: ((row, number), ...)."""
     r = np.random.RandomState(seed); P, R = [], []
     for k in range(rows):
         x = x0 - (.5 * L if k % 2 else 0); i = 0
         while x < (x1[k] if hasattr(x1, "__len__") else x1 - step * k * L):
             a, b = x, x + L
-            if gap and k >= gap[2]:   # no bale may stand in the hole: move to its edge, half bales fill up
+            if gap and gap[2] <= k <= (gap[3] if len(gap) > 3 else rows):   # no bale may stand in the hole: move to its edge, half bales fill up
                 if a < gap[0] < b: x = gap[1]; P += [((a + gap[0]) / 2, y, H * (k + .5), (gap[0] - a) / L)] if gap[0] - a > .3 * L else []; R += [(0, 0, 0)] if gap[0] - a > .3 * L else []; continue
                 if gap[0] <= a < gap[1]: x = gap[1]; continue
             if (k, i) not in skip:
@@ -291,7 +314,7 @@ def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H
                 else: P.append(((a + b) / 2 + r.normal() * .010, y + r.normal() * .045, z, .975)); R.append((r.normal() * .022, r.normal() * .016, r.normal() * .05 + (PI if r.rand() < .5 else 0)))
             x += L; i += 1
     for q in extra: P.append((*q[:3], 1)); R.append(q[3:] if len(q) == 6 else (0, 0, q[3]))
-    P = np.array(P, float); return scatter(bale_patterns(), P[:, :3], np.array(R, float), np.stack([P[:, 3], P[:, 3] * 0 + 1, P[:, 3] * 0 + .95], 1), r.randint(0, 4, len(P)), name="wall")
+    P = np.array(P, float); return scatter(bale_patterns(), P[:, :3], np.array(R, float), np.stack([P[:, 3] * L * .985, P[:, 3] * 0 + W / .5, P[:, 3] * 0 + .93 * H / .42], 1), r.randint(0, 4, len(P)), name="wall", old=r.uniform(*(old if hasattr(old, "__len__") else (old, old)), len(P)))
 
 
 def loose_straw(spots, seed=5, name="loose", z=0.0, thick=1.0):
@@ -304,6 +327,14 @@ def loose_straw(spots, seed=5, name="loose", z=0.0, thick=1.0):
 
 def flying_straw(at, spread=(.5, .35, .3), n=60, seed=9, name="flying"):   # stalks in the air, for a knock or a shove
     r = np.random.RandomState(seed); P = V(at) + np.clip(r.normal(size=(n, 3)), -2, 2) * spread; D = r.normal(size=(n, 3)); return strands(P, D, np.tile(-Z3, (n, 1)), r.uniform(.05, .17, n), r.uniform(.003, .005, n), straw_colours(r, n), straw_mat(), r.uniform(0, .008, n), name=name, rings=5)
+
+
+def straw_heap(loc, r=(.2, .2, .1), n=220, seed=3, hang=.12, parent=None, core=True, name="heap"):
+    """An armful of straw thrown on top of something. r: half size, hang: how far the stalks at the edge droop."""
+    q = np.random.RandomState(seed); n = int(n * max(.5, QUAL["straw"])); a = q.uniform(0, 2 * PI, n); d = q.rand(n) ** .6; e = np.c_[np.cos(a), np.sin(a)]; P = np.c_[e[:, 0] * d * r[0], e[:, 1] * d * r[1], r[2] * (1 - d ** 2) * q.uniform(.55, 1.15, n)]
+    D = np.c_[q.normal(size=(n, 2)) * .8 + e * d[:, None], q.normal(size=n) * .25 - d ** 3 * 1.1 * q.rand(n)]; P[:, 2] -= d ** 4 * hang * q.rand(n); o = strands(P + V(loc), D, np.tile(-Z3, (n, 1)), q.uniform(.10, .24, n), q.uniform(.0024, .0042, n), straw_colours(q, n), straw_mat(), q.uniform(.005, .03, n), rings=5, name=name, parent=parent)
+    if core: K.ball((r[0] * .72, r[1] * .72, r[2] * .75), core_mat(), V(loc) + [0, 0, r[2] * .05], parent=parent, n=16)
+    return o
 
 
 def pitchfork(loc, e=(0, 0, 0), parent=None):   # lies along x, tines at +x
@@ -361,9 +392,9 @@ def stone_piece(size, loc, parent=None, e=(0, 0, 0), c="#cfc6b2", bev=.012):
     o = box(size, stone_mat(), loc, e, parent, bev); n = len(o.data.vertices); a = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col(c), 1), (n, 1)).astype(np.float32).ravel()); return o
 
 
-def tower(loc=(0, 0, 0), r=.75, h=3.7, seed=0, merlons=9, parent=None, slits=((-1.9, 2.75), (-1.2, 2.1)), hoops=(1.15, 2.35)):
+def tower(loc=(0, 0, 0), r=.75, h=3.7, seed=0, merlons=None, parent=None, slits=((-1.9, 2.75), (-1.2, 2.1)), hoops=(1.15, 2.35)):
     """Round tower built on an old grain silo: laid stone, two steel hoops of the silo still showing, overhanging battlements. h = floor of the battlements."""
-    g = empty(loc, parent=parent); rnd = np.random.RandomState(seed + 40); K.cyl(r - .02, h, K.mat("#4a4338", .95), parent=g); put = lambda u, z, o: np.array([(r + o) * math.cos(u), (r + o) * math.sin(u), z])
+    merlons = merlons or max(6, round(r * 12)); g = empty(loc, parent=parent); rnd = np.random.RandomState(seed + 40); K.cyl(r - .02, h, K.mat("#4a4338", .95), parent=g); put = lambda u, z, o: np.array([(r + o) * math.cos(u), (r + o) * math.sin(u), z])
     zs = [0]
     while zs[-1] < h - .05: zs.append(min(zs[-1] + rnd.uniform(.15, .21), h))
     stones(put, (0, 2 * PI, int(2 * PI * r / .27)), zs, seed=seed).parent = g
@@ -394,7 +425,7 @@ def stone_wall(x0, x1, h, y=0.0, d=.30, seed=1, merlon=.30, parent=None):   # st
 def lit_window(w=.8, h=.75, loc=(0, 0, 0), parent=None, power=5.0, diamonds=.105, curtains="#b3202c"):
     """Leaded window with a warm room behind it: a real hollow, so it stays deep when the camera moves."""
     g = empty(loc, parent=parent); d = .28; N = Nodes("room"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; f = N.math("SQRT", N.math("ADD", N.math("POWER", N.math("DIVIDE", x, w * .62), 2.0), N.math("POWER", N.math("DIVIDE", N.math("ADD", z, -h * .12), h * .62), 2.0)))
-    c = ramp(N, f, [(0, "#fff0b8"), (.35, "#ffc759"), (.75, "#f5922c"), (1.0, "#a84a12")]); room = N.done(N.n("Emission", {"Color": c, "Strength": power}))
+    c = ramp(N, f, [(0, "#ffd890"), (.35, "#ffa63a"), (.75, "#ea7420"), (1.0, "#9a3c10")]); room = N.done(N.n("Emission", {"Color": c, "Strength": power}))
     mesh("room", [(-w / 2, d, -h / 2), (w / 2, d, -h / 2), (w / 2, d, h / 2), (-w / 2, d, h / 2)], [(0, 1, 2, 3)], room, None, g)
     for a, b in (((-w / 2, -h / 2), (-w / 2, h / 2)), ((w / 2, h / 2), (w / 2, -h / 2)), ((-w / 2, h / 2), (w / 2, h / 2)), ((w / 2, -h / 2), (-w / 2, -h / 2))): mesh("side", [(a[0], 0, a[1]), (b[0], 0, b[1]), (b[0], d, b[1]), (a[0], d, a[1])], [(0, 1, 2, 3)], glow_mat("#d9771f", power * .30), None, g)
     if curtains:
@@ -447,6 +478,12 @@ def tudor(x0=-1.0, x1=1.0, floor=1.95, eave=2.75, peak=3.75, depth=2.2, parent=N
     return g
 
 
+def bay(x, z, w=1.0, h=.76, y=-.46, power=5.0, parent=None):   # bay window that stands out from the front, with brick round it
+    g = empty((x, y, z), parent=parent); lit_window(w, h, (0, 0, 0), g, power); m = brick_mat(); e = .30
+    for a in ((w / 2 + e / 2 + .07, 0, e, h + .4), (-w / 2 - e / 2 - .07, 0, e, h + .4), (0, h / 2 + .17, w + .2, .2), (0, -h / 2 - .27, w + .2, .4)): box((a[2], .10, a[3]), m, (a[0], .06, a[1]), parent=g, bev=.004)
+    return g
+
+
 def chimney(loc, h=1.3, parent=None):
     g = empty(loc, parent=parent); box((.34, .34, h), brick_mat(), (0, 0, h / 2), parent=g, bev=.006); box((.42, .42, .07), brick_mat(), (0, 0, h - .10), parent=g, bev=.008); box((.46, .46, .05), brick_mat(), (0, 0, h), parent=g, bev=.008)
     for x in (-.085, .085): lathe([(.05, 0), (.062, .02), (.05, .05), (.045, .2), (.058, .21), (.058, .24), (.04, .24), (.04, .1)], vinyl("#b5562f", .8, 0), (x, 0, h + .02), parent=g, n=20)
@@ -468,14 +505,15 @@ def cannon(loc=(0, 0, 0), e=(0, 0, 0), size=1.0, wheels=True, parent=None, tuft=
     return g
 
 
-def castle(loc=(0, 0, 0), x=(-1.55, 1.55), r=.72, h=(2.42, 2.52), wings=(1.6, 1.2), wing_h=1.95, window=(-.42, 1.40, .84, .80), flags=(1,), t=0.0, parent=None, power=5.0, floor=1.88, eave=2.28, peak=2.92, pole=1.46):
+def castle(loc=(0, 0, 0), x=(-1.55, 1.55), r=.72, h=(2.42, 2.52), wings=(1.6, 1.2), wing_h=1.95, window=(-.42, 1.40, .84, .80), flags=(1,), t=0.0, parent=None, power=5.0, floor=1.88, eave=2.28, peak=2.92, pole=1.46, flag_size=(.98, .56), flag_c="#c40a14", stack=True):
     """The whole house: Tudor front between two round towers, ramparts left and right. x, h: place and height of the two towers. wings: length of the ramparts, 0 = none."""
     g = empty(loc, parent=parent); tudor(x[0] + r * .72, x[1] - r * .72, parent=g, window=window, power=power, floor=floor, eave=eave, peak=peak)
     for i in (0, 1): tower((x[i], .30, 0), r, h[i], seed=i * 3, parent=g, slits=((-1.95, h[i] - .52), (-1.05, h[i] - 1.2)))
-    for i in flags: flag((x[i] - .10, .10, h[i]), t=t + i * .7, parent=g, turn=PI - .12, pole=pole)
+    for i in flags: flag((x[i] - .10, .10, h[i]), t=t + i * .7, parent=g, turn=PI - .12, pole=pole, w=flag_size[0], h=flag_size[1], c=flag_c)
     if wings[0]: stone_wall(x[0] - r - wings[0], x[0] - r * .9, wing_h, .25, parent=g)
     if wings[1]: stone_wall(x[1] + r * .9, x[1] + r + wings[1], wing_h, .25, seed=5, parent=g)
-    chimney((-.40, 1.0, peak - .85), 1.22, g); return g
+    if stack: chimney((-.40, 1.0, peak - .85) if stack is True else stack, 1.22, g)
+    return g
 
 
 # ================================================================ yard
@@ -567,7 +605,7 @@ def ground():
     return mesh("ground", v, np.stack([k, k + n, k + n + 1, k + 1], 1).astype(np.int32), ground_mat())
 
 
-def sky(sun=(-.72, -.68, .95), power=4.6, fill=1.0, warm="#fff0d6", clouds=None, seed=3, turn=0.0, zoom=1.0, blue=("#9cc8ee", "#3f86d6", "#1f5fb8"), size=.6):
+def sky(sun=(-.72, -.68, .95), power=4.6, fill=1.0, warm="#fff0d6", clouds=None, seed=3, turn=0.0, zoom=1.0, blue=("#a9cdec", "#5796d8", "#2c69b8"), size=.6):
     """Sun lamp and sky. sun: direction towards the sun. turn, zoom: which part of the clouds is in the picture. fill: how light the shadows are."""
     l = bpy.data.lights.new("sun", "SUN"); l.energy, l.color, l.angle = power, col(warm), math.radians(size); o = link(bpy.data.objects.new("sun", l)); o.rotation_euler = Vector(sun).to_track_quat("Z", "Y").to_euler()
     w = bpy.context.scene.world; t = w.node_tree; t.nodes.clear(); N = Nodes.__new__(Nodes); N.t = t; d = N.n("VectorMath", {0: N.n("TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; x, y, z = N.n("SeparateXYZ", {0: d}).outputs
@@ -578,7 +616,7 @@ def sky(sun=(-.72, -.68, .95), power=4.6, fill=1.0, warm="#fff0d6", clouds=None,
 
 
 # ================================================================ farmer
-SKIN, BLUSH, HAIR, DENIM, STITCH, BOOT = "#eda287", "#e4584c", "#6e3312", "#1f4f9e", "#e9b65a", "#1f5a34"
+SKIN, BLUSH, HAIR, DENIM, STITCH, BOOT = "#eda287", "#e4584c", "#5e2f16", "#2a4a7c", "#c9a05a", "#2a4a30"
 
 
 class Tube:
@@ -605,16 +643,16 @@ class Farmer:
     REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None)
     FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0)
 
-    def __init__(s, shirt=("#c3201c", "#3a0d14", "#f4dfae"), denim=DENIM, boots=BOOT, head_size=1.12, h=.0065):
-        s.p, s.f, s.k, h = dict(s.REST), dict(s.FACE), head_size, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth = []
+    def __init__(s, shirt=("#a8281f", "#35101a", "#e6d2a6"), denim=DENIM, boots=BOOT, head_size=1.06, h=.0065, leg=.17):
+        s.p, s.f, s.k, s.leg, h = dict(s.REST), dict(s.FACE), head_size, leg, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth = []
         s.torso, s.head = empty(), empty(); s._torso(denim, h); s._head(h); s.hands, s.boots, s.arms, s.legs, s.cuffs = {}, {}, {}, {}, {}
         for q, sg in (("l", 1), ("r", -1)):
-            s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim), seg=32); s.cuffs[q] = K.lathe([(.086, -.035), (.103, -.032), (.106, 0), (.103, .032), (.084, .035)], s.sleeve, n=32)
+            s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim, hem=.47), seg=32); s.cuffs[q] = K.lathe([(.086, -.035), (.103, -.032), (.106, 0), (.103, .032), (.084, .035)], s.sleeve, n=32)
         s.face(); s.pose()
 
     # ---- body
     def _torso(s, denim, h):
-        B = Clay("#c3201c"); B.add(ell((0, -.045, .74), (.400, .405, .335))); B.add(rbox((0, .0, .98), (.345, .235, .20), .17), k=.16); s.body = B
+        B = Clay("#c3201c"); B.add(ell((0, -.045, .74), (.380, .382, .330))); B.add(rbox((0, .0, .98), (.345, .235, .20), .17), k=.16); s.body = B
         o = B.mesh(s.shirt, h * 1.2, s.torso, "shirt"); D = Clay(denim); up = lambda P: P[:, 2]; g = free(lambda P: B.field(P) - .016, [-.5, -.5, .3], [.5, .5, 1.3])
         bibz = lambda P: np.where(P[:, 1] < 0, 1.02, .93); w_ = lambda P: np.where(P[:, 1] < 0, .205, .17)
         def region(P):   # trousers up to the waist, a bib in front, a smaller piece at the back, two straps
@@ -631,14 +669,14 @@ class Farmer:
         Q = Clay(denim)
         for sg in (-1, 1): Q.add(both(fr, rbox((sg * .17, .4, .66), (.085, .4, .085), .025)), denim)
         Q.tint(free(lambda P_: np.minimum(*[np.abs(rbox((sg * .17, .4, .66), (.085, .4, .085), .025).f(P_) + .011) for sg in (-1, 1)]) - .0034, [-1] * 3, [1.5] * 3), STITCH, .0025, .9); Q.mesh(denim_mat(), h, s.torso, "back pockets")
-        C = Clay("#c3201c"); C.add(K.ring((0, -.02, 1.150), .150, .038, (.10, 0, 0), (1.12, .95))); C.mesh(s.shirt, h, s.torso, "collar")
+        C = Clay("#c3201c"); C.add(K.ring((0, -.02, 1.150), .150, .038, (.10, 0, 0), (1.12, .95))); C.mesh(s.shirt, h, s.torso, "collar"); N_ = Clay(SKIN); N_.add(cap((0, -.015, 1.06), (0, -.045, 1.31), .128, .118)); N_.mesh(skin_mat(), h, s.torso, "neck")
 
     # ---- head: origin at the bottom of the head
-    def _head(s, h):
+    def _head(s, h, stubble=.62):
         H = Clay(SKIN); H.add(rbox((0, 0, .275), (.292, .245, .280), .165, taper=.05)); H.near = 0; h0 = H.ops[0][1]
         for sg in (-1, 1): H.add(ell((sg * .175, -.175, .155), (.105, .085, .085)), k=.09); H.add(ell((sg * .300, .02, .245), (.040, .062, .080), (0, 0, -sg * .25)), k=.02); H.cut(ell((sg * .336, -.012, .248), (.022, .034, .050)), "#d98a6c", k=.02)
         for sg in (-1, 1): H.tint(free(lambda P, sg=sg: np.linalg.norm((P - [sg * .195, -.25, .165]) / [1, 2, .8], axis=1) - .040, [-1] * 3, [1] * 3), BLUSH, .11, .75)
-        s.H = H; g = s.head; s.skin = vinyl(None, .42, .18, .22); H.mesh(s.skin, h, g, "head")
+        s.H = H; g = s.head; s.skin = skin_mat(); H.mesh(skin_mat(stubble), h, g, "head")
         nose = Clay("#e88d70"); nose.add(ell((0, -.285, .225), (.064, .060, .056))); nose.tint(ell((0, -.33, .215), (.05, .03, .04)), "#e06a55", .06, .7); nose.mesh(s.skin, h * .8, g, "nose")
         hair = vinyl(HAIR, .5, .1); M = Clay(HAIR)
         for sg in (-1, 1): M.add(K.path([(sg * .012, -.262, .180), (sg * .065, -.262, .176), (sg * .118, -.245, .152), (sg * .150, -.226, .150)], [.024, .035, .024, .008], .01), k=.012)
@@ -655,29 +693,29 @@ class Farmer:
         for sg in (-1, 1):
             e = empty((sg * .108, -.222, .300), (0, 0, sg * .10), g); s.eyes.append(e); K.ball((.083, .046, .098), wh, parent=e, n=48); s.pupils.append(K.ball(1, bl, parent=e, n=32)); s.glints.append(K.ball(.0095, gl, parent=e, n=12)); L = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = L.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d98e70"), 1), (len(L.data.vertices), 1)).astype(np.float32).ravel()); s.lids.append(L)
             b = empty((0, 0, 0), parent=g); tb = Clay(HAIR); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
-        s.sweat = []
+        s.sweat = []; q = np.random.RandomState(11); n = 9; a = q.uniform(-2.6, .4, n); d = q.uniform(.4, .95, n); P = np.c_[np.cos(a) * d * .27, np.sin(a) * d * .25, .706 - .070 * d ** 2]; strands(P, np.c_[q.normal(size=(n, 2)), q.normal(size=n) * .18], np.tile(-Z3, (n, 1)), q.uniform(.07, .15, n), q.uniform(.0026, .0038, n), straw_colours(q, n), straw_mat(), .02, rings=5, parent=g, name="caught")
 
     def _hand(s, sg, h):
         c = Clay(SKIN); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.03, 0), (0, .05, 0), .050, .048), k=.03)
-        for i, l in enumerate((.052, .066, .062, .044)): x = sg * (.050 - i * .033); c.add(cap((x * .95, .12, 0), (x * 1.18, .138 + l, -.004), .0235, .0205), k=.012)
-        c.add(cap((sg * .045, .05, -.004), (sg * .108, .115, -.008), .028, .022), k=.02); c.tint(ell((0, .21, 0), (.12, .035, .06)), "#e98d70", .05, .5); return c.mesh(s.skin, h * .8, None, "hand")
+        for i, l in enumerate((.052, .066, .062, .044)): x = sg * (.051 - i * .034); c.add(K.path([(x * .95, .12, 0), (x * 1.22, .125 + l * .62, .004), (x * 1.42, .132 + l * 1.15, -.016)], [.0235, .0225, .0195], .008), k=.007)   # spread, the tips dig in a little
+        c.add(K.path([(sg * .040, .035, -.004), (sg * .100, .072, -.004), (sg * .128, .130, -.012)], [.032, .028, .022], .01), k=.02); c.tint(ell((0, .21, 0), (.12, .035, .06)), "#e98d70", .05, .5); return c.mesh(s.skin, h * .8, None, "hand")
 
     def _boot(s, color, h):
         c = Clay(color); c.add(cap((0, .02, .07), (0, .015, .30), .096, .118)); c.add(ell((0, -.085, .070), (.098, .170, .080)), k=.06); c.add(ell((0, .03, .06), (.092, .10, .07)), k=.05); c.cut(free(lambda P: P[:, 2] - .034, [-1] * 3, [1] * 3), k=.004)
-        c.tint(K.ring((0, .015, .285), .118, .016), "#17402a", .003); c.cut(cap((0, .015, .27), (0, .015, .5), .100, .108), "#0d1f15", k=.008); o = c.mesh(vinyl(None, .22, .7), h, None, "boot")
+        c.tint(K.ring((0, .015, .285), .118, .016), "#17402a", .003); c.cut(cap((0, .015, .27), (0, .015, .5), .100, .108), "#0d1f15", k=.008); o = c.mesh(boot_mat(), h, None, "boot")
         q = Clay("#141614"); q.add(both(free(lambda P: np.maximum(np.abs(P[:, 2] - .019) - .015, -9), [-.13, -.28, 0], [.13, .15, .04]), free(lambda P: np.minimum(ell((0, -.085, .02), (.104, .178, .2)).f(P * [1, 1, 0] + [0, 0, .02]), ell((0, .03, .02), (.098, .106, .2)).f(P * [1, 1, 0] + [0, 0, .02])), [-.13, -.28, 0], [.13, .15, .04]))); q.mesh(vinyl("#141614", .6, 0), h, o, "sole")
         b = K.box((.010, .026, .034), K.mat("#b9bcc0", .3, 1.0), (.124, .0, .235), parent=o, bev=.004); st = Clay("#17402a"); st.add(both(free(lambda P: cap((0, .02, .07), (0, .015, .30), .096, .118).f(P) - .007, [-.15, -.15, .2], [.15, .15, .27]), rbox((.1, .0, .235), (.10, .075, .011), .004))); st.mesh(vinyl("#143a24", .3, .5), h * .8, o, "strap"); return o
 
     # ---- put everything in place
     def pose(s, **kw):
-        p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); Y = turn(p["yaw"]); at = V(*p["at"], float(ground_z(*p["at"])) + p["z"]); hip = V(0, 0, .50); R = Y @ turn(0, p["lean"], p["side"]); T = lambda q: at + Y @ (hip - [0, 0, p["low"]]) + R @ (V(q) - hip); place(s.torso, R, T((0, 0, 0)))
-        n = T((0, -.03, 1.135)) + [0, 0, .045 * min(1, abs(p["lean"]) / 25)]
+        p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); Y = turn(p["yaw"]); at = V(*p["at"], float(ground_z(*p["at"])) + p["z"] + s.leg); hip = V(0, 0, .50); R = Y @ turn(0, p["lean"], p["side"]); T = lambda q: at + Y @ (hip - [0, 0, p["low"]]) + R @ (V(q) - hip); place(s.torso, R, T((0, 0, 0)))
+        n = T((0, -.050, 1.255)) + [0, 0, .030 * min(1, abs(p["lean"]) / 25)]
         if p["look_at"] is not None: d = unit(V(p["look_at"]) - n - [0, 0, .25 * s.k]); yaw = math.degrees(math.atan2(d[0], -d[1])); HR = turn(yaw + p["head"][0], -math.degrees(math.asin(d[2])) + p["head"][1], p["head"][2])
         else: HR = turn(p["yaw"] + p["head"][0], p["head"][1], p["head"][2])
         place(s.head, HR * s.k, n)
         for q, sg in (("l", 1), ("r", -1)):
             f = p["foot_" + q] or (*(at + Y @ V(sg * .17, .0, 0))[:2], p["yaw"] + sg * 14, 0, 0); f = tuple(f) + (0,) * (5 - len(f)); BR = turn(f[2]) @ turn(0, f[4]); toe = BR @ V(0, -.16, 0); b0 = V(f[0], f[1], float(ground_z(f[0], f[1])) + f[3]) - (V(0, 0, toe[2]) if f[4] else 0); place(s.boots[q], BR, b0)
-            a, c = T((sg * .150, -.02, .70)), b0 + BR @ V(0, .015, .255); mid = (a + c) / 2 + Y @ V(sg * .02, -.05, 0); s.legs[q].set([a, a * .6 + c * .4 + (mid - (a + c) / 2), c], [.200, .185, .150, .118, .104], Y @ V(0, -1, 0))
+            a, c = T((sg * .140, -.01, .76)), b0 + BR @ V(0, .015, .255); mid = (a + c) / 2 + Y @ V(sg * .02, -.05, 0); s.legs[q].set([a, a * .6 + c * .4 + (mid - (a + c) / 2), c], [.150, .196, .160, .124, .104], Y @ V(0, -1, 0))
             sh = T((sg * .225, .0, .985)); hd = p["hand_" + q]
             if hd is None: w = T((sg * .47, -.03, .60)); HRt = frame_(palm=Y @ V(-sg, 0, 0), finger=Y @ V(0, -.15, -1)); wrist = w; hint = Y @ V(sg * .3, .3, 0)
             else: HRt = frame_(palm=V(hd[1]), finger=V(hd[2])); wrist = V(hd[0]) - HRt @ V(0, .088, -.038) * 1.32; hint = Y @ V(sg * .4, .1, -1)
@@ -690,12 +728,12 @@ class Farmer:
         f = s.f; bad = set(kw) - set(f); assert not bad, bad; f.update(kw); lx, lz = f["look"]; pr = .036 * f["pupil"]
         for i, sg in enumerate((-1, 1)):
             e = s.eyes[i]; e.scale = (f["wide"],) * 3; x, z = lx * .040, lz * .048; y = -.046 * math.sqrt(max(0, 1 - (x / .083) ** 2 - (z / .098) ** 2)); nr = unit(V(x / .083 ** 2, y / .046 ** 2, z / .098 ** 2)); s.pupils[i].location = (x, y + .004, z); s.pupils[i].scale = (pr, .009, pr * 1.08); s.pupils[i].rotation_euler = (math.asin(np.clip(-nr[2], -1, 1)) * -1, 0, math.atan2(nr[0], -nr[1])); s.glints[i].location = (x + .012, y - .009, z + .015)
-            L = s.lids[i]; L.hide_render = f["lid"] <= 0; L.location = (0, .006, .185 * (1 - f["lid"])); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .112, -.262, .420 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
+            L = s.lids[i]; L.hide_render = f["lid"] <= 0; lh = lerp(.058, .103, max(0, f["lid"])); L.scale = (.088, .051, lh); L.location = (0, .006, .185 * (1 - f["lid"]) - .103 + lh); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .112, -.262, .420 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
         for o in s._mouth: bpy.data.objects.remove(o)
         s._mouth = s._make_mouth(f["mouth"])
         for o in s.sweat: bpy.data.objects.remove(o)
         s.sweat = []; N = K.mat("#bfe9ff", .06, trans=.25, ior=1.33, coat=1.0, emit=.10)
-        for x, y, z, r in [(-.246, -.190, .375, .027), (.268, -.140, .345, .026), (.250, -.190, .225, .018)][:f["drops"]]: s.sweat.append(lathe([(.0005, r * 2.6), (r * .28, r * 1.7), (r * .75, r * .7), (r, 0), (r * .8, -r * .62), (r * .4, -r * .93), (.0005, -r)], N, (x, y, z), parent=s.head, n=20))
+        for x, y, z, r in [(.236, -.207, .345, .022), (-.246, -.190, .375, .027), (-.262, -.170, .225, .018)][:f["drops"]]: s.sweat.append(lathe([(.0005, r * 2.6), (r * .28, r * 1.7), (r * .75, r * .7), (r, 0), (r * .8, -r * .62), (r * .4, -r * .93), (.0005, -r)], N, (x, y, z), parent=s.head, n=20))
         return s
 
     def _make_mouth(s, kind, z=.090):
@@ -707,7 +745,7 @@ class Farmer:
         elif kind == "oh":
             for g, r, c in ((.004, 1.0, dark), (.007, .72, "#1a0505")): A = Clay(c); A.add(both(shell(g), free(lambda P, r=r: (np.sqrt((P[:, 0] / .045) ** 2 + ((P[:, 2] - z) / .050) ** 2) - r) * .045, *bd)), c); out.append(A.mesh(m, .0035, s.head, "mouth"))
         else:
-            k = {"flat": 0, "smile": 3.2, "sad": -3.0}[kind]; xs = np.linspace(-.085, .085, 15); zz = z - .006 + k * xs ** 2 - (.012 if k > 0 else -.008 if k < 0 else 0); y = H.front(xs, zz); out.append(tubes([(np.stack([xs, y + .001, zz], 1), np.r_[.005, np.full(13, .0085), .005], dark)], m, 10, s.head))
+            k = {"flat": 0, "smile": 3.2, "sad": -3.0}[kind]; xs = np.linspace(-.085, .085, 15); zz = z - .006 + k * xs ** 2 - (.012 if k > 0 else -.008 if k < 0 else 0); y = H.front(xs, zz); out.append(tubes([(np.stack([xs, y + .001, zz], 1), np.r_[.006, np.full(13, .0105), .006], dark)], m, 10, s.head))
         return out
 
 
@@ -715,14 +753,14 @@ def frame_(palm, finger): y = unit(finger); z = -unit(palm); z = unit(z - y * (z
 
 
 # ================================================================ picture
-def render(out, w=1080, h=1920, samples=48, scale=1.0, exposure=.68, threads=2, look_="Medium High Contrast", view="Filmic", bounces=4, noise_limit=.03, bloom=.22, sat=1.12, crop=None):
-    """One picture, denoised. crop: (left, top, right, bottom) in shares of the picture, for a close look. Returns the seconds it took."""
+def render(out, w=1080, h=1920, samples=48, scale=1.0, exposure=.92, threads=2, look_="Medium High Contrast", view="Filmic", bounces=4, noise_limit=.03, bloom=.22, sat=1.0, crop=None, quick=1):
+    """One picture, denoised. crop: (left, top, right, bottom) in shares of the picture, for a close look. quick: after this many bounces the light is only estimated (0 = never), saves about a third. Returns the seconds it took."""
     import time
     s = bpy.context.scene; r = s.render; r.use_border = r.use_crop_to_border = bool(crop)
     if crop: r.border_min_x, r.border_max_y, r.border_max_x, r.border_min_y = crop[0], 1 - crop[1], crop[2], 1 - crop[3]
     r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, int(scale * 100); r.threads_mode, r.threads = "FIXED", threads; c = s.cycles
     c.samples, c.use_adaptive_sampling, c.adaptive_threshold, c.adaptive_min_samples = samples, True, noise_limit, 5; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = bounces, 2, 2, 4, 8; c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, False, False
-    c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"; c.use_light_tree = False; r.use_persistent_data = True; v = s.view_settings; v.view_transform = view; names = [q.identifier for q in v.bl_rna.properties["look"].enum_items]
+    c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"; c.use_light_tree = False; c.use_fast_gi, c.fast_gi_method, c.ao_bounces, c.ao_bounces_render = quick > 0, "REPLACE", quick, quick; s.world.light_settings.distance, s.world.light_settings.ao_factor = .6, .45; r.use_persistent_data = True; v = s.view_settings; v.view_transform = view; names = [q.identifier for q in v.bl_rna.properties["look"].enum_items]
     for k in (f"{view} - {look_}", look_, "None"):
         try: v.look = k; break
         except TypeError: pass
