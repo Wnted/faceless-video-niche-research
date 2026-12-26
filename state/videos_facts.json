@@ -24,7 +24,7 @@
    "topic": "space"
   },
   "views": 1989,
-  "reward": 7.811,
+  "reward": 7.706,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.186,
+  "reward": 1.133,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.963,
+  "reward": 3.931,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 3.851,
+  "reward": 3.666,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.152,
+  "reward": 5.111,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -186,14 +186,14 @@
   },
   "script": "183",
   "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts",
-  "views": 459,
+  "views": 460,
   "views_24h": 394,
   "eng_24h": [
    7,
    0
   ],
   "age_24h": 37.8,
-  "reward": 4.237,
+  "reward": 3.772,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
@@ -221,18 +221,18 @@
   },
   "script": "184",
   "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
-  "views": 243,
+  "views": 244,
   "views_24h": 224,
   "eng_24h": [
    8,
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.58,
+  "reward": 3.561,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
-  "eng_share": 0.273
+  "eng_share": 0.276
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -256,18 +256,18 @@
   },
   "script": "185",
   "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts",
-  "views": 576,
+  "views": 577,
   "views_24h": 477,
   "eng_24h": [
    10,
    0
   ],
   "age_24h": 27.3,
-  "reward": 4.429,
+  "reward": 4.427,
   "avg_s": 16.0,
-  "avg_pct": 67.1,
-  "engaged": 115,
-  "eng_share": 0.199
+  "avg_pct": 66.7,
+  "engaged": 116,
+  "eng_share": 0.201
  },
  {
   "id": "ZUzYZ5g9kM0",
@@ -290,18 +290,18 @@
   },
   "script": "146",
   "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
-  "views": 1003,
+  "views": 1004,
   "views_24h": 997,
   "eng_24h": [
    22,
    1
   ],
   "age_24h": 36.9,
-  "reward": 10.667,
+  "reward": 10.532,
   "avg_s": 51.0,
-  "avg_pct": 171.1,
+  "avg_pct": 171.3,
   "engaged": 418,
-  "eng_share": 0.416
+  "eng_share": 0.418
  },
  {
   "id": "OXtD_lvlfoE",
@@ -326,7 +326,7 @@
   },
   "script": "149",
   "title": "Why This Christmas Eve Moon Looks Bigger #spacefacts #shorts",
-  "views": 782,
+  "views": 783,
   "views_24h": 781,
   "eng_24h": [
    7,
@@ -334,10 +334,10 @@
   ],
   "age_24h": 35.7,
   "avg_s": 18.0,
-  "avg_pct": 53.8,
-  "engaged": 364,
-  "eng_share": 0.463,
-  "reward": 6.166
+  "avg_pct": 53.7,
+  "engaged": 365,
+  "eng_share": 0.464,
+  "reward": 6.162
  },
  {
   "id": "69IToXxRiC0",
@@ -361,18 +361,18 @@
   },
   "script": "150",
   "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts",
-  "views": 466,
+  "views": 468,
   "views_24h": 452,
   "eng_24h": [
    4,
    0
   ],
   "age_24h": 33.2,
-  "avg_s": 19.0,
-  "avg_pct": 83.6,
-  "engaged": 116,
-  "eng_share": 0.298,
-  "reward": 5.793
+  "avg_s": 18.0,
+  "avg_pct": 79.8,
+  "engaged": 140,
+  "eng_share": 0.306,
+  "reward": 5.582
  },
  {
   "id": "WpOcK3sbS44",
@@ -396,18 +396,18 @@
   },
   "script": "152",
   "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts",
-  "views": 968,
+  "views": 969,
   "views_24h": 842,
   "eng_24h": [
    5,
    0
   ],
   "age_24h": 27.1,
-  "avg_s": 26.0,
-  "avg_pct": 76.9,
-  "engaged": 100,
-  "eng_share": 0.5,
-  "reward": 7.722
+  "avg_s": 24.0,
+  "avg_pct": 69.4,
+  "engaged": 429,
+  "eng_share": 0.509,
+  "reward": 7.287
  },
  {
   "id": "sE_lIANWiEM",
@@ -431,13 +431,18 @@
   },
   "script": "153",
   "title": "Earth's Core Is as Hot as the Sun's Surface #spacefacts #shorts",
-  "views": 567,
+  "views": 568,
   "views_24h": 516,
   "eng_24h": [
    13,
    0
   ],
-  "age_24h": 33.7
+  "age_24h": 33.7,
+  "avg_s": 22.0,
+  "avg_pct": 88.7,
+  "engaged": 162,
+  "eng_share": 0.395,
+  "reward": 6.461
  },
  {
   "id": "63g25EzAkUI",
@@ -464,7 +469,7 @@
   },
   "script": "331",
   "title": "Jupiter Doesn't Orbit the Center of the Sun #spacefacts #shorts",
-  "views": 507,
+  "views": 530,
   "views_24h": 507,
   "eng_24h": [
    5,
@@ -496,7 +501,7 @@
   },
   "script": "338",
   "title": "Does Your Body Glow in the Dark? #humanbodyfacts #shorts",
-  "views": 453,
+  "views": 455,
   "views_24h": 453,
   "eng_24h": [
    1,
@@ -525,7 +530,14 @@
    "first_clip": "map:moon-hook"
   },
   "script": "map-australia-moon",
-  "title": "Australia Is Wider Than the Moon #mapsfacts #shorts"
+  "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
+  "views": 1064,
+  "views_24h": 1064,
+  "eng_24h": [
+   1,
+   0
+  ],
+  "age_24h": 35.9
  },
  {
   "id": "HDV6_hthVn4",
@@ -551,7 +563,14 @@
    "first_clip": "pb:364779"
   },
   "script": "343",
-  "title": "Why Does One Nostril Always Feel Blocked? #humanbodyfacts #shorts"
+  "title": "Why Does One Nostril Always Feel Blocked? #humanbodyfacts #shorts",
+  "views": 841,
+  "views_24h": 841,
+  "eng_24h": [
+   3,
+   0
+  ],
+  "age_24h": 26.4
  },
  {
   "id": "ZxRno6GfOhQ",
