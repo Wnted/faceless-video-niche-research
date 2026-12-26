@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1015.5,
-  "ripe": 21,
+  "baseline": 1055.5,
+  "ripe": 23,
   "judged": true,
   "hits": [],
   "flops": [
@@ -10,7 +10,7 @@
     "title": "",
     "script_id": null,
     "views": 1141,
-    "engaged": 235,
+    "engaged": 236,
     "x": 0.5,
     "published": "2026-12-16T19:26:30.705584+00:00"
    },
@@ -19,8 +19,8 @@
     "title": "",
     "script_id": null,
     "views": 789,
-    "engaged": 166,
-    "x": 0.3,
+    "engaged": 168,
+    "x": 0.4,
     "published": "2026-12-16T22:35:39.381543+00:00"
    },
    {
@@ -28,7 +28,7 @@
     "title": "",
     "script_id": null,
     "views": 491,
-    "engaged": 175,
+    "engaged": 176,
     "x": 0.4,
     "published": "2026-12-17T02:48:24.474716+00:00"
    },
@@ -37,7 +37,7 @@
     "title": "",
     "script_id": null,
     "views": 354,
-    "engaged": 46,
+    "engaged": 47,
     "x": 0.1,
     "published": "2026-12-17T14:35:40.526910+00:00"
    },
@@ -46,7 +46,7 @@
     "title": "",
     "script_id": null,
     "views": 519,
-    "engaged": 230,
+    "engaged": 231,
     "x": 0.5,
     "published": "2026-12-17T19:40:09.003674+00:00"
    },
@@ -55,19 +55,19 @@
     "title": "",
     "script_id": null,
     "views": 442,
-    "engaged": 170,
+    "engaged": 173,
     "x": 0.4,
     "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 477,
-  "last_updated": "2026-12-25T12:16:10.274685+00:00"
+  "baseline_engaged": 478,
+  "last_updated": "2026-12-26T09:09:34.175677+00:00"
  },
  "facts": {
-  "baseline": 537.0,
-  "ripe": 16,
+  "baseline": 572.5,
+  "ripe": 18,
   "judged": true,
   "hits": [
    {
@@ -76,7 +76,7 @@
     "script_id": null,
     "views": 1989,
     "engaged": 898,
-    "x": 7.4,
+    "x": 6.4,
     "published": "2026-12-17T22:49:24.801274+00:00"
    },
    {
@@ -85,17 +85,17 @@
     "script_id": "182",
     "views": 1109,
     "engaged": 564,
-    "x": 4.6,
+    "x": 4.0,
     "published": "2026-12-19T06:06:02.017954+00:00"
    },
    {
-    "id": "ZUzYZ5g9kM0",
-    "title": "You're Moving Faster Than a Bullet Right Now #spacefacts #shorts",
-    "script_id": "146",
-    "views": 1003,
-    "engaged": 418,
-    "x": 3.4,
-    "published": "2026-12-20T20:23:14.006331+00:00"
+    "id": "WpOcK3sbS44",
+    "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts",
+    "script_id": "152",
+    "views": 969,
+    "engaged": 429,
+    "x": 3.1,
+    "published": "2026-12-22T07:32:28.967044+00:00"
    }
   ],
   "flops": [
@@ -116,21 +116,39 @@
     "engaged": 2,
     "x": 0.0,
     "published": "2026-12-18T13:48:27.856597+00:00"
+   },
+   {
+    "id": "turWI9JCyeM",
+    "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts",
+    "script_id": "181",
+    "views": 237,
+    "engaged": 65,
+    "x": 0.5,
+    "published": "2026-12-18T20:27:03.371609+00:00"
+   },
+   {
+    "id": "B0ApEDx5-Ts",
+    "title": "Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts",
+    "script_id": "184",
+    "views": 244,
+    "engaged": 67,
+    "x": 0.5,
+    "published": "2026-12-19T22:06:54.890877+00:00"
    }
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 121.5,
-  "last_updated": "2026-12-25T12:16:10.656064+00:00"
+  "baseline_engaged": 140,
+  "last_updated": "2026-12-26T09:09:34.655817+00:00"
  },
  "quiz_long": {
   "baseline": 0,
-  "ripe": 2,
+  "ripe": 3,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-25T12:16:10.751032+00:00"
+  "last_updated": "2026-12-26T09:09:34.751242+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -139,6 +157,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-25T12:16:10.818158+00:00"
+  "last_updated": "2026-12-26T09:09:34.812732+00:00"
  }
 }

@@ -9,11 +9,11 @@
    "format": "flags"
   },
   "views": 1141,
-  "reward": 5.584,
-  "avg_s": 40.0,
+  "reward": 5.526,
+  "avg_s": 39.0,
   "avg_pct": 57.1,
-  "engaged": 235,
-  "eng_share": 0.206
+  "engaged": 236,
+  "eng_share": 0.207
  },
  {
   "id": "Fz84t1vnk9E",
@@ -25,11 +25,11 @@
    "format": "flags"
   },
   "views": 789,
-  "reward": 5.012,
+  "reward": 4.99,
   "avg_s": 35.0,
-  "avg_pct": 54.4,
-  "engaged": 166,
-  "eng_share": 0.211
+  "avg_pct": 54.0,
+  "engaged": 168,
+  "eng_share": 0.213
  },
  {
   "id": "EsW7CZozwt0",
@@ -42,11 +42,11 @@
    "format": "trivia"
   },
   "views": 491,
-  "reward": 5.361,
+  "reward": 5.302,
   "avg_s": 41.0,
-  "avg_pct": 58.1,
-  "engaged": 175,
-  "eng_share": 0.357
+  "avg_pct": 57.9,
+  "engaged": 176,
+  "eng_share": 0.358
  },
  {
   "id": "tdbiuF8O4LA",
@@ -59,11 +59,11 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.757,
+  "reward": 2.752,
   "avg_s": 20.0,
-  "avg_pct": 26.6,
-  "engaged": 46,
-  "eng_share": 0.13
+  "avg_pct": 26.2,
+  "engaged": 47,
+  "eng_share": 0.133
  },
  {
   "id": "Cco8qaiD3_s",
@@ -77,11 +77,11 @@
    "format": "trivia"
   },
   "views": 519,
-  "reward": 5.328,
+  "reward": 5.352,
   "avg_s": 22.0,
-  "avg_pct": 70.5,
-  "engaged": 230,
-  "eng_share": 0.444
+  "avg_pct": 70.6,
+  "engaged": 231,
+  "eng_share": 0.445
  },
  {
   "id": "7ll8h5_pm9A",
@@ -95,11 +95,11 @@
    "format": "trivia"
   },
   "views": 442,
-  "reward": 4.528,
+  "reward": 4.634,
   "avg_s": 20.0,
-  "avg_pct": 57.7,
-  "engaged": 170,
-  "eng_share": 0.39
+  "avg_pct": 57.3,
+  "engaged": 173,
+  "eng_share": 0.391
  },
  {
   "id": "DFP5PsXXqvY",
@@ -110,11 +110,11 @@
    "theme": "5",
    "format": "emoji"
   },
-  "views": 1076,
-  "reward": 6.585,
+  "views": 1077,
+  "reward": 6.63,
   "avg_s": 22.0,
-  "avg_pct": 76.6,
-  "engaged": 532,
+  "avg_pct": 76.7,
+  "engaged": 533,
   "eng_share": 0.495
  },
  {
@@ -142,10 +142,10 @@
    2
   ],
   "age_24h": 43.1,
-  "reward": 6.754,
+  "reward": 6.787,
   "avg_s": 26.0,
   "avg_pct": 79.2,
-  "engaged": 671,
+  "engaged": 672,
   "eng_share": 0.483
  },
  {
@@ -173,7 +173,7 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.497,
+  "reward": 5.485,
   "avg_s": 39.0,
   "avg_pct": 55.0,
   "engaged": 330,
@@ -204,10 +204,10 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.708,
+  "reward": 5.7,
   "avg_s": 29.0,
-  "avg_pct": 47.7,
-  "engaged": 517,
+  "avg_pct": 47.8,
+  "engaged": 518,
   "eng_share": 0.526
  },
  {
@@ -239,11 +239,11 @@
    0
   ],
   "age_24h": 31.1,
-  "reward": 4.789,
+  "reward": 4.805,
   "avg_s": 21.0,
-  "avg_pct": 49.9,
-  "engaged": 366,
-  "eng_share": 0.433
+  "avg_pct": 49.7,
+  "engaged": 371,
+  "eng_share": 0.432
  },
  {
   "id": "XBEu9Z4FaJs",
@@ -271,10 +271,10 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.586,
+  "reward": 6.624,
   "avg_s": 25.0,
-  "avg_pct": 78.4,
-  "engaged": 477,
+  "avg_pct": 78.5,
+  "engaged": 478,
   "eng_share": 0.458
  },
  {
@@ -305,11 +305,11 @@
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.506,
+  "reward": 6.45,
   "avg_s": 37.0,
-  "avg_pct": 60.3,
-  "engaged": 497,
-  "eng_share": 0.435
+  "avg_pct": 60.4,
+  "engaged": 507,
+  "eng_share": 0.436
  },
  {
   "id": "v7fDnK94-A0",
@@ -338,11 +338,11 @@
    0
   ],
   "age_24h": 38.1,
-  "reward": 7.974,
+  "reward": 8.007,
   "avg_s": 31.0,
-  "avg_pct": 105.8,
-  "engaged": 486,
-  "eng_share": 0.436
+  "avg_pct": 105.6,
+  "engaged": 487,
+  "eng_share": 0.435
  },
  {
   "id": "4OeKxOHX0Kw",
@@ -372,11 +372,11 @@
    0
   ],
   "age_24h": 31.8,
-  "reward": 6.236,
+  "reward": 6.411,
   "avg_s": 22.0,
   "avg_pct": 69.8,
-  "engaged": 626,
-  "eng_share": 0.544
+  "engaged": 630,
+  "eng_share": 0.548
  },
  {
   "id": "gn997ZO9p8g",
@@ -401,18 +401,18 @@
    "first_clip": null
   },
   "title": "Can You Get 10/10 On This Animal Quiz? \ud83d\udcdd",
-  "views": 1162,
+  "views": 1163,
   "views_24h": 1103,
   "eng_24h": [
    15,
    0
   ],
   "age_24h": 36.2,
-  "avg_s": 35.0,
-  "avg_pct": 57.0,
-  "engaged": 532,
-  "eng_share": 0.534,
-  "reward": 6.529
+  "avg_s": 36.0,
+  "avg_pct": 57.4,
+  "engaged": 598,
+  "eng_share": 0.537,
+  "reward": 6.494
  },
  {
   "id": "8xUlvgCdrvc",
@@ -435,7 +435,7 @@
    "first_clip": null
   },
   "title": "Find the odd flag! Find the odd flag \ud83d\udea9",
-  "views": 1159,
+  "views": 1160,
   "views_24h": 1101,
   "eng_24h": [
    4,
@@ -443,10 +443,10 @@
   ],
   "age_24h": 31.1,
   "avg_s": 20.0,
-  "avg_pct": 71.1,
-  "engaged": 492,
-  "eng_share": 0.511,
-  "reward": 6.066
+  "avg_pct": 70.2,
+  "engaged": 568,
+  "eng_share": 0.508,
+  "reward": 6.159
  },
  {
   "id": "CG4O57TAc_E",
@@ -469,13 +469,18 @@
    "first_clip": null
   },
   "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
-  "views": 811,
+  "views": 809,
   "views_24h": 680,
   "eng_24h": [
    1,
    0
   ],
-  "age_24h": 36.8
+  "age_24h": 36.8,
+  "avg_s": 20.0,
+  "avg_pct": 52.9,
+  "engaged": 212,
+  "eng_share": 0.525,
+  "reward": 5.02
  },
  {
   "id": "a3JV0XbkyW4",
@@ -500,13 +505,18 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 925,
+  "views": 926,
   "views_24h": 876,
   "eng_24h": [
    4,
    1
   ],
-  "age_24h": 30.6
+  "age_24h": 30.6,
+  "avg_s": 38.0,
+  "avg_pct": 58.8,
+  "engaged": 254,
+  "eng_share": 0.488,
+  "reward": 6.233
  },
  {
   "id": "JAHMTIKSFdU",
@@ -529,7 +539,7 @@
    "first_clip": null
   },
   "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25",
-  "views": 788,
+  "views": 796,
   "views_24h": 788,
   "eng_24h": [
    4,
@@ -588,7 +598,14 @@
    "theme_format": "grape",
    "first_clip": null
   },
-  "title": "Guess it from the emojis \u2705"
+  "title": "Guess it from the emojis \u2705",
+  "views": 1018,
+  "views_24h": 1018,
+  "eng_24h": [
+   4,
+   0
+  ],
+  "age_24h": 39.7
  },
  {
   "id": "9NMNHeEbfLc",
@@ -611,7 +628,14 @@
    "theme_format": "ocean",
    "first_clip": null
   },
-  "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9"
+  "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9",
+  "views": 1322,
+  "views_24h": 1322,
+  "eng_24h": [
+   5,
+   0
+  ],
+  "age_24h": 30.4
  },
  {
   "id": "5mU0_W060-g",
