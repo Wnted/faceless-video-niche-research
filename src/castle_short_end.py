@@ -92,7 +92,7 @@ def picture_12c():
     """Only the foot of the tower. A flat hand slaps the label under START and strokes it smooth; at the left edge the farmer, down on the lawn, reads it, and his face falls."""
     X, Y = .10, -1.95; yard("open"); d = 1.38; cam, aim = (X + .0925, Y - .04 - d, .37), (X + .0925, Y - .04, .300); grass(cam[:2], aim=PI / 2, angle=34, near=.42, holes=((-6, 6, -.6, 4),), flowers=9, clear=((X, Y - .15, .42), (cam[0], cam[1] + .6, .32)))
     tw = Q.YearTower((X, Y), short=True); tw.set(4, 4, 0, 1, label=True); arm = Arm(); lab = tw.label; f = Q.grips(Farmer(), l="flat", r="flat"); SLAP, SMOOTH, FALLS = 17.72, 17.95, 18.06; camera(cam, aim, 24.3, focus=(X, Y - .15, .4), fstop=5.6); glow((X + .05, Y - 1.5, .95), (X - .30, Y - .35, .45), 6, .5)
-    reel = Reel(); reel.pull(tuple(V(0, 0, 0))); reel.tear([V(0, 0, -3), V(.3, 0, -3), V(.6, 0, -3)], (0, 0, 1)); gx, gy = X + .235, cam[1] + .70; reel.root.scale = (.5,) * 3; reel.root.location = (gx, gy, float(ground_z(gx, gy)) + .075); reel.root.rotation_euler = (.72, -.20, 0)   # put down in the grass, she needs her hand
+    reel = Reel(); reel.pull(tuple(V(0, 0, 0))); reel.tear([V(0, 0, -3), V(.3, 0, -3), V(.6, 0, -3)], (0, 0, 1)); gx, gy = X + .205, cam[1] + .56; reel.root.scale = (.52,) * 3; reel.root.location = (gx, gy, float(ground_z(gx, gy)) + .082); reel.root.rotation_euler = (.72, -.20, 0)   # put down in the grass, she needs her hand
 
     def frame(t):
         on = t >= SLAP; a = ease(t, 17.42, SLAP, "in"); s = ease(t, SLAP + .05, SMOOTH + .02); off = ease(t, SMOOTH + .03, SMOOTH + .20); hit = keys(t, (SLAP - .001, 0), (SLAP + .03, 1, "out"), (SLAP + .20, 0)); q = V(.46, -.36, .12) * (1 - a)
@@ -102,21 +102,26 @@ def picture_12c():
         # the palm carries the paper in, hits it flat and strokes it to the right, over the corner and away
         p = V(X + .17 + .30 * s + .16 * off, Y - .048 - .10 * off, .285 + .02 * s + .05 * off) + (0 if on else q); arm.pose(shoulder=tuple(p + [.50, -.31, .35]), hand=(tuple(p), (-.06, 1, -.02), tuple(unit(V(-1, .02, -.12 - .10 * s)))), grip="flat", elbow=(.5, -.7, .3))
         # he lies there on his side of the tower: his face comes in from the left at the height of the label
-        g = ease(t, FALLS, FALLS + .16); inn = keys(t, (17.19, .12), (17.42, 0)); f.pose(at=(X - 1.205 - .025 * g - inn, Y - .36), yaw=0, side=80, lean=0, low=.68 - .03 * hit + .012 * g, head=(33 - 4 * g, 2 + 7 * g, 6 + 6 * g), hand_l=((X - .46, Y - .66, .05), (0, 0, -1), (.8, -.5, 0)), hand_r=((X - 1.2, Y - .7, .3), (0, 0, -1), (0, -1, 0)), foot_l=(X - 2.0, Y - .3), foot_r=(X - 2.0, Y - .7))
+        g = ease(t, FALLS, FALLS + .16); inn = keys(t, (17.19, .12), (17.42, 0)); f.pose(at=(X - 1.205 - .025 * g - inn, Y - .36), yaw=0, side=80, lean=0, low=.68 - .03 * hit + .012 * g, head=(33 - 4 * g, 2 + 7 * g, 6 + 6 * g), hand_l=((X - .055, Y - .77, .065), (0, 0, -1), (.75, -.6, 0)), elbow_l=(-.2, -.4, 1), hand_r=((X - 1.2, Y - .7, .3), (0, 0, -1), (0, -1, 0)), foot_l=(X - 2.0, Y - .3), foot_r=(X - 2.0, Y - .7))
         read = keys(t, (SLAP + .06, (.25, .05)), (SLAP + .16, (.45, -.15)), (18.00, (.85, -.25)), (FALLS + .10, (.0, .05))); f.face(look=(.65, .25) if t < SLAP - .10 else read, wide=.95 + .15 * hit + .06 * g, pupil=.72 - .10 * g, lid=max(.30 * (1 - ease(t, SLAP - .04, SLAP)), .9 * hit * (t > SLAP), .10 * g), brow=blend(blend((.5, -.3), (.9, .2), ease(t, SLAP, SLAP + .1)), (1.3, 1.25), g), low=.18 * (1 - g), mouth="smirk" if t < SLAP + .02 else "flat" if t < FALLS + .03 else "sad"); print("12c reach", round(arm.reach, 2), "head", np.round(V(f.head.matrix_world.translation), 2))
     return frame
 
 
 # ================================================================ 17
+def stalks(b, seed, n=230):   # thick single stalks lying across a bale; from far away its own fine straw looks like fur
+    r = np.random.RandomState(seed + 400); h = np.array((.5, .25, .21)); ax = r.choice(3, n, p=(.16, .42, .42)); sg = r.choice((-1.0, 1.0), n); p = r.uniform(-.94, .94, (n, 3)) * h; i = np.arange(n); p[i, ax] = sg * (h[ax] - .004); N_ = np.zeros((n, 3)); N_[i, ax] = sg
+    d = r.normal(size=(n, 3)) * (1.0, .8, .8); d[i, ax] = sg * r.uniform(-.04, .30, n); d /= np.linalg.norm(d, axis=1, keepdims=True); L = r.uniform(.12, .30, n); strands(p - d * (L * .5)[:, None], d, N_, L, r.uniform(.0050, .0080, n), straw_colours(r, n) * 1.08, straw_mat(), r.uniform(.01, .05, n), name="stalks on a bale", rings=4, parent=b); return b
+
+
 def picture_17():
     """From above: the bare castle, and in front of it all the straw that hid it. He stands in it to his knees; the armful he flung up comes down on his cap."""
     cam, aim = (-1.95, -6.55, 3.95), (.02, -1.75, .98); c = yard("open"); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); grass(cam[:2], aim=a, angle=34, holes=((-6, 6, -.6, 4),), flowers=16, near=2.0, clear=((0, -2.6, 2.2),))
     X, Y = .02, -2.45; f = Q.grips(Farmer(), l="open", r="open"); r = np.random.RandomState(4)
-    door = Q.OakDoor((.80, -.52, 0), size=.98); Q.notice(("DEMOLISH",), 1.0, .86, (0, -.055, 1.45), (0, .03, 0), door.leaf)
+    door = Q.OakDoor((.80, -.52, 0), size=.98); Q.notice(("DEMOLISH",), 1.0, .86, (0, -.088, 1.45), (0, .03, 0), door.leaf)
     for i in range(34):   # the bales as they fell, thrown over each other, thicker towards the castle
         x, y = r.uniform(-1.75, 1.75), r.uniform(-3.35, -1.15)
         if math.hypot(x - X, (y - Y) * 1.1) < .74 or (x < -.9 and y < -3.0): continue
-        bale((x, y, .20 + .26 * r.rand() * (y > -2.2) + .05), (r.normal() * .22, r.normal() * .20, r.uniform(0, PI)), i, size=r.uniform(.72, .92), old=r.uniform(.3, .9))
+        stalks(bale((x, y, .20 + .26 * r.rand() * (y > -2.2) + .05), (r.normal() * .22, r.normal() * .20, r.uniform(0, PI)), i, size=r.uniform(.72, .92), old=r.uniform(.3, .9)), i)
     for x, y, rx, ry, h, n in ((X, Y - .10, .78, .62, .40, 2600), (-1.0, -2.75, .75, .55, .30, 1500), (1.0, -2.65, .75, .60, .32, 1500), (.1, -3.25, .95, .45, .22, 1500), (-.6, -1.55, .9, .5, .42, 1500), (.9, -1.6, .8, .5, .42, 1300)): straw_heap((x, y, .02), (rx, ry, h), n, seed=int(n + x * 10), hang=.10)
     loose_straw([(0, -2.6, 1.3, .75, 2600), (0, -3.6, 1.2, .35, 700)], z=.03, thick=1.3); camera(cam, aim, 45)
     fall = Falling([(25.10, (X, Y + .05, 2.62), (.42, .20, .16), (0, 0, 1.6), (.7, .5, .6), 230), (25.16, (X - .05, Y + .10, 2.95), (.36, .20, .14), (0, 0, 1.6), (.7, .5, .6), 90)], seed=11, thick=1.9, sink=(2.4, 3.6), floor=.36)
@@ -142,6 +147,7 @@ def picture_18():
 
     def frame(t):
         shut = keys(t, (27.37, 0), (27.47, 1), (27.52, 1), (27.64, 0)); f.face(look=(0, .02), wide=1.0, pupil=.86, lid=.25 + .75 * shut, low=.10 + .25 * shut, brow=(-.15 - .25 * shut, .10), mouth="flat")
+        for i, sg in enumerate((1, -1)): f.pupils[i].location.x += sg * .013; f.glints[i].location.x += sg * .013   # this close both eyes have to meet in the lens
     return frame
 
 
@@ -294,7 +300,7 @@ from castle_film import SOUND as SOUND_   # stone_crack lives in castle_shots_op
 
 
 SHORT = {"12b": picture_12b, "12c": picture_12c, "17": picture_17, "18": picture_18, "19": picture_19, "19b": picture_19b, "20": picture_20, "21": picture_21}
-HOLD_SHORT = {"18": dict(push=0), "20": dict(push=0)}
+HOLD_SHORT = {"18": dict(push=0, boxes=((.05, .10, .95, .43),)), "20": dict(push=0)}
 CUES_SHORT = {"3": [(2.89, "whoomp", .45)], "12b": [(15.96, "tape_rip", .42), (16.89, "tape_tear", .75)], "12c": [(17.72, "paper_slap", .85), (17.80, "palm_squeak", .22)],
               "17": [(25.38, "straw_rustle", .30), (25.62, "straw_rustle", .45), (25.90, "straw_rustle", .32), (26.19, "crow", .22)], "18": [(27.42, "blink_tik", .22)],
               "19": [(28.55, "wood_grunt", .38), (28.99, "swing", .55), (29.15, "mallet_hit", 1.0), (29.38, "stone_crunch", .55), (29.86, "tower_boom", 1.0)], "19b": [(30.14, "wind", .28), (30.86, "lens_squeak", .16)],
