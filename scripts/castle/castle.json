@@ -21,7 +21,7 @@
 0.08
 ],
 [
-"He's counting on a four-year rule, as he understands it: if nobody objects, it can stay.",
+"He thinks there's a rule: four years without anyone objecting, and it can stay.",
 0.05
 ],
 [
@@ -41,7 +41,7 @@
 0.1
 ],
 [
-"But a judge says the straw counts as part of the building. So until it came down, the castle wasn't finished, and the four years never started.",
+"But a judge says taking down the straw was part of the build. So it's only just finished, and the four years have only just started.",
 0.12
 ],
 [
@@ -53,7 +53,7 @@
 0.2
 ],
 [
-"Then he tells a judge it has to stay, because of protected bats and newts.",
+"Then he tells a judge he can't knock it down, because of protected bats and newts.",
 0.2
 ],
 [
@@ -65,7 +65,7 @@
 0.1
 ],
 [
-"Three days before the deadline it's mostly down, and the council asks for another month, for the patio.",
+"Three days before the deadline it's mostly down, but the council asks for another month. There's still a patio.",
 0.12
 ],
 [
@@ -78,12 +78,24 @@
 ]
 ],
 "say": {
+"12": {
+"sounds": {
+"Then": "ððˈɛn"
+}
+},
 "14": {
 "parts": [
 "The judge doesn't buy it.",
 "Three months in prison, unless it's gone by next June."
 ],
 "pause": 0.3
+},
+"15": {
+"parts": [
+"Three days before the deadline it's mostly down, but the council asks for another month.",
+"There's still a patio."
+],
+"pause": 0.35
 }
 }
 }

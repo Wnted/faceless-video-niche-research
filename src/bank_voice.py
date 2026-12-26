@@ -1,13 +1,13 @@
 """Voice of the bank story: Kokoro am_michael at his own pitch. SPEED is the reading speed of the model; nothing is played faster (the listener found the raised pitch too high).
   python src/bank_voice.py work/   -> voice.wav (48 kHz, mono, equalised and compressed, -15 LUFS) and words.json
-  STORY=scripts/castle/castle.json python src/bank_voice.py work/   another story in the same voice (not with --keep)
-  python src/bank_voice.py work/ --keep   the same, but only the lines whose text changed since scripts/bank/words.json are new; every other line is copied sample for sample from voice.flac (no two machines read alike) and moves a whole number of frames
+  STORY=scripts/castle/castle.json python src/bank_voice.py work/   another story in the same voice
+  python src/bank_voice.py work/ --keep   the same, but only the lines whose text changed since the story's words.json (beside its script) are new; every other line is copied sample for sample from the story's voice.flac (no two machines read alike) and moves a whole number of frames
 The words are spoken from Kokoro's own pronunciation tool (misaki), and their times are read from the model itself: the length it gives every sound, 25 ms steps. No speech-to-text guess.
 Needs models/kokoro.onnx and models/voices.bin (github.com/thewh1teagle/kokoro-onnx, model-files-v1.0) and ffmpeg."""
 import json, os, re, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
-ROOT = Path(__file__).resolve().parent.parent; GAP, SR0, SR, MAXQ = .12, 24000, 48000, .22; DUR = "/encoder/Clip_output_0"   # MAXQ: no silence inside a line is longer
+ROOT = Path(__file__).resolve().parent.parent; GAP, SR0, SR, MAXQ = .12, 24000, 48000, .22; DUR = "/encoder/Clip_output_0"; STORY = ROOT / os.environ.get("STORY", "scripts/bank/bank-story.json"); WORDS = STORY.parent / "words.json"; VOICE = ROOT / "assets" / {"bank": "bank_story"}.get(STORY.parent.name, STORY.parent.name) / "voice.flac"   # MAXQ: no silence inside a line is longer
 
 def load(models):
     import espeakng_loader, onnx, onnxruntime as ort, kokoro_onnx
@@ -48,7 +48,7 @@ def master(x, out, target=-15.0):
 
 def splice(old_words, lines, new):
     """The changed lines from new, all others sample for sample from voice.flac. Cuts lie .03 s before a line, in the silence."""
-    old = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/bank_story/voice.flac"), "-f", "s16le", "-"], capture_output=True, check=True).stdout, np.int16); y = new.copy(); L = old_words["lines"]; at = lambda q: max(0, round((q - .03) * SR)); i = 0
+    old = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(VOICE), "-f", "s16le", "-"], capture_output=True, check=True).stdout, np.int16); y = new.copy(); L = old_words["lines"]; at = lambda q: max(0, round((q - .03) * SR)); i = 0
     while i < len(lines):   # runs of kept lines go over in one piece
         j = i
         while j < len(lines) and lines[j]["text"] == L[j]["text"]: j += 1
@@ -58,7 +58,7 @@ def splice(old_words, lines, new):
     return y
 
 def main(out, keep=False):
-    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads((ROOT / os.environ.get("STORY", "scripts/bank/bank-story.json")).read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []; old = json.loads((ROOT / "scripts/bank/words.json").read_text()) if keep else None; assert not old or len(old["lines"]) == len(s["lines"])
+    out = Path(out); out.mkdir(parents=True, exist_ok=True); s = json.loads(STORY.read_text()); K = load(ROOT / "models"); t, mix, lines = 0.0, [], []; old = json.loads(WORDS.read_text()) if keep else None; assert not old or len(old["lines"]) == len(s["lines"])
     for i, (text, hold) in enumerate(s["lines"]):
         o = s.get("say", {}).get(str(i), {}); y, ws = np.zeros(0, np.float32), []   # "say": {line: sounds of a word; parts = said one by one with a pause between, so that every answer stays with its question}
         for n, part in enumerate(o.get("parts", [text])):
@@ -67,6 +67,9 @@ def main(out, keep=False):
         assert [w for w, _ in ws] == text.split(); d = len(y) / SR0; at = [0.0] + [q for _, q in ws[1:]] + [d]
         lines.append({"text": text, "a": round(t, 3), "b": round(t + d, 3), "words": [[w, round(t + at[j], 3), round(t + at[j + 1], 3)] for j, (w, _) in enumerate(ws)]}); g = np.zeros(int((GAP + hold) * SR0), np.float32)
         if old and text != old["lines"][i]["text"]: n = (d + len(g) / SR0 - (old["lines"] + [{"a": old["total"]}])[i + 1]["a"] + old["lines"][i]["a"]) * 30; g = np.zeros(len(g) + round((round(n) - n) / 30 * SR0), np.float32)   # the pause gives or takes up to half a frame
+        if old and text == old["lines"][i]["text"]:   # a copied line brings its own word times and pause: another machine reads it a little longer or shorter, and here that reading only feeds the loudness
+            l = old["lines"][i]; p = (old["lines"] + [{"a": old["total"]}])[i + 1]["a"] - l["a"]; m = t - l["a"]; lines[-1] = {"text": text, "a": round(t, 3), "b": round(l["b"] + m, 3), "words": [[w, round(a + m, 3), round(b + m, 3)] for w, a, b in l["words"]]}
+            y = np.concatenate([y, g, np.zeros(SR0, np.float32)])[:round(p * SR0)]; g = y[:0]; d = len(y) / SR0
         mix += [y, g]; t += d + len(g) / SR0
     print("voice LUFS %.1f, peak %.1f dB" % master(np.concatenate(mix), out / "voice.wav"))
     if old:
