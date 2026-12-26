@@ -9,6 +9,7 @@ from castle_base import *
 import castle_people as P
 import castle_props as Q
 import castle_shots_open as O   # no_sign()
+from castle_film import sound, SR, _t, _band, _grains
 ANGLE = 38   # 12b: how far the camera stands to the right, in degrees
 
 
@@ -106,5 +107,11 @@ def picture_19b():
     return frame
 
 
+@sound
+def whoomp(): t = _t(.42); f = 70 + 90 * np.exp(-t * 9); return (np.sin(2 * PI * np.cumsum(f) / SR) + .5 * _band(np.random.default_rng(71).normal(size=len(t)), 120, 900)) * np.sin(PI * np.clip(t / .42, 0, 1)) ** 1.4   # a soft cloud opens
+
+
+SHORT = {"12b": picture_12b, "12c": picture_12c, "19": picture_19, "19b": picture_19b}
+CUES_SHORT = {"3": [(2.89, "whoomp", .45)]}
 PICS = {"12b": (picture_12b, 16.95, 15.94, 17.19), "12c": (picture_12c, 18.30, 17.19, 18.78), "19": (picture_19, 29.50, 27.93, 30.13), "19b": (picture_19b, 31.25, 30.13, 31.39)}
 if __name__ == "__main__": short_main(PICS, __doc__)

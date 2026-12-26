@@ -14,6 +14,15 @@ A picture (in your own file src/castle_shots_*.py):
     python3 src/castle_film.py join castle_shots_open --shots 1,2 --out film.mp4       captions, voice, effects, -15 LUFS
     python3 src/castle_film.py check castle_shots_open --shots 1                       does anything flicker?
     python3 src/castle_film.py words                                                  every caption of the film against voice, cuts and safe area
+    python3 src/castle_film.py draft castle_shots_open --shots 1 --out DIR             small moving draft (every third frame, 405x720, words and sound on it) and a contact sheet; goes on where it stopped
+
+THE SHORT VERSION (35 s, docs/castle-short.md): put --film short behind any job, name no picture files. Pictures are then called as in the headings of the plan ("5", "12b"); start, end and end of the move come from there.
+1 to 4 come from castle_shots_open.py, the others from the dicts of every src/castle_short_*.py:
+    SHORT = {"5": picture_5}             picture_5() builds once and returns frame(t), t = seconds of the whole short film
+    CUES_SHORT = {"5": [(6.53, "whoosh", 0.8)]}      time, sound, loudness: 1 = as loud as the middle of the voice, .5 = half; zero or less counts as dB as in the long film
+    HOLD_SHORT = {"18": dict(push=0)}    only if the held frame should not get the usual push of 2 %: push, at, boxes, alive as in shot()
+    python3 src/castle_film.py render --film short --shots 5,6        frames go to out/castle/short
+    python3 src/castle_film.py draft --film short --shots 12b --out DIR
 """
 import argparse, hashlib, importlib, json, math, os, subprocess, sys, time
 from pathlib import Path
@@ -21,6 +30,34 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "src"))
 FPS, W, H, SR = 30, 720, 1280, 48000
 FRAMES = Path(os.environ.get("CASTLE_FRAMES", ROOT / "out/castle/frames")); SHOTS, CUES, SOUND = {}, {}, {}
+FILM, PLAN, WORDS, VOICE = "long", "docs/castle-shots.md", "scripts/castle/words.json", "assets/castle/voice.flac"   # film() changes them
+
+
+def film(name):
+    """Switches to the short version: its cuts, words, voice, captions, extra text and frame folder. Without it everything belongs to the long film."""
+    global FILM, PLAN, WORDS, VOICE, FRAMES, CAPS, SILENT, EXTRA, CLOUD
+    if name == "long": return
+    assert name == "short", name; FILM, PLAN, WORDS, VOICE = "short", "docs/castle-short.md", "scripts/castle/words_short_c.json", "assets/castle/short_c.flac"; FRAMES = Path(os.environ.get("CASTLE_FRAMES", ROOT / "out/castle/short")); CAPS, SILENT, EXTRA, CLOUD = CAPS_SHORT, [], EXTRA_SHORT, CLOUD_SHORT
+
+
+def headings():   # the short plan: {"12b": (start, end, end of the move)}
+    import re
+    q = re.findall(r"^### (\d+[a-z]?)\. ([\d.]+) to ([\d.]+) \((\d+) frames, move ends at ([\d.]+)\)", (ROOT / PLAN).read_text(), re.M); h = {k: (float(a), float(b), float(e)) for k, a, b, _, e in q}; v = list(h.values()); assert all(x[1] == y[0] for x, y in zip(v, v[1:])), "the headings leave a hole"; assert all(a < e <= b for a, b, e in v); return h
+
+
+def load_short():
+    """Pictures and sounds of the short film from the picture files that are there."""
+    H = headings(); importlib.import_module("castle_shots_open"); old = {str(n): (SHOTS[n], CUES.get(n, [])) for n in (1, 2, 3, 4)}; SHOTS.clear(); CUES.clear(); made, cue, hold = {}, {}, {}; db = lambda c: [(t, n, 20 * math.log10(v) if v > 0 else v) for t, n, v in c]
+    for p in sorted((ROOT / "src").glob("castle_short_*.py")):
+        m = importlib.import_module(p.stem)
+        for k, f in getattr(m, "SHORT", {}).items(): assert k in H and k not in old and k not in made, (p.name, k); made[k] = f
+        cue.update(getattr(m, "CUES_SHORT", {})); hold.update(getattr(m, "HOLD_SHORT", {}))
+    for k, (a, b, end) in H.items():
+        q = dict(n=k, f0=round(a * FPS), f1=round(b * FPS), last=min(round(end * FPS), round(b * FPS) - 1))
+        if k in old: s, c = old[k]; assert (s["f0"], s["f1"]) == (q["f0"], q["f1"]), ("times of the plan and of castle_shots_open.py differ", k); SHOTS[k] = {**s, **q}; CUES[k] = c + db(cue.get(k, []))
+        elif k in made: SHOTS[k] = {**dict(make=made[k], push=.02, at=(.5, .38), boxes=None, alive=()), **q, **hold.get(k, {})}; CUES[k] = db(cue.get(k, []))
+    miss = [k for k in H if k not in SHOTS]; miss and print("not built yet:", " ".join(miss))
+    for k in SHOTS: [load(n) for _, n, _ in CUES[k]]; assert all(H[k][0] - .1 <= t < H[k][1] + .1 for t, _, _ in CUES[k]), ("sound outside its picture", k)
 
 
 def shot(n, a, b, end, push=.0, at=(.5, .38), boxes=None, alive=()):
@@ -39,7 +76,8 @@ def sound(f): SOUND[f.__name__] = f; return f   # @sound def gravel(): return mo
 
 # ---------------------------------------------------------------- frames
 def _hash(s): return hashlib.sha1(b"".join((ROOT / "src" / p).read_bytes() for p in ("castle_base.py", Path(sys.modules[s["make"].__module__].__file__).name))).hexdigest()[:10]
-def path(n, f): return FRAMES / f"{n:02d}" / f"{f:05d}.png"
+def folder(n): return FRAMES / (n if isinstance(n, str) else f"{n:02d}")
+def path(n, f): return folder(n) / f"{f:05d}.png"
 
 
 def _piece(im, piece, box):   # paste a rendered box over the first frame, with a soft edge of 10 pixels
@@ -74,7 +112,7 @@ def _end(s): return s["f1"] if s["alive"] else s["last"] + 1   # first frame tha
 def render(numbers, threads=2, samples=None, noise=None, fresh=False):
     import castle_base as B
     for n in numbers:
-        s = SHOTS[n]; sm, nl = _quality(s, samples, noise); d = FRAMES / f"{n:02d}"; d.mkdir(parents=True, exist_ok=True); note = d / "code.txt"; h = _hash(s); base = d / "base.png"
+        s = SHOTS[n]; sm, nl = _quality(s, samples, noise); d = folder(n); d.mkdir(parents=True, exist_ok=True); note = d / "code.txt"; h = _hash(s); base = d / "base.png"
         if fresh: [p.unlink() for p in d.glob("*.png")]
         if s["boxes"] and not base.exists(): path(n, s["f0"]).unlink(missing_ok=True)
         todo = [f for f in range(s["f0"], _end(s)) if not path(n, f).exists()]; there = _end(s) - s["f0"] - len(todo)
@@ -91,7 +129,7 @@ def _quality(s, samples, noise): return samples or (11 if s["boxes"] else 10), n
 def still(n, times, out, scale=1.0, samples=None, noise=None, threads=2, crop=None):
     import castle_base as B
     out = Path(out); out.mkdir(parents=True, exist_ok=True); B.reset(); frame = SHOTS[n]["make"](); sm, nl = _quality(SHOTS[n], samples, noise)
-    for t in times: frame(t); B.render(out / f"p{n:02d}_{t:05.2f}.png", W, H, samples=sm, scale=scale, threads=threads, noise_limit=nl, crop=crop)
+    for t in times: frame(t); B.render(out / f"p{n:0>2}_{t:05.2f}.png", W, H, samples=sm, scale=scale, threads=threads, noise_limit=nl, crop=crop)
 
 
 def picture(s, f):
@@ -117,6 +155,10 @@ SILENT = [(5.91, 7.56)]   # picture 5 shows ENGLAND, EARLY 2000s at the top inst
 # Extra text of the plan: from, to, words, middle (share of the height), size, colour, box behind it
 EXTRA = [(5.91, 7.56, "ENGLAND", .10, 104, "#ffffff", None), (6.36, 7.56, "EARLY 2000s", .155, 84, "#ffd23c", None),
          (51.62, 54.59, "SUSPENDED SENTENCE", .11, 84, "#ffd23c", "#0c0a10"), (58.26, 59.31, "1 MORE MONTH?", .11, 104, "#ffd23c", None)]
+CAPS_SHORT = [*CAPS[:2], "HE'S COUNTING|ON A ~RULE:|~FOUR ~YEARS|WITHOUT ANYONE|OBJECTING,|AND IT|CAN ~STAY.", CAPS[6], "THEY WANT|IT ~GONE.|HE SAYS|~TOO ~LATE,|IT'S BEEN|~FOUR ~YEARS.", "BUT THE|~FOUR ~YEARS|ONLY|~START WHEN|THE BUILDING'S|~FINISHED.",
+              "AND A|~JUDGE SAYS|TAKING DOWN|THE ~STRAW|WAS PART|OF THE ~BUILD.", "SO IT'S ONLY|JUST ~FINISHED,|AND THE|FOUR YEARS|HAVE ONLY|JUST ~STARTED.", "SO ALL|THAT ~HIDING|IS WORTH|EXACTLY ~F*CK ~ALL,", "~YEARS ~LATER,|HE HAS TO|KNOCK IT ~DOWN.", *CAPS[-2:]]
+EXTRA_SHORT = [(1.36, 2.89, (("ENGLAND,", "#ffffff"), ("EARLY 2000s", "#ffd23c")), .09, 84, None, None)]
+CLOUD, CLOUD_SHORT = None, (2.89, 5.91, (.62, .45))   # thought cloud round pictures 3 and 4: from, to, the head it opens out of (share of width, height)
 CAP_Y, CAP_SIZE, CAP_MAX = 1372, 118, 800
 
 
@@ -125,7 +167,8 @@ def _first(t): return math.ceil(t * FPS - 1e-6)   # the first frame that does no
 
 def cuts():   # where one picture ends and the next begins, from the plan
     import re
-    return sorted({float(a) for a in re.findall(r"^### \d+\. ([\d.]+) to [\d.]+", (ROOT / "docs/castle-shots.md").read_text(), re.M)})
+    if FILM == "short": return sorted(a for a, _, _ in headings().values())
+    return sorted({float(a) for a in re.findall(r"^### \d+\. ([\d.]+) to [\d.]+", (ROOT / PLAN).read_text(), re.M)})
 
 
 def _edge(t, cut): return round(t * FPS) if any(abs(t - x) < 1e-6 for x in cut) else _first(t)   # a cut is where shot() puts it (nearest frame), or the old words flash for one frame on the new picture
@@ -133,7 +176,7 @@ def _edge(t, cut): return round(t * FPS) if any(abs(t - x) < 1e-6 for x in cut) 
 
 def captions(words=None):
     """-> [(first frame, end frame, [(word, yellow, first frame of the word), ...]), ...]. The whole group is on the picture from the first frame of its first word, never before."""
-    words = words or json.loads((ROOT / "scripts/castle/words.json").read_text()); out = []; assert len(CAPS) == len(words["lines"]); cut = cuts()
+    words = words or json.loads((ROOT / WORDS).read_text()); out = []; assert len(CAPS) == len(words["lines"]); cut = cuts()
     for l, c in zip(words["lines"], CAPS):
         i = 0
         for g in c.split("|"):
@@ -148,7 +191,7 @@ def captions(words=None):
 
 def words_check():
     """Every caption of the whole film against the spoken words, the cuts and the safe area. Prints what is alone, small or short and stops at a real fault."""
-    W_ = json.loads((ROOT / "scripts/castle/words.json").read_text()); caps = captions(); cut = [round(x * FPS) for x in cuts()]; start = {_first(a) for l in W_["lines"] for _, a, _ in l["words"]}; ends = sorted(_first(l["words"][-1][2]) for l in W_["lines"]); small = 999; alone = []
+    W_ = json.loads((ROOT / WORDS).read_text()); caps = captions(); cut = [round(x * FPS) for x in cuts()]; start = {_first(a) for l in W_["lines"] for _, a, _ in l["words"]}; ends = sorted(_first(l["words"][-1][2]) for l in W_["lines"]); small = 999; alone = []
     for a, b, q in caps:
         t = " ".join(w for w, _, _ in q); s = CAP_SIZE
         while font(s).getlength(t) + 2 * int(s * .11) > CAP_MAX: s -= 2
@@ -191,13 +234,38 @@ def layer(words, y=CAP_Y, size=CAP_SIZE, limit=CAP_MAX, box=None):
     _layers[key] = lay; return lay
 
 
+def cloud(k, head):
+    """The edge of a thought cloud round the picture, k frames after it opened: white puffs along the top and the bottom, hardly any at the sides, breathing a little.
+    It opens out of his head within 5 frames and starts at two thirds, never smaller: that would be a white flash."""
+    from PIL import Image, ImageFilter
+    S = 2; w, h = 1080 // S, 1920 // S; z = [.70, .83, .93, .99, 1.015, 1.0][min(k, 5)]; t = k / FPS; r = np.random.default_rng(7); hx, hy = head[0] * w, head[1] * h; Y, X = np.mgrid[0:h, 0:w].astype(float); X, Y = (X - hx) / z + hx, (Y - hy) / z + hy   # look back into the open cloud
+    q = []   # puffs: middle x, y, radius, all in half pixels
+    for top in (1, 0):
+        x = -.06 * w
+        while x < 1.06 * w: rr = r.uniform(.105, .165) * w; deep = r.uniform(.034, .052) * h; q.append((x + rr * .55, (deep - rr) if top else (h - deep + rr), rr)); x += rr * 1.25
+    for x0 in (0, 1):
+        y = .02 * h
+        while y < .98 * h: rr = r.uniform(.10, .15) * w; deep = r.uniform(.004, .014) * w; q.append((deep - rr if not x0 else w - deep + rr, y, rr)); y += rr * 1.3
+    o_ = 1 - min(1, (z - .70) / .30)   # still opening: round corners, so that it is a cloud and not a white frame
+    for sx in (0, 1):
+        for sy in (0, 1):
+            for u in np.linspace(.08, 1.49, 6) if o_ > 0 else (): c_ = .30 * w * o_; R = .13 * w; x = c_ - (c_ + R * .9) * math.cos(u); y = c_ - (c_ + R * .9) * math.sin(u); q.append((x if not sx else w - x, y if not sy else h - y, R))
+    d = np.full(X.shape, 1e9); shade = np.zeros(X.shape); ph = r.uniform(0, 6.28, len(q))
+    for (x, y, rr), p in zip(q, ph): R = rr + .0045 * w * math.sin(2.6 * t + p); e = np.hypot(X - x, Y - y) - R; near = e < d; shade = np.where(near, np.clip(1 + e / 34, 0, 1), shade); d = np.minimum(d, e)
+    out = np.maximum(np.maximum(-X, X - w), np.maximum(-Y, Y - h)); full = out > 0; d = np.where(full, np.minimum(d, -out), d); shade = np.where(full, shade * np.clip(1 - out / 30, 0, 1), shade)
+    a = np.clip(.5 - d / 3.2, 0, 1); glow = np.clip(1 - d / 26, 0, 1) ** 2 * .30 * (d > 0)   # a soft white breath inside the edge
+    c = np.array([255, 255, 255.]) - shade[..., None] ** 2.2 * np.array([44, 34, 20.]); A = a + (1 - a) * glow; im = np.dstack([c, A * 255]).clip(0, 255).astype("uint8")
+    return Image.fromarray(im, "RGBA").filter(ImageFilter.GaussianBlur(.8)).resize((1080, 1920), Image.BICUBIC)
+
+
 _plan = []
 def words_on(im, f, caps):
     im = im.convert("RGBA"); _plan or _plan.extend(cuts())
+    if CLOUD and _edge(CLOUD[0], _plan) <= f < _edge(CLOUD[1], _plan): im.alpha_composite(cloud(f - _edge(CLOUD[0], _plan), CLOUD[2]))
     for a, b, q in caps:
         if a <= f < b: im.alpha_composite(layer([(w, "#ffd23c" if hot else "#ffffff") for w, hot, _ in q])); break
     for a, b, w, y, size, c, box in EXTRA:
-        if _edge(a, _plan) <= f < _edge(b, _plan): im.alpha_composite(layer([(w, c)], int(y * 1920), size, 900, box))
+        if _edge(a, _plan) <= f < _edge(b, _plan): im.alpha_composite(layer([(w, c)] if isinstance(w, str) else w, int(y * 1920), size, 900, box))
     return im.convert("RGB")
 
 
@@ -250,9 +318,9 @@ def lufs(x=None, file=None):
 
 def mix(f0, f1, target=-15.0):
     """Voice plus effects for the frames f0 to f1. An effect at 0 dB is as loud as the middle of the voice."""
-    v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / "assets/castle/voice.flac"), "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32).astype(float); n = round(f1 / FPS * SR); v = np.pad(v, (0, max(0, n - len(v))))[:n]
+    v = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ROOT / VOICE), "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"], capture_output=True, check=True).stdout, np.float32).astype(float); n = round(f1 / FPS * SR); v = np.pad(v, (0, max(0, n - len(v))))[:n]
     rms = lambda x, k=int(SR * .05): np.sqrt(np.array([np.mean(x[i:i + k] ** 2) for i in range(0, max(1, len(x) - k), k // 2)])); r = rms(v); mid = np.median(r[r > r.max() * .06]); fx = np.zeros(n + 5 * SR)
-    for s in sorted(SHOTS):
+    for s in SHOTS:
         for t, name, db in CUES.get(s, []):
             if f0 <= t * FPS < f1: x = load(name); i = int(t * SR); x = x * mid * 10 ** (db / 20) / rms(x).max(); fx[i:i + len(x)] += x; print(f"  {t:6.2f} {name} {db:+} dB")
     y = np.stack([v + fx[:n]] * 2, 1)[round(f0 / FPS * SR):]; g = target - lufs(y)[0]
@@ -262,7 +330,7 @@ def mix(f0, f1, target=-15.0):
 
 def join(numbers, out, draft=False):
     """Frames, words and sound of the given pictures (side by side in time) as one mp4."""
-    numbers = sorted(numbers); ss = [SHOTS[n] for n in numbers]; assert all(a["f1"] == b["f0"] for a, b in zip(ss, ss[1:])), "there is a hole between these pictures"
+    ss = sorted((SHOTS[n] for n in numbers), key=lambda s: s["f0"]); assert all(a["f1"] == b["f0"] for a, b in zip(ss, ss[1:])), "there is a hole between these pictures"
     miss = [(s["n"], f) for s in ss for f in range(s["f0"], _end(s)) if not path(s["n"], f).exists()]; assert not miss, f"{len(miss)} frames are not rendered yet, first: {miss[0]}"
     import tempfile
     f0, f1 = ss[0]["f0"], ss[-1]["f1"]; caps = captions(); out = Path(out); out.parent.mkdir(parents=True, exist_ok=True); a = tempfile.NamedTemporaryFile(suffix=".f32"); z = mix(f0, f1); a.write(z.astype(np.float32).tobytes()); a.flush()
@@ -270,6 +338,29 @@ def join(numbers, out, draft=False):
     for s in ss:
         for f in range(s["f0"], s["f1"]): p.stdin.write(words_on(picture(s, f), f, caps).tobytes())
     p.stdin.close(); assert p.wait() == 0; l = lufs(file=out); print(f"{out}: {f1 - f0} frames, {(f1 - f0) / FPS:.2f} s, {l[0]} LUFS, peak {l[1]} dBTP"); return out
+
+
+def draft(numbers, out, step=3, scale=.5625, samples=6, noise=.14, threads=2):
+    """Small moving draft of every picture: each third frame of the move, then the hold as in the film, with words, cloud and sound. DIR/12b.mp4 and DIR/12b.jpg (contact sheet), the single frames in DIR/12b/."""
+    import castle_base as B, tempfile
+    from PIL import Image, ImageDraw
+    caps = captions(); w, h = round(W * scale), round(H * scale)
+    for n in numbers:
+        s = SHOTS[n]; d = Path(out) / str(n); d.mkdir(parents=True, exist_ok=True); h_ = _hash(s); note = d / "code.txt"
+        if note.exists() and note.read_text() != h_: [p.unlink() for p in d.glob("*.png")]
+        note.write_text(h_); fs = sorted({*range(s["f0"], s["last"], step), s["last"]}); todo = [f for f in fs if not (d / f"{f:05d}.png").exists()]
+        if todo:
+            B.reset(); frame = s["make"]()
+            for f in todo: frame(f / FPS); q = d / "tmp.png"; B.render(q, W, H, samples=samples, scale=scale, threads=threads, noise_limit=noise); q.replace(d / f"{f:05d}.png"); print(f"draft {n} frame {f}", flush=True)
+        def full(f):
+            g = max(x for x in fs if x <= f); im = Image.open(d / f"{g:05d}.png").convert("RGB"); hold = s["f1"] - 1 - s["last"]; x = (f - s["last"]) / hold if f > s["last"] else 0; z = 1 + s["push"] * x * x * (3 - 2 * x); a, b = im.width / z, im.height / z; l, t = (im.width - a) * s["at"][0], (im.height - b) * s["at"][1]
+            return words_on(im.resize((1080, 1920), Image.LANCZOS, box=(l, t, l + a, t + b)), f, caps).resize((w, h), Image.LANCZOS)
+        z = mix(s["f0"], s["f1"]); a = tempfile.NamedTemporaryFile(suffix=".f32"); a.write(z.astype(np.float32).tobytes()); a.flush(); mp4 = Path(out) / f"{n}.mp4"
+        p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(FPS), "-i", "-", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", a.name, "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-shortest", str(mp4)], stdin=subprocess.PIPE)
+        for f in range(s["f0"], s["f1"]): p.stdin.write(full(f).tobytes())
+        p.stdin.close(); assert p.wait() == 0; k = sorted({fs[round(i * (len(fs) - 1) / 6)] for i in range(7)}); k = [*k, s["f1"] - 1]; sheet = Image.new("RGB", (4 * w, -(-len(k) // 4) * h))
+        for i, f in enumerate(k): im = full(f); ImageDraw.Draw(im).text((6, 4), f"{n}  {f / FPS:.2f}", fill="#ff00ff", font=font(22)); sheet.paste(im, (i % 4 * w, i // 4 * h))
+        sheet.save(Path(out) / f"{n}.jpg", quality=88); print(mp4, Path(out) / f"{n}.jpg", flush=True)
 
 
 def check(n, threads=2, samples=None, noise=None):
@@ -291,13 +382,15 @@ def check(n, threads=2, samples=None, noise=None):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check", "words")); a.add_argument("modules", nargs="*"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check", "words", "draft")); a.add_argument("modules", nargs="*"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a.add_argument("--film", choices=("long", "short"), default="long"); a.add_argument("--step", type=int, default=3); a = a.parse_args(); film(a.film)
     for m in a.modules: importlib.import_module(m)
     if a.job == "words": return words_check()
-    ns = [int(k) for k in a.shots.split(",")] if a.shots else sorted(SHOTS)
+    if a.film == "short": load_short()
+    ns = ([k if a.film == "short" else int(k) for k in a.shots.split(",")]) if a.shots else list(SHOTS) if a.film == "short" else sorted(SHOTS)
     if a.job == "render": render(ns, a.threads, a.samples, a.noise, a.fresh)
     elif a.job == "still": still(ns[0], [float(k) for k in a.at.split(",")], a.out, a.scale, a.samples, a.noise, a.threads, a.crop)
     elif a.job == "join": join(ns, a.out)
+    elif a.job == "draft": draft(ns, a.out, a.step, a.scale if a.scale != 1 else .5625, a.samples or 6, a.noise or .14, a.threads)
     else: [check(n, a.threads, a.samples, a.noise) for n in ns]
 
 

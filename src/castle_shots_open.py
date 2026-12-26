@@ -5,6 +5,7 @@ import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from castle_base import *
+import castle_film as CF   # CF.FILM: in the short version COUNCIL also stands on her front (3) and on her sign (4)
 from castle_film import shot, cues, sound, SR, _t, _band, _grains
 import castle_people as P
 import castle_props as Q
@@ -94,10 +95,11 @@ def feet(s, L=.52):
     return out
 
 
-def no_sign():
-    """The opposite of the green tick: a round red sign with a white cross (always slanting) on a stick. Origin: where the hand holds the stick. -> (sign, lamp)"""
+def no_sign(council=False):
+    """The opposite of the green tick: a round red sign with a white cross (always slanting) on a stick. council: a white band with COUNCIL under it. Origin: where the hand holds the stick. -> (sign, lamp)"""
     g = empty(); lamp = Q.Lamp("#c8140f", "#ff1408", 1.1, rough=.35, coat=.3, name="no sign"); white = vinyl("#fffaf0", .35, .4); z = 1.12; cyl = K.cyl; cyl(.60, .07, white, (0, .035, z), (PI / 2, 0, 0), g, n=72); cyl(.535, .05, lamp.m, (0, -.012, z), (PI / 2, 0, 0), g, n=72)
     for s_ in (-1, 1): box((.74, .045, .17), white, (0, -.062 - .004 * s_, z), (0, s_ * PI / 4, 0), g, .02)
+    if council: ink = K.mat("#14120f", .5); box((1.02, .040, .27), white, (0, -.075, z - .60), parent=g, bev=.018); o = K.text("COUNCIL", .1, ink, (0, -.0975, z - .60), parent=g, ext=.002); bpy.context.view_layer.update(); o.data.size = .1 * .90 / o.dimensions.x
     box((.085, .085, 2.1), timber_mat("#8a6a42", "#c9a066"), (0, .10, .05), parent=g, bev=.015); return g, lamp
 
 
@@ -128,7 +130,7 @@ class Avalanche:
 def the_council():
     """The corner of the haystack. He throws himself against it with his arms spread, as if a man could hide a castle (3.02). That was one knock too many: the whole front comes down round him (3.11 to 3.65), just as a tall woman in a council jacket strolls past, eating. What is left is the castle, bare, and him in front of the last three bales. She stops dead, her jaw drops, the sandwich too (3.62); she points at it (4.00). He looks up, looks at her, grins, and slides slowly down."""
     X, Y = -1.46, -1.40; c0, c1, c2, a0, a1 = V(-2.42, -5.35, 1.02), V(-2.30, -5.70, 1.02), V(-2.24, -5.40, 1.04), V(-1.80, -.6, 1.62), V(-1.64, -.6, 1.60)
-    yard("buried", cover=False, bay_window=True, bay_z=1.24, stack=dict(loose=lambda p: p[1] < .35 and -1.98 < p[0] < 1.2 and not (abs(p[0] - X) < .48 and p[2] < 1.5))); lane(1.1, 3.0, -16, 6); P.gate(2.7, 3.6, 1.22, -4.7); f = Farmer(); w = P.Council(); sw, _ = P.sandwich(); KNOCK, FALL, DROP, POINT = 3.02, 3.11, 3.62, 4.02; gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
+    yard("buried", cover=False, bay_window=True, bay_z=1.24, stack=dict(loose=lambda p: p[1] < .35 and -1.98 < p[0] < 1.2 and not (abs(p[0] - X) < .48 and p[2] < 1.5))); lane(1.1, 3.0, -16, 6); P.gate(2.7, 3.6, 1.22, -4.7); f = Farmer(); w = P.Council(front=CF.FILM == "short"); sw, _ = P.sandwich(); KNOCK, FALL, DROP, POINT = 3.02, 3.11, 3.62, 4.02; gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
     down = Avalanche(LOOSE, FALL, X, free=((X, Y - .15, 1.22), (-2.74, -1.05, .9)))
     cam = K.camera(tuple(c0), tuple(a0), 32, focus=(X, Y, 1.6), fstop=5.0); loose_straw([(-1.6, -1.6, .8, .25, 420), (-1.9, -3.0, .8, .5, 260)], z=.035); small_bale(-2.55, -3.62, .35, .70)
     grass(tuple(c1[:2]), aim=PI / 2 + .05, angle=34, holes=((-2.1, 2.1, -.6, 2.4), (-16, 6, 1.45, 2.65)), flowers=40, clear=((-2.62, -3.52, .5),), far=40)
@@ -173,7 +175,7 @@ cues(3, (2.98, "gravel", -9), (3.04, "bale_thud", -10), (3.13, "straw_burst", -6
 @shot(4, 4.45, 5.91, 5.91)   # to the last frame: stones are still rolling
 def the_giant():
     """What he is afraid of, cut from the same pose: he still stands spread in front of his last two bales, but now the woman who pointed is as big as a house, a sign with a cross in her other hand. The finger goes far back (4.80), hits the left tower (4.98): it jumps, chips fly, the sign lights up; two frames still, a shiver, and she pushes it over (5.08 to 5.19). It breaks up on "tear" and comes down in blocks. He ducks under his cap. Her face stays cold and pleased."""
-    k = 3.6; ELBOW = (-.35, .1, 1.0); c0, c1, aim = V(-3.20, -5.20, .50), V(-3.05, -4.93, .53), V(-1.33, 0, 2.38); c = yard("open", gun=False, straw=False); top = break_tower(c, 1.95); w = P.Council(size=k); w.J.update(hand=1.25, arm=.86); xl = CASTLE["x"][0]; f = Farmer(); FX, FY = -2.42, -.86; [bale((FX + .03 * i, FY + .50, .24 + .47 * i), (0, 0, .05 - .12 * i), i, size=(1.09, 1.0, 1.10), old=.4) for i in range(2)]; sign, lamp = no_sign()
+    k = 3.6; ELBOW = (-.35, .1, 1.0); c0, c1, aim = V(-3.20, -5.20, .50), V(-3.05, -4.93, .53), V(-1.33, 0, 2.38); c = yard("open", gun=False, straw=False); top = break_tower(c, 1.95); w = P.Council(size=k); w.J.update(hand=1.25, arm=.86); xl = CASTLE["x"][0]; f = Farmer(); FX, FY = -2.42, -.86; [bale((FX + .03 * i, FY + .50, .24 + .47 * i), (0, 0, .05 - .12 * i), i, size=(1.09, 1.0, 1.10), old=.4) for i in range(2)]; sign, lamp = no_sign(CF.FILM == "short")
     deck = gun_deck(xl, .16, CASTLE["h"][0] + .61); rig = empty((xl, .16, CASTLE["h"][0] + .61)); cannon((-.06, -.06, .115 + .292 * 1.12), (-.12, 0, 1.70), 1.12, parent=rig); loose_straw([(-.6, -2.2, 1.4, .5, 220)], z=.035); small_bale(-1.45, -3.05, .25, .62)
     grass(tuple(c0[:2]), aim=PI / 2 - .42, angle=38, holes=((-2.2, 2.2, -.1, 4),), flowers=24, clear=((-1.45, -3.05, .5),), far=26); cam = K.camera(tuple(c0), tuple(aim), 26, focus=(-.8, 0, 2.6), fstop=8); HIT, SHAKE, PUSH, BREAK = 4.98, 5.06, 5.08, 5.19; touch = V(xl - .665, .06, 2.90); TIP = 17.0; hinge = V(xl + CASTLE["r"], .30, 1.95); base = Matrix(top.matrix_basis); foot0 = V(xl, .30, 0)
     def tip(a): return Matrix.Translation(Vector(hinge)) @ Matrix.Rotation(math.radians(a), 4, "Y") @ Matrix.Translation(-Vector(hinge))   # over its right edge, as a thing that is pushed from the left
