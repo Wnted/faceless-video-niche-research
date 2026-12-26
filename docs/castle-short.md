@@ -42,10 +42,10 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ## Where things stand (metres, x right, y away from us, z up)
 - Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 12 at (0.10, -1.95).
-- Farmer: 5 (-0.45, -2.2); 6 and 8 (-0.52, -1.95); 7 (-0.22, -2.59); 9 (-0.52, -1.95), the same as in 6 and 8, so that his head leaves the bell free; 10 (0.35, -1.55); 12 (0.98, -2.0); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 45 degrees so that its front looks at the camera; 8 (-1.05, -2.15), front to us.
-- 5: thought cloud 1.5 m wide, middle (0.30, -2.0, 3.05); the book, 0.56 wide and 0.68 high, ends at (0.34, -2.5, 1.85).
-- 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
-- Court (14 to 16 as built, constants in `src/castle_short_court.py`; 13 has to use the same toy): toy castle 0.54 m wide ON the bench at (-0.475, 0.02); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.12) in 15 and 16 (0.04 higher in 16 when he turns to the tower); in 14 at (0.13, -0.10, 3.12). In 14 the farmer stands at (0.02, -0.46) on a step 0.35 m high, label from 1.45 to 1.71 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on a block on it at 0.75 of its size. The four bales he swept off lie at `FLOOR`.
+- Farmer: 5 (-0.42, -2.20); 6 (-0.52, -2.13); 7 (-0.20, -2.45); 8 (-0.44, -1.93); 9 (-0.52, -2.06); 10 (0.40, -1.42); 12 (0.90, -1.93); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 36 degrees so that its front looks at the camera; 8 (-1.08, -2.12), turned 12 degrees.
+- 5: thought cloud 1.56 m wide, middle (0.36, -2.30, 2.86).
+- 11: council woman (0.82, -0.66); notice, 0.75 wide, middle (0, -0.18, 1.55), top at 1.91; pile of two old bales (-0.93, -0.72), its top at 0.84. 12: council woman (-0.90, -1.80), order (-0.505, -2.30, 1.735); it hides the low bell, which is only heard there.
+- Court (13 to 16 as built, constants in `src/castle_short_court.py`, class `Toy`): toy castle 0.54 m wide ON the bench at (-0.475, 0.02); its drawbridge turns at (-0.475, -0.082, 2.222) and carries the straw; when it is up, its underside is the plate, middle at z 2.40, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.12) in 13 and 15 (0.11 higher in 16, where toy and tower both stand on oak blocks 0.06 high); in 14 at (0.44, -0.12, 3.05). In 14 the farmer stands at (-0.30, -0.46) on a step 0.35 m high, label from 1.38 to 1.65 (below his chin). In 16 the tower stands on the bench at (0.40, 0.16) at 0.85 of its size.
 - 19: farmer (0.02, 0.02), last tower at (-1.13, 0.30), sign far behind it (-2.42, 2.6). 21: he sits at (0, -1.45), seat 0.42.
 
 ## Line 1: the question
@@ -91,87 +91,87 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Needs:** `the_giant()`; a white band with COUNCIL under the cross of her sign, because her chest is hidden behind the tower (only with `--film short`). **Built**
 
 ## Line 3: the rule, and what is real
-### 5. 5.91 to 7.18 (38 frames, move ends at 6.98) "He's counting on a rule:"
+### 5. 5.91 to 7.18 (38 frames, move ends at 7.05) "He's counting on a rule:"
 - **From:** `castle-shots.md` 13+4
 - **In it:** The buried haystack castle again, whole, straw up to the battlements, both windows covered, nobody in the lane. So nothing has happened. The farmer stands left of the middle. A fat white thought cloud hangs over him, joined to his cap by two small puffs, and in it, small, moves the end of picture 4: the giant, the red cross sign, the falling tower. In his hand a ridiculously big, thick red book with PLANNING LAW on its cover in cream letters: LAW as wide as the cover, PLANNING smaller above it.
-- **Camera:** 5.2 m away, 1.15 m high, 17 degrees to the right, looking up 7 degrees. `cam (1.55, -6.9, 1.15) aim (0.05, -2, 1.78) lens 35`
-- **Move:** One swat. He swings the law book through the cloud (6.53 to 6.66, on "rule") and it bursts into wisps (gone at 6.93). The swing ends with the book beside his face, cover to us. Hold. Until it bursts, the cloud covers the cannon and the chimney; the two stone crowns show under it.
+- **Camera:** 4.0 m away, 1.25 m high, 14 degrees to the right, looking up 10 degrees; with the swat it moves in on him and the book (6.60 to 6.96). `cam (1.05, -5.95, 1.25) aim (0.10, -2.1, 1.93) lens 35`, then `cam (0.58, -5.12, 1.42) aim (-0.10, -2.2, 1.70)` (nearer than first planned: he and the book were small under much sky)
+- **Move:** Hugging the book he looks up at the cloud, turns away to wind up, and swats backhand: the book meets the cloud at 6.57 (on "rule"), it bursts at 6.63 and is gone at about 6.95. A small hop with the blow. The swing ends with the book beside his face, cover to us. Hold.
 - **Face:** scared for the first quarter second, then relief, then sly: one brow up, lids .35, eyes on us
 - **Sound:** the rumble of picture 4 cut off as if a door shut, whoosh 6.53, soft puff 6.66, book thump 6.77
-- **On screen:** PLANNING LAW on the book, both words 0.50 m wide: LAW 0.15 m high (62 pixels), PLANNING 0.07 (27). At 0.05 for both, as planned before, nobody could read it on a phone. No other text: ENGLAND, EARLY 2000s has moved to picture 2
-- **Needs:** YARD buried, near; farmer, law book, thought cloud with moving content (the frames 5.20 to 5.80 of picture 4 as a picture on a card, not a second giant). Team 1
+- **On screen:** PLANNING LAW on the book, both words 0.455 m wide; COUNCIL on the sign inside the cloud. No other text
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_5()`, `law_book()` and `ThoughtCloud` in `castle_props.py`, moving picture in the cloud: `assets/castle/cloud/00..19.jpg`, 20 rendered frames of picture 4 (frames 155 to 174, short version). If picture 4 changes, render them again
 - **Why:** The book says it with the sound off: the rule was real, only his sum was wrong
 
 ### 6. 7.18 to 8.38 (36 frames, move ends at 8.11) "four years without anyone"
 - **From:** `castle-shots.md` 13+14
 - **In it:** The year tower, planted in the lawn before the haystack, with his face beside it. Simpler than in the long film: START, the bare numbers 1, 2, 3, then 4 YEARS in letters as big as STAYS on the top plate. The little castle sits on START and beside it burns the round red cross that everybody has just seen in the giant's hand. Nothing else is lit. Chimney, flag and the right stone crown look out of the straw behind (of the cannon at most the muzzle shows, top left).
-- **Camera:** 4.1 m away, 1.3 m high, 26 degrees to the left, looking down 3 degrees. `cam (-1.75, -5.6, 1.3) aim (0.04, -1.95, 1.1) lens 35`
-- **Move:** His finger runs up the left edge of the board, from the red cross past 1, 2, 3 to 4 (7.65, on "years"), and on tiptoe it just reaches the lower edge of the STAYS plate under the tick (8.00). Hold there.
+- **Camera:** 4.1 m away, 0.66 m high, 23 degrees to the left, looking up 3 degrees. `cam (-1.50, -5.75, 0.66) aim (0.09, -1.95, 0.90) lens 35`, a bale near the lens at the bottom left (lower than first planned: START and the red cross lay under the captions)
+- **Move:** His finger runs up the board from the red cross past 1, 2, 3 to 4 (7.63 to 7.76, on "years"), and on tiptoe it taps the board just under the tick of STAYS (8.00). Hold there.
 - **Face:** whispering "oh", then a small sure smile; eyes follow the finger
 - **Sound:** four rising ticks, one soft wood knock at 8.00
 - **On screen:** START, 1, 2, 3, 4 YEARS, STAYS, painted on the tower; white cross on the red lamp
-- **Needs:** YARD buried, near; farmer, year tower (short version, with the red cross lamp). Team 1
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_6()`
 
-### 7. 8.38 to 9.88 (45 frames, move ends at 9.27) "objecting, and it can stay."
+### 7. 8.38 to 9.88 (45 frames, move ends at 9.88) "objecting, and it can stay."
 - **From:** new (letter box and moth are those of 7 in `castle-shots.md`)
-- **In it:** Seen from above, so that we look INTO it: a red letter box on a post, OBJECTIONS painted on its front. He stands at its right end, one hand on the rim, the open lid behind it. Farther back at the right the upper half of the tower: 4 YEARS and STAYS, dark.
-- **Camera:** 3.8 m away, 3.45 m high, 40 degrees to the left, looking down 34 degrees. `cam (-2.25, -4.47, 3.45) aim (-0.21, -2.04, 1.28) lens 33` (still of 26 December: from 2.75 m the bottom of the box could not be seen, and directly behind it the lid went through his face; he now stands at (-0.22, -2.59))
-- **Move:** He throws the lid open on "objecting" (8.38 to 8.59). It is empty: a bare black bottom. One moth flies out past his nose (8.69 to 9.21). Hold.
-- **Face:** worried brow, one look in, then a slow delighted smile, which is there on "stay" (9.36)
+- **In it:** Seen from above, so that we look INTO it: a red letter box on a post, OBJECTIONS painted on its front. He stands at its right end, one hand on the rim, the open lid behind it. The box is dark inside with a pale bare bottom, so one sees that it is empty; the big pale moth stands out against the dark. Farther back at the right the tower: 4 YEARS and STAYS, dark.
+- **Camera:** 3.6 m away, 3.72 m high, 33 degrees to the left, looking down 46 degrees. `cam (-1.62, -4.22, 3.72) aim (-0.27, -2.12, 1.17) lens 34`
+- **Move:** He throws the lid open on "objecting" (8.38 to 8.59). It is empty. One moth (3 times its size in the long film) flies up out of it (8.69 to 9.21) and flutters on slowly to the end of the picture.
+- **Face:** worried brow, one look in, eyes after the moth, then a slow delighted smile into the camera, which is there on "stay" (9.36)
 - **Sound:** tin lid squeak 8.38, clank 8.59, tiny flutter, one happy "tick" at 9.36
 - **On screen:** OBJECTIONS on the box
-- **Needs:** YARD buried, near; farmer, `LetterBox(words="OBJECTIONS")`, `Moth`, year tower behind. Team 1
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_7()`, `LetterBox(inside=True)`. The tower stands at x 0.36 here, or STAYS is cut off
 
 ## Line 4: four years, then down with it
 ### 8. 9.88 to 10.72 (26 frames, move ends at 10.63) "About four years,"
 - **From:** `castle-shots.md` 18
 - **In it:** Tower, farmer and letter box side by side in time-lapse: box left, he in the middle with folded arms, tower right. The straw turns pale, long grass grows up round his boots and the post, and a cobweb closes the slot of the letter box: nobody has ever written.
-- **Camera:** 5.1 m away, 0.55 m high, 24 degrees to the right, looking up 8 degrees. `cam (1.95, -6.6, 0.55) aim (-0.12, -1.95, 1.25) lens 36`
+- **Camera:** 4.5 m away, 0.66 m high, 7 degrees to the right, looking up 5 degrees. `cam (0.38, -6.45, 0.66) aim (-0.13, -1.98, 1.02) lens 36`, a bale near the lens at the bottom right (nearly from the front: from the side the stone crown sat on his head like a hat)
 - **Move:** The little castle climbs START, 1, 2, 3, 4, one step on each click, and arrives on "years" (10.40 to 10.58). Each step lights up green; the red cross goes out as it reaches 4. One long shadow sweeps once over the lawn. No flickering days and nights.
 - **Face:** frozen smile, nothing of him moves but his shadow
 - **Sound:** four rising clicks, wind
 - **On screen:** as painted. STAYS stays dark until 9
-- **Needs:** YARD buried, near; farmer, year tower, letter box, cobweb, weeds. Team 1
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_8()`, `Cobweb` in `castle_props.py`. The shadow is the sun itself, which goes round once; the straw pales through its `old` value
 
-### 9. 10.72 to 11.50 (23 frames, move ends at 11.08) "not a word,"
+### 9. 10.72 to 11.50 (23 frames, move ends at 11.10) "not a word,"
 - **From:** `castle-shots.md` 19
 - **In it:** Closer and from below, his face, the low bell and the upper half of the tower side by side; behind them the edge of the haystack with chimney, flag and one stone crown, and blue sky. Little castle on 4.
-- **Camera:** 3.3 m away, 1.3 m high, 23 degrees to the left, looking up 9 degrees. `cam (-1.15, -4.95, 1.3) aim (0.1, -1.97, 1.84) lens 31`
-- **Move:** The bell rings, STAYS and the tick light up bright green (10.78). On "word" (10.97) his hand is clamped over the bell. Hold.
+- **Camera:** 3.1 m away, 1.32 m high, 21 degrees to the left, looking up 7 degrees. `cam (-1.05, -4.85, 1.32) aim (0.06, -2.02, 1.68) lens 32`
+- **Move:** The bell rings, STAYS and the tick light up bright green (10.78). He starts, and on "word" (10.97) his left hand is clamped over the bell; at 11.07 the right one lays a finger on his lips. Hold.
 - **Face:** eyes wide to us, lids .1, "oh"
 - **Sound:** DING at 10.78, choked at 10.97, then silence
 - **On screen:** STAYS, lit
-- **Needs:** YARD buried, near; farmer, year tower. Team 1
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_9()`
 
-### 10. 11.50 to 12.86 (41 frames, move ends at 12.68) "so down come the bales."
+### 10. 11.50 to 12.86 (41 frames, move ends at 12.86) "so down come the bales."
 - **From:** `castle-shots.md` 20
-- **In it:** We lie in the grass under the haystack. He stands right of the middle, half turned to us, so that his face shows. Behind the straw that comes down the castle stands bare: tower, gable, big lit window, cannon.
-- **Camera:** 5.1 m away, 0.4 m high, straight in front, looking up 12 degrees. `cam (-0.3, -6, 0.4) aim (-0.25, -1, 1.45) lens 30` (camera of the long film's picture 20)
-- **Move:** Whistling, he tugs one bottom bale out (11.67), and the whole front comes over towards us as whole bales (11.92 to 12.58) and stops just before the lens. He is left standing in it.
+- **In it:** We lie before the haystack. He stands right of the middle, half turned to us, so that his face shows. Behind the straw that comes down the castle stands bare: towers, gable, big lit window, cannon.
+- **Camera:** 5.1 m away, 0.95 m high, nearly straight in front, looking up 6 degrees. `cam (-0.35, -6.1, 0.95) aim (0, -1, 1.46) lens 33` (from 0.4 m the first bale that landed hid him and the castle)
+- **Move:** Whistling, he tugs one bale out (11.67), and the whole front comes over towards us like a wall and breaks up into its bales (11.90 to about 12.6), which stay lying one layer deep up to the lens. The ones over him go past him on both sides. He is left standing in it, straw and dust still sink to the cut.
 - **Face:** whistling, then a small round "oh" at 12.08
-- **Sound:** straw creak 11.67, straw burst 11.92, six soft thuds, gust
-- **Needs:** YARD buried, near, with a front that falls (`Avalanche` and `haystack(loose=...)` from picture 3, moved to the base); farmer. Team 1
+- **Sound:** straw creak 11.67, straw burst 11.90, six soft thuds, gust
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_10()`, class `Topple` there; `haystack(loose=...)` in `castle_base.py`
 
 ## Line 5: too late
-### 11. 12.86 to 13.85 (30 frames, move ends at 13.48) "They want it gone."
+### 11. 12.86 to 13.85 (30 frames, move ends at 13.85) "They want it gone."
 - **From:** `castle-shots.md` 23
 - **In it:** **Not the same day.** Left of the oak castle door two of the fallen bales, piled up, grey and sunken, with long grass grown round and through them up to the upper one. The upper bale must stand clear of the lower 20 % of the picture, or the jump in time is lost. The council woman stands at the right edge with her back half to us, COUNCIL across her shoulders.
-- **Camera:** 4.3 m away, 2.0 m high, 16 degrees to the right, looking down 12 degrees. `cam (1.15, -4.1, 2.0) aim (0, -0.1, 1.1) lens 34` (wider and lower than 23, so that the old bales are in it)
-- **Move:** She slaps a red notice on the door on "gone" (13.31). The whole castle shivers once and one roof tile drops.
+- **Camera:** 4.0 m away, 1.9 m high, 6 degrees to the right, looking down 8 degrees. `cam (0.42, -4.05, 1.90) aim (0.03, -0.1, 1.34) lens 34` (from farther right her arm and head hid DEMOLISH)
+- **Move:** She comes in with the notice in her hand and slaps it on the door on "gone" (13.31). The whole castle shivers once and one roof tile hops off the slope of the gable and lands on the old bales (13.70).
 - **Face:** not in it
-- **Sound:** her step on gravel at 12.86, paper slap 13.31, roof tile "tock" 13.53
-- **On screen:** on the notice, from top to bottom: COUNCIL small, the round red mark with the white cross, DEMOLISH 0.64 m wide (`notice(w=.75)`, 40 pixels high)
-- **Needs:** YARD open, near; council woman, oak door, notice with cross and COUNCIL, old bales (`old=1`), weeds. Team 3
+- **Sound:** her steps on gravel from 12.88, paper slap 13.31, roof tile "tock" 13.70
+- **On screen:** on the notice, from top to bottom: COUNCIL 0.62 m wide on a white strip, the round red mark with the white cross, DEMOLISH 0.665 m wide (both about 45 pixels high)
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_11()`, `demolish_notice()` and `roof_tile()` in `castle_props.py`
 
-### 12. 13.85 to 15.94 (62 frames, move ends at 15.80) "He says too late, it's been four years."
+### 12. 13.85 to 15.94 (62 frames, move ends at 15.94) "He says too late, it's been four years."
 - **From:** `castle-shots.md` 24
-- **In it:** Two against each other before the bare castle: she left, he right. She holds out the order, white paper with COUNCIL and the big red cross, at the height of her face. Between them a gap.
-- **Camera:** 5.6 m away, 0.75 m high, 15 degrees to the left, looking up 6 degrees. `cam (-1.15, -7.2, 0.75) aim (0.26, -1.8, 1.35) lens 37` (camera of 24)
+- **In it:** Two against each other before the bare castle: she left, he right. She holds out the order, white paper with COUNCIL and the big red cross, at the height of her face. Between them a gap. Two of the fallen bales lie near the lens.
+- **Camera:** 4.6 m away, 0.95 m high, 14 degrees to the left, looking up 6 degrees. `cam (-1.00, -6.35, 0.95) aim (0.10, -1.9, 1.43) lens 37`
 - **Move:** He bangs the tower down into the gap on "late" (14.39): castle on 4, steps green, red cross dark. On "four" (15.04) the bell rings (heard; it hangs behind her order) and STAYS lights up. **She slowly shakes her head, twice (15.28 to 15.74), and the order does not sink.** So the green light is his claim and not a verdict.
 - **Face:** farmer: smug, lids .45, and at 15.64 the smile gets a crack. Council woman: flat, lids half shut, never looks at STAYS
 - **Sound:** wood thump 14.39, DING 15.04, one dry cough 15.59
 - **On screen:** COUNCIL and red cross on the order; STAYS on the tower
-- **Needs:** YARD open, near; farmer, council woman, clipboard with the order, year tower. Team 3
+- **Needs:** Built in `src/castle_short_yard.py`, `picture_12()`, `council_order()` in `castle_props.py`, 1.17 times its size
 
 ## Line 5b: when the clock starts
 ### 12b. 15.94 to 17.19 (38 frames, move ends at 17.19) "But the four years only"
@@ -197,45 +197,45 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Why:** The missing link of the whole film: the four years count from the finish. Said, written on the tower, and now it also hits somebody
 
 ## Line 6: the ruling
-### 13. 18.78 to 20.76 (60 frames, move ends at 20.23) "And a judge says taking down the straw"
+### 13. 18.78 to 20.76 (60 frames, move ends at 20.50) "And a judge says taking down the straw"
 - **From:** `castle-shots.md` 25+26
-- **In it:** Bright courtroom, tall windows, blue sky. The judge, long white wig, long nose, red robe, leans over the bench: face and wig fill the upper half. Under his nose stands a toy of the castle, its front hidden behind a little wall of toy bales.
+- **In it:** Bright courtroom, tall windows, blue sky. The judge, long white wig, long nose, red robe, leans over the bench: face and wig fill the upper half. Under his nose stands a toy of the castle. Its drawbridge is down on two chains, and on the drawbridge five toy bales are stacked in front of the castle.
 - **Camera:** 2.9 m away, 2.75 m high, 27 degrees to the left, looking down 5 degrees. `cam (-1.75, -2.5, 2.75) aim (-0.42, 0.1, 2.5) lens 46` (camera of the long film's picture 26)
-- **Move:** He leans in (to 19.36), and with the back of his hand sweeps the toy straw off on "taking down" (19.58 to 20.16). Four little bales tumble over the edge; one last bale stays, leaning on the toy door.
+- **Move:** He leans in (to 19.36), and with the back of his right hand wipes the toy straw off on "taking down" (19.58 to 19.90). Four little bales tumble over the edge with loose stalks and have left the picture by 20.45; one last bale stays on the drawbridge, in front of the door.
 - **Face:** lids .5, brows up, very exact
-- **Sound:** wood creak 18.85, one cough in the room, straw rustle 19.58, four soft taps
+- **Sound:** wood creak 18.85, one cough in the room 19.06, straw rustle 19.60, four soft taps on the floor 20.33 to 20.56
 - **Needs:** COURT; judge, toy castle, five toy bales. Team 2
 
 ### 14. 20.76 to 21.88 (33 frames, move ends at 21.30) "was part of the build."
 - **From:** `castle-shots.md` 27, new action
-- **In it:** Both faces in one picture: the farmer on a low step in front of the bench, facing us, above and behind him the judge leaning over. The farmer holds one of the fallen toy bales (1.4 times its size) up at his chest, and on it hangs a buff label, bigger than the bale: BUILDING WORK.
-- **Camera:** 3.9 m away, 1.85 m high, 21 degrees to the right, level. `cam (1.45, -4.1, 1.85) aim (0.05, -0.5, 1.89) lens 44.5` (from the rough still; farmer at (0.02, -0.46), judge's face at (0.13, -0.10, 3.12). He works with his left hand: the right one would cross his face)
-- **Move:** The judge's own hand comes down and sets a yellow builder's helmet on the farmer's cap on "part" (20.93 to 21.15). Bale in his hands, label on the bale, helmet on his head: moving straw was building.
+- **In it:** Both faces in one picture, side by side: left the farmer on a low step in front of the bench, facing us, right and a little higher the judge leaning out over the bench. The farmer holds a bale of straw between his hands (0.60 x 0.31 m), and tied to its twine hangs a buff label, smaller than the bale, so that there is straw all round it: BUILDING WORK. Lower right the real bales, brought into court as evidence. No toy castle here.
+- **Camera:** 4.0 m away, 1.86 m high, 11 degrees to the right, level. `cam (0.85, -4.35, 1.86) aim (0.05, -0.4, 1.795) lens 44` (farmer at (-0.30, -0.46), judge's face at (0.44, -0.12, 3.05): beside him and not above, so that hand and helmet stay clear of his chin)
+- **Move:** The judge holds a yellow builder's helmet by its rim and sets it on the farmer's cap on "part" (20.86 to 21.15); his fingers stay on the rim. Straw in his hands, label on the straw, helmet on his head: moving straw was building.
 - **Face:** judge: satisfied, lids .4. Farmer: flat; at the bump his eyes go up to the helmet
 - **Sound:** plastic "bonk" 21.15
-- **On screen:** BUILDING WORK on the label, two lines, 0.46 x 0.26 m, a quarter of the width of the picture, BUILDING 41 pixels high. (At 0.26 m wide it was 23 pixels and lay over his chin, for one second: nobody would have read the one word that explains the helmet.)
-- **Needs:** COURT; judge, farmer, helmet, toy bale, big label, step. Team 2
+- **On screen:** BUILDING WORK on the label, two lines, 0.48 x 0.27 m, BUILDING 40 pixels high, a quarter of the width of the picture
+- **Needs:** COURT; judge, farmer, helmet, armful of straw with label, step, four old bales. Team 2
 - **Why:** The readers took a helmet that fell from nowhere for a random gag. Now the judge does it and the label says why. **If a rough still does not explain itself to somebody new, drop the picture and give its second to 15**
 
 ### 15. 21.88 to 23.40 (46 frames, move ends at 22.46) "So it's only just finished,"
 - **From:** `castle-shots.md` 28, first half
-- **In it:** Close: the toy castle on the edge of the bench, the last toy bale leaning on its door, right above it the judge's face.
-- **Camera:** 3.0 m away, 2.58 m high, 10 degrees to the left, level. `cam (-0.82, -2.9, 2.58) aim (-0.33, 0.02, 2.59) lens 56` (from the rough still; toy 0.54 wide at (-0.475, 0.02), with a flat back, no side walls and no flag: his chest is behind it and his nose above it. Face at (-0.40, 0.055, 3.12). He holds the bale beside the plate at (-0.135, -0.23, 2.525))
-- **Move:** Two fingers take the last bale away on "only" (22.06 to 22.31). Behind his sleeve a white plate, nearly as wide as the whole front of the toy, comes to hang there (22.20) and taps against it: JUST FINISHED. **Then nothing moves for almost a second (22.46 to 23.40): time to read.** No tower in this picture.
+- **In it:** Close: the toy castle on the edge of the bench, the last toy bale on its drawbridge, right above it the judge's face, mouth visible.
+- **Camera:** 3.0 m away, 2.60 m high, 10 degrees to the left, level. `cam (-0.82, -2.9, 2.60) aim (-0.34, 0.02, 2.585) lens 55` (toy 0.54 wide at (-0.475, 0.02), with a flat back, no side walls and no flag: his chest is behind it. Face at (-0.40, 0.055, 3.12). He holds the bale up by one corner at (-0.125, -0.27, 2.69))
+- **Move:** Thumb and one finger take the last bale off the drawbridge by its corner on "only" (22.06 to 22.28) and let it dangle. Without the weight the drawbridge snaps up against the castle (22.19 to 22.29), its two chains run into the towers, and its underside is a white plate: JUST FINISHED. So it is the missing straw that makes the sign appear. **Then nothing moves for almost a second (22.46 to 23.40): time to read.** No tower in this picture.
 - **Face:** judge: lids .4, mouth flat, looks at the plate
-- **Sound:** tiny "plip" of straw 22.16, soft tap of the plate 22.34
+- **Sound:** tiny "plip" of straw 22.08, plate claps against the stone with a rattle of chain 22.29
 - **On screen:** JUST FINISHED, two lines, black on white, 0.42 m wide, 42 % of the width of the picture
-- **Needs:** COURT; judge, toy castle, toy bale, plate. Team 2
+- **Needs:** COURT; judge, toy castle with drawbridge and plate, toy bale. Team 2
 
 ### 16. 23.40 to 25.35 (58 frames, move ends at 24.81) "and the four years have only just started."
 - **From:** `castle-shots.md` 28, second half, and 29
-- **In it:** Wider, the same bench a moment later: left the judge, the bale still between two fingers, the toy castle with its white plate; right, on the evidence table and so at the same height, the year tower: castle on 4, steps green, STAYS lit, red cross dark. The other bales lie on the floor.
-- **Camera:** 5.0 m away, 1.95 m high, 4 degrees to the left, looking down 3 degrees. `cam (-0.3, -5, 1.95) aim (0.06, 0, 1.64) lens 40` (from the rough still; the tower stands on an oak block 0.11 high on the table, so that START, the cross and her label end above the caption)
+- **In it:** The same bench a moment later, a step back: left the judge, the bale still dangling from two fingers, under him the toy castle with JUST FINISHED; right beside it ON the bench (no table any more) the year tower: castle on 4, steps green, STAYS lit, red cross dark. START and her label end up at the same height as JUST FINISHED.
+- **Camera:** 4.2 m away, 2.94 m high, 6 degrees to the right, level. `cam (0.65, -4.15, 2.94) aim (0.195, 0.07, 2.905) lens 45.8` (tower at 0.885 of its size on a low oak base at (0.40, 0.16); from the right, so that the wall clock hides behind it)
 - **Move:** Only now the tower gives way: STAYS goes dark (23.49), the little castle falls 4, 3, 2, 1 to START on "four years" (23.62 to 24.12), each step going dark as it passes, and the red cross lights up beside it (24.15). On "started" (24.69) the word START lights up red. Hold.
-- **Face:** judge: looks from the bale to the tower only when the castle has landed, one brow up
+- **Face:** judge: flat, looks at us over the plate; only when the castle has landed he turns his head and looks at it (24.15 to 24.42), one brow up
 - **Sound:** lamp "tink" 23.49, four falling clicks, thud 24.12, one dull bell 24.69
-- **On screen:** on the tower her label WHEN IT'S FINISHED under START, from 12c; no extra text. Nothing else may move after 24.15 but the START lamp
-- **Needs:** COURT; judge, toy castle, plate, toy bale, year tower on the evidence table. Team 2
+- **On screen:** on the tower START, and under it her label WHEN IT'S FINISHED from 12c, all at least 40 pixels high; no extra text. After 24.42 nothing moves but the START lamp
+- **Needs:** COURT; judge, toy castle, plate, toy bale, year tower on the bench. Team 2
 
 ## Lines 7 to 9: worth nothing, and the plan
 ### 17. 25.35 to 26.67 (40 frames, move ends at 26.34) "So all that hiding is worth"
@@ -350,14 +350,11 @@ Rough stills (small, few samples) of 7, 12b, 12c, 14, 15, 16, 19 and 19b (the th
 With two teams: 2 also takes 11 and 12, 1 takes the rest; the files keep their one owner. Step 1 is the shared files, then they are frozen; step 2 the pictures. A team that needs a change in another team's file asks its owner. Frames go to `out/castle/short` (`CASTLE_FRAMES`), never over those of the long film: both films number from 1 and `castle_film.py` tells pictures apart by number only.
 
 ## Still missing in the code (looked up on 26 December)
-**Built since (26 December):** `YearTower(short=True)` with `set(cross=, label=)`; `Label`, `LabelRoll`, `finished_plate()`, `building_label()`, `binoculars()` in `castle_props.py`; `Farmer(hair=GREY_HAIR)`, mouth "beam", `castle_down()`, `fell()`, `rubble_heap()` in `castle_base.py`; `Council(front=True)` in `castle_people.py` (off by default, so 3 and 4 must ask for it). Those rows are done. Also done: `Judge.over_bench()` (his face stays where it is asked for, one hand works, the other lies on the bench), `Judge.pinch()`, `Judge.reach()` in `castle_people.py`; step, table and tower of 14 and 16 in `src/castle_short_court.py`. 13 is not built yet.
+**Built since (26 December):** `YearTower(short=True)` with `set(cross=, label=)`; `Label`, `LabelRoll`, `finished_plate()`, `building_label()`, `binoculars()` in `castle_props.py`; `Farmer(hair=GREY_HAIR)`, mouth "beam", `castle_down()`, `fell()`, `rubble_heap()` in `castle_base.py`; `Council(front=True)` in `castle_people.py` (off by default, so 3 and 4 must ask for it). Those rows are done. Also done: `Judge.over_bench()` (his face stays where it is asked for, one hand works, the other lies on the bench), `Judge.pinch()`, `Judge.reach()` in `castle_people.py`; step, table and tower of 14 and 16 in `src/castle_short_court.py`. 13 to 16 are built with movement and sounds. 5 to 12 as well, in `src/castle_short_yard.py`, with law book, thought cloud, cobweb, notice, order, roof tile and the falling straw front; the marker castle on the short tower is grey stone like the big one.
 | Missing | For | Owner, file |
 |---|---|---|
 | Red cross lamp at START, and the short tower (numbers only, 4 YEARS on its own plate, bell low at the left edge). `YearTower` today has a red START step but no cross, and the bell on top | 6, 8, 9, 12, 16 | 1, `castle_props.py` |
-| Law book PLANNING LAW; thought cloud with puffs, a card for moving pictures inside and a way to burst | 5 | 1, `castle_props.py` |
-| Cobweb for the letter box. The box and its lettering exist (`LetterBox(words=...)`), the moth too (`castle_people.Moth`) | 8 | 1, `castle_props.py` |
-| Notice and clipboard order with COUNCIL and the cross (`castle_props.notice()` has only words); plate JUST FINISHED; big label BUILDING WORK (`evidence_tag()` takes one letter, 6 cm); one roof tile that drops | 11, 12; 15, 16; 14; 11 | 1, `castle_props.py` |
-| Front of the haystack that falls towards us, for the tug in 10: `Avalanche` must move from `castle_shots_open.py` to the base, or be imported | 10 | 1, `castle_base.py` |
+| Plate JUST FINISHED; big label BUILDING WORK (`evidence_tag()` takes one letter, 6 cm) | 15, 16; 14 | 1, `castle_props.py` |
 | Her label WHEN IT'S FINISHED on the START board, and the fat roll of labels with a strip that comes off (12b); the council woman's binoculars (planned for the long film, never built) | 12b, 12c, 16; 19b | 1, `castle_props.py` |
 | Grey moustache, brows and hair (`HAIR` is one fixed colour) | 19, 21 | 1, `castle_base.py` |
 | **Set: castle mostly down** (heaps of stone and beams, left tower alone). `break_tower()`, `Rubble` and `Dust` exist | 19 | 1, `castle_base.py` |
