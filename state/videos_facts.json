@@ -578,5 +578,30 @@
   },
   "script": "332",
   "title": "The Moon Is Rusting #spacefacts #shorts"
+ },
+ {
+  "id": "BtCBz1WWYgg",
+  "published": "2026-12-26T07:13:56.507239+00:00",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "on",
+   "pinned": "no",
+   "slot": "06-11"
+  },
+  "fp": {
+   "title_pattern": "january # sky|L2",
+   "hook_layout": "0",
+   "caption_look": "0",
+   "voice": "bf_emma",
+   "theme_format": "0",
+   "first_clip": null
+  },
+  "script": "sky-2027-01-calendar",
+  "title": "January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts"
  }
 ]
