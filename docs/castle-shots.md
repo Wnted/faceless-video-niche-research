@@ -1,21 +1,21 @@
 # Castle in a haystack: every picture
-**26 December 2026.** Final picture plan: 52 pictures, 0.00 to 65.50 s, 1,965 frames at 30 a second. Times come from `scripts/castle/words.json` (the re-recorded voice). Look: `docs/castle-guide.md`. Kit: `src/castle_base.py`, `castle_people.py`, `castle_props.py`. **Changed the same day after the silent test** (the viewer did not get why the farmer loses): the ruling is one picture (28), a red cross stands against the green tick from picture 4 on, the straw is a haystack with a castle in it, and the cameras no longer repeat. Every camera below was tested as a rough box drawing (no finished picture): see "Camera check". **This file is the master.** `docs/img/castle-board.jpg` shows the cameras BEFORE this change; do not build from it.
+**26 December 2026.** Final picture plan: 52 pictures, 0.00 to 65.50 s, 1,965 frames at 30 a second. Times come from `scripts/castle/words.json` (the re-recorded voice). Look: `docs/castle-guide.md`. Kit: `src/castle_base.py`, `castle_people.py`, `castle_props.py`. **Changed the same day after the silent test** (the viewer did not get why the farmer loses): the ruling is one picture (28), a red cross stands against the green tick from picture 4 on, the straw is a haystack with a castle in it, and the cameras no longer repeat. Every camera below was tested as a rough box drawing (no finished picture): see "Camera check". **Pictures 1 to 4 are built and finished** (`src/castle_shots_open.py`); their entries below describe what is really on the screen, and for them the code rules. **This file is the master for the long film; the short version of about 30 s has its own master, `docs/castle-short.md`, and is made first.** `docs/img/castle-board.jpg` shows the cameras BEFORE this change; do not build from it.
 
 ## The story with the sound off
-A man shoves the last bale into a haystack that has battlements and a cannon, and freezes. A council woman walks by, he ducks. In his head she is a giant with a red cross on a sign, and she knocks the castle down: that is what is at stake. Before that he had an armchair in a field. He builds a castle, buries it in straw up to the battlements and plants a fairground tower: red cross at the bottom, four YEARS up, and the plate on top says it STAYS. He dreams of it in a thought cloud, while the real little castle still sits on START. Then it climbs for real, the red cross goes out, the bell rings, he chokes it. The straw comes down, the woman looks up. She comes with an order with the red cross on it; he bangs the tower with the green tick down in front of it. A judge lifts the last toy bale off a toy castle, and in the same picture STAYS goes dark, the little castle falls to START and the red cross lights up again. He pushes against his own closed door. Calendar, newt, a cage that only hangs there, dust, an empty field. He nods: nobody can see it.
+A man rams the last bale into a haystack that has battlements and a cannon; another bale shoots out beside him, and he slaps his hand over the second lit window. He leans there as if nothing were the matter, and a bale slides off the cannon onto his head. Then what he is afraid of: a council woman strolls past eating, the whole front of the haystack comes down round him, she points at the bare castle; and in the next picture she is a giant with a red cross on a sign and pushes the tower over. That is what is at stake. None of it has happened: 3 and 4 are in his head, and the story proper starts with 5. Before all that he had an armchair in a field. He builds a castle, buries it in straw up to the battlements and plants a fairground tower: red cross at the bottom, four YEARS up, and the plate on top says it STAYS. He dreams of it in a thought cloud, while the real little castle still sits on START. Then it climbs for real, the red cross goes out, the bell rings, he chokes it. The straw comes down, the woman looks up. She comes with an order with the red cross on it; he bangs the tower with the green tick down in front of it. A judge lifts the last toy bale off a toy castle, and in the same picture STAYS goes dark, the little castle falls to START and the red cross lights up again. He pushes against his own closed door. Calendar, newt, a cage that only hangs there, dust, an empty field. He nods: nobody can see it.
 
 ## Rules for all pictures
-- **One move, then hold.** The number "move ends at" is the last frame that must be rendered new. After it the frame is held, with a slow push of at most 3 % made afterwards on the finished frame. Pictures 5, 31 and 49 get no push at all. A thing that falls because of the move (the little castle in 28, the tomato in 22) belongs to the move. Pictures 1, 2, 4 and 52 move to their last frame. So about 1,343 frames are rendered instead of 1,965: 4.5 to 6.7 hours on one machine at the 12 to 18 seconds a frame measured in the proof (720x1280, 4 processors).
+- **One move, then hold.** The number "move ends at" is the last frame that must be rendered new. After it the frame is held, with a slow push of at most 3 % made afterwards on the finished frame. Pictures 5, 31 and 49 get no push at all. A thing that falls because of the move (the little castle in 28, the tomato in 22) belongs to the move. Pictures 1, 2, 3, 4 and 52 move to their last frame. So about 1,401 frames are rendered instead of 1,965 (counted the way `castle_film.py` does it, picture 31 as one still and a blink): 4.7 to 7.0 hours on one machine at the 12 to 18 seconds a frame measured in the proof (720x1280, 4 processors).
 - **Cuts** lie on the first frame of a spoken word. Two exceptions on purpose: picture 8 starts 0.16 s early in the pause (the castle needs the time) and picture 49 starts 0.23 s early in the pause, so the ground is empty before "So now nobody can see his castle".
 - **Spoken captions** stay at 71 % of the height and come in groups of two or three words. A word is still never shown before it is said: a filler word (THE, IT, A, WOULD) never stands alone, it waits and comes up with the next strong word or joins the group that is already there. Picture 3, for example: BECAUSE IF, THE COUNCIL, SEES IT. The swear word is written F*CK ALL, as in the bank video. Extra text sits at 10 to 11 % of the height and only where a picture below says so.
 - **First 3 seconds:** no text except the spoken captions, no paper, no clipboard. TRUE STORY is written nowhere in the film; the caption under the video says it.
-- **The straw is a haystack with a castle in it, never farm scenery.** In every picture where he is hiding it (1, 2, 11 to 15, 18, 19, first half of 20) the straw goes up to the battlements on all sides (`yard("buried")` in `castle_base.py`), and only the silly bits stick out: stone teeth, cannon, chimney, flag. At least one of them must be seen in each of these pictures. No low wall with a whole castle above it (`"hidden"` is the old state).
+- **The straw is a haystack with a castle in it, never farm scenery.** In every picture where he is hiding it (1, 2, the first quarter second of 3, 11 to 15, 18, 19, first half of 20) the straw goes up to the battlements on all sides (`yard("buried")` in `castle_base.py`), and only the silly bits stick out: stone teeth, cannon, chimney, flag. At least one of them must be seen in each of these pictures. No low wall with a whole castle above it (`"hidden"` is the old state).
 - **Cameras:** no two neighbours alike. Side, height or size of the main figure must change clearly at every cut, and bare ground may fill at most a third of a picture. The list is under "Camera check".
 - **Bottom of the picture:** never bare. In every yard or field picture that shows the feet something real lies close to the lens: a bale, daisies, long grass, the pitchfork, the gate. Nothing important in it.
 - **Light:** the sun of picture 1 in every outdoor picture. The court and the living room are daylight rooms: cream walls, pale oak, tall windows with blue sky. No dark brown.
 - **Judge:** never as a sleeve alone (it reads as Father Christmas). Face and wig are in every picture where he does something with his hands: 25, 26, 28, 42. In 36 only the wig from behind; in 34 only his gavel.
 - **People:** toy people, invented faces. Nobody moves his lips: only the narrator talks. The same toy judge stands for all the courts and wears no real coat of arms; the council vest carries no real council name.
-- **Cannon:** points right, up over the hedge, at empty sky. It never fires, never smokes, nobody stands in front of it.
+- **Cannon:** points right, up over the hedge, at empty sky. It never fires, never smokes, nobody stands in front of it. It may nod, rock on its wheels (1, 2, 3) and fall with the tower (4).
 - **Cage:** always empty, always hanging. Never film him through its bars, or it looks as if he sat in it.
 - **Newt:** as tall as a cat (0.42 m), bow tie, dead serious. It is first seen in picture 39 and never before. It wears the bow tie in every picture, so it is always the witness from court and never a real newt found on the farm.
 
@@ -37,7 +37,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 **The ruling is one action in one picture (28):** the judge, face and wig, takes the last toy bale away; STAYS goes dark; the little castle falls to START. That is exactly the judge's point: taking down the straw was part of the building work, so the build was only just finished and the four years had only just started. 26 and 27 lead up to it (he sweeps the toy straw off; the farmer gets a builder's helmet), 29 only lets it sink in.
 
 ## Where things stand (metres, x right, y away from us, z up)
-- `cam`, `aim` and `lens` go straight into `K.camera(cam, aim, lens)`. Height seen at distance D is D x 36 / lens. Farmer 2.1 m to the cap, middle of the face at 1.74 (sitting 1.42). Council woman: face at 1.9. For 1 to 4 `src/castle_shots_open.py` rules where it differs from this file.
+- `cam`, `aim` and `lens` go straight into `K.camera(cam, aim, lens)`. Height seen at distance D is D x 36 / lens. Farmer 2.1 m to the cap, middle of the face at 1.74 (sitting 1.42). Council woman: face at 1.9. For 1 to 4 `src/castle_shots_open.py` rules.
 - **YARD near** = the castle as in picture 1 (front at y = 0, towers 2.4 to 2.5 up to the battlements). **YARD wide** = the same castle 1.45 times as big, so that it towers over him in the far pictures. **Buried** = straw up to the battlements all round (front of the stack at y = -0.70 near, -1.1 wide; 4.7 m across near, 6.8 m wide; the low side walls of the castle left out). **Open** = no straw. **Opening** (20) = the front falls.
 - **Year tower in the yard, foot at (x, y), facing us (-y):** 13 (0.45, -2.1), farmer (-0.55, -1.9). 14, 18 and 19 (0.45, -2.0), farmer (-0.52, -1.95), in 19 (-0.42, -2.0). 15 (0.62, -2.0), farmer (-0.36, -1.98), so that his legs leave the cross free. 24 (0.10, -1.95), farmer (0.98, -2.0), council woman (-0.88, -1.8), her order at (-0.52, -2.32, 1.75), so that it covers neither the little castle nor her face.
 - **GATE**: white five-bar gate at y = 0, road and hedge behind it. **FIELD**: same grass, hedge, trees and clouds as the yard, no castle.
@@ -45,38 +45,40 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 - "Left" and "right" in the pictures are the viewer's.
 
 ## Lines 1 and 2: the question
+Finished, all four. Cameras, places and times of the four are in `src/castle_shots_open.py`; what stands here is read from that code and from the finished frames.
+
 ### 1. 0.00 to 1.36 (41 frames, move ends at 1.36) "Why would you build a castle,"
-- **In it:** A haystack with battlements. Straw up to the battlements all round, and only the silly bits stick out: stone teeth, chimney, cannon, flag. One last lit window in the straw, and the farmer caught with the last bale in his arms.
-- **Camera:** close, low, a little from the right. **The camera of picture 1, taken from the code:** `CAM1, AIM1, LENS1` in `src/castle_base.py`. No numbers here on purpose: the picture is being repaired and only the code is right.
-- **Move:** He shoves the bale into the last hole. It is home at 0.74, on "castle", and the yellow window light is gone. Then his eyes on us.
-- **Face:** caught: grin with too many teeth, eyes on us, one drop of sweat
-- **Sound:** straw crunch from frame 1, soft thud at 0.74
-- **Needs:** YARD buried, near; farmer, castle, straw. Team A
+- **In it:** The buried castle fills the picture: straw up to the battlements, and out of it stick two stone crowns, a cannon, a brick chimney and a red flag. The farmer faces us with the last bale in his arms. Beside him, left, a lit castle window with red curtains in the last hole. A bale lies close to the lens.
+- **Camera:** close, low, a little from the right, still. 4.7 m away, 0.92 m high, 9 degrees to the right, looking up 6 degrees. **Taken from the code:** `CAM1, AIM1, LENS1` in `src/castle_base.py`; picture 49 imports the same three names.
+- **Move:** He heaves the bale round and rams it into the hole (0.60). The knock goes through the whole stack, the cannon nods, and on "castle" (0.79) another bale shoots out on his other side: a second lit window. He slaps his free hand on it (1.07) and stands there spread out between the two holes. Moves to the last frame.
+- **Face:** strained, then a smirk because it is done, "oh" at the second hole, and at the end the grin with too many teeth, eyes on us, sweat running
+- **Sound:** straw push from frame 1, boot scuff 0.30, bale thud 0.60, straw burst 0.79, softer thud 1.07, rustle 1.12
+- **Needs:** built: `last_bale()`
 
 ### 2. 1.36 to 2.89 (46 frames, move ends at 2.89) "and then hide it in a haystack?"
-- **In it:** Low and close, from the other side, the haystack towering over him: battlements, cannon and flag right above his cap. He is the only one who thinks it looks like nothing.
-- **Camera:** full, low, from the left, slow push in. The code rules (`castle_shots_open.py`); at the time of writing 4.8 m away, 0.9 m high, 12 degrees to the left, looking up 8 degrees. `cam (-1.4, -5.62, 0.9) aim (-0.45, -1, 1.56) lens 32`
-- **Move:** He drops one elbow on two bales, very casual (1.56). The knock is too much: over his head a bale slides off the cannon and falls down beside him (2.36), so the cannon stands there bare. He does not move, only his eyes. This is the second beat where people would otherwise swipe away.
-- **Face:** smile, lids .3, eyes to the bale, up to the cannon, to us
-- **Sound:** boot scuff, soft thud at 2.36, two notes of innocent whistling
-- **Needs:** YARD buried, near; farmer, castle, straw, cannon, one sliding bale. Team A
+- **In it:** Low and close, now a little from the left: the same haystack over him, the left crown with the cannon high up, a bale lying across the gun's carriage. He stands beside a pile of two bales. A bale lies close to the lens.
+- **Camera:** full, low, slow push in: 5.0 m away at the start, 0.82 to 0.92 m high, 11 degrees to the left, looking up 8 degrees, lens 32
+- **Move:** He drops his elbow on the two bales, very casual (1.56), looks away and whistles. Over him the bale creeps off the cannon, tips over the edge (1.84) and **lands flat on his head** (2.18): cap down over his eyes. It rolls off and lies crooked in front of him (2.42). One finger lifts the cap (2.50), his eyes go up to the cannon that now stands there bare, and back to us. Moves to the last frame.
+- **Face:** smirk, whistling "oh", teeth clenched under the bale, trembling mouth, then the big grin to us
+- **Sound:** soft thud 1.56, rustle 1.66, two whistled notes 1.78, hard thud 2.18, thud 2.42, rustle 2.50. Under "hide it in a" everything is soft, or speech recognition loses the word "it"
+- **Needs:** built: `nobody_will_notice()`
 
-### 3. 2.89 to 4.45 (47 frames, move ends at 4.10) "Because if the council sees it,"
-- **In it:** We are behind his back. He peeps over three rows of bales. Beyond the gate, close enough to read her face, a tall woman in a yellow council vest walks along the lane, eating a sandwich. He stands at the left edge, so that the spoken caption lies on the straw and not on the back of his head.
-- **Camera:** medium. 7.5 m away, 1.9 m high, from behind him, looking down 7 degrees. `cam (0, -6.6, 1.9) aim (0, 0.8, 1) lens 50` (target; when the repair in `castle_shots_open.py` is approved, the code rules)
-- **Move:** Her head turns towards us, his cap sinks behind the straw.
-- **Face:** back of the head only; council woman: brows up, curious
-- **Sound:** her steps on gravel, quick rustle at 3.87
-- **Needs:** GATE; farmer, council woman, sandwich, gate, straw wall. Team A
+### 3. 2.89 to 4.45 (47 frames, move ends at 4.45) "Because if the council sees it,"
+- **In it:** **What he is afraid of, first half.** The corner of the haystack, the lane and the white gate behind it. He throws himself against the straw with his arms spread, as if a man could hide a castle. From the left, close enough to read her face, the tall council woman in the yellow jacket strolls past eating a sandwich. We see her from the side and the front; the word COUNCIL is only on her back, so in the finished picture nothing but the spoken caption names her.
+- **Camera:** full, from a little left of the middle, still except for a small move back while the straw falls and in again after it. 4.8 m away, 1.02 m high, 7 degrees to the left, looking up 7 degrees, lens 32
+- **Move:** He hits the straw (3.02), and that was one knock too many: the whole front comes down round him (3.11 to 3.65). What is left is the bare castle (tower, gable, big lit bay window) and him in front of the last bales. She stops dead, her jaw drops, the sandwich falls (3.62). She points at the castle (4.02). He looks up, looks at her, grins, and slides slowly down. Moves to the last frame.
+- **Face:** farmer: clenched, eyes shut while it comes down, "oh", then the grin. Council woman: smug, "oh", open mouth, flat at the end
+- **Sound:** her step on gravel 2.98, thud 3.04, straw burst 3.13, four thuds 3.34 to 3.62 that get quieter from "council" on, rustle 3.70 and 4.20
+- **Needs:** built: `the_council()`
 
 ### 4. 4.45 to 5.91 (43 frames, move ends at 5.91) "they can make you tear it down."
-- **In it:** What he is afraid of: the same woman as big as a house, standing behind the bare castle and bending over it. That she is a giant tells you it is in his head. In her other hand, on a stick like a lollipop, a round red sign with a white cross: the exact opposite of the green tick he will want later. **From here on red cross = torn down.**
-- **Camera:** very wide. 7.5 m away, 0.7 m high, 13 degrees to the left, looking up 16 degrees. `cam (-1.7, -7, 0.7) aim (-0.05, 0, 2.75) lens 31` (target; when the repair in `castle_shots_open.py` is approved, the code rules)
-- **Move:** Wind-up, then one finger hits the left tower on "tear" (5.12). Two to three frames still, a shake, and the tower breaks and falls to pieces INSIDE the picture. The red sign lights up with the hit. Moves to the last frame.
-- **Face:** farmer not in it; council woman bored, lids .4, mouth flat
-- **Sound:** riser, stone crack at 5.20, boom at 5.55
-- **On screen:** a white cross on the round red sign, 1.1 m wide; no other extra text
-- **Needs:** YARD open, near; council woman, castle, breaking tower, red cross sign. Team B
+- **In it:** **What he is afraid of, second half.** He stands in the same pose at the left, in front of his last two bales, but now the woman who pointed is as big as a house. She bends over the bare castle from behind. In her other hand, on a stick like a lollipop, a round red sign with a white cross: the exact opposite of the green tick he will want later. **From here on red cross = torn down.** The cannon stands on the left tower.
+- **Camera:** very wide, low, slow push in. 5.8 m away, 0.50 m high, 20 degrees to the left, looking up 19 degrees, lens 26
+- **Move:** The finger goes far back (4.80) and hits the left tower (4.98): it gives a little, chips fly, the sign lights up. Two frames still, a shiver, and she pushes it over (5.08 to 5.19). On "tear" it breaks up and comes down in blocks inside the picture, the cannon with it; the blocks reach the lawn at about 5.50. He ducks and pulls his cap down with both hands. Moves to the last frame, stones are still rolling.
+- **Face:** farmer: grin, trembling mouth, "oh", eyes shut, one look out at the end. Council woman: flat, a short snarl at the hit, then cold and pleased
+- **Sound:** whoosh 4.80, stone knock 4.98, stone crack 5.17, rumble 5.50
+- **On screen:** a white cross on the round red sign, 1.2 m wide; no other extra text
+- **Needs:** built: `the_giant()`
 
 ## Line 3: no house
 ### 5. 5.91 to 7.56 (50 frames, move ends at 6.75) "England, early 2000s."
@@ -218,7 +220,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ## Line 8: the council looks up
 ### 21. 24.45 to 25.48 (30 frames, move ends at 24.95) "And that's how the council"
-- **In it:** From above, the opposite of 20: the castle bare in full sun for the first time since the straw went up, both towers, beams, chimney, cannon, flag. Bales lie all over the lawn and fill the bottom. He stands small in the middle of it.
+- **In it:** From above, the opposite of 20: the castle bare in full sun, now for real (in 3 it was only his fear), both towers, beams, chimney, cannon, flag. Bales lie all over the lawn and fill the bottom. He stands small in the middle of it.
 - **Camera:** wide. 8.9 m away, 3.9 m high, 21 degrees to the left, looking down 15 degrees. `cam (-3, -8.6, 3.9) aim (0.05, -0.6, 1.62) lens 36`
 - **Move:** He throws both arms wide: ta-da.
 - **Face:** widest smile, brows up
@@ -226,9 +228,9 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 - **Needs:** YARD open, wide; farmer, castle, cannon, loose bales. Team A
 
 ### 22. 25.48 to 26.82 (41 frames, move ends at 26.25) "learns it has a castle."
-- **In it:** The council woman at the gate, seen from just below, sandwich halfway to her open mouth, frozen. Blue sky behind her head.
+- **In it:** The council woman at the gate, seen from just below, sandwich halfway to her open mouth, frozen. Blue sky behind her head. This is picture 3 coming true, so it must not play the same gag: she neither points nor drops the sandwich here.
 - **Camera:** close. 2.9 m away, 1.25 m high, 17 degrees to the left, looking up 10 degrees. `cam (-0.85, -2.22, 1.25) aim (0, 0.55, 1.76) lens 42`
-- **Move:** Only her eyes travel up, up, up. On 'castle' (26.05) a slice of tomato slides out of the sandwich. Hold.
+- **Move:** Only her eyes travel up, up, up. On 'castle' (26.05) only a slice of tomato slides out of the sandwich. Hold.
 - **Face:** council woman: eyes huge, mouth 'oh'
 - **Sound:** music stops at 25.75, 'plop' at 26.15
 - **Needs:** GATE; council woman, sandwich, gate. Team A
@@ -487,9 +489,9 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ### 52. 64.01 to 65.50 (45 frames, move ends at 65.50) "plan."
 - **In it:** His face, the newt's head just over his shoulder.
 - **Camera:** close. 2.5 m away, 1.5 m high, straight in front, looking down 5 degrees. `cam (0.05, -3.9, 1.5) aim (0.1, -1.4, 1.28) lens 44`
-- **Move:** He nods once (64.10 to 64.45), holds, then takes a second bale from below the picture and pushes it into the lens (64.80 to 65.40). The only picture with two moves: the second one is the join to picture 1. The last frame is straw from edge to edge, and picture 1 starts with a bale being pushed.
+- **Move:** He nods once (64.10 to 64.45), holds, then takes a second bale from below the picture and pushes it into the lens (64.80 to 65.40). The only picture with two moves: the second one is the join to picture 1. The last frame is straw from edge to edge, and picture 1 starts with him holding a bale, which he rams home at 0.60.
 - **Face:** smug smile, one brow up
-- **Sound:** one dry nod 'tok', then the straw crunch that picture 1 begins with
+- **Sound:** one dry nod 'tok', then the straw push that picture 1 begins with
 - **Needs:** FIELD; farmer, newt, one bale. Team C
 
 # What has to be built
@@ -498,12 +500,12 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ## Sets
 | Set | Pictures | What |
 |---|---|---|
-| YARD buried | near 1, 2, 13, 14, 15, 18, 19; wide 11, 12, 20 | in `castle_base.py`; 11 needs it in four layers, 20 with a front that falls |
+| YARD buried | near 1, 2, 3 (the front comes down), 13, 14, 15, 18, 19; wide 11, 12, 20 | in `castle_base.py`; 11 needs it in four layers, 20 with a front that falls |
 | YARD open, near | 4, 10, 23, 31, 32, 33, 34, 35, 40, 44 | exists |
 | YARD open, wide | 8, 21, 24, 30, 43 | the same parts, 1.45 times as big |
 | YARD coming down | 45, 46, 47 | new: heaps of stone and beams, one tower left |
 | FIELD | 5, 6, 7, 48, 49, 51, 52 | exists (ground, grass, countryside, sky) |
-| GATE | 3, 22, 41, 50 | new: gate, road, hedge behind; also seen in 12 |
+| GATE | 22, 41, 50 | gate, lane and hedge exist since picture 3 (`castle_people.gate()`, `lane()` in `castle_shots_open.py`); also seen in 3 and 12 |
 | COURT | 25, 26, 27, 28, 29, 36, 37, 38, 39, 42 | one room; the table has two places (see "Where things stand") |
 | ROOM | 16, 17 | new: a window wall, a plain wall and a sofa |
 | Doll's house | 9 | new: a box with a cross wall and one bed copied four times, inside the battlements |
@@ -511,8 +513,8 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ## People and animals
 | Who | Pictures | Notes |
 |---|---|---|
-| Farmer | 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 43, 44, 45, 46, 51, 52 | exists; new: sitting pose, mouths "proud" and "smug" |
-| Council woman | 3, 4, 22, 23, 24, 41, 47, 50 | new: tall, thin, yellow vest over navy, round glasses, bun. Giant in 4 |
+| Farmer | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 43, 44, 45, 46, 51, 52 | exists; sitting pose exists (`castle_people.Farmer`); new: mouths "proud" and "smug" |
+| Council woman | 3, 4, 22, 23, 24, 41, 47, 50 | exists: tall, thin, yellow vest over navy, round glasses, bun. Giant in 4 |
 | Judge | 25, 26, 28, 36, 42 | long white wig, red robe, long nose, half-shut eyes. New in 26 and 28: leaning over the bench with one hand at the toy castle. The sleeve without a judge is not used any more |
 | Mother, boy | 16, 17 | new: invented faces, seen for 2.3 seconds only |
 | Newt | 39, 40, 41, 42, 48, 51, 52 | new |
@@ -521,12 +523,12 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ## Props
 | Prop | Pictures |
 |---|---|
-| Straw up to the battlements, cannon, flag | 1, 2, 11, 12, 13, 14, 15, 18, 19, 20 (3: only three rows of bales; 10, 21: cannon and flag without straw) |
+| Straw up to the battlements, cannon, flag | 1, 2, 11, 12, 13, 14, 15, 18, 19, 20 (3: until the front falls; 4, 10, 21: cannon without straw) |
 | Year tower with little castle, lamps, plate STAYS, bell; **new: the round red cross lamp at START** | 13, 14, 15, 18, 19, 24, 28, 29 |
-| **New:** red cross sign on a stick (giant); thought cloud with a little lit STAYS; clipboard with the order (red cross) | 4; 15; 24 |
+| Red cross sign on a stick (exists, `no_sign()` in `castle_shots_open.py`); **new:** thought cloud with a little lit STAYS; clipboard with the order (red cross) | 4; 15; 24 |
 | Toy castle (0.6 m on the bench, 0.7 m on the table) | 26, 28; 37 |
 | Toy bales | 26 (five), 27 (one in his hands), 28 (the last one) |
-| Tower that breaks off and tips | 4, 46 |
+| Tower that breaks off and tips (exists: `break_tower()`, `Rubble`) | 4, 46 |
 | Oak door | 6 (alone in a frame), 23, 32, 33, 34, 35 |
 | Calendar (JUNE, JULY, pencil lines, ring) | 34, 35, 44, 45 |
 | Builder's helmet | 27, 29, 45, 46 |
@@ -550,13 +552,14 @@ Before step 2, one still of each new person and prop next to the farmer goes to 
 ## Step 2, the pictures
 | Team | Pictures | Count | New frames | Own file | Builds alone |
 |---|---|---|---|---|---|
-| A: straw | 1, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 30, 31 | 18 | 444 | `src/castle_shots_a.py` | doll's house, turf lumps, socks, thought cloud, falling bales, sandwich. Few props, but the hardest movement (8, 11, 20) |
-| B: rooms | 4, 5, 6, 7, 16, 17, 25, 26, 27, 28, 29, 36, 37, 38, 39, 42 | 16 | 420 | `src/castle_shots_b.py` | court, living room, field furniture, letter box, red cross sign, witness chair, gavel, bat. Fewest pictures, most sets |
-| C: council | 23, 24, 32, 33, 34, 35, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 | 18 | 479 | `src/castle_shots_c.py` | notice, clipboard with order, ivy, watering can, cage, mallet, half castle, patio, pale patch. Many pictures, sets mostly exist |
+| Opening, finished | 1, 2, 3, 4 | 4 | 177 | `src/castle_shots_open.py` | sign, lane, falling front, giant: all there |
+| A: straw | 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 30, 31 | 15 | 335 | `src/castle_shots_a.py` | doll's house, turf lumps, socks, thought cloud, falling bales. Few props, but the hardest movement (8, 11, 20) |
+| B: rooms | 5, 6, 7, 16, 17, 25, 26, 27, 28, 29, 36, 37, 38, 39, 42 | 15 | 394 | `src/castle_shots_b.py` | court, living room, field furniture, letter box, witness chair, gavel, bat. Fewest pictures, most sets |
+| C: council | 23, 24, 32, 33, 34, 35, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52 | 18 | 495 | `src/castle_shots_c.py` | notice, clipboard with order, ivy, watering can, cage, mallet, half castle, patio, pale patch. Many pictures, sets mostly exist |
 
 - A team writes only in its own file and its own folder `out/castle/a`, `b` or `c`. If something in the three common files must change, the owner changes it, nobody else.
 - Captions, extra text, sound and the final cut are one separate job (`src/castle_finish.py`) after step 2, by whoever is free first.
-- **Moving proof before step 2:** pictures 1 to 4 (done, being repaired), and the new ruling before the court is built: 4, 13, 14, 15, 18, 19, 24, 26, 27, 28, 29 as rough moving pictures with only the tower, the straw and the judge's face finished. Show them silent to somebody who does not know the story and ask three things: what does he win after four years, what happens if he does not, and WHY did he lose? The first test failed only on the last question.
+- **Moving proof before step 2:** pictures 1 to 4 (done and judged finished on 26 December), and the new ruling before the court is built: 13, 14, 15, 18, 19, 24, 26, 27, 28, 29 as rough moving pictures after the finished picture 4, with only the tower, the straw and the judge's face finished. Show them silent to somebody who does not know the story and ask three things: what does he win after four years, what happens if he does not, and WHY did he lose? The first test failed only on the last question.
 
 # Camera check
 Every camera drawn as a box picture with the real sizes from the code (tower, bales, castle, heads), 26 December. "Alike" = less than 20 degrees apart in side AND less than 12 degrees in tilt AND main face less than 1.5 times bigger or smaller. "Flat" = less than 12 degrees off straight in front and tilted at most 12.
@@ -574,10 +577,10 @@ Every camera drawn as a box picture with the real sizes from the code (tower, ba
 | Flat, but alone | 10, 13, 24, 43 | left from below, right low, left low, left from below |
 | A third or more bare ground | 5 (58 %), 9 (60 %), 11 (34 %), 48 (68 %), 49 (34 %) | 29, 32, 31, 29 and 24 % |
 
-Result: no two neighbours alike in 51 cuts, no picture above a third bare ground. The straight views that are left on purpose stand alone or beside the opposite side of the room: 3, 16, 17, 28, 31, 34, 49, 52. Faces, bale, tick and cross lie in the top two thirds and left of the right 15 %; the START step and the red cross touch the upper edge of the caption zone in 13, 14, 15, 18, 28 and 29 (the middle of the cross at 62 to 65 %), so the caption in these six must not be higher than 71 %. In 24 the cross is dark and half under the caption, which is fine. Checked a second time by somebody else with the cross lamp drawn: 15, 18, 26, 27 and 28 look lower now, because in 18 the caption lay on the cross, in 15 his leg did, and in 27 the toy bale lay under TikTok's own text.
+Result (from picture 4 on; 1 to 3 were rebuilt after this check): no two neighbours alike, no picture above a third bare ground. Measured from the code of the finished opening: 1 to 2 changes side by 20 degrees, 3 to 4 changes tilt by 12 and his face from 13 to 10 % of the height, but **2 to 3 is alike by this rule** (4 degrees, 1 degree, same size); what makes that cut clear is the content, the lane, the woman and him in the middle with his arms out. The straight views that are left on purpose stand alone or beside the opposite side of the room: 16, 17, 28, 31, 34, 49, 52. Faces, bale, tick and cross lie in the top two thirds and left of the right 15 %; the START step and the red cross touch the upper edge of the caption zone in 13, 14, 15, 18, 28 and 29 (the middle of the cross at 62 to 65 %), so the caption in these six must not be higher than 71 %. In 24 the cross is dark and half under the caption, which is fine. Checked a second time by somebody else with the cross lamp drawn: 15, 18, 26, 27 and 28 look lower now, because in 18 the caption lay on the cross, in 15 his leg did, and in 27 the toy bale lay under TikTok's own text.
 
 # Still open
 - Sizes were tested with boxes, not with finished figures. Tightest: the newt in 40 and 41 stands just above the caption, the judge's face in 28 is an eighth of the picture high, and in 37 his arms cover half of the toy castle.
 - **The new ruling has not been shown to anybody.** Reading only the pictures, a second checker got: he hides it for four years, wins, a judge takes the straw away, he loses everything and starts again. What is still weak: that taking the straw down WAS building work hangs on the helmet in 27 alone; without it one thinks the judge simply does not like the hiding. So 27 must not be dropped. If the silent test fails on this, put the same yellow helmet on the toy castle in 28 as well and take it off with the last bale.
-- The red cross lamp, the thought cloud, the cross sign and the clipboard are not in the code yet. The old test views 13 to 29 in `castle_props.py` show the plan before this change.
+- The red cross lamp, the thought cloud and the clipboard are not in the code yet (the cross sign is, since picture 4). The old test views 13 to 29 in `castle_props.py` show the plan before this change.
 - **Render time:** 12 to 18 s a frame was measured on pictures 1 to 4. Not measured: the straw up to the battlements and the court. Three teams share the same 4 processors.
