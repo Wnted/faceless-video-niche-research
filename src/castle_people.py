@@ -64,14 +64,14 @@ def paint(o, c):   # one plain colour for a shape whose material asks for painte
 
 GRIPS = {   # bend of the first and second finger joint in degrees, spread, thumb tip (x towards the thumb side, y, z)
     "open": ((4, 12), 1.0, (.128, .130, -.012)), "hang": ((22, 34), .72, (.090, .125, -.040)), "flat": ((3, 6), .62, (.092, .120, -.012)), "grip": ((58, 78), .70, (.052, .112, -.082)), "hold": ((34, 46), .74, (.060, .118, -.088)),
-    "point": ((66, 92), .70, (.040, .100, -.066)), "pinch": ((34, 40), .62, (.050, .150, -.092)), "fold": ((30, 44), .60, (.066, .140, .022))}
+    "point": ((66, 92), .70, (.040, .100, -.066)), "poke": ((66, 92), .70, (.040, .100, -.066)), "pinch": ((34, 40), .62, (.050, .150, -.092)), "fold": ((30, 44), .60, (.066, .140, .022))}
 
 
 def hand(sg, grip, skin, m, h, parent=None, slim=1.0, nails=None):
     """A mitten-like toy hand: fingers along +y, palm looks to -z, thumb on the side sg."""
-    (a1, a2), sp, th = GRIPS[grip]; c = Clay(skin); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.03, 0), (0, .05, 0), .050 * slim, .048), k=.03); lens = (.052, .066, .062, .044)
+    (a1, a2), sp, th = GRIPS[grip]; c = Clay(skin); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.075, 0), (0, .05, 0), .050 * slim, .048), k=.03); lens = (.052, .066, .062, .044)
     for i, l in enumerate(lens):
-        b1, b2 = (a1, a2) if not (grip == "point" and i == 0) else (0, 4); b1, b2 = math.radians(b1), math.radians(b1 + b2); x = sg * (.051 - i * .034); p0 = V(x * .95, .120, 0); u = V(x * .27 * (sp * 2 - 1), 0, 0); L1, L2 = l * .62 + .006, l * .56 * (1.25 if grip == "point" and i == 0 else 1)
+        b1, b2 = (a1, a2) if not (grip in ("point", "poke") and i == 0) else (0, 4); b1, b2 = math.radians(b1), math.radians(b1 + b2); x = sg * (.051 - i * .034); p0 = V(x * .95, .120, 0); u = V(x * .27 * (sp * 2 - 1), 0, 0); L1, L2 = l * .62 + .006, l * .56 * ({"point": 1.25, "poke": 2.1}.get(grip, 1) if i == 0 else 1)
         p1 = p0 + V(0, math.cos(b1), -math.sin(b1)) * L1 + u; p2 = p1 + V(0, math.cos(b2), -math.sin(b2)) * L2 + u * .6; c.add(K.path([p0, p1, p2], [.0235, .0225, .0190], .008), k=.007)
         if nails: c.tint(ell(p2 + V(0, math.cos(b2), -math.sin(b2)) * .012 + V(0, math.sin(b2), math.cos(b2)) * .016, (.012, .014, .012)), nails, .003, .95)
     t = V(sg * th[0], th[1], th[2]); m0 = V(sg * .036, .035, -.004); m1 = (m0 + t) / 2 + V(sg * .022, -.012, .004); c.add(K.path([m0, m1, t], [.032, .028, .0215], .01), k=.02); return c.mesh(m, h, parent, "hand")
@@ -123,6 +123,9 @@ class Person:
     def hold(s, q, prop, at=(0, .095, -.055), e=(0, 0, 0), size=1.0):
         """Puts a thing in the hand q ("l" or "r"); it then follows every pose. at and e are measured in the hand: fingers +y, palm looks to -z."""
         prop.parent = s.hands[q]; k = size / s.J["hand"]; prop.matrix_parent_inverse = Matrix.Identity(4); prop.matrix_basis = Matrix.Translation(Vector(at)) @ Matrix(turn(math.degrees(e[2]), math.degrees(e[0]), math.degrees(e[1])).tolist()).to_4x4() @ Matrix.Scale(k, 4); return prop
+
+    def poke(s, q, tip, palm, finger):   # -> hand_l / hand_r for pose() so that the end of the straight finger (grip "poke") touches the point tip
+        sg = 1 if q == "l" else -1; return tuple(V(tip) - frame_(palm=V(palm), finger=V(finger)) @ (V(sg * .054, .2405, .003) - V(0, .088, -.038)) * s.J["hand"] * s.size), palm, finger
 
     def tip(s, q):   # where thumb and fingers meet with grip "pinch", in the world: hang the thing there
         bpy.context.view_layer.update(); return V(s.hands[q].matrix_world @ Vector(((.046 if q == "l" else -.046), .172, -.092)))
@@ -192,8 +195,8 @@ class Person:
             if hd is None: wrist = T(V(J["hang"]) * mir); HRt = frame_(palm=Y @ V(-sg, 0, 0), finger=Y @ V(0, -.15, -1)); hint = Y @ V(sg * .3, .3, 0)
             else: HRt = frame_(palm=V(hd[1]), finger=V(hd[2])); wrist = V(hd[0]) / k - HRt @ V(0, .088, -.038) * hk; hint = Y @ V(sg * .4, .1, -1)
             if p["elbow_" + q] is not None: hint = V(p["elbow_" + q])
-            s.grip(q, p["grip_" + q] if hd is not None or p["grip_" + q] != "hang" else "hang"); s._put(s.hands[q], HRt, wrist, hk); L = J["arm"]; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .85; back = wrist - HRt @ V(0, .005, 0)
-            P, Tn = s.arms[q].set([sh, el, back], J["arms"], Y @ V(0, .3, 1))
+            s.grip(q, p["grip_" + q] if hd is not None or p["grip_" + q] != "hang" else "hang"); s._put(s.hands[q], HRt, wrist, hk); L = J["arm"]; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .92; back = wrist - HRt @ V(0, .022, 0) * hk
+            P, Tn = s.arms[q].set(B.elbow_path(sh, el, back), J["arms"], Y @ V(0, .3, 1))
             s._put(s.balls[q], R, sh, J["arms"][0] * .995)
             for o, u, off in s.rings[q]: i = int(round(u * (len(P) - 1))); rr = np.interp(u, np.linspace(0, 1, len(J["arms"])), J["arms"]); s._put(o, K.frame(y=np.cross(Tn[i], [.3, .1, .9]), z=Tn[i]), P[i] - Tn[i] * off, rr)
         bpy.context.view_layer.update(); return s
@@ -228,7 +231,7 @@ class Council(Person):
         for i in range(3): box((.026, .003, .005), K.mat("#6a6a6a", .5), (.022, -.0045, .012 - i * .014), parent=e, bev=.001)
         box((.060, .003, .005), K.mat("#6a6a6a", .5), (0, -.0045, -.036), parent=e, bev=.001); lettering("COUNCIL", .078, cloth("#23262b", .1, 220.0, .6), S.field, (0, 1.27), 1, g)
 
-    def _cuffs(s, q): m = tape(); p = lambda w: [(1.0, -w), (1.055, -w * .9), (1.06, 0), (1.055, w * .9), (1.0, w)]; s.rings[q] = [(lathe(p(.30), m, parent=s.root, n=32), .60, 0), (lathe([(.80, -.22), (1.03, -.2), (1.09, 0), (1.03, .2), (.80, .22)], s.sleeve, parent=s.root, n=32), 1.0, .012)]
+    def _cuffs(s, q): m = tape(); p = lambda w: [(1.0, -w), (1.055, -w * .9), (1.06, 0), (1.055, w * .9), (1.0, w)]; s.rings[q] = [(lathe(p(.30), m, parent=s.root, n=32), .60, 0), (lathe([(.80, -.22), (1.03, -.2), (1.09, 0), (1.05, .16), (.96, .23), (.80, .21), (.66, .12), (.52, .02), (.30, -.02)], s.sleeve, parent=s.root, n=32), 1.0, .012)]   # the hem turns in and closes round the wrist: seen from the front it was a hollow pipe
     def _shoe(s, h):
         c = Clay("#1a1819"); c.add(ell((0, -.055, .040), (.052, .125, .048))); c.add(cap((0, .035, .04), (0, .025, .075), .047, .050), k=.03); c.cut(free(lambda P: P[:, 2] - .010, *BIG), k=.004); c.cut(ell((0, .0, .110), (.036, .075, .040)), "#2a2627", k=.008); o = c.mesh(B.vinyl(None, .32, .4), h * .8, None, "shoe"); K.box((.075, .055, .020), K.mat("#121112", .5), (0, .045, .010), parent=o, bev=.006); return o
 

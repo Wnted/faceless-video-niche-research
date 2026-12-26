@@ -13,6 +13,7 @@ A picture (in your own file src/castle_shots_*.py):
     taskset -c 0,1 python3 src/castle_film.py still castle_shots_open --shots 1 --at 0,.84 --out DIR     single frames, --scale .3 --samples 12 for a quick look
     python3 src/castle_film.py join castle_shots_open --shots 1,2 --out film.mp4       captions, voice, effects, -15 LUFS
     python3 src/castle_film.py check castle_shots_open --shots 1                       does anything flicker?
+    python3 src/castle_film.py words                                                  every caption of the film against voice, cuts and safe area
 """
 import argparse, hashlib, importlib, json, math, os, subprocess, sys, time
 from pathlib import Path
@@ -103,17 +104,18 @@ def picture(s, f):
 
 # ---------------------------------------------------------------- words on the picture
 # One string per spoken line, | between captions, ~ before the yellow word. Every word must be there: it is compared with words.json.
-CAPS = ["WHY|WOULD YOU|BUILD A|~CASTLE,|AND THEN|~HIDE|IT IN A|~HAYSTACK?", "BECAUSE IF|THE ~COUNCIL|SEES IT,|THEY CAN|MAKE YOU|~TEAR IT|DOWN.",
-        "ENGLAND,|EARLY 2000S.|THIS FARMER|WANTS|A ~HOUSE,|BUT HE|HASN'T GOT|~PERMISSION.", "SO HE|BUILDS A|FOUR-BEDROOM|~CASTLE,|WITH A|~CANNON,|AND STACKS|STRAW BALES|UNTIL|~NOBODY|CAN SEE IT.",
-        "HE THINKS|THERE'S A|~RULE:|~FOUR YEARS|WITHOUT|ANYONE|OBJECTING,|AND IT|CAN ~STAY.", "HIS FAMILY|MOVES IN.|LOVELY|~VIEW.", "ABOUT|~FOUR YEARS,|NOT A WORD,|SO DOWN|COME THE ~BALES.",
-        "AND THAT'S|HOW THE|~COUNCIL|LEARNS|IT HAS A|~CASTLE.", "THEY WANT|IT ~GONE.|HE SAYS|~TOO LATE,|IT'S BEEN|~FOUR YEARS.", "BUT A|~JUDGE SAYS|TAKING DOWN|THE ~STRAW|WAS PART|OF THE ~BUILD.|SO IT'S|ONLY JUST|~FINISHED,|AND THE|FOUR YEARS|HAVE ONLY|JUST|~STARTED.",
-        "SO ALL|THAT ~HIDING|IS WORTH|EXACTLY|~F*CK ~ALL,|AND HE|STILL|~WON'T BUDGE.", "YEARS LATER|A COURT|GIVES HIM|UNTIL ~JUNE.|~JUNE|GOES BY.", "THEN HE|TELLS|A JUDGE|HE CAN'T|KNOCK IT|DOWN,|BECAUSE OF|PROTECTED|~BATS|AND ~NEWTS.",
-        "SO THE|CASTLE|IS NOW|HIDING|BEHIND|A ~NEWT.", "THE JUDGE|DOESN'T|BUY IT.|~THREE MONTHS|IN ~PRISON,|UNLESS|IT'S GONE|BY NEXT|~JUNE.", "~THREE DAYS|BEFORE THE|DEADLINE|IT'S MOSTLY|~DOWN,|BUT THE|COUNCIL|ASKS FOR|ANOTHER|~MONTH.|THERE'S|STILL A|~PATIO.",
-        "SO NOW|~NOBODY|CAN SEE|HIS ~CASTLE.", "WHICH,|TO BE FAIR,|WAS THE|~PLAN."]
+# Two or three words that belong together; the whole group comes with its first word. A word stands alone only where it would not fit with its neighbour (see `words`).
+CAPS = ["WHY WOULD YOU|BUILD A ~CASTLE,|AND THEN|HIDE IT|IN A ~HAYSTACK?", "BECAUSE IF|THE ~COUNCIL|SEES IT,|THEY CAN|MAKE YOU|~TEAR IT DOWN.",
+        "ENGLAND,|EARLY 2000S.|THIS FARMER|WANTS A ~HOUSE,|BUT HE HASN'T|GOT ~PERMISSION.", "SO HE|BUILDS A|FOUR-BEDROOM|~CASTLE,|WITH A ~CANNON,|AND STACKS|STRAW BALES|UNTIL ~NOBODY|CAN SEE IT.",
+        "HE THINKS|THERE'S A ~RULE:|~FOUR ~YEARS|WITHOUT ANYONE|OBJECTING,|AND IT|CAN ~STAY.", "HIS FAMILY|MOVES IN.|LOVELY ~VIEW.", "ABOUT ~FOUR YEARS,|NOT A WORD,|SO DOWN COME|THE ~BALES.",
+        "AND THAT'S HOW|THE ~COUNCIL|LEARNS IT|HAS A ~CASTLE.", "THEY WANT|IT ~GONE.|HE SAYS|~TOO ~LATE,|IT'S BEEN|~FOUR ~YEARS.", "BUT A|~JUDGE SAYS|TAKING DOWN|THE ~STRAW|WAS PART|OF THE ~BUILD.|SO IT'S ONLY|JUST ~FINISHED,|AND THE|FOUR YEARS|HAVE ONLY|JUST ~STARTED.",
+        "SO ALL|THAT ~HIDING|IS WORTH|EXACTLY ~F*CK ~ALL,|AND HE STILL|~WON'T ~BUDGE.", "YEARS LATER|A COURT|GIVES HIM|UNTIL ~JUNE.|~JUNE GOES BY.", "THEN HE|TELLS A JUDGE|HE CAN'T|KNOCK IT DOWN,|BECAUSE OF|PROTECTED ~BATS|AND ~NEWTS.",
+        "SO THE|CASTLE IS|NOW HIDING|BEHIND A ~NEWT.", "THE JUDGE|DOESN'T BUY IT.|~THREE ~MONTHS|IN ~PRISON,|UNLESS IT'S|GONE BY|NEXT ~JUNE.", "~THREE ~DAYS BEFORE|THE DEADLINE|IT'S MOSTLY ~DOWN,|BUT THE COUNCIL|ASKS FOR|ANOTHER ~MONTH.|THERE'S STILL|A ~PATIO.",
+        "SO NOW ~NOBODY|CAN SEE|HIS ~CASTLE.", "WHICH, TO|BE FAIR, WAS|THE ~PLAN."]
 SAID = {"f*ck": "fuck"}
 SILENT = [(5.91, 7.56)]   # picture 5 shows ENGLAND, EARLY 2000s at the top instead
 # Extra text of the plan: from, to, words, middle (share of the height), size, colour, box behind it
-EXTRA = [(3.10, 4.45, "TRUE STORY", .10, 62, "#ffffff", None), (5.91, 7.56, "ENGLAND", .10, 104, "#ffffff", None), (6.36, 7.56, "EARLY 2000s", .155, 84, "#ffd23c", None),
+EXTRA = [(5.91, 7.56, "ENGLAND", .10, 104, "#ffffff", None), (6.36, 7.56, "EARLY 2000s", .155, 84, "#ffd23c", None),
          (51.62, 54.59, "SUSPENDED SENTENCE", .11, 84, "#ffd23c", "#0c0a10"), (58.26, 59.31, "1 MORE MONTH?", .11, 104, "#ffd23c", None)]
 CAP_Y, CAP_SIZE, CAP_MAX = 1372, 118, 800
 
@@ -121,19 +123,39 @@ CAP_Y, CAP_SIZE, CAP_MAX = 1372, 118, 800
 def _first(t): return math.ceil(t * FPS - 1e-6)   # the first frame that does not come before the word
 
 
+def cuts():   # where one picture ends and the next begins, from the plan
+    import re
+    return sorted({float(a) for a in re.findall(r"^### \d+\. ([\d.]+) to [\d.]+", (ROOT / "docs/castle-shots.md").read_text(), re.M)})
+
+
 def captions(words=None):
-    """-> [(first frame, end frame, [(word, yellow, first frame of the word), ...]), ...]"""
-    words = words or json.loads((ROOT / "scripts/castle/words.json").read_text()); out = []; assert len(CAPS) == len(words["lines"])
+    """-> [(first frame, end frame, [(word, yellow, first frame of the word), ...]), ...]. The whole group is on the picture from the first frame of its first word, never before."""
+    words = words or json.loads((ROOT / "scripts/castle/words.json").read_text()); out = []; assert len(CAPS) == len(words["lines"]); cut = cuts()
     for l, c in zip(words["lines"], CAPS):
         i = 0
         for g in c.split("|"):
             ws = g.split(); q = []; assert len(ws) <= 3, g
             for w in ws:
-                hot = w.startswith("~"); w = w.lstrip("~"); said, a, _ = l["words"][i]; k = w.lower(); bare = k.rstrip(",.:?"); assert SAID.get(bare, bare) == said.lower().rstrip(",.:?"), (w, said); q.append((w.rstrip(",.:"), hot, _first(a))); i += 1
-            out.append([q[0][2], _first(l["words"][i - 1][2] + .30), q])
+                hot = w.startswith("~"); w = w.lstrip("~"); said, a, b = l["words"][i]; k = w.lower(); bare = k.rstrip(",.:?"); assert SAID.get(bare, bare) == said.lower().rstrip(",.:?"), (w, said); q.append((w.rstrip(",.:"), hot, _first(a))); i += 1
+            end = min([b + .30] + [x for x in cut if x > a + .02 and x >= b - .02]); out.append([q[0][2], _first(end), q])   # what is said is over: it does not stay on the next picture
         assert i == len(l["words"]), l["text"]
     for a, b in zip(out, out[1:]): a[1] = min(a[1], b[0])
     return [c for c in out if not any(_first(a) <= c[0] < _first(b) for a, b in SILENT)]
+
+
+def words_check():
+    """Every caption of the whole film against the spoken words, the cuts and the safe area. Prints what is alone, small or short and stops at a real fault."""
+    W_ = json.loads((ROOT / "scripts/castle/words.json").read_text()); caps = captions(); cut = [round(x * FPS) for x in cuts()]; start = {_first(a) for l in W_["lines"] for _, a, _ in l["words"]}; ends = sorted(_first(l["words"][-1][2]) for l in W_["lines"]); small = 999; alone = []
+    for a, b, q in caps:
+        t = " ".join(w for w, _, _ in q); s = CAP_SIZE
+        while font(s).getlength(t) + 2 * int(s * .11) > CAP_MAX: s -= 2
+        small = min(small, s); assert a in start and a == q[0][2] and b > a, ("before its first word", t); assert s >= 84, ("too small to read", t, s); alone += [t] if len(q) == 1 else []; box = layer([(w, "#ffffff") for w, _, _ in q]).getchannel("A").point(lambda v: 255 if v > 200 else 0).getbbox(); assert box[0] >= 540 - CAP_MAX / 2 - 1 and box[2] <= 540 + CAP_MAX / 2 + 1, ("too wide", t, box)
+        for c in cut:
+            if a + 1 < c < b - 1: assert c <= q[-1][2], ("hangs over a cut", t, a, b, c); print(f"  goes over a cut inside its own sentence: {t} at {c / FPS:.2f}")
+        for l in W_["lines"]:
+            f = _first(l["words"][0][1]); assert not (a < f < b), ("runs into the next line", t)
+        if b - a < 7: print(f"  short: {t} {(b - a) / FPS:.2f} s")
+    print(f"{len(caps)} captions, {sum(len(q) for _, _, q in caps)} words; smallest letters {small} of {CAP_SIZE}; widest allowed {CAP_MAX} of 1080; alone: {alone}")
 
 
 def font(size):
@@ -152,7 +174,7 @@ def layer(words, y=CAP_Y, size=CAP_SIZE, limit=CAP_MAX, box=None):
     key = (tuple(words), y, size, box)
     if key in _layers: return _layers[key]
     f = font(size); text = " ".join(w for w, _ in words)
-    while f.getlength(text) > limit: size -= 2; f = font(size)
+    while f.getlength(text) + 2 * int(size * .11) > limit: size -= 2; f = font(size)   # with the dark edge
     x = 540 - f.getlength(text) / 2; b = f.getbbox("HAE", anchor="ls"); yy = y - (b[1] + b[3]) / 2; lay = Image.new("RGBA", (1080, 1920)); d = ImageDraw.Draw(lay)
     if box: e = f.getlength(text) / 2; d.rounded_rectangle([540 - e - 34, y - size * .56, 540 + e + 34, y + size * .56], 18, fill=box)
     q = 0 if box else 1
@@ -169,7 +191,7 @@ def layer(words, y=CAP_Y, size=CAP_SIZE, limit=CAP_MAX, box=None):
 def words_on(im, f, caps):
     im = im.convert("RGBA")
     for a, b, q in caps:
-        if a <= f < b: im.alpha_composite(layer([(w, None if f < s else "#ffd23c" if hot else "#ffffff") for w, hot, s in q])); break
+        if a <= f < b: im.alpha_composite(layer([(w, "#ffd23c" if hot else "#ffffff") for w, hot, _ in q])); break
     for a, b, w, y, size, c, box in EXTRA:
         if _first(a) <= f < _first(b): im.alpha_composite(layer([(w, c)], int(y * 1920), size, 900, box))
     return im.convert("RGB")
@@ -265,8 +287,9 @@ def check(n, threads=2, samples=None, noise=None):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check")); a.add_argument("modules", nargs="+"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("job", choices=("render", "still", "join", "check", "words")); a.add_argument("modules", nargs="*"); a.add_argument("--shots"); a.add_argument("--at"); a.add_argument("--out"); a.add_argument("--threads", type=int, default=2); a.add_argument("--samples", type=int); a.add_argument("--noise", type=float); a.add_argument("--scale", type=float, default=1); a.add_argument("--fresh", action="store_true"); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a = a.parse_args()
     for m in a.modules: importlib.import_module(m)
+    if a.job == "words": return words_check()
     ns = [int(k) for k in a.shots.split(",")] if a.shots else sorted(SHOTS)
     if a.job == "render": render(ns, a.threads, a.samples, a.noise, a.fresh)
     elif a.job == "still": still(ns[0], [float(k) for k in a.at.split(",")], a.out, a.scale, a.samples, a.noise, a.threads, a.crop)
