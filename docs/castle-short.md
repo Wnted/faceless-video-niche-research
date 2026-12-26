@@ -330,7 +330,7 @@ First check, numbers only: the points that matter were projected through every n
 | 5 to 21 | 600 | 120 to 180 min |
 | **All** | **777 of 1051** | **2.6 to 3.9 hours on one machine** |
 
-12 to 18 s was measured on the first proof of pictures 1 to 4 (720x1280, 4 processors). Not measured: the court, and the yard with straw up to the battlements in time-lapse.
+The frames of 5 to 21 are counted from the move ends in this file. The same count gives 482 for cut b, where the plan said 540, so take about 10 % more to be safe. 12 to 18 s was measured on the first proof of pictures 1 to 4 (720x1280, 4 processors). Not measured: the court, and the yard with straw up to the battlements in time-lapse.
 
 # Who builds what
 ## Step 0, one person, before anything else
