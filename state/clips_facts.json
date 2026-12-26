@@ -6899,5 +6899,177 @@
    }
   ],
   "first": "pb:301757"
+ },
+ {
+  "id": "facts-20261226-2000",
+  "script": "map-lake-island-lake",
+  "created": "2026-12-26T20:02:55+00:00",
+  "clips": [
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-hook",
+    "how": "pinned",
+    "line": "This island hides four more layers.",
+    "t": 0.0,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-luzon",
+    "how": "pinned",
+    "line": "Layer one is Luzon, in the Philippines, an ordinary island in the ordinary sea.",
+    "t": 2.32,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-luzon@2",
+    "how": "pinned",
+    "line": "Layer one is Luzon, in the Philippines, an ordinary island in the ordinary sea.",
+    "t": 5.14,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-taal",
+    "how": "pinned",
+    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
+    "t": 7.96,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-taal@2",
+    "how": "pinned",
+    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
+    "t": 10.01,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-taal@3",
+    "how": "pinned",
+    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
+    "t": 12.05,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-volcano",
+    "how": "pinned",
+    "line": "Layer three is Volcano Island, three miles wide, in the middle of that lake.",
+    "t": 14.1,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, borders"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-volcano@2",
+    "how": "pinned",
+    "line": "Layer three is Volcano Island, three miles wide, in the middle of that lake.",
+    "t": 16.59,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, borders",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-crater",
+    "how": "pinned",
+    "line": "Layer four: its old crater is filled by a lake of its own, Main Crater Lake.",
+    "t": 19.07,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-crater@2",
+    "how": "pinned",
+    "line": "Layer four: its old crater is filled by a lake of its own, Main Crater Lake.",
+    "t": 21.76,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-vulcan",
+    "how": "pinned",
+    "line": "And layer five is a rock that NASA pictured in that lake, called Vulcan Point.",
+    "t": 24.45,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-vulcan@2",
+    "how": "pinned",
+    "line": "And layer five is a rock that NASA pictured in that lake, called Vulcan Point.",
+    "t": 26.88,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-victoria",
+    "how": "pinned",
+    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
+    "t": 29.32,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-victoria@2",
+    "how": "pinned",
+    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
+    "t": 31.86,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-victoria@3",
+    "how": "pinned",
+    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
+    "t": 34.4,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261226-2000",
+    "spec": "map:lake-island-hook",
+    "how": "loop",
+    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
+    "t": 36.94,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   }
+  ],
+  "first": "map:lake-island-hook"
  }
 ]

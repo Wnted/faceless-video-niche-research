@@ -424,5 +424,27 @@
   },
   "script": "sky-2027-01-calendar",
   "created": "2026-12-26T07:13:53.676011+00:00"
+ },
+ {
+  "ep": 21,
+  "title": "An Island in a Lake on an Island in a Lake on an Island #mapsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "2",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "an island in|L2",
+   "hook_layout": "0",
+   "caption_look": "0",
+   "voice": "am_michael",
+   "theme_format": "2",
+   "first_clip": "map:lake-island-hook"
+  },
+  "script": "map-lake-island-lake",
+  "created": "2026-12-26T20:02:59.287198+00:00"
  }
 ]

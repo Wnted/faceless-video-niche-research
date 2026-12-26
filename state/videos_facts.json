@@ -632,5 +632,28 @@
   },
   "script": "sky-2027-01-calendar",
   "title": "January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts"
+ },
+ {
+  "id": "-HoEjsKsqcs",
+  "published": "2026-12-26T20:03:02.249245+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "2",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "an island in|L2",
+   "hook_layout": "0",
+   "caption_look": "0",
+   "voice": "am_michael",
+   "theme_format": "2",
+   "first_clip": "map:lake-island-hook"
+  },
+  "script": "map-lake-island-lake",
+  "title": "An Island in a Lake on an Island in a Lake on an Island #mapsfacts #shorts"
  }
 ]
