@@ -638,5 +638,28 @@
    "first_clip": null
   },
   "title": "Life of Jesus Quiz: Can You Get 7/7? \ud83d\udcdd"
+ },
+ {
+  "id": "SR59p_GOm00",
+  "published": "2026-12-26T02:39:00.555297+00:00",
+  "arms": {
+   "hook": "Can you find the wrong flag?",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "flags can you|L1",
+   "hook_layout": "Can you find the wrong flag?|challenge",
+   "caption_look": "flags",
+   "voice": "af_bella",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "title": "Can you find the wrong flag? \ud83d\udea9"
  }
 ]
