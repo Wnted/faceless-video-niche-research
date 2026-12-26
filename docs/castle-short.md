@@ -18,7 +18,7 @@ The film tells a true story, so a cut or a picture may leave things out but may 
 ## Rules for all pictures
 All rules of `castle-shots.md` hold (one move and then hold; straw up to the battlements while he hides it; sun of picture 1; judge never as a sleeve alone; nobody moves his lips; cannon never fires; nothing important in the right 15 % or below 80 %). What is different or new:
 - **Cuts** lie on the first frame of a spoken word. A cut is the frame in which the word begins (nearest frame), so the caption comes in the same or the next frame, and the old caption goes with the old picture (`_edge()` in `castle_film.py`; before, eight cuts of this version would have shown the old words for one frame on the new picture).
-- **Held pictures** get a slow push of at most 3 % afterwards, except 18 and 20, which stand still. Pictures 1, 2, 3, 4 and 21 move to their last frame.
+- **Held pictures** get a slow push of at most 3 % afterwards, except 18 and 20, which stand still. Pictures 1, 2, 3, 4, 12b, 19, 20 and 21 move to their last frame.
 - **Spoken captions** at 71 %, groups as in `CAPS` of `castle_film.py` (the lines of `words_short_c.json`). Never higher: the red cross of the tower sits at 64 to 66 % in 6, 8 and 16.
 - **Extra text**, only one: ENGLAND, EARLY 2000s (picture 2), white and yellow, size 84, one line at 9 % of the height. STARTS WHEN IT'S FINISHED, YEARS LATER and HE HAS TO are gone: the voice says them now, so the captions show them.
 - **Every cut and every gag gets a sound within 0.1 s**, or is silent on purpose (18).
@@ -46,7 +46,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - 5: thought cloud 1.5 m wide, middle (0.30, -2.0, 3.05); the book, 0.56 wide and 0.68 high, ends at (0.34, -2.5, 1.85).
 - 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
 - Court (14 to 16 as built, constants in `src/castle_short_court.py`; 13 has to use the same toy): toy castle 0.54 m wide ON the bench at (-0.475, 0.02); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.12) in 15 and 16 (0.04 higher in 16 when he turns to the tower); in 14 at (0.13, -0.10, 3.12). In 14 the farmer stands at (0.02, -0.46) on a step 0.35 m high, label from 1.45 to 1.71 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on a block on it at 0.75 of its size. The four bales he swept off lie at `FLOOR`.
-- 19: farmer (-0.06, 0.02), last tower at (-1.13, 0.30), sign (0.75, -1.5). 21: he sits at (0, -1.45), seat 0.42.
+- 19: farmer (0.02, 0.02), last tower at (-1.13, 0.30), sign far behind it (-2.42, 2.6). 21: he sits at (0, -1.45), seat 0.42.
 
 ## Line 1: the question
 **1 to 4 are finished: do not touch their action, camera or timing.** What the short version adds: one line of text over 2, the cloud edge over 3 and 4, and COUNCIL on the woman in 3 and 4. Descriptions in full: `castle-shots.md`, pictures 1 to 4.
@@ -77,8 +77,8 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Move:** The whole front comes down (3.11 to 3.65), the sandwich falls (3.62), she points (4.02), he grins.
 - **Face:** in the code
 - **Sound:** in the code, plus one soft "whoomp" as the cloud opens (2.89)
-- **On screen:** **a thought cloud's edge all round the picture:** white, scalloped, soft, laid on afterwards. It opens out of the farmer's head in 5 frames and starts at two thirds of its size, never smaller, or the first frame is a white flash. Then 3 to 6 % wide at top and bottom and almost nothing at the sides, because her face is close to the left edge. Tried on the finished frames: covers no face and no caption
-- **Needs:** `the_council()`; **new: COUNCIL in dark letters 0.30 m wide across the front of her jacket** (today it stands only on her back, and we see her front), so this picture is rendered again
+- **On screen:** **a thought cloud's edge all round the picture:** white puffs, soft, laid on afterwards by `castle_film.py` (`cloud()`). It opens out of the farmer's head in 5 frames, starts at 70 % of its size with round corners, never smaller, or the first frame is a white flash. Then 3 to 6 % wide at top and bottom and almost nothing at the sides; it breathes a little and runs on into 4 without a jump. **Built**
+- **Needs:** `the_council()`; COUNCIL across the front of her jacket (only with `--film short`). **Built**
 
 ### 4. 4.45 to 5.91 (43 frames, move ends at 5.91) "they can make you tear it down."
 - **From:** `castle-shots.md` 4
@@ -88,7 +88,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Face:** in the code
 - **Sound:** in the code
 - **On screen:** the cloud edge stays, without a jump from 3 to 4
-- **Needs:** `the_giant()`; **new: a white band with COUNCIL on the sign under the cross** (her chest is hidden behind the tower), rendered again
+- **Needs:** `the_giant()`; a white band with COUNCIL under the cross of her sign, because her chest is hidden behind the tower (only with `--film short`). **Built**
 
 ## Line 3: the rule, and what is real
 ### 5. 5.91 to 7.18 (38 frames, move ends at 6.98) "He's counting on a rule:"
@@ -174,27 +174,27 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **Needs:** YARD open, near; farmer, council woman, clipboard with the order, year tower. Team 3
 
 ## Line 5b: when the clock starts
-### 12b. 15.94 to 17.19 (38 frames, move ends at 16.95) "But the four years only"
+### 12b. 15.94 to 17.19 (38 frames, move ends at 17.19) "But the four years only"
 - **From:** new, changed after the test of cut c (26 December): the first version showed the tower for the third time, and three of four readers named a moment around it as the place to swipe away
-- **In it:** Two faces, close: the council woman left, COUNCIL on her jacket, the farmer right, still smug. Between them she holds a fat roll of white tape labels. Of the tower only the lit STAYS corner shows behind them, out of focus.
-- **Camera:** 3.5 m away, 1.62 m high, 38 degrees to the right, looking down 5 degrees, open lens. `cam (2.12, -5.39, 1.62) aim (-0.04, -2.63, 1.3) lens 50 fstop 1.4` (still of 26 December). From the right the tower slides out: only the tick and STAY are left, over his cap. She (-0.40, -2.95), he (0.20, -2.32), tower as in 12
-- **Move:** On "But" she already pulls. A long white label comes off the roll, right through under his nose (to 16.60), and she tears it off (16.89, on "only"). It hangs from her two fingers, its printed side to her: we do not read it yet. His eyes follow it, and the smile goes.
+- **In it:** Two faces, close: the council woman left, COUNCIL on her jacket, the farmer right, still smug. Between them she holds a flat, wide reel of label tape: thick brown core, white tape with a red line along both edges. Of the tower only the lit STAYS corner shows behind them.
+- **Camera:** 3.3 m away, 1.60 m high, 38 degrees to the right, looking down 5 degrees. `cam W(-.045, -3.3, 1.60) aim W(-.045, 0, 1.335) lens 50 fstop 2` (W = the turned axes in the code). She (-0.40, -2.95), he 0.35 right of the middle, tower as in 12. A soft lamp beside the camera lights his face
+- **Move:** On "But" she already pulls. The tape comes off the round side of the reel, right through under his nose (to 16.60), and she tears it off (16.89, on "only"): the hand jerks up, the piece with its toothed end drops and swings from her two fingers, a short tongue stays on the reel. Its print is on her side: we do not read it yet. His eyes follow it, and the smile goes.
 - **Face:** she: flat, one brow up. He: smug, then "oh" at 16.89
 - **Sound:** long sticky rip, sharp tear 16.89
 - **On screen:** nothing to read
-- **Needs:** YARD open, near; council woman, farmer, year tower, roll of labels. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 - **Why:** An action with a question in it (what does it say?) instead of the board again; 12c answers
 
-### 12c. 17.19 to 18.78 (47 frames, move ends at 17.95) "start when the building's finished."
+### 12c. 17.19 to 18.78 (47 frames, move ends at 18.28) "start when the building's finished."
 - **From:** new
-- **In it:** Only the bottom of the tower, so big that it fills the picture: the red START board with the round lamp, and her hand.
-- **Camera:** 1.65 m away, straight in front, 0.6 m high (the left rim of the lamp is cut off a little, so that FINISHED ends at 85 %), looking down 7 degrees; START at 45 % of the height, letters of the label about 75 pixels high. `cam (0.125, -3.6, 0.6) aim (0.125, -1.95, 0.395) lens 25.5` (still of 26 December)
-- **Move:** Her hand slaps a white label right under START (17.72, on "building's"): **WHEN IT'S FINISHED**. One smoothing stroke of one finger along its upper edge (to 17.95); the finger stays on the right corner. Her arm comes down from the upper right: from below, her hand looked like a foot. **Then hold: 0.8 s to read "START / WHEN IT'S FINISHED".**
-- **Face:** nobody
-- **Sound:** paper slap 17.72, one squeak of the finger
+- **In it:** The bottom of the tower: 1, the dark START board, her hand; at the left edge the farmer's face, down on the lawn, at the height of the label. The reel lies in the grass in front.
+- **Camera:** 1.38 m away, straight in front, 0.37 m high. `cam (X + .0925, Y - 1.42, .37) aim (X + .0925, Y - .04, .30) lens 24.3`, X, Y = the tower; START at 40 % of the height, the label at 45 to 57 %, its right end at 85 %
+- **Move:** Her flat hand slaps a white label right under START (17.72, on "building's"): **WHEN IT'S FINISHED**. He blinks. The palm strokes it smooth to the right and leaves over the corner (to 18.15). He reads it from left to right, looks at us, and his face falls (18.06 to 18.22). **Then hold: 0.5 s, the words can be read from 18.0 on, 0.8 s in all.**
+- **Face:** farmer, half of it: smug, a blink at the slap, reading, then brows up and mouth down
+- **Sound:** paper slap 17.72, one squeak of the palm 17.80
 - **On screen:** START, and on her label WHEN IT'S FINISHED, at least 60 pixels high
-- **Needs:** YARD open, near; her hand, year tower, label. Team 3
-- **Why:** The missing link of the whole film: the four years count from the finish. Now said, written on the tower, and still there when the castle falls to START in 16
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
+- **Why:** The missing link of the whole film: the four years count from the finish. Said, written on the tower, and now it also hits somebody
 
 ## Line 6: the ruling
 ### 13. 18.78 to 20.76 (60 frames, move ends at 20.23) "And a judge says taking down the straw"
@@ -241,57 +241,57 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 17. 25.35 to 26.67 (40 frames, move ends at 26.34) "So all that hiding is worth"
 - **From:** `castle-shots.md` 30
 - **In it:** From above: the bare castle, before it all the fallen straw, he in it to his knees. The red notice on the door behind him.
-- **Camera:** 7.5 m away, 5.2 m high, 22 degrees to the left, looking down 33 degrees. `cam (-2.4, -7.8, 5.2) aim (0, -2, 1.15) lens 38` (camera of the long film's picture 30)
-- **Move:** The armful of straw he has flung up is in the air from the first frame and comes down on his cap (25.49 to 26.09).
+- **Camera:** 5 m away, 3.95 m high, 22 degrees to the left, looking down 32 degrees. `cam (-1.95, -6.55, 3.95) aim (.02, -1.75, .98) lens 45`: closer than in the long film, he fills a third of the height. He stands at (.02, -2.45)
+- **Move:** The armful of straw he has flung up hangs over his head from the first frame, his arms are still up; it comes down round him and on his cap (25.49 to 26.09), four stalks stay on it, and his arms sink.
 - **Face:** sad, mouth flat
 - **Sound:** straw rustle, a crow at 26.19
-- **Needs:** YARD open, wide; farmer, castle, loose bales, notice. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 
 ### 18. 26.67 to 27.93 (38 frames, move ends at 27.69) "exactly fuck all,"
 - **From:** `castle-shots.md` 31
-- **In it:** His face fills the picture. One straw on his nose. Blue sky.
-- **Camera:** 1.5 m away, 1.78 m high, straight in front, looking down 8 degrees. `cam (0, -4.6, 1.78) aim (0, -3.1, 1.56) lens 50` (camera of the long film's picture 31)
+- **In it:** His face fills the picture, from the peak of the cap to the braces. One straw across his nose.
+- **Camera:** 1.5 m away, 1.70 m high, straight in front, looking down 8 degrees. `cam (0, -4.62, 1.70) aim (0, -3.1, 1.50) lens 50`; the mouth ends above the caption
 - **Move:** Nothing. One slow blink (27.37 to 27.64). Up to the blink it is one single frame, copied.
 - **Face:** completely flat, lids .25, eyes on us
 - **Sound:** silence, the blink a soft "tik"
-- **Needs:** YARD open, near; farmer. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 
-### 19. 27.93 to 30.13 (66 frames, move ends at 30.00) "Years later, he has to knock it down."
+### 19. 27.93 to 30.13 (66 frames, move ends at 30.13) "Years later, he has to knock it down."
 - **From:** `castle-shots.md` 46
-- **In it:** Years later. The farmer, moustache and brows grey now, in the yellow helmet, with a big wooden mallet. Gable and right tower are heaps of stone, only the left tower stands. In the grass beside him the round red sign with the white cross on its stick. A heap of stones close to the lens.
-- **Camera:** 7.6 m away, 0.7 m high, 17 degrees to the right, looking up 8 degrees. `cam (1.9, -7.4, 0.7) aim (-0.3, -0.2, 1.62) lens 42` (still of 26 December; the camera of the long film's picture 46, a little closer). He stands at (-0.06, 0.02) facing us, the mallet across his belly, its head on the front of the tower; sign half as big as the giant's, at (0.78, -1.5)
-- **Move:** He heaves the mallet up (28.68, "he"), taps the tower (29.15, "knock"), shoulders up, and it tips over to the left into round puffs of dust (29.38 to 29.95, "it down").
-- **Face:** tired, then eyes shut tight from the tap on
-- **Sound:** a grunt of the mallet's wood 28.68, "tok" 29.15, stone crunch 29.40, boom 29.85
+- **In it:** Years later. The farmer, moustache, brows and hair grey now, in the yellow helmet, with a big wooden mallet. Gable and right tower are heaps of stone, only the left tower stands. Far behind it the round red sign with the white cross: it comes into view when the tower has gone.
+- **Camera:** 5.25 m away, 0.86 m high, 20 degrees to the right, looking up 7 degrees. `cam (1.42, -5.05, .86) aim (-.41, 0, 1.50) lens 50`. He stands at (.02, .02) and fills more than half of the height; sign at (-2.42, 2.6)
+- **Move:** Tired, the mallet hangs at the foot of the tower. He winds up behind his left shoulder (28.30 to 28.90, "he has"), one full swing round in front of him (28.98 to 29.15), hit on "knock": chips fly, the tower shivers, breaks at its foot (29.38, thick dust, stones) and goes over to the left (to 29.95, "down"). The dust stays left of him and behind him.
+- **Face:** tired; teeth in the swing; eyes shut tight from the hit on
+- **Sound:** wood creak 28.55, swing 28.99, mallet and stone 29.15, crunch 29.38, boom 29.86
 - **On screen:** nothing extra: the caption says YEARS LATER from the first frame
-- **Needs:** YARD coming down; farmer with grey hair, helmet, mallet, sign, tipping tower, dust. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 
-### 19b. 30.13 to 31.39 (38 frames, move ends at 31.25) "So now nobody can see"
+### 19b. 30.13 to 31.39 (38 frames, move ends at 31.30) "So now nobody can see"
 - **From:** `castle-shots.md` 50, without the gate
 - **In it:** Close: the council woman, COUNCIL on her jacket, with big binoculars at her eyes, turned half towards us. Behind her only lawn, hedge and sky.
-- **Camera:** 2.45 m away, 1.22 m high, 25 degrees to the right, looking up 5 degrees. `cam (1.04, -2.22, 1.22) aim (0, -0.05, 1.425) lens 46` (still of 26 December); she stands at (0, 0), COUNCIL under the lowered binoculars at 64 % of the height
-- **Move:** She sweeps slowly from left to right (30.34 to 31.00), stops, lowers the binoculars on "see" (31.21) and looks at us, puzzled.
-- **Face:** mouth a small "oh", then one brow up
+- **Camera:** 2.3 m away, 1.30 m high, 16 degrees to the right, looking up 3 degrees. `cam (.63, -2.21, 1.30) aim (0, -.05, 1.395) lens 43.5`; she stands at (0, 0), COUNCIL under the lowered binoculars at 62 % of the height
+- **Move:** She sweeps quickly from left to right (30.18 to 30.66), stops, lowers the binoculars (30.74 to 30.96) and looks at us; on "see" (31.19) one brow goes up. Lowered earlier than planned: with 31.21 she would have looked at us for a sixth of a second only.
+- **Face:** mouth a small "oh", then one brow up; her face in the light
 - **Sound:** the boom of 19 cut off, wind, tiny squeak of the binoculars
-- **Needs:** FIELD; council woman, binoculars. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 
-### 20. 31.39 to 32.47 (32 frames, move ends at 32.23) "his castle."
+### 20. 31.39 to 32.47 (32 frames, move ends at 32.47) "his castle."
 - **From:** `castle-shots.md` 49
 - **In it:** The very first view again, same light, same hedge, same clouds: no haystack, no castle, no farmer. Grass and a paler patch in the shape of the castle's floor. Empty on the word "his", so that "castle" is said over nothing.
 - **Camera:** **exactly the camera of picture 1, from the code**: `CAM1, AIM1, LENS1` in `src/castle_base.py`, imported, never typed over
-- **Move:** Three straws blow across the empty lawn. Nothing else.
+- **Move:** Three straws blow across the empty lawn, to the last frame. Nothing else.
 - **Face:** nobody
 - **Sound:** wind, one bird
-- **Needs:** FIELD; pale patch. Team 3
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`). The patch (towers, house, doorstep and side walls of the castle) lies 1.3 m nearer to us than the castle stood: at its real place it would be exactly behind the caption. The same patch in 21
 
 ### 21. 32.47 to 35.04 (77 frames, move ends at 35.04) "Which, to be fair, was the plan."
 - **From:** `castle-shots.md` 51+52, without the newt
-- **In it:** In the middle of the pale patch he sits on one straw bale, grey moustache, green cap, empty field all round him.
-- **Camera:** 4.1 m away, 1.2 m high, 17 degrees to the left, level. `cam (-1.15, -5.3, 1.2) aim (0.05, -1.4, 1.18) lens 40`
-- **Move:** He turns his head to us on "fair" (32.98 to 33.28), nods once on "plan" (33.55 to 33.88), holds, then takes a second bale from beside him and pushes it into the lens (34.28 to 34.93) until there is only straw. The last frame is straw from edge to edge: the join to picture 1.
+- **In it:** On the pale patch he sits on one straw bale, grey moustache, green cap, hands on his knees, a second bale beside him, empty field all round him.
+- **Camera:** 3 m away, 1.12 m high, 17 degrees to the left, level. `cam (-.86, -4.28, 1.12) aim (.02, -1.45, .955) lens 40`
+- **Move:** He turns his head to us on "fair" (32.98 to 33.28), nods once on "plan" (33.55 to 33.88), then takes the bale beside him (33.92), lifts it before his chest (34.36) and shoves it into the lens (34.40 to 34.83) until there is only straw. The last frames are straw from edge to edge: the join to picture 1.
 - **Face:** calm, one brow up, a small satisfied smile
-- **Sound:** one plucked note 32.98, dry nod "tok" 33.73, straw push 34.28
-- **Needs:** FIELD; farmer with grey hair (sitting), two bales, pale patch. Team 3
+- **Sound:** one plucked note 32.98, dry nod "tok" 33.70, straw 34.06, shove 34.44
+- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
 
 ## Under the video
 Why would you hide a castle in a haystack? True story from England: he lived in it with his family. The four-year rule was real back then; today it is ten. #truestory #castle #england #3danimation
