@@ -68,7 +68,7 @@ Finished, all four. Cameras, places and times of the four are in `src/castle_sho
 - **Camera:** full, from a little left of the middle, still except for a small move back while the straw falls and in again after it. 4.8 m away, 1.02 m high, 7 degrees to the left, looking up 7 degrees, lens 32
 - **Move:** He hits the straw (3.02), and that was one knock too many: the whole front comes down round him (3.11 to 3.65). What is left is the bare castle (tower, gable, big lit bay window) and him in front of the last bales. She stops dead, her jaw drops, the sandwich falls (3.62). She points at the castle (4.02). He looks up, looks at her, grins, and slides slowly down. Moves to the last frame.
 - **Face:** farmer: clenched, eyes shut while it comes down, "oh", then the grin. Council woman: smug, "oh", open mouth, flat at the end
-- **Sound:** her step on gravel 2.98, thud 3.04, straw burst 3.13, four thuds 3.34 to 3.62 that get quieter from "council" on, rustle 3.70 and 4.20
+- **Sound:** her step on gravel 2.98, thud 3.04, straw burst 3.13, three thuds 3.34 to 3.62 that get quieter from "council" on, rustle 3.70 and 4.20
 - **Needs:** built: `the_council()`
 
 ### 4. 4.45 to 5.91 (43 frames, move ends at 5.91) "they can make you tear it down."

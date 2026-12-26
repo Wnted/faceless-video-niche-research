@@ -128,6 +128,9 @@ def cuts():   # where one picture ends and the next begins, from the plan
     return sorted({float(a) for a in re.findall(r"^### \d+\. ([\d.]+) to [\d.]+", (ROOT / "docs/castle-shots.md").read_text(), re.M)})
 
 
+def _edge(t, cut): return round(t * FPS) if any(abs(t - x) < 1e-6 for x in cut) else _first(t)   # a cut is where shot() puts it (nearest frame), or the old words flash for one frame on the new picture
+
+
 def captions(words=None):
     """-> [(first frame, end frame, [(word, yellow, first frame of the word), ...]), ...]. The whole group is on the picture from the first frame of its first word, never before."""
     words = words or json.loads((ROOT / "scripts/castle/words.json").read_text()); out = []; assert len(CAPS) == len(words["lines"]); cut = cuts()
@@ -137,7 +140,7 @@ def captions(words=None):
             ws = g.split(); q = []; assert len(ws) <= 3, g
             for w in ws:
                 hot = w.startswith("~"); w = w.lstrip("~"); said, a, b = l["words"][i]; k = w.lower(); bare = k.rstrip(",.:?"); assert SAID.get(bare, bare) == said.lower().rstrip(",.:?"), (w, said); q.append((w.rstrip(",.:"), hot, _first(a))); i += 1
-            end = min([b + .30] + [x for x in cut if x > a + .02 and x >= b - .02]); out.append([q[0][2], _first(end), q])   # what is said is over: it does not stay on the next picture
+            end = min([b + .30] + [x for x in cut if x > a + .02 and x >= b - .02]); out.append([q[0][2], _edge(end, cut), q])   # what is said is over: it does not stay on the next picture
         assert i == len(l["words"]), l["text"]
     for a, b in zip(out, out[1:]): a[1] = min(a[1], b[0])
     return [c for c in out if not any(_first(a) <= c[0] < _first(b) for a, b in SILENT)]
@@ -151,7 +154,7 @@ def words_check():
         while font(s).getlength(t) + 2 * int(s * .11) > CAP_MAX: s -= 2
         small = min(small, s); assert a in start and a == q[0][2] and b > a, ("before its first word", t); assert s >= 84, ("too small to read", t, s); alone += [t] if len(q) == 1 else []; box = layer([(w, "#ffffff") for w, _, _ in q]).getchannel("A").point(lambda v: 255 if v > 200 else 0).getbbox(); assert box[0] >= 540 - CAP_MAX / 2 - 1 and box[2] <= 540 + CAP_MAX / 2 + 1, ("too wide", t, box)
         for c in cut:
-            if a + 1 < c < b - 1: assert c <= q[-1][2], ("hangs over a cut", t, a, b, c); print(f"  goes over a cut inside its own sentence: {t} at {c / FPS:.2f}")
+            if a < c < b: assert c <= q[-1][2], ("hangs over a cut", t, a, b, c); print(f"  goes over a cut inside its own sentence: {t} at {c / FPS:.2f}")
         for l in W_["lines"]:
             f = _first(l["words"][0][1]); assert not (a < f < b), ("runs into the next line", t)
         if b - a < 7: print(f"  short: {t} {(b - a) / FPS:.2f} s")
@@ -188,12 +191,13 @@ def layer(words, y=CAP_Y, size=CAP_SIZE, limit=CAP_MAX, box=None):
     _layers[key] = lay; return lay
 
 
+_plan = []
 def words_on(im, f, caps):
-    im = im.convert("RGBA")
+    im = im.convert("RGBA"); _plan or _plan.extend(cuts())
     for a, b, q in caps:
         if a <= f < b: im.alpha_composite(layer([(w, "#ffd23c" if hot else "#ffffff") for w, hot, _ in q])); break
     for a, b, w, y, size, c, box in EXTRA:
-        if _first(a) <= f < _first(b): im.alpha_composite(layer([(w, c)], int(y * 1920), size, 900, box))
+        if _edge(a, _plan) <= f < _edge(b, _plan): im.alpha_composite(layer([(w, c)], int(y * 1920), size, 900, box))
     return im.convert("RGB")
 
 
