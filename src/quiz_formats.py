@@ -459,7 +459,8 @@ def emoji_questions(n, rng):
     nh = max(1, round(n / 3))  # ~1/3 hard, always the last rounds
     k = n // 2 if new else 0; kh = nh // 2 + (nh % 2 and rng.randrange(2)) if new else 0  # rounds from the packs; hard ones of them
     def pick(bank, hard, m): return Q.pick_bank([x for x in bank if (x[3] == "hard") == hard], lambda x: "emoji:" + x[2], m, rng) if m else []
-    chosen = pick(old, False, n - nh - (k - kh)) + pick(new, False, k - kh); rng.shuffle(chosen)
+    first = pick([x for x in new if x[3] == "medium"], False, min(1, k - kh))  # always one that makes people think, for the opener
+    chosen = pick(old, False, n - nh - (k - kh)) + first + pick([x for x in new if x not in first], False, k - kh - len(first)); rng.shuffle(chosen)
     chosen.sort(key=lambda x: x[3] == "easy")  # opener: a not-instant one; easy ones in the middle
     last = pick(old, True, nh - kh) + pick(new, True, kh); rng.shuffle(last); chosen += last
     out = []; slots = answer_slots(len(chosen), rng)

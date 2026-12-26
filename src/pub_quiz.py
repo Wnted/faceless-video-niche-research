@@ -66,7 +66,8 @@ CLOCK = {"quick": {"easy": 3.0, "medium": 4.0, "hard": 5.0}, "emoji": {"easy": 4
          "odd": {"easy": 5.0, "medium": 6.0, "hard": 7.0}, "truth": {"easy": 5.0, "medium": 5.0, "hard": 5.0},
          "final": {"easy": 6.0, "medium": 6.0, "hard": 6.0}}
 OPEN = 8.0                       # final: seconds to answer before the choices show
-ASK = {"food": "Which food?", "sport": "Which sport?", "job": "Which job?", "book": "Which book?", "saying": "Which saying?", "animal": "Which animal?"}
+ASK = {"food": "Which food?", "sport": "Which sport?", "job": "Which job?", "book": "Which book?", "saying": "Which saying?", "animal": "Which animal?",
+       "movie": "Which movie?", "word": "Which word?", "character": "Which character?", "place": "Which place?"}
 WHERE = {"africa": "Africa", "europe": "Europe", "south-america": "South America", "north-america": "North America", "south-asia": "Asia",
          "east-n-southeast-asia": "Asia", "central-asia": "Asia", "middle-east": "the Middle East", "australia-oceania": "Oceania"}
 CENTRAL = {"pa", "gt", "bz", "hn", "sv", "ni", "cr"}   # one Factbook folder holds Central America and the Caribbean

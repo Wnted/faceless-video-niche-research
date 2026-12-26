@@ -858,9 +858,10 @@ PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0
               "flags_world": 0.6,
               # 2026-12-23: six new emoji packs, a bit under the older picture packs until they have views of their own
               "emoji_food": 0.5, "emoji_sports": 0.5, "emoji_jobs": 0.5, "emoji_books": 0.5, "emoji_sayings": 0.5, "emoji_animals": 0.5}
+# The six emoji packs of 2026-12-26 are not in the list: no views of their own yet, so they get PRIOR_OTHER and take little from the season packs.
 PRIOR_OTHER = 0.2
-CHRISTMAS_W = 1.5   # Dec 1-26 only; 0 (never picked) the rest of the year
-NEW_YEAR_W = 1.5    # Dec 26-Jan 2 only ("new years eve trivia" search peak); never picked the rest of the year
+CHRISTMAS_W = 1.65   # Dec 1-26 only; 0 (never picked) the rest of the year
+NEW_YEAR_W = 1.65    # Dec 26-Jan 2 only ("new years eve trivia" search peak); never picked the rest of the year
 SEASONAL_W = {"christmas": CHRISTMAS_W, "new_year": NEW_YEAR_W}
 UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)
 

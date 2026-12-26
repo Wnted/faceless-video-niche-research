@@ -5,7 +5,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import check_quiz as C, flags as F, odd_flags as O, playlists, questions as Q, quiz_bank as B, quiz_formats as QF, worksheet as WS, worksheet_long as WL
 
-NEW = ("emoji_food", "emoji_sports", "emoji_jobs", "emoji_books", "emoji_sayings", "emoji_animals")
+NEW = ("emoji_food", "emoji_sports", "emoji_jobs", "emoji_books", "emoji_sayings", "emoji_animals",
+       "emoji_films", "emoji_word_mash", "emoji_word_mash_2", "emoji_sayings_2", "emoji_characters", "emoji_places")
 no_font = pytest.mark.skipif(QF.emoji_font() is None, reason="no colour emoji font")
 
 

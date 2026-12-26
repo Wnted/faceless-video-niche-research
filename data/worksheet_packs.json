@@ -1,5 +1,5 @@
 {
- "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form. Packs with a \"cat\" (emoji_food to emoji_animals, 2026-12-23) are also rounds of the emoji Shorts: \"choices\" = the three wrong options there.",
+ "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form. Packs with a \"cat\" (emoji_food to emoji_animals, 2026-12-23) are also rounds of the emoji Shorts: \"choices\" = the three wrong options there. 2026-12-26: six more (emoji_films to emoji_places), solved blind by two models that saw only category, emojis and hint letters.",
  "packs": [
   {
    "id": "usa",
@@ -5758,7 +5758,7 @@
      },
      "choices": [
       "Jane Eyre",
-      "Rapunzel",
+      "Great Expectations",
       "Wuthering Heights"
      ]
     },
@@ -5848,9 +5848,9 @@
       "emoji": "🟢🥚🍖"
      },
      "choices": [
-      "The Grinch",
+      "The Lorax",
       "Fox in Socks",
-      "Humpty Dumpty"
+      "The Cat in the Hat"
      ]
     },
     {
@@ -5902,9 +5902,9 @@
      "img": {
       "emoji": "👦🥣"
      },
-     "wrong": "Goldilocks",
+     "wrong": "Tom Brown",
      "choices": [
-      "Goldilocks",
+      "Tom Brown",
       "Tom Sawyer",
       "David Copperfield"
      ]
@@ -6041,7 +6041,7 @@
      },
      "choices": [
       "The Maze Runner",
-      "Mary Poppins",
+      "The Secret Agent",
       "The Alchemist"
      ]
     },
@@ -6184,7 +6184,7 @@
      "choices": [
       "Wise old owl",
       "Night shift",
-      "Bird brain"
+      "Bird of prey"
      ]
     },
     {
@@ -6195,7 +6195,7 @@
       "emoji": "⏰🐦"
      },
      "choices": [
-      "Bird brain",
+      "Little bird told me",
       "Free as a bird",
       "Alarm bells"
      ]
@@ -6221,7 +6221,7 @@
       "emoji": "🍬🦷"
      },
      "choices": [
-      "Eye candy",
+      "Sugar rush",
       "Tooth fairy",
       "Long in the tooth"
      ]
@@ -6247,7 +6247,7 @@
       "emoji": "🧠🧊"
      },
      "choices": [
-      "Bird brain",
+      "Cold snap",
       "Ice cold",
       "On thin ice"
      ]
@@ -6342,9 +6342,9 @@
      "img": {
       "emoji": "🎓🍪"
      },
-     "wrong": "Tough cookie",
+     "wrong": "Clever clogs",
      "choices": [
-      "Tough cookie",
+      "Clever clogs",
       "Cookie cutter",
       "Bright spark"
      ]
@@ -6384,10 +6384,10 @@
      "img": {
       "emoji": "🦅👁️"
      },
-     "wrong": "Bird brain",
+     "wrong": "Bird of prey",
      "choices": [
-      "Bird brain",
-      "Eye candy",
+      "Bird of prey",
+      "Eye opener",
       "Free as a bird"
      ]
     },
@@ -6413,7 +6413,7 @@
       "emoji": "❤️🙈"
      },
      "choices": [
-      "Eye candy",
+      "Love hurts",
       "Lovesick",
       "Monkey see"
      ]
@@ -6466,7 +6466,7 @@
      },
      "choices": [
       "Change your tune",
-      "Poker face",
+      "Keep a straight face",
       "Whistle a tune"
      ]
     },
@@ -6530,7 +6530,7 @@
       "emoji": "⬜🐘"
      },
      "choices": [
-      "White lie",
+      "Whitewash",
       "Blank space",
       "Elephant memory"
      ]
@@ -7622,6 +7622,2478 @@
      "a": "Ezekiel",
      "difficulty": "hard",
      "ref": "Ezekiel 37:1"
+    }
+   ]
+  },
+  {
+   "id": "emoji_films",
+   "name": "Emoji Movies 2",
+   "cat": "movie",
+   "titles": [
+    "Can You Guess 10 More Emoji Movies?",
+    "Movie Night Quiz: 10 Emoji Films",
+    "10 Emoji Films: How Many Can You Name?"
+   ],
+   "questions": [
+    {
+     "q": "Which movie?",
+     "a": "Joker",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🃏🤡"
+     },
+     "choices": [
+      "Deadpool",
+      "Venom",
+      "Hellboy"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Minions",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍌🥽🟡"
+     },
+     "choices": [
+      "The Smurfs",
+      "Trolls",
+      "The Croods"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Bird Box",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐦📦"
+     },
+     "choices": [
+      "The Birds",
+      "Cube",
+      "Birdman"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Sharknado",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦈🌪️"
+     },
+     "choices": [
+      "Deep Blue Sea",
+      "The Meg",
+      "San Andreas"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Jumanji",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎲🦏🌴"
+     },
+     "choices": [
+      "Zathura",
+      "Dora",
+      "Cube"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Top Gun",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔝🔫"
+     },
+     "choices": [
+      "Red Tails",
+      "Iron Eagle",
+      "Maverick"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Barbie",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👱💗👠"
+     },
+     "choices": [
+      "Mean Girls",
+      "Clueless",
+      "Enchanted"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Space Jam",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌌🏀🐰"
+     },
+     "choices": [
+      "Air Bud",
+      "Hoosiers",
+      "Like Mike"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Home Alone",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏠👦😱"
+     },
+     "choices": [
+      "Big Daddy",
+      "Problem Child",
+      "Monster House"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "The Grinch",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🟢🎄😠"
+     },
+     "choices": [
+      "Elf",
+      "The Santa Clause",
+      "Krampus"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Black Panther",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚫🐆"
+     },
+     "wrong": "Blade",
+     "choices": [
+      "Blade",
+      "Venom",
+      "Hellboy"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Black Swan",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚫🦢"
+     },
+     "wrong": "Step Up",
+     "choices": [
+      "Step Up",
+      "Suspiria",
+      "Billy Elliot"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Die Hard",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💀🪨"
+     },
+     "wrong": "Commando",
+     "choices": [
+      "Commando",
+      "True Lies",
+      "Lethal Weapon"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Legally Blonde",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚖️👱"
+     },
+     "wrong": "Clueless",
+     "choices": [
+      "Clueless",
+      "Bring It On",
+      "Miss Congeniality"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Dirty Dancing",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💩💃"
+     },
+     "wrong": "Step Up",
+     "choices": [
+      "Step Up",
+      "Footloose",
+      "Flashdance"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "The Notebook",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "📓❤️👵"
+     },
+     "wrong": "The Vow",
+     "choices": [
+      "The Vow",
+      "Dear John",
+      "Love Story"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Gladiator",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚔️🏟️🦁"
+     },
+     "wrong": "Troy",
+     "choices": [
+      "Troy",
+      "Ben-Hur",
+      "Spartacus"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Avatar",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔵👽🌳"
+     },
+     "wrong": "Tron",
+     "choices": [
+      "Tron",
+      "Pandora",
+      "Titan A.E."
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Scream",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👻🔪📞"
+     },
+     "wrong": "Saw",
+     "choices": [
+      "Saw",
+      "The Ring",
+      "Halloween"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "The Hangover",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🍺🤕🐯"
+     },
+     "wrong": "Superbad",
+     "choices": [
+      "Superbad",
+      "Project X",
+      "Old School"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "The Martian",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👨🔴🥔"
+     },
+     "choices": [
+      "Total Recall",
+      "Red Planet",
+      "Mars Attacks!"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Groundhog Day",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐹🔁📅"
+     },
+     "choices": [
+      "Click",
+      "Bill Murray",
+      "Caddyshack"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Inception",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💤🌀🏙️"
+     },
+     "choices": [
+      "Tenet",
+      "Memento",
+      "Paprika"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Whiplash",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥁😡"
+     },
+     "choices": [
+      "Drumline",
+      "School Band",
+      "Ray"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "The Truman Show",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👨📺🎥"
+     },
+     "choices": [
+      "EdTV",
+      "The Cable Guy",
+      "Man on the Moon"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "La La Land",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🎹💃🌃"
+     },
+     "choices": [
+      "Chicago",
+      "Burlesque",
+      "Hairspray"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Blade Runner",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔪🏃"
+     },
+     "choices": [
+      "Total Recall",
+      "The Running Man",
+      "Tron"
+     ]
+    },
+    {
+     "q": "Which movie?",
+     "a": "Fight Club",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👊♣️"
+     },
+     "choices": [
+      "Snatch",
+      "Creed",
+      "Bloodsport"
+     ]
+    },
+    {
+     "q": "Name the movie.",
+     "a": "Rush Hour",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏃⏰"
+     },
+     "choices": [
+      "Taxi",
+      "Bad Boys",
+      "Bullet Train"
+     ]
+    },
+    {
+     "q": "Guess the film.",
+     "a": "Speed",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🚌💣💨"
+     },
+     "choices": [
+      "Taxi",
+      "Drive",
+      "Taken"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_word_mash",
+   "name": "Emoji Word Mash",
+   "cat": "word",
+   "titles": [
+    "Say What You See: 10 Emoji Words",
+    "Can You Read These 10 Emoji Words?",
+    "2 Emojis, 1 Word: Can You Get 10/10?"
+   ],
+   "questions": [
+    {
+     "q": "Which word is this?",
+     "a": "Eyeball",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👁️⚽"
+     },
+     "choices": [
+      "Pinball",
+      "Eyebrow",
+      "Eyelid"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Mailbox",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "✉️📦"
+     },
+     "choices": [
+      "Letterhead",
+      "Postcard",
+      "Sandbox"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Birdhouse",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐦🏠"
+     },
+     "choices": [
+      "Birdbath",
+      "Henhouse",
+      "Nest box"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Lunchbox",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥪📦"
+     },
+     "choices": [
+      "Sandbox",
+      "Breakfast",
+      "Jukebox"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Firewood",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔥🪵"
+     },
+     "choices": [
+      "Driftwood",
+      "Bonfire",
+      "Fireproof"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Spaceship",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌌🚢"
+     },
+     "choices": [
+      "Airship",
+      "Spacesuit",
+      "Rocket"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Stopwatch",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "✋⌚"
+     },
+     "choices": [
+      "Wristwatch",
+      "Timer",
+      "Stoplight"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Fishhook",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐟🪝"
+     },
+     "choices": [
+      "Fishnet",
+      "Bait",
+      "Fishtail"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Heartbeat",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "❤️🥁"
+     },
+     "choices": [
+      "Heartburn",
+      "Drumbeat",
+      "Heartless"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Notebook",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "📝📖"
+     },
+     "choices": [
+      "Textbook",
+      "Scrapbook",
+      "Notepad"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Catwalk",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐱🚶"
+     },
+     "wrong": "Catnip",
+     "choices": [
+      "Catnip",
+      "Cat flap",
+      "Sidewalk"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Copycat",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🖨️🐱"
+     },
+     "wrong": "Printer",
+     "choices": [
+      "Printer",
+      "Polecat",
+      "Cat flap"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Blackmail",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚫✉️"
+     },
+     "wrong": "Airmail",
+     "choices": [
+      "Airmail",
+      "Blackout",
+      "Blackbird"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Bellboy",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔔👦"
+     },
+     "wrong": "Barbell",
+     "choices": [
+      "Barbell",
+      "Doorbell",
+      "Paperboy"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Bullseye",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐂👁️"
+     },
+     "wrong": "Oxtail",
+     "choices": [
+      "Oxtail",
+      "Eyelid",
+      "Bullring"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Sunburn",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "☀️🔥"
+     },
+     "wrong": "Sunrise",
+     "choices": [
+      "Sunrise",
+      "Sunbathe",
+      "Heartburn"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Wallpaper",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧱📄"
+     },
+     "wrong": "Sandpaper",
+     "choices": [
+      "Sandpaper",
+      "Brickwork",
+      "Paper plane"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Watchdog",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⌚🐶"
+     },
+     "wrong": "Underdog",
+     "choices": [
+      "Underdog",
+      "Guard dog",
+      "Wristwatch"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Windshield",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💨🛡️"
+     },
+     "wrong": "Windmill",
+     "choices": [
+      "Windmill",
+      "Windsock",
+      "Umbrella"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Crossbow",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "❌🏹"
+     },
+     "wrong": "Longbow",
+     "choices": [
+      "Longbow",
+      "Crossword",
+      "Rainbow trout"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Checkmate",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "✅👬"
+     },
+     "choices": [
+      "Soulmate",
+      "Checklist",
+      "Roommate"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Bulldozer",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐂😴"
+     },
+     "choices": [
+      "Bullring",
+      "Oxtail",
+      "Sleepwalk"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Nightmare",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌃🐴"
+     },
+     "choices": [
+      "Nightlife",
+      "Night shift",
+      "Bad dream"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Sandwich",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏖️🧙"
+     },
+     "choices": [
+      "Sandpaper",
+      "Sandstorm",
+      "Beachwear"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Hedgehog",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌳🐷"
+     },
+     "choices": [
+      "Warthog",
+      "Bushpig",
+      "Groundhog"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Toadstool",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐸🪑"
+     },
+     "choices": [
+      "Footstool",
+      "Frogman",
+      "Armchair"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Deadline",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💀📏"
+     },
+     "choices": [
+      "Dead end",
+      "Lifeline",
+      "Headline"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Frostbite",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "❄️🦷"
+     },
+     "choices": [
+      "Overbite",
+      "Snowdrop",
+      "Frostproof"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Footnote",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦶🎵"
+     },
+     "choices": [
+      "Keynote",
+      "Footstool",
+      "Tiptoe"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Kidnap",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👦😴"
+     },
+     "choices": [
+      "Babysit",
+      "Bedtime",
+      "Sleepwalk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_word_mash_2",
+   "name": "Emoji Word Mash 2",
+   "cat": "word",
+   "titles": [
+    "Emoji Maths: What Word Is This?",
+    "Can You Crack 10 Emoji Words?",
+    "Find the Hidden Word in Every Emoji Pair"
+   ],
+   "questions": [
+    {
+     "q": "Which word is this?",
+     "a": "Fishbowl",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐟🥣"
+     },
+     "choices": [
+      "Punchbowl",
+      "Fishnet",
+      "Fishtail"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Seafood",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌊🍽️"
+     },
+     "choices": [
+      "Soul food",
+      "Sea salt",
+      "Seaside"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Newspaper",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🆕📄"
+     },
+     "choices": [
+      "Sandpaper",
+      "Newsreader",
+      "Newsletter"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Bluebell",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔵🔔"
+     },
+     "choices": [
+      "Bluebird",
+      "Doorbell",
+      "Blueberry"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Teaspoon",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍵🥄"
+     },
+     "choices": [
+      "Soup spoon",
+      "Teabag",
+      "Tea towel"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Starlight",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⭐💡"
+     },
+     "choices": [
+      "Stoplight",
+      "Stargazer",
+      "Spotlight"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Nightclub",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌃🪩"
+     },
+     "choices": [
+      "Nightlife",
+      "Night shift",
+      "Night bus"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Horsehair",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐴💇"
+     },
+     "choices": [
+      "Ponytail",
+      "Horsefly bite",
+      "Haircut"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Drumstick",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🥁🏑"
+     },
+     "choices": [
+      "Drumbeat",
+      "Chopstick",
+      "Matchstick"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Shoebox",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "👟📦"
+     },
+     "choices": [
+      "Sandbox",
+      "Jukebox",
+      "Shoelace"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Suitcase",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👔💼"
+     },
+     "wrong": "Bookcase",
+     "choices": [
+      "Bookcase",
+      "Briefcase",
+      "Pillowcase"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Foxglove",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦊🧤"
+     },
+     "wrong": "Foxtail",
+     "choices": [
+      "Foxtail",
+      "Bluebonnet",
+      "Boxing glove"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Scarecrow",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "😱🐦"
+     },
+     "wrong": "Nightjar",
+     "choices": [
+      "Nightjar",
+      "Blackbird",
+      "Mockingbird"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Icebreaker",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧊🔨"
+     },
+     "wrong": "Icepick",
+     "choices": [
+      "Icepick",
+      "Ice cube",
+      "Jackhammer"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Buttercup",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧈☕"
+     },
+     "wrong": "Teacup",
+     "choices": [
+      "Teacup",
+      "Buttered",
+      "Butterscotch"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Payphone",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💵📞"
+     },
+     "wrong": "Payroll",
+     "choices": [
+      "Payroll",
+      "Paycheck",
+      "Smartphone"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Beanbag",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🫘👜"
+     },
+     "wrong": "Teabag",
+     "choices": [
+      "Teabag",
+      "Backpack",
+      "Beanpole"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Eggnog",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥚🥛🎄"
+     },
+     "wrong": "Omelette",
+     "choices": [
+      "Omelette",
+      "Egg white",
+      "Mulled wine"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Crosswalk",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "❌🚶"
+     },
+     "wrong": "Jaywalk",
+     "choices": [
+      "Jaywalk",
+      "Sidewalk",
+      "Crossword"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Moonwalk",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🌕🕺"
+     },
+     "wrong": "Sidewalk",
+     "choices": [
+      "Sidewalk",
+      "Moonrise",
+      "Moonstone"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Password",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏈💬"
+     },
+     "choices": [
+      "Crossword",
+      "Passport",
+      "Buzzword"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Landlord",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏞️👑"
+     },
+     "choices": [
+      "Homeowner",
+      "Landmark",
+      "Warlord"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Haywire",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌾🔌"
+     },
+     "choices": [
+      "Haystack",
+      "Barbwire",
+      "Hayride"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Blockbuster",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧱💥"
+     },
+     "choices": [
+      "Blockade",
+      "Brickwork",
+      "Landslide"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Grasshopper",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🌿🐇"
+     },
+     "choices": [
+      "Lawnmower",
+      "Leapfrog",
+      "Grassland"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Thumbnail",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👍💅"
+     },
+     "choices": [
+      "Toenail",
+      "Thumbprint",
+      "Hangnail"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Ringmaster",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💍🎓"
+     },
+     "choices": [
+      "Ringtone",
+      "Headmaster",
+      "Ringleader"
+     ]
+    },
+    {
+     "q": "Which word is this?",
+     "a": "Firearm",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔥💪"
+     },
+     "choices": [
+      "Armchair",
+      "Fireproof",
+      "Forearm"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Goosebumps",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪿🤕"
+     },
+     "choices": [
+      "Mumps",
+      "Duckbill",
+      "Gooseberry"
+     ]
+    },
+    {
+     "q": "Which word?",
+     "a": "Turtleneck",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐢🧣"
+     },
+     "choices": [
+      "Neckline",
+      "Tortoiseshell",
+      "Scarf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_sayings_2",
+   "name": "Emoji Sayings 2",
+   "cat": "saying",
+   "titles": [
+    "Can You Finish 10 Emoji Sayings?",
+    "10 Sayings in Emojis: How Many Do You Know?",
+    "Emoji Sayings: 8/10 Is Really Good"
+   ],
+   "questions": [
+    {
+     "q": "Which saying?",
+     "a": "Bear hug",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐻🤗"
+     },
+     "choices": [
+      "Bear with me",
+      "Group hug",
+      "Grin and bear it"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Rat race",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐀🏁"
+     },
+     "choices": [
+      "Smell a rat",
+      "Drag race",
+      "Love rat"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Time bomb",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⏰💣"
+     },
+     "choices": [
+      "Drop a bomb",
+      "Out of time",
+      "Photobomb"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Hot seat",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔥🪑"
+     },
+     "choices": [
+      "Hot air",
+      "Back seat",
+      "In hot water"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Green thumb",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🟢👍"
+     },
+     "choices": [
+      "Rule of thumb",
+      "Green light",
+      "Thumbs up"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Puppy love",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐶❤️"
+     },
+     "choices": [
+      "Dog days",
+      "Love story",
+      "True love"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Party animal",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎉🐒"
+     },
+     "choices": [
+      "Animal instinct",
+      "Life of the party",
+      "Wild side"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Scaredy cat",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "😱🐱"
+     },
+     "choices": [
+      "Fat cat",
+      "Cool cat",
+      "Curious cat"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Bird brain",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐦🧠"
+     },
+     "choices": [
+      "Free as a bird",
+      "Brain drain",
+      "Little bird"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Trick or treat",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎃🍬"
+     },
+     "choices": [
+      "Bag of tricks",
+      "Hat trick",
+      "Sugar rush"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Beauty sleep",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💄😴"
+     },
+     "wrong": "Skin deep",
+     "choices": [
+      "Skin deep",
+      "Sleep tight",
+      "Sleep on it"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Birthday suit",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🎂👔"
+     },
+     "wrong": "Party dress",
+     "choices": [
+      "Party dress",
+      "Follow suit",
+      "Suit yourself"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Poker face",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🃏😐"
+     },
+     "wrong": "Face off",
+     "choices": [
+      "Face off",
+      "Face value",
+      "Straight face"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Cold turkey",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥶🦃"
+     },
+     "wrong": "Talk turkey",
+     "choices": [
+      "Talk turkey",
+      "Chicken out",
+      "Cold shoulder"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Loan shark",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💰🦈"
+     },
+     "wrong": "Shark tank",
+     "choices": [
+      "Shark tank",
+      "Easy money",
+      "Card shark"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Sitting duck",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🪑🦆"
+     },
+     "wrong": "Duck out",
+     "choices": [
+      "Duck out",
+      "Lame duck",
+      "Ugly duckling"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Gold digger",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥇⛏️"
+     },
+     "wrong": "Dig deep",
+     "choices": [
+      "Dig deep",
+      "Gold rush",
+      "Golden rule"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Knuckle sandwich",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👊🥪"
+     },
+     "wrong": "Punch line",
+     "choices": [
+      "Punch line",
+      "Finger food",
+      "Bare knuckles"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Eye candy",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👁️🍬"
+     },
+     "wrong": "Eye opener",
+     "choices": [
+      "Eye opener",
+      "Sugar rush",
+      "See eye to eye"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Tough cookie",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💪🍪"
+     },
+     "wrong": "Tough luck",
+     "choices": [
+      "Tough luck",
+      "Tough love",
+      "Hard to swallow"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Jump the gun",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦘🔫"
+     },
+     "choices": [
+      "Smoking gun",
+      "Gun shy",
+      "Jump ship"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Sink or swim",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🚰🏊"
+     },
+     "choices": [
+      "Make or break",
+      "In deep water",
+      "Do or die"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Fight or flight",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥊✈️"
+     },
+     "choices": [
+      "Flying solo",
+      "Make or break",
+      "Do or die"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Read the room",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "📖🚪"
+     },
+     "choices": [
+      "Between the lines",
+      "Elephant in the room",
+      "By the book"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Safe and sound",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔒🔊"
+     },
+     "choices": [
+      "Better safe than sorry",
+      "Loud and clear",
+      "Safe bet"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Blind date",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🙈📅"
+     },
+     "choices": [
+      "Blind spot",
+      "Double date",
+      "Speed date"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "Black market",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⚫🛒"
+     },
+     "choices": [
+      "Flea market",
+      "In the black",
+      "Black Friday"
+     ]
+    },
+    {
+     "q": "Which saying?",
+     "a": "Kick the bucket",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦵🪣"
+     },
+     "choices": [
+      "Bucket list",
+      "Drop in the ocean",
+      "Kick off"
+     ]
+    },
+    {
+     "q": "Guess the saying.",
+     "a": "Red herring",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔴🐟"
+     },
+     "choices": [
+      "Red flag",
+      "Fishy business",
+      "Big fish"
+     ]
+    },
+    {
+     "q": "Say what you see.",
+     "a": "White lie",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "⬜🤥"
+     },
+     "choices": [
+      "White noise",
+      "Pants on fire",
+      "Little liar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_characters",
+   "name": "Emoji Characters",
+   "cat": "character",
+   "titles": [
+    "Which Character Is This? 10 Emoji Clues",
+    "Guess 10 Famous Characters From Emojis",
+    "Can You Name All 10 Emoji Characters?"
+   ],
+   "questions": [
+    {
+     "q": "Which character?",
+     "a": "Mario",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🍄👨🔧"
+     },
+     "choices": [
+      "Wario",
+      "Bowser",
+      "Toad"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Pikachu",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⚡🐭"
+     },
+     "choices": [
+      "Charmander",
+      "Eevee",
+      "Mickey"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Olaf",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "⛄🥕"
+     },
+     "choices": [
+      "Elsa",
+      "Sven",
+      "Jack Frost"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Garfield",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐱🍝"
+     },
+     "choices": [
+      "Sylvester",
+      "Felix",
+      "Tom"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Sonic",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦔💨"
+     },
+     "choices": [
+      "Tails",
+      "Knuckles",
+      "Road Runner"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Tarzan",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌴🦍👨"
+     },
+     "choices": [
+      "Mowgli",
+      "George",
+      "Baloo"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Robin Hood",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏹🌲💰"
+     },
+     "choices": [
+      "William Tell",
+      "King Arthur",
+      "Ivanhoe"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Bugs Bunny",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐰🥕"
+     },
+     "choices": [
+      "Roger Rabbit",
+      "Thumper",
+      "Daffy Duck"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Captain Hook",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🪝🐊🚢"
+     },
+     "choices": [
+      "Blackbeard",
+      "Long John Silver",
+      "Davy Jones"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Donald Duck",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🦆⚓"
+     },
+     "choices": [
+      "Daffy Duck",
+      "Goofy",
+      "Pluto"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Goldilocks",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "👱🥣🐻"
+     },
+     "wrong": "Gretel",
+     "choices": [
+      "Gretel",
+      "Baby Bear",
+      "Thumbelina"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Rapunzel",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏰💇👸"
+     },
+     "wrong": "Belle",
+     "choices": [
+      "Belle",
+      "Tiana",
+      "Merida"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Humpty Dumpty",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥚🧱"
+     },
+     "wrong": "Eggman",
+     "choices": [
+      "Eggman",
+      "Jack and Jill",
+      "Little Bo Peep"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Cupid",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💘👼"
+     },
+     "wrong": "Eros",
+     "choices": [
+      "Eros",
+      "Romeo",
+      "Gabriel"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Popeye",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💪🥬⚓"
+     },
+     "wrong": "Bluto",
+     "choices": [
+      "Bluto",
+      "Olive Oyl",
+      "Captain Haddock"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Catwoman",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐱👩"
+     },
+     "wrong": "Batgirl",
+     "choices": [
+      "Batgirl",
+      "Tigress",
+      "Harley Quinn"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Thor",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔨⚡"
+     },
+     "wrong": "Loki",
+     "choices": [
+      "Loki",
+      "Odin",
+      "Iron Man"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Hulk",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🟢💪😡"
+     },
+     "wrong": "Drax",
+     "choices": [
+      "Drax",
+      "Thanos",
+      "The Thing"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Poseidon",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🔱🌊"
+     },
+     "wrong": "Hades",
+     "choices": [
+      "Hades",
+      "Apollo",
+      "Triton"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Mickey Mouse",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🐭🧤🏰"
+     },
+     "wrong": "Goofy",
+     "choices": [
+      "Goofy",
+      "Stuart Little",
+      "Speedy Gonzales"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Icarus",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪽☀️💧"
+     },
+     "choices": [
+      "Hermes",
+      "Pegasus",
+      "Apollo"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Achilles",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🛡️🦶🏹"
+     },
+     "choices": [
+      "Hector",
+      "Odysseus",
+      "Ajax"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Hannibal Lecter",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "👨🍽️🧠"
+     },
+     "choices": [
+      "Norman Bates",
+      "Sweeney Todd",
+      "Patrick Bateman"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Quasimodo",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔔⛪👨"
+     },
+     "choices": [
+      "Erik the Phantom",
+      "Igor",
+      "Claude Frollo"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Edward Cullen",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧛✨👩"
+     },
+     "choices": [
+      "Jacob Black",
+      "Lestat",
+      "Blade"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Sherlock Holmes",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🔎🎻"
+     },
+     "choices": [
+      "Hercule Poirot",
+      "Dr. Watson",
+      "Columbo"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Medusa",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🐍👩🪨"
+     },
+     "choices": [
+      "Athena",
+      "Circe",
+      "Hydra"
+     ]
+    },
+    {
+     "q": "Which character?",
+     "a": "Yoda",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🟢👂🧘"
+     },
+     "choices": [
+      "Chewbacca",
+      "Gollum",
+      "Dobby"
+     ]
+    },
+    {
+     "q": "Name the character.",
+     "a": "Gandalf",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧙🚫🚶"
+     },
+     "choices": [
+      "Saruman",
+      "Merlin",
+      "Dumbledore"
+     ]
+    },
+    {
+     "q": "Who is this?",
+     "a": "Mary Poppins",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "☂️👩🎶"
+     },
+     "choices": [
+      "Nanny McPhee",
+      "Maria",
+      "Mrs. Doubtfire"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "emoji_places",
+   "name": "Emoji Places",
+   "cat": "place",
+   "titles": [
+    "Guess the Place From the Emojis",
+    "Can You Name All 10 Emoji Places?",
+    "10 Famous Places in Emojis"
+   ],
+   "questions": [
+    {
+     "q": "Which place?",
+     "a": "New York",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🗽🍎🚕"
+     },
+     "choices": [
+      "Boston",
+      "Chicago",
+      "Toronto"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Las Vegas",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎰🎲🏜️"
+     },
+     "choices": [
+      "Reno",
+      "Atlantic City",
+      "Macau"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Hollywood",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎬⭐🌴"
+     },
+     "choices": [
+      "Beverly Hills",
+      "Miami",
+      "Broadway"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Mars",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🔴🤖🚀"
+     },
+     "choices": [
+      "Venus",
+      "Jupiter",
+      "Mercury"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Sahara",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🐪🏜️"
+     },
+     "choices": [
+      "Gobi",
+      "Kalahari",
+      "Mojave"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Big Ben",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🕰️🔔💂"
+     },
+     "choices": [
+      "Tower Bridge",
+      "Shard",
+      "Westminster"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Venice",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🛶🎭🍕"
+     },
+     "choices": [
+      "Milan",
+      "Naples",
+      "Amsterdam"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Hawaii",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🌺🏄🌋"
+     },
+     "choices": [
+      "Bali",
+      "Fiji",
+      "Tahiti"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "North Pole",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🎅❄️🧭"
+     },
+     "choices": [
+      "Lapland",
+      "Siberia",
+      "South Pole"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Disneyland",
+     "difficulty": "easy",
+     "img": {
+      "emoji": "🏰🐭🎢"
+     },
+     "choices": [
+      "Legoland",
+      "Universal",
+      "Six Flags"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Times Square",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⏰🟥"
+     },
+     "wrong": "Broadway",
+     "choices": [
+      "Broadway",
+      "Central Park",
+      "Trafalgar Square"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Dead Sea",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💀🌊"
+     },
+     "wrong": "Red Sea",
+     "choices": [
+      "Red Sea",
+      "Black Sea",
+      "Caspian Sea"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Wall Street",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🧱🛣️"
+     },
+     "wrong": "Broadway",
+     "choices": [
+      "Broadway",
+      "Abbey Road",
+      "Baker Street"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Greenland",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🟢🏞️"
+     },
+     "wrong": "Alaska",
+     "choices": [
+      "Alaska",
+      "Lapland",
+      "Svalbard"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "London",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "💂🎡☔"
+     },
+     "wrong": "Dublin",
+     "choices": [
+      "Dublin",
+      "Edinburgh",
+      "Manchester"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Milky Way",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥛🛣️"
+     },
+     "wrong": "Orion",
+     "choices": [
+      "Orion",
+      "Andromeda",
+      "Big Dipper"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Sydney",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🦘🎭🌉"
+     },
+     "wrong": "Perth",
+     "choices": [
+      "Perth",
+      "Auckland",
+      "Melbourne"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Atlantis",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🏛️🌊🐠"
+     },
+     "wrong": "Troy",
+     "choices": [
+      "Troy",
+      "Camelot",
+      "Shangri-La"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Black Forest",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "⚫🌲"
+     },
+     "wrong": "Redwood",
+     "choices": [
+      "Redwood",
+      "Sherwood",
+      "Black Sea"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Rocky Mountains",
+     "difficulty": "medium",
+     "img": {
+      "emoji": "🥊⛰️"
+     },
+     "wrong": "Alps",
+     "choices": [
+      "Alps",
+      "Andes",
+      "Himalayas"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Pisa",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "↗️🍕🏢"
+     },
+     "choices": [
+      "Florence",
+      "Siena",
+      "Bologna"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Table Mountain",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🍽️⛰️"
+     },
+     "choices": [
+      "Mont Blanc",
+      "Sugarloaf",
+      "Ayers Rock"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Cape Town",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦸🏘️"
+     },
+     "choices": [
+      "Durban",
+      "Nairobi",
+      "Johannesburg"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Alcatraz",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🏝️🔒🌉"
+     },
+     "choices": [
+      "Sing Sing",
+      "San Quentin",
+      "Rikers Island"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Golden Gate",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🥇🚪"
+     },
+     "choices": [
+      "Brooklyn Bridge",
+      "Bay Bridge",
+      "Fort Knox"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Silicon Valley",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "💻🏞️"
+     },
+     "choices": [
+      "Seattle",
+      "Palo Alto",
+      "Bay Area"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Loch Ness",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦕🌊🏰"
+     },
+     "choices": [
+      "Edinburgh",
+      "Windermere",
+      "Lake Como"
+     ]
+    },
+    {
+     "q": "Which place?",
+     "a": "Transylvania",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🧛🏰⛰️"
+     },
+     "choices": [
+      "Bavaria",
+      "Budapest",
+      "Prague"
+     ]
+    },
+    {
+     "q": "Name the place.",
+     "a": "Machu Picchu",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🦙🏔️🧱"
+     },
+     "choices": [
+      "Cusco",
+      "Chichen Itza",
+      "Petra"
+     ]
+    },
+    {
+     "q": "Where is this?",
+     "a": "Stonehenge",
+     "difficulty": "hard",
+     "img": {
+      "emoji": "🪨🪨🌅"
+     },
+     "choices": [
+      "Avebury",
+      "Carnac",
+      "Giza"
+     ]
     }
    ]
   }

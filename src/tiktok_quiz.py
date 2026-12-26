@@ -48,7 +48,7 @@ def _history(fmt):
     except (OSError, ValueError, KeyError): return []
 
 
-def _remember(fmt, keys, keep=90):
+def _remember(fmt, keys, keep=2000):  # years: a puzzle that drops out of the list counts as never shown and comes back too early (it was 90, 13 videos)
     try: d = json.loads(HIST.read_text())
     except (OSError, ValueError): d = {}
     d[fmt] = ([k for k in d.get(fmt, []) if k not in keys] + keys)[-keep:]
@@ -85,7 +85,11 @@ LITERAL = {"Honeymoon", "Cowboy", "Seahorse", "Eggplant", "Earring", "Buttermilk
 # the last level: people know it, but the emojis are a clue, not the words (no Dune or Holes: with the first letter shown they are quick)
 TOP = {"Interstellar", "Sri Lanka", "Iceland", "Finland", "Indonesia", "Turkey", "Cast Away", "Wolf Hall", "Cloud Atlas", "The Shining",
        "Rain check", "Cry wolf", "Bed of roses", "Money talks", "Time is money", "Biathlon", "Parkour", "Curling", "Architect", "Narnia", "Tailor",
-       "The Book Thief", "The Kite Runner", "Inside Out", "Forrest Gump"}
+       "The Book Thief", "The Kite Runner", "Inside Out", "Forrest Gump",
+       "The Martian", "Groundhog Day", "Inception", "Whiplash", "The Truman Show", "La La Land", "Checkmate", "Bulldozer", "Nightmare",
+       "Sandwich", "Hedgehog", "Toadstool", "Password", "Landlord", "Haywire", "Blockbuster", "Jump the gun", "Sink or swim", "Fight or flight",
+       "Read the room", "Safe and sound", "Icarus", "Achilles", "Hannibal Lecter", "Quasimodo", "Edward Cullen", "Pisa", "Table Mountain",
+       "Cape Town", "Alcatraz"}
 
 
 def hint_plan(ans, level, rng):
@@ -106,7 +110,7 @@ def emoji_rounds(rng):
     for lv, d in enumerate(["easy", "easy", "medium", "medium", "medium", "hard", "hard"]):
         used = {x[2] for x in out}; cats = [x[0] for x in out[-1:]]
         ok = [x for x in pool if x[3] == d and x[2] not in used and (d != "hard" or (x[2] in TOP) == (lv == N - 1))]
-        if lv == 0: ok = [x for x in ok if x[0] in ("movie", "country", "word") and len(x[2]) <= 9]  # the quick win: everybody knows it
+        if lv == 0: ok = [x for x in ok if x[0] in ("movie", "country", "word", "character", "place") and len(x[2]) <= 9]  # the quick win: everybody knows it
         fresh = [x for x in ok if x[0] not in cats] or ok
         h = set(_history("emoji")); best = [x for x in fresh if x[2] not in h] or [x for x in ok if x[2] not in h] or fresh
         out.append(best[0])
@@ -119,7 +123,7 @@ def emoji_rounds(rng):
     return rounds
 
 
-SHORT = {"mirror": "Mirrored!", "vflip": "Upside down!", "turn": "Turned around!", "swap": "Colors swapped!", "shade": "Wrong shade!", "missing": "Detail missing!"}
+SHORT = {"mirror": "Mirrored!", "vflip": "Upside down!", "turn": "Turned around!", "swap": "Colors swapped!", "shade": "Wrong shade!", "missing": "Detail missing!", "wide": "Wrong shape!"}
 GRIDS = [2, 3, 3, 4, 4, 5, 5]  # tiles per side
 # upside down the US flag is a distress or protest sign (odd_flags.py leaves it out turned around for the same reason)
 # Lebanon without its tree reads as Austria, Ethiopia without its emblem is an old civil flag.
@@ -139,16 +143,63 @@ def easy_flag(code, kind):
     return {"code": code, "name": F.NAMES[code], "kind": kind, "odd": odd, "other": None, "vis": round(F._vis(code, kind, 0), 1), "key": f"{code}:{kind}"}
 
 
+def stretched(img, axis, d):
+    """The flag with its first third (left for "x", top for "y") made wider by the share d and the rest squeezed: a stripe is too wide, a cross or an
+    emblem stands off its place."""
+    n = img.width if axis == "x" else img.height; a, b = round(n / 3), round(n * (1 / 3 + d)); o = Image.new("RGB", img.size)
+    box = (lambda s, e: (s, 0, e, img.height)) if axis == "x" else (lambda s, e: (0, s, img.width, e))
+    size = (lambda k: (k, img.height)) if axis == "x" else (lambda k: (img.width, k))
+    o.paste(img.crop(box(0, a)).resize(size(b), Image.LANCZOS), (0, 0))
+    o.paste(img.crop(box(a, n)).resize(size(n - b), Image.LANCZOS), (b, 0) if axis == "x" else (0, b)); return o
+
+
+WIDE = [i / 100 for i in range(8, 21)]  # under 8% of the flag the shift is a few pixels on the 5 x 5 grid: nobody finds that on a phone
+
+
+def wide_pool():
+    """Stretched flags, one for each direction a flag allows, spread over the four hard levels. The flags with sacred text stay as they are."""
+    out = []; full = [0, 0, 0, 0]; bands = [(27, 32), (22, 27), (18, 22), (14, 18)]
+    for c in F.NAMES:
+        if c in F.SACRED: continue
+        img = F.load(c, (F.TW * 2, F.TH * 2)).convert("RGB")
+        for ax in "xy":
+            fit = {}
+            for d in WIDE:
+                v = F.visibility(img, stretched(img, ax, d))
+                for k, (lo, hi) in enumerate(bands):
+                    if lo <= v < hi: fit[k] = (d, v)  # the widest stretch of the band: the clearest to the eye
+            if not fit: continue
+            k = min(fit, key=lambda k: full[k]); d, v = fit[k]; odd = stretched(img, ax, d)
+            if F.real_match(odd, c) not in (None, c): continue
+            full[k] += 1
+            out.append({"code": c, "name": F.NAMES[c], "kind": "wide", "odd": odd, "other": None, "vis": round(v, 1), "key": f"{c}:wide-{ax}"})
+    return out
+
+
+def shade_pool():
+    """A second wrong shade for flags where another colour can be wrong too (odd_flags.py takes one per flag)."""
+    out = []
+    for c in F.NAMES:
+        seen = {}
+        for pick in range(6):
+            v = F._vis(c, "shade", pick)
+            if v is None or not F.MIN_VIS <= v <= F.MAX_VIS: continue
+            odd, why = F.alter(c, "shade", random.Random(pick)); seen.setdefault(why, (pick, odd, v))
+        for why, (pick, odd, v) in seen.items():
+            out.append({"code": c, "name": F.NAMES[c], "kind": "shade", "odd": odd, "other": why, "vis": round(v, 1), "key": f"{c}:shade:{why.split()[1]}"})
+    return out
+
+
 @functools.lru_cache(maxsize=1)
 def flag_pool():
     """Every fair odd-flag round once, clearest first: {code, kind, odd, vis, key ...}."""
     import odd_flags as O
     rng = random.Random(7); out = []
-    for kind in ("mirror", "vflip", "swap", "lookalike", "turn", "shade"):
+    for kind in ("mirror", "vflip", "swap", "lookalike", "turn"):
         for c in F.NAMES:
             r = None if (c, kind) in NOT_ME else O.find(kind, [c], set(), rng)
             if r: out.append({**r, "vis": 18.0} if c == "kr" and kind in ("vflip", "turn") else r)  # scores 40 to 42, but the eye needs long to see it
-    return sorted(out, key=lambda r: -r["vis"])
+    return sorted(out + wide_pool() + shade_pool(), key=lambda r: -r["vis"])
 
 
 def flag_rounds(rng):
@@ -163,8 +214,8 @@ def flag_rounds(rng):
         hi = min(hi, out[-1]["vis"] - 0.5)  # never easier to see than the level before
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
-        out.append(min(ok, key=lambda r: (r["kind"] == "shade" and "shade" in kinds, h.index(r["key"]) + 1 if r["key"] in h else 0, kinds.count(r["kind"]), r["kind"] == "shade")))
-    _remember("flags", [r["key"] for r in out], 60)
+        out.append(min(ok, key=lambda r: (r["kind"] == "shade" and kinds.count("shade") > 1, h.index(r["key"]) + 1 if r["key"] in h else 0, (r["kind"] == "shade") != (len(out) > 4), kinds.count(r["kind"]))))  # shades on the last two levels: the other tricks are scarce there
+    _remember("flags", [r["key"] for r in out])
     rounds, last = [], None
     for lv, r in enumerate(out):
         g = GRIDS[lv]; pos = rng.choice([k for k in range(g * g) if last is None or (k % g, k // g) != last]); last = (pos % g, pos // g)
@@ -197,7 +248,7 @@ def fake_rounds(rng):
     for lv in range(N):
         kinds = [k for _, k in out]; ok = [x for x in FAKES[lv] if x[0] not in {c for c, _ in out}]; rng.shuffle(ok)
         out.append(min(ok, key=lambda x: (h.index(":".join(x)) + 1 if ":".join(x) in h else 0, kinds.count(x[1]))))
-    _remember("fakeflag", [":".join(x) for x in out], 60)
+    _remember("fakeflag", [":".join(x) for x in out])
     fakes = {c for c, _ in out}; rounds = []
     for lv, ((code, kind), pos) in enumerate(zip(out, QF.answer_slots(N, rng))):
         r = easy_flag(code, kind); pool = [c for c in (FAMOUS if lv < 2 else F.NAMES) if c not in fakes]; rng.shuffle(pool); tiles = []
