@@ -49,6 +49,11 @@ def wet_skin():   # newt: fine warts, damp but not plastic
 
 
 @B.memo
+def crumb():   # soft white bread, uneven little holes; even waves looked like a waffle on the giant
+    N = Nodes("crumb"); v = B.attr(N, "rest"); a, b = B.noise(N, v, 130, 4, dis=.4), B.noise(N, v, 420, 2); h = B.ramp(N, a, [(.38, 0.0), (.52, 1.0)]); return N.done(N.n("BsdfPrincipled", {"Base Color": B.tint(N, B.tint(N, B.attr(N, "Col", "Color"), h, .86, 1.03), b, .95, 1.05), "Roughness": .9, "Specular IOR Level": .15, "Normal": B.bump(N, h, .35, .0016)}))
+
+
+@B.memo
 def felt(c): return cloth(c, .10, 260.0, .9, .3)
 
 
@@ -498,7 +503,7 @@ def sandwich(parent=None, bite=True):
     """Half a white sandwich, cut corner to corner, 0.24 m long, long edge down, facing -y. Returns (sandwich, tomato slice that can slide out: move .location)."""
     g = empty(parent=parent); L, H = .125, .110; tri = lambda P, k=0.0: np.maximum(-P[:, 2] - k, (np.abs(P[:, 0]) * H + P[:, 2] * L - L * H) / math.hypot(L, H) - k); bites = [ell((-.026 - .017 * i, 0, .092 - .0165 * i), (.0185, .2, .021)) for i in range(3)] if bite else []; bd = ([-.2, -.1, -.05], [.2, .1, .16])
     for sg in (-1, 1):
-        C = Clay("#ead9b4"); C.add(free(lambda P: np.maximum(tri(P) + .010, np.abs(P[:, 1] - sg * .030) - .006) - .010, *bd)); C.tint(free(lambda P: -np.maximum(tri(P, -.006), -9), *bd), "#a9682e", .005, 1); [C.cut(b, "#f2e6c8", k=.003) for b in bites]; C.bump(lambda P: .0008 * np.sin(P[:, 0] * 420) * np.sin(P[:, 2] * 390)); C.mesh(cloth(None, .08, 120.0, .85, .0, dust="#c08a4a"), .003, g, "bread")
+        C = Clay("#ead9b4"); C.add(free(lambda P: np.maximum(tri(P) + .010, np.abs(P[:, 1] - sg * .030) - .006) - .010, *bd)); C.tint(free(lambda P: -np.maximum(tri(P, -.006), -9), *bd), "#a9682e", .005, 1); [C.cut(b, "#f2e6c8", k=.003) for b in bites]; C.mesh(crumb(), .003, g, "bread")
     r = np.random.RandomState(5); F = Clay("#6f9a35"); F.add(free(lambda P: np.maximum(tri(P, .012 + .008 * np.sin(P[:, 0] * 95) * np.cos(P[:, 2] * 80)), np.abs(P[:, 1] - .011 - .004 * np.sin(P[:, 0] * 80 + P[:, 2] * 60)) - .0032), *bd)); [F.cut(b, k=.002) for b in bites]; F.mesh(B.vinyl(None, .4, .2), .0028, g, "lettuce")
     M = Clay("#d98f86"); M.add(free(lambda P: np.maximum(tri(P, .004), np.abs(P[:, 1] + .001) - .004) - .002, *bd)); [M.cut(b, k=.002) for b in bites]; M.mesh(B.vinyl(None, .45, .15), .0028, g, "ham"); Q = Clay("#e9b83a"); Q.add(free(lambda P: np.maximum(tri(P, .006), np.abs(P[:, 1] - .003) - .0022) - .0012, *bd)); [Q.cut(b, k=.002) for b in bites]; Q.mesh(B.vinyl(None, .4, .1), .0025, g, "cheese")
     t = empty((.030, -.0135, .012), parent=g)

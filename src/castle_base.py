@@ -677,7 +677,7 @@ class Farmer:
          foot_l / foot_r = (x, y, toe direction in degrees, height, heel up in degrees) or None = standing, elbow_l / elbow_r = where the elbow points)
     face(look=(x, y) from -1 to 1 seen from the front, wide=size of the eyes, lid=0 open to 1 shut, brow=(height, worry), low=lower lid 0 to 1, slide=how far the sweat has run down 0 to 1, mouth="grin" (forced, crooked, lots of teeth: caught) | "wobble" (tight, trembling line) | "clench" (dry, small teeth) | "grimace" (big teeth) | "flat" | "smile" | "smirk" | "sad" | "oh", drops=sweat)"""
     REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None)
-    FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0, low=0.0, slide=0.0); EYE = .76   # EYE: size of the eyeballs; at 1 he had goggle eyes, two viewers said "for small children"
+    FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0, low=0.0, slide=0.0); EYE = .72   # EYE: size of the eyeballs; at 1 he had goggle eyes, two viewers said "for small children"
 
     def __init__(s, shirt=("#a8281f", "#35101a", "#e6d2a6"), denim=DENIM, boots=BOOT, head_size=1.06, h=.0065, leg=.17):
         s.p, s.f, s.k, s.leg, h = dict(s.REST), dict(s.FACE), head_size, leg, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth, s._mouths, s._drops = [], {}, []
@@ -708,7 +708,7 @@ class Farmer:
         C = Clay("#c3201c"); C.add(K.ring((0, -.02, 1.150), .150, .038, (.10, 0, 0), (1.12, .95))); C.mesh(s.shirt, h, s.torso, "collar"); N_ = Clay(SKIN); N_.add(cap((0, -.015, 1.06), (0, -.045, 1.31), .128, .118)); N_.mesh(skin_mat(), h, s.torso, "neck")
 
     # ---- head: origin at the bottom of the head
-    def _head(s, h, stubble=.62):
+    def _head(s, h, stubble=.80):
         H = Clay(SKIN); H.add(rbox((0, 0, .275), (.292, .245, .280), .165, taper=.05)); H.near = 0; h0 = H.ops[0][1]
         for sg in (-1, 1): H.add(ell((sg * .175, -.175, .155), (.105, .085, .085)), k=.09); H.add(ell((sg * .300, .02, .245), (.040, .062, .080), (0, 0, -sg * .25)), k=.02); H.cut(ell((sg * .336, -.012, .248), (.022, .034, .050)), "#d98a6c", k=.02)
         for sg in (-1, 1): H.tint(free(lambda P, sg=sg: np.linalg.norm((P - [sg * .195, -.25, .165]) / [1, 2, .8], axis=1) - .040, [-1] * 3, [1] * 3), BLUSH, .11, .75)
@@ -767,17 +767,17 @@ class Farmer:
         f = s.f; bad = set(kw) - set(f); assert not bad, bad; f.update(kw); lx, lz = f["look"]; pr = .036 * f["pupil"]
         for i, sg in enumerate((-1, 1)):
             e = s.eyes[i]; e.scale = (f["wide"] * s.EYE,) * 3; x, z = lx * .040, lz * .048; y = -.046 * math.sqrt(max(0, 1 - (x / .083) ** 2 - (z / .098) ** 2)); nr = unit(V(x / .083 ** 2, y / .046 ** 2, z / .098 ** 2)); s.pupils[i].location = (x, y + .004, z); s.pupils[i].scale = (pr, .009, pr * 1.08); s.pupils[i].rotation_euler = (math.asin(np.clip(-nr[2], -1, 1)) * -1, 0, math.atan2(nr[0], -nr[1])); s.glints[i].location = (x + .012, y - .009, z + .015)
-            L = s.lids[i]; L.hide_render = f["lid"] <= 0; lh = lerp(.058, .103, max(0, f["lid"])); L.scale = (.088, .051, lh); L.location = (0, .006, .185 * (1 - f["lid"]) - .103 + lh); M_ = s.lows[i]; M_.hide_render = f["low"] <= 0; lh = lerp(.050, .103, max(0, f["low"])); M_.scale = (.088, .0505, lh); M_.location = (0, .006, .103 - .185 * (1 - f["low"]) - lh); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .108, -.262, .404 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
+            L = s.lids[i]; L.hide_render = f["lid"] <= 0; lh = lerp(.058, .103, max(0, f["lid"])); L.scale = (.088, .051, lh); L.location = (0, .006 - .013 * min(1, max(0, (f["lid"] - .6) / .35)), .185 * (1 - f["lid"]) - .103 + lh); M_ = s.lows[i]; M_.hide_render = f["low"] <= 0; lh = lerp(.050, .103, max(0, f["low"])); M_.scale = (.088, .0505, lh); M_.location = (0, .006, .103 - .185 * (1 - f["low"]) - lh); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .108, -.262, .404 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
         if f["mouth"] not in s._mouths: s._mouths[f["mouth"]] = s._make_mouth(f["mouth"])   # built once, then only shown or hidden
         s._mouth = s._mouths[f["mouth"]]
         for k, q in s._mouths.items():
             for o in q: o.hide_render = k != f["mouth"]
         for i, o in enumerate(s._drops): o.hide_render = i >= f["drops"]
         s.sweat = s._drops[:f["drops"]]
-        for o in s._drops: h_ = o["home"]; o.location = (h_[0], h_[1] - .035 * f["slide"], h_[2] - .150 * f["slide"])
+        for o in s._drops: h_ = o["home"]; o.location = (h_[0], h_[1] - .035 * f["slide"], h_[2] - .230 * f["slide"])
         if len(s._drops) >= f["drops"]: return s
         N = K.mat("#bfe9ff", .06, trans=.25, ior=1.33, coat=1.0, emit=.10)
-        for x, y, z, r in [(.236, -.207, .345, .022), (-.246, -.190, .375, .027), (-.262, -.170, .225, .018)][len(s._drops):f["drops"]]: s._drops.append(lathe([(.0005, r * 2.6), (r * .28, r * 1.7), (r * .75, r * .7), (r, 0), (r * .8, -r * .62), (r * .4, -r * .93), (.0005, -r)], N, (x, y, z), parent=s.head, n=20)); s._drops[-1]["home"] = (x, y, z)
+        for x, y, z, r in [(.236, -.200, .385, .021), (-.246, -.183, .415, .025), (-.262, -.163, .265, .017)][len(s._drops):f["drops"]]: s._drops.append(lathe([(.0005, r * 2.6), (r * .28, r * 1.7), (r * .75, r * .7), (r, 0), (r * .8, -r * .62), (r * .4, -r * .93), (.0005, -r)], N, (x, y, z), parent=s.head, n=20)); s._drops[-1]["home"] = (x, y, z); s._drops[-1].scale = (.80, .55, .92)   # flat on the skin: round ones looked like beads stuck on
         s.sweat = s._drops[:f["drops"]]; return s
 
     def _make_mouth(s, kind, z=.090):
@@ -839,10 +839,10 @@ def gun_deck(x, y, z, w=1.18, d=.66, parent=None):   # planks laid across the ba
     return g
 
 
-def castle_near(parent=None, bay_window=True, gun=True, straw=True, **kw):
+def castle_near(parent=None, bay_window=True, gun=True, straw=True, bay_z=1.20, **kw):
     """The castle as every picture shows it: two towers, flag, cannon standing on planks on the left tower. Returns one empty that moves or scales all of it."""
     root = empty(parent=parent); c = {**CASTLE, **kw}; castle(parent=root, **c); xl, xr = c["x"]; hl, hr = c["h"]
-    if bay_window: bay(-.64, 1.20, 1.10, .74, y=-.55, power=c["power"] * .38, parent=root)
+    if bay_window: bay(-.64, bay_z, 1.10, .74, y=-.55, power=c["power"] * .38, parent=root)
     if gun:
         z = hl + .61; gun_deck(xl, .16, z, parent=root); size = 1.12; cannon((xl - .06, .10, z + .115 + .292 * size), (-.12, 0, 1.70), size, parent=root)
         if straw: straw_heap((xl - .28, .08, z + .12), (.26, .20, .07), 260, hang=.30, parent=root); straw_heap((xl - .14, .10, z + .56), (.15, .10, .06), 150, hang=.26, seed=6, parent=root, core=False)
@@ -873,7 +873,7 @@ def break_tower(root, z=1.70, side=0, seed=4):
     top["home"] = tuple(top.location); bpy.context.view_layer.update(); return top
 
 
-TOWER_STACK = .02   # straw goes this far above the floor of the battlements: seen from below only the merlons look out
+TOWER_STACK = -.14   # straw goes this far above the floor of the battlements: the whole crown of the tower looks out, so it reads as a castle and not as loose posts
 SLIDER = dict(at=(-1.50, -.10, 3.47), e=(.06, .05, .16), kind=1, size=(.86, .98, 1.0))   # the bale that covers the carriage of the cannon; picture 2 lets it slide off
 
 
@@ -882,7 +882,7 @@ def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.0
     k: size of the castle (1 or WIDE), the bales stay as big as they are. gap: (x from, x to, lowest row, highest row) in the front, as in bale_wall()."""
     r = np.random.RandomState(seed); P, R, S = [], [], []; W, H, L = .55, BH, BL; xl, xr = CASTLE["x"]; hl, hr = CASTLE["h"]; Yf, Yb, X0, X1 = y[0] if k == 1 else y[0] * k - .10, y[1] * k, x[0] * k, x[1] * k
     def top(u):   # how high the straw goes at the place u along the front
-        u = u / k; low = 2.10 - .5 * max(0, abs(u) - 1.95); return k * (hl + TOWER_STACK if abs(u - xl) < .62 else hr + TOWER_STACK if abs(u - xr) < .62 else 2.90 if xl < u < xr else low)
+        u = u / k; low = 2.10 - .5 * max(0, abs(u) - 1.95); return k * (hl + TOWER_STACK if abs(u - xl) < .62 else hr + TOWER_STACK if abs(u - xr) < .62 else 2.76 if xl < u < xr else low)
     def put(p, l=1.0, e=(0, 0, 0), w=1.0, h=1.0): P.append(p); R.append(e); S.append((l * L * .985, w * W / .5, h * .95 * H / .42))
     def face(a, b, at, back, holes=(), hi=None):   # one side of the stack: from a to b, at(u, depth) -> x, y; back: turn of a bale that lies along it
         rows = int(max(top(u) for u in np.linspace(X0, X1, 40)) / H) + 1; stand = []
@@ -926,9 +926,9 @@ def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.0
 
 class Rubble:
     """The loose top from break_tower() falls apart into its own stones, with real weight and real bumps (Blender's rigid bodies, run once and written down, so every t gives the same picture).
-    top: what break_tower() returned. boom: the second it breaks. push: metres a second at the upper edge. things: other objects that come down too (cannon, planks), solid: boxes nothing falls through, ((x0, x1, y0, y1, z0, z1), ...).
+    top: what break_tower() returned. boom: the second it breaks. push: metres a second at the upper edge, burst: how much they fly apart (0 = they only fall). things: other objects that come down too (cannon, planks), solid: boxes nothing falls through, ((x0, x1, y0, y1, z0, z1), ...).
     Before boom the whole top stands there and you may move it (a knock, a shiver); from boom on only the stones are seen. Call set(t) for every frame."""
-    def __init__(s, top, boom, secs=1.2, push=(-1.2, -1.2, .5), things=(), solid=(), roof=None, seed=3, speed=1.2, fill=40):
+    def __init__(s, top, boom, secs=1.2, push=(-1.2, -1.2, .5), things=(), solid=(), roof=None, seed=3, speed=1.2, fill=40, burst=.5):
         from scipy.sparse import coo_matrix
         from scipy.sparse.csgraph import connected_components
         sc = bpy.context.scene; bpy.context.view_layer.update(); r = np.random.RandomState(seed); s.top, s.boom = top, boom; s.whole = [o for o in top.children_recursive if o.type == "MESH"]; c0 = V(top.matrix_world.translation); blocks = []; dg = bpy.context.evaluated_depsgraph_get(); R = CASTLE["r"]
@@ -945,7 +945,7 @@ class Rubble:
         for i in range(fill): a = r.uniform(0, 6.28); q = r.rand() ** .5 * R * .72; z = r.uniform(.04, 1) * (hi - c0[2] - .25); k = r.uniform(.07, .15); blocks.append(stone_piece((k * 1.5, k, k * .9), (c0[0] + math.cos(a) * q, c0[1] + math.sin(a) * q, c0[2] + z), e=tuple(r.uniform(0, 3, 3)), c=STONE[i % 6], bev=k * .14))
         bpy.context.view_layer.update(); s.things = []
         for o in things:   # a box with the same weight falls, the thing rides on it
-            P = np.array([o_.matrix_world @ Vector(q) for o_ in [o, *o.children_recursive] if o_.type == "MESH" for q in o_.bound_box]); lo, hi_ = P.min(0), P.max(0); b = box(tuple(np.maximum(hi_ - lo, .03) * .86), stone_mat(), tuple((lo + hi_) / 2), bev=0); s.things.append((o, b, o.matrix_world.copy())); blocks.append(b)
+            P = np.array([o_.matrix_world @ Vector(q) for o_ in [o, *o.children_recursive] if o_.type == "MESH" for q in o_.bound_box]); lo, hi_ = P.min(0), P.max(0); b = box(tuple(np.maximum(hi_ - lo, .03) * .70), stone_mat(), tuple((lo + hi_) / 2), bev=0); s.things.append((o, b, o.matrix_world.copy())); blocks.append(b)
         walls = [box((x1 - x0, y1 - y0, z1 - z0), stone_mat(), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), bev=0) for x0, x1, y0, y1, z0, z1 in (*solid, (-20, 20, -20, 20, -1.0, .035))]; walls.append(K.cyl(R - .04, c0[2] - .14, stone_mat(), (c0[0], c0[1], 0), n=20))
         if roof: x0, x1, y0, y1, z0, z1 = roof; m = (x0 + x1) / 2; walls.append(mesh("roof", [(x0, y0, z0), (x1, y0, z0), (m, y0, z1), (x0, y1, z0), (x1, y1, z0), (m, y1, z1)], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], stone_mat()))
         bpy.context.view_layer.update(); old = sc.frame_current; s.fps = 60; N = int(secs * s.fps) + 6; pre = bpy.context.preferences.edit; kind = pre.keyframe_new_interpolation_type; pre.keyframe_new_interpolation_type = "LINEAR"; fps = sc.render.fps; sc.render.fps = s.fps
@@ -956,7 +956,7 @@ class Rubble:
         for b in walls: b.rigid_body.collision_shape, b.rigid_body.friction, b.rigid_body.restitution, b.rigid_body.use_margin, b.rigid_body.collision_margin = "CONVEX_HULL", .8, .12, True, .002; b.hide_render = True
         for b in blocks:
             q = b.rigid_body; d = b.dimensions; q.collision_shape, q.friction, q.restitution, q.use_margin, q.collision_margin, q.mass, q.linear_damping, q.angular_damping = "CONVEX_HULL", .75, .12, True, .001, max(.05, d.x * d.y * d.z * 1200), .02, .12
-            p = V(b.location); u = np.clip((p[2] - c0[2]) / 1.1, .05, 1.4); vel = V(push) * (u ** .8) * r.uniform(.65, 1.35) + r.normal(size=3) * .22 + (p - c0) * [.5, .5, 0]; vel = vel * [.30, .85, .8] if any(b is q_ for _, q_, _ in s.things) else vel; e = np.array(b.rotation_euler); spin = r.normal(size=3) * 1.4 + [-vel[1], vel[0], 0]
+            p = V(b.location); u = np.clip((p[2] - c0[2]) / 1.1, .05, 1.4); vel = V(push) * (u ** .8) * r.uniform(.65, 1.35) + r.normal(size=3) * .22 + (p - c0) * [burst, burst, 0]; vel = vel * [.30, .85, .8] if any(b is q_ for _, q_, _ in s.things) else vel; e = np.array(b.rotation_euler); spin = r.normal(size=3) * 1.4 + [-vel[1], vel[0], 0]
             for f, x in ((1, -2.0), (3, 0.0)): b.location = tuple(p + vel * dt * x); b.rotation_euler = tuple(e + spin * dt * x); b.keyframe_insert("location", frame=f); b.keyframe_insert("rotation_euler", frame=f)
             for f, on in ((1, True), (3, True), (4, False)): q.kinematic = on; q.keyframe_insert("kinematic", frame=f)
         s.track = np.empty((N, len(blocks), 4, 4))
@@ -1022,18 +1022,18 @@ def keys(t, *frames):
 
 
 @memo
-def dust_mat(c="#efe5cf"):   # a soft ball of dust: nothing at the rim, lumps inside; how thick it is comes from the colour (alpha) of the object
+def dust_mat(c="#efe5cf", glow=.62):   # a soft ball of dust: nothing at the rim, lumps inside; how thick it is comes from the colour (alpha) of the object
     N = Nodes("dust"); v = N.n("TexCoord").outputs["Object"]; f = N.math("POWER", N.math("SUBTRACT", 1.0, N.n("LayerWeight", {"Blend": .5}).outputs["Facing"]), 3.5); n = noise(N, v, 1.7, 5); k = N.math("MULTIPLY", f, ramp(N, n, [(.34, .0), (.80, 1.0)])); k = N.math("MULTIPLY", k, N.n("ObjectInfo").outputs["Alpha"])
-    d = N.n("BsdfDiffuse", {"Color": rgb(c)}); g = N.n("BsdfTranslucent", {"Color": rgb(c)}); e = N.n("Emission", {"Color": rgb(c), "Strength": .62}); m = N.n("MixShader", {0: .72, 1: N.n("MixShader", {0: .4, 1: d.outputs[0], 2: g.outputs[0]}).outputs[0], 2: e.outputs[0]});   # mostly its own light: thin dust in the sun has no dark side
+    d = N.n("BsdfDiffuse", {"Color": rgb(c)}); g = N.n("BsdfTranslucent", {"Color": rgb(c)}); e = N.n("Emission", {"Color": rgb(c), "Strength": glow}); m = N.n("MixShader", {0: .72, 1: N.n("MixShader", {0: .4, 1: d.outputs[0], 2: g.outputs[0]}).outputs[0], 2: e.outputs[0]});   # mostly its own light: thin dust in the sun has no dark side
     return N.done(N.n("MixShader", {0: k, 1: N.n("BsdfTransparent").outputs[0], 2: m.outputs[0]}))
 
 
 class Dust:
-    """Puffs of dust that shoot out, slow down, swell and thin out. bursts: ((time, place, spread, speed, speed spread, how many, size), ...); life: seconds until it is gone. Call set(t) for every frame."""
-    def __init__(s, bursts, seed=2, life=1.1, c="#efe5cf", thick=1.0):
+    """Puffs of dust that shoot out, slow down, swell and thin out. bursts: ((time, place, spread, speed, speed spread, how many, size), ...); life: seconds until it is gone. glow: how much light of its own, 6 = fire. Call set(t) for every frame."""
+    def __init__(s, bursts, seed=2, life=1.1, c="#efe5cf", thick=1.0, glow=.62):
         r = np.random.RandomState(seed); s.q = []; s.life, s.thick = life, thick
         for t, at, sp, v, vs, n, size in bursts:
-            for _ in range(n): o = K.ball(1, dust_mat(c), n=32); o.rotation_euler = tuple(r.uniform(0, 6, 3)); o.visible_shadow = False; s.q.append((o, t + r.rand() * .04, V(at) + r.normal(size=3) * V(sp), V(v) + r.normal(size=3) * V(vs), size * r.uniform(.6, 1.3)))
+            for _ in range(n): o = K.ball(1, dust_mat(c, glow), n=32); o.rotation_euler = tuple(r.uniform(0, 6, 3)); o.visible_shadow = False; s.q.append((o, t + r.rand() * .04, V(at) + r.normal(size=3) * V(sp), V(v) + r.normal(size=3) * V(vs), size * r.uniform(.6, 1.3)))
         s.set(-9)
     def set(s, t):
         for o, t0, p, v, size in s.q: a = t - t0; o.hide_render = not 0 < a < s.life; x = max(a, 0); o.location = tuple(p + v * .22 * (1 - math.exp(-x / .22)) + [0, 0, .10 * x]); o.scale = (size * (.35 + 1.0 * (1 - math.exp(-x / .25)) + .35 * x),) * 3; o.color = (1, 1, 1, s.thick * max(0, 1 - x / s.life) ** 1.3)
