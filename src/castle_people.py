@@ -212,7 +212,8 @@ class Person:
 
 # ================================================================ council woman
 class Council(Person):
-    """Thin, tall, bored. Oversized yellow council jacket over a navy suit, bun with a pencil in it, round glasses, badge on a ribbon."""
+    """Thin, tall, bored. Oversized yellow council jacket over a navy suit, bun with a pencil in it, round glasses, badge on a ribbon. Council(front=True): COUNCIL also on her chest, on a white patch below the open collar; the badge then hangs beside it on her jacket."""
+    def __init__(s, *a, front=False, **k): s.front = front; super().__init__(*a, **k)
     J = dict(hip=.90, seat=.80, neck=(0, -.015, 1.545), shoulder=(.215, .005, 1.415), thigh=(.088, .0, .92), hang=(.345, -.03, .86), top=(0, .02, .085), arm=.66, foot=.10, toes=12, hand=1.02, legs=[.100, .105, .088, .074, .072], arms=[.108, .092, .078], knee=(.44, .42), head=1.0)
     E = dict(x=.090, z=.315, r=(.054, .034, .056), out=.50, yaw=.06, pupil=.021, brow=(.052, .0100, .114), lids="#c98a72"); M = dict(z=.112, w=.050, r=.0072, c="#94403f"); SKIN, HAIR, NAILS = "#e3a58b", "#54342a", "#8f2f35"
     MOOD = dict(lid=.42, brow=(-.2, 0)); YELLOW, NAVY = "#cdd01c", "#26304a"
@@ -231,10 +232,14 @@ class Council(Person):
         Nk = Clay(s.SKIN); Nk.add(cap((0, .0, 1.44), (0, -.012, 1.60), .070, .072)); Nk.mesh(s.skin, h, g, "neck"); C = Clay("#e9e6de"); C.add(K.ring((0, .004, 1.508), .080, .012, (.10, 0, 0), (1.05, 1.0)))
         for sg in (-1, 1): C.add(rbox((sg * .050, S.front(sg * .05, 1.475) - .006, 1.482), (.036, .006, .034), .005, (-.62, sg * .55, sg * .35)), k=.006)
         C.mesh(cloth(None, .06, 220.0), h * .8, g, "collar")
-        z = np.linspace(1.49, 1.205, 9); f = np.linspace(1, 0, 9); L = [(np.stack([sg * (.006 + .085 * f), np.asarray(S.front(sg * (.006 + .085 * f), z)) + .010 - .012 * (1 - f), z], 1), np.full(9, .0062), "#a32a2a") for sg in (-1, 1)]; tubes(L, felt("#a32a2a"), 8, g)
-        y = S.front(0, 1.14) + .002; e = empty((0, y - .004, 1.145), (-.05, .05, 0), g); box((.086, .007, .118), K.mat("#f2f0ea", .3, coat=.4), (0, 0, 0), parent=e, bev=.004); box((.086, .003, .026), K.mat("#2b4f86", .4), (0, -.0045, .040), parent=e, bev=.001); box((.034, .003, .040), K.mat("#b9c4cf", .4), (-.018, -.0045, -.002), parent=e, bev=.001); K.ball((.009, .003, .012), K.mat("#54342a", .6), (-.018, -.006, .002), parent=e, n=12)
+        if s.front: s._patch(S, bd, h, g)
+        z = np.linspace(1.49, 1.205, 9); f = np.linspace(1, 0, 9); L = [] if s.front else [(np.stack([sg * (.006 + .085 * f), np.asarray(S.front(sg * (.006 + .085 * f), z)) + .010 - .012 * (1 - f), z], 1), np.full(9, .0062), "#a32a2a") for sg in (-1, 1)]; tubes(L, felt("#a32a2a"), 8, g) if L else None
+        y = S.front(*((.150, 1.262) if s.front else (0, 1.14))) + .002; e = empty((.150, y - .010, 1.262) if s.front else (0, y - .004, 1.145), (-.16, .05, .30) if s.front else (-.05, .05, 0), g); box((.086, .007, .118), K.mat("#f2f0ea", .3, coat=.4), (0, 0, 0), parent=e, bev=.004); box((.086, .003, .026), K.mat("#2b4f86", .4), (0, -.0045, .040), parent=e, bev=.001); box((.034, .003, .040), K.mat("#b9c4cf", .4), (-.018, -.0045, -.002), parent=e, bev=.001); K.ball((.009, .003, .012), K.mat("#54342a", .6), (-.018, -.006, .002), parent=e, n=12)
         for i in range(3): box((.026, .003, .005), K.mat("#6a6a6a", .5), (.022, -.0045, .012 - i * .014), parent=e, bev=.001)
         box((.060, .003, .005), K.mat("#6a6a6a", .5), (0, -.0045, -.036), parent=e, bev=.001); lettering("COUNCIL", .078, cloth("#23262b", .1, 220.0, .6), S.field, (0, 1.27), 1, g)
+
+    def _patch(s, S, bd, h, g):   # sewn across the closed part of the jacket, between the silver tape and the point of the collar
+        q = rbox((0, -.3, 1.153), (.170, .3, .037), .010); A = Clay("#f1efe8"); A.add(both(free(lambda P: S.field(P) - .0130, *bd), q), k=.003); A.tint(free(lambda P: np.abs(q.f(P) + .007) - .0014, *bd), "#6a6f73", .0012, .9); A.mesh(cloth(None, .06, 240.0, .6, 0), h * .7, g, "patch"); lettering("COUNCIL", .0670, cloth("#15181c", .05, 240.0, .6), lambda P: S.field(P) - .0130, (0, 1.153), -1, g)
 
     def _cuffs(s, q): m = tape(); p = lambda w: [(1.0, -w), (1.055, -w * .9), (1.06, 0), (1.055, w * .9), (1.0, w)]; s.rings[q] = [(lathe(p(.30), m, parent=s.root, n=32), .60, 0), (lathe([(.80, -.22), (1.03, -.2), (1.09, 0), (1.05, .16), (.96, .23), (.80, .21), (.66, .12), (.52, .02), (.30, -.02)], s.sleeve, parent=s.root, n=32), 1.0, .012)]   # the hem turns in and closes round the wrist: seen from the front it was a hollow pipe
     def _shoe(s, h):

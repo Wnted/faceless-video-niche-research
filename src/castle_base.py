@@ -650,7 +650,7 @@ def sky(sun=(-.72, -.68, .95), power=4.6, fill=1.0, warm="#fff0d6", clouds=None,
 
 
 # ================================================================ farmer
-SKIN, BLUSH, HAIR, DENIM, STITCH, BOOT = "#eda287", "#e4584c", "#5e2f16", "#2a4a7c", "#c9a05a", "#2a4a30"
+SKIN, BLUSH, HAIR, DENIM, STITCH, BOOT = "#eda287", "#e4584c", "#5e2f16", "#2a4a7c", "#c9a05a", "#2a4a30"; GREY_HAIR = "#b9b5ab"
 
 
 class Tube:
@@ -683,8 +683,8 @@ class Farmer:
     REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None)
     FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0, low=0.0, slide=0.0); EYE = .72   # EYE: size of the eyeballs; at 1 he had goggle eyes, two viewers said "for small children"
 
-    def __init__(s, shirt=("#a8281f", "#35101a", "#e6d2a6"), denim=DENIM, boots=BOOT, head_size=1.06, h=.0065, leg=.17):
-        s.p, s.f, s.k, s.leg, h = dict(s.REST), dict(s.FACE), head_size, leg, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth, s._mouths, s._drops = [], {}, []
+    def __init__(s, shirt=("#a8281f", "#35101a", "#e6d2a6"), denim=DENIM, boots=BOOT, head_size=1.06, h=.0065, leg=.17, hair=HAIR):   # hair: also moustache and brows; GREY_HAIR = years later
+        s.hair = hair; s.p, s.f, s.k, s.leg, h = dict(s.REST), dict(s.FACE), head_size, leg, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth, s._mouths, s._drops = [], {}, []
         s.torso, s.head = empty(), empty(); s._torso(denim, h); s._head(h); s.hands, s.boots, s.arms, s.legs, s.cuffs = {}, {}, {}, {}, {}
         for q, sg in (("l", 1), ("r", -1)):
             s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim, hem=.47), seg=32); s.cuffs[q] = K.lathe([(.086, -.035), (.103, -.032), (.106, 0), (.103, .032), (.084, .035)], s.sleeve, n=32)
@@ -719,13 +719,13 @@ class Farmer:
         for sg in (-1, 1): H.tint(free(lambda P, sg=sg: np.linalg.norm((P - [sg * .102, -.25, .222]) / [1.6, 2, .45], axis=1) - .022, [-1] * 3, [1] * 3), "#b5654f", .035, .6)   # tired rings under the eyes: a man who has been stacking bales all night, not a boy
         s.H = H; g = s.head; s.skin = skin_mat(); H.mesh(skin_mat(stubble), h, g, "head")
         nose = Clay("#e88d70"); nose.add(ell((0, -.285, .225), (.064, .060, .056))); nose.tint(ell((0, -.33, .215), (.05, .03, .04)), "#e06a55", .06, .7); nose.mesh(s.skin, h * .8, g, "nose")
-        hair = vinyl(HAIR, .5, .1); M = Clay(HAIR)
+        hair = vinyl(s.hair, .5, .1); M = Clay(s.hair)
         for sg in (-1, 1): M.add(K.path([(sg * .012, -.262, .180), (sg * .065, -.262, .176), (sg * .118, -.245, .152), (sg * .150, -.226, .150)], [.024, .035, .024, .008], .01), k=.012)
         M.bump(lambda P: .0035 * np.sin(np.abs(P[:, 0]) * 210 + P[:, 2] * 150)); M.mesh(hair, h * .7, g, "moustache")
-        W = Clay(HAIR); lo = lambda P: .215 + .05 * np.clip((P[:, 1] + .05) / -.10, 0, 1); reg = lambda P: np.maximum(np.maximum(-(P[:, 1] + .085), lo(P) - P[:, 2]), P[:, 2] - .56); W.add(both(free(lambda P: H.field(P) - .017, [-.4] * 3, [.4, .4, .6]), free(reg, [-.4, -.1, .15], [.4, .4, .58])))
+        W = Clay(s.hair); lo = lambda P: .215 + .05 * np.clip((P[:, 1] + .05) / -.10, 0, 1); reg = lambda P: np.maximum(np.maximum(-(P[:, 1] + .085), lo(P) - P[:, 2]), P[:, 2] - .56); W.add(both(free(lambda P: H.field(P) - .017, [-.4] * 3, [.4, .4, .6]), free(reg, [-.4, -.1, .15], [.4, .4, .58])))
         for sg in (-1, 1): W.cut(ell((sg * .33, .02, .235), (.16, .078, .100)), k=.012)   # room for the ear
         W.bump(lambda P: (lambda a, z: .0017 * np.sin(a * 61 + 2.0 * np.sin(z * 17 + a * 5)) + .0013 * np.sin(a * 103 + 1.5 * np.sin(z * 23 - a * 7)) + .0020 * np.sin(a * 23 + 1.1 * np.sin(z * 11)))(np.arctan2(P[:, 0], P[:, 1] - .02), P[:, 2]))   # strands of uneven width: seen from behind in picture 3 an even comb looked like carved wood
-        W.mesh(vinyl(HAIR, .62, 0), h * .8, g, "hair")
+        W.mesh(vinyl(s.hair, .62, 0), h * .8, g, "hair")
         # flat cap: soft crown pulled forward over a stiff peak
         C = Clay("#38452c"); C.add(ell((0, .035, .545), (.322, .295, .115), (-.10, 0, 0))); C.add(ell((0, -.115, .565), (.262, .185, .080), (.10, 0, 0)), k=.07); C.cut(free(lambda P: P[:, 2] - (.505 - .10 * P[:, 1]), [-1] * 3, [1] * 3), k=.02)
         C.bump(lambda P: .004 * np.cos(np.arctan2(P[:, 0], P[:, 1]) * 8) * np.clip((P[:, 2] - .55) / .1, 0, 1)); tw = tweed_mat(); s.cap = [C.mesh(tw, h, g, "cap")]; s.brim = Clay("#38452c")
@@ -735,7 +735,7 @@ class Farmer:
         for sg in (-1, 1):
             e = empty((sg * .100, -.231, .300), (0, 0, sg * .10), g); s.eyes.append(e); K.ball((.083, .046, .098), wh, parent=e, n=48); s.pupils.append(K.ball(1, bl, parent=e, n=32)); s.glints.append(K.ball(.0095, gl, parent=e, n=12)); L = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = L.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d98e70"), 1), (len(L.data.vertices), 1)).astype(np.float32).ravel()); s.lids.append(L)
             M_ = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = M_.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d08266"), 1), (len(M_.data.vertices), 1)).astype(np.float32).ravel()); s.lows.append(M_)
-            b = empty((0, 0, 0), parent=g); tb = Clay(HAIR); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
+            b = empty((0, 0, 0), parent=g); tb = Clay(s.hair); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
         s.sweat = []; q = np.random.RandomState(11); n = 9; a = q.uniform(-2.6, .4, n); d = q.uniform(.4, .95, n); P = np.c_[np.cos(a) * d * .27, np.sin(a) * d * .25, .706 - .070 * d ** 2]; o_c = strands(P, np.c_[q.normal(size=(n, 2)), q.normal(size=n) * .18], np.tile(-Z3, (n, 1)), q.uniform(.07, .15, n), q.uniform(.0026, .0038, n), straw_colours(q, n), straw_mat(), .02, rings=5, parent=g, name="caught"); s.cap.append(o_c); s.cap0 = [(V(o.location), V(o.scale)) for o in s.cap]
 
     def _hand(s, sg, h):
@@ -1013,6 +1013,43 @@ def yard(state="hidden", size="near", gap=None, rows=None, hedge=True, cover=Tru
     return c
 
 
+def _mound(x, y, r, seed):   # height of a heap at x, y (0 to 1), lumpy
+    q = np.hypot(x / r[0], y / r[1]); return np.clip(1 - q ** 1.35, 0, 1) * (1 + .16 * np.sin(x * 5.1 + seed) + .13 * np.sin(y * 6.3 + seed * 2.1) + .08 * np.sin(x * 11 - y * 9))
+
+
+def rubble_heap(loc=(0, 0), r=(1.0, .8, .75), n=420, seed=1, bricks=.25, tiles=.10, size=(.10, .30), beams=3, loose=60, parent=None):
+    """What is left of a wall: a heap of its own stones, some bricks and roof tiles, dust between them, oak beams sticking out. loc: middle on the ground, r: half width, half depth, height. loose: single stones round its foot."""
+    g = empty((*loc, 0), parent=parent); rnd = np.random.RandomState(seed + 60); m = 40; u, a = np.meshgrid(np.linspace(0, 1, m), np.linspace(0, 2 * PI, 2 * m, endpoint=False), indexing="ij"); x, y = u * r[0] * np.cos(a), u * r[1] * np.sin(a); z = _mound(x, y, r, seed) * r[2] - .05 + .022 * np.sin(x * 31) * np.sin(y * 27); i, j = np.meshgrid(np.arange(m - 1), np.arange(2 * m), indexing="ij"); k = lambda p, q: (p * 2 * m + q % (2 * m)).ravel()
+    core = mesh("rubble core", np.stack([x, y, z], -1).reshape(-1, 3), np.stack([k(i, j), k(i + 1, j), k(i + 1, j + 1), k(i, j + 1)], 1).astype(np.int32), stone_mat(0.0), np.tile(V(col("#8d806a")), (2 * m * m, 1)), g)
+    P = []; protos = []
+    for q in range(12):   # patterns: 7 stones, 3 bricks, 2 tiles
+        c, d = (STONE[q % len(STONE)], tuple(rnd.uniform((.85, .55, .50), (1.25, .85, .75)))) if q < 7 else (("#9c4b35", "#7f3a2a", "#a85c42")[q - 7], (1.05, .50, .34)) if q < 10 else (("#8a3f2c", "#6f3426")[q - 10], (.95, .70, .07)); o = stone_piece(d, (0, 0, 0), None, (0, 0, 0), c, .055 if q < 7 else .03); mo = o.modifiers[0]
+        with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]): bpy.ops.object.modifier_apply(modifier=mo.name)
+        v = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get("co", v); v = v.reshape(-1, 3); q < 7 and o.data.vertices.foreach_set("co", (v * (1 + .10 * np.sin(v[:, [1, 2, 0]] * 7 + q))).ravel()); protos.append(hide(o))
+    u = np.sqrt(rnd.uniform(0, 1, n)); a = rnd.uniform(0, 2 * PI, n); x, y = u * r[0] * np.cos(a), u * r[1] * np.sin(a); s_ = rnd.uniform(*size, n) * (1 - .25 * (1 - u)); z = _mound(x, y, r, seed) * r[2] + s_ * rnd.uniform(-.16, .20, n)
+    b = rnd.uniform(0, 2 * PI, loose); d = 1 + np.abs(rnd.normal(size=loose)) * .30; X, Y = d * r[0] * np.cos(b), d * r[1] * np.sin(b); S = rnd.uniform(size[0] * .6, size[1] * .75, loose); Z = ground_z(X + loc[0], Y + loc[1]) + S * .26
+    pos, sz = np.r_[np.c_[x, y, z], np.c_[X, Y, Z]], np.r_[s_, S]; t = rnd.uniform(size=n + loose); pick = np.where(t < bricks, rnd.randint(7, 10, n + loose), np.where(t < bricks + tiles, rnd.randint(10, 12, n + loose), rnd.randint(0, 7, n + loose))); sz = np.where(pick >= 7, np.clip(sz, .14, .22), sz)
+    rot = np.c_[rnd.normal(size=(n + loose, 2)) * np.r_[np.full(n, .55), np.full(loose, .12)][:, None], rnd.uniform(0, 6.28, n + loose)]; scatter(protos, pos, rot, sz, pick, g, "rubble heap")
+    for q in range(beams):
+        a = rnd.uniform(-2.9, -.2); l = rnd.uniform(.9, 1.5); d = V(math.cos(a) * .75, math.sin(a) * .55, rnd.uniform(.25, .85)); d = d / np.linalg.norm(d); p = V(rnd.uniform(-.45, .45) * r[0], rnd.uniform(-.5, .0) * r[1], 0); p[2] = _mound(p[0], p[1], r, seed) * r[2]; o = box((l, .085, .105), timber_mat(), tuple(p + d * l * .22), parent=g, bev=.010); o.rotation_euler = Vector(d).to_track_quat("X", "Z").to_euler()
+    return g
+
+
+def castle_down(crack=.34, stump=.62, flag_=True):
+    """The castle mostly down (picture 19): only the left tower still stands, with a crack at its foot; the gable and the right tower are heaps of their own stones, bricks, tiles and beams, with the stump of the right tower in them.
+    Returns (all of it, the loose tower): fell(tower, degrees) tips it over its left edge."""
+    root = empty(); x = CASTLE["x"]; root["tower_x"] = x; h, r = CASTLE["h"], CASTLE["r"]
+    for i in (0, 1): tower((x[i], .30, 0), r, h[i], seed=i * 3, parent=root, slits=((-1.95, h[i] - .52), (-1.05, h[i] - 1.2)))
+    top = break_tower(root, crack, 0); gone = break_tower(root, stump, 1, 9); [bpy.data.objects.remove(o) for o in [*gone.children_recursive, gone]]
+    rubble_heap((.12, 1.05), (.90, .80, .95), 460, 3, .34, .16, beams=4, parent=root); rubble_heap((1.38, .30), (.98, .85, .66), 460, 5, .08, .02, beams=1, parent=root); rubble_heap((2.55, .75), (.85, .60, .36), 220, 8, .05, .0, beams=0, parent=root); rubble_heap((-2.15, .75), (.75, .55, .30), 200, 9, .05, .0, beams=0, loose=40, parent=root)
+    if flag_: p = empty((1.02, .02, .55), (-.18, .62, .1), root); flag((0, 0, 0), t=.4, parent=p, turn=PI - .12, pole=.95, w=.62, h=.38, c=CASTLE["flag_c"])   # the flag of the right tower, still stuck in the stones
+    return root, top
+
+
+def fell(top, deg, r=None):   # tips the upper part of a tower to the left, over the edge of its foot
+    a = math.radians(deg); r = r or CASTLE["r"]; h = V(top["home"]); top.location = (h[0] - r + r * math.cos(a), h[1], h[2] + r * math.sin(a)); top.rotation_euler = (0, -a, 0); return top
+
+
 # ================================================================ movement
 def ease(t, a, b, kind="io"):
     """0 before a, 1 after b. kind: "io" soft at both ends, "in" starts slowly and hits hard, "out" starts fast and stops softly, "over" shoots a little past the end and comes back, "lin"."""
@@ -1068,3 +1105,13 @@ class Falling:
     def set(s, t):
         a = t - s.T; x = np.clip(a, 0, s.land); tau = s.sink / 9.81; c = s.P + s.S * (tau * (1 - np.exp(-x / tau)))[:, None]; c[:, 2] = s._z(x); w = (s.spin * x)[:, None, None]; k = s.axis[:, None]; v = s.v
         v = v * np.cos(w) + np.cross(np.broadcast_to(k, v.shape), v) * np.sin(w) + k * (v * k).sum(-1, keepdims=True) * (1 - np.cos(w)); v = (v * (a >= 0)[:, None, None] + c[:, None]); v[a < 0] = (0, 0, -9); s.o.data.vertices.foreach_set("co", v.astype(np.float32).ravel()); s.o.data.update()
+
+
+def short_main(pics, doc=""):
+    """Stills of the short version. pics: {"12b": (picture function, the moment that tells it, second of its cut, second of its end)}. A picture function builds everything once and gives back frame(t), t = seconds of docs/castle-short.md.
+    python src/castle_short_end.py --pic 12b [--at 16.95] --out FILE_OR_FOLDER [--scale .5625] [--samples 10] [--threads 2] [--crop l,t,r,b]"""
+    import argparse
+    a = argparse.ArgumentParser(description=doc); a.add_argument("--pic", required=True); a.add_argument("--at"); a.add_argument("--out", required=True); a.add_argument("--scale", type=float, default=.5625); a.add_argument("--samples", type=int, default=10); a.add_argument("--noise", type=float, default=.08); a.add_argument("--threads", type=int, default=2); a.add_argument("--crop", type=lambda s: [float(k) for k in s.split(",")]); a = a.parse_args(); out = Path(a.out)
+    for k in a.pic.split(","):
+        make, tell, t0, t1 = pics[k]; reset(); frame = make()
+        for t in [float(q) for q in a.at.split(",")] if a.at else [tell]: assert t0 - 1e-6 <= t <= t1, (k, t); frame(t); render(out if out.suffix == ".png" else out / f"{k}_{t:05.2f}.png", 720, 1280, samples=a.samples, scale=a.scale, threads=a.threads, noise_limit=a.noise, crop=a.crop)

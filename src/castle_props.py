@@ -85,6 +85,7 @@ class Lamp:
 
 # ================================================================ the year tower
 LEVEL = lambda k: .45 + .3625 * k   # height of START (0) and of the years 1 to 4
+BELL = (-.51, -.17, 1.835)   # where the bell of the short tower hangs; its middle is 0.085 lower
 
 
 def little_castle(w=.27, parent=None, m=None):
@@ -110,10 +111,12 @@ def cast_stone(a="#efe3c4", b="#d6c49c", gap="#75664a"):   # painted stone block
 class YearTower:
     """Old fairground strength tester: START, 1 to 4 YEARS, plate with tick and STAYS, bell. loc: (x, y) of its foot, yaw: degrees it is turned (0 = faces -y).
     set(pos=0 to 4 where the little castle hangs, steps=how many years are lit (2.5 = half of the third) or four numbers 0 to 1, start=0 to 1 red, stays=0 to 1, bell=degrees it swings,
-        tilt=degrees the little castle leans, shake=sideways in metres, flash=0 to 1 light on the bell). hold: move or turn .root to lift, drop or tip the whole tower."""
+        tilt=degrees the little castle leans, shake=sideways in metres, flash=0 to 1 light on the bell). hold: move or turn .root to lift, drop or tip the whole tower.
+    short=True: the tower of the short version (docs/castle-short.md, "The one device"): bare numbers 1 2 3, 4 YEARS on a plate as loud as STAYS, a red cross lamp beside START, the bell low on a bracket at the left edge.
+        Then also set(cross=0 to 1, label=True/False: her paper label WHEN IT'S FINISHED under START); .label is that label."""
     W = .80
-    def __init__(s, loc=(0, 0), yaw=0, parent=None, z=None, legs=True, mud=True):
-        z = (0 if z is None else z); s.root = empty((loc[0], loc[1], z), (0, 0, math.radians(yaw)), parent); g = s.root; w = s.W
+    def __init__(s, loc=(0, 0), yaw=0, parent=None, z=None, legs=True, mud=True, short=False):
+        s.short, s.cross, s.label = short, None, None; z = (0 if z is None else z); s.root = empty((loc[0], loc[1], z), (0, 0, math.radians(yaw)), parent); g = s.root; w = s.W
         red, cream, dark = paint_mat("#8c2a20", wear=.52), paint_mat("#dcc89c", "#7d6140", .55, chalk="#efe6cc", fade=.3), paint_mat("#1f2b29", "#6d5a40", .35, fade=.18, chalk="#5d6a66"); post = B.timber_mat("#3d2a1a", "#8b6843", 1.0, 2); screw = metal_mat("#8b8478", .45, .8, "#4d2f1a"); rail = metal_mat("#b98d42", .3, .55)
         for sg in (-1, 1): box((.095, .085, 2.62), post, (sg * (w / 2 - .06), .075, 1.24), parent=g, bev=.008)
         if legs:
@@ -127,11 +130,13 @@ class YearTower:
         s.tx = -.205; tw = .285; box((.112, .012, 1.97), dark, (s.tx, -.012, 1.17), parent=g, bev=.003)
         for sg in (-1, 1): cyl(.0085, 1.97, rail, (s.tx + sg * .030, -.030, .185), parent=g, n=12)
         for k in range(5): box((tw - .01, .012, .016), cream, (s.tx, -.014, LEVEL(k) - .155), parent=g, bev=.003)
+        if short: s._short(g, red, cream, screw)
         s.step, s.ink, s.px = [], [], .155; pw, ph = .405, .322
         for k in range(5):
+            if short and k == 4: s._four(g, cream, screw); continue
             zc = LEVEL(k); L = Lamp("#3a1512" if k == 0 else "#22332b", "#ff1a08" if k == 0 else "#06b428", 1.75 if k == 0 else 1.45, (0, .02, .24), rough=.4, coat=.15, edge=.14); T = Lamp("#cdbf9c", "#fffbe8", 3.0, rough=.6, coat=.1); s.step.append(L); s.ink.append(T)
             box((pw, .022, ph), cream, (s.px, -.014, zc), parent=g, bev=.008); box((pw - .034, .018, ph - .034), L.m, (s.px, -.024, zc), parent=g, bev=.007); sh = K.mat("#0d120f", .7)
-            for words, size, dz in ((("START", .128, 0),) if k == 0 else ((str(k), .235, .052), ("YEAR" if k == 1 else "YEARS", .108, -.095))):
+            for words, size, dz in ((("START", .148, .050) if short else ("START", .128, 0),) if k == 0 else ((str(k), .310, 0),) if short else ((str(k), .235, .052), ("YEAR" if k == 1 else "YEARS", .108, -.095))):
                 text(words, size, T.m, (s.px, -.0375, zc + dz), parent=g, ext=.002); text(words, size, sh, (s.px + .006, -.0345, zc + dz - .006), parent=g)
             for x in (-1, 1):
                 for q in (-1, 1): cyl(.0055, .004, screw, (s.px + x * (pw / 2 - .009), -.024, zc + q * (ph / 2 - .009)), (PI / 2, 0, 0), g, n=10)
@@ -145,7 +150,11 @@ class YearTower:
         for zz in (-.076, 0, .076): q.append((hw / 2 - .022, zp + zz))
         for x, zz in q: ball(.0145, s.bulb.m, (x, -.053, zz), parent=g, n=14)
         # the bell on its bracket
-        iron = B.iron_mat("#2b2c2e", .5, .45); tubes([([(0, .02, 2.50), (0, .02, 2.80), (0, -.02, 2.835), (0, -.06, 2.83)], .014, "#222222")], iron, 10, g); s.bell = empty((0, -.06, 2.822), parent=g)
+        iron = B.iron_mat("#2b2c2e", .5, .45); s.bell = empty(BELL if short else (0, -.06, 2.822), parent=g)
+        if not short: tubes([([(0, .02, 2.50), (0, .02, 2.80), (0, -.02, 2.835), (0, -.06, 2.83)], .014, "#222222")], iron, 10, g)
+        else:   # an iron plate on the edge of the board, an arm that comes forward and to the left, and a curl that carries it
+            bx, by, bz = BELL; box((.050, .012, .200), iron, (-w / 2 + .032, -.038, bz + .055), parent=g, bev=.004); [cyl(.009, .008, screw, (-w / 2 + .032, -.044, bz + .055 + q), (PI / 2, 0, 0), g, n=10) for q in (-.075, .075)]
+            tubes([([(-w / 2 + .032, -.045, bz + .125), (-w / 2 - .02, by * .72, bz + .130), (bx, by, bz + .105), (bx, by, bz + .008)], .012, "#222222"), ([(-w / 2 + .032, -.045, bz - .010), (-w / 2 + .010, by * .55, bz + .030), (bx + .055, by * .86, bz + .112)], .008, "#222222")], iron, 10, g)
         lathe([(1e-4, 0), (.030, -.002), (.066, -.022), (.086, -.060), (.094, -.105), (.118, -.150), (.121, -.160), (.112, -.160), (.086, -.112), (.074, -.060), (1e-4, -.02)], metal_mat("#d3a13f", .22, .35), parent=s.bell, n=48); ball(.026, iron, (0, 0, -.150), parent=s.bell, n=20); ball(.018, metal_mat("#d3a13f", .22, .35), (0, 0, .006), parent=s.bell, n=16)
         for x in (-.47, .47): cyl(.010, .006, screw, (x, -.046, zp + .150 if x > 9 else zp - .150), (PI / 2, 0, 0), g, n=10)
         s.rider = little_castle(.278, g); box((.10, .05, .05), iron, (0, .034, .06), parent=s.rider, bev=.006)
@@ -157,11 +166,116 @@ class YearTower:
         for sg in (-1, 1): c.add(K.ell((sg * (w / 2 - .06), .06, -.02), (.17, .15, .065)), k=.03); [c.add(K.ell((sg * (w / 2 - .06) + r.normal() * .13, .04 + r.normal() * .10, .0), r.uniform(.012, .034, 3)), k=.006) for _ in range(16)]
         c.bump(lambda P: .016 * K.wob(P, .022, 2) + .006 * K.wob(P, .008, 5)); N = Nodes("earth"); v = attr(N, "rest"); n = noise(N, v, 60, 5); c.mesh(N.done(N.n("BsdfPrincipled", {"Base Color": tint(N, rgb("#4a3521"), n, .5, 1.6), "Roughness": .95, "Specular IOR Level": .15, "Normal": bump(N, n, 1.0, .01)})), .007, g, "mud")
 
-    def set(s, pos=0.0, steps=0, start=None, stays=0.0, bell=0.0, tilt=0.0, shake=0.0):
+    def _short(s, g, red, cream, screw):   # lamp with the cross everybody has just seen on the giant's sign, beside START
+        x, z = -.52, LEVEL(0); box((.34, .032, .070), cream, (x + .22, .030, z), parent=g, bev=.006); wh = B.vinyl("#f6f1e6", .35, .4); s.cross = Lamp("#4a1613", "#ff1408", 1.6, (0, 0, .22), rough=.25, coat=.6, edge=.35, name="cross lamp"); s.arms = Lamp("#b9ad96", "#fffdf6", 3.2, rough=.5, coat=.2)
+        lathe([(1e-4, 0), (.172, 0), (.180, .010), (.180, .050), (.172, .060), (.160, .060), (.157, .046), (1e-4, .046)], wh, (x, -.002, z), (PI / 2, 0, 0), g, 64); cyl(.157, .008, s.cross.m, (x, -.045, z), (PI / 2, 0, 0), g, n=64)
+        for q in (-1, 1): box((.236, .014, .052), s.arms.m, (x, -.058 - .0015 * q, z), (0, q * PI / 4, 0), g, .006)
+        for a in range(4): cyl(.0065, .006, screw, (x + .170 * math.cos(a * PI / 2), -.060, z + .170 * math.sin(a * PI / 2)), (PI / 2, 0, 0), g, n=10)
+        s.label = Label(g).flat((.215, -.0415, .285), 1.6); s.label.show(False)
+
+    def _four(s, g, cream, screw):   # the fourth step: too much to say for a step of the size of the others
+        x0, x1, z0, z1 = -.050, .500, 1.720, 2.210; x, z, pw, ph = (x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0; L = Lamp("#22332b", "#06b428", 1.45, (0, .02, .36), rough=.4, coat=.15, edge=.20); T = Lamp("#cdbf9c", "#fffbe8", 3.0, rough=.6, coat=.1); s.step.append(L); s.ink.append(T); sh = K.mat("#0d120f", .7)
+        box((pw, .030, ph), cream, (x, -.020, z), parent=g, bev=.010); box((pw - .036, .020, ph - .036), L.m, (x, -.033, z), parent=g, bev=.008)
+        for words, size, dz in (("4", .310, .100), ("YEARS", .190, -.105)): text(words, size, T.m, (x, -.0475, z + dz), parent=g, ext=.002); text(words, size, sh, (x + .006, -.0445, z + dz - .006), parent=g)
+        for a in (-1, 1):
+            for q in (-1, 1): cyl(.0055, .004, screw, (x + a * (pw / 2 - .009), -.035, z + q * (ph / 2 - .009)), (PI / 2, 0, 0), g, n=10)
+
+    def set(s, pos=0.0, steps=0, start=None, stays=0.0, bell=0.0, tilt=0.0, shake=0.0, cross=0.0, label=False):
+        if s.short: s.cross.set(cross); s.arms.set(cross); s.label.show(label)
         st = [min(1, max(0, steps - i)) for i in range(4)] if not hasattr(steps, "__len__") else steps
         for i, v in enumerate([0.0 if start is None else start, *st]): s.step[i].set(v); s.ink[i].set(v)
         for l in (s.plate, s.word, s.disc, s.tick, s.bulb): l.set(stays)
         s.bell.rotation_euler = (0, math.radians(bell), 0); s.rider.location = (s.tx + shake, -.075, LEVEL(pos) - .149); s.rider.rotation_euler = (0, math.radians(tilt), 0); return s
+
+
+# ================================================================ the short version: labels, plates, binoculars
+@memo
+def label_mat():   # white label paper: smooth front, a trace of light through it
+    N = Nodes("label"); v = attr(N, "rest"); k = tint(N, rgb("#f7f5ee"), noise(N, v, 9, 4), .93, 1.03); d = N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .42, "Specular IOR Level": .4, "Normal": bump(N, noise(N, v, 14, 3), .12, .004)})
+    return N.done(N.n("MixShader", {0: .10, 1: d.outputs[0], 2: N.n("BsdfTranslucent", {"Color": k}).outputs[0]}))
+
+
+def _print(words, width, x=0.0, z=0.0, cut=.012):   # a word, width metres wide, as a flat net of small faces: (points in the plane, faces), so that it can lie on a bent sheet
+    import bmesh
+    o = text(words, .1, K.mat("#15130f", .6)); bpy.context.view_layer.update(); o.data.size = .1 * width / o.dimensions.x; bpy.context.view_layer.update(); me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); b = bmesh.new(); b.from_mesh(me); q = [k.co.x for k in b.verts]; lo, hi = min(q), max(q)
+    for c in np.arange(lo + cut, hi, cut): bmesh.ops.bisect_plane(b, geom=b.verts[:] + b.edges[:] + b.faces[:], plane_co=(float(c), 0, 0), plane_no=(1, 0, 0))
+    b.verts.ensure_lookup_table(); P = np.array([(k.co.x + x, k.co.y + z) for k in b.verts]); F = [[k.index for k in f.verts] for f in b.faces]; b.free(); cu = o.data; bpy.data.objects.remove(o); bpy.data.curves.remove(cu); return P, F
+
+
+class Label:
+    """Her white label, 0.56 x 0.27 m, printed in black: WHEN IT'S / FINISHED. A sheet of paper that can lie flat, bend along any line and be torn off.
+    along(points, up): the middle line of the paper runs through these places, the print looks to cross(line, up). flat(loc, turn): on a board that faces -y, one corner a little up. length: how much of the paper is there (more than 0.56 = the blank strip that hangs on the roll)."""
+    L, H = .56, .27
+    def __init__(s, parent=None, length=None, words=True, torn=False):
+        s.root = empty(parent=parent); s.len = length or s.L; s.nu, s.nv = max(24, int(s.len / .012)), 13; r = np.random.RandomState(7); i, j = np.meshgrid(np.arange(s.nu - 1), np.arange(s.nv - 1), indexing="ij"); k = (i * s.nv + j).ravel(); f = np.stack([k, k + s.nv, k + s.nv + 1, k + 1], 1)
+        u, v = np.meshgrid(np.linspace(-.5, .5, s.nu), np.linspace(-.5, .5, s.nv), indexing="ij"); s.u, s.v = u.ravel() * s.len, v.ravel() * s.H
+        for side in ((-1,) if torn else ()): e = np.clip((side * s.u - s.len / 2 + .035) / .035, 0, 1); s.u = s.u + side * e * (.006 * r.normal(size=s.nv)[np.tile(np.arange(s.nv), s.nu)] - .004)   # the torn end is ragged
+        s.o = mesh("label", np.c_[s.u, s.u * 0, s.v], f.astype(np.int32), label_mat(), None, s.root); s.ink = None
+        if words:
+            a = s.len / 2 - s.L / 2; q = [_print("WHEN IT'S", .520, a, .055), _print("FINISHED", .510, a, -.056)]; s.pq = np.concatenate([k[0] for k in q]); n = len(q[0][0]); s.ink = mesh("label print", np.c_[s.pq[:, 0], s.pq[:, 0] * 0, s.pq[:, 1]], q[0][1] + [[k + n for k in f_] for f_ in q[1][1]], K.mat("#15130f", .6), None, s.root, False)
+        s.along([(-s.len / 2, 0, 0), (0, 0, 0), (s.len / 2, 0, 0)])
+    def along(s, pts, up=(0, 0, 1), lift=None):
+        P = np.asarray(pts, float); P = B.bez(P, 80) if len(P) > 2 else np.linspace(P[0], P[1], 80); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; up = np.asarray(up, float); up = np.broadcast_to(up, P.shape) if up.ndim == 1 else np.stack([np.interp(np.linspace(0, 1, 80), np.linspace(0, 1, len(up)), up[:, i]) for i in range(3)], 1); U = up - T * (up * T).sum(1)[:, None]; U /= np.linalg.norm(U, axis=1)[:, None]; N = np.cross(T, U)
+        def at(u, v, off):   # off the end the paper goes on straight
+            q = u + l[-1] / 2; g = lambda A: np.stack([np.interp(q, l, A[:, i]) for i in range(3)], 1); t = g(T); return g(P) + t * (np.minimum(q, 0) + np.maximum(q - l[-1], 0))[:, None] + g(U) * v[:, None] + g(N) * (off + (lift(u, v) if lift else 0))[:, None]
+        for o, u, v, off in ((s.o, s.u, s.v, 0.0), *(((s.ink, s.pq[:, 0], s.pq[:, 1], .0014),) if s.ink else ())): o.data.vertices.foreach_set("co", at(u, v, np.full(len(u), off)).astype(np.float32).ravel()); o.data.update()
+        return s
+    def flat(s, loc, turn=0.0):
+        a = math.radians(turn); d = V(math.cos(a), 0, math.sin(a)) * s.len / 2; lift = lambda u, v: .0006 + .030 * np.clip((u / s.len + v / s.H - .74) / .26, 0, 1) ** 1.6 + .0012 * np.sin(u * 23 + v * 9); return s.along([V(loc) - d, V(loc), V(loc) + d], (-math.sin(a), 0, math.cos(a)), lift)
+    def show(s, on=True): [setattr(o, "hide_render", not on) or setattr(o, "hide_viewport", not on) for o in (s.o, s.ink) if o]; return s
+
+
+class LabelRoll:
+    """Fat roll of white label tape, standing: its axis is up (z), 0.27 m high, 0.24 m thick, grey paper core. Origin: its middle. Move or turn .root (or tie it to a hand).
+    pull(end, sag): the strip runs from the roll to the world point end, the print on its far side (away from cross(line, up)); torn=True cuts it off: only a short tongue is left on the roll. The strip that is torn off is a Label of its own."""
+    R = .120
+    def __init__(s, parent=None):
+        s.root = empty(parent=parent); H, R = Label.H, s.R; N = Nodes("roll"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; d = N.math("SQRT", N.math("ADD", N.math("POWER", x, 2.0), N.math("POWER", y, 2.0))); w = N.math("ADD", N.math("MULTIPLY", N.math("SINE", N.math("ADD", N.math("MULTIPLY", d, 1500.0), N.math("MULTIPLY", noise(N, v, 14, 3), 5.0))), .5), .5); up = N.math("ABSOLUTE", N.n("SeparateXYZ", {0: N.n("NewGeometry").outputs["Normal"]}).outputs[2])
+        k = mix(N, N.math("MULTIPLY", w, N.math("MULTIPLY", N.n("MapRange", {0: N.math("ABSOLUTE", z), 1: H / 2 - .012, 2: H / 2 - .009}, clamp=True).outputs[0], .55)), rgb("#f4f1e8"), rgb("#8d8878")); m = N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .55, "Specular IOR Level": .3, "Normal": bump(N, w, .25, .002)}))
+        lathe([(.046, -H / 2 + .003), (R - .004, -H / 2), (R, -H / 2 + .004), (R, H / 2 - .004), (R - .004, H / 2), (.046, H / 2 - .003)], m, parent=s.root, n=72); lathe([(.038, -H / 2 - .002), (.047, -H / 2 - .002), (.047, H / 2 + .002), (.038, H / 2 + .002), (.038, -H / 2 - .002)], K.mat("#9a7a52", .85), parent=s.root, n=48)
+        s.strip = Label(None, 1.05, words=False); s.tongue = Label(s.root, .10, words=False, torn=True); s.tongue.along([(.030, -R - .040, 0), (.012, -R - .012, 0), (-.050, -R + .012, 0)]); s.pull(None)
+    def pull(s, end=None, sag=.0, up=(0, 0, 1)):
+        s.strip.show(end is not None); s.tongue.show(end is None)
+        if end is None: return s
+        bpy.context.view_layer.update(); M = s.root.matrix_world; e = V(end); c = V(M.translation); d = B.unit((e - c) * [1, 1, 0]); a = c + V(d[1], -d[0], 0) * (s.R + .002); u = np.linspace(0, 1, 5)[:, None]; P = a + (e - a) * u; P[:, 2] -= sag * 4 * (u * (1 - u))[:, 0]; n = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); s.strip.u *= n / s.strip.len; s.strip.len = n; s.strip.along(P, up); return s
+
+
+def finished_plate(loc=(0, 0, 0), e=(0, 0, 0), parent=None, w=.42):
+    """White enamel plate JUST / FINISHED, 0.42 x 0.21 m, black print, a black line round it, four brass screws. Origin: its middle, faces -y."""
+    g = empty(loc, e, parent, w / .42); wh, ink = metal_mat("#f3f0e6", .22, .12, "#8d8a7c", 0.0), K.mat("#14120f", .35, coat=.4); box((.42, .010, .21), wh, parent=g, bev=.004)
+    for a, b, x, z in ((.400, .0035, 0, .0945), (.400, .0035, 0, -.0945), (.0035, .1925, -.1985, 0), (.0035, .1925, .1985, 0)): box((a, .002, b), ink, (x, -.0055, z), parent=g, bev=0)
+    for t, s_, z in (("JUST", .216, .042), ("FINISHED", .374, -.042)): o = text(t, .1, ink, (0, -.0062, z), parent=g, ext=.0006); bpy.context.view_layer.update(); o.data.size = .1 * s_ / o.dimensions.x * g.scale.x
+    for x in (-1, 1): [cyl(.0062, .0045, metal_mat("#c9973c"), (x * .182, -.005, q * .078), (PI / 2, 0, 0), g, n=16) for q in (-1, 1)]
+    return g
+
+
+def building_label(loc=(0, 0, 0), e=(0, 0, 0), parent=None, w=.46, string=.10):
+    """Big buff luggage label BUILDING / WORK, 0.46 x 0.26 m, with a red-ringed hole and a string. Origin: the middle of the paper, faces -y; the string goes up behind it to (0, 0.02, 0.13 + string)."""
+    g = empty(loc, e, parent, w / .46); a, b, c = .23, .13, .042; q = [(-a, -b), (a, -b), (a, b - c), (a - c, b), (-a + c, b), (-a, b - c)]; n = 15; m = paper_mat("#e2c48e", .30); ink = K.mat("#2a1d14", .7)
+    x, z = np.meshgrid(np.linspace(-a, a, 25), np.linspace(-b, b, n), indexing="ij"); z = np.minimum(z, b - np.maximum(0, np.abs(x) - (a - c))); y = .006 * (x / a) ** 2 - .010 * np.clip(x / a - .55, 0, 1) * np.clip(-z / b - .3, 0, 1) * 4; i, j = np.meshgrid(np.arange(24), np.arange(n - 1), indexing="ij"); k = (i * n + j).ravel(); mesh("big label", np.stack([x, y, z], -1).reshape(-1, 3), np.stack([k, k + n, k + n + 1, k + 1], 1).astype(np.int32), m, None, g)
+    bend = lambda X, Z: .006 * (X / a) ** 2 - .010 * np.clip(X / a - .55, 0, 1) * np.clip(-Z / b - .3, 0, 1) * 4
+    for t, s_, zz in (("BUILDING", .405, .030), ("WORK", .300, -.066)): P, F = _print(t, s_, 0, zz); mesh("label print", np.c_[P[:, 0], bend(P[:, 0], P[:, 1]) - .0016, P[:, 1]], F, ink, None, g, False)
+    lathe([(.0075, -.002), (.0165, -.002), (.0165, .002), (.0075, .002), (.0075, -.002)], K.mat("#a8281f", .6), (0, 0, .106), (PI / 2, 0, 0), g, 28); cyl(.0075, .003, K.mat("#2a1d14", .9), (0, -.0005, .106), (PI / 2, 0, 0), g, n=20)
+    tubes([([(-.004, -.004, .106), (-.010, -.006, .128), (-.012, .010, .13 + string * .5), (0, .020, .13 + string)], .0028, "#e9e2cf"), ([(.004, .004, .106), (.010, .008, .128), (.014, .014, .13 + string * .5), (0, .020, .13 + string)], .0028, "#e9e2cf")], K.mat("#e9e2cf", .8), 8, g); return g
+
+
+@memo
+def lens_mat():   # coated front lens: dark, with a violet and a green reflection of the sky
+    N = Nodes("coated lens"); f = N.n("LayerWeight", {"Blend": .35}).outputs["Facing"]; k = ramp(N, f, [(0.0, "#1c1030"), (.35, "#3c2a86"), (.75, "#2f8f86"), (1.0, "#d7e6f2")]); return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .04, "Metallic": .55, "Coat Weight": 1.0, "Coat Roughness": .02, "Specular IOR Level": .8}))
+
+
+def binoculars(loc=(0, 0, 0), e=(0, 0, 0), parent=None, size=1.0, strap=True):
+    """Big field glasses, black armour with brass rings and coated lenses; they look to -y. Origin: middle between the two rubber eyecups (y = 0); 0.25 m long, 0.27 m wide."""
+    g = empty(loc, e, parent, size); N = Nodes("armour"); v = attr(N, "rest"); n = noise(N, v, 190, 3); blk = N.done(N.n("BsdfPrincipled", {"Base Color": tint(N, rgb("#23262a"), noise(N, v, 14, 4), .7, 1.4), "Roughness": .55, "Specular IOR Level": .5, "Normal": bump(N, n, .45, .0015)})); smooth_, brass = B.vinyl("#17191c", .28, .5), metal_mat("#c9973c", .25, .35)
+    for sg in (-1, 1):
+        x, X = sg * .046, sg * .076; R = (PI / 2, 0, 0)   # eye tube, prism house, wide front tube (the lathe axis runs to -y)
+        lathe([(.014, -.004), (.0245, -.004), (.0270, .002), (.0255, .020), (.0205, .024), (.0205, .062), (1e-4, .062)], smooth_, (x, 0, 0), R, g, 40); cyl(.014, .003, lens_mat(), (x, -.004, 0), R, g, n=32); lathe([(.0208, 0), (.0222, .001), (.0222, .006), (.0208, .007)], brass, (x, -.040, 0), R, g, 40)
+        C = K.Clay("#23262a"); C.add(K.rbox(((x + X) / 2, -.088, -.002), (.047, .034, .036), .020)); C.add(K.cap((X, -.10, -.002), (X, -.150, -.002), .036, .041), k=.014); C.mesh(blk, .0028, g, "prism house")
+        lathe([(1e-4, .13), (.041, .13), (.044, .150), (.0525, .200), (.0560, .206), (.0560, .246), (.0530, .250), (.0490, .250), (.0475, .236), (1e-4, .236)], blk, (X, 0, -.002), R, g, 56); lathe([(.0528, 0), (.0545, .001), (.0545, .007), (.0528, .008)], brass, (X, -.196, -.002), R, g, 56); K.ball((.0476, .010, .0476), lens_mat(), (X, -.236, -.002), parent=g, n=40)
+        ball(.007, brass, (sg * .116, -.092, .012), parent=g, n=14)
+    cyl(.013, .115, smooth_, (0, -.048, .004), (PI / 2, 0, 0), g, n=28); lathe([(.013, 0), (.021, .001), (.022, .004), (.022, .026), (.021, .029), (.013, .030)], blk, (0, -.058, .004), (PI / 2, 0, 0), g, 24); [box((.060, .012, .020), smooth_, (0, y, .002), parent=g, bev=.004) for y in (-.108, -.150)]
+    if strap: x = np.linspace(-.116, .116, 30); q = x / .116; tubes([(np.stack([x, -.092 + .012 * np.sin(q * 5), .012 - .165 * (1 - q ** 2) ** .8], 1), .0052, "#1b1b1d")], B.vinyl("#2a2018", .6, .1), 8, g)
+    return g
 
 
 # ================================================================ the courtroom
@@ -527,6 +641,11 @@ def watering_can(loc=(0, 0, 0), e=(0, 0, 0), parent=None, size=1.0):   # galvani
 def lawn(cam, aim, holes=(), flowers=26, hedge=True, angle=24):
     B.sky(**getattr(B, "SUN", dict(turn=-.35, sun=(-.88, -.34, .62), warm="#ffe0b0", power=6.4, fill=1.0))); B.ground(); B.grass(cam[:2], aim=math.atan2(aim[1] - cam[1], aim[0] - cam[0]), angle=angle, holes=holes, flowers=flowers); hedge and B.countryside()
 def v_tower(): cam, aim = (-.35, -5.6, 1.35), (-.05, 0, 1.38); lawn(cam, aim); YearTower((-.62, 0)).set(1.5, 1, 1, 0); YearTower((.58, 0)).set(4, 4, 0, 1, 12); B.camera(cam, aim, 47)
+def v_short():   # both states of the short tower side by side
+    cam, aim = (-.35, -5.6, 1.35), (-.05, 0, 1.38); lawn(cam, aim); YearTower((-.62, 0), short=True).set(0, 0, cross=1); YearTower((.66, 0), short=True).set(4, 4, 0, 1, 0); B.camera(cam, aim, 45)
+def v_shortstart(): cam, aim = (0, -2.6, .75), (-.02, 0, .62); lawn(cam, aim); YearTower((0, 0), short=True).set(0, 0, 1, 0, cross=1, label=True); B.camera(cam, aim, 50)
+def v_shortprops():
+    cam, aim = (0, -3.0, 1.35), (0, 0, 1.0); lawn(cam, aim); finished_plate((-.27, 0, 1.52)); building_label((.27, 0, 1.52), (0, 0, 0)); r = LabelRoll(); r.root.location = (-.30, -.05, 1.12); r.pull((.42, -.32, 1.12), .02); Label(torn=True).along([(-.50, 0, .72), (-.22, .05, .66), (.02, 0, .74)]); binoculars((.20, .1, .74), (.15, 0, .35), size=1.3); B.camera(cam, aim, 60)
 def v_door(): cam, aim = (.25, -5.6, 1.2), (0, 0, 1.15); lawn(cam, aim); d = OakDoor(doormat=True); notice(("DEMOLISH",), loc=(0, -.05, 1.42), e=(0, .035, 0), parent=d.leaf); B.camera(cam, aim, 46)
 def v_letterbox(): cam, aim = (.75, -3, 1.72), (-.05, 0, 1.22); lawn(cam, aim); LetterBox().lid(.85); B.camera(cam, aim, 48)
 def v_calendar(): cam, aim = (-.3, -3.4, 1.3), (0, 0, 1.25); lawn(cam, aim); [calendar(*q[:2], ring=q[2], cross=q[3], note=q[4], loc=(x, 0, z), w=.56) for q, x, z in ((("JUNE", 2015, 24, (), None), -.33, 1.75), (("JULY", 2015, None, (), None), .33, 1.75), (("JUNE", 2016, 6, (1, 2, 3), "3 DAYS LEFT"), 0, .92))]; B.camera(cam, aim, 50)
