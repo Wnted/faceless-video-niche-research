@@ -420,5 +420,11 @@
    "Guinness World Records and Smithsonian added as second sources for the length and route"
   ],
   "note": "The paper follows sea level in a 1.85 km grid; wind, ice and small rocks are left out. 'Never turn the wheel' means a great circle: the compass reading changes along the way. Our drawn great circle between the paper's end points measures 32,091 km."
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "second viewer 26 Dec (looked at every scene at 4 moments, did not draw them)",
+  "score": 7,
+  "of": "33257ed7cef9"
  }
 }

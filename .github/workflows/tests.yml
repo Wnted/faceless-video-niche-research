@@ -13,6 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {part: [1, 2, 3, 4]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,3 +21,4 @@ jobs:
       - run: bash scripts/apt_install.sh ffmpeg fonts-noto-color-emoji
       - run: pip install -q -r requirements.txt pytest fpdf2 pypdf pypdfium2
       - run: bash tools/run_tests.sh
+        env: {PART: "${{ matrix.part }}/4"}

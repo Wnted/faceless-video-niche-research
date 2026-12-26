@@ -181,5 +181,11 @@
     "sub": "from Earth to the Moon"
    }
   }
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "second viewer 26 Dec (looked at every scene at 4 moments, did not draw them)",
+  "score": 7,
+  "of": "b9e59c3237f4"
  }
 }

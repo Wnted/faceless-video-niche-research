@@ -298,5 +298,11 @@
   "pass1_changed": [
    "label '52 years between the two maps' -> 'from that map to his findings'"
   ]
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "second viewer 26 Dec (looked at every scene at 4 moments, did not draw them)",
+  "score": 7,
+  "of": "b9193dcf2bfd"
  }
 }

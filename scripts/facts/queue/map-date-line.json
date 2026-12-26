@@ -156,7 +156,7 @@
   "date-line-line": {
    "scene": "borders",
    "at": [
-    65.775,
+    65.797,
     -168.98
    ],
    "detail": "bering",
@@ -177,6 +177,22 @@
      "color": "red",
      "dash": true,
      "when": 0.15
+    },
+    {
+     "t": "text",
+     "at": [
+      65.803,
+      -169.055
+     ],
+     "name": "BIG DIOMEDE"
+    },
+    {
+     "t": "text",
+     "at": [
+      65.773,
+      -168.925
+     ],
+     "name": "LITTLE DIOMEDE"
     }
    ],
    "label": {
@@ -187,7 +203,7 @@
   "date-line-cross": {
    "scene": "borders",
    "at": [
-    65.765,
+    65.797,
     -168.98
    ],
    "detail": "bering",
@@ -211,8 +227,8 @@
     {
      "t": "text",
      "at": [
-      65.752,
-      -169.09
+      65.803,
+      -169.055
      ],
      "name": "TOMORROW",
      "color": "yellow",
@@ -222,8 +238,8 @@
     {
      "t": "text",
      "at": [
-      65.738,
-      -168.9
+      65.773,
+      -168.925
      ],
      "name": "TODAY",
      "color": "cyan",
@@ -264,7 +280,7 @@
    "scene": "route",
    "still": true,
    "at": [
-    65.775,
+    65.797,
     -168.98
    ],
    "detail": "bering",

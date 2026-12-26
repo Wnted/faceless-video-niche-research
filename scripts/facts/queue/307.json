@@ -169,5 +169,11 @@
    },
    "fill": true
   }
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "second viewer 26 Dec (looked at every scene at 4 moments, did not draw them)",
+  "score": 8,
+  "of": "766a04dfdf72"
  }
 }
