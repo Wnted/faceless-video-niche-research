@@ -325,5 +325,11 @@
   "pass1_changed": [
    "hook picture: the wall map with its oversized Greenland, no longer a globe that shows the true size"
   ]
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "chat18, did not draw or repair it",
+  "score": 7,
+  "of": "c81ad0181989"
  }
 }

@@ -261,7 +261,10 @@ def test_the_first_episode_is_the_checked_one():
         lv = [P.LEVELS.index(r["difficulty"]) for r in rd["rows"]]; assert lv == sorted(lv)
         if rd["key"] != "truth": at_ = [r["right"] for r in rd["rows"]]; assert all(a != b for a, b in zip(at_, at_[1:])) and max(map(at_.count, range(4))) <= 4
     odd = [r["kind"] for r in rounds[2]["rows"]]; assert odd.count("flag") == 6
-    assert P.planned(1, used={plan["quick"][0]}) is None
+    gone = {plan["quick"][0], plan["emoji"][3], plan["odd"][1], plan["truth"][5]}; swapped = P.planned(1, used=gone); keys = [[r["key"] for r in rd["rows"]] for rd in swapped]
+    assert not gone & {k for v in keys for k in v} and P.same_subject(swapped) == 0  # a used row never comes back, all the others stay
+    for new, old in zip(keys, plan.values()): assert len(set(new)) == len(old) and [k for k, o in zip(new, old) if o not in gone] == [o for o in old if o not in gone]
+    assert P.planned(1, used={q["key"] for q in P.pools(set())["final"]}) is None  # nothing left that could stand in
 
 
 def test_worksheets_do_not_bring_back_a_puzzle_of_the_pub_quiz():
@@ -351,3 +354,13 @@ def test_a_report_without_minutes_does_not_count():
     day = lambda n, **k: {(dt.date(2027, 1, 1) + dt.timedelta(days=n)).isoformat(): k}
     hist = day(28, quiz_long={"a": 50}) | day(29, quiz_long={"a": 52}, _watch_quiz_long={"b": 9.0}) | day(30, quiz_long={"a": 55}, _watch_quiz_long={"a": 70.0})
     assert P.results(vid, hist)["pub"] == [("a", 55, 70.0)] and P.results(vid, day(28, quiz_long={"a": 50}))["pub"] == [] and P.results(vid, day(28, quiz_long={"a": 0}))["pub"] == [("a", 0, 0.0)]
+
+
+def test_every_planned_episode_is_whole_and_no_row_comes_twice():
+    """Episodes chosen by hand run after 14 January 2027 without anybody reading them first."""
+    used = set()
+    for n, plan in enumerate(P.bank()["planned"], 1):
+        rounds = P.planned(n, used=used); keys = [k for v in plan.values() for k in v]
+        assert rounds, n; assert [[r["key"] for r in rd["rows"]] for rd in rounds] == list(plan.values())
+        assert [len(r["rows"]) for r in rounds] == [r["ep"] for r in P.ROUNDS] and P.same_subject(rounds) == 0
+        assert len(set(keys)) == len(keys) and not used & set(keys); used |= set(keys)

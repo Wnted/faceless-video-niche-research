@@ -47,9 +47,7 @@ jobs:
         if: env.MODE == 'render'
         env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
         run: |
-          mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-          [ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
-          [ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+          bash scripts/get_voice.sh
           python tools/clip_candidates.py render --channel "$CHANNEL" --ids "$IDS" --pins "$PINS" --out out
       - name: Save to a draft release
         if: always() && hashFiles('out/*') != ''

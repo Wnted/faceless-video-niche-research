@@ -388,5 +388,11 @@
    "'more than 230 years' -> 'more than a century', label and math too",
    "Bermeja: the 2009 search comes first, so the picture and the voice agree"
   ]
+ },
+ "visual_check": {
+  "date": "2026-12-26",
+  "by": "chat18, did not draw or repair it",
+  "score": 7,
+  "of": "3fb0591634a5"
  }
 }

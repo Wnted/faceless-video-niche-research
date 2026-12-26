@@ -78,7 +78,8 @@
     -150
    ],
    "km": 45,
-   "detail": "bering"
+   "detail": "bering",
+   "items": [{"t": "circle", "at": [65.755, -168.925], "km": 2.6, "color": "yellow", "when": 0.6}, {"t": "text", "at": [65.835, -169.06], "name": "TOMORROW", "side": "t", "color": "yellow", "when": 0.75, "size": 54}]
   },
   "date-line-strait": {
    "scene": "zoom",

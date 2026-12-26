@@ -9,6 +9,4 @@ case "$1" in
   kokoro) pip install -q $T torch==2.8.0+cpu ;;
 esac
 pip install -q faster-whisper librosa soundfile pyworld resemblyzer kokoro-onnx==0.6.1 -r requirements.txt
-mkdir -p models; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-[ -f models/kokoro.onnx ] || curl -sSLf -o models/kokoro.onnx $B/kokoro-v1.0.int8.onnx
-[ -f models/voices.bin ]  || curl -sSLf -o models/voices.bin  $B/voices-v1.0.bin
+bash "$(dirname "$0")/get_voice.sh"

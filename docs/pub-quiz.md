@@ -52,7 +52,7 @@ Every answer and every fact line of the 31 bank questions was read again on 24 D
 
 A full render of 24 December (GitHub Actions, the program chose the episode by itself for 30 December): 12:30 long, menu at 0:11, round two at 2:14, the third game at 4:00. Frames of every question and answer, of every transition and of each of the first 35 seconds were looked at. The whole sound was turned back into text and compared with the script: all 55 answers are spoken and match; the 9 places that differ are mishearings of short words by the speech model. No silent gap longer than 2.5 seconds. Nobody has listened to it by ear. The new Emmy line came after that render.
 
-Episodes 2 to 5 are drawn by the program. Their questions come from the checked banks, but nobody has gone through those episodes as a whole. Before 13 January: read the draw, fix it under `planned`.
+Episodes 2 to 5 were drawn by the program and then read row by row as whole episodes on 27 December (answers, wrong choices, no subject twice). They stand under `planned` and run by themselves; a row that another quiz used up first is swapped for one of the same kind and level (simulated to 24 March: 2 to 5 emoji puzzles an episode). One question about the stethoscope left episode 2, because the Valentine quiz three days later has it too. Episode 6 (10 March) is drawn from what is left; those rows are checked, the episode as a whole is not.
 
 ## Title and thumbnail
 - Title: **Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More**

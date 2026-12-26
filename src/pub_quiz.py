@@ -206,13 +206,30 @@ def dress(rows, rng):
 
 
 def planned(nr, used=None, bank_used=None):
-    """The rounds of episode nr that were chosen and checked by hand ("planned" in the bank), or None: not planned, or a row is gone."""
+    """The rounds of episode nr that were chosen and checked by hand ("planned" in the bank), or None: not planned. A row that another quiz used
+    up in the meantime (the worksheets share the emoji packs) is swapped for one of the same kind and level; None only when there is none."""
     plan = bank().get("planned", [])
     if nr > len(plan): return None
     p = pools(used, bank_used); by = {k: {r["key"]: r for r in v} for k, v in p.items()}
-    try: rows = {k: [by[k][i] for i in ids] for k, ids in plan[nr - 1].items()}
-    except KeyError as e: print(f"pub quiz {nr}: planned row {e} is gone or used, drawing the episode"); return None
-    return dress(rows, random.Random(f"pub:{nr}"))
+    every = {k: {r["key"]: r for r in v} for k, v in pools(set(), set()).items()}; rng = random.Random(f"pub:{nr}"); mine = {i for e in plan for ids in e.values() for i in ids}; rows = {}
+    for k, ids in plan[nr - 1].items():
+        got = [by[k].get(i) for i in ids]
+        for j, i in enumerate(ids):
+            if got[j]: continue
+            old = every[k].get(i); same = lambda r: old and all(r.get(f) == old.get(f) for f in ("difficulty", "kind", "true"))
+            free = [r for r in p[k] if r["key"] not in mine and same(r) and not any(clashes(k, r, o) for o in got if o)]
+            if not free: print(f"pub quiz {nr}: planned row {i} is gone or used and nothing can stand in, drawing the episode"); return None
+            got[j] = rng.choice(free); mine.add(got[j]["key"]); print(f"pub quiz {nr}: {i} is used, {got[j]['key']} stands in")
+        rows[k] = got
+    out = dress(rows, rng)
+    if same_subject(out): print(f"pub quiz {nr}: a stand-in shares a subject, drawing the episode"); return None
+    return out
+
+
+def clashes(key, a, b):
+    """Two rows that draw_rounds would not put in one round either."""
+    words = lambda r: set(r["options"] if key == "emoji" else r["items"] if key == "odd" and r["kind"] == "flag" else [r["answer"]] if key == "odd" else [r["key"]])
+    return bool(words(a) & words(b))
 
 
 def prepare(r, key, rng, at=None):
