@@ -1,0 +1,741 @@
+"""Castle in a haystack, look B: chunky vinyl farmer, straw bales with real straws, toy castle, farm yard, sun and sky.
+Everything is made from numbers. Units are metres in a toy world: the farmer is 1.75 m, a bale 1.0 x 0.5 x 0.42 m.
+The castle front is the plane y = 0, the yard lies at negative y, x runs along the wall.
+    import castle_b_kit as B; B.reset(); f = B.Farmer(); f.pose(at=(0, -2), yaw=0); f.face(mouth="smile")
+"""
+import math, os, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+CACHE = Path(os.environ.get("CASTLE_CACHE", "/tmp/claude-0/s/731195567246/scratchpad/castle_b/cache"))
+
+
+# ---------------------------------------------------------------- clouds (own simulation, no photograph, so no licence)
+def cloud_plate(path=None, seed=3, clouds=None, W=1280, H=720, D=144, sun=(.62, -.38, .68)):
+    """Cumulus clouds as a picture with a see-through background: a block of fog is lit by the sun slice by slice and then looked through.
+    clouds: (x, z of the flat base, width, height) in shares of the picture, z from below. Made once, then read from the cache."""
+    from scipy import ndimage as nd
+    from PIL import Image
+    path = Path(path or CACHE / f"clouds_{seed}.png")
+    if path.exists(): return path
+    path.parent.mkdir(parents=True, exist_ok=True); r = np.random.RandomState(seed)
+    clouds = clouds or [(.20, .62, .42, .30), (.86, .66, .40, .27), (.55, .36, .30, .13), (.05, .30, .30, .12), (.95, .28, .34, .12), (.58, .86, .26, .10)]
+    X = (np.arange(W) / W).astype(np.float32); Z = (np.arange(H) / W).astype(np.float32); Y = ((np.arange(D) - D / 2) / W).astype(np.float32); asp = H / W
+    S = np.zeros((W, D, H), np.float32)   # puffs that melt together
+    for cx, cz, w, h in clouds:
+        cz *= asp; h *= asp; n = 80
+        for i in range(n):
+            u = r.normal() * .36; u = np.clip(u, -1, 1); top = (1 - abs(u) ** 1.6); q = r.rand() ** .8 * top; R = h * r.uniform(.13, .33) * (1.15 - .55 * q)
+            c = (cx + u * w * .5, r.normal() * .014, cz + R * .55 + q * (h - R))
+            i0, i1 = [int(np.clip(v, 0, 1) * W) for v in (c[0] - 2 * R, c[0] + 2 * R)]; k0, k1 = [int(np.clip(v * W, 0, H)) for v in (c[2] - 2 * R, c[2] + 2 * R)]
+            if i1 <= i0 or k1 <= k0: continue
+            d = ((X[i0:i1, None, None] - c[0]) ** 2 + (Y[None, :, None] - c[1]) ** 2 + (Z[None, None, k0:k1] - c[2]) ** 2) / R ** 2
+            S[i0:i1, :, k0:k1] += np.exp(-2.3 * d) * np.clip((Z[None, None, k0:k1] - cz) / (h * .22) + .55, 0, 1)
+    N = np.zeros_like(S); amp = .62
+    for step in (90, 45, 22, 11, 5.5):   # billows: folded noise, five sizes
+        g = r.rand(int(W / step) + 3, int(D / step) + 3, int(H / step) + 3).astype(np.float32); g = nd.gaussian_filter(g, .7); g = (g - g.mean()) / g.std()
+        if step > 6: q = max(2, step / 4); g = nd.zoom(g, step / q, order=3, output=np.float32); step = q   # round first, then straight up to full size
+        big = nd.zoom(g, step, order=1, output=np.float32, grid_mode=False)[:W, :D, :H]; big = np.pad(big, [(0, a - b) for a, b in zip(S.shape, big.shape)], mode="edge")
+        N += amp * (.55 - np.abs(big)); amp *= .60; del big
+    S = np.sqrt(S) - .62 + .52 * N * (S > .004); S = np.clip(S * 2.2, 0, 1); S = S ** 1.6 * .16
+    s = np.array(sun) / np.linalg.norm(sun); T = np.zeros_like(S); a = np.zeros((D, H), np.float32); dy, dz = s[1] / s[0], s[2] / s[0]   # how much cloud lies between here and the sun
+    for i in range(W - 1, -1, -1): a = nd.shift(a, (-dy, -dz), order=1, mode="constant") + S[i] / s[0]; T[i] = a
+    lit = .74 * np.exp(-T * .62) + .30 * np.exp(-T * .10); lit *= 1 - .35 * np.exp(-S * 14); up = np.clip((Z[None, None] * W / H), 0, 1)
+    V = np.cumsum(S, 1); A = np.exp(-(V - S)) * (1 - np.exp(-S)); al = A.sum(1); L = (A * lit).sum(1) / (al + 1e-6)
+    from numpy import stack; al = np.clip(al * 1.03, 0, 1); shade = np.array([.60, .69, .82]); white = np.array([1.0, .985, .955])
+    C = shade * .92 + (white * 1.0 - shade * .92) * np.clip((L - .16) / .62, 0, 1)[..., None] ** .85
+    im = np.concatenate([C, al[..., None]], 2).transpose(1, 0, 2)[::-1]; k = 2; im = np.stack([nd.zoom(im[..., i], k, order=1) for i in range(4)], 2); h, w = im.shape[:2]
+    def fbm(sd, sizes):   # soft 2D noise, about -1 to 1
+        q = np.random.RandomState(sd); o = 0; amp = 1
+        for z in sizes: g = nd.zoom(q.normal(size=(int(h / z) + 4, int(w / z) + 4)), z, order=3)[:h, :w]; o = o + amp * g; amp *= .62
+        return o / 1.6
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); dx, dy_ = fbm(1, (64, 28, 12, 6)) * 11, fbm(2, (64, 28, 12, 6)) * 9   # torn sideways and up: the billows lose their straight lines
+    im = np.stack([nd.map_coordinates(im[..., i], [yy + dy_, xx + dx], order=1, mode="nearest") for i in range(4)], 2); f = fbm(3, (48, 22, 10, 5)); al = im[..., 3]; edge = np.clip(1 - np.abs(al - .5) * 1.6, 0, 1); im[..., 3] = np.clip(al + f * .30 * edge - .06 * edge, 0, 1) ** 1.15
+    im[..., :3] = np.clip(im[..., :3] * (1 + .045 * fbm(4, (60, 26, 11, 5)))[..., None], 0, 1); Image.fromarray((np.clip(im, 0, 1) * 255).astype("uint8"), "RGBA").save(path); return path
+
+
+# ================================================================ base
+import bpy
+from mathutils import Euler, Matrix, Vector
+import series_kit as K
+from series_kit import PI, V, Clay, Nodes, both, box, camera, cap, col, ell, empty, free, grow, lathe, link, look, mesh, rbox, tubes, unit, lerp, bez
+Z3 = np.array([0, 0, 1.0]); QUAL = {"straw": 1.0, "grass": 1.0, "fine": 1.0}   # lower numbers build faster while testing
+_made = {}
+
+
+def reset(): s = K.reset(); _made.clear(); return s
+def rgb(c, k=1.0): return (*[min(q * k, 4) for q in col(c)], 1)
+def pal(cs): return np.array([col(c) for c in cs])
+def hide(o):   # a pattern to copy from: never in the picture itself
+    c = bpy.data.collections.get("patterns") or bpy.data.collections.new("patterns")
+    for k in list(o.users_collection): k.objects.unlink(o)
+    c.objects.link(o); return o
+
+
+def strands(P, D, U, L, W, C, m, bend=0.0, name="straw", rings=3, seg=3, tip=1.0, flat=1.0, parent=None):
+    """Thousands of thin stalks in one mesh. P middle, D direction, U side they bend to, L length, W radius, C colour, one row per stalk."""
+    n = len(P); D = D / np.linalg.norm(D, axis=1)[:, None]; U = U - D * (U * D).sum(1)[:, None]; U /= np.linalg.norm(U, axis=1)[:, None] + 1e-9; A = np.cross(D, U)
+    t = np.linspace(-.5, .5, rings); f = lambda v: np.broadcast_to(np.asarray(v, float), (n,))[:, None, None]
+    cen = P[:, None] + D[:, None] * t[None, :, None] * f(L) + U[:, None] * (t ** 2 * 4)[None, :, None] * f(bend)
+    a = np.arange(seg) * 2 * PI / seg; w = np.interp(t, [-.5, .5], [1, tip])
+    off = U[:, None] * np.cos(a)[None, :, None] * flat + A[:, None] * np.sin(a)[None, :, None]
+    v = (cen[:, :, None] + off[:, None] * w[None, :, None, None] * f(W)[..., None]).reshape(-1, 3)
+    i = np.arange(rings - 1)[:, None] * seg; j = np.arange(seg)[None]; q = np.stack([i + j, i + (j + 1) % seg, i + seg + (j + 1) % seg, i + seg + j], -1).reshape(-1, 4)
+    F = (np.arange(n)[:, None, None] * rings * seg + q[None]).reshape(-1, 4); cc = np.repeat(np.broadcast_to(C, (n, 3)), rings * seg, 0)
+    return mesh(name, v, F.astype(np.int32), m, cc, parent)
+
+
+def scatter(protos, pos, rot, size, pick=None, parent=None, name="many"):
+    """Copies of patterns on points without extra memory. protos: hidden objects, rot: turns (x, y, z), size: one number or three per point."""
+    n = len(pos); size = np.asarray(size, float); size = np.repeat(size[:, None], 3, 1) if size.ndim == 1 else size
+    pick = np.random.RandomState(1).randint(0, len(protos), n) if pick is None else pick
+    me = bpy.data.meshes.new(name); me.vertices.add(n); me.vertices.foreach_set("co", np.asarray(pos, np.float32).ravel())
+    for k, v in (("rot", rot), ("size", size)): me.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.asarray(v, np.float32).ravel())
+    me.attributes.new("pick", "INT", "POINT").data.foreach_set("value", np.asarray(pick, np.int32)); o = link(bpy.data.objects.new(name, me), parent)
+    c = bpy.data.collections.new(name + "_p")
+    for i, p in enumerate(protos): p.name = f"{name}_{i:03d}"; c.objects.link(p)
+    order = np.argsort([p.name for p in protos]); assert (order == np.arange(len(protos))).all()
+    g = bpy.data.node_groups.new(name, "GeometryNodeTree"); g.interface.new_socket("G", in_out="INPUT", socket_type="NodeSocketGeometry"); g.interface.new_socket("G", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    N = lambda k, **kw: (lambda x: ([setattr(x, a, b) for a, b in kw.items()], x)[1])(g.nodes.new(k)); L = g.links.new
+    gi, go, ip, ci = N("NodeGroupInput"), N("NodeGroupOutput"), N("GeometryNodeInstanceOnPoints"), N("GeometryNodeCollectionInfo", transform_space="ORIGINAL")
+    ci.inputs[0].default_value = c; ci.inputs[1].default_value = True; ci.inputs[2].default_value = True; ip.inputs["Pick Instance"].default_value = True
+    for k, d, s in (("rot", "FLOAT_VECTOR", "Rotation"), ("size", "FLOAT_VECTOR", "Scale"), ("pick", "INT", "Instance Index")):
+        a = N("GeometryNodeInputNamedAttribute", data_type=d); a.inputs[0].default_value = k; L(a.outputs[0], ip.inputs[s])
+    L(gi.outputs[0], ip.inputs["Points"]); L(ci.outputs[0], ip.inputs["Instance"]); L(ip.outputs[0], go.inputs[0]); o.modifiers.new("many", "NODES").node_group = g; return o
+
+
+# ================================================================ surfaces
+def memo(f):
+    def g(*a, **k):
+        key = (f.__name__, str(a), str(k))
+        if key not in _made: _made[key] = f(*a, **k)
+        return _made[key]
+    return g
+
+
+def ramp(N, f, stops):   # colour or grey from a number
+    r = N.n("ValToRGB", {0: f}); e = r.color_ramp.elements
+    while len(e) < len(stops): e.new(.5)
+    for q, (p, c) in zip(e, stops): q.position, q.color = p, (rgb(c) if isinstance(c, str) else (c, c, c, 1))
+    return r.outputs[0]
+def noise(N, vec, scale, detail=3, xyz=None, dis=0.0, rough=.55):
+    if xyz: vec = N.n("Mapping", {"Vector": vec, "Scale": xyz}).outputs[0]
+    return N.n("TexNoise", {"Vector": vec, "Scale": scale, "Detail": detail, "Distortion": dis, "Roughness": rough}).outputs[0]
+def mix(N, f, a, b, how="MIX"): return N.n("Mix", {0: f, 6: a, 7: b}, data_type="RGBA", blend_type=how).outputs[2]
+def tint(N, c, f, lo, hi): return N.n("HueSaturation", {"Color": c, "Value": N.n("MapRange", {0: f, 1: 0.0, 2: 1.0, 3: lo, 4: hi}).outputs[0]}).outputs[0]
+def bump(N, h, strength=.3, dist=.01): return N.n("Bump", {"Height": h, "Strength": strength, "Distance": dist}).outputs[0]
+def attr(N, k, out="Vector"): return N.n("Attribute", attribute_name=k).outputs[out]
+
+
+def dull(N, c, k=.65): return mix(N, N.math("MULTIPLY", N.n("LightPath").outputs["Is Diffuse Ray"], k), c, (.155, .150, .115, 1))   # the lawn throws less green light on faces than it really would
+
+
+@memo
+def straw_mat(glow=.30):
+    N = Nodes("straw"); c = tint(N, attr(N, "Col", "Color"), N.n("ObjectInfo").outputs["Random"], .72, 1.12)
+    p = N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .42, "Specular IOR Level": .45}); t = N.n("BsdfTranslucent", {"Color": c}); return N.done(N.n("MixShader", {0: glow, 1: p.outputs[0], 2: t.outputs[0]}))
+
+
+@memo
+def core_mat():   # the dark inside of a bale, seen between the stalks
+    N = Nodes("core"); v = attr(N, "rest"); a = noise(N, v, 1, 5, (9, 120, 120)); return N.done(N.n("BsdfPrincipled", {"Base Color": ramp(N, a, [(.3, "#33200a"), (.7, "#80581c")]), "Roughness": .9, "Normal": bump(N, a, .8, .02)}))
+
+
+@memo
+def stone_mat(moss=.35):
+    N = Nodes("stone"); v = attr(N, "rest"); a, b, f = noise(N, v, 5, 6), noise(N, v, 38, 5), noise(N, v, 150, 3)
+    c = tint(N, attr(N, "Col", "Color"), a, .60, 1.34); c = tint(N, c, b, .66, 1.30)
+    li = N.math("MULTIPLY", ramp(N, noise(N, v, 9, 6, dis=.6), [(.60, 0.0), (.66, 1.0)]), moss); c = mix(N, li, c, rgb("#b9ac74"))   # lichen
+    st = ramp(N, noise(N, v, 1, 4, (9, 9, .7)), [(.48, 0.0), (.74, .62)]); c = mix(N, st, c, rgb("#4d4637"))   # rain streaks
+    h = N.math("ADD", N.math("MULTIPLY", b, 1.0), N.math("MULTIPLY", f, .45)); return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .86, "Specular IOR Level": .3, "Normal": bump(N, h, 1.0, .016)}))
+
+
+@memo
+def brick_mat():
+    N = Nodes("brick"); x, y, z = N.n("SeparateXYZ", {0: attr(N, "rest")}).outputs; v = N.n("CombineXYZ", {0: N.math("ADD", x, y), 1: z}).outputs[0]
+    b = N.n("TexBrick", {"Vector": v, "Color1": rgb("#a8432b"), "Color2": rgb("#8a2f20"), "Mortar": rgb("#a89a82"), "Scale": 1.0, "Mortar Size": .0065, "Mortar Smooth": .25, "Bias": 0.0, "Brick Width": .15, "Row Height": .052}, offset=.5)
+    n = noise(N, v, 60, 4); c = tint(N, b.outputs[0], n, .55, 1.4); c = tint(N, c, noise(N, v, 5, 5), .55, 1.35); h = N.math("ADD", N.math("MULTIPLY", N.math("SUBTRACT", 1.0, b.outputs[1]), 1.0), N.math("MULTIPLY", n, .35))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .85, "Specular IOR Level": .3, "Normal": bump(N, h, .8, .012)}))
+
+
+@memo
+def plaster_mat(c="#f0e4c8"):
+    N = Nodes("plaster"); v = attr(N, "rest"); a = noise(N, v, 3, 5); b = noise(N, v, 45, 5); k = tint(N, rgb(c), a, .82, 1.12); k = mix(N, ramp(N, noise(N, v, 1, 4, (7, 7, .8)), [(.5, 0.0), (.8, .4)]), k, rgb("#a08e68"))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .9, "Specular IOR Level": .25, "Normal": bump(N, b, .5, .01)}))
+
+
+@memo
+def timber_mat(dark="#2a1a10", light="#6a452a", s=1.0, along=0):   # grain runs along local x (0), y (1) or z (2)
+    ax = lambda a, b: tuple(a if i == along else b for i in range(3)); N = Nodes("timber"); v = N.n("VectorMath", {0: attr(N, "rest"), 1: N.n("ObjectInfo").outputs["Random"]}, operation="ADD").outputs[0]; g = noise(N, v, s, 6, ax(3.5, 70), 1.2); k = noise(N, v, s, 3, ax(2, 14), 2.0)
+    c = mix(N, N.math("MULTIPLY", g, k), rgb(dark), rgb(light)); c = mix(N, ramp(N, g, [(.30, 1.0), (.42, 0.0)]), c, rgb("#120a06"))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .62, "Specular IOR Level": .4, "Normal": bump(N, g, .7, .008)}))
+
+
+@memo
+def roof_mat():
+    N = Nodes("roof"); v = attr(N, "rest"); c = tint(N, attr(N, "Col", "Color"), noise(N, v, 30, 5), .7, 1.3); c = mix(N, ramp(N, noise(N, v, 7, 5), [(.58, 0.0), (.68, .5)]), c, rgb("#7d7a45"))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .8, "Normal": bump(N, noise(N, v, 60, 4), .5, .008)}))
+
+
+@memo
+def iron_mat(c="#17181a", rust=.25, rough=.38):
+    N = Nodes("iron"); v = attr(N, "rest"); r = N.math("MULTIPLY", ramp(N, noise(N, v, 14, 6), [(.58, 0.0), (.72, 1.0)]), rust); a = noise(N, v, 120, 3)
+    return N.done(N.n("BsdfPrincipled", {"Base Color": mix(N, r, rgb(c), rgb("#6d3a1c")), "Metallic": N.math("MULTIPLY_ADD", r, -.6, .75), "Roughness": N.math("MULTIPLY_ADD", r, .4, rough), "Normal": bump(N, a, .15, .004)}))
+
+
+@memo
+def leaf_mat(a="#2f5a1c", b="#6f9a35", through=.35):
+    N = Nodes("leaf"); c = tint(N, attr(N, "Col", "Color"), N.n("ObjectInfo").outputs["Random"], .75, 1.2); c = dull(N, c)
+    p = N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .48, "Specular IOR Level": .4}); t = N.n("BsdfTranslucent", {"Color": mix(N, 1.0, c, (1.3, 1.25, .55, 1), "MULTIPLY")}); return N.done(N.n("MixShader", {0: through, 1: p.outputs[0], 2: t.outputs[0]}))
+
+
+@memo
+def vinyl(c=None, rough=.38, coat=.25, sss=0.0, spec=.5):   # smooth toy surface with a trace of wear, c=None takes the painted colours
+    N = Nodes("vinyl"); v = attr(N, "rest"); b = attr(N, "Col", "Color") if c is None else rgb(c); a = noise(N, v, 7, 3)
+    return N.done(N.n("BsdfPrincipled", {"Base Color": tint(N, b, a, .95, 1.05), "Roughness": N.math("MULTIPLY_ADD", a, .16, rough - .08), "Specular IOR Level": spec, "Coat Weight": coat, "Coat Roughness": .16, "Subsurface Weight": sss, "Subsurface Radius": (1, .35, .2), "Subsurface Scale": .02, "Normal": bump(N, noise(N, v, 260, 2), .035, .003)}))
+
+
+@memo
+def shirt_mat(base="#c3201c", dark="#3a0d14", line="#f4dfae", R=.40, period=.0967):
+    """Checks that follow the body: around it (angle times R) and along it. 2 pi R / period must be a whole number or the check breaks at the back."""
+    N = Nodes("shirt"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; k = max(1, round(2 * PI * R / period))
+    u = N.math("FRACT", N.math("MULTIPLY", N.math("ARCTAN2", x, N.math("MULTIPLY", y, -1.0)), k / (2 * PI))); w = N.math("FRACT", N.math("DIVIDE", z, period))
+    band = lambda q, a, b, s=.02: N.math("MULTIPLY", N.n("MapRange", {0: q, 1: a - s, 2: a + s}, clamp=True).outputs[0], N.n("MapRange", {0: q, 1: b - s, 2: b + s, 3: 1.0, 4: 0.0}, clamp=True).outputs[0])
+    d = N.math("ADD", N.math("MULTIPLY", band(u, .10, .52), .48), N.math("MULTIPLY", band(w, .10, .52), .48)); c = mix(N, d, rgb(base), rgb(dark)); l = N.math("MAXIMUM", band(u, .72, .80), band(w, .72, .80)); c = mix(N, N.math("MULTIPLY", l, .85), c, rgb(line))
+    f = N.math("ADD", N.n("TexWave", {"Vector": v, "Scale": 130.0, "Distortion": .4}, bands_direction="Z").outputs[1], noise(N, v, 420, 2))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .82, "Specular IOR Level": .25, "Sheen Weight": .2, "Normal": bump(N, f, .22, .003)}))
+
+
+@memo
+def denim_mat(c=None, wear=.8):
+    N = Nodes("denim"); v = attr(N, "rest"); b = attr(N, "Col", "Color") if c is None else rgb(c); x, y, z = N.n("SeparateXYZ", {0: v}).outputs
+    tw = N.n("TexWave", {"Vector": v, "Scale": 70.0, "Distortion": .5, "Detail": 1.0}, bands_direction="DIAGONAL").outputs[1]; n = noise(N, v, 8, 5)
+    k = tint(N, b, n, 1 - .35 * wear, 1 + .45 * wear); k = tint(N, k, noise(N, v, 1, 4, (260, 260, 60)), .62, 1.36); return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .85, "Specular IOR Level": .2, "Sheen Weight": .15, "Normal": bump(N, N.math("ADD", N.math("MULTIPLY", tw, .10), N.math("MULTIPLY", noise(N, v, 200, 4), 1.0)), .55, .004)}))
+
+
+@memo
+def tweed_mat(a="#38452c", b="#667449", fleck="#a37a3a"):
+    N = Nodes("tweed"); v = attr(N, "rest"); w1 = N.n("TexWave", {"Vector": v, "Scale": 46.0, "Distortion": 1.4, "Detail": 1.0}, bands_direction="DIAGONAL").outputs[1]; w2 = noise(N, v, 170, 3); n = noise(N, v, 90, 2)
+    c = mix(N, N.math("MULTIPLY", N.math("ADD", w1, w2), .5), rgb(a), rgb(b)); c = mix(N, ramp(N, n, [(.66, 0.0), (.70, .7)]), c, rgb(fleck))
+    return N.done(N.n("BsdfPrincipled", {"Base Color": c, "Roughness": .92, "Specular IOR Level": .2, "Sheen Weight": .3, "Normal": bump(N, N.math("ADD", w1, w2), .6, .005)}))
+
+
+def glow_mat(c, s): return K.glowing(c, s)
+
+
+# ================================================================ straw
+STRAW = ["#ffd868", "#f9bf45", "#ffefae", "#eda935", "#f6c152", "#d99431", "#ffe28a", "#cfa648"]
+
+
+def straw_colours(r, n): c = pal(STRAW)[r.choice(len(STRAW), n, p=[.19, .19, .13, .14, .14, .09, .09, .03])]; return c * r.uniform(.80, 1.16, (n, 1))
+
+
+@memo
+def bale_patterns(k=4, L=1.0, W=.5, H=.42, n=9500):
+    """Rectangular bales of single stalks: a dark core, stalks in layers on all six sides, some sticking out, two strings."""
+    out = []; n = int(n * QUAL["straw"]); half = np.array([L, W, H]) / 2 - .004; rr = .075
+    for s in range(k):
+        r = np.random.RandomState(s + 10); area_ = np.array([W * H, L * H, L * W]); ax = r.choice(3, n, p=area_ / area_.sum()); sg = r.choice([-1, 1], n)
+        p = r.uniform(-1, 1, (n, 3)) * half; p[np.arange(n), ax] = sg * half[ax]; q = np.clip(p, -(half - rr), half - rr); nn = p - q; nn /= np.linalg.norm(nn, axis=1)[:, None]; p = q + nn * rr
+        lump = K.wob(p + s * 3.1, .16, s) * .016 - .020 * np.exp(-((((p[:, 0] + .03 * p[:, 2] * 3 + r.rand() * .1) / .125 + .5) % 1 - .5) / .13) ** 2)   # pressed slices, 12 cm apart
+        p = p + nn * (lump + r.uniform(-.014, .012, n))[:, None]
+        g = r.normal(size=(n, 3)); main = np.zeros((n, 3)); main[:, 0] = r.choice([-1, 1], n); d = np.where((ax == 0)[:, None], g, main * 1.35 + g * [.4, .75, .75]); d -= nn * (d * nn).sum(1)[:, None]
+        l = r.uniform(.07, .24, n); l[ax == 0] *= .55; wild = r.rand(n) < .055; d = d / np.linalg.norm(d, axis=1)[:, None]; d[wild] += nn[wild] * r.uniform(.25, 1.1, (wild.sum(), 1)); p[wild] += nn[wild] * .015; l[wild] = r.uniform(.10, .22, wild.sum())
+        d[~wild] += nn[~wild] * r.normal(0, .07, ((~wild).sum(), 1)); c = straw_colours(r, n) * (1 + 9 * np.clip(((p - q) * nn).sum(1) - rr, -.035, .012))[:, None]
+        o = strands(p, d, -nn, l, r.uniform(.0021, .0041, n), c, straw_mat(), r.uniform(0, .012, n), name=f"bale{s}", flat=.75)
+        co = box((L - .045, W - .045, H - .045), core_mat(), bev=.05); tw = []
+        for y in (-.11, .11):   # string runs round the long way
+            a, b = L / 2 + .004, H / 2 + .003; c_ = .05; pts = [(-a + c_, -b), (0, -b + .006), (a - c_, -b), (a, -b + c_), (a - .004, 0), (a, b - c_), (a - c_, b), (0, b - .012), (-a + c_, b), (-a, b - c_), (-a + .004, 0), (-a, -b + c_), (-a + c_, -b)]
+            tw.append(([(x, y + .012 * math.sin(3 * x + s + y * 9), z) for x, z in pts], .0085, "#d8542a"))
+        t = tubes(tw, vinyl("#e2521f", .5, 0), 6); bpy.context.view_layer.update(); out.append(join([o, co, t], f"bale{s}"))
+    return [hide(o) for o in out]
+
+
+def join(obs, name="joined"):   # one mesh out of several, keeps the materials
+    dg = bpy.context.evaluated_depsgraph_get(); V_, F_, C_, R_, M_, S_ = [], [], [], [], [], []; mats = []; n = 0
+    for o in obs:
+        e = o.evaluated_get(dg); me = e.to_mesh(); k = len(me.vertices); a = np.empty(k * 3, np.float32); me.vertices.foreach_get("co", a); mw = np.array(o.matrix_world); a = a.reshape(-1, 3); V_.append(a @ mw[:3, :3].T + mw[:3, 3])
+        for lst, nm, w in ((C_, "Col", 4), (R_, "rest", 3)):
+            if nm in me.attributes: b = np.empty(k * w, np.float32); me.attributes[nm].data.foreach_get("color" if w == 4 else "vector", b); lst.append(b.reshape(k, w)[:, :3])
+            else: lst.append(np.ones((k, 3), np.float32) * .5 if w == 4 else a.copy())
+        ls = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", ls); st = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("loop_start", st); mi = np.empty(len(me.polygons), np.int32); me.polygons.foreach_get("material_index", mi); sm = np.empty(len(me.polygons), bool); me.polygons.foreach_get("use_smooth", sm)
+        F_.append((ls + n, st)); base = len(mats); mats += [s.material for s in o.material_slots]; M_.append(mi + base); S_.append(sm); n += k; e.to_mesh_clear()
+    me = bpy.data.meshes.new(name); v = np.concatenate(V_); me.vertices.add(len(v)); me.vertices.foreach_set("co", v.astype(np.float32).ravel()); ls = np.concatenate([f[0] for f in F_]); off = np.cumsum([0] + [len(f[0]) for f in F_])[:-1]; st = np.concatenate([f[1] + o for f, o in zip(F_, off)])
+    me.loops.add(len(ls)); me.loops.foreach_set("vertex_index", ls); me.polygons.add(len(st)); me.polygons.foreach_set("loop_start", st); me.update(calc_edges=True)
+    for m in mats: me.materials.append(m)
+    me.polygons.foreach_set("material_index", np.concatenate(M_)); me.polygons.foreach_set("use_smooth", np.concatenate(S_))
+    me.color_attributes.new("Col", "FLOAT_COLOR", "POINT").data.foreach_set("color", np.c_[np.concatenate(C_), np.ones(len(v))].astype(np.float32).ravel()); me.attributes.new("rest", "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.concatenate(R_).astype(np.float32).ravel())
+    for o in obs: bpy.data.objects.remove(o)
+    return link(bpy.data.objects.new(name, me))
+
+
+def bale(loc=(0, 0, 0), e=(0, 0, 0), kind=0, parent=None, size=1.0):   # one bale that can be moved, loc = its middle
+    p = bale_patterns()[kind % 4]; o = link(bpy.data.objects.new("bale", p.data), parent); o.location, o.rotation_euler, o.scale = loc, e, (size,) * 3; return o
+
+
+def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H=.42, step=0, skip=(), ends=.25):
+    """Wall of stacked bales. gap: (x from, x to, lowest row that is open). step: how many bales shorter every row gets at the right end. x1: right end, one number or one per row. extra: ((x, y, z, turn), ...) loose ones. skip: ((row, number), ...)."""
+    r = np.random.RandomState(seed); P, R = [], []
+    for k in range(rows):
+        x = x0 - (.5 * L if k % 2 else 0); i = 0
+        while x < (x1[k] if hasattr(x1, "__len__") else x1 - step * k * L):
+            a, b = x, x + L
+            if gap and k >= gap[2]:   # no bale may stand in the hole: move to its edge, half bales fill up
+                if a < gap[0] < b: x = gap[1]; P += [((a + gap[0]) / 2, y, H * (k + .5), (gap[0] - a) / L)] if gap[0] - a > .3 * L else []; R += [(0, 0, 0)] if gap[0] - a > .3 * L else []; continue
+                if gap[0] <= a < gap[1]: x = gap[1]; continue
+            if (k, i) not in skip:
+                z = H * (k + .5) - .004 * k
+                if r.rand() < ends:   # two bales with their short end towards us
+                    for s in (-1, 1): P.append(((a + b) / 2 + s * L / 4, y + (L - W) / 2 - .03 + r.normal() * .03, z, .97)); R.append((r.normal() * .02, r.normal() * .02, PI / 2 * r.choice([-1, 1]) + r.normal() * .04))
+                else: P.append(((a + b) / 2 + r.normal() * .010, y + r.normal() * .045, z, .975)); R.append((r.normal() * .022, r.normal() * .016, r.normal() * .05 + (PI if r.rand() < .5 else 0)))
+            x += L; i += 1
+    for q in extra: P.append((*q[:3], 1)); R.append(q[3:] if len(q) == 6 else (0, 0, q[3]))
+    P = np.array(P, float); return scatter(bale_patterns(), P[:, :3], np.array(R, float), np.stack([P[:, 3], P[:, 3] * 0 + 1, P[:, 3] * 0 + .95], 1), r.randint(0, 4, len(P)), name="wall")
+
+
+def loose_straw(spots, seed=5, name="loose", z=0.0, thick=1.0):
+    """Single stalks lying about. spots: (x, y, spread x, spread y, how many). z: height above the ground, about .06 to lie on top of the grass."""
+    r = np.random.RandomState(seed); P, D, L, U = [], [], [], []
+    for x, y, a, b, n in spots:
+        n = int(n * QUAL["straw"]); q = np.c_[x + r.normal(size=n) * a, y + r.normal(size=n) * b, z + np.abs(r.normal(size=n)) * .025 + .012]; P.append(q); g = r.normal(size=(n, 3)); g[:, 2] *= .22; D.append(g); L.append(r.uniform(.08, .26, n))
+    P, D, L = np.concatenate(P), np.concatenate(D), np.concatenate(L); n = len(P); P[:, 2] += ground_z(P[:, 0], P[:, 1]); return strands(P, D, np.tile(-Z3, (n, 1)), L, r.uniform(.0024, .0042, n) * thick, straw_colours(r, n), straw_mat(), r.uniform(0, .008, n), name=name, rings=5)
+
+
+def flying_straw(at, spread=(.5, .35, .3), n=60, seed=9, name="flying"):   # stalks in the air, for a knock or a shove
+    r = np.random.RandomState(seed); P = V(at) + np.clip(r.normal(size=(n, 3)), -2, 2) * spread; D = r.normal(size=(n, 3)); return strands(P, D, np.tile(-Z3, (n, 1)), r.uniform(.05, .17, n), r.uniform(.003, .005, n), straw_colours(r, n), straw_mat(), r.uniform(0, .008, n), name=name, rings=5)
+
+
+def pitchfork(loc, e=(0, 0, 0), parent=None):   # lies along x, tines at +x
+    g = empty(loc, e, parent); o = K.cyl(.0135, 1.15, timber_mat("#8a6236", "#d2a566", .6, 2), (0, 0, 0), (0, PI / 2, 0), g); m = iron_mat("#3a3d42", .4, .35)
+    tubes([([(1.13, 0, 0), (1.20, 0, 0)], .018, "#333333")] + [([(1.18, 0, 0), (1.22, y * .7, .0), (1.27, y, .005), (1.40, y, .02), (1.52, y * .96, .0)], [.010, .010, .009, .008, .003], "#333333") for y in (-.10, -.034, .034, .10)], m, 8, g); return g
+
+
+# ================================================================ castle
+STONE = ["#d3c6a8", "#beb092", "#e0d4b8", "#a99b7f", "#cfba90", "#b9b09c"]
+
+
+def stones(place, us, zs, depth=.035, edge=.014, seed=0, cols=STONE, mid=3, half_bond=True, miss=None):
+    """Laid blocks on any surface. place(u, z, out) gives the point; us: (from, to, how many side by side); zs: heights of the joints."""
+    r = np.random.RandomState(seed); VV, FF, CC = [], [], []; n = 0; u0, u1, k = us; w = (u1 - u0) / k; c = pal(cols)
+    for row in range(len(zs) - 1):
+        z0, z1 = zs[row], zs[row + 1]; js = np.sort(np.arange(k) + r.uniform(-.16, .16, k)) * w + u0 + (w / 2 if row % 2 and half_bond else 0)
+        for i in range(k):
+            a, b = js[i], js[i + 1] if i + 1 < k else js[0] + (u1 - u0)
+            if miss and miss((a + b) / 2, (z0 + z1) / 2): continue
+            g = .0035; e = edge; o = r.uniform(-.010, .012); su = abs(place(b, z0, 0) - place(a, z0, 0)).max() / max(b - a, 1e-6); e_u, g_u = e / su, g / su
+            U = np.linspace(a + g_u, b - g_u, mid + 1); Ui = np.linspace(a + g_u + e_u, b - g_u - e_u, mid + 1); out = [place(u, z0 + g, -depth) for u in U] + [place(u, z1 - g, -depth) for u in U]
+            inn = [place(u, z0 + g + e, o + r.normal() * .003) for u in Ui] + [place(u, z1 - g - e, o + r.normal() * .003) for u in Ui]; m = mid + 1; VV += out + inn
+            O = lambda i_, t: n + i_ + (m if t else 0); I = lambda i_, t: n + 2 * m + i_ + (m if t else 0)
+            for j in range(mid): FF += [(I(j, 0), I(j + 1, 0), I(j + 1, 1), I(j, 1)), (O(j, 0), O(j + 1, 0), I(j + 1, 0), I(j, 0)), (I(j, 1), I(j + 1, 1), O(j + 1, 1), O(j, 1))]
+            FF += [(O(0, 0), I(0, 0), I(0, 1), O(0, 1)), (I(mid, 0), O(mid, 0), O(mid, 1), I(mid, 1))]; CC += [c[r.randint(len(c))] * r.uniform(.70, 1.14)] * (4 * m); n += 4 * m
+    return mesh("stones", np.array(VV), np.array(FF, np.int32), stone_mat(), np.array(CC), smooth=False)
+
+
+def round_block(r0, r1, a0, a1, z0, z1, c, m=None, n=5, bev=.022):   # a piece of a ring, used for battlements
+    a = np.linspace(a0, a1, n); v = [(R * math.cos(t), R * math.sin(t), z) for z in (z0, z1) for R in (r0, r1) for t in a]; q = lambda z, R, i: z * 2 * n + R * n + i; f = []
+    for i in range(n - 1): f += [(q(0, 0, i), q(0, 0, i + 1), q(0, 1, i + 1), q(0, 1, i)), (q(1, 0, i), q(1, 1, i), q(1, 1, i + 1), q(1, 0, i + 1)), (q(0, 1, i), q(0, 1, i + 1), q(1, 1, i + 1), q(1, 1, i)), (q(0, 0, i + 1), q(0, 0, i), q(1, 0, i), q(1, 0, i + 1))]
+    f += [(q(0, 0, 0), q(0, 1, 0), q(1, 1, 0), q(1, 0, 0)), (q(0, 1, n - 1), q(0, 0, n - 1), q(1, 0, n - 1), q(1, 1, n - 1))]
+    o = mesh("block", v, f, m or stone_mat(), np.tile(c, (len(v), 1))); b = o.modifiers.new("b", "BEVEL"); b.width, b.segments, b.limit_method, b.angle_limit = bev, 2, "ANGLE", .9; b.harden_normals = True; return o
+
+
+def flag(loc, w=.98, h=.56, pole=1.5, c="#c40a14", t=0.0, turn=0.0, parent=None):
+    """Red flag in the wind. t in seconds moves the waves."""
+    g = empty(loc, (0, 0, turn), parent); K.cyl(.022, pole, iron_mat("#e8e2d2", .1, .45), parent=g); K.ball(.05, vinyl("#e8b32c", .25, .6), (0, 0, pole + .03), parent=g)
+    nx, nz = 40, 22; v = []
+    for j in range(nz + 1):
+        for i in range(nx + 1):
+            x, z = i / nx, j / nz; a = x ** .8 * .13; ph = x * 9.0 - t * 7 + z * 1.5; v.append((.02 + x * w * .95, a * math.sin(ph) + .04 * x * math.sin(ph * 1.7 + 1 + z * 2), pole - .04 - h + z * h - .13 * x * x * w + .02 * x * math.sin(ph * .8)))
+    f = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(nz) for i in range(nx)]; N = Nodes("flag"); d = N.n("BsdfPrincipled", {"Base Color": rgb(c), "Roughness": .6, "Sheen Weight": .2, "Normal": bump(N, noise(N, attr(N, "rest"), 160, 2), .15, .004)}); m = N.done(N.n("MixShader", {0: .35, 1: d.outputs[0], 2: N.n("BsdfTranslucent", {"Color": rgb(c, 1.2)}).outputs[0]}))
+    o = mesh("flag", v, f, m, None, g); return g
+
+
+def slit(R, a, z, h=.42, w=.075, parent=None):   # arrow slit in the shape of a cross, on a round tower
+    g = empty((R * math.cos(a), R * math.sin(a), z), (0, 0, a + PI / 2), parent); m = K.mat("#0b0a09", .9); fr = stone_mat()
+    for s, l in (((w, .05, h), (0, .003, 0)), ((w * 2.7, .05, w * 1.0), (0, .003, h * .12))): box(s, m, l, parent=g, bev=.004)
+    for s in (-1, 1): stone_piece((.07, .07, h * .36), (s * (w / 2 + .037), -.004, h * .34), g); stone_piece((.07, .07, h * .40), (s * (w / 2 + .037), -.004, -h * .24), g)
+    stone_piece((w + .24, .08, .08), (0, -.006, h / 2 + .045), g); stone_piece((w + .24, .08, .07), (0, -.006, -h / 2 - .035), g); return g
+
+
+def stone_piece(size, loc, parent=None, e=(0, 0, 0), c="#cfc6b2", bev=.012):
+    o = box(size, stone_mat(), loc, e, parent, bev); n = len(o.data.vertices); a = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col(c), 1), (n, 1)).astype(np.float32).ravel()); return o
+
+
+def tower(loc=(0, 0, 0), r=.75, h=3.7, seed=0, merlons=9, parent=None, slits=((-1.9, 2.75), (-1.2, 2.1)), hoops=(1.15, 2.35)):
+    """Round tower built on an old grain silo: laid stone, two steel hoops of the silo still showing, overhanging battlements. h = floor of the battlements."""
+    g = empty(loc, parent=parent); rnd = np.random.RandomState(seed + 40); K.cyl(r - .02, h, K.mat("#4a4338", .95), parent=g); put = lambda u, z, o: np.array([(r + o) * math.cos(u), (r + o) * math.sin(u), z])
+    zs = [0]
+    while zs[-1] < h - .05: zs.append(min(zs[-1] + rnd.uniform(.15, .21), h))
+    stones(put, (0, 2 * PI, int(2 * PI * r / .27)), zs, seed=seed).parent = g
+    for z in hoops: lathe([(r + .012, z - .035), (r + .03, z - .03), (r + .03, z + .03), (r + .012, z + .035)], iron_mat("#5e6266", .8, .45), parent=g, n=64)
+    for a, z in slits: slit(r, a, z, parent=g)
+    n = int(2 * PI * r / .19); parts = []; c = pal(STONE); W = 2 * PI / n
+    for i in range(n): parts.append(round_block(r - .05, r + .13, i * W + W * .2, i * W + W * .72, h - .17, h, c[rnd.randint(len(c))] * rnd.uniform(.85, 1.05), n=3, bev=.02))   # stones that carry the overhang
+    parts.append(round_block(.05, r + .10, 0, 2 * PI, h, h + .05, c[1], n=49)); R = r + .15; k = int(2 * PI * R / .30)
+    for j in range(2):
+        for i in range(k): a = (i + j * .5 + rnd.uniform(-.04, .04)) * 2 * PI / k; parts.append(round_block(R - .15, R + rnd.uniform(-.004, .008), a, a + 2 * PI / k - .020, h + j * .13, h + j * .13 + .121, c[rnd.randint(len(c))] * rnd.uniform(.70, 1.10), n=4, bev=.014))
+    parts.append(round_block(R - .14, R - .022, 0, 2 * PI, h, h + .258, pal(['#4a4338'])[0], n=49, bev=.002))
+    W = 2 * PI / merlons; z = h + .26
+    for i in range(merlons):
+        a = i * W + .2; b = a + W * .56
+        for q in range(2): parts.append(round_block(R - .15, R + rnd.uniform(-.004, .008), a, (a + b) / 2 - .006 if q else a + (b - a) * .62, z, z + .15, c[rnd.randint(len(c))] * rnd.uniform(.70, 1.10), n=3, bev=.014) if q == 9 else round_block(R - .15, R + rnd.uniform(-.004, .008), a if q == 0 else a + (b - a) * .55 + .012, a + (b - a) * .55 if q == 0 else b, z, z + .15, c[rnd.randint(len(c))] * rnd.uniform(.70, 1.10), n=3, bev=.014))
+        parts.append(round_block(R - .15, R + rnd.uniform(-.004, .008), a, b, z + .154, z + .29, c[rnd.randint(len(c))] * rnd.uniform(.9, 1.12), n=5, bev=.014)); parts.append(round_block(R - .18, R + .035, a - .03, b + .03, z + .294, z + .35, c[2] * 1.05, n=5, bev=.016))
+    bpy.context.view_layer.update(); join(parts, "battlements").parent = g; return g
+
+
+def stone_wall(x0, x1, h, y=0.0, d=.30, seed=1, merlon=.30, parent=None):   # straight rampart with battlements
+    g = empty((0, y, 0), parent=parent); rnd = np.random.RandomState(seed + 70); box((x1 - x0, d - .03, h), K.mat("#4a4338", .95), ((x0 + x1) / 2, d / 2, h / 2), parent=g, bev=0); zs = list(np.linspace(0, h, max(2, round(h / .18)) + 1))
+    stones(lambda u, z, o: np.array([u, -o, z]), (x0, x1, max(1, round((x1 - x0) / .27))), zs, seed=seed, half_bond=False).parent = g; n = max(1, round((x1 - x0) / (merlon * 1.75))); w = (x1 - x0) / n; c = STONE
+    stone_piece((x1 - x0 + .02, d + .07, .06), ((x0 + x1) / 2, d / 2 - .01, h + .03), g)
+    for i in range(n): x = x0 + (i + .5) * w; stone_piece((merlon, d * .8, .22), (x, d / 2, h + .17), g, c=c[rnd.randint(len(c))]); stone_piece((merlon + .06, d * .8 + .06, .055), (x, d / 2, h + .305), g, c="#d8cfbb")
+    return g
+
+
+def lit_window(w=.8, h=.75, loc=(0, 0, 0), parent=None, power=5.0, diamonds=.105, curtains="#b3202c"):
+    """Leaded window with a warm room behind it: a real hollow, so it stays deep when the camera moves."""
+    g = empty(loc, parent=parent); d = .28; N = Nodes("room"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; f = N.math("SQRT", N.math("ADD", N.math("POWER", N.math("DIVIDE", x, w * .62), 2.0), N.math("POWER", N.math("DIVIDE", N.math("ADD", z, -h * .12), h * .62), 2.0)))
+    c = ramp(N, f, [(0, "#fff0b8"), (.35, "#ffc759"), (.75, "#f5922c"), (1.0, "#a84a12")]); room = N.done(N.n("Emission", {"Color": c, "Strength": power}))
+    mesh("room", [(-w / 2, d, -h / 2), (w / 2, d, -h / 2), (w / 2, d, h / 2), (-w / 2, d, h / 2)], [(0, 1, 2, 3)], room, None, g)
+    for a, b in (((-w / 2, -h / 2), (-w / 2, h / 2)), ((w / 2, h / 2), (w / 2, -h / 2)), ((-w / 2, h / 2), (w / 2, h / 2)), ((w / 2, -h / 2), (-w / 2, -h / 2))): mesh("side", [(a[0], 0, a[1]), (b[0], 0, b[1]), (b[0], d, b[1]), (a[0], d, a[1])], [(0, 1, 2, 3)], glow_mat("#d9771f", power * .30), None, g)
+    if curtains:
+        for s in (-1, 1):
+            q = []; n = 24
+            for j in range(7):
+                for i in range(n + 1): u = i / n; t = j / 6; wd = w * lerp(.24, .12, math.sin(t * PI * .8)); q.append((s * (w / 2 - u * wd), .10 + .022 * math.sin(u * 21), h / 2 - t * h))
+            Nc = Nodes("curtain"); e = Nc.n("Emission", {"Color": rgb(curtains), "Strength": power * .16}); m = Nc.done(Nc.n("AddShader", {0: e.outputs[0], 1: Nc.n("BsdfDiffuse", {"Color": rgb(curtains)}).outputs[0]}))
+            mesh("curtain", q, [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(6) for i in range(n)], m, None, g)
+    lead = iron_mat("#2b2a28", .1, .5); P = []; dz = diamonds * 1.35; k = int((w / diamonds + h / dz)) + 2
+    for s in (-1, 1):   # diamond lead lines, cut off at the edge of the window
+        for i in range(-k, k + 1):
+            pts = [(u, i * dz + s * u * dz / diamonds) for u in np.linspace(-w / 2, w / 2, 120)]; pts = [p for p in pts if abs(p[1]) <= h / 2]
+            if len(pts) > 2: P.append(([(pts[0][0], .012, pts[0][1]), (pts[-1][0], .012, pts[-1][1])], .0052, "#222222"))
+    tubes(P, lead, 5, g); G = Nodes("pane"); gl = G.n("BsdfGlossy", {"Color": (.9, .95, 1, 1), "Roughness": .04, "Normal": bump(G, noise(G, attr(G, "rest"), 9, 2), .35, .01)}); fr = G.math("MULTIPLY", G.n("Fresnel", {"IOR": 1.35}).outputs[0], .8)
+    mesh("pane", [(-w / 2, .02, -h / 2), (w / 2, .02, -h / 2), (w / 2, .02, h / 2), (-w / 2, .02, h / 2)], [(0, 1, 2, 3)], G.done(G.n("MixShader", {0: fr, 1: G.n("BsdfTransparent").outputs[0], 2: gl.outputs[0]})), None, g)
+    t = timber_mat(); b = .075
+    for s in (-1, 1): box((h + 2 * b, .10, b), t, (s * (w / 2 + b / 2), -.01, 0), (0, PI / 2, 0), g, .010); box((w + 3.2 * b, .12, b), t, (0, -.02, s * (h / 2 + b / 2)), parent=g, bev=.010)
+    box((h, .06, .042), t, (0, .0, 0), (0, PI / 2, 0), g, .008); return g
+
+
+def beam(a, b, w=.10, y=0.0, d=.07, parent=None, seed=0):   # oak beam between two points of a front (x, z)
+    a, b = V(a), V(b); l = np.linalg.norm(b - a); return box((l, d, w * (1 + .10 * math.sin(seed * 7.3))), timber_mat(), ((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2), (0, -math.atan2(b[1] - a[1], b[0] - a[0]), 0), parent, .012)
+
+
+def tudor(x0=-1.0, x1=1.0, floor=1.95, eave=2.75, peak=3.75, depth=2.2, parent=None, window=(-.35, 1.32, .84, .86), upper=True, power=5.0):
+    """Mock Tudor house front in the plane y = 0: brick below, dark timber and pale plaster above, steep tiled gable. window: (x, z, width, height) of the lit one."""
+    g = empty(parent=parent); wx, wz, ww, wh = window; a, b, c, d = wx - ww / 2, wx + ww / 2, wz - wh / 2, wz + wh / 2; q = []; f = []
+    for X0, X1, Z0, Z1 in ((x0, a, 0, floor), (b, x1, 0, floor), (a, b, 0, c), (a, b, d, floor)): n = len(q); q += [(X0, 0, Z0), (X1, 0, Z0), (X1, 0, Z1), (X0, 0, Z1)]; f.append((n, n + 1, n + 2, n + 3))
+    mesh("brick", q, f, brick_mat(), None, g); box((x1 - x0, .05, floor), K.mat("#2a1c14", .9), ((x0 + x1) / 2, .45, floor / 2), parent=g, bev=0); lit_window(ww, wh, (wx, .02, wz), g, power)
+    y = -.10; xm = (x0 + x1) / 2; hw = (x1 - x0) / 2; mesh("plaster", [(x0, y, floor), (x1, y, floor), (x1, y, eave), (xm, y, peak), (x0, y, eave)], [(0, 1, 2, 3, 4)], plaster_mat(), None, g); Y = y - .015; T = lambda *k, **kw: beam(*k, y=Y, parent=g, **kw)
+    mesh("under", [(x0, y, floor), (x1, y, floor), (x1, .05, floor), (x0, .05, floor)], [(0, 1, 2, 3)], K.mat("#2a1c14", .9), None, g); sl = (peak - eave) / hw; T((x0, floor + .05), (x1, floor + .05), .13, d=.12); T((x0, eave), (x1, eave), .11, d=.09)
+    for i in range(6): box((.16, .09, .09), timber_mat(), (x0 + (i + .5) * (x1 - x0) / 6, -.06, floor - .045), (0, 0, PI / 2), g, .01)
+    for i, u in enumerate(np.linspace(x0 + .05, x1 - .05, 6)): T((u, floor + .1), (u, eave - .05), .075, seed=i)
+    for i, u in enumerate((-.62, -.22, .22, .62)): T((xm + u * hw, eave + .05), (xm + u * hw, peak - abs(u) * hw * sl - .08), .065, seed=i + 9)
+    for s in (-1, 1): T((xm + s * hw * .95, eave - .06), (xm + s * hw * .62, floor + .12), .06, seed=s); T((xm + s * hw * .20, eave + .06), (xm + s * hw * .55, eave + .06 + hw * .30 * sl), .055, seed=s + 5)
+    T((xm - hw * .52, eave + hw * .42 * sl), (xm + hw * .52, eave + hw * .42 * sl), .07)
+    if upper: lit_window(.50, min(.42, eave - floor - .26), (xm, y - .005, (floor + eave) / 2 + .005), g, power * .8, .085, None)
+    L = math.hypot(hw + .14, (hw + .14) * sl); ang = math.atan(sl); VV, FF, CC = [], [], []; r = np.random.RandomState(4); cc = pal(["#8a4a30", "#a35a38", "#74402c", "#93603f", "#6b4534"]); n = 0; rows, cols_ = int(L / .10), int(depth / .13)
+    for s in (-1, 1):   # roof tiles, each a little loose
+        up = np.array([-s * math.cos(ang), 0, math.sin(ang)]); no = np.array([s * math.sin(ang), 0, math.cos(ang)]); o = np.array([xm + s * (hw + .14), -.24, eave - .14 * sl + .03])
+        for i in range(rows + 1):
+            for j in range(cols_):
+                p = o + up * i * .10 + V(0, 1, 0) * (j + (i % 2) * .5) * .13; k = r.normal() * .004; t0, t1 = .030 + k, .012; w = .125
+                P = [p + no * t0, p + V(0, w, 0) + no * (t0 + r.normal() * .003), p + V(0, w, 0) + up * .13 + no * t1, p + up * .13 + no * t1]; VV += P + [x - no * .018 for x in P]; FF += [[n + e for e in f_] for f_ in ((0, 1, 2, 3), (4, 5, 1, 0), (5, 6, 2, 1), (7, 4, 0, 3))]; CC += [cc[r.randint(5)] * r.uniform(.75, 1.2)] * 8; n += 8
+        box((L + .06, .05, .13), timber_mat(), tuple(o + up * L / 2 + no * -.045 + V(0, -.02, 0)), (0, -math.atan2(up[2], up[0]), 0), g, .012)
+    mesh("tiles", np.array(VV), np.array(FF, np.int32), roof_mat(), np.array(CC), g, smooth=False)
+    box((.17, .10, .20), timber_mat(), (xm, -.265, peak - .035), parent=g, bev=.012)
+    for j in range(int(depth / .24)): lathe([(.055, 0), (.06, .02), (.055, .235)], roof_mat(), (xm, -.24 + j * .24, peak + .055), (-PI / 2, 0, 0), g, 14)
+    return g
+
+
+def chimney(loc, h=1.3, parent=None):
+    g = empty(loc, parent=parent); box((.34, .34, h), brick_mat(), (0, 0, h / 2), parent=g, bev=.006); box((.42, .42, .07), brick_mat(), (0, 0, h - .10), parent=g, bev=.008); box((.46, .46, .05), brick_mat(), (0, 0, h), parent=g, bev=.008)
+    for x in (-.085, .085): lathe([(.05, 0), (.062, .02), (.05, .05), (.045, .2), (.058, .21), (.058, .24), (.04, .24), (.04, .1)], vinyl("#b5562f", .8, 0), (x, 0, h + .02), parent=g, n=20)
+    return g
+
+
+def cannon(loc=(0, 0, 0), e=(0, 0, 0), size=1.0, wheels=True, parent=None, tuft=False):
+    """Small black cannon. The barrel points to -y, loc is the middle of the barrel."""
+    g = empty(loc, e, parent, size); m = iron_mat("#0d0e10", .10, .30)
+    lathe([(.001, -.40), (.035, -.395), (.045, -.37), (.03, -.345), (.045, -.33), (.10, -.31), (.118, -.28), (.118, -.25), (.105, -.24), (.108, -.05), (.12, -.04), (.12, -.005), (.10, .005), (.088, .30), (.098, .31), (.098, .34), (.085, .35), (.082, .42), (.108, .455), (.112, .49), (.095, .505), (.062, .505), (.058, .48), (.056, .2), (.001, .2)], m, (0, 0, 0), (PI / 2, 0, 0), g, 40)
+    if tuft:   # straw that got stuck on it
+        r = np.random.RandomState(3); n = 60; a = r.normal(size=n) * .7; y = -.12 - r.rand(n) * .10; P = np.c_[np.sin(a) * .115, y, np.cos(a) * .115 - .02]; D = np.c_[np.sin(a) * .9 + r.normal(size=n) * .3, r.normal(size=n) * .5, -np.abs(np.sin(a)) - .1]; strands(P, D, np.tile(-Z3, (n, 1)), r.uniform(.12, .24, n), r.uniform(.0025, .004, n), straw_colours(r, n), straw_mat(), .02, rings=5, parent=g, name="tuft")
+    if wheels:
+        w = timber_mat("#5a1512", "#a5302a")
+        for s in (-1, 1):
+            q = empty((s * .17, .03, -.10), (0, PI / 2, 0), g); lathe([(.16, -.025), (.2, -.025), (.2, .025), (.16, .025), (.16, -.025)], iron_mat("#0d0e10", .15, .35), parent=q, n=36); K.cyl(.045, .07, iron_mat("#0d0e10"), (0, 0, -.035), parent=q, n=20)
+            for k in range(4): box((.34, .03, .025), w, (0, 0, 0), (0, 0, k * PI / 4), q, .006)
+        box((.22, .55, .09), w, (0, .12, -.13), (-.10, 0, 0), g, .015)
+    return g
+
+
+def castle(loc=(0, 0, 0), x=(-1.55, 1.55), r=.72, h=(2.42, 2.52), wings=(1.6, 1.2), wing_h=1.95, window=(-.42, 1.40, .84, .80), flags=(1,), t=0.0, parent=None, power=5.0, floor=1.88, eave=2.28, peak=2.92, pole=1.46):
+    """The whole house: Tudor front between two round towers, ramparts left and right. x, h: place and height of the two towers. wings: length of the ramparts, 0 = none."""
+    g = empty(loc, parent=parent); tudor(x[0] + r * .72, x[1] - r * .72, parent=g, window=window, power=power, floor=floor, eave=eave, peak=peak)
+    for i in (0, 1): tower((x[i], .30, 0), r, h[i], seed=i * 3, parent=g, slits=((-1.95, h[i] - .52), (-1.05, h[i] - 1.2)))
+    for i in flags: flag((x[i] - .10, .10, h[i]), t=t + i * .7, parent=g, turn=PI - .12, pole=pole)
+    if wings[0]: stone_wall(x[0] - r - wings[0], x[0] - r * .9, wing_h, .25, parent=g)
+    if wings[1]: stone_wall(x[1] + r * .9, x[1] + r + wings[1], wing_h, .25, seed=5, parent=g)
+    chimney((-.40, 1.0, peak - .85), 1.22, g); return g
+
+
+# ================================================================ yard
+def ground_z(x, y): x, y = np.asarray(x, float), np.asarray(y, float); far = np.clip((np.hypot(x, y + 2) - 9) / 40, 0, 1); return .022 * np.sin(x * 1.3 + .6) * np.cos(y * 1.1) + .012 * np.sin(x * 3.1 + y * 2.3) + far ** 1.3 * (2.6 + 1.3 * np.sin(x * .05 + 1.0) + 1.0 * np.sin(y * .04 + x * .02))
+
+
+@memo
+def ground_mat():
+    N = Nodes("ground"); v = attr(N, "rest"); a, b, c = noise(N, v, .9, 4), noise(N, v, 11, 5), noise(N, v, 70, 4); k = mix(N, a, rgb("#4a6f28"), rgb("#73923f")); k = tint(N, k, b, .6, 1.35); k = tint(N, k, c, .55, 1.45)
+    k = dull(N, mix(N, ramp(N, b, [(.62, 0.0), (.72, .55)]), k, rgb("#7a6236")))   # bare earth between the grass
+    return N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .95, "Specular IOR Level": .1, "Normal": bump(N, N.math("ADD", b, c), .8, .03)}))
+
+
+GRASS = ["#5c8528", "#719a32", "#87a840", "#4c7424", "#9cb152", "#bdb066"]
+
+
+def blades(P, A, L, W, lean, C, m, name="blades", rings=4):
+    """Flat blades of grass, two points per ring. P foot, A direction they lean to (radians), L length, W half width, lean 0 = upright to 1, C colour."""
+    n = len(P); t = np.linspace(0, 1, rings)[None, :]; d = np.stack([np.cos(A), np.sin(A), A * 0], 1); q = np.stack([-np.sin(A), np.cos(A), A * 0], 1); g = (lean[:, None] * t ** 1.8) * L[:, None]; z = L[:, None] * t * (1 - .35 * lean[:, None] * t)
+    c = P[:, None] + d[:, None] * g[..., None] + Z3 * z[..., None]; w = W[:, None] * np.clip(1.05 - t ** 2.2, .06, 1); v = np.stack([c - q[:, None] * w[..., None], c + q[:, None] * w[..., None]], 2).reshape(-1, 3); i = np.arange(rings - 1)[None] * 2 + np.arange(n)[:, None] * rings * 2; i = i.reshape(-1)
+    k = np.clip(.40 + z / .085, .40, 1.12); cc = (C[:, None] * k[..., None])[:, :, None].repeat(2, 2).reshape(-1, 3); return mesh(name, v, np.stack([i, i + 1, i + 3, i + 2], 1).astype(np.int32), m, cc)
+
+
+TILE = .5
+
+
+@memo
+def grass_patterns(k=5, density=15000):   # square pieces of lawn that lie side by side: far quicker to render than tufts that overlap
+    out = []
+    for s in range(k):
+        r = np.random.RandomState(s + 60); n = int(density * TILE ** 2 * QUAL["grass"]); h = (TILE + .05) / 2; P = np.c_[r.uniform(-h, h, (n, 2)), np.zeros(n)]; hump = .5 + .5 * K.wob(P + [s * 3.0, 0, 0], .11, s)
+        c = pal(GRASS)[r.choice(6, n, p=[.24, .26, .2, .16, .09, .05])] * (r.uniform(.72, 1.2, n) * (.86 + .22 * hump))[:, None]; L = r.uniform(.045, .11, n) * (.72 + .55 * hump); out.append(hide(blades(P, r.uniform(0, 2 * PI, n) * .7 + .8 * hump, L, r.uniform(.0018, .0034, n), r.uniform(.05, .75, n) ** 1.3, c, leaf_mat(through=.38), "lawn")))
+    return out
+
+
+def flower_patterns(k=3):   # daisies and buttercups
+    out = []
+    for s in range(k):
+        P = [([(0, 0, 0), (.01, .004, .06), (.012, .01, .105)], .0022, "#5d8a22")]; c = (.012, .01, .108); yellow = s == 2
+        if not yellow: P += [([c, (c[0] + .017 * math.cos(a), c[1] + .017 * math.sin(a), c[2] + .003)], .0042, "#fbfaf2") for a in np.arange(11) * 2 * PI / 11]
+        else: P += [([c, (c[0] + .008 * math.cos(a), c[1] + .008 * math.sin(a), c[2] + .003), (c[0] + .015 * math.cos(a), c[1] + .015 * math.sin(a), c[2] + .011)], [.003, .008, .005], "#f8cf1c") for a in np.arange(5) * 2 * PI / 5]
+        P.append(([(c[0], c[1], c[2] - .002), (c[0], c[1], c[2] + .005)], .0055 if yellow else .0075, "#eeb412")); out.append(hide(tubes(P, vinyl(None, .6, 0), 6)))
+    return out
+
+
+def grass(cam=(0, -6), near=.9, far=13.0, angle=36, aim=PI / 2, seed=8, holes=(), flowers=60, size=1.0):
+    """Lawn where the camera looks. aim: direction of the camera in the ground plane, angle: half the width in degrees. holes: (x from, x to, y from, y to) without grass."""
+    r = np.random.RandomState(seed); P = []
+    for t, lo, hi in ((TILE * size, near, 6.5), (TILE * size * 2, 6.5, far)):
+        k = np.arange(-int(18 / t), int(18 / t)) * t; x, y = [q.ravel() for q in np.meshgrid(k + t / 2, k + t / 2)]; d = np.hypot(x - cam[0], y - cam[1]); a = (np.degrees(np.arctan2(y - cam[1], x - cam[0]) - aim) + 180) % 360 - 180; ok = (d > lo - t * .3) & (d < hi + t * .3) & ((np.abs(a) < angle) | (d < t * 1.5))
+        for x0, x1, y0, y1 in holes: ok &= ~((x > x0) & (x < x1) & (y > y0) & (y < y1))
+        P.append(np.c_[x, y, x * 0 + t / TILE][ok])
+    P = np.concatenate(P); n = len(P); e = .05; x, y, s = P.T; gx = (ground_z(x + e, y) - ground_z(x - e, y)) / (2 * e); gy = (ground_z(x, y + e) - ground_z(x, y - e)) / (2 * e); q = r.randint(0, 4, n); rt = [Matrix(np.stack([unit((1, 0, a)), unit(np.cross(unit((-a, -b, 1)), unit((1, 0, a)))), unit((-a, -b, 1))], 1).tolist()) @ Matrix.Rotation(w * PI / 2, 3, "Z") for a, b, w in zip(gx, gy, q)]
+    o = scatter(grass_patterns(), np.c_[x, y, ground_z(x, y) - .004], np.array([tuple(m.to_euler()) for m in rt]), np.c_[s, s, np.minimum(s, 1.4)], r.randint(0, 5, n), name="grass")
+    if flowers:
+        d = near * 1.3 * (8 / near) ** r.rand(flowers); a = aim + np.radians(r.uniform(-angle * .6, angle * .6, flowers)); x, y = cam[0] + d * np.cos(a), cam[1] + d * np.sin(a)
+        for x0, x1, y0, y1 in holes: k = ~((x > x0) & (x < x1) & (y > y0) & (y < y1)); x, y = x[k], y[k]
+        n = len(x); scatter(flower_patterns(), np.c_[x, y, ground_z(x, y)], np.c_[r.normal(size=(n, 2)) * .15, r.uniform(0, 6.28, n)], r.uniform(.8, 1.2, n), r.choice(3, n, p=[.5, .3, .2]), name="flowers")
+    return o
+
+
+@memo
+def bush_patterns(k=3, leaves=2600, cols=("#2f5a1c", "#477a26", "#628f30", "#7ea63f", "#24481a")):
+    out = []
+    for s in range(k):
+        r = np.random.RandomState(s + 90); n = int(leaves * max(.4, QUAL["grass"])); q = r.normal(size=(n, 3)); q /= np.linalg.norm(q, axis=1)[:, None]; lump = 1 + .22 * K.wob(q, .45, s); p = q * (lump * r.uniform(.78, 1.04, n))[:, None] * .5
+        d = np.cross(q, r.normal(size=(n, 3))) + q * .25; o = strands(p, d, -q, r.uniform(.045, .085, n), r.uniform(.016, .026, n), pal(cols)[r.choice(5, n, p=[.28, .3, .2, .1, .12])] * r.uniform(.8, 1.2, (n, 1)), leaf_mat(), .012, rings=4, seg=3, tip=.35, flat=.12, name="bush")
+        c = K.ball(.40, K.mat("#1c3510", .95), n=20); bpy.context.view_layer.update(); out.append(hide(join([o, c], "bush")))
+    return out
+
+
+def tree(loc, h=4.0, w=3.0, seed=0, parts=None):   # returns the crown points so that all trees can share one scatter
+    r = np.random.RandomState(seed); tubes([([(loc[0], loc[1], loc[2] - .3), (loc[0] + .05, loc[1], loc[2] + h * .3), (loc[0], loc[1], loc[2] + h * .75)], [.05 * h, .04 * h, .02 * h], "#5b4631")], timber_mat("#3a2c1e", "#7a6248"), 10)
+    n = 34; q = r.normal(size=(n, 3)); q /= np.linalg.norm(q, axis=1)[:, None]; q *= (r.rand(n) ** .4)[:, None]; return [(loc[0] + x * w / 2, loc[1] + y * w / 2, loc[2] + h * .64 + z * h * .33, r.uniform(.22, .38) * w) for x, y, z in q]
+
+
+def countryside(hedge=((3.2, 3.5), (16, 8.5)), hedge_h=1.25, trees=((9, 17, 5.5, 5.0), (14, 21, 6.5, 6.0), (4.2, 24, 6, 6)), seed=3):
+    """Field, hedge and trees behind the yard. hedge: corner points on the ground. trees: (x, y, height, width)."""
+    r = np.random.RandomState(seed); P = []
+    for (x0, y0), (x1, y1) in zip(hedge[:-1], hedge[1:]):
+        l = math.hypot(x1 - x0, y1 - y0); n = int(l * 9)
+        for i in range(n): t = r.rand(); x, y = lerp(x0, x1, t) + r.normal() * .16, lerp(y0, y1, t) + r.normal() * .16; P.append((x, y, float(ground_z(x, y)) + r.uniform(.1, .92) * hedge_h, r.uniform(.42, .72)))
+    for i, (x, y, h, w) in enumerate(trees): P += tree((x, y, float(ground_z(x, y))), h, w, i)
+    P = np.array(P); scatter(bush_patterns(), P[:, :3], r.uniform(0, 6.28, (len(P), 3)), P[:, 3], name="bushes")
+
+
+def ground(): 
+    a = np.unique(np.concatenate([np.linspace(-8, 8, 90), np.sign(np.linspace(-1, 1, 81)) * np.abs(np.linspace(-1, 1, 81)) ** 2.2 * 120])); X, Y = np.meshgrid(a, a, indexing="ij"); n = len(a); v = np.stack([X, Y, ground_z(X, Y)], -1).reshape(-1, 3); i, j = np.meshgrid(np.arange(n - 1), np.arange(n - 1), indexing="ij"); k = (i * n + j).ravel()
+    return mesh("ground", v, np.stack([k, k + n, k + n + 1, k + 1], 1).astype(np.int32), ground_mat())
+
+
+def sky(sun=(-.72, -.68, .95), power=4.6, fill=1.0, warm="#fff0d6", clouds=None, seed=3, turn=0.0, zoom=1.0, blue=("#9cc8ee", "#3f86d6", "#1f5fb8"), size=.6):
+    """Sun lamp and sky. sun: direction towards the sun. turn, zoom: which part of the clouds is in the picture. fill: how light the shadows are."""
+    l = bpy.data.lights.new("sun", "SUN"); l.energy, l.color, l.angle = power, col(warm), math.radians(size); o = link(bpy.data.objects.new("sun", l)); o.rotation_euler = Vector(sun).to_track_quat("Z", "Y").to_euler()
+    w = bpy.context.scene.world; t = w.node_tree; t.nodes.clear(); N = Nodes.__new__(Nodes); N.t = t; d = N.n("VectorMath", {0: N.n("TexCoord").outputs["Generated"]}, operation="NORMALIZE").outputs[0]; x, y, z = N.n("SeparateXYZ", {0: d}).outputs
+    im = bpy.data.images.load(str(cloud_plate(clouds, seed) if clouds else cloud_plate(seed=seed)), check_existing=True); az = N.math("ARCTAN2", x, y); el = N.math("ARCSINE", z); span = math.radians(50) / zoom
+    uv = N.n("CombineXYZ", {0: N.math("ADD", N.math("DIVIDE", az, span), .5 + turn), 1: N.math("DIVIDE", el, span * 720 / 1280)}).outputs[0]; tx = N.n("TexImage", {"Vector": uv}, image=im, extension="MIRROR", interpolation="Cubic")
+    base = ramp(N, z, [(0.0, blue[0]), (.22, blue[1]), (.62, blue[2])]); seen = mix(N, N.math("MULTIPLY", tx.outputs[1], N.n("MapRange", {0: el, 1: .0, 2: .10}, clamp=True).outputs[0]), base, tx.outputs[0]); hz = ramp(N, z, [(0.0, "#e8edf0"), (.09, "#ffffff")])
+    light = ramp(N, z, [(-.0, "#8f9a74"), (.02, "#d9e6ee"), (.5, "#7fb0e6"), (1.0, "#5d95dd")]); a = N.n("Background", {"Color": light, "Strength": fill}); b = N.n("Background", {"Color": seen, "Strength": 1.0}); m = N.n("MixShader", {0: N.n("LightPath").outputs[0], 1: a.outputs[0], 2: b.outputs[0]}); out = N.n("OutputWorld"); t.links.new(m.outputs[0], out.inputs[0]); return o
+
+
+# ================================================================ farmer
+SKIN, BLUSH, HAIR, DENIM, STITCH, BOOT = "#eda287", "#e4584c", "#6e3312", "#1f4f9e", "#e9b65a", "#1f5a34"
+
+
+class Tube:
+    """Sleeve or trouser leg that can be bent anew for every picture without building a new mesh."""
+    def __init__(s, m, parent=None, n=30, seg=28): s.n, s.seg = n, seg; i = np.arange(n - 1)[:, None] * seg; j = np.arange(seg)[None]; f = np.stack([i + j, i + (j + 1) % seg, i + seg + (j + 1) % seg, i + seg + j], -1).reshape(-1, 4); s.o = mesh("tube", np.random.rand(n * seg, 3), f.astype(np.int32), m, None, parent)
+    def set(s, pts, radii, side=(0, 0, 1)):
+        P = bez(pts, s.n); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; u = np.cross(T[0], side); u /= np.linalg.norm(u); a = np.arange(s.seg) * 2 * PI / s.seg; rr = np.interp(np.linspace(0, 1, s.n), np.linspace(0, 1, len(radii)), radii); l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; v, w = [], []
+        for i in range(s.n): u = u - T[i] * (u @ T[i]); u /= np.linalg.norm(u); q = np.cross(T[i], u); v.append(P[i] + rr[i] * (np.cos(a)[:, None] * u + np.sin(a)[:, None] * q)); w.append(np.stack([np.sin(a) * rr[0], -np.cos(a) * rr[0], a * 0 + l[i]], 1))
+        s.o.data.vertices.foreach_set("co", np.concatenate(v).astype(np.float32).ravel()); s.o.data.attributes["rest"].data.foreach_set("vector", np.concatenate(w).astype(np.float32).ravel()); s.o.data.update(); return P, T
+
+
+def turn(yaw=0, nod=0, tilt=0): return np.array((Matrix.Rotation(math.radians(yaw), 3, "Z") @ Matrix.Rotation(math.radians(nod), 3, "X") @ Matrix.Rotation(math.radians(tilt), 3, "Y")))
+def place(o, R, p): m = Matrix(np.asarray(R).tolist()).to_4x4(); m.translation = Vector([float(k) for k in p]); o.matrix_world = m
+
+
+class Farmer:
+    """The farmer. Everything about a pose is in .p, everything about the face in .f; both can be blended between two pictures.
+
+    pose(at=(x, y), yaw=degrees he faces (0 = towards -y, + = to his left), lean=forward, side=to his left, low=how far the hips sink,
+         head=(turn, nod, tilt) from his body, or look_at=(x, y, z) for the head,
+         hand_l / hand_r = (point the palm touches, direction the palm pushes, direction of the fingers) or None = hanging,
+         foot_l / foot_r = (x, y, toe direction in degrees, height, heel up in degrees) or None = standing, elbow_l / elbow_r = where the elbow points)
+    face(look=(x, y) from -1 to 1 seen from the front, wide=size of the eyes, lid=0 open to 1 shut, brow=(height, worry), mouth="grimace" | "flat" | "smile" | "sad" | "oh", drops=sweat)"""
+    REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None)
+    FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0)
+
+    def __init__(s, shirt=("#c3201c", "#3a0d14", "#f4dfae"), denim=DENIM, boots=BOOT, head_size=1.12, h=.0065):
+        s.p, s.f, s.k, h = dict(s.REST), dict(s.FACE), head_size, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth = []
+        s.torso, s.head = empty(), empty(); s._torso(denim, h); s._head(h); s.hands, s.boots, s.arms, s.legs, s.cuffs = {}, {}, {}, {}, {}
+        for q, sg in (("l", 1), ("r", -1)):
+            s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim), seg=32); s.cuffs[q] = K.lathe([(.086, -.035), (.103, -.032), (.106, 0), (.103, .032), (.084, .035)], s.sleeve, n=32)
+        s.face(); s.pose()
+
+    # ---- body
+    def _torso(s, denim, h):
+        B = Clay("#c3201c"); B.add(ell((0, -.045, .74), (.400, .405, .335))); B.add(rbox((0, .0, .98), (.345, .235, .20), .17), k=.16); s.body = B
+        o = B.mesh(s.shirt, h * 1.2, s.torso, "shirt"); D = Clay(denim); up = lambda P: P[:, 2]; g = free(lambda P: B.field(P) - .016, [-.5, -.5, .3], [.5, .5, 1.3])
+        bibz = lambda P: np.where(P[:, 1] < 0, 1.02, .93); w_ = lambda P: np.where(P[:, 1] < 0, .205, .17)
+        def region(P):   # trousers up to the waist, a bib in front, a smaller piece at the back, two straps
+            z = up(P); x = np.abs(P[:, 0]); waist = z - (.80 + .03 * np.cos(np.arctan2(P[:, 0], -P[:, 1]))); bib = np.maximum(z - bibz(P), x - w_(P) - .10 * np.clip(.95 - z, 0, 1)); k = np.clip((P[:, 1] + .20) / .40, 0, 1); strap = np.maximum(np.abs(x - lerp(.165, .085, k)) - .034, .9 - z)
+            return K.smin(K.smin(waist, bib, .05)[0], strap, .01)[0]
+        D.add(both(g, free(region, [-.5, -.5, .3], [.5, .5, 1.3])), denim)
+        edge = lambda P: np.abs(region(P) + .014) - .0036
+        D.tint(free(edge, [-.5, -.5, .3], [.5, .5, 1.3]), STITCH, .0025, .9)   # stitching along every edge
+        for z0 in (.805,): D.tint(free(lambda P: np.maximum(np.abs(up(P) - .775) - .0034, 0 * P[:, 0]), [-.5, -.5, .3], [.5, .5, 1.3]), STITCH, .002, .7)
+        for o_ in (-.012, .012): D.tint(free(lambda P, o_=o_: np.maximum(np.maximum(np.abs(P[:, 1] - o_ + .02) - .0030, .06 - np.abs(P[:, 0])), P[:, 2] - .775), [-.5, -.5, .3], [.5, .5, 1.3]), STITCH if o_ > 0 else "#173c7c", .0025, .85)   # side seam
+        D.mesh(denim_mat(), h * 1.1, s.torso, "dungarees"); brass = K.mat("#d9a33a", .28, 1.0)
+        for sg in (-1, 1): y = B.front(sg * .165, .975); K.lathe([(.001, .014), (.018, .013), (.028, .006), (.030, 0), (.001, -.01)], brass, (sg * .165, float(y) - .020, .975), (PI / 2, 0, 0), s.torso, 24)
+        P = Clay(denim); fr = free(lambda P_: B.field(P_) - .030, [-.5, -.5, .3], [.5, .5, 1.3]); P.add(both(fr, rbox((0, -.4, .87), (.105, .4, .075), .025)), denim); P.tint(free(lambda P_: np.abs(rbox((0, -.4, .87), (.105, .4, .075), .025).f(P_) + .011) - .0034, [-1] * 3, [1.5] * 3), STITCH, .0025, .9); P.mesh(denim_mat(), h, s.torso, "pocket")
+        Q = Clay(denim)
+        for sg in (-1, 1): Q.add(both(fr, rbox((sg * .17, .4, .66), (.085, .4, .085), .025)), denim)
+        Q.tint(free(lambda P_: np.minimum(*[np.abs(rbox((sg * .17, .4, .66), (.085, .4, .085), .025).f(P_) + .011) for sg in (-1, 1)]) - .0034, [-1] * 3, [1.5] * 3), STITCH, .0025, .9); Q.mesh(denim_mat(), h, s.torso, "back pockets")
+        C = Clay("#c3201c"); C.add(K.ring((0, -.02, 1.150), .150, .038, (.10, 0, 0), (1.12, .95))); C.mesh(s.shirt, h, s.torso, "collar")
+
+    # ---- head: origin at the bottom of the head
+    def _head(s, h):
+        H = Clay(SKIN); H.add(rbox((0, 0, .275), (.292, .245, .280), .165, taper=.05)); H.near = 0; h0 = H.ops[0][1]
+        for sg in (-1, 1): H.add(ell((sg * .175, -.175, .155), (.105, .085, .085)), k=.09); H.add(ell((sg * .300, .02, .245), (.040, .062, .080), (0, 0, -sg * .25)), k=.02); H.cut(ell((sg * .336, -.012, .248), (.022, .034, .050)), "#d98a6c", k=.02)
+        for sg in (-1, 1): H.tint(free(lambda P, sg=sg: np.linalg.norm((P - [sg * .195, -.25, .165]) / [1, 2, .8], axis=1) - .040, [-1] * 3, [1] * 3), BLUSH, .11, .75)
+        s.H = H; g = s.head; s.skin = vinyl(None, .42, .18, .22); H.mesh(s.skin, h, g, "head")
+        nose = Clay("#e88d70"); nose.add(ell((0, -.285, .225), (.064, .060, .056))); nose.tint(ell((0, -.33, .215), (.05, .03, .04)), "#e06a55", .06, .7); nose.mesh(s.skin, h * .8, g, "nose")
+        hair = vinyl(HAIR, .5, .1); M = Clay(HAIR)
+        for sg in (-1, 1): M.add(K.path([(sg * .012, -.262, .180), (sg * .065, -.262, .176), (sg * .118, -.245, .152), (sg * .150, -.226, .150)], [.024, .035, .024, .008], .01), k=.012)
+        M.bump(lambda P: .0035 * np.sin(np.abs(P[:, 0]) * 210 + P[:, 2] * 150)); M.mesh(hair, h * .7, g, "moustache")
+        W = Clay(HAIR); lo = lambda P: .215 + .05 * np.clip((P[:, 1] + .05) / -.10, 0, 1); reg = lambda P: np.maximum(np.maximum(-(P[:, 1] + .085), lo(P) - P[:, 2]), P[:, 2] - .56); W.add(both(free(lambda P: H.field(P) - .017, [-.4] * 3, [.4, .4, .6]), free(reg, [-.4, -.1, .15], [.4, .4, .58])))
+        for sg in (-1, 1): W.cut(ell((sg * .33, .02, .235), (.16, .078, .100)), k=.012)   # room for the ear
+        W.bump(lambda P: .0028 * np.sin(np.arctan2(P[:, 0], P[:, 1] - .02) * 74 + 1.2 * np.sin(P[:, 2] * 30))); W.mesh(vinyl(HAIR, .62, 0), h * .8, g, "hair")
+        # flat cap: soft crown pulled forward over a stiff peak
+        C = Clay("#38452c"); C.add(ell((0, .035, .545), (.322, .295, .115), (-.10, 0, 0))); C.add(ell((0, -.115, .565), (.262, .185, .080), (.10, 0, 0)), k=.07); C.cut(free(lambda P: P[:, 2] - (.505 - .10 * P[:, 1]), [-1] * 3, [1] * 3), k=.02)
+        C.bump(lambda P: .004 * np.cos(np.arctan2(P[:, 0], P[:, 1]) * 8) * np.clip((P[:, 2] - .55) / .1, 0, 1)); tw = tweed_mat(); C.mesh(tw, h, g, "cap"); s.brim = Clay("#38452c")
+        def peak(P): x, y, z = P.T; yy = y + .195; zz = z - (.536 - .20 * np.clip(-yy, -.05, 1) - .60 * x * x); q = np.sqrt((x / .232) ** 2 + (np.minimum(yy, 0) / .175) ** 2) - 1; return np.maximum(np.maximum(q * .15, yy - .10), np.abs(zz) - .012) - .004
+        s.brim.add(free(peak, [-.27, -.42, .38], [.27, -.05, .57])); s.brim.mesh(tw, h * .8, g, "peak"); K.ball((.022, .022, .014), tw, (0, .03, .668), parent=g, n=20)
+        s.eyes, s.pupils, s.glints, s.lids, s.brows = [], [], [], [], []; wh = K.mat("#fffdfa", .16, coat=.6, emit=.10); bl = K.mat("#040404", .16, coat=.4, spec=.3); gl = glow_mat("#ffffff", 1.6)
+        for sg in (-1, 1):
+            e = empty((sg * .108, -.222, .300), (0, 0, sg * .10), g); s.eyes.append(e); K.ball((.083, .046, .098), wh, parent=e, n=48); s.pupils.append(K.ball(1, bl, parent=e, n=32)); s.glints.append(K.ball(.0095, gl, parent=e, n=12)); L = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = L.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d98e70"), 1), (len(L.data.vertices), 1)).astype(np.float32).ravel()); s.lids.append(L)
+            b = empty((0, 0, 0), parent=g); tb = Clay(HAIR); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
+        s.sweat = []
+
+    def _hand(s, sg, h):
+        c = Clay(SKIN); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.03, 0), (0, .05, 0), .050, .048), k=.03)
+        for i, l in enumerate((.052, .066, .062, .044)): x = sg * (.050 - i * .033); c.add(cap((x * .95, .12, 0), (x * 1.18, .138 + l, -.004), .0235, .0205), k=.012)
+        c.add(cap((sg * .045, .05, -.004), (sg * .108, .115, -.008), .028, .022), k=.02); c.tint(ell((0, .21, 0), (.12, .035, .06)), "#e98d70", .05, .5); return c.mesh(s.skin, h * .8, None, "hand")
+
+    def _boot(s, color, h):
+        c = Clay(color); c.add(cap((0, .02, .07), (0, .015, .30), .096, .118)); c.add(ell((0, -.085, .070), (.098, .170, .080)), k=.06); c.add(ell((0, .03, .06), (.092, .10, .07)), k=.05); c.cut(free(lambda P: P[:, 2] - .034, [-1] * 3, [1] * 3), k=.004)
+        c.tint(K.ring((0, .015, .285), .118, .016), "#17402a", .003); c.cut(cap((0, .015, .27), (0, .015, .5), .100, .108), "#0d1f15", k=.008); o = c.mesh(vinyl(None, .22, .7), h, None, "boot")
+        q = Clay("#141614"); q.add(both(free(lambda P: np.maximum(np.abs(P[:, 2] - .019) - .015, -9), [-.13, -.28, 0], [.13, .15, .04]), free(lambda P: np.minimum(ell((0, -.085, .02), (.104, .178, .2)).f(P * [1, 1, 0] + [0, 0, .02]), ell((0, .03, .02), (.098, .106, .2)).f(P * [1, 1, 0] + [0, 0, .02])), [-.13, -.28, 0], [.13, .15, .04]))); q.mesh(vinyl("#141614", .6, 0), h, o, "sole")
+        b = K.box((.010, .026, .034), K.mat("#b9bcc0", .3, 1.0), (.124, .0, .235), parent=o, bev=.004); st = Clay("#17402a"); st.add(both(free(lambda P: cap((0, .02, .07), (0, .015, .30), .096, .118).f(P) - .007, [-.15, -.15, .2], [.15, .15, .27]), rbox((.1, .0, .235), (.10, .075, .011), .004))); st.mesh(vinyl("#143a24", .3, .5), h * .8, o, "strap"); return o
+
+    # ---- put everything in place
+    def pose(s, **kw):
+        p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); Y = turn(p["yaw"]); at = V(*p["at"], float(ground_z(*p["at"])) + p["z"]); hip = V(0, 0, .50); R = Y @ turn(0, p["lean"], p["side"]); T = lambda q: at + Y @ (hip - [0, 0, p["low"]]) + R @ (V(q) - hip); place(s.torso, R, T((0, 0, 0)))
+        n = T((0, -.03, 1.135)) + [0, 0, .045 * min(1, abs(p["lean"]) / 25)]
+        if p["look_at"] is not None: d = unit(V(p["look_at"]) - n - [0, 0, .25 * s.k]); yaw = math.degrees(math.atan2(d[0], -d[1])); HR = turn(yaw + p["head"][0], -math.degrees(math.asin(d[2])) + p["head"][1], p["head"][2])
+        else: HR = turn(p["yaw"] + p["head"][0], p["head"][1], p["head"][2])
+        place(s.head, HR * s.k, n)
+        for q, sg in (("l", 1), ("r", -1)):
+            f = p["foot_" + q] or (*(at + Y @ V(sg * .17, .0, 0))[:2], p["yaw"] + sg * 14, 0, 0); f = tuple(f) + (0,) * (5 - len(f)); BR = turn(f[2]) @ turn(0, f[4]); toe = BR @ V(0, -.16, 0); b0 = V(f[0], f[1], float(ground_z(f[0], f[1])) + f[3]) - (V(0, 0, toe[2]) if f[4] else 0); place(s.boots[q], BR, b0)
+            a, c = T((sg * .150, -.02, .70)), b0 + BR @ V(0, .015, .255); mid = (a + c) / 2 + Y @ V(sg * .02, -.05, 0); s.legs[q].set([a, a * .6 + c * .4 + (mid - (a + c) / 2), c], [.200, .185, .150, .118, .104], Y @ V(0, -1, 0))
+            sh = T((sg * .225, .0, .985)); hd = p["hand_" + q]
+            if hd is None: w = T((sg * .47, -.03, .60)); HRt = frame_(palm=Y @ V(-sg, 0, 0), finger=Y @ V(0, -.15, -1)); wrist = w; hint = Y @ V(sg * .3, .3, 0)
+            else: HRt = frame_(palm=V(hd[1]), finger=V(hd[2])); wrist = V(hd[0]) - HRt @ V(0, .088, -.038) * 1.32; hint = Y @ V(sg * .4, .1, -1)
+            if p["elbow_" + q] is not None: hint = V(p["elbow_" + q])
+            place(s.hands[q], HRt * 1.32, wrist); L = .60; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .85; back = wrist - HRt @ V(0, .005, 0)
+            P, Tn = s.arms[q].set([sh, el, back], [.135, .108, .090], Y @ V(0, .3, 1)); place(s.cuffs[q], K.frame(y=np.cross(Tn[-1], [.3, .1, .9]), z=Tn[-1]), P[-1] - Tn[-1] * .02)
+        bpy.context.view_layer.update(); return s
+
+    def face(s, **kw):
+        f = s.f; bad = set(kw) - set(f); assert not bad, bad; f.update(kw); lx, lz = f["look"]; pr = .036 * f["pupil"]
+        for i, sg in enumerate((-1, 1)):
+            e = s.eyes[i]; e.scale = (f["wide"],) * 3; x, z = lx * .040, lz * .048; y = -.046 * math.sqrt(max(0, 1 - (x / .083) ** 2 - (z / .098) ** 2)); nr = unit(V(x / .083 ** 2, y / .046 ** 2, z / .098 ** 2)); s.pupils[i].location = (x, y + .004, z); s.pupils[i].scale = (pr, .009, pr * 1.08); s.pupils[i].rotation_euler = (math.asin(np.clip(-nr[2], -1, 1)) * -1, 0, math.atan2(nr[0], -nr[1])); s.glints[i].location = (x + .012, y - .009, z + .015)
+            L = s.lids[i]; L.hide_render = f["lid"] <= 0; L.location = (0, .006, .185 * (1 - f["lid"])); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .112, -.262, .420 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
+        for o in s._mouth: bpy.data.objects.remove(o)
+        s._mouth = s._make_mouth(f["mouth"])
+        for o in s.sweat: bpy.data.objects.remove(o)
+        s.sweat = []; N = K.mat("#bfe9ff", .06, trans=.25, ior=1.33, coat=1.0, emit=.10)
+        for x, y, z, r in [(-.246, -.190, .375, .027), (.268, -.140, .345, .026), (.250, -.190, .225, .018)][:f["drops"]]: s.sweat.append(lathe([(.0005, r * 2.6), (r * .28, r * 1.7), (r * .75, r * .7), (r, 0), (r * .8, -r * .62), (r * .4, -r * .93), (.0005, -r)], N, (x, y, z), parent=s.head, n=20))
+        return s
+
+    def _make_mouth(s, kind, z=.090):
+        out = []; H = s.H; dark = "#4a1210"; bd = ([-.3, -.4, 0], [.3, -.05, .25]); shell = lambda g: free(lambda P: H.field(P) - g, *bd); m = vinyl(None, .3, .4)
+        if kind == "grimace":   # clenched teeth, corners pulled wide and down
+            def shape(P, w=.112, h=.034, r=.030): x, y, q = P.T; zz = q - (z - 1.4 * x * x); a = np.abs(np.stack([x, zz], 1)) - [w - r, h - min(r, h * .95)]; r = min(r, h * .95); return np.sqrt((np.maximum(a, 0) ** 2).sum(1)) + np.minimum(a.max(1), 0) - r
+            A = Clay(dark); A.add(both(shell(.004), free(lambda P: shape(P, .124, .046, .04), *bd)), dark); out.append(A.mesh(m, .0035, s.head, "lips"))
+            B = Clay("#fffdf6"); B.add(both(shell(.010), free(shape, *bd)), "#fffdf6", k=.006); B.tint(free(lambda P: np.minimum(np.abs(P[:, 2] - (z - 1.4 * P[:, 0] ** 2)) - .0022, np.abs((P[:, 0] / .036 + .5) % 1 - .5) * .036 - .0016), *bd), "#6b2a24", .0022, .9); out.append(B.mesh(vinyl(None, .18, .6), .0028, s.head, "teeth"))
+        elif kind == "oh":
+            for g, r, c in ((.004, 1.0, dark), (.007, .72, "#1a0505")): A = Clay(c); A.add(both(shell(g), free(lambda P, r=r: (np.sqrt((P[:, 0] / .045) ** 2 + ((P[:, 2] - z) / .050) ** 2) - r) * .045, *bd)), c); out.append(A.mesh(m, .0035, s.head, "mouth"))
+        else:
+            k = {"flat": 0, "smile": 3.2, "sad": -3.0}[kind]; xs = np.linspace(-.085, .085, 15); zz = z - .006 + k * xs ** 2 - (.012 if k > 0 else -.008 if k < 0 else 0); y = H.front(xs, zz); out.append(tubes([(np.stack([xs, y + .001, zz], 1), np.r_[.005, np.full(13, .0085), .005], dark)], m, 10, s.head))
+        return out
+
+
+def frame_(palm, finger): y = unit(finger); z = -unit(palm); z = unit(z - y * (z @ y)); return np.stack([np.cross(y, z), y, z], 1)
+
+
+# ================================================================ picture
+def render(out, w=1080, h=1920, samples=48, scale=1.0, exposure=.68, threads=2, look_="Medium High Contrast", view="Filmic", bounces=4, noise_limit=.03, bloom=.22, sat=1.12, crop=None):
+    """One picture, denoised. crop: (left, top, right, bottom) in shares of the picture, for a close look. Returns the seconds it took."""
+    import time
+    s = bpy.context.scene; r = s.render; r.use_border = r.use_crop_to_border = bool(crop)
+    if crop: r.border_min_x, r.border_max_y, r.border_max_x, r.border_min_y = crop[0], 1 - crop[1], crop[2], 1 - crop[3]
+    r.engine = "CYCLES"; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, int(scale * 100); r.threads_mode, r.threads = "FIXED", threads; c = s.cycles
+    c.samples, c.use_adaptive_sampling, c.adaptive_threshold, c.adaptive_min_samples = samples, True, noise_limit, 5; c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = bounces, 2, 2, 4, 8; c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 3, False, False
+    c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"; c.use_light_tree = False; r.use_persistent_data = True; v = s.view_settings; v.view_transform = view; names = [q.identifier for q in v.bl_rna.properties["look"].enum_items]
+    for k in (f"{view} - {look_}", look_, "None"):
+        try: v.look = k; break
+        except TypeError: pass
+    v.exposure = exposure; r.image_settings.file_format, r.image_settings.color_mode = "PNG", "RGB"; r.filepath = str(out); t = time.time(); bpy.ops.render.render(write_still=True); t = time.time() - t; K.grade(out, bloom, sat, .08); print(f"RENDER {Path(out).name} {t:.1f}s", flush=True); return t
+
+
+def caption(src, words, out, y=1363, size=118, font=None):
+    """Channel caption: heavy white round capitals with a thick black edge, middle at 71 % of the height."""
+    import subprocess
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    f = Path(font or K.FONTS / "Baloo2-Variable.ttf")
+    if not f.exists():   # the channel font was taken out of the working tree but is still in the history of the repo
+        f = CACHE / "Baloo2-Variable.ttf"; f.parent.mkdir(parents=True, exist_ok=True)
+        if not f.exists(): f.write_bytes(subprocess.run(["git", "-C", str(K.ROOT), "show", "95983247:assets/fonts/Baloo2-Variable.ttf"], check=True, capture_output=True).stdout)
+    im = Image.open(src).convert("RGBA"); k = im.width / 1080; t = ImageFont.truetype(str(f), int(size * k)); t.set_variation_by_axes([800]); b = t.getbbox(words, anchor="ls"); yy = y * k - (b[1] + b[3]) / 2; lay = Image.new("RGBA", im.size); ImageDraw.Draw(lay).text((im.width / 2, yy), words, font=t, fill="#ffffff", anchor="ms", stroke_width=int(13 * k), stroke_fill="#0c0a10")
+    sh = Image.new("RGBA", im.size); sh.paste((0, 0, 0, 130), (0, int(8 * k)), lay.getchannel("A").point(lambda q: q * 130 // 255)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9 * k))); im.alpha_composite(lay); im.convert("RGB").save(out, **({"quality": 90} if str(out).endswith("jpg") else {})); return out
