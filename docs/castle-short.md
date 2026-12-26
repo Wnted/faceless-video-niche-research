@@ -136,7 +136,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 9. 10.72 to 11.50 (23 frames, move ends at 11.13) "not a word,"
 - **From:** `castle-shots.md` 19
 - **In it:** Face and bell, nothing else. His face half the width; left of it, in front of everything, the bell, 1.6 times as large as in 6 on its own bracket; over his cap the plate with tick and STAYS. The rest of the board is hidden behind him.
-- **Camera:** 2.2 m away, 1.52 m high, looking up 5 degrees, 16 cm nearer during the move. `cam (0.33, -4.68, 1.52) aim (0.33, -2.4, 1.74) lens 33`. Farmer (0.60, -2.52), hook of the bell (0.015, -2.70, 1.79)
+- **Camera:** 2.2 m away, 1.52 m high, looking up 5 degrees, 16 cm nearer during the move. `cam (0.38, -4.68, 1.52) aim (0.38, -2.4, 1.74) lens 33`. Farmer (0.60, -2.52), hook of the bell (0.045, -2.70, 1.79)
 - **Move:** The bell swings out wide, STAYS and the tick light up (10.78). His head and eyes fly round to it, his fist shuts on it (10.97), brass shows above and below; he turns back to us and at 11.12 the other hand lays a finger on his lips. Hold.
 - **Face:** grin, then eyes wide, brows up, "oh"
 - **Sound:** DING at 10.78, choked at 10.97, then silence
