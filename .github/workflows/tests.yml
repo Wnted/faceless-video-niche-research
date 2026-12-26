@@ -22,3 +22,7 @@ jobs:
       - run: pip install -q -r requirements.txt pytest pyyaml fpdf2 pypdf pypdfium2
       - run: bash tools/run_tests.sh
         env: {PART: "${{ matrix.part }}/4"}
+      - name: Our own copy of the voice files still arrives (the maker's page is shut out here)
+        if: always() && matrix.part == 1
+        run: bash scripts/get_voice.sh
+        env: {VOICE_ROOT: "${{ runner.temp }}", VOICE_MAKER: "https://localhost/shut-out"}
