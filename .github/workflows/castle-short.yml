@@ -1,0 +1,73 @@
+name: castle-short
+# The short castle film (docs/castle-short.md, src/castle_film.py --film short) at 720x1280 on about 20 free machines at once; each draws an equal share of the frames, the last job joins them with voice, captions and sounds.
+# Only by hand: gh api repos/OWNER/REPO/actions/workflows/castle-short.yml/dispatches -f ref=sprint/build-story -F 'inputs[pictures]=12c' -F 'inputs[draft]=yes'. Never uploads anything: the result is the artifact "castle-short" (mp4 and contact sheet).
+# The same file stands on main, or it could not be started by hand. Change both.
+on:
+  workflow_dispatch:
+    inputs:
+      pictures: {description: "Pictures as in the plan, with commas (1,2,12c); all = the whole film", default: "all"}
+      draft: {description: "yes = few samples, to look at the movement; no = final quality", type: choice, options: ["yes", "no"], default: "no"}
+      parts: {description: "Machines at once", default: "20"}
+permissions: {contents: read}
+concurrency: {group: "castle-short-${{ github.run_id }}"}
+env: {BRANCH: "${{ github.ref_name == 'main' && 'sprint/build-story' || github.ref_name }}"}   # the film lives on its own branch
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {parts: "${{ steps.p.outputs.parts }}", sha: "${{ steps.p.outputs.sha }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ env.BRANCH }}"}
+      - id: p
+        env: {PICTURES: "${{ inputs.pictures }}", N: "${{ inputs.parts }}"}
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          h = re.findall(r"^### (\d+[a-z]?)\. [\d.]+ to [\d.]+ \((\d+) frames", open("docs/castle-short.md").read(), re.M); q = os.environ["PICTURES"].replace(" ", ""); names = [a for a, _ in h] if q == "all" else q.split(",")
+          assert names and set(names) <= {a for a, _ in h}, names
+          frames = sum(int(n) for a, n in h if a in names); n = max(1, min(int(os.environ["N"]), 20, -(-frames // 5)))   # at least five frames a machine: building the yard costs as much as one or two
+          print("parts=" + json.dumps(list(range(n))))
+          P
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  frames:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy: {fail-fast: false, max-parallel: 20, matrix: {part: "${{ fromJSON(needs.plan.outputs.parts) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.plan.outputs.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: APT_LIMITS="200 300" bash scripts/apt_install.sh libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+      - run: pip install -q bpy==5.3.1 numpy pillow scipy
+      - env: {PICTURES: "${{ inputs.pictures }}", DRAFT: "${{ inputs.draft }}", PART: "${{ matrix.part }}/${{ strategy.job-total }}", CASTLE_FRAMES: "${{ github.workspace }}/frames"}
+        shell: bash
+        run: |
+          mkdir -p frames; A=(render --film short --threads "$(nproc)" --part "$PART"); [ "$PICTURES" = all ] || A+=(--shots "${PICTURES// /}"); [ "$DRAFT" = no ] || A+=(--samples 4 --noise .2)
+          set -o pipefail; python src/castle_film.py "${A[@]}" 2>&1 | { grep -v -E "Saved|WARN|^RENDER|^$" || true; }
+          find frames -name 'base.png' -delete; find frames -name 'last.png' -delete
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.part }}", path: frames, retention-days: 7, if-no-files-found: error}
+  film:
+    needs: [plan, frames]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ needs.plan.outputs.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: APT_LIMITS="200 300" bash scripts/apt_install.sh ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 && pip install -q bpy==5.3.1 numpy pillow scipy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - env: {PICTURES: "${{ inputs.pictures }}", CASTLE_FRAMES: "${{ github.workspace }}/frames"}
+        shell: bash
+        run: |
+          [ -f assets/fonts/Baloo2-Variable.ttf ] || git fetch -q --depth 1 origin 9598324779edec6b7c15cd878509408c482b1c34
+          A=(join --film short --out out/castle-short.mp4); [ "$PICTURES" = all ] || A+=(--shots "${PICTURES// /}")
+          set -o pipefail; python src/castle_film.py "${A[@]}" 2>&1 | { grep -v -E "WARN|^$" || true; }
+          for f in out/*.mp4; do ffmpeg -v error -y -i "$f" -vf "fps=3,scale=270:-1,tile=8x14" -frames:v 1 "${f%.mp4}.jpg"; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: castle-short, path: out, retention-days: 30, if-no-files-found: error}
