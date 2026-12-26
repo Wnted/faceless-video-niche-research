@@ -9284,7 +9284,7 @@
    ],
    "questions": [
     {
-     "q": "Which character?",
+     "q": "Who is this?",
      "a": "Mario",
      "difficulty": "easy",
      "img": {
@@ -9362,7 +9362,7 @@
      ]
     },
     {
-     "q": "Which character?",
+     "q": "Who am I?",
      "a": "Robin Hood",
      "difficulty": "easy",
      "img": {
@@ -9414,7 +9414,7 @@
      ]
     },
     {
-     "q": "Name the character.",
+     "q": "Who is this?",
      "a": "Goldilocks",
      "difficulty": "medium",
      "img": {
@@ -9540,7 +9540,7 @@
      ]
     },
     {
-     "q": "Name the character.",
+     "q": "Who am I?",
      "a": "Mickey Mouse",
      "difficulty": "medium",
      "img": {
@@ -9567,7 +9567,7 @@
      ]
     },
     {
-     "q": "Which character?",
+     "q": "Who is this?",
      "a": "Achilles",
      "difficulty": "hard",
      "img": {
@@ -9580,7 +9580,7 @@
      ]
     },
     {
-     "q": "Name the character.",
+     "q": "Who am I?",
      "a": "Hannibal Lecter",
      "difficulty": "hard",
      "img": {
@@ -9606,7 +9606,7 @@
      ]
     },
     {
-     "q": "Which character?",
+     "q": "Who is this?",
      "a": "Edward Cullen",
      "difficulty": "hard",
      "img": {
@@ -9645,7 +9645,7 @@
      ]
     },
     {
-     "q": "Which character?",
+     "q": "Who am I?",
      "a": "Yoda",
      "difficulty": "hard",
      "img": {
@@ -9658,7 +9658,7 @@
      ]
     },
     {
-     "q": "Name the character.",
+     "q": "Who is this?",
      "a": "Gandalf",
      "difficulty": "hard",
      "img": {

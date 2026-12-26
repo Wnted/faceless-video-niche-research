@@ -131,11 +131,16 @@ GRIDS = [2, 3, 3, 4, 4, 5, 5]  # tiles per side
 NOT_ME = {("us", "vflip"), ("us", "turn"), ("at", "swap"), ("lb", "missing"), ("et", "missing")}
 
 
-# Levels 1 and 2: well-known flags with a change that jumps out (odd_flags.py leaves these out as too easy). Picked by eye from all 130, 24 Dec 2026.
+# Levels 1 and 2: well-known flags with a change that jumps out (odd_flags.py leaves these out as too easy). Picked by eye from all 130, 24 and 26 Dec 2026.
+# Left out: Turkey swapped (the Red Crescent), Ukraine, Israel and Vietnam changed (read as a statement), pairs whose two tricks give the same picture.
 EASY = [[("ca", "swap"), ("de", "vflip"), ("fr", "mirror"), ("it", "mirror"), ("br", "swap"), ("jp", "swap"), ("es", "swap"), ("mx", "mirror"), ("nl", "vflip"),
-         ("pt", "mirror"), ("ar", "swap"), ("za", "mirror"), ("co", "vflip"), ("ro", "mirror"), ("be", "mirror")],
+         ("pt", "mirror"), ("ar", "swap"), ("za", "mirror"), ("co", "vflip"), ("ro", "mirror"), ("be", "mirror"),
+         ("cn", "swap"), ("dk", "swap"), ("gr", "swap"), ("de", "swap"), ("it", "swap"), ("fr", "swap"), ("gb", "swap"), ("pe", "swap"), ("us", "swap"),
+         ("se", "swap"), ("mx", "swap"), ("in", "vflip"), ("be", "swap"), ("nl", "swap"), ("za", "swap")],
         [("us", "mirror"), ("au", "mirror"), ("se", "mirror"), ("cl", "mirror"), ("pk", "mirror"), ("cu", "mirror"), ("my", "mirror"), ("fi", "mirror"),
-         ("gr", "mirror"), ("nz", "mirror"), ("dk", "mirror"), ("cz", "mirror"), ("sk", "mirror"), ("no", "mirror")]]
+         ("gr", "mirror"), ("nz", "mirror"), ("dk", "mirror"), ("cz", "mirror"), ("sk", "mirror"), ("no", "mirror"),
+         ("cl", "swap"), ("fi", "swap"), ("pk", "swap"), ("my", "swap"), ("cu", "swap"), ("ve", "swap"), ("hr", "swap"), ("cz", "vflip"), ("ma", "swap"),
+         ("bd", "swap"), ("ie", "swap"), ("pt", "swap"), ("ph", "mirror"), ("sn", "mirror"), ("ke", "swap"), ("qa", "swap"), ("eg", "vflip")]]
 
 
 def easy_flag(code, kind):
@@ -144,8 +149,11 @@ def easy_flag(code, kind):
 
 
 def stretched(img, axis, d):
-    """The flag with its first third (left for "x", top for "y") made wider by the share d and the rest squeezed: a stripe is too wide, a cross or an
-    emblem stands off its place."""
+    """The flag with its first third (left for "x", top for "y") or its last third (right for "x2", bottom for "y2") made wider by the share d and the
+    rest squeezed: a stripe is too wide, a cross or an emblem stands off its place."""
+    if axis[1:]:
+        turn = Image.FLIP_LEFT_RIGHT if axis[0] == "x" else Image.FLIP_TOP_BOTTOM
+        return stretched(img.transpose(turn), axis[0], d).transpose(turn)
     n = img.width if axis == "x" else img.height; a, b = round(n / 3), round(n * (1 / 3 + d)); o = Image.new("RGB", img.size)
     box = (lambda s, e: (s, 0, e, img.height)) if axis == "x" else (lambda s, e: (0, s, img.width, e))
     size = (lambda k: (k, img.height)) if axis == "x" else (lambda k: (img.width, k))
@@ -159,13 +167,15 @@ WIDE = [i / 100 for i in range(8, 21)]  # under 8% of the flag the shift is a fe
 def wide_pool():
     """Stretched flags, one for each direction a flag allows, spread over the four hard levels. The flags with sacred text stay as they are."""
     out = []; full = [0, 0, 0, 0]; bands = [(27, 32), (22, 27), (18, 22), (14, 18)]
-    for c in F.NAMES:
+    for axes in (("x", "y"), ("x2", "y2")):
+      for c in F.NAMES:
         if c in F.SACRED: continue
         img = F.load(c, (F.TW * 2, F.TH * 2)).convert("RGB")
-        for ax in "xy":
+        for ax in axes:
             fit = {}
             for d in WIDE:
                 v = F.visibility(img, stretched(img, ax, d))
+                if ax == "x2" and v < 18: continue  # looked at in the real 5 x 5 frame: the wheel of India, the crest of Spain, nobody sees it
                 for k, (lo, hi) in enumerate(bands):
                     if lo <= v < hi: fit[k] = (d, v)  # the widest stretch of the band: the clearest to the eye
             if not fit: continue
@@ -206,15 +216,18 @@ def flag_rounds(rng):
     pool = flag_pool(); h = _history("flags"); out = []
     for lv in (0, 1):
         ok = [x for x in EASY[lv] if x[0] not in {r["code"] for r in out}]; rng.shuffle(ok)
-        out.append(easy_flag(*min(ok, key=lambda x: f"{x[0]}:{x[1]}" in h)))
+        out.append(easy_flag(*min(ok, key=lambda x: h.index(":".join(x)) + 1 if ":".join(x) in h else 0)))  # never shown first, then the oldest
     bands = [(26, 45), (23, 32), (20, 28), (17, 24), (14, 20)]  # visibility: easy to see -> barely
-    for lo, hi in bands:
+    for b, (lo, hi) in enumerate(bands):
         used, kinds = {x["code"] for x in out}, [x["kind"] for x in out]
         ok = [r for r in pool if r["code"] not in used]
         hi = min(hi, out[-1]["vis"] - 0.5)  # never easier to see than the level before
         ok = [r for r in ok if lo <= r["vis"] <= hi] or [min(ok, key=lambda r: abs(r["vis"] - (lo + hi) / 2))]
         rng.shuffle(ok)
-        out.append(min(ok, key=lambda r: (r["kind"] == "shade" and kinds.count("shade") > 1, h.index(r["key"]) + 1 if r["key"] in h else 0, (r["kind"] == "shade") != (len(out) > 4), kinds.count(r["kind"]))))  # shades on the last two levels: the other tricks are scarce there
+        out.append(min(ok, key=lambda r: (r["kind"] == "shade" and kinds.count("shade") > 1, h.index(r["key"]) + 1 if r["key"] in h else 0,
+                                          (r["kind"] == "shade") != (len(out) > 4),
+                                          sum(x <= r["vis"] <= y for x, y in bands[b + 1:]),  # what a harder level needs too is saved for it
+                                          kinds.count(r["kind"]))))  # shades on the last two levels: the other tricks are scarce there
     _remember("flags", [r["key"] for r in out])
     rounds, last = [], None
     for lv, r in enumerate(out):
@@ -227,18 +240,18 @@ def flag_rounds(rng):
 
 
 # One fake among four different flags: there is no right one next to it, so what counts is how well people know the flag and how big the change is,
-# not how many pixels move. Picked by eye from all 160 fair fakes, 24 Dec 2026: famous and glaring -> a small emblem that stands on its head.
-# Left out: fakes that read as another flag or sign (Switzerland swapped = Red Cross, Netherlands upside down = Yugoslavia, Hungary upside down = Iran's
+# not how many pixels move. Picked by eye from all 160 fair fakes, 24 and 26 Dec 2026, 13 or more per level (90 days): famous and glaring -> a small emblem that stands on its head.
+# Left out: fakes that read as another flag or sign (Switzerland swapped = Red Cross, Turkey swapped = Red Crescent, Denmark swapped = England, Finland swapped = Shetland, Netherlands upside down = Yugoslavia, Hungary upside down = Iran's
 # colours, Colombia upside down = Armenia's order), Canada upside down (a protest sign), and parts that vanish, except the blank US corner on level 1.
 _pairs = lambda s: [tuple(x.split(":")) for x in s.split()]
 FAKES = [_pairs(x) for x in (
-    "ca:swap br:swap jp:swap se:swap us:swap us:missing",
-    "us:mirror au:mirror nz:mirror de:vflip de:swap fr:swap it:swap es:swap au:vflip",
-    "fr:mirror it:mirror ar:swap se:mirror gr:mirror cl:mirror za:mirror mx:mirror pt:mirror no:mirror fi:mirror",
-    "be:mirror be:swap co:swap pk:mirror cz:mirror cz:vflip dk:mirror my:mirror cl:vflip jm:swap cu:mirror ph:mirror",
+    "ca:swap br:swap jp:swap se:swap us:swap us:missing cn:swap gb:swap mx:swap pt:swap in:swap ie:swap de:swap",
+    "us:mirror au:mirror nz:mirror de:vflip fr:swap it:swap es:swap au:vflip nz:vflip in:vflip pk:swap cu:swap pe:swap",
+    "fr:mirror it:mirror ar:swap se:mirror gr:mirror cl:mirror za:mirror mx:mirror pt:mirror no:mirror fi:mirror cl:swap ma:swap",
+    "be:mirror be:swap co:swap pk:mirror cz:mirror cz:vflip dk:mirror my:mirror cl:vflip jm:swap cu:mirror ph:mirror hr:swap",
     "ro:mirror ro:swap rs:vflip si:vflip bg:vflip hu:swap sk:mirror gh:swap ec:vflip qa:mirror is:mirror sn:mirror eg:vflip hr:vflip",
-    "si:mirror es:mirror rs:mirror sg:mirror cn:mirror cn:vflip bd:mirror au:swap tr:mirror pk:vflip",
-    "vn:vflip ma:vflip br:vflip pe:vflip pt:vflip md:vflip kr:mirror kr:vflip")]
+    "si:mirror es:mirror rs:mirror sg:mirror cn:mirror cn:vflip bd:mirror au:swap tr:mirror pk:vflip gr:vflip nz:swap kr:swap",
+    "vn:vflip ma:vflip br:vflip pe:vflip pt:vflip md:vflip kr:mirror kr:vflip mx:vflip es:vflip lb:vflip sn:vflip cu:vflip br:mirror")]
 FAMOUS = "us gb ca au fr de it es br jp cn in mx ch se tr gr ar kr ie za".split()  # the three real flags of levels 1 and 2
 
 
