@@ -5,7 +5,7 @@
 A man shoves the last bale into a haystack that has battlements and a cannon, and freezes. A council woman walks by, he ducks. In his head she is a giant with a red cross on a sign, and she knocks the castle down: that is what is at stake. Before that he had an armchair in a field. He builds a castle, buries it in straw up to the battlements and plants a fairground tower: red cross at the bottom, four YEARS up, and the plate on top says it STAYS. He dreams of it in a thought cloud, while the real little castle still sits on START. Then it climbs for real, the red cross goes out, the bell rings, he chokes it. The straw comes down, the woman looks up. She comes with an order with the red cross on it; he bangs the tower with the green tick down in front of it. A judge lifts the last toy bale off a toy castle, and in the same picture STAYS goes dark, the little castle falls to START and the red cross lights up again. He pushes against his own closed door. Calendar, newt, a cage that only hangs there, dust, an empty field. He nods: nobody can see it.
 
 ## Rules for all pictures
-- **One move, then hold.** The number "move ends at" is the last frame that must be rendered new. After it the frame is held, with a slow push of at most 3 % made afterwards on the finished frame. Pictures 5, 31 and 49 get no push at all. A thing that falls because of the move (the little castle in 28, the tomato in 22) belongs to the move. Pictures 1, 2 and 4 move to their last frame. So about 1,343 frames are rendered instead of 1,965: 4.5 to 6.7 hours on one machine at the 12 to 18 seconds a frame measured in the proof (720x1280, 4 processors).
+- **One move, then hold.** The number "move ends at" is the last frame that must be rendered new. After it the frame is held, with a slow push of at most 3 % made afterwards on the finished frame. Pictures 5, 31 and 49 get no push at all. A thing that falls because of the move (the little castle in 28, the tomato in 22) belongs to the move. Pictures 1, 2, 4 and 52 move to their last frame. So about 1,343 frames are rendered instead of 1,965: 4.5 to 6.7 hours on one machine at the 12 to 18 seconds a frame measured in the proof (720x1280, 4 processors).
 - **Cuts** lie on the first frame of a spoken word. Two exceptions on purpose: picture 8 starts 0.16 s early in the pause (the castle needs the time) and picture 49 starts 0.23 s early in the pause, so the ground is empty before "So now nobody can see his castle".
 - **Spoken captions** stay at 71 % of the height and come in groups of two or three words. A word is still never shown before it is said: a filler word (THE, IT, A, WOULD) never stands alone, it waits and comes up with the next strong word or joins the group that is already there. Picture 3, for example: BECAUSE IF, THE COUNCIL, SEES IT. The swear word is written F*CK ALL, as in the bank video. Extra text sits at 10 to 11 % of the height and only where a picture below says so.
 - **First 3 seconds:** no text except the spoken captions, no paper, no clipboard. TRUE STORY is written nowhere in the film; the caption under the video says it.
@@ -22,14 +22,14 @@ A man shoves the last bale into a haystack that has battlements and a cannon, an
 ## The one device: the year tower
 A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), then 1, 2, 3 and 4 YEARS (at 1.9), a white top plate from 2.25 to 2.55 with STAYS and a tick, a bell above. A small castle slides up the middle.
 
-**Two ends, two lamps.** At the top the round tick (green when lit): it stays. At START, sticking out at the left edge exactly like the tick, the same round lamp in red with a white cross: it can be torn down. The cross is new and means one thing in the whole film: first on the giant's sign in 4, then here, on the notice in 23 and on the order in 24. On the real tower never both lamps at once.
+**Two ends, two lamps.** At the top the round tick (green when lit): it stays. At START the same round lamp (radius 0.18) in red with a white cross: it can be torn down. It hangs further out than the tick, its middle 0.52 left of the middle of the board (the tick: 0.36), because the little castle on START reaches 0.35 out and would cover it. **The white cross is always an X on two slanting bars, never an upright plus:** a plus on red reads as first aid or Switzerland. The cross is new and means one thing in the whole film: first on the giant's sign in 4, then here, on the notice in 23 and on the order in 24. On the real tower never both lamps at once.
 
 | Picture | Little castle | STAYS and tick | Red cross |
 |---|---|---|---|
 | 13, 14 learn it | START | dark | lit |
 | 15 he dreams | START; on 4 only in the thought cloud | dark; green only in the cloud | lit |
 | 18 four years pass | climbs to 4 | dark | lit, goes out at 4 |
-| 19 won | 4 | green, bell | dark (below the picture) |
+| 19 won | 4 | green, bell | dark (at the very bottom edge) |
 | 24 he shows it | 4 | green at "four" | dark |
 | 28 the ruling | falls from 4 to START | goes dark | lights up |
 | 29 all over again | START, which lights up red | dark | lit |
@@ -39,6 +39,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ## Where things stand (metres, x right, y away from us, z up)
 - `cam`, `aim` and `lens` go straight into `K.camera(cam, aim, lens)`. Height seen at distance D is D x 36 / lens. Farmer 2.1 m to the cap, middle of the face at 1.74 (sitting 1.42). Council woman: face at 1.9. For 1 to 4 `src/castle_shots_open.py` rules where it differs from this file.
 - **YARD near** = the castle as in picture 1 (front at y = 0, towers 2.4 to 2.5 up to the battlements). **YARD wide** = the same castle 1.45 times as big, so that it towers over him in the far pictures. **Buried** = straw up to the battlements all round (front of the stack at y = -0.70 near, -1.1 wide; 4.7 m across near, 6.8 m wide; the low side walls of the castle left out). **Open** = no straw. **Opening** (20) = the front falls.
+- **Year tower in the yard, foot at (x, y), facing us (-y):** 13 (0.45, -2.1), farmer (-0.55, -1.9). 14, 18 and 19 (0.45, -2.0), farmer (-0.52, -1.95), in 19 (-0.42, -2.0). 15 (0.62, -2.0), farmer (-0.36, -1.98), so that his legs leave the cross free. 24 (0.10, -1.95), farmer (0.98, -2.0), council woman (-0.88, -1.8), her order at (-0.52, -2.32, 1.75), so that it covers neither the little castle nor her face.
 - **GATE**: white five-bar gate at y = 0, road and hedge behind it. **FIELD**: same grass, hedge, trees and clouds as the yard, no castle.
 - **COURT**: bench from y = 0 to 0.4, its edge at 2.2, the judge's face at 2.8 (leaning over the toy in 26 and 28: 3.05). In 26 and 28 the toy castle, 0.6 m wide, stands ON the bench at (-0.45, 0.15). In 28 and 29 the evidence table (top at 0.85) stands beside the bench at (0.42, -0.62), and on it the year tower at 0.75 of its size, facing the room. In the later hearing (36, 37) the table stands in front of the bench at y = -1.6 with the toy castle on it and no tower. Witness chair at (-1.1, -1.0) with the seat at 1.0. The farmer stands at y = -2.6, in 29 beside the tower at (-0.42, -0.85). **ROOM**: window wall at y = 0, sofa at y = -2.2 facing the window.
 - "Left" and "right" in the pictures are the viewer's.
@@ -165,7 +166,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ### 15. 18.33 to 19.18 (25 frames, move ends at 18.80) "and it can stay."
 - **In it:** His daydream, and it must look like one. He hugs the real tower with his eyes shut. The real tower is unchanged: little castle on START, red cross lit, STAYS dark. Above his head, joined to it by two small puffs, hangs a fat white thought cloud, and only INSIDE the cloud sits a little castle on the top step under a glowing green STAYS with the tick.
-- **Camera:** full. 5.6 m away, 1 m high, 15 degrees to the right, looking up 3 degrees. `cam (1.45, -7.4, 1) aim (0.03, -2, 1.32) lens 34`
+- **Camera:** full. 5.6 m away, 1 m high, 15 degrees to the right, looking up 2 degrees. `cam (1.45, -7.4, 1) aim (0, -2, 1.2) lens 34`
 - **Move:** He squeezes the board, and on "stay" (18.71) the sign inside the cloud lights up green. Nothing on the real tower lights up. The cloud is there from the first frame.
 - **Face:** eyes shut (lids 1), blissful smile
 - **Sound:** wood creak, one soft dreamy harp note at 18.71. No bell: the bell belongs to the real win in 19
@@ -192,7 +193,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 ## Line 7: down come the bales
 ### 18. 21.49 to 22.34 (25 frames, move ends at 22.05) "About four years,"
 - **In it:** The year tower in front of the haystack in time-lapse: one long shadow sweeps across the lawn, the straw goes from yellow to pale, long grass stands round his boots. Battlements, cannon and flag still look out of the top. No flickering days and nights: four in half a second would strobe.
-- **Camera:** full. 5.0 m away, 0.5 m high, 30 degrees to the left, looking up 10 degrees. `cam (-2.4, -6.14, 0.5) aim (0.05, -1.9, 1.35) lens 38`
+- **Camera:** full. 4.9 m away, 0.5 m high, 30 degrees to the left, looking up 6 degrees. `cam (-2.4, -6.14, 0.5) aim (0.05, -1.9, 1.03) lens 38`
 - **Move:** The little castle climbs START, 1, 2, 3, 4 and arrives on "years" (22.01). The steps light up green behind it. The red cross at START stays lit until 4 is reached and goes out in that frame. Then hold: STAYS and the bell come in 19.
 - **Face:** he stands frozen with folded arms and a smile, only his shadow moves
 - **Sound:** four rising clicks
@@ -243,9 +244,9 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 - **Needs:** YARD open, near; council woman, castle, castle door, notice. Team C
 
 ### 24. 27.80 to 29.87 (62 frames, move ends at 29.10) "He says too late, it's been four years."
-- **In it:** Two against each other in front of the bare castle: she left, he right. She comes to act: in her outstretched hand a clipboard, on it the same order as on the door, white paper with the big red cross, held out to him. Between them there is a gap.
+- **In it:** Two against each other in front of the bare castle: she left, he right. She comes to act: in her outstretched hand a clipboard, on it the same order as on the door, white paper with the big red cross, held out to him at the height of her face. Between them there is a gap.
 - **Camera:** full. 5.6 m away, 0.75 m high, 15 degrees to the left, looking up 6 degrees. `cam (-1.15, -7.2, 0.75) aim (0.26, -1.8, 1.35) lens 37`
-- **Move:** He bangs the year tower down into the gap on "late" (28.35), right in front of her order: little castle on 4, all steps green, red cross dark. On "four" (29.00) bell, plate and tick light up. Green tick against red cross, side by side.
+- **Move:** He bangs the year tower down into the gap on "late" (28.35), right beside her order, so that both can be seen: little castle on 4, all steps green, red cross dark. On "four" (29.00) bell, plate and tick light up. Green tick against red cross, side by side.
 - **Face:** farmer: smug smile, lids .45. Council woman looks from the tower to him, the order does not sink
 - **Sound:** wood thump, DING at 29.00
 - **On screen:** red cross on the order; STAYS on the tower
@@ -262,31 +263,31 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ### 26. 30.69 to 31.74 (31 frames, move ends at 31.65) "taking down the straw"
 - **In it:** On the edge of the bench, right under his long nose: a toy of the castle, its front hidden behind a little wall of toy bales. His face and wig fill the upper half.
-- **Camera:** close. 2.9 m away, 2.75 m high, 27 degrees to the left, level. `cam (-1.75, -2.5, 2.75) aim (-0.42, 0.1, 2.62) lens 46`
-- **Move:** With the back of his hand he sweeps the toy straw off the front (31.04 to 31.60); four little bales tumble over the edge of the bench. One last bale stays leaning on the door.
+- **Camera:** close. 2.9 m away, 2.75 m high, 27 degrees to the left, looking down 5 degrees. `cam (-1.75, -2.5, 2.75) aim (-0.42, 0.1, 2.5) lens 46`
+- **Move:** With the back of his hand he sweeps the toy straw off the front (31.04 to 31.60); four little bales tumble over the edge of the bench. One last bottom bale stays leaning on the door, like the one the farmer tugged out in 20.
 - **Face:** judge: lids .5, brows up, very exact
 - **Sound:** tiny straw rustle, four soft taps
 - **Needs:** COURT; judge, toy castle, toy bales, courtroom. Team B
 
 ### 27. 31.74 to 32.81 (32 frames, move ends at 32.15) "was part of the build."
-- **In it:** The farmer seen from up on the bench, the bright court behind him. One of the toy bales has landed in his hands. He does not follow yet.
-- **Camera:** close. 2.4 m away, 2.55 m high, from the bench side, looking back, looking down 21 degrees. `cam (0.35, -0.45, 2.55) aim (0.02, -2.7, 1.68) lens 40`
-- **Move:** A yellow builder's helmet drops onto his cap on "part" (31.92). Bale in his hands, helmet on his head: moving straw was building.
+- **In it:** The farmer seen from up on the bench, the bright court behind him. One of the toy bales has landed in his hands; he holds it up in front of his chest (z 1.42), above the caption and never down at his belly, where TikTok's text covers it. He does not follow yet.
+- **Camera:** close. 2.5 m away, 2.45 m high, from the bench side, looking back, looking down 25 degrees. `cam (0.35, -0.45, 2.45) aim (0.02, -2.7, 1.4) lens 38`
+- **Move:** A yellow builder's helmet drops from above the picture (no hand) onto his cap on "part" (31.92). Bale in his hands, helmet on his head: moving straw was building.
 - **Face:** flat; at the hit the eyes go up to the helmet
 - **Sound:** plastic 'bonk'
 - **Needs:** COURT; farmer, builder's helmet, toy bale, courtroom. Team B
 
 ### 28. 32.81 to 34.27 (44 frames, move ends at 34.05) "So it's only just finished,"
-- **In it:** **The ruling, cause and effect in one picture.** On the left, up on the bench, the judge: face, long wig, and under his chin the toy castle with the LAST toy bale at its door. On the right, on the evidence table beside the bench and so at the same height, the year tower: little castle on 4, all steps green, STAYS lit, red cross dark.
-- **Camera:** medium. 4.6 m away, 1.95 m high, 6 degrees to the left, looking down 3 degrees. `cam (-0.36, -4.6, 1.95) aim (0.12, 0, 1.68) lens 40`
-- **Move:** One action from left to right. On "just" (33.39) the judge lifts the last bale away between two fingers. In that very frame STAYS and the tick go out, and the little castle lets go and falls 4, 3, 2, 1 to START (33.42 to 33.95), each step going dark as it passes. It lands beside the round red cross, and the cross lights up (33.97). Hold.
+- **In it:** **The ruling, cause and effect in one picture.** On the left, up on the bench, the judge: face, long wig, and under his chin the toy castle with the LAST toy bale at its door. On the right, on the evidence table beside the bench and so at the same height, the year tower: little castle on 4, all steps green, STAYS lit, red cross dark. The other three toy bales from 26 lie on the floor in front of the bench.
+- **Camera:** medium. 4.6 m away, 1.95 m high, 6 degrees to the left, looking down 5 degrees. `cam (-0.36, -4.6, 1.95) aim (0.12, 0, 1.54) lens 40`
+- **Move:** One action from left to right. The judge pulls at the last bottom bale (from 33.09), the same tug as the farmer's in 20, and on "just" (33.39) it comes away between two fingers, towards the tower: he holds it at (-0.04, -0.32, 2.4), between the toy castle and the tower, so that cause and effect lie next to each other. One frame later (33.42), never earlier, STAYS and the tick go out, and the little castle lets go and falls 4, 3, 2, 1 to START (33.42 to 33.95), each step going dark as it passes. It lands beside the round red cross, and the cross lights up (33.97). Hold.
 - **Face:** judge: lids .4, mouth flat, looks at the bale and never at the tower
-- **Sound:** tiny 'plip' of straw at 33.39, lamp 'tink' off, four falling clicks, thud at 33.95
-- **On screen:** nothing written over it. STAYS goes dark at 33.39; the red cross at START lights up at 33.97
+- **Sound:** tiny 'plip' of straw at 33.39, lamp 'tink' off at 33.42, four falling clicks, thud at 33.95
+- **On screen:** nothing written over it. STAYS goes dark at 33.42; the red cross at START lights up at 33.97
 - **Needs:** COURT; judge, toy castle, one toy bale, year tower on the evidence table, courtroom. Team B
 
 ### 29. 34.27 to 36.25 (60 frames, move ends at 35.85) "and the four years have only just started."
-- **In it:** Same tower, same place, from the other side and from below: the four dark steps rise over him like a wall. At the bottom the little castle on START beside the lit red cross. The farmer in his helmet stands left of it.
+- **In it:** Same tower, same place, from the other side and from below: the four dark steps rise over him like a wall. At the bottom the little castle on START beside the lit red cross. The farmer in his helmet stands left of it, arms hanging, no hand in front of the cross.
 - **Camera:** medium. 3.1 m away, 1 m high, 31 degrees to the right, looking up 12 degrees. `cam (1.6, -3.3, 1) aim (0.02, -0.7, 1.62) lens 34`
 - **Move:** His eyes climb the four dark steps, 1, 2, 3, 4, one after another (35.14 to 35.50). On "started" (35.57) START lights up red and his eyes drop to it: all four again, from the bottom. Hold to the end.
 - **Face:** smile stays, eyes up the steps and down again, then the mouth goes sad at 35.75
@@ -321,7 +322,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ## Line 12: June
 ### 33. 40.11 to 41.36 (38 frames, move ends at 41.20) "Years later a court gives him"
-- **In it:** Years later, from the other side: same door, he still has his back against it, arms folded now. Nobody else.
+- **In it:** Years later, from the other side: same door, he still has his back against it, arms folded now. The notice of 23 is gone from here on (33 to 35), so the door is free for the calendar. Nobody else.
 - **Camera:** medium. 3.1 m away, 1.75 m high, 34 degrees to the right, looking down 6 degrees. `cam (1.75, -3.3, 1.75) aim (0.02, -0.7, 1.42) lens 40`
 - **Move:** Ivy grows over the door frame, his arms and his cap in one second (ready-made shoots that are uncovered along their length; the castle walls stay clean). The last shoot curls round the button of his cap.
 - **Face:** unchanged, lids .45; one blink at the end
@@ -425,9 +426,9 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 
 ## Line 16: mostly down
 ### 45. 54.59 to 56.02 (43 frames, move ends at 55.40) "Three days before the deadline"
-- **In it:** The page on a post at the left, one tower behind it: June, the 6th ringed in red, the 1st and 2nd crossed out. He stands right of it in the builder's helmet with a big wooden mallet on his shoulder.
+- **In it:** The page on a post at the left, one tower behind it: June, the 6th ringed in red, the 1st and 2nd struck out with one pencil line each (a line, no cross: the cross means torn down). He stands right of it in the builder's helmet with a big wooden mallet on his shoulder.
 - **Camera:** medium. 4.0 m away, 1 m high, 14 degrees to the left, looking up 6 degrees. `cam (-1, -5.9, 1) aim (-0.05, -2, 1.45) lens 35`
-- **Move:** He crosses out the 3rd (55.20).
+- **Move:** He strikes out the 3rd with one line (55.20).
 - **Face:** resigned, mouth sad, lids .35
 - **Sound:** pencil scratch, clock tick x3
 - **On screen:** JUNE and 3 DAYS LEFT, printed on the page
@@ -527,7 +528,7 @@ A red fairground board, 2.6 m high and 0.8 m wide: START at the bottom (0.45), t
 | Toy bales | 26 (five), 27 (one in his hands), 28 (the last one) |
 | Tower that breaks off and tips | 4, 46 |
 | Oak door | 6 (alone in a frame), 23, 32, 33, 34, 35 |
-| Calendar (JUNE, JULY, crosses, ring) | 34, 35, 44, 45 |
+| Calendar (JUNE, JULY, pencil lines, ring) | 34, 35, 44, 45 |
 | Builder's helmet | 27, 29, 45, 46 |
 | Boy's binoculars | 16, 50 |
 | Dust puffs | 46, 47, 48 |
@@ -573,10 +574,10 @@ Every camera drawn as a box picture with the real sizes from the code (tower, ba
 | Flat, but alone | 10, 13, 24, 43 | left from below, right low, left low, left from below |
 | A third or more bare ground | 5 (58 %), 9 (60 %), 11 (34 %), 48 (68 %), 49 (34 %) | 29, 32, 31, 29 and 24 % |
 
-Result: no two neighbours alike in 51 cuts, no picture above a third bare ground. The straight views that are left on purpose stand alone or beside the opposite side of the room: 3, 16, 17, 28, 31, 34, 49, 52. Faces, bale, tick and cross lie in the top two thirds and left of the right 15 %; the START step touches the upper edge of the caption zone in 13, 15, 18 and 28 (its middle at 63 to 66 %), so the caption in these four must not be higher than 71 %.
+Result: no two neighbours alike in 51 cuts, no picture above a third bare ground. The straight views that are left on purpose stand alone or beside the opposite side of the room: 3, 16, 17, 28, 31, 34, 49, 52. Faces, bale, tick and cross lie in the top two thirds and left of the right 15 %; the START step and the red cross touch the upper edge of the caption zone in 13, 14, 15, 18, 28 and 29 (the middle of the cross at 62 to 65 %), so the caption in these six must not be higher than 71 %. In 24 the cross is dark and half under the caption, which is fine. Checked a second time by somebody else with the cross lamp drawn: 15, 18, 26, 27 and 28 look lower now, because in 18 the caption lay on the cross, in 15 his leg did, and in 27 the toy bale lay under TikTok's own text.
 
 # Still open
 - Sizes were tested with boxes, not with finished figures. Tightest: the newt in 40 and 41 stands just above the caption, the judge's face in 28 is an eighth of the picture high, and in 37 his arms cover half of the toy castle.
-- **The new ruling has not been shown to anybody.** If the silent test of 26 to 29 still fails, drop 27 and give its second to 28.
+- **The new ruling has not been shown to anybody.** Reading only the pictures, a second checker got: he hides it for four years, wins, a judge takes the straw away, he loses everything and starts again. What is still weak: that taking the straw down WAS building work hangs on the helmet in 27 alone; without it one thinks the judge simply does not like the hiding. So 27 must not be dropped. If the silent test fails on this, put the same yellow helmet on the toy castle in 28 as well and take it off with the last bale.
 - The red cross lamp, the thought cloud, the cross sign and the clipboard are not in the code yet. The old test views 13 to 29 in `castle_props.py` show the plan before this change.
 - **Render time:** 12 to 18 s a frame was measured on pictures 1 to 4. Not measured: the straw up to the battlements and the court. Three teams share the same 4 processors.
