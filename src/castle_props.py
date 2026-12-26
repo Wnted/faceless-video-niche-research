@@ -133,7 +133,7 @@ class YearTower:
     short=True: the tower of the short version (docs/castle-short.md, "The one device"): bare numbers 1 2 3, 4 YEARS on a plate as loud as STAYS, a red cross lamp beside START, the bell low on a bracket at the left edge.
         Then also set(cross=0 to 1, label=True/False: her paper label WHEN IT'S FINISHED under START); .label is that label."""
     W = .80
-    def __init__(s, loc=(0, 0), yaw=0, parent=None, z=None, legs=True, mud=True, short=False):
+    def __init__(s, loc=(0, 0), yaw=0, parent=None, z=None, legs=True, mud=True, short=False, bell=None):   # bell: (x, y, z of its hook, how many times larger), only with short
         s.short, s.cross, s.label = short, None, None; z = (0 if z is None else z); s.root = empty((loc[0], loc[1], z), (0, 0, math.radians(yaw)), parent); g = s.root; w = s.W
         red, cream, dark = paint_mat("#8c2a20", wear=.52), paint_mat("#dcc89c", "#7d6140", .55, chalk="#efe6cc", fade=.3), paint_mat("#1f2b29", "#6d5a40", .35, fade=.18, chalk="#5d6a66"); post = B.timber_mat("#3d2a1a", "#8b6843", 1.0, 2); screw = metal_mat("#8b8478", .45, .8, "#4d2f1a"); rail = metal_mat("#b98d42", .3, .55)
         for sg in (-1, 1): box((.095, .085, 2.62), post, (sg * (w / 2 - .06), .075, 1.24), parent=g, bev=.008)
@@ -168,11 +168,11 @@ class YearTower:
         for zz in (-.076, 0, .076): q.append((hw / 2 - .022, zp + zz))
         for x, zz in q: ball(.0145, s.bulb.m, (x, -.053, zz), parent=g, n=14)
         # the bell on its bracket
-        iron = B.iron_mat("#2b2c2e", .5, .45); s.bell = empty(BELL if short else (0, -.06, 2.822), parent=g)
+        iron = B.iron_mat("#2b2c2e", .5, .45); big = bell[3] if bell else 1; BELL_ = bell[:3] if bell else BELL; s.bell = empty(BELL_ if short else (0, -.06, 2.822), parent=g, size=big)
         if not short: tubes([([(0, .02, 2.50), (0, .02, 2.80), (0, -.02, 2.835), (0, -.06, 2.83)], .014, "#222222")], iron, 10, g)
         else:   # an iron plate on the edge of the board, an arm that comes forward and to the left, and a curl that carries it
-            bx, by, bz = BELL; box((.050, .012, .200), iron, (-w / 2 + .032, -.038, bz + .055), parent=g, bev=.004); [cyl(.009, .008, screw, (-w / 2 + .032, -.044, bz + .055 + q), (PI / 2, 0, 0), g, n=10) for q in (-.075, .075)]
-            tubes([([(-w / 2 + .032, -.045, bz + .125), (-w / 2 - .02, by * .72, bz + .130), (bx, by, bz + .105), (bx, by, bz + .008)], .012, "#222222"), ([(-w / 2 + .032, -.045, bz - .010), (-w / 2 + .010, by * .55, bz + .030), (bx + .055, by * .86, bz + .112)], .008, "#222222")], iron, 10, g)
+            bx, by, bz = BELL_; box((.050, .012, .200), iron, (-w / 2 + .032, -.038, bz + .055), parent=g, bev=.004); [cyl(.009, .008, screw, (-w / 2 + .032, -.044, bz + .055 + q), (PI / 2, 0, 0), g, n=10) for q in (-.075, .075)]
+            tubes([([(-w / 2 + .032, -.045, bz + .125), (-w / 2 - .02, by * .72, bz + .130), (bx, by, bz + .105), (bx, by, bz + .008)], .012 * big ** .5, "#222222"), ([(-w / 2 + .032, -.045, bz - .010), (-w / 2 + .010, by * .55, bz + .030), (bx + .055, by * .86, bz + .112)], .008, "#222222")], iron, 10, g)
         lathe([(1e-4, 0), (.030, -.002), (.066, -.022), (.086, -.060), (.094, -.105), (.118, -.150), (.121, -.160), (.112, -.160), (.086, -.112), (.074, -.060), (1e-4, -.02)], metal_mat("#d3a13f", .22, .35), parent=s.bell, n=48); ball(.026, iron, (0, 0, -.150), parent=s.bell, n=20); ball(.018, metal_mat("#d3a13f", .22, .35), (0, 0, .006), parent=s.bell, n=16)
         for x in (-.47, .47): cyl(.010, .006, screw, (x, -.046, zp + .150 if x > 9 else zp - .150), (PI / 2, 0, 0), g, n=10)
         s.rider = castle_rider(.300, g) if short else little_castle(.278, g); box((.10, .05, .05), iron, (0, .034, .06), parent=s.rider, bev=.006)
@@ -766,6 +766,73 @@ class Cobweb:
         x = math.sin(math.radians(sway)) * d; s.spider.location = (-.20 + x, s.yf - .012, s.z0 - d); s.thread.location = (-.20 + x, s.yf - .012, s.z0 - d); s.thread.scale = (1, 1, max(.01, d + .01)); return s
 
 
+# ================================================================ four years on one head (picture 8 of the short version)
+@memo
+def snow_mat():
+    N = Nodes("snow"); v = attr(N, "rest"); return N.done(N.n("BsdfPrincipled", {"Base Color": rgb("#f3f7ff"), "Roughness": .55, "Subsurface Weight": .25, "Subsurface Radius": (.5, .7, 1), "Subsurface Scale": .03, "Normal": bump(N, noise(N, v, 60, 4), .35, .006)}))
+
+
+class YearsOnHim:
+    """What four years leave on the farmer f, all of it real things on his head: 1 snow (cap, moustache, shoulders, flakes in the air), 2 sunburn, 3 a bird's nest with a robin in it, 4 a cobweb from the tip of his nose to the points in web_to. set(year, k): k = 0 to 1 how far this year has popped up, t: seconds."""
+    def __init__(s, f, web_to=(), air=((0, -2.9, 1.6), (.9, .7, .9)), seed=4):
+        s.f = f; g = f.head; r = np.random.RandomState(seed); Cl = K.Clay; free, both, ell = B.free, B.both, B.ell; m = snow_mat(); hh = .0085; big = ([-1.0] * 3, [1.0, 1.0, 1.6]); wav = lambda P: .020 * np.sin(P[:, 0] * 21 + 1) + .014 * np.sin(P[:, 0] * 47 + P[:, 1] * 9)
+        s.snow = empty(parent=g); C = Cl("#ffffff"); C.add(ell((0, .025, .610), (.335, .305, .150))); C.add(ell((-.05, -.03, .730), (.21, .20, .115)), k=.08); C.add(ell((0, -.215, .590), (.262, .205, .085)), k=.06); C.cut(free(lambda P: P[:, 2] - (.560 - .12 * np.clip(-P[:, 1] - .16, 0, 1) - .45 * P[:, 0] ** 2 + wav(P) * .55), *big), k=.012); C.bump(lambda P: .010 * K.wob(P, .06, 2) + .004 * K.wob(P, .02, 5)); C.mesh(m, hh, s.snow, "snow")
+        M = Cl("#ffffff"); [M.add(K.path([(sg * .004, -.292, .196), (sg * .065, -.297, .198), (sg * .118, -.279, .172), (sg * .158, -.250, .160)], [.022, .034, .027, .012], .01), k=.015) for sg in (-1, 1)]; M.add(ell((.004, -.322, .272), (.038, .034, .020)), k=.004); [M.add(ell((sg * .108, -.268, .440), (.074, .026, .016)), k=.004) for sg in (-1, 1)]; M.bump(lambda P: .005 * K.wob(P, .025, 3)); M.mesh(m, hh * .7, s.snow, "snow on his moustache"); ice = K.mat("#dcefff", .08, trans=.45, ior=1.2, coat=1.0, emit=.18)
+        for x, l in ((-.135, .060), (-.100, .105), (-.062, .070), (.058, .085), (.098, .120), (.134, .055)): lathe([(1e-4, -l), (.004, -l * .8), (.009, -l * .35), (.013, 0), (1e-4, .006)], ice, (x, -.292 + abs(x) * .22, .158 - .1 * abs(x)), parent=s.snow, n=14)
+        for x, l in ((-.215, .10), (-.150, .06), (-.095, .13), (.035, .05), (.120, .12), (.170, .07), (.225, .09)): lathe([(1e-4, -l), (.005, -l * .8), (.011, -l * .35), (.016, 0), (1e-4, .012)], ice, (x, -.190 - .175 * math.sqrt(max(0, 1 - (x / .245) ** 2)), .515 - .75 * x * x), parent=s.snow, n=14)
+        s.sh = empty(parent=f.torso); T = Cl("#ffffff"); T.add(both(free(lambda P: f.body.field(P) - .034, [-.45, -.4, .9], [.45, .4, 1.3]), free(lambda P: 1.095 + .10 * np.clip(.24 - np.abs(P[:, 0]), 0, 1) + wav(P) * .8 - P[:, 2], [-.45, -.4, .9], [.45, .4, 1.3])), k=.02); T.bump(lambda P: .006 * K.wob(P, .05, 3)); T.mesh(m, hh, s.sh, "snow on his shoulders")
+        # flakes: one net of small balls, falls as a whole
+        b = K.ball(1, m, n=10); v0 = np.empty(len(b.data.vertices) * 3, np.float32); b.data.vertices.foreach_get("co", v0); v0 = v0.reshape(-1, 3); f0 = [tuple(p.vertices) for p in b.data.polygons]; bpy.data.objects.remove(b); n = 170; at, sp = map(V, air); P = at + r.uniform(-1, 1, (n, 3)) * sp; R = r.uniform(.006, .017, n)
+        s.flakes = mesh("flakes", (P[:, None] + v0[None] * R[:, None, None]).reshape(-1, 3), [tuple(i + k * len(v0) for i in q) for k in range(n) for q in f0], m); s.flakes.visible_shadow = False
+        # sunburn: a red that is mixed into the skin of head and hands
+        s.burn = []
+        for M_ in {o.data.materials[0].name: o.data.materials[0] for o in [*g.children, *f.hands.values()] if o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith("skin")}.values():
+            t = M_.node_tree; q = next(k for k in t.nodes if k.type == "BSDF_PRINCIPLED").inputs["Base Color"]; src = q.links[0].from_socket; x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; t.links.new(src, x.inputs[6]); x.inputs[7].default_value = (1.05, .17, .13, 1); x.inputs[0].default_value = 0; t.links.new(x.outputs[2], q); s.burn.append(x.inputs[0])
+        # the nest: a wreath of twigs and straw, sunk into the cap, with a robin
+        s.nest = e = empty((.03, -.030, .690), (.06, -.05, 0), g); n = 520; a = r.uniform(0, 2 * PI, n); lay = r.uniform(0, 1, n); rad = .150 + .075 * lay + r.normal(size=n) * .016; q = np.c_[np.cos(a) * rad, np.sin(a) * rad, -.030 + .115 * lay + r.normal(size=n) * .012]; d = np.c_[-np.sin(a), np.cos(a), r.normal(size=n) * .22] + r.normal(size=(n, 3)) * .20
+        B.strands(q, d, -np.c_[np.cos(a), np.sin(a), a * 0], r.uniform(.12, .26, n), r.uniform(.0030, .0062, n), B.pal(["#6b4a28", "#8a6236", "#c39a4d", "#4f3620", "#a67a45", "#d8b565"])[r.randint(0, 6, n)], B.straw_mat(.12), r.uniform(.015, .045, n), rings=5, parent=e, name="nest"); D = Cl("#5b4024"); D.add(ell((0, 0, .000), (.175, .175, .050))); D.mesh(K.mat("#4a3420", .9), .010, e, "nest floor")
+        s.bird = w = empty((.02, -.165, .085), (.62, 0, 0), parent=e); w.scale = (1.40,) * 3; Q = Cl("#7b5a3a"); Q.add(ell((0, .010, .050), (.066, .080, .068))); Q.add(ell((0, -.028, .118), (.052, .050, .047)), k=.030); Q.add(K.path([(0, .07, .06), (0, .16, .10)], [.026, .014], .01), k=.02); Q.tint(ell((0, -.070, .080), (.052, .050, .066)), "#e2481b", .012, 1); Q.tint(ell((0, -.075, .012), (.05, .06, .030)), "#efe6d4", .014, 1); [Q.add(ell((sg * .064, .022, .056), (.016, .060, .038), (.25, 0, 0)), "#5f4229", k=.006) for sg in (-1, 1)]; Q.bump(lambda P: .0016 * np.sin(P[:, 2] * 260 + 2 * np.sin(P[:, 0] * 90))); Q.mesh(B.vinyl(None, .6, .05), .0042, w, "robin")
+        lathe([(1e-4, .036), (.006, .018), (.0115, 0), (1e-4, -.004)], K.mat("#3a2c1c", .35), (0, -.0765, .098), (PI / 2 + .30, 0, 0), w, 14); [ball(.0125, K.mat("#050505", .08, coat=1.0), (sg * .029, -.0675, .117), parent=w, n=18) for sg in (-1, 1)]; [ball(.0032, K.mat("#ffffff", .2, emit=1.0), (sg * .029 + .003, -.0790, .1205), parent=w, n=8) for sg in (-1, 1)]
+        # the cobweb, in space, its middle on the tip of his nose: laid out once, he does not move
+        s.web = []; wm = K.mat("#fdfdf8", .5, emit=.42); s.ends = [V(q) for q in web_to]; s.spider = None
+        if s.ends:
+            bpy.context.view_layer.update(); H = np.array(g.matrix_world); c = H[:3, :3] @ V(.030, -.340, .228) + H[:3, 3]; E = s.ends; s.web.append((0.0, tubes([([c + (e - c) * u - [0, 0, .010 * math.sin(PI * u)] for u in np.linspace(0, 1, 8)], .0026, "#fff") for e in E], wm, 6, None, "web")))
+            for j in range(8):
+                k = (j + 1.0) / 8.6; L = []
+                for i in range(len(E) - 1): a_, b_ = c + (E[i] - c) * k * r.uniform(.97, 1.03), c + (E[i + 1] - c) * k * r.uniform(.97, 1.03); mid = (a_ + b_) / 2; mid = mid + (c - mid) * .16 / max(.6, k * 1.6); L.append((K.bez([a_, mid, b_], 9), .0020, "#fff"))
+                s.web.append((k * .9, tubes(L, wm, 5, None, "web")))
+            s.mid = c * .55 + E[-1] * .45; s.spider = p = empty(tuple(s.mid)); bl = K.mat("#1d1512", .35, coat=.5); ball((.030, .028, .036), bl, (0, 0, -.004), parent=p, n=20); ball(.018, bl, (0, -.005, -.040), parent=p, n=16); [ball(.0085, K.mat("#ffffff", .2), (q * .009, -.019, -.044), parent=p, n=12) for q in (-1, 1)]; [ball(.0036, K.mat("#000000", .2), (q * .009, -.0270, -.044), parent=p, n=8) for q in (-1, 1)]
+            tubes([([(q * .014, -.004, -.018 + i * .006), (q * (.055 + .006 * (i % 2)), -.012, -.004 + (i - 1.5) * .028), (q * (.070 + .004 * i), -.004, -.034 + (i - 1.5) * .040)], .0036, "#1d1512") for q in (-1, 1) for i in range(4)], bl, 6, p); s.thread = tubes([([(0, 0, 0), (0, 0, .5), (0, 0, 1)], .0022, "#fff")], wm, 5, p)
+        s.set(0, 1, 0)
+    @staticmethod
+    def _show(o, on):
+        for q in (o, *o.children_recursive): q.hide_render = not on
+    def set(s, year, k=1.0, t=0.0):
+        s._show(s.snow, year == 1); s._show(s.sh, year == 1); s.flakes.hide_render = year != 1; s.snow.scale = (1, 1, k); s.flakes.location = (.10 * math.sin(t * 5), 0, -1.1 * (t % 1)); s.sh.scale = (1, 1, 1)
+        for q in s.burn: q.default_value = {0: 0, 1: 0, 2: .86 * min(1, k), 3: .16, 4: .05}[year]
+        s._show(s.nest, year >= 3); s.nest.scale = (1, 1, k) if year == 3 else (1, 1, 1); s.bird.rotation_euler = (0, 0, .5 * math.sin(int(t * 7.5) * 2.1))
+        for a, o in s.web: o.hide_render = year < 4 or a > k
+        if s.spider: s._show(s.spider, year >= 4); d = .16 * max(0, k - .2); s.spider.location = tuple(s.mid - [0, 0, d]); s.thread.scale = (1, 1, d + .01)
+        return s
+
+
+def snow_on(tw, lb):   # snow on the plate of the tower and on the lid of the letter box. Returns show(True or False)
+    m = snow_mat(); out = []
+    for root, half, y, dep, z in ((tw.root, .50, -.010, .055, 2.578), (lb.root, .33, 0, .185, 1.585)):
+        C = K.Clay("#ffffff"); C.add(B.rbox((0, y, z), (half, dep, .045), .040)); [C.add(B.ell((x, y - dep * .8, z - .02), (.05, .025, .04 + .03 * (i % 3))), k=.02) for i, x in enumerate(np.linspace(-half + .06, half - .06, 9))]; C.bump(lambda P: .012 * K.wob(P, .07, 2)); out.append(C.mesh(m, .010, root, "snow"))
+    return lambda on: [setattr(o, "hide_render", not on) for o in out]
+
+
+class Mood:
+    """Turns the light of the whole picture: .set(colour of the sky, how much of it 0 to 1, colour of the skylight, how much, power of the sun, its colour, direction towards it)."""
+    def __init__(s):
+        t = bpy.context.scene.world.node_tree; s.m = []; s.sun = bpy.data.objects["sun"]; s.p0, s.c0, s.e0 = s.sun.data.energy, tuple(s.sun.data.color), s.sun.rotation_euler.copy()
+        for q in [k for k in t.nodes if k.type == "BACKGROUND"]: i = q.inputs["Color"]; src = i.links[0].from_socket; x = t.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; t.links.new(src, x.inputs[6]); x.inputs[0].default_value = 0; t.links.new(x.outputs[2], i); s.m.append(x)
+    def set(s, sky="#ffffff", a=0.0, fill="#ffffff", b=0.0, power=None, c=None, to=None, k=1.0):   # k: how bright that sky is. The first background is the one that gives light
+        for x, q, u, g in ((s.m[0], fill, b, 1), (s.m[1], sky, a, k)): x.inputs[7].default_value = rgb(q, g); x.inputs[0].default_value = u
+        d = s.sun.data; d.energy = s.p0 if power is None else power; d.color = s.c0 if c is None else rgb(c)[:3]; s.sun.rotation_euler = s.e0 if to is None else B.Vector(to).to_track_quat("Z", "Y").to_euler(); return s
+
+
 def cross_mark(r=.17, parent=None, loc=(0, 0, 0), back=None):
     """The red round mark with the white cross, printed on paper: the same as on the giant's sign and the tower. Faces -y."""
     g = empty(loc, parent=parent); red, wh = K.mat("#d31510", .55), K.mat("#fffaf0", .6); disc = lambda q, m, y: mesh("disc", [(math.cos(a) * q, y, math.sin(a) * q) for a in np.linspace(0, 2 * PI, 65)[:-1]], [tuple(range(64))], m, None, g, False)
@@ -816,10 +883,10 @@ def near_yard(cam, aim, old=(.2, .7), sun=None):
     B.loose_straw([(-.4, -1.6, .9, .25, 420), (.5, -2.4, .9, .5, 300)], z=.03); B.grass(cam[:2], aim=math.atan2(aim[1] - cam[1], aim[0] - cam[0]), angle=26, holes=((-6, 6, -.95, 4),), flowers=26)
 def near_things(*q):   # something real close to the lens: ("bale", x, y, turn, size) or ("fork", x, y, turn)
     for k, x, y, *a in q: B.bale((x, y, .21 * a[1] + float(B.ground_z(x, y)) + .02), (.03, -.02, a[0]), 2, size=a[1]) if k == "bale" else B.pitchfork((x, y, .055 + float(B.ground_z(x, y))), (0, 0, a[0]))
-def weeds(spots, seed=4, n=70):   # long grass that has grown up round something nobody moved for years. spots: (x, y, radius, height)
+def weeds(spots, seed=4, n=70, thick=1.0):   # long grass that has grown up round something nobody moved for years. spots: (x, y, radius, height)
     r = np.random.RandomState(seed); P, D, L = [], [], []
     for x, y, a, h in spots: w = r.uniform(0, 2 * PI, n); d = a * np.sqrt(r.uniform(.45, 1.5, n)); l = h * r.uniform(.45, 1.1, n); P.append(np.c_[x + d * np.cos(w), y + d * np.sin(w), l * .46]); D.append(np.c_[r.normal(size=(n, 2)) * .22, np.ones(n)]); L.append(l)
-    P, D, L = map(np.concatenate, (P, D, L)); n = len(P); P[:, 2] += B.ground_z(P[:, 0], P[:, 1]); a = r.uniform(0, 6.28, n); return B.strands(P, D, np.c_[np.cos(a), np.sin(a), a * 0], L, r.uniform(.004, .0075, n), B.pal(["#6f8f35", "#8aa347", "#b5a860", "#c9b878", "#5d7f2c"])[r.randint(0, 5, n)], B.leaf_mat(), L * .22, rings=7, tip=.12, flat=.3, name="weeds")
+    P, D, L = map(np.concatenate, (P, D, L)); n = len(P); P[:, 2] += B.ground_z(P[:, 0], P[:, 1]); a = r.uniform(0, 6.28, n); return B.strands(P, D, np.c_[np.cos(a), np.sin(a), a * 0], L, r.uniform(.004, .0075, n) * thick, B.pal(["#6f8f35", "#8aa347", "#b5a860", "#c9b878", "#5d7f2c"])[r.randint(0, 5, n)], B.leaf_mat(), L * .22, rings=7, tip=.12, flat=.3, name="weeds")
 def v_13():
     cam, aim = (-.12, -6.5, .95), (.0, -1.8, .86); near_yard(cam, aim); near_things(("bale", -.62, -4.35, .45, .60)); YearTower((.43, -1.95)).set(0); f = grips(B.Farmer(), l="flat"); f.pose(at=(-.60, -1.72), yaw=4, lean=2, head=(-4, 0, 5), hand_l=((.03, -1.90, 1.46), (1, .1, 0), (.1, -.35, 1)), hand_r=((-.98, -1.80, .88), (1, .1, -.1), (.6, -.7, -.3)), elbow_r=(-1, .3, 0), foot_l=(-.34, -1.86, 24, .0, 0), foot_r=(-.84, -1.74, -14, 0, 0))
     f.face(look=(.22, .0), wide=.80, pupil=.78, lid=.38, brow=(.55, -.35), mouth="smirk"); B.camera(cam, aim, 36, focus=(0, -2.1, 1.5), fstop=2.8)

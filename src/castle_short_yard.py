@@ -93,8 +93,8 @@ def picture_6():
 # ================================================================ 7
 def picture_7():
     """From above into a red letter box, OBJECTIONS on its front: empty to its bare bottom, but for one moth. He looks in, worried, then delighted."""
-    cam, aim = (-1.62, -4.22, 3.72), (-.27, -2.12, 1.17); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); yard("buried"); grass(cam[:2], aim=a, angle=44, holes=BURIED, flowers=30, near=.8); loose_straw([(-.4, -1.5, 1.0, .25, 420), (.3, -2.6, .9, .5, 260)], z=.03)
-    Q.YearTower((.36, -2.0), short=True).set(0, 0, cross=1); box_ = Q.LetterBox((-1.02, -2.30, 0), -36, words="OBJECTIONS", inside=True); f = grip(Farmer(), r="hold", l="hang"); moth = P.Moth(3.0, c=("#f4ead2", "#fffaf0", "#8a6a44")); camera(cam, aim, 34, focus=(-.95, -2.3, 1.5), fstop=5.6); Q.near_things(("fork", -.72, -3.36, 2.72)); B0 = V(-1.02, -2.30, 0); R = turn(-36); W = lambda x, y, z: B0 + R @ V(x, y, z)
+    cam, aim = (-1.62, -4.20, 3.72), (-.355, -2.12, 1.215); a = math.atan2(aim[1] - cam[1], aim[0] - cam[0]); yard("buried"); grass(cam[:2], aim=a, angle=44, holes=BURIED, flowers=30, near=.8); loose_straw([(-.4, -1.5, 1.0, .25, 420), (.3, -2.6, .9, .5, 260)], z=.03)
+    Q.YearTower((.20, -1.95), short=True).set(0, 0, cross=1); box_ = Q.LetterBox((-1.02, -2.30, 0), -36, words="OBJECTIONS", inside=True); f = grip(Farmer(), r="hold", l="hang"); moth = P.Moth(3.0, c=("#f4ead2", "#fffaf0", "#8a6a44")); camera(cam, aim, 37, focus=(-.95, -2.3, 1.5), fstop=5.6); Q.near_things(("bale", -1.02, -3.12, .62, .80), ("bale", -.16, -2.98, -.25, .74)); loose_straw([(-.7, -2.85, .55, .16, 260)], z=.05); B0 = V(-1.02, -2.30, 0); R = turn(-36); W = lambda x, y, z: B0 + R @ V(x, y, z)
 
     def frame(t):
         wave_flags(t); k = keys(t, (8.38, 0), (8.59, 1, "over")); joy = ease(t, 9.24, 9.40); inn = keys(t, (8.38, .5), (8.66, 1, "out"), (9.12, 1), (9.36, .30)); box_.lid(1.04 * k)
@@ -107,51 +107,55 @@ def picture_7():
 
 
 # ================================================================ 8
+YEARS8 = (10.00, 10.1667, 10.3667, 10.5333)   # the frames on which a year falls on him: 5, 6, 5 and 6 frames long
 def picture_8():
-    """Four years in time-lapse: letter box, folded arms, tower. The little castle climbs from START to 4, everything grows and fades, he does not move."""
-    X, Y = -.44, -1.93; cam, aim = (.38, -6.45, .66), (-.215, -1.98, 1.02); c = yard("buried"); view(cam, aim, 36, focus=(-.1, -2.1, 1.4), fstop=6, clear=((X, Y, .4), (.45, -2.1, .5), (-1.10, -2.2, .3))); loose_straw([(-.4, -1.5, 1.1, .25, 420)], z=.03)
-    tw = Q.YearTower((.45, -2.0), short=True); lb = Q.LetterBox((-1.08, -2.12, 0), 12, words="OBJECTIONS"); web = Q.Cobweb(lb); f = grip(Farmer(), l="fold", r="fold"); Q.arms_folded(f, (X, Y), 8, lean=3, head=(2, 0, 0)); Q.near_things(("bale", .62, -4.75, -.35, .60)); weed = [Q.weeds([(X - .20, Y - .04, .17, .56), (X + .20, Y - .06, .17, .60)], n=90), Q.weeds([(-1.08, -2.16, .15, .95), (.10, -2.06, .15, .52), (.86, -2.10, .16, .70)], 9, 95), Q.weeds([(-.75, -2.55, .30, .34), (.42, -2.45, .30, .30)], 11, 90), Q.weeds([(.62, -5.02, .30, .36), (.18, -4.75, .16, .42), (-.30, -4.9, .22, .22)], 13, 80)]
-    hay = bpy.data.objects["haystack"]; at = hay.data.attributes["old"]; o0 = np.empty(len(at.data), np.float32); at.data.foreach_get("value", o0); s0 = bpy.data.objects["sun"]; e0 = V(SUN["sun"]); CL = (10.03, 10.17, 10.31, 10.50)
+    """From the grass up into his frozen grin: every year the whole light turns and something falls on him. Snow, sunburn, a bird's nest, a cobweb from his nose to the letter box; beside him the little castle climbs."""
+    X, Y = 1.27, -2.62; cam, aim = V(1.25, -5.02, .70), V(1.24, -2.4, 1.52); yard("buried"); view(cam, aim, 33, focus=(X, Y - .3, 1.7), fstop=7, near=.5, clear=((X, Y, .4), (.45, -2.1, .5))); eye = bpy.context.scene.camera; r0 = eye.rotation_euler.copy()
+    tw = Q.YearTower((.52, -1.86), 6, short=True, mud=False); tw.root.scale = (.86,) * 3; tw.root.location.z = .12; lb = Q.LetterBox((1.90, -2.98, .36), -36, words="OBJECTIONS"); lb.root.scale = (.85,) * 3; box((.11, .11, .60), timber_mat("#4a3420", "#94714a", 1.0, 2), (0, .02, -.40), parent=lb.root, bev=.010); f = grip(Farmer(), l="fold", r="fold"); pose = dict(lean=2, head=(0, -9, 0)); Q.arms_folded(f, (X, Y), 0, **pose)
+    L = lambda x, y, z: tuple(V(lb.root.matrix_world @ Vector((x, y, z)))); bpy.context.view_layer.update(); him = Q.YearsOnHim(f, [L(-.33, -.18, 1.56), L(-.33, -.19, 1.47), L(-.31, -.18, 1.37), L(-.31, -.18, 1.26), L(-.31, -.18, 1.15)], air=((1.05, -3.2, 2.2), (.95, .9, 1.6))); mood = Q.Mood()
+    snow = Q.snow_on(tw, lb); weed = [Q.weeds([(.92, -4.25, .12, .80), (1.58, -4.25, .12, .78)], 5, 60), Q.weeds([(1.06, -4.22, .12, .66), (1.42, -4.24, .12, .64)], 9, 44)]
+    hay = bpy.data.objects["haystack"]; at = hay.data.attributes["old"]; o0 = np.empty(len(at.data), np.float32); at.data.foreach_get("value", o0); before = [None]
+    LIGHT = [dict(), dict(sky="#e4ebf3", a=.93, fill="#dbe6f2", b=.9, power=2.2, c="#e8f0ff"), dict(sky="#ffb92e", a=.92, k=1.7, fill="#ffe9b0", b=.6, power=11, c="#ffc26a", to=(-.35, -.80, .70)), dict(sky="#ffa6c6", a=.80, k=1.25, fill="#ffd3de", b=.5, power=6.5, c="#ffe4dc", to=(.75, -.60, .55)), dict(sky="#5a3f8e", a=.72, fill="#8a78c8", b=.75, power=6.0, c="#ff8a3a", to=(-.80, -.75, .30))]
 
     def frame(t):
-        wave_flags(t); k = ease(t, 9.88, 10.60, "lin"); pos = sum(ease(t, c - .09 if i < 3 else c - .10, c + .01, "in") for i, c in enumerate(CL)); st = [ease(t, c, c + .034) for c in CL]; tw.set(pos, st, cross=1 - ease(t, CL[3], CL[3] + .07), tilt=5 * math.sin(k * 40) * (1 - k)); web.set(ease(t, 9.95, 10.60, "lin"), 6 * math.sin(t * 9))
-        for i, w in enumerate(weed): g = ease(t, 9.88 + .05 * i, 10.55 + .04 * i, "lin"); w.scale = (1, 1, max(.02, g ** .8))
-        at.data.foreach_set("value", np.clip(o0 * .55 + (1.25 - o0 * .55) * k, 0, 1.25).astype(np.float32)); hay.data.update_tag(); hay.update_tag()
-        # one long shadow goes once over the lawn: the sun sinks on the left, runs round behind us and comes back to its place
-        q = ease(t, 9.90, 10.60, "lin"); a = math.sin(PI * q); az = math.atan2(e0[1], e0[0]) + 1.35 * math.sin(2 * PI * q) * .55 + .30 * a; el = math.asin(unit(e0)[2]) * (1 - .55 * a * (q < .5) - .35 * a * (q >= .5)); s0.rotation_euler = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))).to_track_quat("Z", "Y").to_euler()
-        f.face(look=(0, 0), wide=.95, pupil=.80, lid=.10, low=.24, brow=(.55, .35), mouth="grin"); eyes_to(f, cam); reach(8, f)
+        wave_flags(t); y = sum(t >= c - .004 for c in YEARS8); x = t - ([9.88] + list(YEARS8))[y]; pop = 1 + .34 * math.exp(-x * 26) * math.cos(x * 60) if y else 1; jolt = math.exp(-x * 20) * math.cos(x * 75) * (y > 0)
+        eye.location = tuple(cam + V(.0, .10 * (t - 9.88), 0) + [0, 0, .028 * jolt]); eye.rotation_euler = r0; eye.rotation_euler.rotate_axis("Z", math.radians(1.3 * jolt * (1 if y % 2 else -1)))
+        tw.set(y - .16 * max(0, jolt) * (x > .02), y, cross=float(y < 4), tilt=5 * jolt); tw.bulb.set(0); him.set(y, pop if y != 4 else min(1, .35 + x / .10), t); mood.set(**LIGHT[y]); snow(y == 1); [setattr(w, "scale", (1, 1, .30 + .175 * y)) for w in weed]
+        if before[0] != y: before[0] = y; at.data.foreach_set("value", np.clip(o0 * .55 + (1.25 - o0 * .55) * y / 4, 0, 1.25).astype(np.float32)); hay.data.update_tag(); hay.update_tag()
+        f.face(look=(0, 0), wide=1.0, pupil=.72, lid=.08, low=.22, brow=(.75, .35), mouth="grin", drops=3 * (y == 2), slide=min(1, x * 5)); eyes_to(f, cam, .55); reach(8, f)
     return frame
 
 
 # ================================================================ 9
 def picture_9():
-    """The bell rings, STAYS lights up. He chokes the bell with one hand and lays a finger on his lips with the other."""
-    X, Y = -.52, -2.06; cam, aim = (-1.05, -4.85, 1.32), (.06, -2.02, 1.68); yard("buried"); view(cam, aim, 32, focus=(X + .2, Y - .3, 1.7), fstop=5.6); tw = Q.YearTower((.45, -2.0), short=True); f = Farmer(); RING, GRAB = 10.78, 10.97; bell = V(-.06, -2.17, 1.75)
+    """Face and bell, nothing else: STAYS lights up over his cap, the bell swings out big beside his ear, his fist shuts round it, one finger on his lips."""
+    X, Y = .60, -2.52; cam, aim = V(.38, -4.68, 1.52), V(.38, -2.4, 1.74); yard("buried"); view(cam, aim, 33, focus=(X, Y - .3, 1.72), fstop=5); eye = bpy.context.scene.camera
+    HX, HY, HZ = .045, -2.70, 1.79; TX, TY, TZ = .50, -1.96, .16; tw = Q.YearTower((TX, TY), short=True, bell=(HX - TX, HY - TY, HZ - TZ, 1.6)); tw.root.location.z = TZ; [setattr(o, "hide_render", True) for o in tw.root.children if o.location.x < -.51 or (abs(o.location.x + .30) < .001 and abs(o.location.z - .45) < .001)]; f = Farmer(); RING, GRAB = 10.78, 10.97; hook = V(HX, HY, HZ)
 
     def frame(t):
-        wave_flags(t); x = max(0, t - RING); sw = 20 * math.exp(-x * 1.5) * math.sin(x * 2 * PI * 5.6) if t < GRAB else 0; on = ease(t, RING, RING + .034); tw.set(4, 4, stays=on * (1 + .15 * math.exp(-x * 9)), bell=sw); jump = keys(t, (RING, 0), (10.83, 1, "out"), (10.93, .1)); go = ease(t, 10.85, GRAB, "in"); hush = ease(t, 10.94, 11.07); tight = keys(t, (GRAB, 0), (GRAB + .035, 1, "out"), (11.10, .3))
-        Yw = turn(10); d = lambda *q: Yw @ V(*q); w = lambda a, b, c: V(X, Y + .06 * jump, .06 * jump) + Yw @ V(a, b, c)   # folded arms of the picture before
-        fold_r, fold_l = (tuple(w(.12, -.35, 1.13)), tuple(d(-.1, 1, 0)), tuple(d(1, .42, .05))), (tuple(w(-.10, -.46, 1.08)), tuple(d(.1, 1, 0)), tuple(d(-1, .42, .06)))
-        grab = (tuple(bell + [-.045 - .15 * math.sin(PI * go), -.140 - .10 * math.sin(PI * go), -.030]), tuple(unit(V(.25, 1, -.02))), tuple(unit(V(.30, .10, 1))))
-        grip(f, l="fold" if go < .5 else "hold", r="fold" if hush < .35 else "poke")
-        kw = dict(at=(X, Y), z=.05 * jump, yaw=lerp(10, -4, go), lean=-4 * jump + 3 * go, side=5 * go, low=.02 - .02 * tight, head=(lerp(-4, -12, go), -8 * jump + 2 * go, lerp(0, -5, go)), foot_l=(X + .18, Y - .02, 14, .05 * jump, 0), foot_r=(X - .18, Y - .01, -14, .05 * jump, 0)); f.pose(hand_l=blend(fold_l, grab, go), elbow_l=blend(tuple(d(1, -.4, -.6)), (.9, -.5, -.9), go), hand_r=fold_r, elbow_r=tuple(d(-1, -.4, -.6)), **kw)
-        if hush > 0: M = np.array(f.head.matrix_world); R = M[:3, :3] / np.linalg.norm(M[:3, 0]); q = M[:3, :3] @ V(.0, -.345, .128) + M[:3, 3]; f.pose(hand_r=blend(fold_r, poke("r", q, R @ V(.30, 1, 0), R @ V(.42, -.05, 1)), hush), elbow_r=blend(tuple(d(-1, -.4, -.6)), (-1, -.35, -.8), hush), **kw)
-        f.face(look=(0, 0), wide=lerp(.95, 1.18, ease(t, RING, 10.82)), pupil=lerp(.8, .52, ease(t, RING, 10.82)), lid=.10 * (1 - on), low=.24 * (1 - on), brow=blend((.55, .35), (1.8, 1.0), on), mouth="grin" if t < RING + .02 else "oh"); eyes_to(f, blend(tuple(bell), tuple(V(cam)), ease(t, 10.91, 10.96)) if t > 10.83 else cam); reach(9, f)
+        wave_flags(t); x = max(0, t - RING); sw = keys(t, (10.72, 0), (RING, 6), (10.83, 21, "out"), (10.885, -9), (10.935, 11), (GRAB, 2), (GRAB + .03, -3, "out"), (11.04, 0)); on = ease(t, RING, RING + .034); tw.set(4, 4, stays=on * (1 + .15 * math.exp(-x * 9)), bell=sw)
+        jump = keys(t, (RING, 0), (10.83, 1, "out"), (10.93, .1)); go = ease(t, 10.86, GRAB, "in"); hush = ease(t, 10.98, 11.12); tight = keys(t, (GRAB, 0), (GRAB + .035, 1, "out"), (11.12, .3)); eye.location = tuple(cam + V(0, .16, .02) * ease(t, 10.72, 11.12)); look(eye, tuple(aim))
+        w = lambda a, b, c: V(X + a, Y + b + .05 * jump, c + .05 * jump); fold_r, fold_l = (tuple(w(.12, -.35, 1.13)), (-.1, 1, 0), (1, .42, .05)), (tuple(w(-.10, -.46, 1.08)), (.1, 1, 0), (-1, .42, .06))
+        a = math.radians(sw); at = lambda q, y, z: hook + V(q * math.cos(a) + z * math.sin(a), y, -q * math.sin(a) + z * math.cos(a)); grab = (tuple(at(.075, -.125, -.115) + V(.10, -.16, -.10) * math.sin(PI * go)), tuple(unit(V(-.55, 1, .05))), tuple(unit(V(-1, -.45, .34))))
+        grip(f, r="fold" if go < .5 else "hold", l="fold" if hush < .35 else "poke")
+        see = ease(t, RING, 10.84) * (1 - ease(t, 10.99, 11.07)); kw = dict(at=(X, Y), z=.05 * jump + .035 * go, yaw=lerp(0, -6, go), lean=-4 * jump + 5 * go, side=-9 * go, low=.02 - .02 * tight, head=(lerp(-4, 8, go) - 30 * see, -6 * jump + 1 * go, lerp(0, 7, go))); f.pose(hand_r=blend(fold_r, grab, go), elbow_r=blend((-1, -.4, -.6), (-.6, -.5, -1), go), hand_l=fold_l, elbow_l=(1, -.4, -.6), **kw)
+        if hush > 0: M = np.array(f.head.matrix_world); R = M[:3, :3] / np.linalg.norm(M[:3, 0]); q = M[:3, :3] @ V(.0, -.345, .128) + M[:3, 3]; f.pose(hand_l=blend(fold_l, poke("l", q, R @ V(-.30, 1, 0), R @ V(-.42, -.05, 1)), hush), elbow_l=blend((1, -.4, -.6), (1, -.35, -.8), hush), **kw)
+        f.face(look=(0, 0), wide=lerp(.95, 1.18, on), pupil=lerp(.8, .52, on), lid=.10 * (1 - on), low=.24 * (1 - on), brow=blend((.55, .35), (1.8, 1.0), on), mouth="grin" if t < RING + .02 else "oh"); eyes_to(f, blend((X - 1.6, Y - 1.5, 1.72), tuple(V(cam)), ease(t, 10.98, 11.05)) if t > 10.79 else cam); reach(9, f)
     return frame
 
 
 # ================================================================ 10
 class Topple:
     """The front of the haystack comes over towards us in one piece, like a wall, and breaks up into its bales, which stay lying. He stands where the wall has its hole: those bales go past him on both sides. set(t): same picture for the same t."""
-    def __init__(s, bales, t0, man, r=.66, seed=6):
+    def __init__(s, bales, t0, man, r=.66, seed=6, lane=1.02, keep=(9, 9)):   # lane: no bale comes to rest nearer than this to his left or right, so none flies past his face. keep: middle of a bale that lies there already
         q = np.random.RandomState(seed); s.q = []; s.t0 = t0; free = []   # places where a bale can come to rest: one layer on the lawn, two only far out at the sides, none in front of him
         for k in range(6):
             for x in np.arange(-3.3, 3.4, 1.10) + (.30 if k % 2 else -.25):
                 y = -1.22 - .60 * k
-                if not (abs(x - man[0]) < (r + .52 if k < 2 else .75 if k == 2 else 0)): free += [(x, y, 0)] + ([(x, y, 1)] if abs(x) > 1.75 else [])
+                if abs(x - man[0]) >= lane and not (abs(x - keep[0]) < 1.28 and abs(y - keep[1]) < .58): free += [(x, y, 0)] + ([(x, y, 1)] if abs(x) > 1.75 else [])
         for o in sorted(bales, key=lambda o: -o.location.z):   # the highest one lands farthest from the wall
             p, e = V(o.location), V(o.rotation_euler); z = p[2]; want = V(p[0] * 1.10, -1.10 - z * 1.36)
-            x, y, up = min((c for c in free if not c[2] or (c[0], c[1], 0) not in free), key=lambda c: abs(c[0] - want[0]) * 1.3 + abs(c[1] - want[1]) + .5 * c[2]); free.remove((x, y, up)); side = (1 if x > man[0] else -1) if abs(p[0] - man[0]) < r + .5 else 0
+            ok = [c for c in free if not c[2] or (c[0], c[1], 0) not in free]; ok = [c for c in ok if (c[0] > man[0]) == (p[0] > man[0])] or ok; x, y, up = min(ok, key=lambda c: abs(c[0] - want[0]) * 1.3 + abs(c[1] - want[1]) + .5 * c[2]); free.remove((x, y, up)); side = (1 if x > man[0] else -1) if abs(p[0] - man[0]) < r + .5 else 0
             end = V(x + q.normal() * .05, y + q.normal() * .04, 0); end[2] = float(ground_z(end[0], end[1])) + .25 + .46 * up
             s.q.append((o, p, e, end, t0 + .025 * q.rand() + .02 * abs(p[0] - man[0]), .28 + .15 * z + .03 * q.rand(), V(PI / 2 + q.normal() * .07, q.normal() * .06, q.normal() * .20), side))
         s.land = sorted((a + d, tuple(end)) for _, _, _, end, a, d, _, _ in s.q)
@@ -163,39 +167,48 @@ class Topple:
 
 
 def picture_10():
-    """From the grass. Whistling he tugs one bale out, and the whole front of the haystack comes over like a wall, all round him, up to our noses. The castle stands bare."""
-    X, Y = .36, -1.42; cam, aim = (-.35, -6.1, .95), (.0, -1, 1.46); TUG, FALL = 11.67, 11.90; yard("buried", cover=False, bay_window=True, bay_z=1.20, stack=dict(loose=lambda p: p[1] < .35 and -2.6 < p[0] < 2.6)); f = Farmer(); gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
-    b = min(LOOSE, key=lambda o: abs(o.location.x + .20) + 2 * abs(o.location.z - .73)); b0, eb = V(b.location), V(b.rotation_euler); rest = [o for o in LOOSE if o is not b]; wall = Topple(rest, FALL, (X, Y))
-    view(cam, aim, 33, focus=(X, Y, 1.4), fstop=6, near=.6, clear=((-.4, -4.2, 1.2), (.6, -4.2, 1.0))); loose_straw([(-.3, -1.7, 1.2, .5, 420), (-.2, -3.6, 1.2, .8, 420)], z=.035); n = len(rest)
-    fall = Falling([(TUG, (b0[0], -1.02, .8), (.45, .05, .2), (0, -.9, .6), (.6, .4, .5), 90), (FALL + .02, (-.2, -1.1, 2.3), (.95, .12, .35), (0, -2.0, .9), (1.0, .9, .8), 420), (FALL + .15, (-.2, -1.6, 1.5), (1.0, .2, .5), (0, -2.4, .6), (1.0, .8, .8), 330), (12.36, (-.2, -3.2, .5), (1.0, .7, .12), (0, -.8, 1.7), (1.2, .7, .7), 320)], seed=5, last=.14, thick=1.6, sink=(1.8, 3.2))
-    dust = Dust([(FALL + .30, (-.1, -1.5, .5), (.9, .2, .4), (0, -.9, .3), (.6, .3, .4), 14, .28), (12.34, (-.2, -3.0, .25), (1.0, .6, .1), (0, -.7, .6), (.9, .4, .3), 18, .28)], life=.75, c="#ecd9a6", thick=.62)
+    """Close by he tugs one bale out, and the whole front of the haystack comes over on both sides of him. The camera draws back: one boot on his bale, fists on his hips, behind him the whole castle, bare."""
+    X, Y, Y1 = .28, -1.50, -2.42; cam, aim, cam1, aim1 = V(.10, -4.55, 1.36), V(.0, -1.2, 1.44), V(.06, -6.20, 1.02), V(.02, -1, 1.80); TUG, FALL = 11.67, 11.90; yard("buried", cover=False, bay_window=True, bay_z=1.20, stack=dict(loose=lambda p: p[1] < .35 and -2.6 < p[0] < 2.6)); f = Farmer(); gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
+    b = min(LOOSE, key=lambda o: abs(o.location.x + .67) + 2 * abs(o.location.z - 1.26)); b0, eb = V(b.location), V(b.rotation_euler); rest = [o for o in LOOSE if o is not b]; B1 = V(X - .52, Y1 - .50, 0); B1[2] = float(ground_z(*B1[:2])) + .25; wall = Topple(rest, FALL, (X, Y), keep=tuple(B1[:2]))
+    view(cam1, aim1, 33, focus=(X, Y - .2, 1.6), fstop=6, near=.6, clear=((X, Y1, .8), (.0, -3.6, .7))); eye = bpy.context.scene.camera; loose_straw([(-.3, -1.7, 1.2, .5, 420), (-.2, -3.4, 1.2, .8, 520)], z=.035)
+    fall = Falling([(11.545, (b0[0], -1.04, .85), (.40, .05, .2), (0, -.9, .8), (.6, .4, .5), 60), (TUG, (b0[0], -1.04, .8), (.45, .05, .25), (0, -1.1, 1.0), (.7, .5, .6), 200), (FALL + .02, (-.2, -1.1, 2.3), (.95, .12, .35), (0, -2.0, .9), (1.0, .9, .8), 330), (12.36, (-.2, -2.0, .5), (1.2, .5, .12), (0, -.6, 1.7), (1.2, .5, .7), 260)], seed=5, last=.14, thick=1.6, sink=(1.8, 3.2))
+    dust = Dust([(FALL + .30, (-.1, -1.2, .5), (.9, .2, .4), (0, -.5, .3), (.6, .2, .4), 12, .28), (12.34, (-1.3, -2.0, .25), (.4, .6, .1), (-.4, -.4, .6), (.6, .3, .3), 8, .26), (12.34, (1.5, -2.0, .25), (.4, .6, .1), (.4, -.4, .6), (.6, .3, .3), 8, .26)], life=.55, c="#ecd9a6", thick=.62)
 
     def frame(t):
-        wave_flags(t); pull = keys(t, (11.52, 0), (TUG, .10, "in"), (11.80, .62, "out"), (11.90, .66)); j = max(0, t - FALL); gun.rotation_euler = (e0[0] + .10 * math.exp(-j * 4) * math.sin(j * 26), e0[1], e0[2]); fall.set(t); dust.set(t); wall.set(t); q = ease(t, 11.80, 12.02, "in"); b.location = tuple(b0 + V(.04, -1, 0) * pull + V(-.62, -.26, .30 - b0[2] - 0) * q); b.rotation_euler = tuple(eb + V(.0, .05, .10) * pull + V(.05, .0, .30) * q)
+        wave_flags(t); go = ease(t, 11.88, 12.42); eye.location = tuple(blend(tuple(cam), tuple(cam1), go)); look(eye, blend(tuple(aim), tuple(aim1), go))
+        pull = keys(t, (11.50, .14), (11.56, .32, "out"), (11.63, .22), (TUG, .30, "in"), (11.80, .68, "out"), (11.88, .72)); j = max(0, t - FALL); gun.rotation_euler = (e0[0] + .10 * math.exp(-j * 4) * math.sin(j * 26), e0[1], e0[2]); fall.set(t); dust.set(t); wall.set(t); q = ease(t, 11.85, 12.08, "io"); drop = V(0, 0, .16 * math.sin(PI * q))
+        b.location = tuple((b0 + V(.04, -1, 0) * pull) * (1 - q) + B1 * q + drop); b.rotation_euler = tuple(eb * (1 - q) + V(.05, .02, .14) * q + V(.0, .05, .10) * pull * (1 - q))
         shudder = keys(t, (TUG, 0), (11.74, 1), (FALL, 1.6), (FALL + .02, 0)) * .012 * math.sin(t * 70)
         if t < FALL:
             for o, p, *_ in wall.q: o.location.y = p[1] + shudder - .10 * ease(t, 11.74, FALL, "in") * p[2] / 2.4
-        turn_ = ease(t, 11.96, 12.12, "out"); oh = ease(t, 12.02, 12.10); duck = keys(t, (11.95, 0), (12.08, 1, "out"), (12.46, .9), (12.66, .25)); rat = .014 * math.sin(t * 66) * keys(t, (12.05, 0), (12.12, 1), (12.45, 1), (12.6, 0)); tug = keys(t, (11.50, 0), (TUG, -.4), (11.80, 1, "out"), (11.95, .8)); let = ease(t, 11.80, 11.92)
-        hand_ = (tuple(V(b.location) + V(.545, -.320, .09)), (-.10, 1, -.05), (-1, .05, .25)); loose_ = (tuple(V(X - .34, Y - .30, 1.00 + .16 * duck)), (.1, -.3, -1), (-.5, -1, .3)); rest_r = (tuple(V(X + .40, Y - .30, .92 + .2 * duck)), (-.2, -.3, -1), (.5, -1, .3)); hip_ = (tuple(V(X + .20, Y - .36, .92)), (-.4, .9, .1), (-.75, -.1, -.6))
-        grip(f, l="hold" if t < 11.86 else "open", r="hang" if t < 11.96 else "open")
-        f.pose(at=(X + rat + .05 * tug, Y - .06 * tug), yaw=lerp(-116, -14, turn_), lean=lerp(12 - 16 * tug, -2 + 5 * duck, turn_), side=-6 * tug * (1 - turn_), low=.05 + .10 * duck, head=(lerp(62, 4, turn_), lerp(-4, -6 + 10 * duck, turn_), lerp(5, 0, turn_)), hand_l=blend(hand_, loose_, let if t < 11.96 else 1), elbow_l=(.2, -.6, -1), hand_r=blend(None, rest_r, turn_) if turn_ > .5 else None, elbow_r=(.8, .1, -.8), foot_l=(X - .16 + .02, Y - .10, lerp(-96, 6, turn_), 0, 0), foot_r=(X + .18, Y + .02, lerp(-130, -26, turn_), 0, 0))
-        f.face(look=(0, 0), wide=lerp(.92, 1.16, oh), pupil=lerp(.76, .50, oh), lid=.30 * (1 - oh), low=.22 * (1 - oh), brow=blend((1.0, .4), (1.8, 1.0), oh), mouth="oh"); eyes_to(f, cam); reach(10, f)
+        step = ease(t, 11.74, 12.10); ay = lerp(Y, Y1, step); turn_ = ease(t, 11.92, 12.10, "out"); oh = ease(t, 11.96, 12.04); duck = keys(t, (11.98, 0), (12.10, 1, "out"), (12.38, .9), (12.50, 0)); rat = .012 * math.sin(t * 66) * keys(t, (12.05, 0), (12.12, 1), (12.36, 1), (12.44, 0)); heave = keys(t, (11.50, -.3), (11.56, .5, "out"), (11.63, -.4), (11.80, 1.5, "out"), (11.95, 1.0)); let = ease(t, 11.86, 11.96); proud = ease(t, 12.42, 12.58, "over"); pf = min(1, max(0, proud))
+        w = lambda a_, b_, c: (X + a_, ay + b_, c); hand_ = (tuple(V(b.location) + V(.555, -.27, .10)), (-1, .35, 0), (-.15, .35, 1)); hand2 = (tuple(V(b.location) + V(.565, -.02, -.10)), (-1, .1, .1), (-.1, 1, .1))
+        cap_l, cap_r = (w(.335, -.20, 1.60 - .09 * duck), (-1, .15, 0), (-.05, -.25, 1)), (w(-.335, -.20, 1.60 - .09 * duck), (1, .15, 0), (.05, -.25, 1)); hip_l, hip_r = (w(.36, -.26, .92), (-1, .35, .1), (-.35, -.55, -.75)), (w(-.36, -.26, .92), (1, .35, .1), (.35, -.55, -.75))
+        lh = blend(blend(hand_, cap_l, let), hip_l, pf); rh = blend(blend(hand2, cap_r, ease(t, 11.78, 11.93)), hip_r, pf)
+        grip(f, l="hold" if t < 11.90 else "open" if pf < .5 else "flat", r="hold" if t < 11.90 else "open" if pf < .5 else "flat"); up = ease(t, 12.40, 12.54)
+        f.pose(at=(X + rat + .05 * (1 - step), ay), yaw=lerp(-112, 0, turn_), lean=lerp(9 - 15 * heave, 6 * duck - 7 * pf, turn_), side=-4 * heave * (1 - turn_), low=.06 + .10 * duck - .06 * pf + .02, head=(lerp(66, 2, turn_), lerp(-3 - 5 * heave, 8 * duck - 6 - 4 * pf, turn_), lerp(7, 0, turn_) + 4 * pf), hand_l=lh, elbow_l=blend(blend((.5, -.7, -.8), (1, -.4, -.7), let), (1, .35, .1), pf), hand_r=rh, elbow_r=blend(blend((.3, .2, -1), (-1, -.4, -.7), let), (-1, .35, .1), pf),
+               foot_l=(X + lerp(.10, .20, turn_), ay + lerp(-.16, .0, turn_), lerp(-100, 16, turn_), .05 * math.sin(PI * step), 0), foot_r=(X + lerp(.06, -.20, turn_), lerp(ay + lerp(.18, .0, turn_), B1[1] + .06, up), lerp(-118, -14, turn_), .46 * up + .10 * math.sin(PI * up) + .05 * math.sin(PI * min(1, 2 * step)) * (step < .5), 0))
+        f.face(look=(0, 0), wide=lerp(lerp(.92, 1.18, oh), 1.0, pf), pupil=lerp(lerp(.76, .50, oh), .82, pf), lid=lerp(.22 * (1 - oh), .20, pf), low=lerp(.22 * (1 - oh), .30, pf), brow=blend(blend((1.0, .4), (1.8, 1.0), oh), (.9, .15), pf), mouth="clench" if 11.64 < t < 11.84 else "oh" if t < 12.46 else "beam"); eyes_to(f, tuple(V(eye.location))); reach(10, f)
     return frame
 
 
 # ================================================================ 11
 def picture_11():
-    """Much later: two of the bales, grey, sunken, grass grown through them. The council woman slaps DEMOLISH on the oak door. The castle shivers, one tile drops."""
-    cam, aim = (.42, -4.05, 1.90), (.03, -.1, 1.34); SLAP, LAND = 13.31, 13.70; c = yard("open", bay_window=False, window=(.05, 1.0, .30, .30)); door = Q.OakDoor((.05, -.10, 0), parent=c); paper = Q.demolish_notice(); w = P.Council(); BX, BY = -.93, -.72
-    view(cam, aim, 34, holes=((-6, 6, -.30, 4), (-.55, .65, -9, -.2)), focus=(.0, -.2, 1.5), fstop=5.6, near=.6); O_path(); old = [bale((BX, BY, .19), (.02, .04, .10), 1, size=(.98, 1.05, .88), old=1.0), bale((BX + .06, BY + .02, .57), (-.05, -.10, -.16), 2, size=(.92, 1.0, .84), old=1.0)]
-    Q.weeds([(BX - .30, BY - .32, .16, .72), (BX + .10, BY - .34, .17, .84), (BX + .46, BY - .30, .13, .62)], 6, 95); Q.weeds([(BX, BY - .04, .30, 1.10), (BX + .30, BY + .02, .16, 1.0)], 8, 42); Q.weeds([(.74, -.30, .10, .55), (-.62, -.24, .09, .60)], 12, 50); tile = Q.roof_tile(size=1.15); T0 = V(-.635, -.34, 2.47); fin = V(.0, -.178, 1.55)
+    """Much later: weeds have grown up the door, two bales lie there grey and sunken. The council woman bends the weeds aside, slaps DEMOLISH on the oak and turns to us, one brow up. One tile drops off the roof."""
+    cam, aim = V(.06, -3.62, 1.62), V(-.08, -.1, 1.46); SLAP, LAND = 13.31, 13.62; c = yard("open", bay_window=False, window=(.05, 1.0, .30, .30)); Q.OakDoor((.05, -.10, 0), parent=c); paper = Q.demolish_notice(); w = P.Council(front=True); BX, BY = .93, -.62; X, Y = -.55, -.88
+    view(cam, aim, 34, holes=((-6, 6, -.30, 4), (-.55, .65, -9, -.2)), focus=(-.1, -.6, 1.5), fstop=6.5, near=.6); O_path(); eye = bpy.context.scene.camera; [bale((BX, BY, .19), (.02, .04, .10), 1, size=(.98, 1.05, .88), old=1.0), bale((BX - .06, BY + .02, .57), (-.05, -.10, -.16), 2, size=(.92, 1.0, .84), old=1.0)]
+    Q.weeds([(BX - .46, BY - .30, .13, .62), (BX - .10, BY - .34, .17, .84), (BX + .30, BY - .32, .16, .72)], 6, 95); Q.weeds([(BX, BY - .04, .30, 1.10), (BX - .30, BY + .02, .16, 1.0)], 8, 42); Q.weeds([(-.98, -.40, .22, 1.15), (-.72, -.30, .12, .9)], 12, 60)
+    tall = [(Q.weeds([(x, -.225, .080, h)], 20 + i, 85, 1.35), x, -.225) for i, (x, h) in enumerate(((-.32, 2.05), (-.18, 2.45), (-.03, 2.25), (.13, 2.50), (.28, 2.30), (.43, 2.10)))]; tile = Q.roof_tile(size=1.15); T0 = V(.50, -.34, 2.65); fin = V(.215, -.315, 1.56)
 
     def frame(t):
-        wave_flags(t); x = max(0, t - SLAP); sh = .020 * math.exp(-x * 11) * math.sin(x * 2 * PI * 17) * (t >= SLAP); c.location = (sh, 0, .35 * abs(sh)); go = ease(t, 12.86, 13.16, "out"); wind = keys(t, (12.90, 0), (13.19, 1), (SLAP, 0, "in")); jolt = keys(t, (SLAP, 0), (SLAP + .034, 1, "out"), (13.45, 0)); s = -.62 * (1 - go); L_, R_ = P_feet(s + .62)
-        at = V(.80 + .30 * (1 - go), -.66 - .50 * (1 - go), 0); yaw = 214; yr = math.radians(yaw); fw, sd = V(math.sin(yr), -math.cos(yr), 0), V(math.cos(yr), math.sin(yr), 0); foot = lambda q, sg: (*(at + fw * q[0] * (1 - go) + sd * sg * .10)[:2], yaw + sg * 9, q[1] * (1 - go), q[2] * (1 - go))
-        pp = fin + V(.16, -.36, .02) * wind + V(.33, -.51, 0) * (1 - go) + V(sh, 0, .35 * abs(sh)); ry = Matrix.Rotation(.50 * wind, 3, "Z") @ Matrix.Rotation(-.10 * wind, 3, "X"); R = np.array(ry); paper.matrix_world = Matrix.Translation(Vector(tuple(pp))) @ ry.to_4x4(); hold = pp + R @ V(.262, -.030, .05)
-        w.pose(at=tuple(at[:2]), yaw=yaw, lean=2 + 7 * (1 - wind) * ease(t, 13.18, SLAP) - 3 * jolt, side=0, head=(4, 2 + 5 * jolt, 0), hand_l=(tuple(hold), tuple(R @ V(0, 1, 0)), tuple(unit(R @ V(-.72, .0, .70)))), grip_l="flat", elbow_l=(.8, -.6, -.1), foot_l=foot(L_, 1), foot_r=foot(R_, -1)); w.face(mouth="flat")
-        a = max(0, t - SLAP - .05); q = min(1, a / (LAND - SLAP - .05)); hop = min(1, max(0, t - LAND) / .10); top = .84; v0 = 2.2; T = LAND - SLAP - .05; g = (T0[2] - top - v0 * T) / T ** 2; z = T0[2] - v0 * a - g * a * a if q < 1 else top + .10 * math.sin(PI * hop); tile.location = tuple(V(T0[0] - .22 * q - .04 * hop, T0[1] - .38 * q, max(z, top - .001))) if a > 0 else tuple(T0 + [sh, .0, 0]); tile.rotation_euler = (6.34 * q, -.72 + 1.0 * q, 1.3 * q) if q < 1 else (.06, -.10 + .4 * math.sin(PI * hop), 1.3 + .3 * hop)
+        wave_flags(t); x = max(0, t - SLAP); sh = .020 * math.exp(-x * 11) * math.sin(x * 2 * PI * 17) * (t >= SLAP); c.location = (sh, 0, .35 * abs(sh)); sweep = ease(t, 12.86, 13.06); wind = keys(t, (13.02, 0), (13.17, 1), (SLAP, 0, "in")); jolt = keys(t, (SLAP, 0), (SLAP + .034, 1, "out"), (13.45, 0)); turn_ = ease(t, 13.33, 13.42, "out"); eye.location = tuple(cam + V(-.03, .32, .02) * ease(t, 12.95, 13.46)); look(eye, tuple(aim))
+        for i, (o, a, b_) in enumerate(tall):   # bent over like tall grass: the higher up, the farther aside; her arm meets one stalk after the other
+            k = ease(t, 12.87 + .022 * i, 13.03 + .022 * i, "out"); sway = .012 * math.sin(t * 4 + i) + .05 * jolt * math.sin(i * 2.1); m = Matrix.Identity(4); m[0][2] = (.98 - .05 * i) * k + sway; m[0][0] = 1; m[1][1] = .30; m[1][3] = b_ * .70; m[2][2] = 1 - .34 * k; o.matrix_world = m
+        yaw = lerp(38, 62, 1 - ease(t, 13.05, SLAP)) ; pp = fin + V(-.10, -.34, .05) * wind + V(-.37, -.42, -.52) * (1 - ease(t, 12.98, 13.17)) + V(sh, 0, .35 * abs(sh)); ry = Matrix.Rotation(-.55 * max(wind, 1 - ease(t, 12.98, 13.17)), 3, "Z") @ Matrix.Rotation(-.10 * wind, 3, "X"); R = np.array(ry); paper.matrix_world = Matrix.Translation(Vector(tuple(pp))) @ ry.to_4x4(); hold = pp + R @ V(-.315, -.030, .09)
+        push = V(lerp(-.32, -.09, sweep), -.74 + .02 * sweep, lerp(1.10, 1.30, sweep)); rest = V(X + .06, Y - .36, 1.02); let = ease(t, 13.08, 13.24); hr = blend((tuple(push), (1, .15, .1), (.25, .4, 1)), (tuple(rest), (.2, .9, .2), (.9, -.1, .5)), let)
+        w.pose(at=(X, Y), yaw=yaw, lean=5 * sweep * (1 - let) + 5 * jolt, side=5 * (1 - wind) * ease(t, 13.17, SLAP), head=(lerp(24, -30, turn_), 3 + 5 * jolt - 3 * turn_, 5 * turn_), hand_l=(tuple(hold), tuple(R @ V(0, 1, 0)), tuple(unit(R @ V(.78, .0, .62)))), grip_l="flat", elbow_l=(-.2, -.6, -1), hand_r=hr, grip_r="flat" if let < .5 else "fold", elbow_r=(-.5, -.6, -1))
+        up = ease(t, 13.40, 13.50, "over"); w.face(look=blend((.5, .1), (.0, .0), turn_), lid=lerp(.40, .34, turn_), brow=blend((-.2, -.1), (-.75, -.15), up), mouth="flat" if t < 13.42 else "smug"); w.brows[1].location.z += .052 * min(1.1, up); w.brows[1].rotation_euler.y -= .22 * up
+        a = max(0, t - SLAP - .05); q = min(1, a / (LAND - SLAP - .05)); hop = min(1, max(0, t - LAND) / .10); top = .84; v0 = 2.2; T = LAND - SLAP - .05; g = (T0[2] - top - v0 * T) / T ** 2; z = T0[2] - v0 * a - g * a * a if q < 1 else top + .10 * math.sin(PI * hop); tile.location = tuple(V(T0[0] + .21 * q + .03 * hop, T0[1] - .30 * q, max(z, top - .001))) if a > 0 else tuple(T0 + [sh, .0, 0]); tile.rotation_euler = (6.34 * q, .72 - 1.0 * q, -1.3 * q) if q < 1 else (.06, .10 - .4 * math.sin(PI * hop), -1.3 - .3 * hop)
         reach(11, w)
     return frame
 
@@ -214,16 +227,16 @@ def O_path():   # a trodden gravel path to the door
 # ================================================================ 12
 def picture_12():
     """Two against each other: she holds out the order, he bangs the tower down between them, on "four" STAYS lights up. She shakes her head and the order does not sink."""
-    cam, aim = (-1.00, -6.35, .95), (.10, -1.9, 1.43); yard("open"); view(cam, aim, 37, holes=OPEN, focus=(0, -2.0, 1.6), fstop=6, clear=((-.95, -3.55, .5), (.25, -3.90, .45))); loose_straw([(-.6, -1.5, 1.2, .5, 200), (-.6, -4.1, .9, .4, 260)], z=.03); Q.near_things(("bale", -.95, -3.55, .30, .80), ("bale", .25, -3.90, -.40, .65)); tw = Q.YearTower((.10, -1.95), short=True, mud=False); f = Farmer(); w = P.Council(front=True); order = Q.council_order(); BANG, FOUR = 14.39, 15.04; X, Y = .90, -1.93; dust = Dust([(BANG, (.10, -2.0, .06), (.40, .10, .03), (0, -.8, .4), (1.2, .4, .3), 16, .15)], life=.6)
+    TX, S = .03, .86; cam, aim = (-.30, -6.02, 1.02), (.10, -1.9, 1.24); yard("open"); view(cam, aim, 40, holes=OPEN, focus=(0, -2.0, 1.6), fstop=6, clear=((-.95, -3.55, .5), (.25, -3.90, .45))); loose_straw([(-.6, -1.5, 1.2, .5, 200), (-.6, -4.1, .9, .4, 260)], z=.03); Q.near_things(("bale", -.78, -3.55, .30, .80), ("bale", .45, -3.80, -.40, .75)); tw = Q.YearTower((TX, -1.95), short=True, mud=False, bell=(-.47, -.17, 1.80, .85)); tw.root.scale = (S,) * 3; f = Farmer(); w = P.Council(front=True); order = Q.council_order(); BANG, FOUR = 14.39, 15.04; X, Y = .84, -1.82; dust = Dust([(BANG, (TX, -2.0, .06), (.40, .10, .03), (0, -.8, .4), (1.2, .4, .3), 16, .15)], life=.6)
 
     def frame(t):
-        wave_flags(t); dust.set(t); up = keys(t, (13.85, .55), (14.18, 1, "out"), (14.24, 1), (BANG, 0, "in")); x = max(0, t - BANG); buzz = math.exp(-x * 13) * math.sin(x * 2 * PI * 13) * (t >= BANG); tx, tz, ang = .10 + .10 * up, .30 * up, 7 * up + 1.6 * buzz; tw.root.location = (tx, -1.95 - .06 * up, tz + .02 * abs(buzz)); tw.root.rotation_euler = (0, math.radians(ang), 0); on = ease(t, FOUR, FOUR + .034); d = max(0, t - FOUR); tw.set(4, 4, stays=on, bell=18 * math.exp(-d * 2.6) * math.sin(d * 2 * PI * 5) * on, tilt=5 * buzz)
-        A = math.radians(ang); T = lambda a, b, c: V(tx + a * math.cos(A) + c * math.sin(A), -1.95 - .06 * up + b, tz - a * math.sin(A) + c * math.cos(A)); sm = ease(t, 14.52, 14.76); crack = ease(t, 15.64, 15.74); cough = keys(t, (15.57, 0), (15.61, 1, "out"), (15.70, 0)); jolt = keys(t, (BANG, 0), (BANG + .05, 1, "out"), (BANG + .2, 0))
-        hr = (tuple(T(.412, -.01, 1.10 - .20 * up)), (-1, .05, 0), (-.05, -1, .25)); hl0 = (tuple(T(.40, -.06, .84 - .06 * up)), (-1, .15, 0), (-.1, -1, .1)); hl1 = (X + .37, Y - .20, .86), (-.9, .45, .1), (-.25, -.45, -.85)
-        grip(f, r="fold", l="fold" if sm < .3 else "hang"); f.pose(at=(X, Y), yaw=lerp(-34, -16, sm), lean=keys(t, (13.85, 2), (14.2, -7), (BANG, 11, "in"), (14.6, 0), (14.8, -4)) + 7 * cough, low=.03 + .04 * jolt + .02 * up, side=-2, head=(lerp(-14, -16, sm), lerp(0, -6, sm) + 7 * cough - 3 * crack, lerp(0, 6, sm)), hand_r=hr, hand_l=blend(hl0, hl1, sm), elbow_r=(.3, -.3, -1), elbow_l=blend((.5, -.7, -.8), (1, .35, .25), sm))
+        wave_flags(t); dust.set(t); up = keys(t, (13.85, .55), (14.18, 1, "out"), (14.24, 1), (BANG, 0, "in")); x = max(0, t - BANG); buzz = math.exp(-x * 13) * math.sin(x * 2 * PI * 13) * (t >= BANG); tx, tz, ang = TX - .03 * up, .25 * up, -2.5 * up + 1.6 * buzz; tw.root.location = (tx, -1.95 - .06 * up, tz + .02 * abs(buzz)); tw.root.rotation_euler = (0, math.radians(ang), 0); on = ease(t, FOUR, FOUR + .034); d = max(0, t - FOUR); tw.set(4, 4, stays=on, bell=18 * math.exp(-d * 2.6) * math.sin(d * 2 * PI * 5) * on, tilt=5 * buzz)
+        A = math.radians(ang); T = lambda a, b, c: V(tx + S * (a * math.cos(A) + c * math.sin(A)), -1.95 - .06 * up + S * b, tz + S * (c * math.cos(A) - a * math.sin(A))); sm = ease(t, 14.52, 14.76); crack = ease(t, 15.64, 15.74); cough = keys(t, (15.57, 0), (15.61, 1, "out"), (15.70, 0)); jolt = keys(t, (BANG, 0), (BANG + .05, 1, "out"), (BANG + .2, 0))
+        hr = (tuple(T(.412, -.01, 1.24 - .20 * up)), (-1, .05, 0), (-.05, -1, .25)); hl0 = (tuple(T(.41, -.08, 1.02 - .16 * up)), (-1, .15, 0), (-.1, -1, .1)); hl1 = (X + .37, Y - .20, .86), (-.9, .45, .1), (-.25, -.45, -.85)
+        grip(f, r="fold", l="fold" if sm < .3 else "hang"); f.pose(at=(X - .07 * up, Y), yaw=lerp(-40, -16, sm), lean=keys(t, (13.85, 2), (14.2, -7), (BANG, 3, "in"), (14.6, 0), (14.8, -4)) + 7 * cough, low=.03 + .04 * jolt + .02 * up, side=-2, head=(lerp(-14, -16, sm), lerp(0, -6, sm) + 7 * cough - 3 * crack, lerp(0, 6, sm)), hand_r=hr, hand_l=blend(hl0, hl1, sm), elbow_r=(.3, -.3, -1), elbow_l=blend((.5, -.7, -.8), (1, .35, .25), sm))
         f.face(look=blend((-.75, .15), (-.70, .10), sm), wide=lerp(.95, 1.0, crack), pupil=lerp(.8, .62, crack), lid=keys(t, (13.85, .20), (14.30, .35), (BANG, .6), (14.55, .45), (15.62, .45), (15.72, .06)), low=lerp(.25, .08, crack), brow=blend(blend((-.4, -.6), (.6, -.4), sm), (1.4, 1.0), crack), mouth="clench" if t < BANG + .08 else "smirk" if t < 15.60 else "oh" if t < 15.64 else "wobble", drops=1 if t > 15.66 else 0, slide=ease(t, 15.66, 16.0))
-        flinch = keys(t, (BANG, 0), (BANG + .05, 1, "out"), (BANG + .22, 0)); sh = keys(t, (15.26, 0), (15.34, -17), (15.46, 15), (15.58, -13), (15.68, 9), (15.78, 0)); WX, WY = -.90, -1.80; op = V(-.505, -2.30, 1.735 + .012 * flinch); R = turn(-9, -4, -2); m = Matrix(R.tolist()).to_4x4(); order.matrix_world = Matrix.Translation(Vector(tuple(op))) @ m @ Matrix.Scale(1.17, 4); low_ = op + R @ V(-.075, .041, -.372)
-        w.pose(at=(WX, WY), yaw=10, lean=1, head=(4 + sh, -2, 2 * math.sin(math.radians(sh * 4))), hand_l=(tuple(low_), tuple(R @ V(0, 0, 1)), tuple(R @ V(0, -1, 0))), grip_l="fold", elbow_l=(.5, .1, -1)); w.face(look=(.55, -.05), lid=lerp(.45, .52, ease(t, 15.2, 15.3)), low=.18, brow=(-.2, -.2), mouth="flat"); reach(12, f); reach(12, w)
+        flinch = keys(t, (BANG, 0), (BANG + .05, 1, "out"), (BANG + .22, 0)); sh = keys(t, (15.26, 0), (15.34, -17), (15.46, 15), (15.58, -13), (15.68, 9), (15.78, 0)); WX, WY = -.70, -1.90; op = V(-.47, -2.27, 1.215 + .012 * flinch); R = turn(-9, -4, -2); m = Matrix(R.tolist()).to_4x4(); order.matrix_world = Matrix.Translation(Vector(tuple(op))) @ m @ Matrix.Scale(1.17, 4); low_ = op + R @ V(.272, .030, -.115)
+        w.pose(at=(WX, WY), yaw=10, lean=1, head=(4 + sh, -2, 2 * math.sin(math.radians(sh * 4))), hand_l=(tuple(low_), tuple(R @ V(-1, .05, 0)), tuple(R @ V(-.05, -1, .25))), grip_l="fold", elbow_l=(.8, .1, -1)); us = ease(t, 14.68, 14.74) * (1 - ease(t, 14.98, 15.05)); w.face(look=blend((.55, -.05), (-.12, -.08), us), lid=lerp(.45, .52, ease(t, 15.2, 15.3)), low=.18, brow=(-.2, -.2), mouth="flat"); reach(12, f); reach(12, w)
     return frame
 
 
@@ -259,6 +272,17 @@ def climb_2(): return _click(3)
 def climb_3(): return _click(7)
 @sound
 def climb_4(): return _click(12)
+@sound
+def year_snow(): t = _t(.24); return (_sweep(70 + 90 * np.exp(-t * 45)) * np.exp(-t * 24) + 1.1 * _band(_r(80, .24), 200, 1500) * np.exp(-t * 26)) * _up(t, .004) + .22 * _ring(t, ((3150, 1, 30), (4210, .7, 38), (5270, .5, 45))) * _up(t)   # a heap lands softly on a cap, ice tinkles
+@sound
+def year_sun(): t = _t(.24); return _band(_r(81, .24), 2600, 9500) * (.45 + .55 * np.abs(np.sin(2 * PI * 31 * t + 3 * np.sin(2 * PI * 7 * t)))) * np.exp(-t * 9) * _up(t, .006) + .5 * _grains(.20, 60, lambda x: 1 - x, 1800, 9000, 82, (.002, .006))[:len(t)]   # sizzling skin
+@sound
+def year_bird():   # two short robin notes
+    out = []
+    for d, a, b in ((.075, 4300, 3000), (.10, 3300, 4700)): t = _t(d); out += [_sweep(np.linspace(a, b, len(t)) + 260 * np.sin(2 * PI * 48 * t)) * np.sin(PI * t / d) ** .7, np.zeros(int(SR * .018))]
+    return np.concatenate(out)
+@sound
+def year_web(): t = _t(.30); f = 330 + 210 * np.exp(-t * 16); return (_sweep(f) + .6 * _sweep(f * 2.01) * np.exp(-t * 8) + .35 * _sweep(f * 3.02) * np.exp(-t * 14)) * np.exp(-t * 12) * _up(t, .001)   # one thread is plucked
 @sound
 def wood_knock(): t = _t(.16); return (_ring(t, ((410, 1, 48), (985, .5, 75), (1620, .22, 110))) + .6 * _band(_r(55, .16), 400, 3500) * np.exp(-t * 170)) * _up(t, .001)
 @sound
@@ -304,14 +328,14 @@ CUES_SHORT.update({
     "5": [(5.91, "rumble_cut", .55), (6.53, "book_whoosh", .8), (6.63, "soft_puff", .7), (6.77, "book_thump", .8)],
     "6": [(7.44, "tick_1", .35), (7.53, "tick_2", .35), (7.63, "tick_3", .35), (7.74, "tick_4", .4), (8.00, "wood_knock", .55)],
     "7": [(8.38, "tin_squeak", .35), (8.59, "tin_clank", .6), (8.70, "moth_flutter", .3), (9.36, "happy_tick", .4)],
-    "8": [(9.88, "years_wind", .3), (10.04, "climb_1", .5), (10.18, "climb_2", .5), (10.32, "climb_3", .5), (10.51, "climb_4", .6)],
-    "9": [(10.78, "bell_choked", .8)],
-    "10": [(11.67, "straw_creak", .4), (11.90, "straw_wall", .7), (11.96, "gust", .4), (12.22, "bale_thud", .5), (12.28, "bale_thud", .55), (12.35, "bale_thud", .7), (12.43, "bale_thud", .6), (12.50, "bale_thud", .75), (12.60, "bale_thud", .5)],
-    "11": [(12.88, "gravel_step", .4), (13.05, "gravel_step", .3), (13.31, "paper_slap", .9), (13.33, "door_shiver", .5), (13.70, "tile_tock", .55)],
+    "8": [(9.88, "years_wind", .15), (10.00, "climb_1", .4), (10.00, "year_snow", .65), (10.17, "climb_2", .4), (10.17, "year_sun", .5), (10.37, "climb_3", .4), (10.38, "year_bird", .45), (10.53, "climb_4", .5), (10.55, "year_web", .5)],
+    "9": [(10.78, "bell_choked", .85)],
+    "10": [(11.54, "straw_creak", .3), (11.67, "straw_creak", .45), (11.70, "straw_rustle", .4), (11.90, "straw_wall", .7), (11.96, "gust", .4), (12.09, "bale_thud", .6), (12.22, "bale_thud", .5), (12.32, "bale_thud", .65), (12.41, "bale_thud", .5), (12.55, "bale_thud", .75)],
+    "11": [(12.87, "straw_rustle", .6), (13.31, "paper_slap", .9), (13.33, "door_shiver", .5), (13.62, "tile_tock", .55)],
     "12": [(14.39, "tower_thump", .9), (15.04, "bell_far", .65), (15.58, "dry_cough", .45)]})
 
 
 # ================================================================ for the film program
-PICS = {"5": (picture_5, 7.0, 5.91, 7.18), "6": (picture_6, 8.1, 7.18, 8.38), "7": (picture_7, 9.40, 8.38, 9.88), "8": (picture_8, 10.6, 9.88, 10.72), "9": (picture_9, 11.08, 10.72, 11.50), "10": (picture_10, 12.6, 11.50, 12.86), "11": (picture_11, 13.80, 12.86, 13.85), "12": (picture_12, 15.4, 13.85, 15.94)}   # picture, the moment that tells it, from, to
+PICS = {"5": (picture_5, 7.0, 5.91, 7.18), "6": (picture_6, 8.1, 7.18, 8.38), "7": (picture_7, 9.40, 8.38, 9.88), "8": (picture_8, 10.67, 9.88, 10.72), "9": (picture_9, 11.08, 10.72, 11.50), "10": (picture_10, 12.6, 11.50, 12.86), "11": (picture_11, 13.80, 12.86, 13.85), "12": (picture_12, 15.4, 13.85, 15.94)}   # picture, the moment that tells it, from, to
 SHORT.update({k: v[0] for k, v in PICS.items()})
 if __name__ == "__main__": short_main(PICS, __doc__)

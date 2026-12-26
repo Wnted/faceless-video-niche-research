@@ -167,7 +167,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 24
 - **In it:** Two against each other before the bare castle: she left, he right. She holds the order before her chest, white paper with COUNCIL and the big red cross, so that her whole face is free above it. The tower stands between them at 0.86 of its size, all four numbers and YEARS free of his cap. Two of the fallen bales lie near the lens.
 - **Camera:** 4.1 m away, 1.02 m high, 6 degrees to the left, looking up 3 degrees. `cam (-0.30, -6.02, 1.02) aim (0.10, -1.9, 1.24) lens 40`
-- **Move:** He bangs the tower down into the gap on "late" (14.39): castle on 4, steps green, red cross dark. On "four" (15.04) the bell rings (heard; it hangs behind the clip of her order) and STAYS lights up. **She slowly shakes her head, twice (15.28 to 15.74), and the order does not sink.** So the green light is his claim and not a verdict.
+- **Move:** He bangs the tower down into the gap on "late" (14.39): castle on 4, steps green, red cross dark. Her eyes go to us for a moment (14.70 to 15.00). On "four" (15.04) the bell rings (heard; it hangs behind the clip of her order) and STAYS lights up. **She slowly shakes her head, twice (15.28 to 15.74), and the order does not sink.** So the green light is his claim and not a verdict.
 - **Face:** farmer: smug, lids .45, and at 15.64 the smile gets a crack. Council woman: flat, lids half shut, never looks at STAYS
 - **Sound:** wood thump 14.39, DING 15.04, one dry cough 15.59
 - **On screen:** COUNCIL and red cross on the order; STAYS on the tower
