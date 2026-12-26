@@ -1,17 +1,17 @@
 # Channel report 2026-12-26
 
-Generated 2026-12-26 09:09 UTC
+Generated 2026-12-26 12:05 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- Research: data 2026-12-25, written up 2026-12-22 (docs/winners.md, numbers in state/winners_digest.md)
+- Research: data 2026-12-26, written up 2026-12-22 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** facts: 0.0 of 8,000 h, 8 of 1,000 subs, pace: waiting for data
 - **OFF TRACK: quiz at 0.05 h/day, needs 40.60 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 25 | 23,645 | 17,318 |
-| facts | 20 | 13,743 | 10,189 |
+| quiz | 25 | 23,706 | 17,379 |
+| facts | 20 | 13,935 | 10,381 |
 | quiz_long | 3 | 51 | 39 |
 | facts_long | 5 | 3 | 2 |
 
@@ -38,7 +38,7 @@ A dud is a distribution failure (not shown to anyone), not a format verdict: che
 
 **quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/11 (0%)
 
-**facts**: 2 duds · dud rate this week 0/12 (0%) vs last week 2/6 (33%)
+**facts**: 2 duds · dud rate this week 0/13 (0%) vs last week 2/6 (33%)
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
@@ -65,24 +65,25 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,016 views / 477 engaged, 21 ripe, 0 hits, 6 flops
-  - flop 0.1x (354, 46 engaged): 
-  - flop 0.5x (519, 230 engaged): 
-  - flop 0.4x (442, 170 engaged): 
-- **facts**: baseline 537 views / 122 engaged, 16 ripe, 3 hits, 2 flops
-  - HIT 7.4x (1,989, 898 engaged): 
-  - HIT 4.6x (1,109, 564 engaged): How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts
-  - HIT 3.4x (1,003, 418 engaged): You're Moving Faster Than a Bullet Right Now #spacefacts #shorts
-  - flop 0.0x (5, 3 engaged): 
+- **quiz**: baseline 1,056 views / 462 engaged, 23 ripe, 0 hits, 4 flops
+  - flop 0.4x (491, 176 engaged): 
+  - flop 0.1x (354, 47 engaged): 
+  - flop 0.4x (442, 173 engaged): 
+- **facts**: baseline 572 views / 146 engaged, 18 ripe, 3 hits, 4 flops
+  - HIT 6.2x (1,989, 898 engaged): 
+  - HIT 3.9x (1,109, 564 engaged): How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnologyfacts #shorts
+  - HIT 3.4x (969, 494 engaged): On This Planet It Rains Glass Sideways #spacefacts #shorts
   - flop 0.0x (5, 2 engaged): Foods you've been eating wrong your whole life #foodfacts #shorts
-- **quiz_long**: baseline 0 views, 2 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+  - flop 0.4x (237, 65 engaged): Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts
+  - flop 0.5x (244, 67 engaged): Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts
+- **quiz_long**: baseline 0 views, 3 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 - **facts_long**: baseline 0 views, 3 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
 **YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 197 days left)
 
-- Subscribers: 18 of 1,000, needs 5.0/day; pace +2.1/day over 7 d, projected not reached by launch
+- Subscribers: 19 of 1,000, needs 5.0/day; pace +2.3/day over 7 d, projected not reached by launch
 - Long-form watch hours: last 365 d 1.4 of 8,000 · last 28 d 1.4 (0.05 h/day)
 - Required: 40.60 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: not reached by launch (2464-12-22)
@@ -93,9 +94,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: std 1.1 h (1 videos), newyear 0.2 h (1 videos), christmas 0.1 h (1 videos)
 
 - Videos: 25
-- Total views: 23,645 · likes 190 · comments 11
-- Avg views per video: 946
-- Views last 7 days: 17,318 (since snapshot 2026-12-19)
+- Total views: 23,706 · likes 190 · comments 11
+- Avg views per video: 948
+- Views last 7 days: 17,379 (since snapshot 2026-12-19)
 - Variety (last 18 with fingerprint): 15 title patterns, 18 hook layouts, 5 looks, 5 voices
 - Watch time: 76.0 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 16 (0.8 per 1k views)
@@ -119,7 +120,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 442 | 10 | 57% | 20 | 39% | [Geography Quiz: Prove you're a genius 🧠](https://youtube.com/shorts/7ll8h5_pm9A) | category=Geography, hook=Prove you're a genius, count=5, theme=0, format=trivia |
 | 491 | 9 | 58% | 41 | 36% | [Geography Quiz: Can you beat it? (Ep 3) 🧠 #geographyquiz #shorts](https://youtube.com/shorts/EsW7CZozwt0) | category=Geography, hook=Are you smarter than average?, theme=3, format=trivia |
 | 519 | 8 | 71% | 22 | 44% | [Geography Quiz: Prove you're a genius 🔥](https://youtube.com/shorts/Cco8qaiD3_s) | category=Geography, hook=Prove you're a genius, count=5, theme=3, format=trivia |
-| 786 | 6 | - | - | - | [Life of Jesus Quiz: Can You Get 7/7? 📝](https://youtube.com/shorts/5mU0_W060-g) | category=Life of Jesus, music=bed, hook_style=question_first, hook=Life of Jesus Quiz: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
+| 789 | 6 | 54% | 35 | 21% | [Find the fake flag! 🚩 Find the odd flag (Ep 2) #flags #geography #shor](https://youtube.com/shorts/Fz84t1vnk9E) | hook=Find the fake flag!, theme=0, format=flags |
 
 **Per arm (avg views, videos older than 48 h: 21)**
 
@@ -144,9 +145,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lf_len: std 0.0 h (2 videos)
 
 - Videos: 20
-- Total views: 13,743 · likes 162 · comments 2
-- Avg views per video: 687
-- Views last 7 days: 10,189 (since snapshot 2026-12-19)
+- Total views: 13,935 · likes 162 · comments 2
+- Avg views per video: 697
+- Views last 7 days: 10,381 (since snapshot 2026-12-19)
 - Variety (last 18 with fingerprint): 18 title patterns, 10 hook layouts, 7 looks, 3 voices
 - Watch time: 26.3 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 7 (0.7 per 1k views)
@@ -159,7 +160,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 1,989 | 29 | 80% | 18 | 45% | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
 | 1,133 | 10 | - | - | - | [The Moon Is Rusting #spacefacts #shorts](https://youtube.com/shorts/ZxRno6GfOhQ) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=off, pinned=yes, opening=guess, slot=18-23 |
 | 1,109 | 4 | 49% | 14 | 51% | [How Did a Candy Bar Invent the Microwave? #everydayobjectsandtechnolog](https://youtube.com/shorts/a2tj1Spg3x8) | style=2, topic=everyday objects and technology, title_bar=hook_card, labels=off, cap_size=big |
-| 1,065 | 1 | - | - | - | [Australia Is Wider Than the Moon #mapsfacts #shorts](https://youtube.com/shorts/BvOMJOJbpvk) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=18-23 |
+| 1,066 | 1 | - | - | - | [Australia Is Wider Than the Moon #mapsfacts #shorts](https://youtube.com/shorts/BvOMJOJbpvk) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=18-23 |
 | 1,004 | 22 | 171% | 51 | 42% | [You're Moving Faster Than a Bullet Right Now #spacefacts #shorts](https://youtube.com/shorts/ZUzYZ5g9kM0) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, cap_size=small, slot=18-23 |
 
 **Worst 5**
@@ -341,7 +342,7 @@ No missed uploads: every Short of the last 60 h and every long-form of the last 
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
 Links checked on YouTube: 10 playlists, 53 videos, chapters of 6 long-forms, 1 faults.
 
-223 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
+226 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
 
 | Channel | Scripts ready | Uploads/day | Days left |
 |---|---:|---:|---:|
