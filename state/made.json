@@ -442,5 +442,27 @@
    "first_clip": null
   },
   "created": "2026-12-25T17:34:46.995513+00:00"
+ },
+ {
+  "ep": 25,
+  "title": "Can you find the wrong flag? \ud83d\udea9",
+  "arms": {
+   "hook": "Can you find the wrong flag?",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags can you|L1",
+   "hook_layout": "Can you find the wrong flag?|challenge",
+   "caption_look": "flags",
+   "voice": "af_bella",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "created": "2026-12-26T02:38:57.790958+00:00"
  }
 ]
