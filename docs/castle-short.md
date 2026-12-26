@@ -3,7 +3,7 @@
 Cut "b" (29.6 s) won a test with fresh readers (all four understood that he loses and why). "c" adds what they missed as spoken words: the rule is real, the clock starts at the finish, years later he has to knock it down. That gave three new pictures: 12b, 12c and 19b; 19 is longer. **Nothing from picture 5 on has been drawn or shown to anybody yet.**
 
 ## The story with the sound off
-A farmer hides a castle in a haystack. He is afraid: in a thought cloud a council woman finds it, grows into a giant with a red cross on a sign and pushes it over. He swats the cloud away with a law book. The rule is on a fairground tower: red cross at the bottom, 4 YEARS up it STAYS. His letter box for OBJECTIONS is empty. The years climb, the box grows a cobweb, the bell rings, he chokes it. Down comes the straw. Much later the council woman slaps DEMOLISH on his door; he shows her the four years; she shakes her head, runs her finger down the tower to START and sticks a label there: WHEN IT'S FINISHED. A judge sweeps toy straw off a toy castle, gives the farmer a builder's helmet for the BUILDING WORK, and takes the last bale away: JUST FINISHED. Then the little castle falls back to START, beside her label. A flat stare. Years later he has to knock it down. The council woman looks for it with binoculars. Empty field. He nods: nobody can see it.
+A farmer hides a castle in a haystack. He is afraid: in a thought cloud a council woman finds it, grows into a giant with a red cross on a sign and pushes it over. He swats the cloud away with a law book. The rule is on a fairground tower: red cross at the bottom, 4 YEARS up it STAYS. His letter box for OBJECTIONS is empty. The years climb, the box grows a cobweb, the bell rings, he chokes it. Down comes the straw. Much later the council woman slaps DEMOLISH on his door; he shows her the four years; she shakes her head, tears a label off a roll under his nose and sticks it on the tower at START: WHEN IT'S FINISHED. A judge sweeps toy straw off a toy castle, gives the farmer a builder's helmet for the BUILDING WORK, and takes the last bale away: JUST FINISHED. Then the little castle falls back to START, beside her label. A flat stare. Years later he has to knock it down. The council woman looks for it with binoculars. Empty field. He nods: nobody can see it.
 
 ## Truth: what this cut may never say
 The film tells a true story, so a cut or a picture may leave things out but may not turn them round. What happened: the first June deadline passed, he then argued bats and newts, got a suspended sentence with a new deadline a year later, and only then took it down.
@@ -12,7 +12,7 @@ The film tells a true story, so a cut or a picture may leave things out but may 
 - The notice did not come on the day the straw fell. The dates do not even agree: search summaries give May 2006, July 2006 and 2004 for the bales, and 16 February or March 2007 for the notice; the pages themselves could not be opened from here (hosts blocked). So picture 11 shows old straw and grown grass, but **no month and no year is written anywhere** until somebody has opened a source.
 - The rule was real, only his count was wrong. Hence the law book in 5. It was the rule then: search summaries of section 115 of the Levelling-up and Regeneration Act 2023 (legislation.gov.uk, page not opened) say England has had ten years since 25 April 2024 (buildings finished before that day keep the four). Hence ENGLAND, EARLY 2000s so early, and one line in the caption under the video.
 - A planning inspector gave the reason about the straw first and the High Court agreed. One judge stands for both: a fair shortening.
-- Left out: the family who lived there (three pairs of wellingtons in 11 hint at it), bats, newts, the suspended sentence, the patio. No newt in this version.
+- Left out: the family who lived there (the line under the video names them), bats, newts, the suspended sentence, the patio. No newt in this version.
 - The new gags are ours and only stand for something: OBJECTIONS box, helmet, plate, fairground tower, her label, her binoculars. (In law the four years ran out against the council's own action, not against letters from neighbours; the box only pictures the narrator's word "objecting".)
 
 ## Rules for all pictures
@@ -34,7 +34,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 | 6 learn it, 7 | START (7: not in the picture) | dark | lit |
 | 8 four years pass | climbs to 4 | dark | lit, goes out at 4 |
 | 9 won, he thinks | 4 | green, bell | dark |
-| 12, 12b his claim, her answer | 4 | green at "four", she shakes her head and points down | dark |
+| 12 his claim, 12b her answer | 4 (12b: only the lit STAYS corner shows) | green at "four", she shakes her head | dark |
 | 12c where the clock starts | not in the picture | not in the picture | dark; her label WHEN IT'S FINISHED goes on the board under START and stays there in 16 |
 | 16 the ruling | falls from 4 to START | goes dark first | lights up last |
 
@@ -44,7 +44,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 12 at (0.10, -1.95).
 - Farmer: 5 (-0.45, -2.2); 6 and 8 (-0.52, -1.95); 7 (-0.62, -1.80); 9 (-0.52, -1.95), the same as in 6 and 8, so that his head leaves the bell free; 10 (0.35, -1.55); 12 (0.98, -2.0); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 45 degrees so that its front looks at the camera; 8 (-1.05, -2.15), front to us.
 - 5: thought cloud 1.5 m wide, middle (0.30, -2.0, 3.05); the book, 0.56 wide and 0.68 high, ends at (0.34, -2.5, 1.85).
-- 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84, the wellingtons on it. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
+- 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
 - Court: toy castle 0.6 m wide ON the bench at (-0.45, 0.15); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.45, 0.10), z 3.05 in 13, 3.02 in 15, 2.98 in 16; in 14 at (0.05, -0.10), z 3.10. In 14 the farmer stands at (0, -0.55) on a step 0.35 m high, face at 2.09, label from 1.53 to 1.79 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on it at 0.75 of its size.
 - 19: farmer (-0.35, -0.9), last tower at (-1.13, 0.30), sign (0.75, -1.5). 21: he sits at (0, -1.45), seat 0.42.
 
@@ -155,13 +155,13 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ## Line 5: too late
 ### 11. 12.86 to 13.85 (30 frames, move ends at 13.48) "They want it gone."
 - **From:** `castle-shots.md` 23
-- **In it:** **Not the same day.** Left of the oak castle door two of the fallen bales, piled up, grey and sunken, with long grass grown round and through them up to the upper one; on top of them three pairs of green wellingtons, big, middle and small: people live here. (On the ground both would lie at 80 to 90 % of the height, under TikTok's own text, and the jump in time would be lost.) The council woman stands at the right edge with her back half to us, COUNCIL across her shoulders.
+- **In it:** **Not the same day.** Left of the oak castle door two of the fallen bales, piled up, grey and sunken, with long grass grown round and through them up to the upper one. The upper bale must stand clear of the lower 20 % of the picture, or the jump in time is lost. The council woman stands at the right edge with her back half to us, COUNCIL across her shoulders.
 - **Camera:** 4.3 m away, 2.0 m high, 16 degrees to the right, looking down 12 degrees. `cam (1.15, -4.1, 2.0) aim (0, -0.1, 1.1) lens 34` (wider and lower than 23, so that the old bales are in it)
 - **Move:** She slaps a red notice on the door on "gone" (13.31). The whole castle shivers once and one roof tile drops.
 - **Face:** not in it
 - **Sound:** her step on gravel at 12.86, paper slap 13.31, roof tile "tock" 13.53
 - **On screen:** on the notice, from top to bottom: COUNCIL small, the round red mark with the white cross, DEMOLISH 0.64 m wide (`notice(w=.75)`, 40 pixels high)
-- **Needs:** YARD open, near; council woman, oak door, notice with cross and COUNCIL, old bales (`old=1`), weeds, wellingtons. Team 3
+- **Needs:** YARD open, near; council woman, oak door, notice with cross and COUNCIL, old bales (`old=1`), weeds. Team 3
 
 ### 12. 13.85 to 15.94 (62 frames, move ends at 15.80) "He says too late, it's been four years."
 - **From:** `castle-shots.md` 24
@@ -175,14 +175,15 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ## Line 5b: when the clock starts
 ### 12b. 15.94 to 17.19 (38 frames, move ends at 16.95) "But the four years only"
-- **From:** new
-- **In it:** The council woman stands left of the tower, close; the farmer's proud face looks over its right edge. Castle on 4, steps green, STAYS lit: his claim.
-- **Camera:** about 4.1 m away, 26 degrees to the right (12 comes from the left), a little from above. To be fixed on the rough still
-- **Move:** On "But" she already has her finger at 4 YEARS. It runs down the left edge of the board, 3, 2, 1, and lands on START (16.89, on "only"). His eyes follow the finger, and the smile goes.
+- **From:** new, changed after the test of cut c (26 December): the first version showed the tower for the third time, and three of four readers named a moment around it as the place to swipe away
+- **In it:** Two faces, close: the council woman left, COUNCIL on her jacket, the farmer right, still smug. Between them she holds a fat roll of white tape labels. Of the tower only the lit STAYS corner shows behind them, out of focus.
+- **Camera:** close on both faces, not the view of 12 or 12c. To be fixed on the rough still
+- **Move:** On "But" she already pulls. A long white label comes off the roll, right through under his nose (to 16.60), and she tears it off (16.89, on "only"). It hangs from her two fingers, its printed side to her: we do not read it yet. His eyes follow it, and the smile goes.
 - **Face:** she: flat, one brow up. He: smug, then "oh" at 16.89
-- **Sound:** three falling ticks, wood knock 16.89
-- **On screen:** as painted on the tower
-- **Needs:** YARD open, near; council woman, farmer, year tower. Team 3
+- **Sound:** long sticky rip, sharp tear 16.89
+- **On screen:** nothing to read
+- **Needs:** YARD open, near; council woman, farmer, year tower, roll of labels. Team 3
+- **Why:** An action with a question in it (what does it say?) instead of the board again; 12c answers
 
 ### 12c. 17.19 to 18.78 (47 frames, move ends at 17.95) "start when the building's finished."
 - **From:** new
@@ -296,6 +297,9 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 Why would you hide a castle in a haystack? True story from England: he lived in it with his family. The four-year rule was real back then; today it is ten. #truestory #castle #england #3danimation
 (TRUE STORY stands here and not in the film. **"Today it is ten" only goes in once somebody has opened the law's page.**)
 
+# Test of cut c, 26 December, plan as text, four new readers
+Silent without captions 7 and 6 of 10, with sound 7 and 7 ("how much would you watch on"). **All four: he loses, because the clock starts at the finish and the straw was part of the build.** With sound both understood the helmet at once; silent both half guessed it right, so **14 stays**. Changed after it: 12b is a new action; the wellingtons in 11 are out (nobody of four knew what they were for). Left as it is: the empty box (two asked how anyone could object to something hidden: that is the joke), "Years later" (two asked why so long: true, and we may not claim more). Limits: text, not pictures; machine readers, no people. Next test: the rough stills, then the film.
+
 # What the test asked for
 | Nr | Wanted | Where |
 |---|---|---|
@@ -351,9 +355,9 @@ With two teams: 2 also takes 11 and 12, 1 takes the rest; the files keep their o
 | Red cross lamp at START, and the short tower (numbers only, 4 YEARS on its own plate, bell low at the left edge). `YearTower` today has a red START step but no cross, and the bell on top | 6, 8, 9, 12, 16 | 1, `castle_props.py` |
 | Law book PLANNING LAW; thought cloud with puffs, a card for moving pictures inside and a way to burst | 5 | 1, `castle_props.py` |
 | Cobweb for the letter box. The box and its lettering exist (`LetterBox(words=...)`), the moth too (`castle_people.Moth`) | 8 | 1, `castle_props.py` |
-| Notice and clipboard order with COUNCIL and the cross (`castle_props.notice()` has only words); plate JUST FINISHED; big label BUILDING WORK (`evidence_tag()` takes one letter, 6 cm); three pairs of wellingtons as things that stand alone; one roof tile that drops | 11, 12; 15, 16; 14; 11 | 1, `castle_props.py` |
+| Notice and clipboard order with COUNCIL and the cross (`castle_props.notice()` has only words); plate JUST FINISHED; big label BUILDING WORK (`evidence_tag()` takes one letter, 6 cm); one roof tile that drops | 11, 12; 15, 16; 14; 11 | 1, `castle_props.py` |
 | Front of the haystack that falls towards us, for the tug in 10: `Avalanche` must move from `castle_shots_open.py` to the base, or be imported | 10 | 1, `castle_base.py` |
-| Her label WHEN IT'S FINISHED on the START board; the council woman's binoculars (planned for the long film, never built) | 12c, 16; 19b | 1, `castle_props.py` |
+| Her label WHEN IT'S FINISHED on the START board, and the fat roll of labels with a strip that comes off (12b); the council woman's binoculars (planned for the long film, never built) | 12b, 12c, 16; 19b | 1, `castle_props.py` |
 | Grey moustache, brows and hair (`HAIR` is one fixed colour) | 19, 21 | 1, `castle_base.py` |
 | **Set: castle mostly down** (heaps of stone and beams, left tower alone). `break_tower()`, `Rubble` and `Dust` exist | 19 | 1, `castle_base.py` |
 | **Set: empty field with the pale patch** in the shape of the floor. Lawn, hedge and sky exist | 20, 21 | 1, `castle_base.py` |
