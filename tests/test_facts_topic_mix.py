@@ -280,7 +280,7 @@ def test_dated_sky_shorts_post_inside_their_windows(tmp_path, monkeypatch):
     each is made once, on the first pick of its window, and quadrantids still gets a slot after the calendar."""
     sky = [p for d in ("queue", "done") for p in sorted((ROOT / "scripts/facts" / d).glob("sky-2027-*.json"))]
     dated = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sky}
-    assert {"sky-2027-01-calendar", "sky-2027-01-quadrantids", "sky-2027-01-full-moon"} <= set(dated)
+    assert {"sky-2027-01-calendar", "sky-2027-01-quadrantids"} <= set(dated)  # the full Moon of January is parked: it repeats a posted Short
     _setup(tmp_path, monkeypatch, [SPACE, BODY], [(f"{i:03d}", (SPACE, BODY, EVERY)[i % 3]) for i in range(600)])
     q = tmp_path / "scripts" / "facts" / "queue"
     for p in sky: (q / p.name).write_text(p.read_text(encoding="utf-8"))

@@ -5,31 +5,16 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-WF = ROOT / ".github/workflows"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 LIVE = ("quiz", "facts")
 THUMB_DAYS = 14
+STOCK_LOW_D = 21   # a series with fewer days of finished material is marked
 LONG_FROM = dt.datetime(2026, 12, 23, tzinfo=dt.timezone.utc)  # the long-form cron days are newer than some dates before this (last change 12-22 22:23)
 
 
 def _json(path, default):
     try: return json.loads((ROOT / path).read_text(encoding="utf-8"))
     except Exception: return default
-
-
-def uploads_per_day():
-    """channel -> scheduled runs/day, read from produce-*.yml (CHANNEL env + cron entries; day-of-week lists scaled)."""
-    res = {}
-    for f in sorted(WF.glob("produce-*.yml")):
-        t = f.read_text(encoding="utf-8")
-        m = re.search(r"^\s*CHANNEL:\s*(\S+)", t, re.M); s = re.search(r"schedule:\s*\[(.*?)\]\s*(?:#|\n)", t)
-        if not m or not s: continue
-        n = 0.0
-        for c in re.findall(r'cron:\s*"([^"]+)"', s.group(1)):
-            dow = c.split()[4]
-            n += 1 if dow == "*" else len([x for x in dow.split(",") if x]) / 7
-        res[m.group(1)] = n
-    return res
 
 
 def missed_lines(now=None):
@@ -154,26 +139,14 @@ def _reader(ch):
     return call
 
 
-def ready(sc, today):
-    """A queued script that can go out now or later: not past its post_until and not waiting for its second fact check."""
-    fc = sc.get("fact_check")
-    return not (fc is not None and int((fc or {}).get("pass") or 0) < 2) and str(sc.get("post_until") or "9999")[:10] >= today
-
-
 def queue_lines(now=None):
-    today = f"{now or dt.datetime.now(dt.timezone.utc):%Y-%m-%d}"
-    load = lambda d: [_json(p.relative_to(ROOT), {}) for p in sorted((ROOT / d).glob("*.json"))]
-    rate, rows = uploads_per_day(), []
-    for ch in rate:
-        if (ROOT / "state" / f"yt_{ch}.enc").exists():
-            rows.append((ch, len([s for s in load(f"scripts/{ch}/queue") if ready(s, today) and (ch != "facts" or s.get("fact_check"))]), rate[ch]))
-    used = set(_json("state/longform_explained.json", {}).get("used", []))
-    rows.append(("facts explained", len([s for s in load("scripts/longform_explained/queue") if ready(s, today) and s.get("id") not in used]), 2 / 7))
-    made = {m.get("episode") for m in _json("state/longform_sleep.json", {}).get("made", [])}
-    rows.append(("facts sleep (with approved clips)", len([p for p in (ROOT / "scripts/sleep").glob("*.md")
-                 if p.stem not in made and (ROOT / "scripts/sleep/clips" / f"{p.stem}.json").exists()]), 2 / 7))
-    L = [f"| {n} | {k} | {per:.2g} | {k / per:.0f}{' **LOW, refill**' if k / per < 7 else ''} |" for n, k, per in rows if per]
-    return ["| Channel | Scripts ready | Uploads/day | Days left |", "|---|---:|---:|---:|"] + L
+    """Finished material per series and the first day without any, walked through the calendar with the real rules (stock.py)."""
+    import stock
+    L = ["| Series | Usable | First empty day | Days left |", "|---|---:|---|---:|"]
+    for r in stock.table(now):
+        if "error" in r: L.append(f"| {r['name']} | **not counted** | {r['error']} | ? |"); continue
+        L.append(f"| {r['name']} | {r['pieces']} | {r['empty'] or 'none in sight'} | {r['days']}{' **LOW, refill**' if r['days'] < STOCK_LOW_D else ''} |")
+    return L
 
 
 def failed_runs():

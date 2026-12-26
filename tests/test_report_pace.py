@@ -151,17 +151,11 @@ def test_fetch_requests_status_and_keeps_reason(monkeypatch):
     assert out["A"]["upload"] == "rejected" and out["A"]["reason"] == "copyright" and out["A"]["views"] == 5
 
 
-def test_runway(tmp_path):
-    sd = tmp_path / "scripts"
-    for d, n in (("facts/queue", 10), ("facts/parked", 3), ("longform_explained/queue", 18)):
-        (sd / d).mkdir(parents=True)
-        for i in range(n): (sd / d / f"{i}.json").write_text("{}")
-    wf = tmp_path / "wf"; wf.mkdir()
-    (wf / "longform-explained.yml").write_text('schedule: [{cron: "17 14 * * 0"}, {cron: "17 14 * * 4"}]\n')
-    lines, low = report.runway(sd, wf)
-    assert "facts queue 10 (5 days at 2 Shorts/day) LOW" in lines[0] and "facts parked 3" in lines[0]
-    assert "explained queue 18 (63 days at 2/week)" in lines[0] and "explained queue 18 (63 days at 2/week) LOW" not in lines[0]
-    assert low == ["LOW: facts queue 10 scripts = 5 days"]
+def test_runway():
+    lines, low = report.runway([{"name": "Facts Shorts", "pieces": 10, "empty": "2027-01-05", "days": 5}, {"name": "Facts long videos", "pieces": 18, "empty": "2027-03-03", "days": 63},
+                                {"name": "Pub quiz", "error": "KeyError: x"}])
+    assert "Facts Shorts 10 (to 2027-01-05, 5 days) LOW" in lines[0] and "Facts long videos 18 (to 2027-03-03, 63 days)," in lines[0]
+    assert low == ["LOW: Facts Shorts 10 left, first empty day 2027-01-05", "NOT COUNTED: Pub quiz, KeyError: x"]
 
 
 def test_duds():

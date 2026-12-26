@@ -285,7 +285,6 @@ LONG_WF = {"longform-quiz.yml": "quiz", "longform.yml": "quiz", "longform-facts.
 FORMAT_WF = {"longform": "longform.yml", "longform_native": "longform-quiz.yml", "longform_explained": "longform-explained.yml",
              "longform_scene": "longform-explained.yml", "longform_sleep": "longform-sleep.yml"}
 WF_DIR = ROOT / ".github" / "workflows"
-SHORTS_PER_DAY = {"facts": 2}          # facts Shorts draw one script each from scripts/facts/queue
 DUD_VIEWS, DUD_AGE_H, RUNWAY_LOW_D = 20, 12, 14
 
 
@@ -483,20 +482,16 @@ def cadence_section(now=None, wf_dir=None, long_files=None, last_run=gh_last_run
     return L + [""]
 
 
-def runway(scripts_dir=None, wf_dir=None):
-    """[(label, count, days or None)] and the markdown line. Facts queue drains at SHORTS_PER_DAY, explained at its cron rate."""
-    sd = Path(scripts_dir or ROOT / "scripts")
-    cnt = lambda p: len(list(p.glob("*.json"))) if p.is_dir() else 0
-    fq, fp, eq = cnt(sd / "facts" / "queue"), cnt(sd / "facts" / "parked"), cnt(sd / "longform_explained" / "queue")
-    per_week = len(workflow_crons(Path(wf_dir or WF_DIR) / "longform-explained.yml")) or 2  # one fire per cron per week (weekday crons)
-    items = [("facts queue", fq, fq / SHORTS_PER_DAY["facts"], f"{SHORTS_PER_DAY['facts']} Shorts/day"),
-             ("explained queue", eq, eq / per_week * 7, f"{per_week}/week")]
+def runway(rows=None):
+    """The markdown line and the LOW list, from the true stock (stock.py: used, unchecked and dated scripts are not counted as stock)."""
+    if rows is None:
+        import stock; rows = stock.table()
     parts, low = [], []
-    for name, n, days, rate in items:
-        tag = " LOW" if days < RUNWAY_LOW_D else ""
-        if tag: low.append(f"LOW: {name} {n} scripts = {days:.0f} days")
-        parts.append(f"{name} {n} ({days:.0f} days at {rate}){tag}")
-    parts.insert(1, f"facts parked {fp}")
+    for r in rows:
+        if "error" in r: parts.append(f"{r['name']} not counted ({r['error']})"); low.append(f"NOT COUNTED: {r['name']}, {r['error']}"); continue
+        tag = " LOW" if r["days"] < RUNWAY_LOW_D else ""
+        if tag: low.append(f"LOW: {r['name']} {r['pieces']} left, first empty day {r['empty']}")
+        parts.append(f"{r['name']} {r['pieces']} (to {r['empty'] or 'over a year'}, {r['days']} days){tag}")
     return ["- Queue runway: " + ", ".join(parts), ""], low
 
 

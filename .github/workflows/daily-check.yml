@@ -1,0 +1,22 @@
+name: daily-check
+# Every evening: does everything still run by itself? Opens one clear GitHub message (issue) when somebody must act and closes it when all is
+# well (src/daily_check.py). No AI. Three times, because GitHub starts these hours late and drops some; a second look the same evening changes nothing.
+on:
+  schedule: [{cron: "41 15 * * *"}, {cron: "41 17 * * *"}, {cron: "41 19 * * *"}]
+  workflow_dispatch:
+    inputs:
+      dry: {description: 'only print, change no message', default: false, type: boolean}
+permissions: {contents: read, actions: read, issues: write}
+concurrency: {group: daily-check}
+jobs:
+  look:
+    if: vars.PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests cryptography numpy pillow
+      - run: set -o pipefail; python src/daily_check.py ${{ inputs.dry && ' ' || '--post' }} | tee -a $GITHUB_STEP_SUMMARY
+        env: {GITHUB_TOKEN: "${{ github.token }}"}

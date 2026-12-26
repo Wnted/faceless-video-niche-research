@@ -2,8 +2,8 @@
  "id": "357",
  "topic": "space, Earth and extreme nature",
  "title": "Why Is the Sun's Air Hotter Than Its Surface?",
- "hook": "The Sun's air is 300 times hotter than its surface.",
- "hook_text": "300 TIMES HOTTER",
+ "hook": "The Sun's air can be over 300 times hotter than its surface.",
+ "hook_text": "OVER 300 TIMES HOTTER",
  "pattern": "why_question",
  "follows": "lSIYnTpoFvk",
  "hook_visual": "solar eclipse corona",
@@ -65,7 +65,10 @@
  ],
  "fact_check": {
   "date": "2026-12-26",
-  "pass": 1,
-  "changed": []
+  "pass": 2,
+  "by": "second session, both NASA pages opened again",
+  "changed": [
+   "hook said 300 times, line 3 says 350: the hook now says over 300 (346.5 in kelvin, up to 2 million C)"
+  ]
  }
 }

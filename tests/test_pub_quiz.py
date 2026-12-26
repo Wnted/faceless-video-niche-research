@@ -281,7 +281,9 @@ def test_never_a_season_and_only_started_from_known_places():
     by_push = [l for l in wf.splitlines() if "--special pub" in l]  # only the smoke render of a push, and a push never uploads or saves state
     assert len(by_push) == 1 and 'if [ "$GITHUB_EVENT_NAME" = "push" ]' in by_push[0] and "--per-round 1" in by_push[0]
     assert "TEST: ${{ github.event_name == 'push'" in wf and wf.count("if: env.TEST != 'true' && env.DRY != 'true'") == 2
-    assert not [f.name for f in (ROOT / "src").glob("*.py") if f.name not in ("pub_quiz.py", "longform_quiz.py", "worksheet_long.py") and "pub_quiz" in f.read_text(encoding="utf-8")]
+    assert not [f.name for f in (ROOT / "src").glob("*.py") if f.name not in ("pub_quiz.py", "longform_quiz.py", "worksheet_long.py", "stock.py") and "pub_quiz" in f.read_text(encoding="utf-8")]
+    count = (ROOT / "src/stock.py").read_text(encoding="utf-8")  # it only counts what is left
+    assert not re.search(r"\b(P|pub_quiz)\.(make|build|save_state)\b", count)
 
 
 def fake_build(rounds, voice, out, tts_, seed):

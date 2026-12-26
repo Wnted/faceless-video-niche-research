@@ -54,12 +54,12 @@ def test_failed_runs_are_asked_for_by_status_on_main(monkeypatch):
     assert "476 runs on main" in out[0] and "FAILED produce" in out[1] and all(p["branch"] == "main" for p in seen)
 
 
-def test_queue_counts_only_scripts_that_can_go_out(tmp_path, monkeypatch):
-    st = tree(tmp_path, monkeypatch); q = tmp_path / "scripts/facts/queue"; q.mkdir(parents=True); (st / "yt_facts.enc").write_text("x")
-    for i, s in enumerate(({"fact_check": {"pass": 2}}, {"fact_check": {"pass": 1}}, {}, {"fact_check": {"pass": 2}, "post_until": "2026-12-26"})):
-        (q / f"{i}.json").write_text(json.dumps(s))
+def test_queue_table_marks_what_is_low_and_what_could_not_be_counted(monkeypatch):
+    import stock
+    monkeypatch.setattr(stock, "table", lambda now=None: [{"name": "Facts Shorts", "pieces": 4, "empty": "2027-01-01", "days": 2}, {"name": "Pub quiz", "pieces": 9, "empty": None, "days": 400},
+                                                          {"name": "Facts sleep videos", "error": "KeyError: x"}])
     out = "\n".join(health.queue_lines(NOW))
-    assert "| facts | 1 | 2 | 0 **LOW, refill** |" in out and "motivation" not in out and "facts sleep" in out
+    assert "| Facts Shorts | 4 | 2027-01-01 | 2 **LOW, refill** |" in out and "| Pub quiz | 9 | none in sight | 400 |" in out and "| Facts sleep videos | **not counted** | KeyError: x | ? |" in out
 
 
 def test_dead_playlist_videos_dead_links_and_broken_chapters_are_listed(monkeypatch):

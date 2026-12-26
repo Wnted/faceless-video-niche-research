@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests cryptography
+      - run: pip install -q requests cryptography numpy pillow   # numpy + pillow: stock.py asks the real pickers
       - env:   # same Google projects as the produce workflows: quiz = main, facts + motivation = _FACTS, facts_es + motivation_es = _ES (fallback _FACTS)
           GITHUB_TOKEN: ${{ github.token }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
