@@ -12,7 +12,7 @@ c = CraigRig((0, 0, 0), seed=1)            # about 20 s; tie_=True builds the ti
 c.act([(0, dict(face="proud", turn=20)),   # (second in the shot, what changes); the rest stays as it was
        (.4, dict(face="joy", squash=.06))], T)
 ```
-Springs make the movement, with a wind-up 0.1 s before each time. Small numbers are enough. Nothing is ever still; `c.alive = 0` before `act` stops the breathing (44b).
+Springs make the movement, with a wind-up 0.1 s before each time. Small numbers are enough. He keeps breathing while he holds a pose; `c.alive = 0` before `act` stops the breathing (44b).
 
 | key | what |
 |---|---|
@@ -70,9 +70,9 @@ python src/series_film.py NAME --out OUT --finish --sound OUT.wav               
 ```
 `voice.flac` is not in this repository (vault, Craig/sound). Look at the pictures big and at 390 pixels wide, beside the benchmark, before anybody else does.
 
-## 6. Quicker: `src/series_tools.py`, and what a moving shot looks like in `src/series_hug.py` (pictures 6 to 9)
+## 6. Quicker: `src/series_tools.py`, and how a moving shot is written in `src/series_hug.py` (pictures 6 to 9; copy the code, not its restless movement)
 - **Poses in seconds.** `taskset -c 1 python -u src/series_tools.py serve hug --out LOOK > LOOK.log &` builds the figures once and keeps them. Write `LOOK/job.json`, for example `{"shots": {"x7": [0, 6, 12]}, "size": 0.25, "samples": 4, "cols": 6}`; about 6 s a picture later `LOOK/look.jpg` is there and the log says DONE. The shot file is read again for every job; other changed modules go in `"fresh": ["series_x"]`. Figures made with `cast("name", lambda: ...)` stay, the rest is built again.
-- **Camera by the picture:** `cam=camera_path([(0, dict(p=(0, 0, .4), w=.5, v=.42, az=-15, roll=-3)), (.5, dict(w=.38, az=9, roll=3))], T, shake=((.22, .014),))`. `p` sits at `u`, `v` in the picture (v .40 to .44 for eyes and mouth together), `w` = metres across: .33 a face, .45 a whole small body or two who hug, .6 a group.
-- **Move enough.** A new pose every 0.3 to 0.4 s, each one with body, head, eyes, stalks and claws; start with the figure already moving (first key at -.5, the next at 0 or just before); the camera turns 15 to 25 degrees and rolls 3 to 5 in a second. `series_tools.py move FILM` gives the number: the benchmark has a median of about 6.
+- **Camera by the picture:** `cam=camera_path([(0, dict(p=(0, 0, .4), w=.5, v=.42, az=-4)), (.1, dict(w=.44, az=0))], T, freq=.25)` (a key starts the move, so never put the last key at the end; low `freq` = slow push). `p` sits at `u`, `v` in the picture (v .40 to .44 for eyes and mouth together), `w` = metres across: .33 a face, .45 a whole small body or two who hug, .6 a group.
+- **One move, then hold.** Each picture gets one clear action (0.2 to 0.5 s, with its wind-up), then he holds the pose; longest on the punch line, at least 0.8 s after its last word. Only breathing, blinks and mouth go on during the hold. A new pose only when a new thing happens, never by the clock. Slow push of the camera, no roll, no shake except one short one at a hard hit. `series_tools.py move FILM` gives the number: aim for a median under 8. The benchmark has 3.7 and 3.9; our three proofs had 13.8 to 19.8, and both blind viewers said the acting did not sell the joke.
 - **Dennis and the others:** `from series_hug import dennis, brown, tank_, lit` (eyes close together: `stalks=CLOSE`). `tank_()` is the water with shafts of light and two warm lamps behind it, `lit(p)` the light on whoever stands at p; keep plants and castle out of the middle.
 - **Sound:** `series_tools.py sound --voice V.flac --pictures 6,7 --fx "0.3:whip:-12,1.1:pat:-9" --out OUT.wav [--music M.mp3 --stop 2.7-4.6]`: second in the film, name (absurd_sfx.py, plus `blup low_blup tap pat squish`), loudness. `series_tools.py sheet FILM OUT.jpg`: four pictures a second.
