@@ -1,6 +1,6 @@
 # Faceless video system â€” instructions for Claude
 
-Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-26-1400-make-most-money.md (read it first).
+Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-26-1545-make-most-money.md (read it first).
 
 - Everything heavy runs in GitHub Actions (no Claude tokens). Keep Claude usage low; prefer Python + workflows.
 - Never ask Jacob to paste secrets in chat; give step-by-step instructions with direct links.
