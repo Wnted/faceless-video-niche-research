@@ -24,8 +24,8 @@ def toy():   # the two towers and the front between them, with a flat back and n
 
 
 def takes(j, b, k, lift=0.0, **kw):   # the judge over the toy with the last bale in his left hand. b: middle of the bale; k: 0 = he reaches in from the side, past the tower, 1 = he holds it up. His chest is turned so that this shoulder comes forward
-    up = lambda p, q: tuple(blend(p, q, k)); tip = V(b) + blend((.095, .0, .040), (.0, .0, .044), k)
-    return j.over_bench(tuple(V(FACE) + [0, .01 * lift, .04 * lift]), **{**dict(lean=55, yaw=-31, work="l", hand=j.pinch("l", tuple(tip), up((-.45, .10, -1), (.0, .35, -1)), up((-1, -.10, -.60), (-.25, -1, -.75))), elbow=(1, 0, .15), rest=REST), **kw})
+    up = lambda p, q: tuple(blend(p, q, k)); tip = V(b) + blend((.095, .0, .040), (.0, -.01, .056), k)
+    return j.over_bench(tuple(V(FACE) + [0, .01 * lift, .04 * lift]), **{**dict(lean=55, yaw=-31, work="l", hand=j.pinch("l", tuple(tip), up((-.45, .10, -1), (-1, .15, -.05)), up((-1, -.10, -.60), (-.12, -.25, -1))), elbow=up((1, 0, .15), (1, .1, .9)), rest=REST), **kw})
 
 
 def picture_15():

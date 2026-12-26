@@ -668,7 +668,7 @@ def people():
 def grips(f, l=None, r=None):   # give the farmer another hand shape before he is posed (see GRIPS in castle_people.py)
     C = people()
     for q, sg, k in (("l", 1, l), ("r", -1, r)):
-        if k: bpy.data.objects.remove(f.hands[q]); f.hands[q] = C.hand(sg, k, B.SKIN, f.skin, .0052)
+        if k: bpy.data.objects.remove(f.hands[q]); f.hands[q] = C.hand(sg, k, B.SKIN, f.skin, .0044)
     return f
 def shut_eyes(f, happy=True):   # lids right over the eyes with the line of the lashes; call it after face()
     for i in range(2):

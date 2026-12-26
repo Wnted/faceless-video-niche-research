@@ -15,11 +15,11 @@ ANGLE = 38   # 12b: how far the camera stands to the right, in degrees
 class Arm(P.Sleeve):
     """Her yellow sleeve with the silver band, and her hand, without the rest of her. pose() as P.Sleeve."""
     def __init__(s, h=.005):
-        s.root = empty(); c = P.Council; s.sleeve = P.cloth(c.YELLOW, .20, 130.0, .62, .1, dust="#6f672c"); s.arm = Tube(s.sleeve, s.root); s.rings = {"l": [], "r": []}; c._cuffs(s, "r"); s.hands = {"r": empty(parent=s.root)}; s._grips = {}; s.h, s.skin, s.SKIN, s.NAILS = h, skin_mat(), c.SKIN, c.NAILS
+        s.root = empty(); c = P.Council; s.sleeve = P.cloth(c.YELLOW, .20, 130.0, .62, .1, dust="#6f672c"); s.arm = Tube(s.sleeve, s.root); s.bare = wrist_tube(skin_mat(), c.SKIN, s.root); s.rings = {"l": [], "r": []}; c._cuffs(s, "r"); s.hands = {"r": empty(parent=s.root)}; s._grips = {}; s.h, s.skin, s.SKIN, s.NAILS = h, skin_mat(), c.SKIN, c.NAILS
         s.J = dict(hand=1.02); s.p = dict(shoulder=(0, 0, 1), hand=((.3, 0, .5), (0, 0, -1), (0, -1, 0)), grip="flat", elbow=(0, 0, 1))
     def pose(s, **kw):
         p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); a, b, c = p["hand"]; k = s.J["hand"]; R = frame_(palm=V(b), finger=V(c)); w = V(a) - R @ V(0, .088, -.038) * k; sh = V(p["shoulder"]); s.reach = float(np.linalg.norm(w - sh)); s.grip("r", p["grip"]); s._put(s.hands["r"], R, w, k); rr = P.Council.J["arms"]
-        d = unit(w - sh); hint = V(p["elbow"]); hint = unit(hint - d * (hint @ d)); el = (sh + w) / 2 + hint * math.sqrt(max(0, .30 ** 2 - (s.reach / 2) ** 2)) * .92; X, T = s.arm.set(elbow_path(sh, el, w - R @ V(0, .022, 0) * k), rr, (0, .3, 1))
+        d = unit(w - sh); hint = V(p["elbow"]); hint = unit(hint - d * (hint @ d)); el = (sh + w) / 2 + hint * math.sqrt(max(0, .30 ** 2 - (s.reach / 2) ** 2)) * .92; X, T = bend_arm(s.arm, s.bare, sh, el, w, R, k, rr, (0, .3, 1))
         for o, u, off in s.rings["r"]: i = int(round(u * (len(X) - 1))); s._put(o, K.frame(y=np.cross(T[i], [.3, .1, .9]), z=T[i]), X[i] - T[i] * off, np.interp(u, np.linspace(0, 1, len(rr)), rr))
         bpy.context.view_layer.update(); return s
 
@@ -44,7 +44,7 @@ def picture_12b():
     def frame(t):
         k = keys(t, (15.94, .12), (PULL, .92, "io"), (TEAR - .05, .92), (TEAR, 1.0, "out")); torn = t >= TEAR; swing = math.exp(-max(0, t - TEAR) * 5) * math.sin(max(0, t - TEAR) * 16)
         tip = W(-.12 + .24 * k, -.44, 1.27 + .05 * k); at = W(-.50, -.03)
-        w.pose(at=tuple(at[:2]), yaw=ANGLE + 12, lean=3, head=(18, 6, 3), hand_l=(tuple(tip), D(.1, .85, -.5), D(.85, -.25, .05)), grip_l="pinch", elbow_l=D(.1, -.2, -1), hand_r=(tuple(W(-.405, -.36, .945)), D(.80, -.1, .45), D(.35, -.9, .15)), grip_r="hold", elbow_r=D(-1, .1, -.1))
+        w.pose(at=tuple(at[:2]), yaw=ANGLE + 12, lean=3, head=(18, 6, 3), hand_l=(tuple(tip), D(-.40, .12, -.92), D(.92, -.05, -.40)), grip_l="pinch", elbow_l=D(.1, -.2, -1), hand_r=(tuple(W(-.405, -.36, .945)), D(.80, -.1, .45), D(.35, -.9, .15)), grip_r="hold", elbow_r=D(-1, .1, -.1))
         roll.root.location = tuple(W(-.285, -.42, .985)); roll.root.rotation_euler = (.06, .16, a + 1.05); bpy.context.view_layer.update(); e = w.tip("l")
         if not torn: roll.pull(e, .015); lab.show(False)
         else: roll.pull(None); lab.show(True); q = lambda x, y, z: e + D(x, y, z); lab.along([q(.030, -.03, -.095), q(-.08, -.045, -.115), q(-.24 - .03 * swing, -.05, -.165 - .02 * swing), q(-.36, .0, -.27 + .05 * swing), q(-.40, .06, -.36)], (0, 0, 1))
@@ -86,7 +86,7 @@ def picture_19():
         # the mallet lies across his belly, its head knocks against the front of the tower
         head = V(-.86, -.40, 1.16) + V(.36, -.28, .26) * up + V(.02, -.05, 0) * after; mid = V(-.12, -.42, 1.00) + V(.03, -.02, .20) * up; dr = unit(mid - head); n = V(-.25, .97, 0); n = unit(n - dr * (n @ dr)); place(m, np.stack([n, -dr, np.cross(n, -dr)], 1), head)
         hr, hl = head + dr * .47, head + dr * .80; on = lambda q: tuple(unit(V(q) - dr * (V(q) @ dr)))
-        f.pose(at=(-.06, .02), yaw=-10, lean=5 - 6 * up + 3 * after, head=(20 - 34 * up * (1 - after) + 14 * after, 2 + 8 * after, 9 * after), hand_r=(tuple(hr + [0, -.03, .02]), on((.0, 1, -.35)), on((0, -.3, -1))), hand_l=(tuple(hl + [0, -.03, .02]), on((.0, 1, -.35)), on((0, -.3, -1))), elbow_r=(-1, .3, -.5), elbow_l=(1, .3, -.6))
+        f.pose(at=(-.06, .02), yaw=-10, lean=5 - 6 * up + 3 * after, head=(20 - 34 * up * (1 - after) + 14 * after, 2 + 8 * after, 9 * after), hand_r=(tuple(hr + [0, -.03, .02]), on((.0, .75, -.65)), on((0, -.65, -.75))), hand_l=(tuple(hl + [0, -.03, .02]), on((.0, .75, -.65)), on((0, -.65, -.75))), elbow_r=(-1, .3, -.5), elbow_l=(1, .3, -.6))
         shut = ease(t, TAP - .03, TAP + .04); f.face(look=(-.4, .1), wide=.92, pupil=.8, lid=lerp(.42, 1.0, shut), low=.45 * shut, brow=blend((.0, .5), (-1.1, .2), shut), mouth="grimace" if shut > .5 else "flat")
         print("19 reach", {q: round(reach(f, q), 2) for q in "lr"}, "tower", round(d, 1))
     return frame

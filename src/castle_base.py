@@ -672,6 +672,54 @@ def turn(yaw=0, nod=0, tilt=0): return np.array((Matrix.Rotation(math.radians(ya
 def place(o, R, p): m = Matrix(np.asarray(R).tolist()).to_4x4(); m.translation = Vector([float(k) for k in p]); o.matrix_world = m
 
 
+# ================================================================ arms and hands, the same for everybody
+NAIL = "#f4b7a0"
+GRIPS = {   # one line along the fingers, seen from the thumb side: knuckle, two joints, tip, as (y forward, z, minus = to the palm side) for a middle finger; how far they fan out; thumb: two joints and tip (x to the thumb side, y, z); own lines for single fingers (0 = beside the thumb)
+    "open": ([(.112, 0), (.156, -.001), (.194, -.007), (.224, -.018)], 1.55, [(.084, .062, -.010), (.118, .098, -.012), (.142, .136, -.018)], {}),
+    "flat": ([(.112, 0), (.156, 0), (.194, -.003), (.226, -.009)], 1.12, [(.082, .062, -.012), (.106, .100, -.014), (.112, .142, -.018)], {}),
+    "hang": ([(.112, 0), (.154, -.012), (.182, -.038), (.194, -.070)], 1.06, [(.076, .064, -.022), (.088, .104, -.038), (.082, .142, -.054)], {0: [(.112, 0), (.156, -.007), (.189, -.027), (.207, -.056)]}),
+    "grip": ([(.112, -.002), (.145, -.026), (.146, -.072), (.110, -.093)], 1.0, [(.074, .048, -.034), (.070, .068, -.092), (.040, .094, -.122)], {}),
+    "hold": ([(.112, 0), (.157, -.016), (.181, -.054), (.177, -.094)], 1.16, [(.086, .054, -.030), (.102, .090, -.068), (.088, .124, -.100)], {}),
+    "pinch": ([(.112, 0), (.153, -.020), (.158, -.062), (.132, -.086)], 1.05, [(.080, .066, -.036), (.076, .112, -.078), (.052, .152, -.096)], {0: [(.112, 0), (.160, -.010), (.189, -.044), (.187, -.082)], 1: [(.112, 0), (.158, -.016), (.176, -.056), (.160, -.090)]}),
+    "poke": ([(.110, -.002), (.146, -.018), (.142, -.060), (.106, -.066)], 1.0, [(.078, .060, -.032), (.066, .096, -.074), (.026, .120, -.092)], {0: [(.108, .001), (.150, .004), (.188, .004), (.224, .003)]}),
+    "fold": ([(.112, 0), (.150, -.018), (.176, -.050), (.182, -.088)], 1.04, [(.078, .068, -.004), (.094, .106, .006), (.092, .144, .010)], {})}
+GRIPS["point"] = GRIPS["poke"]
+FINGERS = ((.054, .92, .0182), (.018, 1.0, .0188), (-.018, .95, .0182), (-.053, .78, .0162))   # place across the palm, length, thickness
+
+
+def hand(sg, grip, skin, m, h, parent=None, slim=1.0, nails=None):
+    """Cartoon hand: fingers along +y, palm looks to -z, thumb on the side sg, wrist at 0. Four fingers of three bones each and a thumb with a ball of its own, darker furrows where two of them touch, pale nails. The wrist ends in a ball, wrist_tube() goes into it at any angle."""
+    line, fan, th, own = GRIPS[grip]; c = Clay(skin); c.add(ell((0, .070, 0), (.070, .070, .036))); c.add(cap((sg * .036, .100, 0), (-sg * .036, .098, 0), .026), k=.02); c.add(cap((0, 0, 0), (0, .040, 0), .046 * slim, .045), k=.03); c.add(ell((sg * .040, .050, -.014), (.032, .044, .027), (0, 0, -sg * .35)), k=.018); c.add(ell((-sg * .040, .050, -.010), (.026, .044, .024)), k=.018)
+    parts, tips = [], []
+    for i, (x, l, r) in enumerate(FINGERS):
+        q = np.array(own.get(i, line), float)
+        if i not in own: q = q[0] + (q - q[0]) * (l if grip in ("open", "flat", "hang", "hold", "fold") else lerp(1, l, .35))
+        k = np.linspace(0, 1, 4); X = sg * x * (1 + (fan - 1) * k) if not (grip in ("poke", "point", "pinch") and i == 0) else np.interp(k, [0, 1], [sg * x, sg * (.047 if grip == "pinch" else x)]); q[0, 0] -= .008 * (abs(x) > .05) * (i == 3); P = np.c_[X, q]; parts.append(K.path(list(P), [r * 1.05, r * 1.03, r, r * .92], .006)); tips.append((P[2], P[3], r * .92, V(0, 0, 1)))
+    T = np.array([(sg * .038, .030, -.010)] + [(sg * a, b, d) for a, b, d in th]); thumb = K.path(list(T), [.029, .0255, .0225, .0200], .010)
+    for q in parts: c.add(q, k=.0045)
+    c.add(thumb, k=.006)
+    def furrow(P): d = np.sort(np.stack([q.f(P) for q in parts + [thumb]]), 0); return np.where(P[:, 1] > .100, d[1] - d[0] - .0035, 1.0)
+    c.tint(free(furrow, [-.2, .08, -.2], [.2, .3, .1]), "#bf6a50", .005, .62); o = c.mesh(m, h, None, "hand")
+    # nails: thin shells that sit on the back of every last bone
+    v, f, n = [], [], 0; a = np.arange(16) * 2 * PI / 16; rings = [(0, 1.0), (.45, .93), (.80, .60), (1.0, .0)]; pad = V(sg * .050, .172, -.092) if grip == "pinch" else V(0, .12, -.06)
+    for j, (b, e, r, up) in enumerate(tips + [(T[2], T[3], .0200, None)]):
+        d = unit(e - b); up = unit(np.cross(V(1, 0, 0), d)) if up is not None else unit((e - pad) - d * ((e - pad) @ d)) if grip in ("pinch", "grip", "hold", "poke", "point") else V(0, 0, 1); up = unit(up - d * (up @ d)); s_ = np.cross(d, up); w, l = r * .66, r * .74
+        for u, z in rings:
+            x, y = np.cos(a) * w * u, np.sin(a) * l * u; x, y = np.sign(x) * w * u * np.abs(np.cos(a)) ** .75, np.sign(y) * l * u * np.abs(np.sin(a)) ** .85; high = np.sqrt(np.maximum(r * r - x * x - np.maximum(0, y + .002) ** 2, 0)) + .0016 * (1 - u ** 4) - .0006 * (u == 1); v.append(e + d * (y[:, None] + .002) + s_ * x[:, None] + up * high[:, None])
+        for q in range(3): i = np.arange(16); f.append(np.stack([n + q * 16 + i, n + q * 16 + (i + 1) % 16, n + q * 16 + 16 + (i + 1) % 16, n + q * 16 + 16 + i], 1))
+        n += 64
+    v = np.concatenate(v); C = np.tile(col(nails or NAIL), (len(v), 1)); q = mesh("nails", v, np.concatenate(f).astype(np.int32), m, C); bpy.context.view_layer.update(); o = join([o, q], "hand"); o.data.materials.pop(index=1) if len(o.data.materials) > 1 else None; o.parent = parent; return o
+
+
+def wrist_tube(m, c, parent=None):   # the bare piece between cuff and hand; it bends, the hand itself never does
+    t = Tube(m, parent, n=16, seg=24); a = t.o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col(c), 1), (16 * 24, 1)).astype(np.float32).ravel()); return t
+
+
+def bend_arm(arm, bare, sh, el, wrist, HR, size, radii, side, gap=.045, soft=.42):
+    """Sleeve from the shoulder over the elbow to just before the wrist, always along the forearm; the bare wrist comes out of its middle and turns into the hand. size: of the hand, gap: length of bare skin at size 1. -> points and directions of the sleeve (its cuff goes on the last ones)"""
+    sh, el, wrist = V(sh), V(el), V(wrist); d = unit(wrist - el); end = wrist - d * gap * size; r = .0464 * size; bare.set(elbow_path(end - d * .085 * size, wrist, wrist + HR @ V(0, .036, 0) * size, 16, .50), [r, r, r, r * .93], HR @ V(1, 0, 0)); return arm.set(elbow_path(sh, el, end, arm.n, soft), radii, side)
+
+
 class Farmer:
     """The farmer. Everything about a pose is in .p, everything about the face in .f; both can be blended between two pictures.
 
@@ -685,9 +733,9 @@ class Farmer:
 
     def __init__(s, shirt=("#a8281f", "#35101a", "#e6d2a6"), denim=DENIM, boots=BOOT, head_size=1.06, h=.0065, leg=.17, hair=HAIR):   # hair: also moustache and brows; GREY_HAIR = years later
         s.hair = hair; s.p, s.f, s.k, s.leg, h = dict(s.REST), dict(s.FACE), head_size, leg, h / QUAL["fine"]; s.root = empty(); s.shirt = shirt_mat(*shirt); s.sleeve = shirt_mat(*shirt, R=.105, period=.0943); s._mouth, s._mouths, s._drops = [], {}, []
-        s.torso, s.head = empty(), empty(); s._torso(denim, h); s._head(h); s.hands, s.boots, s.arms, s.legs, s.cuffs = {}, {}, {}, {}, {}
+        s.torso, s.head = empty(), empty(); s._torso(denim, h); s._head(h); s.hands, s.boots, s.arms, s.legs, s.cuffs, s.wrists = {}, {}, {}, {}, {}, {}
         for q, sg in (("l", 1), ("r", -1)):
-            s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim, hem=.47), seg=32); s.cuffs[q] = K.lathe([(.086, -.035), (.103, -.032), (.106, 0), (.103, .032), (.084, .035)], s.sleeve, n=32)
+            s.hands[q] = s._hand(sg, h); s.boots[q] = s._boot(boots, h); s.arms[q] = Tube(s.sleeve); s.legs[q] = Tube(denim_mat(denim, hem=.47), seg=32); s.wrists[q] = wrist_tube(s.skin, SKIN); s.cuffs[q] = K.lathe([(.078, -.034), (.096, -.032), (.100, -.026), (.101, 0), (.099, .020), (.093, .028), (.083, .030), (.073, .024), (.062, .008), (.050, -.02)], s.sleeve, n=32)   # the hem turns in and closes round the wrist
         s.face(); s.pose()
 
     # ---- body
@@ -738,10 +786,7 @@ class Farmer:
             b = empty((0, 0, 0), parent=g); tb = Clay(s.hair); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
         s.sweat = []; q = np.random.RandomState(11); n = 9; a = q.uniform(-2.6, .4, n); d = q.uniform(.4, .95, n); P = np.c_[np.cos(a) * d * .27, np.sin(a) * d * .25, .706 - .070 * d ** 2]; o_c = strands(P, np.c_[q.normal(size=(n, 2)), q.normal(size=n) * .18], np.tile(-Z3, (n, 1)), q.uniform(.07, .15, n), q.uniform(.0026, .0038, n), straw_colours(q, n), straw_mat(), .02, rings=5, parent=g, name="caught"); s.cap.append(o_c); s.cap0 = [(V(o.location), V(o.scale)) for o in s.cap]
 
-    def _hand(s, sg, h):
-        c = Clay(SKIN); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.03, 0), (0, .05, 0), .050, .048), k=.03)
-        for i, l in enumerate((.052, .066, .062, .044)): x = sg * (.051 - i * .034); c.add(K.path([(x * .95, .12, 0), (x * 1.22, .125 + l * .62, .004), (x * 1.42, .132 + l * 1.15, -.016)], [.0235, .0225, .0195], .008), k=.007)   # spread, the tips dig in a little
-        c.add(K.path([(sg * .040, .035, -.004), (sg * .100, .072, -.004), (sg * .128, .130, -.012)], [.032, .028, .022], .01), k=.02); c.tint(ell((0, .21, 0), (.12, .035, .06)), "#e98d70", .05, .5); return c.mesh(s.skin, h * .8, None, "hand")
+    def _hand(s, sg, h, grip="open"): return hand(sg, grip, SKIN, s.skin, h * .68)
 
     def _boot(s, color, h):
         c = Clay(color); c.add(cap((0, .02, .07), (0, .015, .30), .096, .118)); c.add(ell((0, -.085, .070), (.098, .170, .080)), k=.06); c.add(ell((0, .03, .06), (.092, .10, .07)), k=.05); c.cut(free(lambda P: P[:, 2] - .034, [-1] * 3, [1] * 3), k=.004)
@@ -763,8 +808,8 @@ class Farmer:
             if hd is None: w = T((sg * .47, -.03, .60)); HRt = frame_(palm=Y @ V(-sg, 0, 0), finger=Y @ V(0, -.15, -1)); wrist = w; hint = Y @ V(sg * .3, .3, 0)
             else: HRt = frame_(palm=V(hd[1]), finger=V(hd[2])); wrist = V(hd[0]) - HRt @ V(0, .088, -.038) * 1.32; hint = Y @ V(sg * .4, .1, -1)
             if p["elbow_" + q] is not None: hint = V(p["elbow_" + q])
-            place(s.hands[q], HRt * 1.32, wrist); L = .60; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .85; back = wrist - HRt @ V(0, .005, 0)
-            P, Tn = s.arms[q].set([sh, el, back], [.135, .108, .090], Y @ V(0, .3, 1)); place(s.cuffs[q], K.frame(y=np.cross(Tn[-1], [.3, .1, .9]), z=Tn[-1]), P[-1] - Tn[-1] * .02)
+            place(s.hands[q], HRt * 1.32, wrist); L = .60; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .85
+            P, Tn = bend_arm(s.arms[q], s.wrists[q], sh, el, wrist, HRt, 1.32, [.135, .112, .088], Y @ V(0, .3, 1), soft=.62); place(s.cuffs[q], K.frame(y=np.cross(Tn[-1], [.3, .1, .9]), z=Tn[-1]), P[-1] - Tn[-1] * .012)
         bpy.context.view_layer.update(); return s
 
     def cap_down(s, k=0.0, tilt=0.0):   # 0 = as he wears it, 1 = knocked down over his eyes

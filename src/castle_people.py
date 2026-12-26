@@ -67,19 +67,7 @@ def paint(o, c):   # one plain colour for a shape whose material asks for painte
     d = o.data; a = d.color_attributes.get("Col") or d.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col(c), 1), (len(d.vertices), 1)).astype(np.float32).ravel()); return o
 
 
-GRIPS = {   # bend of the first and second finger joint in degrees, spread, thumb tip (x towards the thumb side, y, z)
-    "open": ((4, 12), 1.0, (.128, .130, -.012)), "hang": ((22, 34), .72, (.090, .125, -.040)), "flat": ((3, 6), .62, (.092, .120, -.012)), "grip": ((58, 78), .70, (.052, .112, -.082)), "hold": ((34, 46), .74, (.060, .118, -.088)),
-    "point": ((66, 92), .70, (.040, .100, -.066)), "poke": ((66, 92), .70, (.040, .100, -.066)), "pinch": ((34, 40), .62, (.050, .150, -.092)), "fold": ((30, 44), .60, (.066, .140, .022))}
-
-
-def hand(sg, grip, skin, m, h, parent=None, slim=1.0, nails=None):
-    """A mitten-like toy hand: fingers along +y, palm looks to -z, thumb on the side sg."""
-    (a1, a2), sp, th = GRIPS[grip]; c = Clay(skin); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.075, 0), (0, .05, 0), .050 * slim, .048), k=.03); lens = (.052, .066, .062, .044)
-    for i, l in enumerate(lens):
-        b1, b2 = (a1, a2) if not (grip in ("point", "poke") and i == 0) else (0, 4); b1, b2 = math.radians(b1), math.radians(b1 + b2); x = sg * (.051 - i * .034); p0 = V(x * .95, .120, 0); u = V(x * .27 * (sp * 2 - 1), 0, 0); L1, L2 = l * .62 + .006, l * .56 * ({"point": 1.25, "poke": 2.1}.get(grip, 1) if i == 0 else 1)
-        p1 = p0 + V(0, math.cos(b1), -math.sin(b1)) * L1 + u; p2 = p1 + V(0, math.cos(b2), -math.sin(b2)) * L2 + u * .6; c.add(K.path([p0, p1, p2], [.0235, .0225, .0190], .008), k=.007)
-        if nails: c.tint(ell(p2 + V(0, math.cos(b2), -math.sin(b2)) * .012 + V(0, math.sin(b2), math.cos(b2)) * .016, (.012, .014, .012)), nails, .003, .95)
-    t = V(sg * th[0], th[1], th[2]); m0 = V(sg * .036, .035, -.004); m1 = (m0 + t) / 2 + V(sg * .022, -.012, .004); c.add(K.path([m0, m1, t], [.032, .028, .0215], .01), k=.02); return c.mesh(m, h, parent, "hand")
+GRIPS, hand = B.GRIPS, B.hand   # one kind of hand for everybody, see castle_base.py
 
 
 def flat_cap(g, h, k=1.0, z=0.0, tw=None):   # his flat cap; the boy wears a small one
@@ -97,6 +85,14 @@ def lettering(s, size, m, surface, at, sgn=1, parent=None, font="Inter-Black.otf
     P[:, 1] += sgn * .0045; return mesh("print", P, f, m, None, parent, smooth=False)
 
 
+def bell(prof, m, parent=None, n=72, fold=.055, droop=.30, lump=0.0):
+    """Mouth of a wide soft sleeve from (radius, height) points, hand side up, radius 1 = the sleeve: loose folds, the lower side (-x) hangs longer and wider. lump: padding of a fur trim."""
+    a = np.arange(n) * 2 * PI / n; r0, z0 = np.array(prof, float).T; low = np.maximum(0, -np.cos(a)) ** 1.3; v = []; sw = .6 * np.cos(3 * a + .7) + .4 * np.cos(5 * a + 2.1)
+    for i, (r, z) in enumerate(zip(r0, z0)):
+        g = clip((r - .34) / .5, 0, 1) * clip((z + .55) / .5, 0, 1); R = r * (1 + fold * sw * g + .13 * low * g) + lump * (np.sin(a * 13 + i * 1.7) * np.cos(i * 2.1 + a * 5) + .5 * np.sin(a * 23 + i * 2.9)); v.append(np.stack([R * np.cos(a) - .05 * g * low, R * np.sin(a), z + droop * low * g + .03 * g * np.sin(4 * a + 1)], 1))
+    k, j = len(prof), np.arange(n); f = [np.stack([i * n + j, i * n + (j + 1) % n, i * n + n + (j + 1) % n, i * n + n + j], 1) for i in range(k - 1)]; f += [np.stack([(k - 1) * n + j, (k - 1) * n + (j + 1) % n, (j + 1) % n, j], 1)] if lump else []; return mesh("bell", np.concatenate(v), np.concatenate(f).astype(np.int32), m, None, parent)
+
+
 # ================================================================ a person
 class Person:
     """Toy person. pose() and face() take the same words as the farmer's. Extra words:
@@ -104,7 +100,7 @@ class Person:
     face(low=lower lid 0 to 1, slant=lids that hang outwards). Mouths: flat smile sad oh open grimace proud smug. Every mouth is built once and then only shown or hidden."""
     REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None, sit=None, grip_l="hang", grip_r="hang")
     FACE = dict(look=(0, 0), wide=1.0, lid=0.0, low=0.0, slant=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0)
-    J = dict(hip=.67, seat=.56, neck=(0, -.05, 1.425), shoulder=(.225, 0, 1.155), thigh=(.14, -.01, .93), hang=(.47, -.03, .77), top=(0, .015, .255), arm=.60, foot=.17, toes=14, hand=1.32, legs=[.150, .196, .160, .124, .104], arms=[.135, .108, .090], knee=(.42, .40), head=1.06)
+    J = dict(gap=.045, hip=.67, seat=.56, neck=(0, -.05, 1.425), shoulder=(.225, 0, 1.155), thigh=(.14, -.01, .93), hang=(.47, -.03, .77), top=(0, .015, .255), arm=.60, foot=.17, toes=14, hand=1.32, legs=[.150, .196, .160, .124, .104], arms=[.135, .108, .090], knee=(.42, .40), head=1.06)
     E = dict(x=.095, z=.31, r=(.062, .036, .066), out=.55, yaw=.08, pupil=.024, brow=(.055, .012, .115), lids="#d98e70")   # brow: half length, thickness, height above the eye
     M = dict(z=.105, w=.060, r=.008, c="#7a2c28")
     SKIN = B.SKIN; HAIR = "#4a3024"; LEGS = True
@@ -112,16 +108,16 @@ class Person:
     def __init__(s, size=1.0, h=.0065):
         s.p, s.f, s.size, s.h = dict(s.REST), {**s.FACE, **getattr(s, "MOOD", {})}, size, h / B.QUAL["fine"]; s.J = {**Person.J, **s.J}; s.E = {**Person.E, **s.E}; s.M = {**Person.M, **s.M}
         s.root = empty(); s.root.scale = (size,) * 3; s.torso, s.head = empty(parent=s.root), empty(parent=s.root); s.skin = B.skin_mat(); s.sleeve = s.trouser = None; s.rings = {"l": [], "r": []}
-        s._torso(s.h); s._head(s.h); s._eyes(s.h); s.hands, s._grips, s.boots, s.arms, s.legs, s.balls = {}, {}, {}, {}, {}, {}
+        s._torso(s.h); s._head(s.h); s._eyes(s.h); s.hands, s._grips, s.boots, s.arms, s.legs, s.balls, s.wrists = {}, {}, {}, {}, {}, {}, {}
         for q, sg in (("l", 1), ("r", -1)):
-            s.hands[q] = empty(parent=s.root); s.arms[q] = B.Tube(s.sleeve, s.root); s.balls[q] = K.ball(s.J["arms"][0] * .995, s.sleeve, parent=s.root, n=36); s._cuffs(q)
+            s.hands[q] = empty(parent=s.root); s.arms[q] = B.Tube(s.sleeve, s.root); s.wrists[q] = B.wrist_tube(s.skin, s.SKIN, s.root); s.balls[q] = K.ball(s.J["arms"][0] * .995, s.sleeve, parent=s.root, n=36); s._cuffs(q)
             if s.LEGS: s.boots[q] = s._shoe(s.h); s.boots[q].parent = s.root; s.legs[q] = B.Tube(s.trouser, s.root, seg=32); s.trouser is s.skin and paint(s.legs[q].o, s.SKIN)
         s._mouths, s.sweat = {}, []; s.face(); s.pose()
 
     def _cuffs(s, q): pass
     def _shoe(s, h): raise NotImplementedError
     def grip(s, q, kind):   # the right hand shape, built the first time it is asked for
-        if (q, kind) not in s._grips: s._grips[q, kind] = hand(1 if q == "l" else -1, kind, s.SKIN, s.skin, s.h * .8, s.hands[q], nails=getattr(s, "NAILS", None))
+        if (q, kind) not in s._grips: s._grips[q, kind] = hand(1 if q == "l" else -1, kind, s.SKIN, s.skin, s.h * .68, s.hands[q], nails=getattr(s, "NAILS", None))
         for (a, b), o in s._grips.items():
             if a == q: o.hide_render = o.hide_viewport = b != kind
 
@@ -200,8 +196,8 @@ class Person:
             if hd is None: wrist = T(V(J["hang"]) * mir); HRt = frame_(palm=Y @ V(-sg, 0, 0), finger=Y @ V(0, -.15, -1)); hint = Y @ V(sg * .3, .3, 0)
             else: HRt = frame_(palm=V(hd[1]), finger=V(hd[2])); wrist = V(hd[0]) / k - HRt @ V(0, .088, -.038) * hk; hint = Y @ V(sg * .4, .1, -1)
             if p["elbow_" + q] is not None: hint = V(p["elbow_" + q])
-            s.grip(q, p["grip_" + q] if hd is not None or p["grip_" + q] != "hang" else "hang"); s._put(s.hands[q], HRt, wrist, hk); L = J["arm"]; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .92; back = wrist - HRt @ V(0, .022, 0) * hk
-            P, Tn = s.arms[q].set(B.elbow_path(sh, el, back), J["arms"], Y @ V(0, .3, 1))
+            s.grip(q, p["grip_" + q] if hd is not None or p["grip_" + q] != "hang" else "hang"); s._put(s.hands[q], HRt, wrist, hk); L = J["arm"]; dist = np.linalg.norm(wrist - sh); d = unit(wrist - sh); hint = unit(hint - d * (hint @ d)); el = (sh + wrist) / 2 + hint * math.sqrt(max(0, (L / 2) ** 2 - (dist / 2) ** 2)) * .92
+            P, Tn = B.bend_arm(s.arms[q], s.wrists[q], sh, el, wrist, HRt, hk, J["arms"], Y @ V(0, .3, 1), J["gap"])
             s._put(s.balls[q], R, sh, J["arms"][0] * .995)
             for o, u, off in s.rings[q]: i = int(round(u * (len(P) - 1))); rr = np.interp(u, np.linspace(0, 1, len(J["arms"])), J["arms"]); s._put(o, K.frame(y=np.cross(Tn[i], [.3, .1, .9]), z=Tn[i]), P[i] - Tn[i] * off, rr)
         bpy.context.view_layer.update(); return s
@@ -215,7 +211,7 @@ class Council(Person):
     """Thin, tall, bored. Oversized yellow council jacket over a navy suit, bun with a pencil in it, round glasses, badge on a ribbon. Council(front=True): COUNCIL also on her chest, on a white patch below the open collar; the badge then hangs beside it on her jacket."""
     def __init__(s, *a, front=False, **k): s.front = front; super().__init__(*a, **k)
     J = dict(hip=.90, seat=.80, neck=(0, -.015, 1.545), shoulder=(.215, .005, 1.415), thigh=(.088, .0, .92), hang=(.345, -.03, .86), top=(0, .02, .085), arm=.66, foot=.10, toes=12, hand=1.02, legs=[.100, .105, .088, .074, .072], arms=[.108, .092, .078], knee=(.44, .42), head=1.0)
-    E = dict(x=.090, z=.315, r=(.054, .034, .056), out=.50, yaw=.06, pupil=.021, brow=(.052, .0100, .114), lids="#c98a72"); M = dict(z=.112, w=.050, r=.0072, c="#94403f"); SKIN, HAIR, NAILS = "#e3a58b", "#54342a", "#8f2f35"
+    E = dict(x=.090, z=.315, r=(.054, .034, .056), out=.50, yaw=.06, pupil=.021, brow=(.052, .0100, .114), lids="#c98a72"); M = dict(z=.112, w=.050, r=.0072, c="#94403f"); SKIN, HAIR, NAILS = "#e3a58b", "#54342a", "#f0b6a0"
     MOOD = dict(lid=.42, brow=(-.2, 0)); YELLOW, NAVY = "#cdd01c", "#26304a"
 
     def _torso(s, h):
@@ -265,7 +261,7 @@ class Council(Person):
 # ================================================================ judge
 class Judge(Person):
     """Long white wig in rolls, long nose, red robe to the floor. Awake, but only just."""
-    J = dict(hip=.85, seat=.70, neck=(0, -.03, 1.40), shoulder=(.235, .01, 1.24), thigh=(.1, 0, .8), hang=(.44, -.06, .80), arm=.62, hand=1.22, arms=[.135, .140, .158, .180], head=1.06, foot=.12)
+    J = dict(hip=.85, seat=.70, neck=(0, -.03, 1.40), shoulder=(.235, .01, 1.24), thigh=(.1, 0, .8), hang=(.44, -.06, .80), arm=.62, hand=1.22, gap=.090, arms=[.135, .132, .136, .150], head=1.06, foot=.12)
     E = dict(x=.090, z=.325, r=(.052, .034, .052), out=.48, yaw=.08, pupil=.020, brow=(.062, .017, .088), lids="#cf8f7c"); M = dict(z=.085, w=.052, r=.0085, c="#8a3c38"); SKIN, HAIR, BROW, LEGS = "#e8a794", "#e4dcc8", "#d9d2c2", False
     MOOD = dict(lid=.48, brow=(-.6, -.35), slant=.16); RED = "#97161c"
 
@@ -279,7 +275,9 @@ class Judge(Person):
         C.mesh(cloth(None, .05, 240.0), h * .8, g, "bands"); 
         for sg in (-1, 1): q = Clay("#141213"); q.add(ell((sg * .12, -.355, .045), (.062, .11, .05))); q.mesh(B.vinyl(None, .25, .5), h, g, "shoe")
 
-    def _cuffs(s, q): s.rings[q] = [(lathe([(.86, -.17), (1.04, -.17), (1.13, -.08), (1.15, .04), (1.10, .16), (.95, .20), (.84, .12)], fur("#ece6d8"), parent=s.root, n=36), 1.0, .03)]
+    def _cuffs(s, q):   # wide and soft: a hanging bell with folds, a padded trim of fur, inside it the sleeve closes round a white shirt cuff
+        s.rings[q] = [(bell([(.99, -.55), (1.03, -.30), (1.08, -.08), (1.08, .02), (.98, .05), (.88, .0), (.72, -.16), (.50, -.30), (.34, -.34)], s.sleeve, s.root), 1.0, .03), (bell([(1.02, -.13), (1.12, -.11), (1.17, -.03), (1.17, .07), (1.12, .14), (1.03, .16), (.95, .12), (.92, .02), (.95, -.08)], fur("#ece6d8"), s.root, lump=.022), 1.0, .03),
+                      (lathe([(.34, -.40), (.435, -.36), (.440, -.10), (.445, .18), (.43, .215), (.40, .22), (.37, .19), (.33, .05)], cloth("#f1eee6", .04, 240.0), parent=s.root, n=32), 1.0, .0)]
 
     # ---- the short version: over the bench he works with one hand while his face stays where the picture needs it
     def over_bench(s, face, lean=52, yaw=0, side=0, look_at=None, head=(0, 0, 0), work="r", hand=None, grip="pinch", elbow=None, rest=None, rest_elbow=None, top=2.2, edge=-.08):
@@ -318,10 +316,10 @@ class Judge(Person):
 class Sleeve:
     """The judge's sleeve and hand without the judge, for the pictures where only his arm comes in (26, 28, 34).
     pose(shoulder=(x, y, z) out of the picture, hand=(point the palm touches, palm direction, finger direction), grip="pinch")"""
-    def __init__(s, h=.005): s.root = empty(); s.sleeve = cloth(Judge.RED, .12, 200.0, .80, .15, dust="#5d1016"); s.arm = B.Tube(s.sleeve, s.root); s.rings = {"l": [], "r": []}; Judge._cuffs(s, "r"); s.hands = {"r": empty(parent=s.root)}; s._grips = {}; s.h, s.skin, s.SKIN = h, B.skin_mat(), Judge.SKIN; s.J = dict(hand=1.22); s.p = dict(shoulder=(0, 0, 1), hand=((.3, 0, .5), (0, 0, -1), (0, -1, 0)), grip="pinch", elbow=(0, 0, 1))
+    def __init__(s, h=.005): s.root = empty(); s.sleeve = cloth(Judge.RED, .12, 200.0, .80, .15, dust="#5d1016"); s.arm = B.Tube(s.sleeve, s.root); s.bare = B.wrist_tube(B.skin_mat(), Judge.SKIN, s.root); s.rings = {"l": [], "r": []}; Judge._cuffs(s, "r"); s.hands = {"r": empty(parent=s.root)}; s._grips = {}; s.h, s.skin, s.SKIN = h, B.skin_mat(), Judge.SKIN; s.J = dict(hand=1.22); s.p = dict(shoulder=(0, 0, 1), hand=((.3, 0, .5), (0, 0, -1), (0, -1, 0)), grip="pinch", elbow=(0, 0, 1))
     grip, hold, carry, tip, _put = Person.grip, Person.hold, Person.carry, Person.tip, Person._put
     def pose(s, **kw):
-        p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); a, b, c = p["hand"]; R = frame_(palm=V(b), finger=V(c)); w = V(a) - R @ V(0, .088, -.038) * 1.22; sh = V(p["shoulder"]); s.grip("r", p["grip"]); s._put(s.hands["r"], R, w, 1.22); rr = [.15, .15, .165, .180]; P, T = s.arm.set([sh, (sh + w) / 2 + V(p["elbow"]) * .06, w - R @ V(0, .005, 0)], rr, (0, .3, 1)); o, u, off = s.rings["r"][0]; s._put(o, K.frame(y=np.cross(T[-1], [.3, .1, .9]), z=T[-1]), P[-1] - T[-1] * off, rr[-1]); bpy.context.view_layer.update(); return s
+        p = s.p; bad = set(kw) - set(p); assert not bad, bad; p.update(kw); a, b, c = p["hand"]; R = frame_(palm=V(b), finger=V(c)); w = V(a) - R @ V(0, .088, -.038) * 1.22; sh = V(p["shoulder"]); s.grip("r", p["grip"]); s._put(s.hands["r"], R, w, 1.22); rr = [.15, .15, .15, .155]; P, T = B.bend_arm(s.arm, s.bare, sh, (sh + w) / 2 + V(p["elbow"]) * .06, w, R, 1.22, rr, (0, .3, 1), .090); [s._put(o, K.frame(y=np.cross(T[-1], [.3, .1, .9]), z=T[-1]), P[-1] - T[-1] * off, rr[-1]) for o, u, off in s.rings["r"]]; bpy.context.view_layer.update(); return s
 
 
 # ================================================================ his family
@@ -333,7 +331,7 @@ class Family(Person):
 class Wife(Family):
     """Round, permed, proud of the view. Teal dress with small flowers, cream cardigan, boots like his."""
     J = dict(hip=.72, seat=.52, neck=(0, -.03, 1.205), shoulder=(.215, .0, 1.04), thigh=(.105, -.01, .66), hang=(.37, -.05, .66), top=(0, .015, .19), arm=.52, foot=.12, hand=1.12, legs=[.085, .080, .070, .062, .060], arms=[.118, .098, .082], knee=(.34, .26), head=1.0)
-    E = dict(x=.090, z=.285, r=(.052, .034, .056), out=.50, pupil=.021, brow=(.046, .009, .100), lids="#d58f73"); M = dict(z=.100, w=.058, r=.0085, c="#a03a3e"); HAIR, NAILS = "#b88d52", "#a03a3e"; MOOD = dict(mouth="proud", lid=.30, brow=(.3, 0))
+    E = dict(x=.090, z=.285, r=(.052, .034, .056), out=.50, pupil=.021, brow=(.046, .009, .100), lids="#d58f73"); M = dict(z=.100, w=.058, r=.0085, c="#a03a3e"); HAIR, NAILS = "#b88d52", "#f0b6a0"; MOOD = dict(mouth="proud", lid=.30, brow=(.3, 0))
 
     def _torso(s, h):
         s.sleeve, s.trouser = cloth("#d8cbb0", .12, 90.0, .9, .3), s.skin; g = s.torso; S = Clay("#2c5d63"); S.add(ell((0, -.015, .80), (.265, .235, .230))); S.add(rbox((0, 0, 1.00), (.215, .155, .16), .13), k=.12); S.add(cap((0, -.01, .72), (0, -.01, .50), .235, .300), k=.10); S.cut(free(lambda P: P[:, 2] - .50, [-1, -1, 0], [1, 1, 1.5]), k=.012); r = np.random.RandomState(4); a = r.uniform(0, 2 * PI, 150); z = r.uniform(.5, 1.15, 150); bd = ([-.4, -.4, .4], [.4, .4, 1.3])
