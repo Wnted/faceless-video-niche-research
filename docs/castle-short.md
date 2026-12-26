@@ -147,7 +147,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - **From:** `castle-shots.md` 20
 - **In it:** Close to the haystack, he at the right with both hands on a bale at the height of his chest. At the end he stands before the whole bare castle: towers, gable, lit window, cannon, flag.
 - **Camera:** starts 3 m away and draws back to 3.8 m while the straw falls (11.88 to 12.42). `cam (0.10, -4.55, 1.36) aim (0, -1.2, 1.44)` to `cam (0.06, -6.20, 1.02) aim (0.02, -1, 1.80) lens 33`
-- **Move:** One jerk (11.56), nothing; the second (11.67 to 11.80) tears the bale out of the middle, he staggers back with it. The whole front comes over on both sides of him (11.90 to about 12.5), hands on his cheeks. No bale flies or lies nearer than 1 m to his left or right, so none hides his face. Then the proud beat: one boot on his bale (12.54), fists on his hips, chest out.
+- **Move:** One jerk (11.56), nothing; the second (11.67 to 11.80) tears the bale out of the middle, he staggers back, lets go, and it sails past his belly on the left and lands in front of his boots. The whole front comes over on both sides of him (11.90 to about 12.5), hands on his cheeks. No bale flies or lies nearer than 1 m to his left or right, so none hides his face. Then the proud beat: one boot on his bale (12.54), fists on his hips, chest out.
 - **Face:** whistling, clenched teeth at the tug, "oh" with wide eyes, at the end beaming
 - **Sound:** straw creaks 11.54 and 11.67, straw burst 11.90, five soft thuds, gust, boot on the bale 12.55
 - **Needs:** Built in `src/castle_short_yard.py`, `picture_10()`, class `Topple` there (`lane`: the way it leaves free); `haystack(loose=...)` in `castle_base.py`

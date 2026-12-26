@@ -40,6 +40,14 @@ def eyes_to(f, p, much=1.25):   # both pupils really look at the point p, each e
 def one_brow(f, i, up): f.brows[i].location.z += up; f.brows[i].rotation_euler.y += (1 if i else -1) * -.10   # lifts one brow alone; i: 0 = the left one in the picture
 
 
+def near_hand(who, p, q, most=.58):   # poses him; a hand farther than this from the shoulder comes nearer on the straight line to it
+    who.pose(**p); J = getattr(who, "J", None); sg = 1 if q == "l" else -1
+    for _ in range(3):
+        a = V(who.torso.matrix_world @ Vector(tuple(V(J["shoulder"]) * [sg, 1, 1]) if J else (sg * .225, 0, .985))); d = V(who.hands[q].matrix_world.translation) - a; far = float(np.linalg.norm(d))
+        if far <= most + .003: break
+        h = p["hand_" + q]; p["hand_" + q] = (tuple(V(h[0]) - d * (1 - most / far)), *h[1:]); who.pose(**p)
+
+
 def reach(n, who):   # shoulder to wrist in metres, printed once per picture and frame: at most 0.60
     J = getattr(who, "J", None); r = {}
     for q, sg in (("l", 1), ("r", -1)): a = V(who.torso.matrix_world @ Vector(tuple(V(J["shoulder"]) * [sg, 1, 1]) if J else (sg * .225, 0, .985))); r[q] = round(float(np.linalg.norm(V(who.hands[q].matrix_world.translation) - a)), 2)
@@ -161,7 +169,7 @@ class Topple:
         s.land = sorted((a + d, tuple(end)) for _, _, _, end, a, d, _, _ in s.q)
     def set(s, t):
         for o, p, e, end, a, d, turn_, side in s.q:
-            u = min(1, max(0, (t - a) / d)); th = PI / 2 * u ** 2.0; r = p[2]; h = max(0, t - a - d) / .15; b = V(p[0], p[1] - r * math.sin(th), r * math.cos(th)); k = u ** 1.6; x = b * (1 - k) + end * k; x[2] = max(x[2], end[2]) if u < 1 else end[2]; x[0] = p[0] + (end[0] - p[0]) * (u ** .6 if side else k)
+            u = min(1, max(0, (t - a) / d)); th = PI / 2 * u ** 2.0; r = p[2]; h = max(0, t - a - d) / .15; b = V(p[0], p[1] - r * math.sin(th), r * math.cos(th)); k = u ** 1.6; x = b * (1 - k) + end * k; x[2] = max(x[2], end[2]) if u < 1 else end[2]; x[0] = p[0] + (end[0] - p[0]) * (u ** .42 if side else k) + .20 * side * math.sin(PI * u)
             if h < 1 and u >= 1: x[2] += .07 * math.sin(PI * h)
             o.location = tuple(x); o.rotation_euler = tuple(e * (1 - k) + turn_ * np.array([th / (PI / 2), k, k]))
 
@@ -169,25 +177,25 @@ class Topple:
 def picture_10():
     """Close by he tugs one bale out, and the whole front of the haystack comes over on both sides of him. The camera draws back: one boot on his bale, fists on his hips, behind him the whole castle, bare."""
     X, Y, Y1 = .28, -1.50, -2.42; cam, aim, cam1, aim1 = V(.10, -4.55, 1.36), V(.0, -1.2, 1.44), V(.06, -6.20, 1.02), V(.02, -1, 1.80); TUG, FALL = 11.67, 11.90; yard("buried", cover=False, bay_window=True, bay_z=1.20, stack=dict(loose=lambda p: p[1] < .35 and -2.6 < p[0] < 2.6)); f = Farmer(); gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
-    b = min(LOOSE, key=lambda o: abs(o.location.x + .67) + 2 * abs(o.location.z - 1.26)); b0, eb = V(b.location), V(b.rotation_euler); rest = [o for o in LOOSE if o is not b]; B1 = V(X - .52, Y1 - .50, 0); B1[2] = float(ground_z(*B1[:2])) + .25; wall = Topple(rest, FALL, (X, Y), keep=tuple(B1[:2]))
+    b = min(LOOSE, key=lambda o: abs(o.location.x + .67) + 2 * abs(o.location.z - 1.26)); b0, eb = V(b.location), V(b.rotation_euler); rest = [o for o in LOOSE if o is not b]; B1 = V(X - .54, Y1 - .67, 0); B1[2] = float(ground_z(*B1[:2])) + .25; wall = Topple(rest, FALL, (X, Y), keep=tuple(B1[:2]))
     view(cam1, aim1, 33, focus=(X, Y - .2, 1.6), fstop=6, near=.6, clear=((X, Y1, .8), (.0, -3.6, .7))); eye = bpy.context.scene.camera; loose_straw([(-.3, -1.7, 1.2, .5, 420), (-.2, -3.4, 1.2, .8, 520)], z=.035)
     fall = Falling([(11.545, (b0[0], -1.04, .85), (.40, .05, .2), (0, -.9, .8), (.6, .4, .5), 60), (TUG, (b0[0], -1.04, .8), (.45, .05, .25), (0, -1.1, 1.0), (.7, .5, .6), 200), (FALL + .02, (-.2, -1.1, 2.3), (.95, .12, .35), (0, -2.0, .9), (1.0, .9, .8), 330), (12.36, (-.2, -2.0, .5), (1.2, .5, .12), (0, -.6, 1.7), (1.2, .5, .7), 260)], seed=5, last=.14, thick=1.6, sink=(1.8, 3.2))
     dust = Dust([(FALL + .30, (-.1, -1.2, .5), (.9, .2, .4), (0, -.5, .3), (.6, .2, .4), 12, .28), (12.34, (-1.3, -2.0, .25), (.4, .6, .1), (-.4, -.4, .6), (.6, .3, .3), 8, .26), (12.34, (1.5, -2.0, .25), (.4, .6, .1), (.4, -.4, .6), (.6, .3, .3), 8, .26)], life=.55, c="#ecd9a6", thick=.62)
 
     def frame(t):
         wave_flags(t); go = ease(t, 11.88, 12.42); eye.location = tuple(blend(tuple(cam), tuple(cam1), go)); look(eye, blend(tuple(aim), tuple(aim1), go))
-        pull = keys(t, (11.50, .14), (11.56, .32, "out"), (11.63, .22), (TUG, .30, "in"), (11.80, .68, "out"), (11.88, .72)); j = max(0, t - FALL); gun.rotation_euler = (e0[0] + .10 * math.exp(-j * 4) * math.sin(j * 26), e0[1], e0[2]); fall.set(t); dust.set(t); wall.set(t); q = ease(t, 11.85, 12.08, "io"); drop = V(0, 0, .16 * math.sin(PI * q))
-        b.location = tuple((b0 + V(.04, -1, 0) * pull) * (1 - q) + B1 * q + drop); b.rotation_euler = tuple(eb * (1 - q) + V(.05, .02, .14) * q + V(.0, .05, .10) * pull * (1 - q))
+        pull = keys(t, (11.50, .20), (11.56, .32, "out"), (11.63, .22), (TUG, .30, "in"), (11.80, .68, "out"), (11.88, .72)); j = max(0, t - FALL); gun.rotation_euler = (e0[0] + .10 * math.exp(-j * 4) * math.sin(j * 26), e0[1], e0[2]); fall.set(t); dust.set(t); wall.set(t); q = ease(t, 11.85, 12.08, "io"); drop = V(0, 0, .16 * math.sin(PI * q))
+        qv = V(ease(t, 11.97, 12.10), ease(t, 11.82, 12.03), q); b.location = tuple((b0 + V(.04, -1, 0) * pull) * (1 - qv) + B1 * qv + drop + V(-.16 * math.sin(PI * q), 0, 0))   # first towards us past his belly, then in front of his boots; b.rotation_euler = tuple(eb * (1 - q) + V(.05, .02, .14) * q + V(.0, .05, .10) * pull * (1 - q))
         shudder = keys(t, (TUG, 0), (11.74, 1), (FALL, 1.6), (FALL + .02, 0)) * .012 * math.sin(t * 70)
         if t < FALL:
             for o, p, *_ in wall.q: o.location.y = p[1] + shudder - .10 * ease(t, 11.74, FALL, "in") * p[2] / 2.4
-        step = ease(t, 11.74, 12.10); ay = lerp(Y, Y1, step); turn_ = ease(t, 11.92, 12.10, "out"); oh = ease(t, 11.96, 12.04); duck = keys(t, (11.98, 0), (12.10, 1, "out"), (12.38, .9), (12.50, 0)); rat = .012 * math.sin(t * 66) * keys(t, (12.05, 0), (12.12, 1), (12.36, 1), (12.44, 0)); heave = keys(t, (11.50, -.3), (11.56, .5, "out"), (11.63, -.4), (11.80, 1.5, "out"), (11.95, 1.0)); let = ease(t, 11.86, 11.96); proud = ease(t, 12.42, 12.58, "over"); pf = min(1, max(0, proud))
-        w = lambda a_, b_, c: (X + a_, ay + b_, c); hand_ = (tuple(V(b.location) + V(.555, -.27, .10)), (-1, .35, 0), (-.15, .35, 1)); hand2 = (tuple(V(b.location) + V(.565, -.02, -.10)), (-1, .1, .1), (-.1, 1, .1))
+        step = ease(t, 11.74, 12.10); ay = lerp(Y, Y1, step); turn_ = ease(t, 11.92, 12.10, "out"); oh = ease(t, 11.96, 12.04); duck = keys(t, (11.98, 0), (12.10, 1, "out"), (12.38, .9), (12.50, 0)); rat = .012 * math.sin(t * 66) * keys(t, (12.05, 0), (12.12, 1), (12.36, 1), (12.44, 0)); heave = keys(t, (11.50, .0), (11.56, .6, "out"), (11.63, -.05), (11.80, 1.5, "out"), (11.95, 1.0)); let = ease(t, 11.86, 11.96); proud = ease(t, 12.42, 12.58, "over"); pf = min(1, max(0, proud))
+        w = lambda a_, b_, c: (X + a_, ay + b_, c); hand_ = (tuple(V(b.location) + V(.555, -.27, .10)), (-1, .35, 0), (-.15, .35, 1)); hand2 = (tuple(V(b.location) + V(.565, -.10, -.10)), (-1, .1, .1), (-.1, 1, .1))
         cap_l, cap_r = (w(.335, -.20, 1.60 - .09 * duck), (-1, .15, 0), (-.05, -.25, 1)), (w(-.335, -.20, 1.60 - .09 * duck), (1, .15, 0), (.05, -.25, 1)); hip_l, hip_r = (w(.36, -.26, .92), (-1, .35, .1), (-.35, -.55, -.75)), (w(-.36, -.26, .92), (1, .35, .1), (.35, -.55, -.75))
         lh = blend(blend(hand_, cap_l, let), hip_l, pf); rh = blend(blend(hand2, cap_r, ease(t, 11.78, 11.93)), hip_r, pf)
-        grip(f, l="hold" if t < 11.90 else "open" if pf < .5 else "flat", r="hold" if t < 11.90 else "open" if pf < .5 else "flat"); up = ease(t, 12.40, 12.54)
-        f.pose(at=(X + rat + .05 * (1 - step), ay), yaw=lerp(-112, 0, turn_), lean=lerp(9 - 15 * heave, 6 * duck - 7 * pf, turn_), side=-4 * heave * (1 - turn_), low=.06 + .10 * duck - .06 * pf + .02, head=(lerp(66, 2, turn_), lerp(-3 - 5 * heave, 8 * duck - 6 - 4 * pf, turn_), lerp(7, 0, turn_) + 4 * pf), hand_l=lh, elbow_l=blend(blend((.5, -.7, -.8), (1, -.4, -.7), let), (1, .35, .1), pf), hand_r=rh, elbow_r=blend(blend((.3, .2, -1), (-1, -.4, -.7), let), (-1, .35, .1), pf),
-               foot_l=(X + lerp(.10, .20, turn_), ay + lerp(-.16, .0, turn_), lerp(-100, 16, turn_), .05 * math.sin(PI * step), 0), foot_r=(X + lerp(.06, -.20, turn_), lerp(ay + lerp(.18, .0, turn_), B1[1] + .06, up), lerp(-118, -14, turn_), .46 * up + .10 * math.sin(PI * up) + .05 * math.sin(PI * min(1, 2 * step)) * (step < .5), 0))
+        grip(f, l="hold" if t < 11.90 else "open" if pf < .5 else "flat", r="hold" if t < 11.90 else "open" if pf < .5 else "flat"); up, over = ease(t, 12.38, 12.50, "out"), ease(t, 12.42, 12.54)
+        near_hand(f, dict(at=(X + rat + .05 * (1 - step), ay), yaw=lerp(-112, 0, turn_), lean=lerp(9 - 15 * heave, 6 * duck - 7 * pf, turn_), side=-4 * heave * (1 - turn_), low=.06 + .10 * duck - .06 * pf + .02, head=(lerp(66, 2, turn_), lerp(-3 - 5 * heave, 8 * duck - 6 - 4 * pf, turn_), lerp(7, 0, turn_) + 4 * pf), hand_l=lh, elbow_l=blend(blend((.5, -.7, -.8), (1, -.4, -.7), let), (1, .35, .1), pf), hand_r=rh, elbow_r=blend(blend((.3, -.5, -1), (-1, -.4, -.7), let), (-1, .35, .1), pf),
+               foot_l=(X + lerp(.10, .20, turn_), ay + lerp(-.16, .0, turn_), lerp(-100, 16, turn_), .05 * math.sin(PI * step), 0), foot_r=(X + lerp(.06, -.20, turn_), lerp(ay + lerp(.18, .0, turn_), B1[1] + .10, over), lerp(-118, -14, turn_), .53 * up + .10 * math.sin(PI * up) + .05 * math.sin(PI * min(1, 2 * step)) * (step < .5), 0)), "r")
         f.face(look=(0, 0), wide=lerp(lerp(.92, 1.18, oh), 1.0, pf), pupil=lerp(lerp(.76, .50, oh), .82, pf), lid=lerp(.22 * (1 - oh), .20, pf), low=lerp(.22 * (1 - oh), .30, pf), brow=blend(blend((1.0, .4), (1.8, 1.0), oh), (.9, .15), pf), mouth="clench" if 11.64 < t < 11.84 else "oh" if t < 12.46 else "beam"); eyes_to(f, tuple(V(eye.location))); reach(10, f)
     return frame
 
@@ -206,7 +214,7 @@ def picture_11():
             k = ease(t, 12.87 + .022 * i, 13.03 + .022 * i, "out"); sway = .012 * math.sin(t * 4 + i) + .05 * jolt * math.sin(i * 2.1); m = Matrix.Identity(4); m[0][2] = (.98 - .05 * i) * k + sway; m[0][0] = 1; m[1][1] = .30; m[1][3] = b_ * .70; m[2][2] = 1 - .34 * k; o.matrix_world = m
         yaw = lerp(38, 62, 1 - ease(t, 13.05, SLAP)) ; pp = fin + V(-.10, -.34, .05) * wind + V(-.37, -.42, -.52) * (1 - ease(t, 12.98, 13.17)) + V(sh, 0, .35 * abs(sh)); ry = Matrix.Rotation(-.55 * max(wind, 1 - ease(t, 12.98, 13.17)), 3, "Z") @ Matrix.Rotation(-.10 * wind, 3, "X"); R = np.array(ry); paper.matrix_world = Matrix.Translation(Vector(tuple(pp))) @ ry.to_4x4(); hold = pp + R @ V(-.315, -.030, .09)
         push = V(lerp(-.32, -.09, sweep), -.74 + .02 * sweep, lerp(1.10, 1.30, sweep)); rest = V(X + .06, Y - .36, 1.02); let = ease(t, 13.08, 13.24); hr = blend((tuple(push), (1, .15, .1), (.25, .4, 1)), (tuple(rest), (.2, .9, .2), (.9, -.1, .5)), let)
-        w.pose(at=(X, Y), yaw=yaw, lean=5 * sweep * (1 - let) + 5 * jolt, side=5 * (1 - wind) * ease(t, 13.17, SLAP), head=(lerp(24, -30, turn_), 3 + 5 * jolt - 3 * turn_, 5 * turn_), hand_l=(tuple(hold), tuple(R @ V(0, 1, 0)), tuple(unit(R @ V(.78, .0, .62)))), grip_l="flat", elbow_l=(-.2, -.6, -1), hand_r=hr, grip_r="flat" if let < .5 else "fold", elbow_r=(-.5, -.6, -1))
+        near_hand(w, dict(at=(X, Y), yaw=yaw, lean=5 * sweep * (1 - let) + 5 * jolt, side=5 * (1 - wind) * ease(t, 13.17, SLAP), head=(lerp(24, -30, turn_), 3 + 5 * jolt - 3 * turn_, 5 * turn_), hand_l=(tuple(hold), tuple(R @ V(0, 1, 0)), tuple(unit(R @ V(.78, .0, .62)))), grip_l="flat", elbow_l=(-.2, -.6, -1), hand_r=hr, grip_r="flat" if let < .5 else "fold", elbow_r=(-.5, -.6, -1)), "r")
         up = ease(t, 13.40, 13.50, "over"); w.face(look=blend((.5, .1), (.0, .0), turn_), lid=lerp(.40, .34, turn_), brow=blend((-.2, -.1), (-.75, -.15), up), mouth="flat" if t < 13.42 else "smug"); w.brows[1].location.z += .052 * min(1.1, up); w.brows[1].rotation_euler.y -= .22 * up
         a = max(0, t - SLAP - .05); q = min(1, a / (LAND - SLAP - .05)); hop = min(1, max(0, t - LAND) / .10); top = .84; v0 = 2.2; T = LAND - SLAP - .05; g = (T0[2] - top - v0 * T) / T ** 2; z = T0[2] - v0 * a - g * a * a if q < 1 else top + .10 * math.sin(PI * hop); tile.location = tuple(V(T0[0] + .21 * q + .03 * hop, T0[1] - .30 * q, max(z, top - .001))) if a > 0 else tuple(T0 + [sh, .0, 0]); tile.rotation_euler = (6.34 * q, .72 - 1.0 * q, -1.3 * q) if q < 1 else (.06, .10 - .4 * math.sin(PI * hop), -1.3 - .3 * hop)
         reach(11, w)
