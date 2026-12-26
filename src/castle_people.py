@@ -281,6 +281,23 @@ class Judge(Person):
 
     def _cuffs(s, q): s.rings[q] = [(lathe([(.86, -.17), (1.04, -.17), (1.13, -.08), (1.15, .04), (1.10, .16), (.95, .20), (.84, .12)], fur("#ece6d8"), parent=s.root, n=36), 1.0, .03)]
 
+    # ---- the short version: over the bench he works with one hand while his face stays where the picture needs it
+    def over_bench(s, face, lean=52, yaw=0, side=0, look_at=None, head=(0, 0, 0), work="r", hand=None, grip="pinch", elbow=None, rest=None, rest_elbow=None, top=2.2, edge=-.08):
+        """face: where the middle of his head has to be (world). The body is put behind it: bent forward from the hips by lean degrees, belly behind the bench. work: the hand that does something ("l" or "r"), hand=(point, palm, fingers) as in pose().
+        The other hand lies on the rim of the bench right below its own shoulder (top, edge = height and front edge of the bench), or where rest=(point, palm, fingers) says, or hangs (rest=False). Measure the arms afterwards with reach()."""
+        assert s.size == 1; o = "l" if work == "r" else "r"; J = s.J; s.pose(at=(face[0], face[1] + .5), z=1.2, yaw=yaw, lean=lean, side=side, look_at=look_at, head=head, hand_l=None, hand_r=None, elbow_l=None, elbow_r=None)
+        for _ in range(3):   # the head turns towards look_at from where it is, so ask again after every shift
+            d = V(face) - V(s.head.matrix_world @ Vector((0, 0, .285))); a = V(*s.p["at"], 0) + d; g = float(B.ground_z(*s.p["at"])) - float(B.ground_z(a[0], a[1])); s.pose(at=(a[0], a[1]), z=s.p["z"] + d[2] + g)
+        sh = s.shoulder(o); sg = 1 if o == "l" else -1
+        if rest is None: rest = ((sh[0] + sg * .06, edge + .075, top + .045), (0, 0, -1), (-sg * .30, -1, -.06))
+        return s.pose(**{"hand_" + work: hand, "grip_" + work: grip, "elbow_" + work: elbow, "hand_" + o: rest or None, "grip_" + o: "flat" if rest else "hang", "elbow_" + o: rest_elbow or (sg, .5, .1)})
+
+    def pinch(s, q, tip, palm, finger):   # -> hand=(...) so that thumb and fingertips of the grip "pinch" meet at the point tip
+        return tuple(V(tip) - frame_(palm=V(palm), finger=V(finger)) @ (V(.046 if q == "l" else -.046, .172, -.092) - V(0, .088, -.038)) * s.J["hand"]), palm, finger
+
+    def shoulder(s, q): return V(s.torso.matrix_world @ Vector(tuple(V(s.J["shoulder"]) * [1 if q == "l" else -1, 1, 1])))
+    def reach(s, q): return float(np.linalg.norm(V(s.hands[q].matrix_world.translation) - s.shoulder(q)))   # shoulder to wrist in metres, at most 0.60
+
     def _head(s, h):
         g = s.head; H = Clay(s.SKIN); H.add(rbox((0, 0, .285), (.205, .200, .285), .150, taper=.04))
         for sg in (-1, 1): H.add(ell((sg * .125, -.140, .095), (.070, .070, .072)), k=.06); H.add(ell((sg * .092, -.176, .268), (.048, .030, .020)), k=.02)

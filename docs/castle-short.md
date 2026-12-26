@@ -45,7 +45,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 - Farmer: 5 (-0.45, -2.2); 6 and 8 (-0.52, -1.95); 7 (-0.22, -2.59); 9 (-0.52, -1.95), the same as in 6 and 8, so that his head leaves the bell free; 10 (0.35, -1.55); 12 (0.98, -2.0); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 45 degrees so that its front looks at the camera; 8 (-1.05, -2.15), front to us.
 - 5: thought cloud 1.5 m wide, middle (0.30, -2.0, 3.05); the book, 0.56 wide and 0.68 high, ends at (0.34, -2.5, 1.85).
 - 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
-- Court: toy castle 0.6 m wide ON the bench at (-0.45, 0.15); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.45, 0.10), z 3.05 in 13, 3.02 in 15, 2.98 in 16; in 14 at (0.05, -0.10), z 3.10. In 14 the farmer stands at (0, -0.55) on a step 0.35 m high, face at 2.09, label from 1.53 to 1.79 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on it at 0.75 of its size.
+- Court (14 to 16 as built, constants in `src/castle_short_court.py`; 13 has to use the same toy): toy castle 0.54 m wide ON the bench at (-0.475, 0.02); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.40, 0.055, 3.12) in 15 and 16 (0.04 higher in 16 when he turns to the tower); in 14 at (0.13, -0.10, 3.12). In 14 the farmer stands at (0.02, -0.46) on a step 0.35 m high, label from 1.45 to 1.71 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on a block on it at 0.75 of its size. The four bales he swept off lie at `FLOOR`.
 - 19: farmer (-0.06, 0.02), last tower at (-1.13, 0.30), sign (0.75, -1.5). 21: he sits at (0, -1.45), seat 0.42.
 
 ## Line 1: the question
@@ -209,7 +209,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 14. 20.76 to 21.88 (33 frames, move ends at 21.30) "was part of the build."
 - **From:** `castle-shots.md` 27, new action
 - **In it:** Both faces in one picture: the farmer on a low step in front of the bench, facing us, above and behind him the judge leaning over. The farmer holds one of the fallen toy bales (1.4 times its size) up at his chest, and on it hangs a buff label, bigger than the bale: BUILDING WORK.
-- **Camera:** 3.9 m away, 1.85 m high, 22 degrees to the right, looking up 1 degree. `cam (1.45, -4.1, 1.85) aim (0, -0.5, 1.95) lens 43`
+- **Camera:** 3.9 m away, 1.85 m high, 21 degrees to the right, level. `cam (1.45, -4.1, 1.85) aim (0.05, -0.5, 1.89) lens 44.5` (from the rough still; farmer at (0.02, -0.46), judge's face at (0.13, -0.10, 3.12). He works with his left hand: the right one would cross his face)
 - **Move:** The judge's own hand comes down and sets a yellow builder's helmet on the farmer's cap on "part" (20.93 to 21.15). Bale in his hands, label on the bale, helmet on his head: moving straw was building.
 - **Face:** judge: satisfied, lids .4. Farmer: flat; at the bump his eyes go up to the helmet
 - **Sound:** plastic "bonk" 21.15
@@ -220,8 +220,8 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 15. 21.88 to 23.40 (46 frames, move ends at 22.46) "So it's only just finished,"
 - **From:** `castle-shots.md` 28, first half
 - **In it:** Close: the toy castle on the edge of the bench, the last toy bale leaning on its door, right above it the judge's face.
-- **Camera:** 3.0 m away, 2.55 m high, 10 degrees to the left, level. `cam (-0.95, -2.9, 2.55) aim (-0.44, 0.02, 2.54) lens 60`
-- **Move:** Two fingers take the last bale away on "only" (22.06 to 22.31). Where it was hangs a white plate, as wide as the whole front of the toy: JUST FINISHED. **Then nothing moves for almost a second (22.46 to 23.40): time to read.** No tower in this picture.
+- **Camera:** 3.0 m away, 2.58 m high, 10 degrees to the left, level. `cam (-0.82, -2.9, 2.58) aim (-0.33, 0.02, 2.59) lens 56` (from the rough still; toy 0.54 wide at (-0.475, 0.02), with a flat back, no side walls and no flag: his chest is behind it and his nose above it. Face at (-0.40, 0.055, 3.12). He holds the bale beside the plate at (-0.135, -0.23, 2.525))
+- **Move:** Two fingers take the last bale away on "only" (22.06 to 22.31). Behind his sleeve a white plate, nearly as wide as the whole front of the toy, comes to hang there (22.20) and taps against it: JUST FINISHED. **Then nothing moves for almost a second (22.46 to 23.40): time to read.** No tower in this picture.
 - **Face:** judge: lids .4, mouth flat, looks at the plate
 - **Sound:** tiny "plip" of straw 22.16, soft tap of the plate 22.34
 - **On screen:** JUST FINISHED, two lines, black on white, 0.42 m wide, 42 % of the width of the picture
@@ -230,7 +230,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 16. 23.40 to 25.35 (58 frames, move ends at 24.81) "and the four years have only just started."
 - **From:** `castle-shots.md` 28, second half, and 29
 - **In it:** Wider, the same bench a moment later: left the judge, the bale still between two fingers, the toy castle with its white plate; right, on the evidence table and so at the same height, the year tower: castle on 4, steps green, STAYS lit, red cross dark. The other bales lie on the floor.
-- **Camera:** 5.0 m away, 1.95 m high, 4 degrees to the left, looking down 3 degrees. `cam (-0.3, -5, 1.95) aim (0.06, 0, 1.72) lens 40`
+- **Camera:** 5.0 m away, 1.95 m high, 4 degrees to the left, looking down 3 degrees. `cam (-0.3, -5, 1.95) aim (0.06, 0, 1.64) lens 40` (from the rough still; the tower stands on an oak block 0.11 high on the table, so that START, the cross and her label end above the caption)
 - **Move:** Only now the tower gives way: STAYS goes dark (23.49), the little castle falls 4, 3, 2, 1 to START on "four years" (23.62 to 24.12), each step going dark as it passes, and the red cross lights up beside it (24.15). On "started" (24.69) the word START lights up red. Hold.
 - **Face:** judge: looks from the bale to the tower only when the castle has landed, one brow up
 - **Sound:** lamp "tink" 23.49, four falling clicks, thud 24.12, one dull bell 24.69
@@ -350,7 +350,7 @@ Rough stills (small, few samples) of 7, 12b, 12c, 14, 15, 16, 19 and 19b (the th
 With two teams: 2 also takes 11 and 12, 1 takes the rest; the files keep their one owner. Step 1 is the shared files, then they are frozen; step 2 the pictures. A team that needs a change in another team's file asks its owner. Frames go to `out/castle/short` (`CASTLE_FRAMES`), never over those of the long film: both films number from 1 and `castle_film.py` tells pictures apart by number only.
 
 ## Still missing in the code (looked up on 26 December)
-**Built since (26 December):** `YearTower(short=True)` with `set(cross=, label=)`; `Label`, `LabelRoll`, `finished_plate()`, `building_label()`, `binoculars()` in `castle_props.py`; `Farmer(hair=GREY_HAIR)`, mouth "beam", `castle_down()`, `fell()`, `rubble_heap()` in `castle_base.py`; `Council(front=True)` in `castle_people.py` (off by default, so 3 and 4 must ask for it). Those rows are done.
+**Built since (26 December):** `YearTower(short=True)` with `set(cross=, label=)`; `Label`, `LabelRoll`, `finished_plate()`, `building_label()`, `binoculars()` in `castle_props.py`; `Farmer(hair=GREY_HAIR)`, mouth "beam", `castle_down()`, `fell()`, `rubble_heap()` in `castle_base.py`; `Council(front=True)` in `castle_people.py` (off by default, so 3 and 4 must ask for it). Those rows are done. Also done: `Judge.over_bench()` (his face stays where it is asked for, one hand works, the other lies on the bench), `Judge.pinch()`, `Judge.reach()` in `castle_people.py`; step, table and tower of 14 and 16 in `src/castle_short_court.py`. 13 is not built yet.
 | Missing | For | Owner, file |
 |---|---|---|
 | Red cross lamp at START, and the short tower (numbers only, 4 YEARS on its own plate, bell low at the left edge). `YearTower` today has a red START step but no cross, and the bell on top | 6, 8, 9, 12, 16 | 1, `castle_props.py` |

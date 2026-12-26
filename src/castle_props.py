@@ -385,9 +385,9 @@ def court(bench=True, table=True, chair=True, back=True, pews=True, front=True, 
 
 
 # ================================================================ the evidence: his castle as a toy
-def toy_castle(loc=(0, 0, 0), yaw=0, w=.70, parent=None, base=True, tag=True):
-    """The real castle scaled down to w metres on a wooden board with a patch of lawn. Origin: under the middle of the board."""
-    g = empty(loc, (0, 0, math.radians(yaw)), parent); k = w / 3.9; m = wood_mat("#5a3418", "#9a6436", 1.0, 0); o = (B.castle_near(gun=False, straw=False, power=2.2) if hasattr(B, "castle_near") else B.castle(power=1.6, x=(-1.22, 1.12), r=.52, h=(2.5, 2.42), stack=(.30, 1.0, 2.1))); o.parent = g; o.scale = (k,) * 3; o.location = (.01, .03, .052)
+def toy_castle(loc=(0, 0, 0), yaw=0, w=.70, parent=None, base=True, tag=True, **kw):
+    """The real castle scaled down to w metres on a wooden board with a patch of lawn. Origin: under the middle of the board. kw: for castle_near(), such as wings=(0, 0)."""
+    g = empty(loc, (0, 0, math.radians(yaw)), parent); k = w / 3.9; m = wood_mat("#5a3418", "#9a6436", 1.0, 0); o = (B.castle_near(gun=False, straw=False, power=2.2, **kw) if hasattr(B, "castle_near") else B.castle(power=1.6, x=(-1.22, 1.12), r=.52, h=(2.5, 2.42), stack=(.30, 1.0, 2.1))); o.parent = g; o.scale = (k,) * 3; o.location = (.01, .03, .052)
     if base:
         box((w + .10, .52, .036), m, (0, .10, .018), parent=g, bev=.008); box((w + .05, .47, .012), K.mat("#4f6a26", .95), (0, .10, .041), parent=g, bev=.004); r = np.random.RandomState(2); n = 2600; x, y = r.uniform(-w / 2 - .02, w / 2 + .02, n), r.uniform(-.13, .33, n); ok = ~((np.abs(x) < w * .45) & (y > -.0) & (y < .28)); x, y = x[ok], y[ok]; n = len(x)
         B.strands(np.c_[x, y, x * 0 + .052], np.c_[r.normal(size=(n, 2)) * .5, x * 0 + 1], np.tile((1.0, 0, 0), (n, 1)), r.uniform(.010, .020, n), r.uniform(.0007, .0012, n), B.pal(B.GRASS)[r.randint(0, len(B.GRASS), n)], B.leaf_mat(), 0, tip=.3, name="turf", parent=g)
