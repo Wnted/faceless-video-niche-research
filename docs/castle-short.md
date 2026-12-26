@@ -42,11 +42,11 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ## Where things stand (metres, x right, y away from us, z up)
 - Yard, court and sizes as in `castle-shots.md`. Tower in the yard at (0.45, -2.0), facing us; in 12 at (0.10, -1.95).
-- Farmer: 5 (-0.45, -2.2); 6 and 8 (-0.52, -1.95); 7 (-0.62, -1.80); 9 (-0.52, -1.95), the same as in 6 and 8, so that his head leaves the bell free; 10 (0.35, -1.55); 12 (0.98, -2.0); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 45 degrees so that its front looks at the camera; 8 (-1.05, -2.15), front to us.
+- Farmer: 5 (-0.45, -2.2); 6 and 8 (-0.52, -1.95); 7 (-0.22, -2.59); 9 (-0.52, -1.95), the same as in 6 and 8, so that his head leaves the bell free; 10 (0.35, -1.55); 12 (0.98, -2.0); 17 (0, -2.0); 18 (0, -3.1). Letter box: 7 (-1.02, -2.3), turned 45 degrees so that its front looks at the camera; 8 (-1.05, -2.15), front to us.
 - 5: thought cloud 1.5 m wide, middle (0.30, -2.0, 3.05); the book, 0.56 wide and 0.68 high, ends at (0.34, -2.5, 1.85).
 - 11: council woman (0.98, -0.85); notice, 0.75 wide, middle (0.05, -0.15, 1.55), top at 1.91; pile of two old bales (-0.68, -0.55), its top at 0.84. 12: council woman (-0.88, -1.8), order (-0.52, -2.32, 1.75); it hides the low bell, which is only heard there.
 - Court: toy castle 0.6 m wide ON the bench at (-0.45, 0.15); plate on its front at z 2.44, 0.42 x 0.21 m. Judge's face at (-0.45, 0.10), z 3.05 in 13, 3.02 in 15, 2.98 in 16; in 14 at (0.05, -0.10), z 3.10. In 14 the farmer stands at (0, -0.55) on a step 0.35 m high, face at 2.09, label from 1.53 to 1.79 (below his chin). In 16 the evidence table (top at 0.85) stands at (0.42, -0.62), the tower on it at 0.75 of its size.
-- 19: farmer (-0.35, -0.9), last tower at (-1.13, 0.30), sign (0.75, -1.5). 21: he sits at (0, -1.45), seat 0.42.
+- 19: farmer (-0.06, 0.02), last tower at (-1.13, 0.30), sign (0.75, -1.5). 21: he sits at (0, -1.45), seat 0.42.
 
 ## Line 1: the question
 **1 to 4 are finished: do not touch their action, camera or timing.** What the short version adds: one line of text over 2, the cloud edge over 3 and 4, and COUNCIL on the woman in 3 and 4. Descriptions in full: `castle-shots.md`, pictures 1 to 4.
@@ -114,8 +114,8 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ### 7. 8.38 to 9.88 (45 frames, move ends at 9.27) "objecting, and it can stay."
 - **From:** new (letter box and moth are those of 7 in `castle-shots.md`)
-- **In it:** Seen from above, so that we look INTO it: a red letter box on a post, OBJECTIONS painted on its front. He stands behind it and to the right, bent over it. Farther back at the right the upper half of the tower: 4 YEARS and STAYS, dark.
-- **Camera:** 3.7 m away, 2.75 m high, 40 degrees to the left, looking down 20 degrees. `cam (-2.45, -4.75, 2.75) aim (-0.2, -2.05, 1.46) lens 35`
+- **In it:** Seen from above, so that we look INTO it: a red letter box on a post, OBJECTIONS painted on its front. He stands at its right end, one hand on the rim, the open lid behind it. Farther back at the right the upper half of the tower: 4 YEARS and STAYS, dark.
+- **Camera:** 3.8 m away, 3.45 m high, 40 degrees to the left, looking down 34 degrees. `cam (-2.25, -4.47, 3.45) aim (-0.21, -2.04, 1.28) lens 33` (still of 26 December: from 2.75 m the bottom of the box could not be seen, and directly behind it the lid went through his face; he now stands at (-0.22, -2.59))
 - **Move:** He throws the lid open on "objecting" (8.38 to 8.59). It is empty: a bare black bottom. One moth flies out past his nose (8.69 to 9.21). Hold.
 - **Face:** worried brow, one look in, then a slow delighted smile, which is there on "stay" (9.36)
 - **Sound:** tin lid squeak 8.38, clank 8.59, tiny flutter, one happy "tick" at 9.36
@@ -177,7 +177,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 12b. 15.94 to 17.19 (38 frames, move ends at 16.95) "But the four years only"
 - **From:** new, changed after the test of cut c (26 December): the first version showed the tower for the third time, and three of four readers named a moment around it as the place to swipe away
 - **In it:** Two faces, close: the council woman left, COUNCIL on her jacket, the farmer right, still smug. Between them she holds a fat roll of white tape labels. Of the tower only the lit STAYS corner shows behind them, out of focus.
-- **Camera:** close on both faces, not the view of 12 or 12c. To be fixed on the rough still
+- **Camera:** 3.5 m away, 1.62 m high, 38 degrees to the right, looking down 5 degrees, open lens. `cam (2.12, -5.39, 1.62) aim (-0.04, -2.63, 1.3) lens 50 fstop 1.4` (still of 26 December). From the right the tower slides out: only the tick and STAY are left, over his cap. She (-0.40, -2.95), he (0.20, -2.32), tower as in 12
 - **Move:** On "But" she already pulls. A long white label comes off the roll, right through under his nose (to 16.60), and she tears it off (16.89, on "only"). It hangs from her two fingers, its printed side to her: we do not read it yet. His eyes follow it, and the smile goes.
 - **Face:** she: flat, one brow up. He: smug, then "oh" at 16.89
 - **Sound:** long sticky rip, sharp tear 16.89
@@ -188,10 +188,10 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 12c. 17.19 to 18.78 (47 frames, move ends at 17.95) "start when the building's finished."
 - **From:** new
 - **In it:** Only the bottom of the tower, so big that it fills the picture: the red START board with the round lamp, and her hand.
-- **Camera:** about 1.6 m away, almost straight in front, level with START, so that START stands at 45 % of the height. To be fixed on the rough still
-- **Move:** Her hand slaps a white label right under START (17.72, on "building's"): **WHEN IT'S FINISHED**. One flat smoothing stroke with the thumb (to 17.95). **Then hold: 0.8 s to read "START / WHEN IT'S FINISHED".**
+- **Camera:** 1.65 m away, straight in front, 0.6 m high (the left rim of the lamp is cut off a little, so that FINISHED ends at 85 %), looking down 7 degrees; START at 45 % of the height, letters of the label about 75 pixels high. `cam (0.125, -3.6, 0.6) aim (0.125, -1.95, 0.395) lens 25.5` (still of 26 December)
+- **Move:** Her hand slaps a white label right under START (17.72, on "building's"): **WHEN IT'S FINISHED**. One smoothing stroke of one finger along its upper edge (to 17.95); the finger stays on the right corner. Her arm comes down from the upper right: from below, her hand looked like a foot. **Then hold: 0.8 s to read "START / WHEN IT'S FINISHED".**
 - **Face:** nobody
-- **Sound:** paper slap 17.72, one squeak of the thumb
+- **Sound:** paper slap 17.72, one squeak of the finger
 - **On screen:** START, and on her label WHEN IT'S FINISHED, at least 60 pixels high
 - **Needs:** YARD open, near; her hand, year tower, label. Team 3
 - **Why:** The missing link of the whole film: the four years count from the finish. Now said, written on the tower, and still there when the castle falls to START in 16
@@ -259,7 +259,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 19. 27.93 to 30.13 (66 frames, move ends at 30.00) "Years later, he has to knock it down."
 - **From:** `castle-shots.md` 46
 - **In it:** Years later. The farmer, moustache and brows grey now, in the yellow helmet, with a big wooden mallet. Gable and right tower are heaps of stone, only the left tower stands. In the grass beside him the round red sign with the white cross on its stick. A heap of stones close to the lens.
-- **Camera:** 7.6 m away, 0.7 m high, 17 degrees to the right, looking up 8 degrees. `cam (1.9, -7.4, 0.7) aim (-0.35, -0.2, 1.75) lens 36` (camera of the long film's picture 46)
+- **Camera:** 7.6 m away, 0.7 m high, 17 degrees to the right, looking up 8 degrees. `cam (1.9, -7.4, 0.7) aim (-0.3, -0.2, 1.62) lens 42` (still of 26 December; the camera of the long film's picture 46, a little closer). He stands at (-0.06, 0.02) facing us, the mallet across his belly, its head on the front of the tower; sign half as big as the giant's, at (0.78, -1.5)
 - **Move:** He heaves the mallet up (28.68, "he"), taps the tower (29.15, "knock"), shoulders up, and it tips over to the left into round puffs of dust (29.38 to 29.95, "it down").
 - **Face:** tired, then eyes shut tight from the tap on
 - **Sound:** a grunt of the mallet's wood 28.68, "tok" 29.15, stone crunch 29.40, boom 29.85
@@ -269,7 +269,7 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 ### 19b. 30.13 to 31.39 (38 frames, move ends at 31.25) "So now nobody can see"
 - **From:** `castle-shots.md` 50, without the gate
 - **In it:** Close: the council woman, COUNCIL on her jacket, with big binoculars at her eyes, turned half towards us. Behind her only lawn, hedge and sky.
-- **Camera:** about 2.4 m away, 25 degrees to the right, a little from below, so that it is nothing like 20. To be fixed on the rough still
+- **Camera:** 2.45 m away, 1.22 m high, 25 degrees to the right, looking up 5 degrees. `cam (1.04, -2.22, 1.22) aim (0, -0.05, 1.425) lens 46` (still of 26 December); she stands at (0, 0), COUNCIL under the lowered binoculars at 64 % of the height
 - **Move:** She sweeps slowly from left to right (30.34 to 31.00), stops, lowers the binoculars on "see" (31.21) and looks at us, puzzled.
 - **Face:** mouth a small "oh", then one brow up
 - **Sound:** the boom of 19 cut off, wind, tiny squeak of the binoculars
@@ -323,7 +323,7 @@ Silent without captions 7 and 6 of 10, with sound 7 and 7 ("how much would you w
 **The three lines are recorded (26 December, 15:50), same machine voice, every word heard back by speech recognition; no person has listened.** 1: "He's counting on a rule". 2: "But the four years only start when the building's finished. And a judge says ...". 3: "Years later, he has to knock it down." ("So he has to" made three sentences in a row begin with "So", and "Years later" is what keeps it true).
 
 # Camera check
-**12b, 12c and 19b came later and have no checked camera yet.** The numbers below are from cut b, its cameras are unchanged.
+**12b, 12c and 19b came later; their cameras, and new ones for 7 and 19, come from rough stills (26 December, `src/castle_short_end.py`, `src/castle_short_yard.py`).** The numbers below are from cut b, its cameras are unchanged.
 **Second check by somebody else, 26 December:** all points projected again, with the castle's crowns, cannon and flag from the code. Changed: cameras of 7, 9, 11, 14, the book, the label, the place of the bell, the boots; "cannon" taken out of 6. 5 to 12, 14 and 16 were also drawn as rough boxes and looked at; 13, 15 and 17 to 21 only as numbers.
 First check, numbers only: the points that matter were projected through every new camera (5 to 21) with the sizes from the code. "Alike" is the rule of `castle-shots.md`. From 4 to 21 no two neighbours are alike, except 19 to 20 (now separated by 19b). 2 and 3 are alike too, but finished. Tight: START and the cross in 6, 8 and 16 at 64 to 66 % (the caption is counted from 66.5 %, with a margin); the lower edge of the letter box in 7 touches the caption, its lettering at 61 % does not; the label in 14 at 56 to 64 %; in 9 his cheek is 1 to 4 % from the left edge and STAYS ends at 82 %; in 11 her head is at 87 %, half under TikTok's buttons, which is fine; the wig in 16 begins at 14 %, right under the text. In 21 the seat lies under the caption, his face at 43 %.
 
@@ -350,6 +350,7 @@ Rough stills (small, few samples) of 7, 12b, 12c, 14, 15, 16, 19 and 19b (the th
 With two teams: 2 also takes 11 and 12, 1 takes the rest; the files keep their one owner. Step 1 is the shared files, then they are frozen; step 2 the pictures. A team that needs a change in another team's file asks its owner. Frames go to `out/castle/short` (`CASTLE_FRAMES`), never over those of the long film: both films number from 1 and `castle_film.py` tells pictures apart by number only.
 
 ## Still missing in the code (looked up on 26 December)
+**Built since (26 December):** `YearTower(short=True)` with `set(cross=, label=)`; `Label`, `LabelRoll`, `finished_plate()`, `building_label()`, `binoculars()` in `castle_props.py`; `Farmer(hair=GREY_HAIR)`, mouth "beam", `castle_down()`, `fell()`, `rubble_heap()` in `castle_base.py`; `Council(front=True)` in `castle_people.py` (off by default, so 3 and 4 must ask for it). Those rows are done.
 | Missing | For | Owner, file |
 |---|---|---|
 | Red cross lamp at START, and the short tower (numbers only, 4 YEARS on its own plate, bell low at the left edge). `YearTower` today has a red START step but no cross, and the bell on top | 6, 8, 9, 12, 16 | 1, `castle_props.py` |

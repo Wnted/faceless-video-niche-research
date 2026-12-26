@@ -679,7 +679,7 @@ class Farmer:
          head=(turn, nod, tilt) from his body, or look_at=(x, y, z) for the head,
          hand_l / hand_r = (point the palm touches, direction the palm pushes, direction of the fingers) or None = hanging,
          foot_l / foot_r = (x, y, toe direction in degrees, height, heel up in degrees) or None = standing, elbow_l / elbow_r = where the elbow points)
-    face(look=(x, y) from -1 to 1 seen from the front, wide=size of the eyes, lid=0 open to 1 shut, brow=(height, worry), low=lower lid 0 to 1, slide=how far the sweat has run down 0 to 1, mouth="grin" (forced, crooked, lots of teeth: caught) | "wobble" (tight, trembling line) | "clench" (dry, small teeth) | "grimace" (big teeth) | "flat" | "smile" | "smirk" | "sad" | "oh", drops=sweat)"""
+    face(look=(x, y) from -1 to 1 seen from the front, wide=size of the eyes, lid=0 open to 1 shut, brow=(height, worry), low=lower lid 0 to 1, slide=how far the sweat has run down 0 to 1, mouth="grin" (forced, crooked, lots of teeth: caught) | "wobble" (tight, trembling line) | "clench" (dry, small teeth) | "grimace" (big teeth) | "flat" | "smile" | "smirk" | "sad" | "oh" | "beam" (open, delighted), drops=sweat)"""
     REST = dict(at=(0, 0), yaw=0, lean=0, side=0, low=0, z=0, head=(0, 0, 0), look_at=None, hand_l=None, hand_r=None, foot_l=None, foot_r=None, elbow_l=None, elbow_r=None)
     FACE = dict(look=(0, 0), wide=1.0, lid=0.0, brow=(0, 0), mouth="flat", drops=0, pupil=1.0, low=0.0, slide=0.0); EYE = .72   # EYE: size of the eyeballs; at 1 he had goggle eyes, two viewers said "for small children"
 
@@ -794,6 +794,9 @@ class Farmer:
             def shape(P, w=W_, h=H_, r=R_): x, y, q = P.T; zz = q - bow(x); a = np.abs(np.stack([x, zz], 1)) - [w - r, h - min(r, h * .95)]; r = min(r, h * .95); return np.sqrt((np.maximum(a, 0) ** 2).sum(1)) + np.minimum(a.max(1), 0) - r
             A = Clay(dark); A.add(both(shell(.004), free(lambda P: shape(P, W_ + G_, H_ + G_, R_ + G_), *bd)), dark); out.append(A.mesh(m, .0035, s.head, "lips"))
             B = Clay("#fffdf6"); B.add(both(shell(.010), free(shape, *bd)), "#fffdf6", k=.006); B.tint(free(lambda P: np.minimum(np.abs(P[:, 2] - bow(P[:, 0])) - .0022, np.abs((P[:, 0] / .036 + .5) % 1 - .5) * .036 - .0016), *bd), "#6b2a24", .0022, .9); out.append(B.mesh(vinyl(None, .18, .6), .0028, s.head, "teeth"))
+        elif kind == "beam":   # open, delighted smile: a half moon, teeth along its upper edge
+            top = lambda x: z + .008 + 2.6 * x * x; low = lambda x, k: z - .046 * k + 9.0 * x * x; moon = lambda P, k: np.maximum(P[:, 2] - top(P[:, 0]) - .06 * (k - 1), low(P[:, 0], k) - P[:, 2]) * .7
+            A = Clay(dark); A.add(both(shell(.005), free(lambda P: moon(P, 1.16), *bd)), dark); out.append(A.mesh(m, .003, s.head, "mouth")); T = Clay("#fffdf6"); T.add(both(shell(.009), free(lambda P: np.maximum(moon(P, .92), top(P[:, 0]) - .024 - P[:, 2]), *bd)), "#fffdf6", k=.004); out.append(T.mesh(vinyl(None, .18, .6), .0026, s.head, "teeth"))
         elif kind == "oh":
             for g, r, c in ((.004, 1.0, dark), (.007, .72, "#1a0505")): A = Clay(c); A.add(both(shell(g), free(lambda P, r=r: (np.sqrt((P[:, 0] / .045) ** 2 + ((P[:, 2] - z) / .050) ** 2) - r) * .045, *bd)), c); out.append(A.mesh(m, .0035, s.head, "mouth"))
         else:   # smirk: one corner up, the other stays where it is
