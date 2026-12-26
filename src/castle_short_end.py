@@ -444,7 +444,7 @@ from castle_film import SOUND as SOUND_   # stone_crack lives in castle_shots_op
 
 
 SHORT = {"12b": picture_12b, "12c": picture_12c, "17": picture_17, "18": picture_18, "19": picture_19, "19b": picture_19b, "20": picture_20, "21": picture_21}
-HOLD_SHORT = {"18": dict(push=0, boxes=((0, .10, 1, 1),)), "20": dict(push=0)}
+HOLD_SHORT = {"18": dict(push=0, boxes=((0, .10, 1, 1),)), "20": dict(push=0, boxes=((0, .40, 1, .84),))}
 CUES_SHORT = {"3": [(2.89, "whoomp", .45)], "12b": [(15.96, "tape_rip", .42), (16.89, "tape_tear", .75)], "12c": [(17.72, "paper_slap", .85), (17.80, "palm_squeak", .22), (18.12, "eye_pop", .20)],
               "17": [(25.38, "straw_rustle", .30), (25.62, "straw_rustle", .45), (25.90, "straw_rustle", .32), (26.19, "crow", .22)], "18": [(27.42, "blink_tik", .12), (27.62, "blink_tik", .22), (27.74, "straw_rustle", .10)],
               "19": [(28.55, "wood_grunt", .38), (28.99, "swing", .55), (29.15, "mallet_hit", 1.0), (29.22, "stone_crunch", .55), (29.73, "stone_knock", .60), (29.86, "tower_boom", 1.0)], "19b": [(30.14, "wind", .28), (30.86, "lens_squeak", .16)],
