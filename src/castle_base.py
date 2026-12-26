@@ -136,13 +136,15 @@ def attr(N, k, out="Vector"): return N.n("Attribute", attribute_name=k).outputs[
 def dull(N, c, k=.65): return mix(N, N.math("MULTIPLY", N.n("LightPath").outputs["Is Diffuse Ray"], k), c, (.155, .150, .115, 1))   # the lawn throws less green light on faces than it really would
 
 
+FRESH = (1.35, 1.42, 1.75)   # new straw, pale: the bale that matters must stand out from the wall on a phone
 OLD = (.55, .50, .53)   # what a bale loses when it has stood outside for a year
 
 
 @memo
 def straw_mat(glow=.30):
     N = Nodes("straw"); c = tint(N, attr(N, "Col", "Color"), N.n("ObjectInfo").outputs["Random"], .80, 1.08)
-    old = N.n("Attribute", attribute_name="old", attribute_type="INSTANCER").outputs["Fac"]; c = mix(N, old, c, mix(N, 1.0, c, (*OLD, 1), "MULTIPLY"))   # weathered bales, see scatter(old=...)
+    old = N.n("Attribute", attribute_name="old", attribute_type="INSTANCER").outputs["Fac"]; own = N.n("Attribute", attribute_name="aged", attribute_type="OBJECT").outputs["Fac"]; c = mix(N, N.math("ADD", old, own), c, mix(N, 1.0, c, (*OLD, 1), "MULTIPLY"))   # weathered bales, see scatter(old=...) and bale(old=...)
+    c = mix(N, N.n("Attribute", attribute_name="fresh", attribute_type="OBJECT").outputs["Fac"], c, mix(N, 1.0, c, (*FRESH, 1), "MULTIPLY"))
     return thin(N, c, c, glow, .42, .055)
 
 
@@ -301,11 +303,11 @@ def join(obs, name="joined"):   # one mesh out of several, keeps the materials
     return link(bpy.data.objects.new(name, me))
 
 
-def bale(loc=(0, 0, 0), e=(0, 0, 0), kind=0, parent=None, size=1.0):   # one bale that can be moved, loc = its middle
-    p = bale_patterns()[kind % 4]; o = link(bpy.data.objects.new("bale", p.data), parent); o.location, o.rotation_euler, o.scale = loc, e, size if hasattr(size, "__len__") else (size,) * 3; return o
+def bale(loc=(0, 0, 0), e=(0, 0, 0), kind=0, parent=None, size=1.0, fresh=0.0, old=0.0):   # one bale that can be moved, loc = its middle. fresh: 1 = new pale straw, old: 1 = weathered like the stack
+    p = bale_patterns()[kind % 4]; o = link(bpy.data.objects.new("bale", p.data), parent); o.location, o.rotation_euler, o.scale = loc, e, size if hasattr(size, "__len__") else (size,) * 3; o["fresh"], o["aged"] = float(fresh), float(old); return o
 
 
-def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H=.42, step=0, skip=(), ends=.25, old=0.0):
+def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H=.42, step=0, skip=(), ends=.25, old=0.0, holes=()):
     """Wall of stacked bales. L, W, H: size of one bale. old: 0 fresh to 1 weathered, one number or (low, high). gap: (x from, x to, lowest row that is open[, highest]). step: how many bales shorter every row gets at the right end. x0, x1: left and right end, one number or one per row. extra: ((x, y, z, turn), ...) loose ones. skip: ((row, number), ...)."""
     r = np.random.RandomState(seed); P, R = [], []
     for k in range(rows):
@@ -322,6 +324,7 @@ def bale_wall(x0, x1, rows=4, y=-.75, gap=None, extra=(), seed=2, L=1.0, W=.5, H
                 else: P.append(((a + b) / 2 + r.normal() * .010, y + r.normal() * .045, z, .975)); R.append((r.normal() * .022, r.normal() * .016, r.normal() * .05 + (PI if r.rand() < .5 else 0)))
             x += L; i += 1
     for q in extra: P.append((*q[:3], 1)); R.append(q[3:] if len(q) == 6 else (0, 0, q[3]))
+    if holes: q = [not any(a < p[0] + L * p[3] / 2 and p[0] - L * p[3] / 2 < b and lo <= int(p[2] / H) <= hi for a, b, lo, hi in holes) for p in P]; P, R = [p for p, k in zip(P, q) if k], [e for e, k in zip(R, q) if k]
     P = np.array(P, float); return scatter(bale_patterns(), P[:, :3], np.array(R, float), np.stack([P[:, 3] * L * .985, P[:, 3] * 0 + W / .5, P[:, 3] * 0 + .93 * H / .42], 1), r.randint(0, 4, len(P)), name="wall", old=r.uniform(*(old if hasattr(old, "__len__") else (old, old)), len(P)))
 
 
@@ -492,10 +495,11 @@ def tudor(x0=-1.0, x1=1.0, floor=1.95, eave=2.75, peak=3.75, depth=2.2, parent=N
     return g
 
 
-def bay(x, z, w=1.0, h=.76, y=-.46, power=5.0, parent=None):   # bay window that stands out from the front, with brick round it
-    g = empty((x, y, z), parent=parent); lit_window(w, h, (0, 0, 0), g, power); m = brick_mat(); e = .30
-    for a in ((w / 2 + e / 2 + .07, 0, e, h + .4), (-w / 2 - e / 2 - .07, 0, e, h + .4), (0, h / 2 + .17, w + .2, .2), (0, -h / 2 - .27, w + .2, .4)): box((a[2], .10, a[3]), m, (a[0], .06, a[1]), parent=g, bev=.004)
-    return g
+def bay(x, z, w=1.0, h=.76, y=-.46, power=5.0, parent=None):   # bay window that stands out from the front: brick down to the ground, brick sides, stone lid
+    g = empty((x, y, z), parent=parent); lit_window(w, h, (0, 0, 0), g, power); m = brick_mat(); e = .30; W = w + 2 * e + .14; d = -y; top = h / 2 + .27; sill = -h / 2 - .07
+    for a in ((w / 2 + e / 2 + .07, sill, e, top - sill), (-w / 2 - e / 2 - .07, sill, e, top - sill), (0, h / 2 + .07, w + .2, .2), (0, -z - .05, W, z + .05 + sill)): box((a[2], .10, a[3]), m, (a[0], .06, a[1] + a[3] / 2), parent=g, bev=.004)
+    for s in (-1, 1): box((.08, d, z + top), m, (s * (W / 2 - .042), d / 2 + .02, (top - z) / 2), parent=g, bev=.004)
+    st = stone_mat(); box((W + .12, d + .10, .09), st, (0, d / 2 - .04, top + .045), parent=g, bev=.015); box((W + .08, .10, .13), st, (0, .0, -z + .065), parent=g, bev=.02); return g
 
 
 def chimney(loc, h=1.3, parent=None):
@@ -724,15 +728,15 @@ class Farmer:
         W.mesh(vinyl(HAIR, .62, 0), h * .8, g, "hair")
         # flat cap: soft crown pulled forward over a stiff peak
         C = Clay("#38452c"); C.add(ell((0, .035, .545), (.322, .295, .115), (-.10, 0, 0))); C.add(ell((0, -.115, .565), (.262, .185, .080), (.10, 0, 0)), k=.07); C.cut(free(lambda P: P[:, 2] - (.505 - .10 * P[:, 1]), [-1] * 3, [1] * 3), k=.02)
-        C.bump(lambda P: .004 * np.cos(np.arctan2(P[:, 0], P[:, 1]) * 8) * np.clip((P[:, 2] - .55) / .1, 0, 1)); tw = tweed_mat(); C.mesh(tw, h, g, "cap"); s.brim = Clay("#38452c")
+        C.bump(lambda P: .004 * np.cos(np.arctan2(P[:, 0], P[:, 1]) * 8) * np.clip((P[:, 2] - .55) / .1, 0, 1)); tw = tweed_mat(); s.cap = [C.mesh(tw, h, g, "cap")]; s.brim = Clay("#38452c")
         def peak(P): x, y, z = P.T; yy = y + .195; zz = z - (.536 - .20 * np.clip(-yy, -.05, 1) - .60 * x * x); q = np.sqrt((x / .232) ** 2 + (np.minimum(yy, 0) / .175) ** 2) - 1; return np.maximum(np.maximum(q * .15, yy - .10), np.abs(zz) - .012) - .004
-        s.brim.add(free(peak, [-.27, -.42, .38], [.27, -.05, .57])); s.brim.mesh(tw, h * .8, g, "peak"); K.ball((.022, .022, .014), tw, (0, .03, .668), parent=g, n=20)
+        s.brim.add(free(peak, [-.27, -.42, .38], [.27, -.05, .57])); s.cap += [s.brim.mesh(tw, h * .8, g, "peak"), K.ball((.022, .022, .014), tw, (0, .03, .668), parent=g, n=20)]
         s.eyes, s.pupils, s.glints, s.lids, s.lows, s.brows = [], [], [], [], [], []; wh = K.mat("#fffdfa", .16, coat=.6, emit=.10); bl = K.mat("#040404", .16, coat=.4, spec=.3); gl = glow_mat("#ffffff", 1.6)
         for sg in (-1, 1):
             e = empty((sg * .100, -.231, .300), (0, 0, sg * .10), g); s.eyes.append(e); K.ball((.083, .046, .098), wh, parent=e, n=48); s.pupils.append(K.ball(1, bl, parent=e, n=32)); s.glints.append(K.ball(.0095, gl, parent=e, n=12)); L = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = L.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d98e70"), 1), (len(L.data.vertices), 1)).astype(np.float32).ravel()); s.lids.append(L)
             M_ = K.ball((.088, .051, .103), s.skin, parent=e, n=40); a = M_.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT"); a.data.foreach_set("color", np.tile((*col("#d08266"), 1), (len(M_.data.vertices), 1)).astype(np.float32).ravel()); s.lows.append(M_)
             b = empty((0, 0, 0), parent=g); tb = Clay(HAIR); tb.add(K.path([(-.070, .010, -.010), (-.02, -.004, .006), (.03, -.004, .006), (.072, .012, -.012)], [.014, .023, .023, .012], .01)); tb.bump(lambda P: .002 * np.sin(P[:, 0] * 260 + P[:, 2] * 120)); tb.mesh(hair, h * .6, b, "brow"); s.brows.append(b)
-        s.sweat = []; q = np.random.RandomState(11); n = 9; a = q.uniform(-2.6, .4, n); d = q.uniform(.4, .95, n); P = np.c_[np.cos(a) * d * .27, np.sin(a) * d * .25, .706 - .070 * d ** 2]; strands(P, np.c_[q.normal(size=(n, 2)), q.normal(size=n) * .18], np.tile(-Z3, (n, 1)), q.uniform(.07, .15, n), q.uniform(.0026, .0038, n), straw_colours(q, n), straw_mat(), .02, rings=5, parent=g, name="caught")
+        s.sweat = []; q = np.random.RandomState(11); n = 9; a = q.uniform(-2.6, .4, n); d = q.uniform(.4, .95, n); P = np.c_[np.cos(a) * d * .27, np.sin(a) * d * .25, .706 - .070 * d ** 2]; o_c = strands(P, np.c_[q.normal(size=(n, 2)), q.normal(size=n) * .18], np.tile(-Z3, (n, 1)), q.uniform(.07, .15, n), q.uniform(.0026, .0038, n), straw_colours(q, n), straw_mat(), .02, rings=5, parent=g, name="caught"); s.cap.append(o_c); s.cap0 = [(V(o.location), V(o.scale)) for o in s.cap]
 
     def _hand(s, sg, h):
         c = Clay(SKIN); c.add(ell((0, .085, 0), (.072, .085, .040))); c.add(cap((0, -.03, 0), (0, .05, 0), .050, .048), k=.03)
@@ -763,10 +767,13 @@ class Farmer:
             P, Tn = s.arms[q].set([sh, el, back], [.135, .108, .090], Y @ V(0, .3, 1)); place(s.cuffs[q], K.frame(y=np.cross(Tn[-1], [.3, .1, .9]), z=Tn[-1]), P[-1] - Tn[-1] * .02)
         bpy.context.view_layer.update(); return s
 
+    def cap_down(s, k=0.0, tilt=0.0):   # 0 = as he wears it, 1 = knocked down over his eyes
+        for i, (o, (a, z_)) in enumerate(zip(s.cap, s.cap0)):   # crown (is pulled long, the skull stays covered), peak, button, the straw on it
+            o.location = tuple(a + [0, 0, (-.68, -.175, -.015, -.015)[i] * k]); o.rotation_euler = (tilt * k if i == 1 else 0, 0, 0); o.scale = tuple(z_ * ([1 + .07 * k, 1 + .07 * k, 1 + k] if i == 0 else [1 + .07 * k] * 3 if i == 1 else [1, 1, 1]))
     def face(s, **kw):
         f = s.f; bad = set(kw) - set(f); assert not bad, bad; f.update(kw); lx, lz = f["look"]; pr = .036 * f["pupil"]
         for i, sg in enumerate((-1, 1)):
-            e = s.eyes[i]; e.scale = (f["wide"] * s.EYE,) * 3; x, z = lx * .040, lz * .048; y = -.046 * math.sqrt(max(0, 1 - (x / .083) ** 2 - (z / .098) ** 2)); nr = unit(V(x / .083 ** 2, y / .046 ** 2, z / .098 ** 2)); s.pupils[i].location = (x, y + .004, z); s.pupils[i].scale = (pr, .009, pr * 1.08); s.pupils[i].rotation_euler = (math.asin(np.clip(-nr[2], -1, 1)) * -1, 0, math.atan2(nr[0], -nr[1])); s.glints[i].location = (x + .012, y - .009, z + .015)
+            e = s.eyes[i]; e.scale = (f["wide"] * s.EYE,) * 3; x, z = lx * .040, lz * .048; y = -.046 * math.sqrt(max(0, 1 - (x / .083) ** 2 - (z / .098) ** 2)); nr = unit(V(x / .083 ** 2, y / .046 ** 2, z / .098 ** 2)); s.pupils[i].location = (x, y + .004, z); s.pupils[i].scale = (pr, .009, pr * 1.08); s.pupils[i].rotation_euler = (math.asin(np.clip(-nr[2], -1, 1)) * -1, 0, math.atan2(nr[0], -nr[1])); s.glints[i].location = (x + .012, y - .009, z + .015); s.glints[i].hide_render = f["lid"] > .8
             L = s.lids[i]; L.hide_render = f["lid"] <= 0; lh = lerp(.058, .103, max(0, f["lid"])); L.scale = (.088, .051, lh); L.location = (0, .006 - .013 * min(1, max(0, (f["lid"] - .6) / .35)), .185 * (1 - f["lid"]) - .103 + lh); M_ = s.lows[i]; M_.hide_render = f["low"] <= 0; lh = lerp(.050, .103, max(0, f["low"])); M_.scale = (.088, .0505, lh); M_.location = (0, .006, .103 - .185 * (1 - f["low"]) - lh); b = s.brows[i]; h, w = f["brow"]; b.location = (sg * .108, -.262, .404 + .030 * h); b.rotation_euler = (0, sg * w * .42, sg * .16)
         if f["mouth"] not in s._mouths: s._mouths[f["mouth"]] = s._make_mouth(f["mouth"])   # built once, then only shown or hidden
         s._mouth = s._mouths[f["mouth"]]
@@ -828,7 +835,7 @@ def caption(src, words, out, y=1363, size=118, font=None):
 CAM1, AIM1, LENS1 = (.86, -5.35, .92), (.10, -.70, 1.45), 32   # camera of picture 1
 SUN = dict(turn=-.35, sun=(-.88, -.34, .62), warm="#ffe0b0", power=6.4, fill=1.0)   # the sun of the whole film
 GAP, BH, BL, WALL_Y = (-1.17, -.04), .485, 1.09, -.70   # the hole in the near wall, height and length of a bale, middle of the wall
-CASTLE = dict(power=7, x=(-1.13, 1.17), r=.52, h=(2.50, 2.42), wings=(1.6, 1.2), window=(-.46, 1.24, .86, .84), eave=2.26, peak=2.94, pole=1.30, flag_size=(.62, .37), flag_c="#9c2a22", stack=(.30, 1.0, 2.1))
+CASTLE = dict(power=7, x=(-1.13, 1.17), r=.52, h=(2.50, 2.42), wings=(1.6, 1.2), window=(-.46, 1.24, .86, .84), eave=2.26, peak=2.94, pole=1.30, flag_size=(.70, .42), flag_c="#d3201a", stack=(.30, 1.0, 2.1))
 WIDE = 1.45
 
 
@@ -873,14 +880,17 @@ def break_tower(root, z=1.70, side=0, seed=4):
     top["home"] = tuple(top.location); bpy.context.view_layer.update(); return top
 
 
-TOWER_STACK = -.14   # straw goes this far above the floor of the battlements: the whole crown of the tower looks out, so it reads as a castle and not as loose posts
+TOWER_STACK = -.42   # straw goes this far above (here: below) the floor of the battlements: the whole crown of the tower looks out, so it reads as a castle and not as loose posts
 SLIDER = dict(at=(-1.50, -.10, 3.47), e=(.06, .05, .16), kind=1, size=(.86, .98, 1.0))   # the bale that covers the carriage of the cannon; picture 2 lets it slide off
 
 
-def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.05, .6), wisps=1.0):
+LOOSE = []   # the bales that haystack(loose=...) left out, as objects
+
+
+def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.45, 1.0), wisps=1.0, holes=(), loose=None):
     """The castle buried in straw: bales up to the battlements all round, put there by a man in a hurry. Lying, standing, short end out, crooked, pushed in or half out, straw hanging over the edges.
-    k: size of the castle (1 or WIDE), the bales stay as big as they are. gap: (x from, x to, lowest row, highest row) in the front, as in bale_wall()."""
-    r = np.random.RandomState(seed); P, R, S = [], [], []; W, H, L = .55, BH, BL; xl, xr = CASTLE["x"]; hl, hr = CASTLE["h"]; Yf, Yb, X0, X1 = y[0] if k == 1 else y[0] * k - .10, y[1] * k, x[0] * k, x[1] * k
+    k: size of the castle (1 or WIDE), the bales stay as big as they are. gap: (x from, x to, lowest row, highest row) in the front, as in bale_wall(); holes: more of them. loose: (x, y, z) -> True for bales that must move: they are not in the stack but come back as single objects, in the list LOOSE."""
+    LOOSE.clear(); holes = (*((gap,) if gap else ()), *holes); r = np.random.RandomState(seed); P, R, S = [], [], []; W, H, L = .55, BH, BL; xl, xr = CASTLE["x"]; hl, hr = CASTLE["h"]; Yf, Yb, X0, X1 = y[0] if k == 1 else y[0] * k - .10, y[1] * k, x[0] * k, x[1] * k
     def top(u):   # how high the straw goes at the place u along the front
         u = u / k; low = 2.10 - .5 * max(0, abs(u) - 1.95); return k * (hl + TOWER_STACK if abs(u - xl) < .62 else hr + TOWER_STACK if abs(u - xr) < .62 else 2.76 if xl < u < xr else low)
     def put(p, l=1.0, e=(0, 0, 0), w=1.0, h=1.0): P.append(p); R.append(e); S.append((l * L * .985, w * W / .5, h * .95 * H / .42))
@@ -889,7 +899,7 @@ def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.0
         for j in range(rows):
             u = a - r.uniform(0, .5) * L; z = H * (j + .5)
             while u < b:
-                hole = next((q for q in holes if q[2] <= j <= q[3]), None); q = r.rand(); kind = "end" if q < .24 else "up" if q > .90 and not hole and j + 1 < rows else "crook" if q > .58 else "long"; l = {"end": .53, "up": .50, "crook": 1.02, "long": r.choice([1.0, 1.0, .72])}[kind]
+                hole = next((q for q in sorted(holes) if q[2] <= j <= q[3] and u < q[1]), None); q = r.rand(); kind = "end" if q < .24 else "up" if q > .90 and not hole and j + 1 < rows else "crook" if q > .58 else "long"; l = {"end": .53, "up": .50, "crook": 1.02, "long": r.choice([1.0, 1.0, .72])}[kind]
                 if hole and u < hole[0] < u + l * L * 1.02: l = (hole[0] - u) / L; kind = "long"
                 if hole and hole[0] - .02 <= u < hole[1]: u = hole[1]; continue
                 m = u + l * L / 2; u += l * L * .985
@@ -902,23 +912,28 @@ def haystack(k=1.0, gap=None, seed=11, x=(-2.36, 2.36), y=(WALL_Y, 2.5), old=(.0
                 elif kind == "up": put((*at(m, d + .03), zz + H * .5), .95, (0, PI / 2 + r.normal() * .10, back + r.normal() * .12), 1.0, 1.02); stand.append((m, j + 1))
                 else: tilt = r.choice([-1, 1]) * r.uniform(.10, .27) if kind == "crook" else r.normal() * .022; put((*at(m, d), zz), l, (r.normal() * .05, tilt, back + (r.normal() * .11 if not near_hole else 0) + (PI if r.rand() < .5 else 0)))
         return stand
-    face(X0 + .2, X1 - .2, lambda u, d: (u, Yf - d), 0, (gap,) if gap else ()); side = lambda s: (lambda v: k * (2.10 + .22 * math.sin(v * 2.1 + s)))
+    face(X0 + .2, X1 - .2, lambda u, d: (u, Yf - d), 0, holes); side = lambda s: (lambda v: k * (2.10 + .22 * math.sin(v * 2.1 + s)))
     face(Yf + .25, Yb, lambda u, d: (X0 + .28 - d, u), PI / 2, hi=side(1)); face(Yf + .25, Yb, lambda u, d: (X1 - .28 + d, u), PI / 2, hi=side(2)); face(X0 + .3, X1 - .3, lambda u, d: (u, Yb + d), 0, hi=side(3))
     c = core_mat(); yc = Yf + .34; put_core = lambda x0, x1, z0, z1: box((x1 - x0, .16, z1 - z0), c, ((x0 + x1) / 2, yc, (z0 + z1) / 2), bev=0)   # dark straw behind the front, so no stone shows between two bales
-    hs = 2.0 * k if k > 1 else 1.90
-    if gap: z0, z1 = gap[2] * H, (gap[3] + 1) * H; put_core(X0 + .3, gap[0] - .02, 0, hs); put_core(gap[1] + .02, X1 - .3, 0, hs); put_core(gap[0] - .02, gap[1] + .02, 0, z0); put_core(gap[0] - .02, gap[1] + .02, z1, hs)
-    else: put_core(X0 + .3, X1 - .3, 0, hs)
-    bale_wall(X0 + .5, X1 - .9, rows=int(2.44 * k / H + .01), y=Yf + .36, gap=(gap[0] - .05, gap[1] + .05, *gap[2:]) if gap else None, L=L, W=W, H=H, old=old, ends=0, seed=seed + 1)   # a second row behind, seen through the holes
+    hs = 2.0 * k if k > 1 else 1.90; cut0 = X0 + .3
+    if loose: cut0 = max([cut0] + [q for q in np.arange(X0 + .3, X1 - .3, .1) if loose((q, Yf, 1.0)) or loose((q, Yf, 1.8))]) + .1   # where the front will fall there is no dark core: the castle is really behind it
+    xs = sorted({cut0, X1 - .3, *[q for h_ in holes for q in (h_[0] - .02, h_[1] + .02)]}); zs = sorted({0, hs, *[q for h_ in holes for q in (h_[2] * H, (h_[3] + 1) * H)]})
+    for x0, x1 in zip(xs, xs[1:]):
+        for z0, z1 in zip(zs, zs[1:]):
+            if x0 >= cut0 and not any(h_[0] - .03 < (x0 + x1) / 2 < h_[1] + .03 and h_[2] * H < (z0 + z1) / 2 < (h_[3] + 1) * H for h_ in holes): put_core(x0, x1, z0, min(z1, hs))
+    bale_wall(max(X0 + .5, cut0), X1 - .9, rows=int(2.44 * k / H + .01), y=Yf + .36, gap=(gap[0] - .05, gap[1] + .05, *gap[2:]) if gap else None, L=L, W=W, H=H, old=old, ends=0, seed=seed + 1, holes=holes[1 if gap else 0:])   # a second row behind, seen through the holes
     for v in np.arange(Yf + .5, Yb - .1, .56):   # what lies on top, round the towers and over the roof
         for u in np.arange(X0 + .5, X1 - .2, 1.0):
             u_, v_ = u + r.normal() * .10, v + r.normal() * .06
             if any(math.hypot(u_ - q * k, v_ - .30 * k) < .52 * k + .34 for q in (xl, xr)): continue
             mid = xl * k < u_ < xr * k; roof = k * (2.94 - 1.02 * abs(u_ / k - (xl + xr) / 2)) if mid else 0; put((u_, v_, max(top(u_) - H * .55, roof + H * .12 if mid else 0) + r.normal() * .05), 1.0, (r.normal() * .10, r.normal() * .10, r.choice([0, PI / 2]) + r.normal() * .25))
             if mid: put((u_, v_, max(top(u_) - H * 1.5, .3)), 1.0, (0, 0, r.normal() * .2))
-    P = np.array(P, float); o = scatter(bale_patterns(), P, np.array(R, float), np.array(S, float), r.randint(0, 4, len(P)), name="haystack", old=r.uniform(*old, len(P)))
+    P = np.array(P, float); pick, age = r.randint(0, 4, len(P)), r.uniform(*old, len(P)); free_ = np.array([bool(loose and loose(tuple(p))) for p in P]); fix = ~free_; R, S = np.array(R, float), np.array(S, float)
+    LOOSE.extend(bale(tuple(P[i]), tuple(R[i]), int(pick[i]), size=tuple(S[i]), old=age[i]) for i in np.nonzero(free_)[0]); o = scatter(bale_patterns(), P[fix], R[fix], S[fix], pick[fix], name="haystack", old=age[fix])
     if wisps:   # handfuls pushed between the bales and thrown over the top
-        for i, u in enumerate(np.linspace(X0 + .5, X1 - .5, int(9 * k))): u += r.normal() * .12; straw_heap((u, Yf + .02 + r.normal() * .05, top(u) - .03), (r.uniform(.30, .46), .24, r.uniform(.08, .15)), int(520 * wisps), seed=40 + i, hang=r.uniform(.25, .5), core=False)
+        for i, u in enumerate(np.linspace(X0 + .5, X1 - .5, int(9 * k))): u += r.normal() * .12; w_ = (r.uniform(.30, .46), .24, r.uniform(.08, .15)); hg = r.uniform(.25, .5); y_ = Yf + .02 + r.normal() * .05; (loose and loose((u, Yf, top(u) - .1))) or straw_heap((u, y_, top(u) - .03), w_, int(520 * wisps), seed=40 + i, hang=hg, core=False)
         for q, h in ((xl, hl), (xr, hr)):
+            if loose and loose((q, Yf, 1.9)): continue
             for i, a in enumerate((-2.35, -1.57, -.8, .3, 2.6)): straw_heap((q * k + math.cos(a) * .60 * k, .30 * k + math.sin(a) * .60 * k, k * (h + TOWER_STACK) - .02), (.28 * k, .20 * k, .07), int(330 * wisps), seed=70 + i, hang=.30, core=False)
         loose_straw([(0, Yf - .42, 1.5 * k, .13, int(1500 * wisps)), (0, Yf - .8, 1.4 * k, .3, int(500 * wisps))], seed=seed, z=.03, thick=1.15)
     return o
@@ -989,7 +1004,7 @@ def yard(state="hidden", size="near", gap=None, rows=None, hedge=True, cover=Tru
     sky(**SUN); ground(); k = WIDE if size == "wide" else 1.0; buried = state == "buried"; c = castle_near(**{**(dict(wings=(0, 0), bay_window=bool(gap), stack=(.26, .42, 2.62)) if buried else {}), **kw}); c.scale = (k,) * 3
     if buried:
         haystack(k, gap, **(stack or {}))
-        if cover: bale(tuple(q * k for q in SLIDER["at"]), SLIDER["e"], SLIDER["kind"], size=tuple(q * k for q in SLIDER["size"]))
+        if cover: bale(tuple(q * k for q in SLIDER["at"]), SLIDER["e"], SLIDER["kind"], size=tuple(q * k for q in SLIDER["size"]), old=.35)
     if state == "hidden":
         if size == "near": bale_wall((-3.4, -3.4, -3.35, -1.22), (3.2, 3.2, 3.2, 1.2), rows=rows or 4, y=WALL_Y, gap=gap, L=BL, W=.55, H=BH, old=(.2, .7), ends=.12)
         else: bale_wall(-5.2, 5.0, rows=rows or 5, y=-1.1, gap=gap, L=BL, W=.55, H=BH, old=(.2, .7), ends=.12, seed=4)
