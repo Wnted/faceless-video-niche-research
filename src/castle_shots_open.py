@@ -56,11 +56,11 @@ def straw_burst(): return _grains(.30, 420, lambda x: (1 - x) ** 1.4, 700, 9000,
 @shot(2, 1.36, 2.89, 2.89)
 def nobody_will_notice():
     """Low and close, from the other side. He drops his elbow on two bales, very casual (1.56), and whistles. The knock is too much for the stack: the bale on the cannon creeps, tips over against the blue sky and lands flat on his head (2.18): the cap over his eyes. He does not move an inch, the hand still on the bales, still casual. Then one finger lifts the cap (2.50): eyes up to the cannon that now stands there bare, and back to us."""
-    X, Y = -.62, -2.35; yard("buried", cover=False); f = Farmer(); g = float(ground_z(X, Y)); c0, c1, a0, a1 = V(-1.66, -5.85, .82), V(-1.46, -5.25, .92), V(-.76, -1.0, 1.50), V(-.60, -1.0, 1.56)
+    X, Y = -.62, -2.35; yard("buried", cover=False); f = Farmer(); g = float(ground_z(X, Y)); c0, c1, a0, a1 = V(-1.66, -5.85, .82), V(-1.46, -5.25, .92), V(-.43, -1.0, 1.50), V(-.21, -1.0, 1.56)
     pair = [bale((X - .74, Y - .02, g + z), (0, 0, PI / 2 + e), int(z * 5), size=(.86, 1.12, 1.12), fresh=.7) for z, e in ((.235, .06), (.705, -.10))]
     loose_straw([(-.6, -2.6, 1.4, .4, 700), (.4, -3.3, 1.0, .6, 300)], z=.035);  cam = K.camera(tuple(c0), tuple(a0), 32, focus=(X, Y, 1.6), fstop=5.0); gun = bpy.data.objects["cannon"]; e0 = tuple(gun.rotation_euler)
     small_bale(-.60, -3.92, .5, .60); grass(tuple(c0[:2]), aim=PI / 2 - .2, angle=34, holes=((-2.1, 2.1, -.6, 2.4),), flowers=26, clear=((-1.42, -3.55, .7), (-.60, -3.92, .45), (X - .74, Y, .6)), far=30)
-    ELBOW, OFF, HIT, LAND = 1.56, 1.84, 2.18, 2.42; s0 = V(SLIDER["at"]); b = bale(tuple(s0), SLIDER["e"], SLIDER["kind"], size=SLIDER["size"], fresh=1); off_ = s0 + V(.16, -.98, -.42); hit_ = V(X + .10, Y - .06, g + 2.24); end = V(-1.42, -3.55, 0); end[2] = float(ground_z(*end[:2])) + .22; top = g + .95; E = V(SLIDER["e"])
+    ELBOW, OFF, HIT, LAND = 1.56, 1.84, 2.18, 2.52; s0 = V(SLIDER["at"]); b = bale(tuple(s0), SLIDER["e"], SLIDER["kind"], size=SLIDER["size"], fresh=1); off_ = s0 + V(.16, -.98, -.42); hit_ = V(X + .10, Y - .06, g + 2.24); end = V(-1.42, -3.55, 0); end[2] = float(ground_z(*end[:2])) + .22; top = g + .95; E = V(SLIDER["e"])
     fall = Falling([(ELBOW, (X - .72, Y - .1, 1.0), (.25, .2, .03), (0, -.4, .9), (.7, .5, .5), 46), (1.58, (-1.5, -.55, 3.2), (.35, .12, .05), (.2, -1.2, .4), (.4, .5, .5), 120), (HIT, (X + .1, Y + .22, 2.14), (.34, .10, .03), (0, .5, .9), (2.2, .5, .8), 190), (LAND, tuple(end), (.35, .2, .05), (0, -.6, 1.3), (1.7, 1.0, .6), 130)], seed=8, last=.05, thick=1.6, sink=(2.6, 4.2))
 
     def frame(t):
@@ -68,8 +68,8 @@ def nobody_will_notice():
         # the bale: creeps, tips over the edge of the stack, falls flat on his head, rolls off forwards and lies crooked
         if t < OFF: w = ease(t, 1.38, OFF, "in"); b.location = tuple(s0 + (off_ - s0) * [w, w, w ** 2.2]); b.rotation_euler = tuple(E + V(1.25 * w ** 1.4, 0, .10 * w))
         elif t < HIT: x = (t - OFF) / (HIT - OFF); b.location = tuple(off_ * (1 - x) + hit_ * x + [0, 0, .42 * x * (1 - x)]); b.rotation_euler = tuple(E + V(1.25 + (PI - .10 - 1.25) * x, -.05 * x, .10 + .10 * x))
-        elif t < LAND: x = max(0, (t - HIT - .034) / (LAND - HIT - .034)); w = V(x ** .8, x ** .62, x); b.location = tuple(hit_ * (1 - w) + end * w + [0, 0, .55 * x * (1 - x) - .06 * (1 - x)]); b.rotation_euler = tuple(E + V(PI - .10 + (PI + .10) * x, -.05 + .1 * x, .20 + .3 * x))
-        else: h = ease(t, LAND, LAND + .20, "lin"); r_ = 1 - ease(t, LAND, LAND + .24, "out"); b.location = (end[0] - .05 * (1 - r_), end[1] - .06 * (1 - r_), end[2] + .10 * math.sin(PI * h)); b.rotation_euler = (E[0] * r_ + .10 * math.sin(PI * h), .05 * r_, .66 + .10 * (1 - r_))
+        elif t < LAND: x = max(0, (t - HIT - .034) / (LAND - HIT - .034)); w = V(1 - (1 - x) ** 2.1, x ** 1.5, x ** 1.25); b.location = tuple(hit_ * (1 - w) + end * w + V(-.30, 0, .62) * math.sin(PI * x) - [0, 0, .06 * (1 - x)]); b.rotation_euler = tuple(E + V(PI - .10 + (PI + .10) * x, -.05 + .1 * x - PI * x ** .8, .20 + .3 * x))   # it bounces off the cap to his right, up and over on its end like a cartwheel, so that it never passes in front of his face
+        else: h = ease(t, LAND, LAND + .20, "lin"); r_ = 1 - ease(t, LAND, LAND + .24, "out"); b.location = (end[0] - .05 * (1 - r_), end[1] - .06 * (1 - r_), end[2] + .10 * math.sin(PI * h)); b.rotation_euler = (E[0] * r_ + .10 * math.sin(PI * h), .05 * r_ - PI, .66 + .10 * (1 - r_))
         q = max(0, t - 1.74); gun.rotation_euler = (e0[0] + .16 * math.exp(-q * 4.5) * math.sin(q * 24), e0[1], e0[2])   # without the weight the cannon rocks on its wheels
         # he: nothing happened here
         d = ease(t, 1.38, ELBOW, "in"); s = keys(t, (ELBOW, 0), (1.64, 1), (1.80, 0)); c = ease(t, 1.46, 1.78); bonk = keys(t, (HIT - .001, 0), (HIT + .034, 1, "out"), (HIT + .20, .35), (2.62, .30), (2.74, .15)); shiver = .035 * math.exp(-max(0, t - HIT) * 14) * math.sin(max(0, t - HIT) * 90); jolt = keys(t, (HIT, 0), (HIT + .05, 1, "out"), (HIT + .22, 0)); pair[1].location = (X - .74, Y - .02, g + .705 - .02 * jolt)
@@ -84,7 +84,7 @@ def nobody_will_notice():
     return frame
 
 
-cues(2, (1.56, "bale_thud", -14), (1.66, "straw_rustle", -15), (1.78, "whistle", -18), (2.18, "bale_thud", -3), (2.42, "bale_thud", -5), (2.50, "straw_rustle", -11))   # soft under the words "hide it in a": louder, and speech recognition loses "it"
+cues(2, (1.56, "bale_thud", -14), (1.66, "straw_rustle", -15), (1.78, "whistle", -18), (2.18, "bale_thud", -3), (2.52, "bale_thud", -5), (2.50, "straw_rustle", -11))   # soft under the words "hide it in a": louder, and speech recognition loses "it"
 
 
 def feet(s, L=.52):
