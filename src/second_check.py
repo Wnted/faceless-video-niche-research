@@ -216,3 +216,52 @@ def check_script(s, think=False, extra=None):
         r = decide(line, got, found, c); why += [f"line {i}: {x}" for x in r]
         print(f"  line {i} {'ok' if not r else 'REFUSED'} ({sec} s)", flush=True)
     return why
+
+
+FOLDER = P.CACHE.parent.parent / "scripts" / "facts"
+
+
+def waiting():
+    """Scripts nobody checked yet, or that were repaired after a refusal. Other people's folders are left alone."""
+    out = []
+    for f in sorted((FOLDER / "to_check").glob("*.json")):
+        try: s = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError: print(f"{f.name}: broken file"); continue
+        fc = s.get("fact_check") or {}
+        if fc.get("pass") == 1 and (fc.get("refused") or {}).get("key") != key(s): out.append((f, s))
+    return out
+
+
+def settle(f, s, why, day, move=True):
+    """Writes the answer into the file; a passed script goes to queue."""
+    fc = s["fact_check"]
+    if why: fc["refused"] = {"date": day, "key": key(s), "why": why}
+    else:
+        fc.pop("refused", None); fc.update({"date": day, "pass": 2, "by": BY}); fc.setdefault("changed", [])
+        for x in s["sources"]: x["checked"] = "opened"
+    f.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if not why and move:
+        to = FOLDER / "queue" / f.name
+        if to.exists(): raise SystemExit(f"{to} exists already")
+        f.rename(to)
+
+
+def main(argv):
+    """pending: how many wait (for the workflow)   run [MAX]: check them   try FILE...: check and print, change nothing"""
+    import datetime
+    if argv[:1] == ["pending"]: print(len(waiting())); return 0
+    if argv[:1] == ["try"]:
+        for p in argv[1:]:
+            why = check_script(json.loads(open(p, encoding="utf-8").read())); print(p, "PASSED" if not why else "REFUSED", *why, sep="\n  ")
+        return 0
+    if argv[:1] != ["run"]: print(main.__doc__); return 2
+    day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    for f, s in waiting()[:int((argv + ["6"])[1])]:
+        print(f"{f.name}: {s['title']}", flush=True); why = check_script(s); settle(f, s, why, day)
+        print("  PASSED, moved to queue" if not why else "  REFUSED\n    " + "\n    ".join(why), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,35 @@
+name: second-check
+# Second fact check of new Facts scripts, without Claude and without any account: an open model runs on this machine and reads every line,
+# plain code checks its quotes, the numbers and our own sums (src/second_check.py). Passed = moved to scripts/facts/queue. Refused = the reasons are
+# written into the script (fact_check.refused) and it stays in scripts/facts/to_check until somebody repairs it.
+# Only by hand until it has been measured and proved with a real script.
+on:
+  workflow_dispatch:
+    inputs:
+      max: {description: "at most so many scripts", default: "12"}
+permissions: {contents: write}
+concurrency: {group: second-check}
+env: {MODEL: qwen9, GH_TOKEN: "${{ github.token }}"}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests lxml pypdf cryptography pillow
+      - id: n
+        run: echo "n=$(python src/second_check.py pending | tail -1)" | tee -a "$GITHUB_OUTPUT"
+      - if: steps.n.outputs.n != '0'
+        run: bash tools/llm_server.sh "$MODEL"
+      - if: steps.n.outputs.n != '0'
+        run: python src/second_check.py run "${{ inputs.max || '12' }}"
+      - if: steps.n.outputs.n != '0'
+        name: Save
+        shell: bash   # pipefail: the check must really stop the save
+        run: |
+          python src/check_scripts.py --channel facts | tail -5   # an error here stops the save: nothing half-right reaches the queue
+          git config user.name "quiz-bot"; git config user.email "quiz-bot@users.noreply.github.com"
+          git add scripts/facts; git commit -qm "Second fact check: scripts read" || exit 0
+          bash scripts/push_state.sh
