@@ -148,7 +148,8 @@ def decide(line, got, found, calc=""):
             continue
         if v != "proved": why.append(f"'{p}': {v}. {g['compare']}"); continue
         if not quoted(g["quote"], found) and not (calc and N.find(p)): why.append(f"'{p}': the quoted proof is not on the page"); continue
-        gone = N.missing(p, " ".join(w for _, w in found), calc)
+        # "the northern half of the world": a half without a unit is a word here, the model has to judge it
+        gone = N.missing(re.sub(r"\bhalf\b(?! (?:an?|the) )", "", p, flags=re.I), " ".join(w for _, w in found), calc)
         if gone: why.append(f"'{p}': not in the passages: {', '.join(gone)}")
     return why
 

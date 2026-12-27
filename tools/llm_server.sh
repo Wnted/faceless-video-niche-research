@@ -4,7 +4,7 @@
 set -eo pipefail
 case "$1" in
   qwen9)    repo=unsloth/Qwen3.5-9B-GGUF;          want='Q4_K_M\.gguf$';;
-  gptoss)   repo=ggml-org/gpt-oss-20b-GGUF;        want='\.gguf$';;
+  gptoss)   repo=ggml-org/gpt-oss-20b-GGUF;        want='^gpt-oss-20b.*\.gguf$';;
   gemma12)  repo=unsloth/gemma-4-12b-it-GGUF;      want='Q4_K_M\.gguf$';;
   granite)  repo=ibm-granite/granite-guardian-4.1-8b-GGUF; want='[qQ]4_[kK]_[mM]\.gguf$';;
   *) echo "unknown model $1"; exit 2;;
