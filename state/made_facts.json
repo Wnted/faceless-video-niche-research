@@ -471,5 +471,30 @@
   },
   "script": "340",
   "created": "2026-12-27T06:17:33.972573+00:00"
+ },
+ {
+  "ep": 23,
+  "title": "On Venus the Rain Never Reaches the Ground #spacefacts #shorts",
+  "arms": {
+   "voice": "bf_emma",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "off",
+   "pinned": "yes",
+   "opening": "std"
+  },
+  "fp": {
+   "title_pattern": "on venus the|L2",
+   "hook_layout": "2",
+   "caption_look": "1",
+   "voice": "bf_emma",
+   "theme_format": "0",
+   "first_clip": "pb:353193"
+  },
+  "script": "333",
+  "created": "2026-12-27T20:31:17.092625+00:00"
  }
 ]
