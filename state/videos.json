@@ -770,5 +770,28 @@
    "first_clip": null
   },
   "title": "How Well Do You Know Genesis? \ud83d\udcdd"
+ },
+ {
+  "id": "eI9U3s_mBnY",
+  "published": "2026-12-27T17:20:03.623081+00:00",
+  "arms": {
+   "hook": "Can you read these emojis?",
+   "voice": "af_bella",
+   "count": "4",
+   "music": "bed",
+   "hook_style": "question_first",
+   "end_cta": "off",
+   "format": "emoji",
+   "slot": "12-17"
+  },
+  "fp": {
+   "title_pattern": "emoji can you|L1",
+   "hook_layout": "Can you read these emojis?|question_first",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "title": "Can you read these emojis? \ud83e\udde0"
  }
 ]

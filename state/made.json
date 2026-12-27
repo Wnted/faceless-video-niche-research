@@ -513,5 +513,27 @@
    "first_clip": null
   },
   "created": "2026-12-27T01:54:31.110122+00:00"
+ },
+ {
+  "ep": 28,
+  "title": "Can you read these emojis? \ud83e\udde0",
+  "arms": {
+   "hook": "Can you read these emojis?",
+   "voice": "af_bella",
+   "count": "4",
+   "music": "bed",
+   "hook_style": "question_first",
+   "end_cta": "off",
+   "format": "emoji"
+  },
+  "fp": {
+   "title_pattern": "emoji can you|L1",
+   "hook_layout": "Can you read these emojis?|question_first",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "created": "2026-12-27T17:20:00.728990+00:00"
  }
 ]
