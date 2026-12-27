@@ -7209,5 +7209,4344 @@
    }
   ],
   "first": "pb:38079"
+ },
+ {
+  "id": "longform_explained-20261227-185752",
+  "script": null,
+  "created": "2026-12-27T18:57:52+00:00",
+  "clips": [
+   {
+    "part": "p0",
+    "spec": "nasa:jsc2022e045240",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 0.0,
+    "creator": "NASA / Radislav Sinyak",
+    "url": "https://images.nasa.gov/details/jsc2022e045240",
+    "shows": "Vacuum Pressure Integrated Suit Test"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:21222",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 3.45,
+    "creator": "ha11ok",
+    "url": "https://pixabay.com/videos/id-21222/",
+    "shows": "alarm clock, clock, time, time passing, ticking, analog, clock hand, hour, minute, alarm, "
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:PIA12998",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 6.9,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA12998",
+    "shows": "Rachmaninoff in Concert with Recently Named Craters on Mercury"
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:JPL-20210816-MSLf-0001-2160",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 10.35,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/JPL-20210816-MSLf-0001-2160",
+    "shows": "NASA’s Curiosity Mars Rover Finds A Changing Landscape"
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:PIA00254",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 13.8,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00254",
+    "shows": "Venus - 3-D Perspective View of Maat Mons"
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:PIA08113",
+    "how": "pinned",
+    "line": "In 1966 a man's space suit lost its air inside a NASA vacuum chamber. He was awake for about 14 seconds. On Mercury you would get the same. On Mars, the same. One planet would probably burn you first. And at one stop on ",
+    "t": 17.25,
+    "creator": "ESA/NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA08113",
+    "shows": "Mercator Projection of Huygens View"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:126662",
+    "how": "pinned",
+    "line": "His name was Jim LeBlanc, an engineer. He was testing a suit when the air hose came loose.",
+    "t": 20.7,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-126662/",
+    "shows": "astronaut, spacesuit, floating, drifting, outer space, starfield, star, cosmos, deep space"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:171362",
+    "how": "pinned",
+    "line": "His name was Jim LeBlanc, an engineer. He was testing a suit when the air hose came loose.",
+    "t": 22.75,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-171362/",
+    "shows": "astronaut, spacesuit, helmet, walking, corridor, tunnel, science fiction, futuristic, blue"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:216826",
+    "how": "pinned",
+    "line": "His name was Jim LeBlanc, an engineer. He was testing a suit when the air hose came loose.",
+    "t": 24.81,
+    "creator": "AdisResic",
+    "url": "https://pixabay.com/videos/id-216826/",
+    "shows": "tunnel, science fiction, futuristic, corridor, spaceship, interior, metal, door, bulkhead,"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:199840",
+    "how": "pinned",
+    "line": "The last thing he remembered was the spit on his tongue starting to bubble.",
+    "t": 26.87,
+    "creator": "conte_public",
+    "url": "https://pixabay.com/videos/id-199840/",
+    "shows": "water, boiling, saucepan, bubble, heat, cooking, cookware, stainless-steel, close-up, kitc"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:105688",
+    "how": "pinned",
+    "line": "The last thing he remembered was the spit on his tongue starting to bubble.",
+    "t": 29.0,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-105688/",
+    "shows": "electric kettle, glass, water, boiling, bubble, heating, appliance, kitchen, kitchen appli"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:37712",
+    "how": "pinned",
+    "line": "He was not hot. Water boils when the pressure around it drops low enough, even at body temperature.",
+    "t": 31.12,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "p0",
+    "spec": "pb:161162",
+    "how": "pinned",
+    "line": "He was not hot. Water boils when the pressure around it drops low enough, even at body temperature.",
+    "t": 33.38,
+    "creator": "choxyltd",
+    "url": "https://pixabay.com/videos/id-161162/",
+    "shows": "soap bubble, bubble, bubble blowing, bubble wand, hand, person, floating, iridescent, clos"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:134308",
+    "how": "pinned",
+    "line": "He was not hot. Water boils when the pressure around it drops low enough, even at body temperature.",
+    "t": 35.63,
+    "creator": "Ipolypoly",
+    "url": "https://pixabay.com/videos/id-134308/",
+    "shows": "galaxy, Milky-Way, star, starfield, outer-space, universe, astronomy, cosmos, nebula, cosm"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:144006",
+    "how": "pinned",
+    "line": "They let the air back in, and he was fine almost at once. All he had was an earache.",
+    "t": 37.89,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-144006/",
+    "shows": "medical device, pulse oximeter, oxygen saturation, heart rate, vital sign, patient monitor"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:49815",
+    "how": "pinned",
+    "line": "They let the air back in, and he was fine almost at once. All he had was an earache.",
+    "t": 40.64,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-49815/",
+    "shows": "blood pressure, blood-pressure-monitor, cuff, measurement, patient, doctor, healthcare, cl"
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:iss056e055758",
+    "how": "pinned",
+    "line": "In 1971 three men did not get their air back. A valve opened by accident in the Soyuz 11 capsule, and they died within two minutes.",
+    "t": 43.39,
+    "creator": "NASA/JSC",
+    "url": "https://images.nasa.gov/details/iss056e055758",
+    "shows": "Earth observation taken by the Expedition 56 crew"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:12659",
+    "how": "pinned",
+    "line": "In 1971 three men did not get their air back. A valve opened by accident in the Soyuz 11 capsule, and they died within two minutes.",
+    "t": 46.92,
+    "creator": "astrid692",
+    "url": "https://pixabay.com/videos/id-12659/",
+    "shows": "candle, white candle, flame, wick, smoke, extinguishing, blowout, slow motion, close-up, b",
+    "warn": "dark"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:326934",
+    "how": "pinned",
+    "line": "In 1971 three men did not get their air back. A valve opened by accident in the Soyuz 11 capsule, and they died within two minutes.",
+    "t": 50.44,
+    "creator": "Solarselle77",
+    "url": "https://pixabay.com/videos/id-326934/",
+    "shows": "hourglass, sand, time, falling, flow, grain, macro, close-up, timer, passage-of-time, pati"
+   },
+   {
+    "part": "p0",
+    "spec": "card:clock",
+    "how": "pinned",
+    "line": "So that is our clock. About 14 seconds awake, and roughly a minute and a half in which somebody could still save you.",
+    "t": 53.97,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p0",
+    "spec": "card:clock@2",
+    "how": "pinned",
+    "line": "So that is our clock. About 14 seconds awake, and roughly a minute and a half in which somebody could still save you.",
+    "t": 56.35,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size",
+    "warn": "same"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:113733",
+    "how": "pinned",
+    "line": "So that is our clock. About 14 seconds awake, and roughly a minute and a half in which somebody could still save you.",
+    "t": 58.72,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-113733/",
+    "shows": "hourglass, sand, falling-sand, time, time-passing, timer, timepiece, glass, antique, vinta"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:6714",
+    "how": "pinned",
+    "line": "Now the trip. A door opens onto every planet, and you step through in the clothes you are wearing.",
+    "t": 61.1,
+    "creator": "tv84",
+    "url": "https://pixabay.com/videos/id-6714/",
+    "shows": "door, open-door, doorway, light, bright-light, darkness, wooden-door, interior, threshold,"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:137085",
+    "how": "pinned",
+    "line": "Now the trip. A door opens onto every planet, and you step through in the clothes you are wearing.",
+    "t": 63.18,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-137085/",
+    "shows": "astronaut, spacesuit, spaceship, corridor, space station, planet, Earth, hatch, walking, s"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:20837",
+    "how": "pinned",
+    "line": "Now the trip. A door opens onto every planet, and you step through in the clothes you are wearing.",
+    "t": 65.26,
+    "creator": "harambewashere2016",
+    "url": "https://pixabay.com/videos/id-20837/",
+    "shows": "corridor, hallway, empty, interior, dimly-lit, dark, eerie, perspective, vanishing-point, "
+   },
+   {
+    "part": "p0",
+    "spec": "pb:43295",
+    "how": "pinned",
+    "line": "Round one is what gets you first. Then we fix that one problem, send you back, and see what gets you second.",
+    "t": 67.34,
+    "creator": "dayanandgarg",
+    "url": "https://pixabay.com/videos/id-43295/",
+    "shows": "watch, wristwatch, time, clock, analog, watch-dial, watch-hand, second-hand, minute-hand, "
+   },
+   {
+    "part": "p0",
+    "spec": "pb:107140",
+    "how": "pinned",
+    "line": "Round one is what gets you first. Then we fix that one problem, send you back, and see what gets you second.",
+    "t": 69.66,
+    "creator": "mootlak",
+    "url": "https://pixabay.com/videos/id-107140/",
+    "shows": "reel-to-reel recorder, tape reel, magnetic tape, audio recording, analog, vintage, retro, "
+   },
+   {
+    "part": "p0",
+    "spec": "pb:7416",
+    "how": "pinned",
+    "line": "Round one is what gets you first. Then we fix that one problem, send you back, and see what gets you second.",
+    "t": 71.97,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-7416/",
+    "shows": "clock, gear, clockwork, time, mechanism, cogwheel, animation, rotation, ticking, dial, clo"
+   },
+   {
+    "part": "p0",
+    "spec": "nasa:PIA15164",
+    "how": "pinned",
+    "line": "First door.",
+    "t": 74.28,
+    "creator": "NASA/JHUAPL/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA15164",
+    "shows": "Mercury Globe: South Pole"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA10398",
+    "how": "pinned",
+    "line": "Mercury, the planet with no air.",
+    "t": 0.0,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA10398",
+    "shows": "Mercury Shows its True Colors"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:GSFC_20160509_Mercury_m12235_Transit2016",
+    "how": "pinned",
+    "line": "Mercury is the closest planet to the Sun, so you brace for the heat.",
+    "t": 2.26,
+    "creator": "NASA/Goddard Space Flight Center/SDO",
+    "url": "https://images.nasa.gov/details/GSFC_20160509_Mercury_m12235_Transit2016",
+    "shows": "2016 Mercury Transit Timelapse"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA15164",
+    "how": "pinned",
+    "line": "Mercury is the closest planet to the Sun, so you brace for the heat.",
+    "t": 4.45,
+    "creator": "NASA/JHUAPL/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA15164",
+    "shows": "Mercury Globe: South Pole"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:GSFC_20150211_SDO_m11762_5Years",
+    "how": "pinned",
+    "line": "The Sun can look more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
+    "t": 6.65,
+    "creator": "NASA/Goddard Space Flight Center/SDO",
+    "url": "https://images.nasa.gov/details/GSFC_20150211_SDO_m11762_5Years",
+    "shows": "Five Year Time-lapse of SDO"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:89835",
+    "how": "pinned",
+    "line": "The Sun can look more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
+    "t": 9.59,
+    "creator": "Amirirani",
+    "url": "https://pixabay.com/videos/id-89835/",
+    "shows": "dried riverbed, drought, arid landscape, cracked earth, dry river, aerial view, drone foot"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:168788",
+    "how": "pinned",
+    "line": "The Sun can look more than three times as wide as it does at home, and the ground at midday reaches about 800 degrees Fahrenheit.",
+    "t": 12.54,
+    "creator": "MasterTux",
+    "url": "https://pixabay.com/videos/id-168788/",
+    "shows": "thermometer, temperature, heat, hot-weather, sun, sunlight, blue-sky, cloud, heatwave, sum"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA12998",
+    "how": "pinned",
+    "line": "And still, the heat does not get you first.",
+    "t": 15.49,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA12998",
+    "shows": "Rachmaninoff in Concert with Recently Named Craters on Mercury"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA03104",
+    "how": "pinned",
+    "line": "Look up. The sky is black, even at noon. There is almost no air here at all, just a few stray atoms.",
+    "t": 18.1,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA03104",
+    "shows": "Photomosaic of Mercury - Outbound View"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:215697",
+    "how": "pinned",
+    "line": "Look up. The sky is black, even at noon. There is almost no air here at all, just a few stray atoms.",
+    "t": 20.42,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-215697/",
+    "shows": "nebula, space, universe, star, starfield, galaxy, deep space, interstellar, cosmic dust, b"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA19410",
+    "how": "pinned",
+    "line": "Look up. The sky is black, even at noon. There is almost no air here at all, just a few stray atoms.",
+    "t": 22.74,
+    "creator": "NASA/JHUAPL/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA19410",
+    "shows": "The Architect and His Temple"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:207863",
+    "how": "pinned",
+    "line": "So this is the vacuum chamber again. You have about 14 seconds.",
+    "t": 25.05,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-207863/",
+    "shows": "clock, time, antique, vintage, ornate, clock-face, Roman-numeral, clock-hand, spiral, infi"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:216826",
+    "how": "pinned",
+    "line": "So this is the vacuum chamber again. You have about 14 seconds.",
+    "t": 27.38,
+    "creator": "AdisResic",
+    "url": "https://pixabay.com/videos/id-216826/",
+    "shows": "tunnel, science fiction, futuristic, corridor, spaceship, interior, metal, door, bulkhead,"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:44034",
+    "how": "pinned",
+    "line": "One warning. Do not hold your breath. With no pressure outside, the air in your chest expands, and it can tear your lungs.",
+    "t": 29.71,
+    "creator": "samuelmunoz",
+    "url": "https://pixabay.com/videos/id-44034/",
+    "shows": "underwater, water, swimmer, person, diving, dive, swimming, splash, bubble, green, swimsui"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:2271",
+    "how": "pinned",
+    "line": "One warning. Do not hold your breath. With no pressure outside, the air in your chest expands, and it can tear your lungs.",
+    "t": 32.35,
+    "creator": "Coverr-Free-Footage",
+    "url": "https://pixabay.com/videos/id-2271/",
+    "shows": "balloon, purple, man, blowing, inflating, breath, rubber, celebration, party, toy, fun, pl"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:286933",
+    "how": "pinned",
+    "line": "One warning. Do not hold your breath. With no pressure outside, the air in your chest expands, and it can tear your lungs.",
+    "t": 34.99,
+    "creator": "seyhmuskino",
+    "url": "https://pixabay.com/videos/id-286933/",
+    "shows": "human, anatomy, heart, lung, cardiovascular system, circulatory system, skeleton, rib cage"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:126662",
+    "how": "pinned",
+    "line": "Round two. We give you oxygen and a suit that holds pressure, but no cooling and no heating.",
+    "t": 37.64,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-126662/",
+    "shows": "astronaut, spacesuit, floating, drifting, outer space, starfield, star, cosmos, deep space"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:s84-27017",
+    "how": "pinned",
+    "line": "Round two. We give you oxygen and a suit that holds pressure, but no cooling and no heating.",
+    "t": 39.67,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/s84-27017",
+    "shows": "INFLIGHT (CREW ACTIVITY) - STS-11/41B"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:137085",
+    "how": "pinned",
+    "line": "Round two. We give you oxygen and a suit that holds pressure, but no cooling and no heating.",
+    "t": 41.71,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-137085/",
+    "shows": "astronaut, spacesuit, spaceship, corridor, space station, planet, Earth, hatch, walking, s"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:17177",
+    "how": "pinned",
+    "line": "Now the ground matters. Your boots are standing on rock as hot as a pizza oven.",
+    "t": 43.74,
+    "creator": "Citor3",
+    "url": "https://pixabay.com/videos/id-17177/",
+    "shows": "pizza oven, pizza, wood-fired, flame, fire, firewood, ember, baking, cooking, dough, pizza"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:91363",
+    "how": "pinned",
+    "line": "Now the ground matters. Your boots are standing on rock as hot as a pizza oven.",
+    "t": 45.51,
+    "creator": "AnitaLB",
+    "url": "https://pixabay.com/videos/id-91363/",
+    "shows": "volcano, volcanic eruption, lava, lava flow, smoke, volcanic gas, Iceland, Fagradalsfjall,"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:219833",
+    "how": "pinned",
+    "line": "Now the ground matters. Your boots are standing on rock as hot as a pizza oven.",
+    "t": 47.27,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-219833/",
+    "shows": "volcano, lava, lava flow, eruption, magma, crater, fissure, smoke, glowing, aerial, drone,"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA17386",
+    "how": "pinned",
+    "line": "So you run for the night side. With no air to hold the warmth, it falls to minus 290 degrees there.",
+    "t": 49.03,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA17386",
+    "shows": "Enhanced Color Mercury Map"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:234080",
+    "how": "pinned",
+    "line": "So you run for the night side. With no air to hold the warmth, it falls to minus 290 degrees there.",
+    "t": 51.53,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-234080/",
+    "shows": "Milky Way, star, night sky, galaxy, universe, space, astronomy, desert, dune, sandstone fo"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:7491",
+    "how": "pinned",
+    "line": "So you run for the night side. With no air to hold the warmth, it falls to minus 290 degrees there.",
+    "t": 54.02,
+    "creator": "monateliervideo",
+    "url": "https://pixabay.com/videos/id-7491/",
+    "shows": "icicle, ice, frost, winter, frozen water, cold, hanging ice, ice formation, wood, wooden b"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:162916",
+    "how": "pinned",
+    "line": "Between the oven and the freezer is a narrow strip of dawn, and here Mercury has a strange gift for you.",
+    "t": 56.51,
+    "creator": "BrunoMagic",
+    "url": "https://pixabay.com/videos/id-162916/",
+    "shows": "Mercury, planet, space, astronomy, solar-system, celestial-body, rocky-planet, crater, cra"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:33065",
+    "how": "pinned",
+    "line": "Between the oven and the freezer is a narrow strip of dawn, and here Mercury has a strange gift for you.",
+    "t": 58.7,
+    "creator": "Denevphys",
+    "url": "https://pixabay.com/videos/id-33065/",
+    "shows": "Mercury, planet, astronomy, solar system, outer space, celestial body, rocky planet, terre"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:121799",
+    "how": "pinned",
+    "line": "Between the oven and the freezer is a narrow strip of dawn, and here Mercury has a strange gift for you.",
+    "t": 60.89,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-121799/",
+    "shows": "space, cosmos, galaxy, nebula, vortex, spiral, particle, stardust, celestial, universe, as"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:25429",
+    "how": "pinned",
+    "line": "One day and night there takes 176 Earth days. At the equator, the line between dark and light creeps along at a little over two miles an hour.",
+    "t": 63.08,
+    "creator": "Eartvideos",
+    "url": "https://pixabay.com/videos/id-25429/",
+    "shows": "clock, time, analog clock, clock face, clock hand, hour hand, minute hand, second hand, co"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:4722",
+    "how": "pinned",
+    "line": "One day and night there takes 176 Earth days. At the equator, the line between dark and light creeps along at a little over two miles an hour.",
+    "t": 66.55,
+    "creator": "Coverr-Free-Footage",
+    "url": "https://pixabay.com/videos/id-4722/",
+    "shows": "beach, barefoot, foot, walking, sand, shoreline, ocean, wave, coast, summer, vacation, rel"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:129251",
+    "how": "pinned",
+    "line": "One day and night there takes 176 Earth days. At the equator, the line between dark and light creeps along at a little over two miles an hour.",
+    "t": 70.01,
+    "creator": "malikinzamam235",
+    "url": "https://pixabay.com/videos/id-129251/",
+    "shows": "woman, desert, road, walking, aerial view, sand, sand dune, highway, travel, solitude, lan"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:284566",
+    "how": "pinned",
+    "line": "That is a slow walk. In theory you could stay in the dawn, neither burned nor frozen, for as long as you kept walking.",
+    "t": 73.47,
+    "creator": "antonlukin",
+    "url": "https://pixabay.com/videos/id-284566/",
+    "shows": "desert, dune, sand, Namibia, Africa, Namib Desert, aerial view, drone, landscape, wilderne"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:139362",
+    "how": "pinned",
+    "line": "That is a slow walk. In theory you could stay in the dawn, neither burned nor frozen, for as long as you kept walking.",
+    "t": 76.15,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-139362/",
+    "shows": "beach, sunrise, shoreline, sand, ocean, wave, silhouette, person, jogging, walking, runner"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:16139",
+    "how": "pinned",
+    "line": "That is a slow walk. In theory you could stay in the dawn, neither burned nor frozen, for as long as you kept walking.",
+    "t": 78.83,
+    "creator": "AcornStudioSpain",
+    "url": "https://pixabay.com/videos/id-16139/",
+    "shows": "desert, sand dune, sand, landscape, wilderness, arid, horizon, dune ridge, footprint, sunl"
+   },
+   {
+    "part": "p1",
+    "spec": "card:walk",
+    "how": "pinned",
+    "line": "But the dawn never waits. To stay with it you would have to cover about 54 miles a day. That is two marathons, every single day.",
+    "t": 81.51,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p1",
+    "spec": "card:walk@2",
+    "how": "pinned",
+    "line": "But the dawn never waits. To stay with it you would have to cover about 54 miles a day. That is two marathons, every single day.",
+    "t": 84.52,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:26085",
+    "how": "pinned",
+    "line": "But the dawn never waits. To stay with it you would have to cover about 54 miles a day. That is two marathons, every single day.",
+    "t": 87.53,
+    "creator": "TeeFarm",
+    "url": "https://pixabay.com/videos/id-26085/",
+    "shows": "Namibia, sunset, desert, arid plain, mountain, mountain range, shrub, sun, silhouette, dro"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA19247",
+    "how": "pinned",
+    "line": "So on Mercury the missing air gets you in 14 seconds. With a good suit, what gets you is the first time you fall asleep.",
+    "t": 90.53,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA19247",
+    "shows": "Hot and Cold"
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:S84-27031",
+    "how": "pinned",
+    "line": "So on Mercury the missing air gets you in 14 seconds. With a good suit, what gets you is the first time you fall asleep.",
+    "t": 93.34,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/S84-27031",
+    "shows": "Views of the extravehicular activity during STS 41-B"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:385259",
+    "how": "pinned",
+    "line": "So on Mercury the missing air gets you in 14 seconds. With a good suit, what gets you is the first time you fall asleep.",
+    "t": 96.14,
+    "creator": "Hanna_Pankrat",
+    "url": "https://pixabay.com/videos/id-385259/",
+    "shows": "Venus, planet, astronomy, space, cosmos, solar-system, celestial-body, cloudy-atmosphere, "
+   },
+   {
+    "part": "p1",
+    "spec": "nasa:PIA00104",
+    "how": "pinned",
+    "line": "The next planet is the only one that breaks the pattern.",
+    "t": 98.95,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00104",
+    "shows": "Venus - Computer Simulated Global View Centered at 180 Degrees East Longitude"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00106",
+    "how": "pinned",
+    "line": "Venus, the planet that breaks the rule.",
+    "t": 0.0,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00106",
+    "shows": "Venus - 3-D Perspective View of Maat Mons"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:353193",
+    "how": "pinned",
+    "line": "From space, Venus looks soft. A bright ball, wrapped in cloud from pole to pole.",
+    "t": 2.57,
+    "creator": "nactivi",
+    "url": "https://pixabay.com/videos/id-353193/",
+    "shows": "Venus, planet, rocky-planet, terrestrial-planet, atmosphere, cloud, sulfuric-acid, yellow,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:254323",
+    "how": "pinned",
+    "line": "From space, Venus looks soft. A bright ball, wrapped in cloud from pole to pole.",
+    "t": 4.42,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-254323/",
+    "shows": "Venus, planet, solar system, outer space, astronomy, celestial body, star, Sun, sunlight, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:227584",
+    "how": "pinned",
+    "line": "From space, Venus looks soft. A bright ball, wrapped in cloud from pole to pole.",
+    "t": 6.28,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-227584/",
+    "shows": "Venus, planet, meteor, meteor shower, star, starfield, space, outer space, universe, galax"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:22441",
+    "how": "pinned",
+    "line": "You open the door, and there is plenty of air. That is the problem.",
+    "t": 8.14,
+    "creator": "victorsteep",
+    "url": "https://pixabay.com/videos/id-22441/",
+    "shows": "sky, cloud, sun, sunlight, golden, orange, glow, atmosphere, nature, weather, cloudscape, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:144678",
+    "how": "pinned",
+    "line": "It is about 870 degrees Fahrenheit, hot enough to melt lead. That is hotter than Mercury, although Venus is almost twice as far from the Sun.",
+    "t": 12.18,
+    "creator": "31906497",
+    "url": "https://pixabay.com/videos/id-144678/",
+    "shows": "volcano, lava, lava flow, eruption, molten rock, magma, volcanic rock, volcanic activity, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:262905",
+    "how": "pinned",
+    "line": "It is about 870 degrees Fahrenheit, hot enough to melt lead. That is hotter than Mercury, although Venus is almost twice as far from the Sun.",
+    "t": 15.64,
+    "creator": "conghuynh8",
+    "url": "https://pixabay.com/videos/id-262905/",
+    "shows": "volcano, eruption, lava, crater, molten rock, magma, lava flow, active volcano, volcanic l"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00107",
+    "how": "pinned",
+    "line": "It is about 870 degrees Fahrenheit, hot enough to melt lead. That is hotter than Mercury, although Venus is almost twice as far from the Sun.",
+    "t": 19.1,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00107",
+    "shows": "Venus - 3-D Perspective View of Sapas Mons"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00200",
+    "how": "pinned",
+    "line": "The air is about 96 percent carbon dioxide, and it traps heat like a blanket that never comes off.",
+    "t": 22.56,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00200",
+    "shows": "Venus - False Color Perspective of Sif and Gula Mons"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:101441",
+    "how": "pinned",
+    "line": "The air is about 96 percent carbon dioxide, and it traps heat like a blanket that never comes off.",
+    "t": 24.98,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-101441/",
+    "shows": "smoke, vapor, fog, mist, plume, billowing, swirling, drifting, cloud, blue, gray, white, b"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:55",
+    "how": "pinned",
+    "line": "The air is about 96 percent carbon dioxide, and it traps heat like a blanket that never comes off.",
+    "t": 27.4,
+    "creator": "DistillVideos",
+    "url": "https://pixabay.com/videos/id-55/",
+    "shows": "greenhouse, tropical plant, botanical garden, conservatory, glasshouse, indoor garden, fol"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:62461",
+    "how": "pinned",
+    "line": "But hot air alone is not instant. In 1775 a doctor named Charles Blagden showed that a person can stand in a room heated to about 260 degrees.",
+    "t": 29.82,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-62461/",
+    "shows": "burning-book, book, fire, flame, page, paper, fireplace, smoke, burning, destruction, lite"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:11186",
+    "how": "pinned",
+    "line": "But hot air alone is not instant. In 1775 a doctor named Charles Blagden showed that a person can stand in a room heated to about 260 degrees.",
+    "t": 33.91,
+    "creator": "klimkin",
+    "url": "https://pixabay.com/videos/id-11186/",
+    "shows": "kerosene lantern, oil lamp, lantern, kerosene, flame, glow, illumination, vintage, antique"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:2396",
+    "how": "pinned",
+    "line": "But hot air alone is not instant. In 1775 a doctor named Charles Blagden showed that a person can stand in a room heated to about 260 degrees.",
+    "t": 38.0,
+    "creator": "Dieter_G",
+    "url": "https://pixabay.com/videos/id-2396/",
+    "shows": "wellness, spa, sauna, steam, bath, woman, relaxation, health, mist, interior, stone-wall, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:267",
+    "how": "pinned",
+    "line": "That works because normal air is thin. It moves heat into your skin slowly, and your sweat keeps up.",
+    "t": 42.09,
+    "creator": "Life-Of-Vids",
+    "url": "https://pixabay.com/videos/id-267/",
+    "shows": "cooking, steam, pot, saucepan, boiling, heat, hot, kitchen, cookware, vapor, rising, backl"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:90996",
+    "how": "pinned",
+    "line": "That works because normal air is thin. It moves heat into your skin slowly, and your sweat keeps up.",
+    "t": 44.33,
+    "creator": "jeffjacobs1990",
+    "url": "https://pixabay.com/videos/id-90996/",
+    "shows": "match, flame, fire, hand, finger, light, glow, ignition, burning, darkness, close-up, macr"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:1971",
+    "how": "pinned",
+    "line": "That works because normal air is thin. It moves heat into your skin slowly, and your sweat keeps up.",
+    "t": 46.56,
+    "creator": "RelaxVideos",
+    "url": "https://pixabay.com/videos/id-1971/",
+    "shows": "fireplace, fire, flame, log, firewood, ember, ash, hearth, burning, flicker, warmth, heat,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:192274",
+    "how": "pinned",
+    "line": "The air on Venus is more than 50 times as dense as the air in your room. Every second, far more hot gas touches you.",
+    "t": 48.8,
+    "creator": "19168820",
+    "url": "https://pixabay.com/videos/id-192274/",
+    "shows": "smoke, smoke plume, smoke cloud, air pollution, industrial emission, pollution, cloud, gra"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:98025",
+    "how": "pinned",
+    "line": "The air on Venus is more than 50 times as dense as the air in your room. Every second, far more hot gas touches you.",
+    "t": 51.63,
+    "creator": "svetjekolem",
+    "url": "https://pixabay.com/videos/id-98025/",
+    "shows": "smoke, fog, vapor, cloud, mist, swirl, movement, abstract, background, texture, gray, whit"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:140380",
+    "how": "pinned",
+    "line": "The air on Venus is more than 50 times as dense as the air in your room. Every second, far more hot gas touches you.",
+    "t": 54.47,
+    "creator": "u_mox9796ew5",
+    "url": "https://pixabay.com/videos/id-140380/",
+    "shows": "fire, flame, firewood, log, ember, burning, heat, warmth, cozy, charred-wood, ash, orange,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:1261",
+    "how": "pinned",
+    "line": "Think of a hot oven and a pot of boiling water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
+    "t": 57.3,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-1261/",
+    "shows": "croissant, dough, rolling pin, baking, pastry, baker, kitchen, rolling, cutting, shaping, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:17177",
+    "how": "pinned",
+    "line": "Think of a hot oven and a pot of boiling water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
+    "t": 59.93,
+    "creator": "Citor3",
+    "url": "https://pixabay.com/videos/id-17177/",
+    "shows": "pizza oven, pizza, wood-fired, flame, fire, firewood, ember, baking, cooking, dough, pizza"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:199840",
+    "how": "pinned",
+    "line": "Think of a hot oven and a pot of boiling water. Your hand can stay in the oven for a moment. It cannot stay in the pot.",
+    "t": 62.57,
+    "creator": "conte_public",
+    "url": "https://pixabay.com/videos/id-199840/",
+    "shows": "water, boiling, saucepan, bubble, heat, cooking, cookware, stainless-steel, close-up, kitc"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00102",
+    "how": "pinned",
+    "line": "And the gas is racing the heat. Doctors say that air with more than 30 percent carbon dioxide knocks people out in seconds. Venus has more than three times that much.",
+    "t": 65.2,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00102",
+    "shows": "Venus - 3-D Perspective View of Estla Regio"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:113733",
+    "how": "pinned",
+    "line": "And the gas is racing the heat. Doctors say that air with more than 30 percent carbon dioxide knocks people out in seconds. Venus has more than three times that much.",
+    "t": 69.12,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-113733/",
+    "shows": "hourglass, sand, falling-sand, time, time-passing, timer, timepiece, glass, antique, vinta"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:141102",
+    "how": "pinned",
+    "line": "And the gas is racing the heat. Doctors say that air with more than 30 percent carbon dioxide knocks people out in seconds. Venus has more than three times that much.",
+    "t": 73.04,
+    "creator": "Eartvideos",
+    "url": "https://pixabay.com/videos/id-141102/",
+    "shows": "woman, respirator, gas-mask, skull, radiation-symbol, hazard, toxic, smoke, pollution, ill"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:206890",
+    "how": "pinned",
+    "line": "Nobody has ever timed this race, so here is our best guess. You burn from the very first second, and a few seconds later you are gone.",
+    "t": 76.96,
+    "creator": "alandsmann",
+    "url": "https://pixabay.com/videos/id-206890/",
+    "shows": "fire, flame, fireplace, wood, log, burning, ember, heat, cozy, hearth, flicker, orange, ye"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:215009",
+    "how": "pinned",
+    "line": "Nobody has ever timed this race, so here is our best guess. You burn from the very first second, and a few seconds later you are gone.",
+    "t": 79.89,
+    "creator": "KunalKapoor7",
+    "url": "https://pixabay.com/videos/id-215009/",
+    "shows": "fire, flame, flicker, burning, blaze, heat, glow, firelight, orange, yellow, black, backgr"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00254",
+    "how": "pinned",
+    "line": "Nobody has ever timed this race, so here is our best guess. You burn from the very first second, and a few seconds later you are gone.",
+    "t": 82.82,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00254",
+    "shows": "Venus - 3-D Perspective View of Maat Mons"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00103",
+    "how": "pinned",
+    "line": "No 14 seconds here. Of all the planets, Venus is probably the fastest.",
+    "t": 85.74,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00103",
+    "shows": "Venus - 3-D Perspective View of Lavinia Planitia"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:219833",
+    "how": "pinned",
+    "line": "No 14 seconds here. Of all the planets, Venus is probably the fastest.",
+    "t": 87.69,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-219833/",
+    "shows": "volcano, lava, lava flow, eruption, magma, crater, fissure, smoke, glowing, aerial, drone,"
+   },
+   {
+    "part": "p2",
+    "spec": "nasa:PIA00252",
+    "how": "pinned",
+    "line": "No 14 seconds here. Of all the planets, Venus is probably the fastest.",
+    "t": 89.64,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00252",
+    "shows": "Venus - Computer Simulated Global View of Northern Hemisphere"
+   },
+   {
+    "part": "p3",
+    "spec": "nasa:PIA00246",
+    "how": "pinned",
+    "line": "Venus, round two.",
+    "t": 0.0,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00246",
+    "shows": "Venus - 3-D Perspective View of Eastern Edge of Alpha Regio"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:171362",
+    "how": "pinned",
+    "line": "We give you a suit that keeps you cool and gives you air. Now you meet the pressure.",
+    "t": 1.46,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-171362/",
+    "shows": "astronaut, spacesuit, helmet, walking, corridor, tunnel, science fiction, futuristic, blue"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "We give you a suit that keeps you cool and gives you air. Now you meet the pressure.",
+    "t": 3.07,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:137085",
+    "how": "pinned",
+    "line": "We give you a suit that keeps you cool and gives you air. Now you meet the pressure.",
+    "t": 4.68,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-137085/",
+    "shows": "astronaut, spacesuit, spaceship, corridor, space station, planet, Earth, hatch, walking, s"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:364463",
+    "how": "pinned",
+    "line": "It is about 93 times what you feel at home. On Earth you would have to go more than 3,000 feet under the sea to feel that.",
+    "t": 6.28,
+    "creator": "xavier_dev",
+    "url": "https://pixabay.com/videos/id-364463/",
+    "shows": "diver, freediving, underwater, sea, dive, swimming, descent, sunbeam, blue, silhouette, de"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:154540",
+    "how": "pinned",
+    "line": "It is about 93 times what you feel at home. On Earth you would have to go more than 3,000 feet under the sea to feel that.",
+    "t": 9.15,
+    "creator": "JuliusH",
+    "url": "https://pixabay.com/videos/id-154540/",
+    "shows": "submarine, underwater, ocean, coral reef, futuristic, submersible, vessel, marine, explora"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:121213",
+    "how": "pinned",
+    "line": "It is about 93 times what you feel at home. On Earth you would have to go more than 3,000 feet under the sea to feel that.",
+    "t": 12.01,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-121213/",
+    "shows": "abstract, underwater, light ray, light beam, deep sea, ocean, blue, dark, particle, sparkl"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:130236",
+    "how": "pinned",
+    "line": "The deepest dive a human has ever done, in a test chamber in 1992, matched 2,300 feet. That is about 71 times normal pressure.",
+    "t": 14.88,
+    "creator": "RizqiPandu",
+    "url": "https://pixabay.com/videos/id-130236/",
+    "shows": "whale shark, shark, diver, scuba diving, underwater, ocean, marine life, wildlife, giant, "
+   },
+   {
+    "part": "p3",
+    "spec": "card:dive",
+    "how": "pinned",
+    "line": "The deepest dive a human has ever done, in a test chamber in 1992, matched 2,300 feet. That is about 71 times normal pressure.",
+    "t": 18.67,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p3",
+    "spec": "card:dive@2",
+    "how": "pinned",
+    "line": "The deepest dive a human has ever done, in a test chamber in 1992, matched 2,300 feet. That is about 71 times normal pressure.",
+    "t": 22.46,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:37712",
+    "how": "pinned",
+    "line": "So Venus is past the edge of anything a human body has been tested for.",
+    "t": 26.24,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "p3",
+    "spec": "nasa:PIA00252",
+    "how": "pinned",
+    "line": "So Venus is past the edge of anything a human body has been tested for.",
+    "t": 27.93,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00252",
+    "shows": "Venus - Computer Simulated Global View of Northern Hemisphere"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:16160",
+    "how": "pinned",
+    "line": "So Venus is past the edge of anything a human body has been tested for.",
+    "t": 29.62,
+    "creator": "Macb3t",
+    "url": "https://pixabay.com/videos/id-16160/",
+    "shows": "storm, ocean, lightning, wave, thundercloud, night, dark, blue, rough sea, horizon, seasca"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:353193",
+    "how": "pinned",
+    "line": "Machines do not last either. The Soviet lander Venera 13 was built for this place, and it survived for 127 minutes.",
+    "t": 31.31,
+    "creator": "nactivi",
+    "url": "https://pixabay.com/videos/id-353193/",
+    "shows": "Venus, planet, rocky-planet, terrestrial-planet, atmosphere, cloud, sulfuric-acid, yellow,"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:8453",
+    "how": "pinned",
+    "line": "Machines do not last either. The Soviet lander Venera 13 was built for this place, and it survived for 127 minutes.",
+    "t": 34.52,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-8453/",
+    "shows": "turntable, vinyl record, record player, stylus, needle, tonearm, cartridge, spinning, rota"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:113115",
+    "how": "pinned",
+    "line": "Machines do not last either. The Soviet lander Venera 13 was built for this place, and it survived for 127 minutes.",
+    "t": 37.73,
+    "creator": "jodywhiteley",
+    "url": "https://pixabay.com/videos/id-113115/",
+    "shows": "science fiction, spaceship, control room, spaceship bridge, galaxy, starfield, cosmos, spa"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:18390",
+    "how": "pinned",
+    "line": "But Venus has one kind place, and it is not on the ground.",
+    "t": 40.93,
+    "creator": "Nature-Stock-Footage",
+    "url": "https://pixabay.com/videos/id-18390/",
+    "shows": "aerial, cloud, sun, sunrise, sky, horizon, daylight, dawn, morning, landscape, nature, sun"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:1154",
+    "how": "pinned",
+    "line": "About 35 miles up, among the clouds, it is close to 70 degrees, with about half the pressure you know.",
+    "t": 44.78,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-1154/",
+    "shows": "cloud, cloudscape, sky, cumulus, cloud formation, cloud movement, weather, atmosphere, met"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:186845",
+    "how": "pinned",
+    "line": "About 35 miles up, among the clouds, it is close to 70 degrees, with about half the pressure you know.",
+    "t": 47.31,
+    "creator": "JD_Studio",
+    "url": "https://pixabay.com/videos/id-186845/",
+    "shows": "hot-air-balloon, couple, walking, hand-in-hand, Cappadocia, Turkey, balloon, valley, rock-"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:64767",
+    "how": "pinned",
+    "line": "About 35 miles up, among the clouds, it is close to 70 degrees, with about half the pressure you know.",
+    "t": 49.83,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-64767/",
+    "shows": "cloud, cumulus, cloudscape, sky, atmosphere, weather, daytime, nature, outdoors, fluffy, w"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:184737",
+    "how": "pinned",
+    "line": "In 1985 two Soviet balloons floated near that height for almost two days.",
+    "t": 52.36,
+    "creator": "santosjesus90",
+    "url": "https://pixabay.com/videos/id-184737/",
+    "shows": "hot air balloon, balloon, savanna, wildebeest, wildlife, safari, Africa, grassland, field,"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:93305",
+    "how": "pinned",
+    "line": "In 1985 two Soviet balloons floated near that height for almost two days.",
+    "t": 54.3,
+    "creator": "Animationpicture",
+    "url": "https://pixabay.com/videos/id-93305/",
+    "shows": "hot air balloon, sunset, water, reflection, cloud, sky, flight, floating, fantasy, dream, "
+   },
+   {
+    "part": "p3",
+    "spec": "nasa:PIA00102",
+    "how": "pinned",
+    "line": "In 1985 two Soviet balloons floated near that height for almost two days.",
+    "t": 56.24,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00102",
+    "shows": "Venus - 3-D Perspective View of Estla Regio"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:364656",
+    "how": "pinned",
+    "line": "The clouds are made of sulfuric acid, so bring a good raincoat. And you still could not breathe.",
+    "t": 58.17,
+    "creator": "sergei_spas",
+    "url": "https://pixabay.com/videos/id-364656/",
+    "shows": "raindrop, rain, window, glass, water, drip, streak, wet, rainy-weather, weather, rain-show"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:11722",
+    "how": "pinned",
+    "line": "The clouds are made of sulfuric acid, so bring a good raincoat. And you still could not breathe.",
+    "t": 60.36,
+    "creator": "Iconikmg",
+    "url": "https://pixabay.com/videos/id-11722/",
+    "shows": "rain, raindrop, window, glass, water, dripping, streak, night, streetlight, bokeh, blur, r"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:126816",
+    "how": "pinned",
+    "line": "The clouds are made of sulfuric acid, so bring a good raincoat. And you still could not breathe.",
+    "t": 62.54,
+    "creator": "Amazighe93",
+    "url": "https://pixabay.com/videos/id-126816/",
+    "shows": "rain, heavy rain, downpour, rainstorm, storm, night, roof, metal roof, rainfall, weather, "
+   },
+   {
+    "part": "p3",
+    "spec": "pb:9825",
+    "how": "pinned",
+    "line": "But hang under a balloon up there, with air on your back, and the worst planet on this list turns into one of the kindest.",
+    "t": 64.73,
+    "creator": "ZenJoe",
+    "url": "https://pixabay.com/videos/id-9825/",
+    "shows": "cloud, sky, blue-sky, white-cloud, gray-cloud, cumulus, cloudscape, timelapse, motion, nat"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:3186",
+    "how": "pinned",
+    "line": "But hang under a balloon up there, with air on your back, and the worst planet on this list turns into one of the kindest.",
+    "t": 67.11,
+    "creator": "Coverr-Free-Footage",
+    "url": "https://pixabay.com/videos/id-3186/",
+    "shows": "sky, cloud, blue sky, cumulus cloud, cirrus cloud, cloudscape, drifting cloud, cloud movem"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:133518",
+    "how": "pinned",
+    "line": "But hang under a balloon up there, with air on your back, and the worst planet on this list turns into one of the kindest.",
+    "t": 69.5,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-133518/",
+    "shows": "galaxy, spiral galaxy, edge-on, space, universe, cosmos, astronomy, star, starfield, galac"
+   },
+   {
+    "part": "p3",
+    "spec": "nasa:PIA18033",
+    "how": "pinned",
+    "line": "The next door should be easy. It leads home.",
+    "t": 71.88,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/PIA18033",
+    "shows": "Earth"
+   },
+   {
+    "part": "p4",
+    "spec": "nasa:as17-148-22727",
+    "how": "pinned",
+    "line": "Earth, the control test.",
+    "t": 0.0,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/as17-148-22727",
+    "shows": "View of the Earth seen by the Apollo 17 crew traveling toward the moon"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:56751",
+    "how": "pinned",
+    "line": "To be fair, Earth gets the same test. One random door, and no time to prepare.",
+    "t": 1.68,
+    "creator": "ccjmusic",
+    "url": "https://pixabay.com/videos/id-56751/",
+    "shows": "Earth, planet, globe, space, cosmos, universe, rotation, cloud, atmosphere, starfield, sun"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:6714",
+    "how": "pinned",
+    "line": "To be fair, Earth gets the same test. One random door, and no time to prepare.",
+    "t": 4.43,
+    "creator": "tv84",
+    "url": "https://pixabay.com/videos/id-6714/",
+    "shows": "door, open-door, doorway, light, bright-light, darkness, wooden-door, interior, threshold,"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:129169",
+    "how": "pinned",
+    "line": "There is a 71 percent chance that you are now in the ocean, with more than two miles of water under you, on average.",
+    "t": 7.18,
+    "creator": "callimasterx",
+    "url": "https://pixabay.com/videos/id-129169/",
+    "shows": "ocean, sea, water, wave, horizon, open water, seascape, blue, sky, cloud, cloudscape, calm"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:314643",
+    "how": "pinned",
+    "line": "There is a 71 percent chance that you are now in the ocean, with more than two miles of water under you, on average.",
+    "t": 9.88,
+    "creator": "TonyDias7",
+    "url": "https://pixabay.com/videos/id-314643/",
+    "shows": "drone, aerial, beach, coastline, ocean, sea, shoreline, wave, sand, turquoise, coastal-lan"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:13704",
+    "how": "pinned",
+    "line": "There is a 71 percent chance that you are now in the ocean, with more than two miles of water under you, on average.",
+    "t": 12.57,
+    "creator": "moshehar",
+    "url": "https://pixabay.com/videos/id-13704/",
+    "shows": "ocean, underwater, fish, school of fish, marine life, kelp, kelp forest, seaweed, shoal, s"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:1085",
+    "how": "pinned",
+    "line": "If the water is cold, the first danger is not freezing. It is your own gasp.",
+    "t": 15.27,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-1085/",
+    "shows": "bubble, water, foam, turbulence, ripple, liquid, underwater, macro, close-up, aqua, transp"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:44034",
+    "how": "pinned",
+    "line": "If the water is cold, the first danger is not freezing. It is your own gasp.",
+    "t": 17.93,
+    "creator": "samuelmunoz",
+    "url": "https://pixabay.com/videos/id-44034/",
+    "shows": "underwater, water, swimmer, person, diving, dive, swimming, splash, bubble, green, swimsui"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:908",
+    "how": "pinned",
+    "line": "Sudden cold makes you breathe in hard, and if your head is under, you breathe in water.",
+    "t": 20.59,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-908/",
+    "shows": "scuba diver, scuba diving, underwater, shipwreck, seal, jellyfish, fish, starfish, kelp fo"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:130239",
+    "how": "pinned",
+    "line": "Sudden cold makes you breathe in hard, and if your head is under, you breathe in water.",
+    "t": 23.3,
+    "creator": "RizqiPandu",
+    "url": "https://pixabay.com/videos/id-130239/",
+    "shows": "scuba diver, scuba diving, underwater, ocean, sea, coral reef, coral, reef, bubble, scuba "
+   },
+   {
+    "part": "p4",
+    "spec": "pb:327101",
+    "how": "pinned",
+    "line": "On land it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
+    "t": 26.02,
+    "creator": "NguyenTham_NTB",
+    "url": "https://pixabay.com/videos/id-327101/",
+    "shows": "penguin, gentoo penguin, seabird, wildlife, animal, Antarctica, snow, ice, glacier, mounta"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:345020",
+    "how": "pinned",
+    "line": "On land it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
+    "t": 28.98,
+    "creator": "Gylfi",
+    "url": "https://pixabay.com/videos/id-345020/",
+    "shows": "winter, snow, mountain, mountain-range, cliff, ridge, landscape, snowstorm, wind, blowing-"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:53906",
+    "how": "pinned",
+    "line": "On land it could still go badly. The coldest air ever measured was in Antarctica, at minus 128 degrees Fahrenheit.",
+    "t": 31.95,
+    "creator": "spalla67",
+    "url": "https://pixabay.com/videos/id-53906/",
+    "shows": "iceberg, Antarctica, glacier, ice, sea, ocean, water, polar, frozen, cold, snow, mountain,"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:142579",
+    "how": "pinned",
+    "line": "Remember that number. On four of the planets ahead, it would count as warm.",
+    "t": 34.92,
+    "creator": "RuslanSikunov",
+    "url": "https://pixabay.com/videos/id-142579/",
+    "shows": "pine, conifer, evergreen, forest, winter, snow, snowfall, snow-covered, tree, branch, land"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:49443",
+    "how": "pinned",
+    "line": "Remember that number. On four of the planets ahead, it would count as warm.",
+    "t": 37.26,
+    "creator": "Guyjass",
+    "url": "https://pixabay.com/videos/id-49443/",
+    "shows": "snow, snowfall, snowstorm, winter, house, cottage, rural landscape, evergreen, tree, snow-"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:277097",
+    "how": "pinned",
+    "line": "And you do not even need a rocket to reach a deadly planet. Go straight up from your own street.",
+    "t": 39.6,
+    "creator": "vecax",
+    "url": "https://pixabay.com/videos/id-277097/",
+    "shows": "mountain, snow, mountain peak, Himalaya, cloud, fog, landscape, nature, wilderness, alpine"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:995",
+    "how": "pinned",
+    "line": "And you do not even need a rocket to reach a deadly planet. Go straight up from your own street.",
+    "t": 42.36,
+    "creator": "Coverr-Free-Footage",
+    "url": "https://pixabay.com/videos/id-995/",
+    "shows": "airplane, aircraft, wing, window, cloud, sky, flight, flying, aviation, air-travel, passen"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:170946",
+    "how": "pinned",
+    "line": "At about 63,000 feet, water boils at body temperature. That is the same thing Jim LeBlanc felt on his tongue.",
+    "t": 45.13,
+    "creator": "RaizorSharp",
+    "url": "https://pixabay.com/videos/id-170946/",
+    "shows": "cloud, cumulus cloud, sky, aerial view, flight, above the clouds, landscape, terrain, Eart"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:5194",
+    "how": "pinned",
+    "line": "At about 63,000 feet, water boils at body temperature. That is the same thing Jim LeBlanc felt on his tongue.",
+    "t": 47.94,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-5194/",
+    "shows": "Earth, planet, globe, world, space, outer space, sunrise, horizon, rotation, sunlight, sta"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:142647",
+    "how": "pinned",
+    "line": "At about 63,000 feet, water boils at body temperature. That is the same thing Jim LeBlanc felt on his tongue.",
+    "t": 50.75,
+    "creator": "Trek_Jason",
+    "url": "https://pixabay.com/videos/id-142647/",
+    "shows": "airplane, aircraft, wing, flight, in-flight, cloud, cumulonimbus, storm-cloud, blue-sky, s"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:1101",
+    "how": "pinned",
+    "line": "It is only twelve miles away. If the road went up, you could drive it in a quarter of an hour.",
+    "t": 53.56,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-1101/",
+    "shows": "highway, road, driving, point-of-view, road-trip, travel, asphalt, guardrail, mountain, co"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:145367",
+    "how": "pinned",
+    "line": "It is only twelve miles away. If the road went up, you could drive it in a quarter of an hour.",
+    "t": 55.58,
+    "creator": "Gucellos",
+    "url": "https://pixabay.com/videos/id-145367/",
+    "shows": "Earth, planet, space, outer space, space station, satellite, orbit, orbiting, blue planet,"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:2165",
+    "how": "pinned",
+    "line": "It is only twelve miles away. If the road went up, you could drive it in a quarter of an hour.",
+    "t": 57.59,
+    "creator": "VariousPhotography",
+    "url": "https://pixabay.com/videos/id-2165/",
+    "shows": "car, highway, traffic, vehicle, driving, road, truck, bus, commuting, motion, time-lapse, "
+   },
+   {
+    "part": "p4",
+    "spec": "nasa:iss074e0779393",
+    "how": "pinned",
+    "line": "Every city and every forest sits inside that thin skin of air. Earth can kill you too. But it gives you time, and time is what every other door takes away.",
+    "t": 59.6,
+    "creator": "NASA/Chris Williams",
+    "url": "https://images.nasa.gov/details/iss074e0779393",
+    "shows": "A bright orange sunburst illuminates Earth's atmosphere during an orbital sunrise"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:51560",
+    "how": "pinned",
+    "line": "Every city and every forest sits inside that thin skin of air. Earth can kill you too. But it gives you time, and time is what every other door takes away.",
+    "t": 63.18,
+    "creator": "11514282",
+    "url": "https://pixabay.com/videos/id-51560/",
+    "shows": "Earth, Planet, Space, Outer space, Globe, Earth from space, Rotation, Star, Cosmos, Univer"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:204739",
+    "how": "pinned",
+    "line": "Every city and every forest sits inside that thin skin of air. Earth can kill you too. But it gives you time, and time is what every other door takes away.",
+    "t": 66.76,
+    "creator": "Vlad_Aivazovsky",
+    "url": "https://pixabay.com/videos/id-204739/",
+    "shows": "planet, Earth, space, horizon, atmosphere, orbit, globe, blue, green, continent, ocean, cl"
+   },
+   {
+    "part": "p4",
+    "spec": "nasa:PIA00407",
+    "how": "pinned",
+    "line": "Next, the planet people want to move to.",
+    "t": 70.34,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00407",
+    "shows": "Global Color Views of Mars"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA24813",
+    "how": "pinned",
+    "line": "Mars, the planet that fools you.",
+    "t": 0.0,
+    "creator": "NASA/JPL-Caltech/ASU/MSSS",
+    "url": "https://images.nasa.gov/details/PIA24813",
+    "shows": "Jezero Crater's Scarp A"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:JPL-20210816-MSLf-0001-2160",
+    "how": "pinned",
+    "line": "Mars looks survivable. There is ground, there is a sky, and there are hills on the horizon.",
+    "t": 2.08,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/JPL-20210816-MSLf-0001-2160",
+    "shows": "NASA’s Curiosity Mars Rover Finds A Changing Landscape"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA19912",
+    "how": "pinned",
+    "line": "Mars looks survivable. There is ground, there is a sky, and there are hills on the horizon.",
+    "t": 4.02,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA19912",
+    "shows": "Mount Sharp Comes In Sharply"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA16032",
+    "how": "pinned",
+    "line": "Mars looks survivable. There is ground, there is a sky, and there are hills on the horizon.",
+    "t": 5.95,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA16032",
+    "shows": "Mount Sharp on the Horizon"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:150604",
+    "how": "pinned",
+    "line": "Gravity is a bit more than a third of what you know, so your first steps would feel like a game.",
+    "t": 7.88,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-150604/",
+    "shows": "astronaut, spacesuit, Mars, Mars-colonization, space-habitat, geodesic-dome, colony, explo"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:186200",
+    "how": "pinned",
+    "line": "Gravity is a bit more than a third of what you know, so your first steps would feel like a game.",
+    "t": 9.74,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-186200/",
+    "shows": "Mars, planet, red planet, Martian surface, space colony, habitat, space exploration, extra"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:186198",
+    "how": "pinned",
+    "line": "Gravity is a bit more than a third of what you know, so your first steps would feel like a game.",
+    "t": 11.6,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-186198/",
+    "shows": "astronaut, spacesuit, Mars, Mars rover, tracked vehicle, tablet, exploration, rocky terrai"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA16099",
+    "how": "pinned",
+    "line": "At noon near the equator, the ground at your feet can be about 75 degrees. At the height of your head it would be close to freezing.",
+    "t": 13.45,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA16099",
+    "shows": "Getting to Know Mount Sharp"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:70898",
+    "how": "pinned",
+    "line": "At noon near the equator, the ground at your feet can be about 75 degrees. At the height of your head it would be close to freezing.",
+    "t": 16.21,
+    "creator": "mdherren",
+    "url": "https://pixabay.com/videos/id-70898/",
+    "shows": "rocky-ground, gravel, desert, arid, dust, dust-storm, haze, barren, dryland, plain, landsc"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:21146",
+    "how": "pinned",
+    "line": "At noon near the equator, the ground at your feet can be about 75 degrees. At the height of your head it would be close to freezing.",
+    "t": 18.97,
+    "creator": "AngelaL_17",
+    "url": "https://pixabay.com/videos/id-21146/",
+    "shows": "soap bubble, frozen bubble, frost, winter, cold, freezing, snow, ice, ice crystal, frost p"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
+    "how": "pinned",
+    "line": "So for one breath, it might even feel pleasant. Then you notice that the breath did nothing.",
+    "t": 21.73,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/JPL-20220906-Perseverance_Explores_Jezero_Crater_Delta_UHD",
+    "shows": "Perseverance Explores the Jezero Crater Delta"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA22207",
+    "how": "pinned",
+    "line": "So for one breath, it might even feel pleasant. Then you notice that the breath did nothing.",
+    "t": 23.53,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA22207",
+    "shows": "Mount Sharp 'Photobombs' Curiosity"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA11181",
+    "how": "pinned",
+    "line": "So for one breath, it might even feel pleasant. Then you notice that the breath did nothing.",
+    "t": 25.33,
+    "creator": "NASA/JPL-Caltech/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA11181",
+    "shows": "Dunes in Northern Summer"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA00003",
+    "how": "pinned",
+    "line": "The air is 95 percent carbon dioxide, much like on Venus. But there is hardly any of it.",
+    "t": 27.13,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00003",
+    "shows": "Valles Marineris Hemisphere"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA18244",
+    "how": "pinned",
+    "line": "The air is 95 percent carbon dioxide, much like on Venus. But there is hardly any of it.",
+    "t": 29.45,
+    "creator": "NASA/JPL-Caltech/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA18244",
+    "shows": "The Active Dunes of Nili Patera"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA24542",
+    "how": "pinned",
+    "line": "The air is 95 percent carbon dioxide, much like on Venus. But there is hardly any of it.",
+    "t": 31.77,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA24542",
+    "shows": "Perseverance's Selfie with Ingenuity"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA22486",
+    "how": "pinned",
+    "line": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, and your sleeve would hardly move.",
+    "t": 34.08,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA22486",
+    "shows": "Curiosity's Dusty Selfie"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:119095",
+    "how": "pinned",
+    "line": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, and your sleeve would hardly move.",
+    "t": 37.45,
+    "creator": "jodywhiteley",
+    "url": "https://pixabay.com/videos/id-119095/",
+    "shows": "Mars, Martian landscape, dust storm, dust, rock, boulder, mountain, desert, planet, space,"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA26574",
+    "how": "pinned",
+    "line": "That is why the famous dust storms are weaker than the films show. The strongest winds reach about 60 miles an hour, and your sleeve would hardly move.",
+    "t": 40.82,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA26574",
+    "shows": "Dust Devil Photobombs Perseverance's Selfie"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:161162",
+    "how": "pinned",
+    "line": "Here is the number that matters. Water boils at body temperature when the pressure falls below about 63 millibars.",
+    "t": 44.18,
+    "creator": "choxyltd",
+    "url": "https://pixabay.com/videos/id-161162/",
+    "shows": "soap bubble, bubble, bubble blowing, bubble wand, hand, person, floating, iridescent, clos"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:105688",
+    "how": "pinned",
+    "line": "Here is the number that matters. Water boils at body temperature when the pressure falls below about 63 millibars.",
+    "t": 46.86,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-105688/",
+    "shows": "electric kettle, glass, water, boiling, bubble, heating, appliance, kitchen, kitchen appli"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:37712",
+    "how": "pinned",
+    "line": "Here is the number that matters. Water boils at body temperature when the pressure falls below about 63 millibars.",
+    "t": 49.53,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "p5",
+    "spec": "card:mars",
+    "how": "pinned",
+    "line": "Mars has six. So it does not just miss the safe line. It is ten times too thin.",
+    "t": 52.21,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p5",
+    "spec": "card:mars@2",
+    "how": "pinned",
+    "line": "Mars has six. So it does not just miss the safe line. It is ten times too thin.",
+    "t": 54.1,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:134308",
+    "how": "pinned",
+    "line": "Mars has six. So it does not just miss the safe line. It is ten times too thin.",
+    "t": 56.0,
+    "creator": "Ipolypoly",
+    "url": "https://pixabay.com/videos/id-134308/",
+    "shows": "galaxy, Milky-Way, star, starfield, outer-space, universe, astronomy, cosmos, nebula, cosm"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover",
+    "how": "pinned",
+    "line": "To your body, this is the vacuum chamber with a view. About 14 seconds, on ground that looks like Arizona.",
+    "t": 57.89,
+    "creator": "NASA/JPL-Caltech/ASU/MSSS",
+    "url": "https://images.nasa.gov/details/JPL-20211221-M2020f-0001-Explore_Mars_Jezero_Crater_with_NASAs_Perseverance_Rover",
+    "shows": "Explore Mars' Jezero Crater with NASA’s Perseverance Rover"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:387175",
+    "how": "pinned",
+    "line": "To your body, this is the vacuum chamber with a view. About 14 seconds, on ground that looks like Arizona.",
+    "t": 60.58,
+    "creator": "manfisco",
+    "url": "https://pixabay.com/videos/id-387175/",
+    "shows": "Mars, Martian landscape, Mars surface, rocky desert, boulder, rock, sand, red planet, extr"
+   },
+   {
+    "part": "p5",
+    "spec": "nasa:PIA19808",
+    "how": "pinned",
+    "line": "To your body, this is the vacuum chamber with a view. About 14 seconds, on ground that looks like Arizona.",
+    "t": 63.27,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA19808",
+    "shows": "Looking Up at Mars Rover Curiosity in Buckskin Selfie"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA19912",
+    "how": "pinned",
+    "line": "Mars, round two.",
+    "t": 0.0,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA19912",
+    "shows": "Mount Sharp Comes In Sharply"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:137085",
+    "how": "pinned",
+    "line": "We give you a pressure suit and air, but no heater. You have an afternoon.",
+    "t": 1.34,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-137085/",
+    "shows": "astronaut, spacesuit, spaceship, corridor, space station, planet, Earth, hatch, walking, s"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA24813",
+    "how": "pinned",
+    "line": "We give you a pressure suit and air, but no heater. You have an afternoon.",
+    "t": 3.54,
+    "creator": "NASA/JPL-Caltech/ASU/MSSS",
+    "url": "https://images.nasa.gov/details/PIA24813",
+    "shows": "Jezero Crater's Scarp A"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:38921",
+    "how": "pinned",
+    "line": "Then the Sun goes down. Thin air cannot hold the day's heat, and Mars can drop to minus 225 degrees.",
+    "t": 5.74,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-38921/",
+    "shows": "sunset, silhouette, person, solitude, desert, salt-flat, dry-land, horizon, landscape, sky"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:32082",
+    "how": "pinned",
+    "line": "Then the Sun goes down. Thin air cannot hold the day's heat, and Mars can drop to minus 225 degrees.",
+    "t": 8.5,
+    "creator": "Domianick",
+    "url": "https://pixabay.com/videos/id-32082/",
+    "shows": "winter, snow, blizzard, snowfall, wind, fog, forest, tree, bare-tree, woodland, landscape,"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA24461",
+    "how": "pinned",
+    "line": "Then the Sun goes down. Thin air cannot hold the day's heat, and Mars can drop to minus 225 degrees.",
+    "t": 11.26,
+    "creator": "NASA/JPL-Caltech/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA24461",
+    "shows": "Bright and Dark Dunes"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:234080",
+    "how": "pinned",
+    "line": "So the cold gets you second, on your very first night.",
+    "t": 14.02,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-234080/",
+    "shows": "Milky Way, star, night sky, galaxy, universe, space, astronomy, desert, dune, sandstone fo"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:186199",
+    "how": "pinned",
+    "line": "But Mars is the only planet where a round three makes sense. Say you have a warm house, a suit and enough food. What gets you then?",
+    "t": 17.44,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-186199/",
+    "shows": "Mars, planetary surface, space colony, Mars habitat, space outpost, construction crane, ro"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:31466",
+    "how": "pinned",
+    "line": "But Mars is the only planet where a round three makes sense. Say you have a warm house, a suit and enough food. What gets you then?",
+    "t": 20.29,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-31466/",
+    "shows": "camping, tent, campsite, forest, pine tree, night, campfire, wilderness, outdoors, adventu"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:110868",
+    "how": "pinned",
+    "line": "But Mars is the only planet where a round three makes sense. Say you have a warm house, a suit and enough food. What gets you then?",
+    "t": 23.14,
+    "creator": "tauhid1820",
+    "url": "https://pixabay.com/videos/id-110868/",
+    "shows": "Mars, planet, space, astronomy, solar-system, celestial-body, red-planet, rotation, rotati"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:160402",
+    "how": "pinned",
+    "line": "There is no thick air above you to stop radiation. The Curiosity rover measured about two thirds of a millisievert every day.",
+    "t": 25.98,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-160402/",
+    "shows": "Mars rover, robotic rover, Mars, space exploration, red planet, Martian surface, rocky ter"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA19808",
+    "how": "pinned",
+    "line": "There is no thick air above you to stop radiation. The Curiosity rover measured about two thirds of a millisievert every day.",
+    "t": 28.8,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA19808",
+    "shows": "Looking Up at Mars Rover Curiosity in Buckskin Selfie"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA20316",
+    "how": "pinned",
+    "line": "There is no thick air above you to stop radiation. The Curiosity rover measured about two thirds of a millisievert every day.",
+    "t": 31.61,
+    "creator": "NASA/JPL-Caltech/MSSS",
+    "url": "https://images.nasa.gov/details/PIA20316",
+    "shows": "Curiosity Self-Portrait at Martian Sand Dune"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:197974",
+    "how": "pinned",
+    "line": "That sounds tiny, and it never stops. After about four years you would pass one sievert.",
+    "t": 34.42,
+    "creator": "EnchantedStudios",
+    "url": "https://pixabay.com/videos/id-197974/",
+    "shows": "calendar, desk calendar, spiral binding, calendar page, month, March, August, page turning"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:359952",
+    "how": "pinned",
+    "line": "That sounds tiny, and it never stops. After about four years you would pass one sievert.",
+    "t": 36.4,
+    "creator": "iniesta44",
+    "url": "https://pixabay.com/videos/id-359952/",
+    "shows": "industrial facility, pipe, valve, radiation, radioactive, warning sign, hazard, leak, nucl"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:197976",
+    "how": "pinned",
+    "line": "That sounds tiny, and it never stops. After about four years you would pass one sievert.",
+    "t": 38.37,
+    "creator": "EnchantedStudios",
+    "url": "https://pixabay.com/videos/id-197976/",
+    "shows": "calendar, date, day, schedule, planner, countdown, time, time-passing, crossed-off, markin"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:49809",
+    "how": "pinned",
+    "line": "A dose like that is linked to about a five percent higher risk of dying from cancer.",
+    "t": 40.35,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-49809/",
+    "shows": "doctor, radiologist, brain, MRI, brain scan, medical imaging, diagnosis, healthcare, hospi"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:139040",
+    "how": "pinned",
+    "line": "A dose like that is linked to about a five percent higher risk of dying from cancer.",
+    "t": 42.19,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-139040/",
+    "shows": "Chernobyl, Ukraine, control room, nuclear power plant, abandoned, reactor, control panel, "
+   },
+   {
+    "part": "p6",
+    "spec": "pb:262188",
+    "how": "pinned",
+    "line": "A dose like that is linked to about a five percent higher risk of dying from cancer.",
+    "t": 44.04,
+    "creator": "Kost9n4",
+    "url": "https://pixabay.com/videos/id-262188/",
+    "shows": "microscope, laboratory, scientist, biology, research, experiment, petri-dish, glass-dish, "
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA11181",
+    "how": "pinned",
+    "line": "And do not lick the ground. The soil holds salts called perchlorates, which disturb your thyroid, the gland that helps set the speed of your body.",
+    "t": 45.88,
+    "creator": "NASA/JPL-Caltech/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA11181",
+    "shows": "Dunes in Northern Summer"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:127428",
+    "how": "pinned",
+    "line": "And do not lick the ground. The soil holds salts called perchlorates, which disturb your thyroid, the gland that helps set the speed of your body.",
+    "t": 48.99,
+    "creator": "samirsmier",
+    "url": "https://pixabay.com/videos/id-127428/",
+    "shows": "Mars, Martian landscape, red planet, rocky terrain, rock formation, balancing rock, erosio"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:57691",
+    "how": "pinned",
+    "line": "And do not lick the ground. The soil holds salts called perchlorates, which disturb your thyroid, the gland that helps set the speed of your body.",
+    "t": 52.09,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-57691/",
+    "shows": "blood vessel, circulatory system, vascular system, human body, anatomy, artery, vein, capi"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:326934",
+    "how": "pinned",
+    "line": "So on Mars the first killer takes seconds, the second takes a night, and the third takes years.",
+    "t": 55.2,
+    "creator": "Solarselle77",
+    "url": "https://pixabay.com/videos/id-326934/",
+    "shows": "hourglass, sand, time, falling, flow, grain, macro, close-up, timer, passage-of-time, pati"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:208206",
+    "how": "pinned",
+    "line": "So on Mars the first killer takes seconds, the second takes a night, and the third takes years.",
+    "t": 57.35,
+    "creator": "Vlad_Aivazovsky",
+    "url": "https://pixabay.com/videos/id-208206/",
+    "shows": "Mars, planet, space, astronomy, celestial-body, red-planet, surface, crater, shadow, rotat"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA00407",
+    "how": "pinned",
+    "line": "So on Mars the first killer takes seconds, the second takes a night, and the third takes years.",
+    "t": 59.49,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00407",
+    "shows": "Global Color Views of Mars"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:149029",
+    "how": "pinned",
+    "line": "That is why people keep looking at it. On every planet after this one, round two is already the end.",
+    "t": 61.64,
+    "creator": "ManiMk",
+    "url": "https://pixabay.com/videos/id-149029/",
+    "shows": "Mars, planet, space, universe, astronomy, solar system, red planet, celestial body, rotati"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:150605",
+    "how": "pinned",
+    "line": "That is why people keep looking at it. On every planet after this one, round two is already the end.",
+    "t": 63.92,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-150605/",
+    "shows": "astronaut, spacesuit, walking, Mars, red planet, space exploration, outer space, science f"
+   },
+   {
+    "part": "p6",
+    "spec": "pb:15298",
+    "how": "pinned",
+    "line": "That is why people keep looking at it. On every planet after this one, round two is already the end.",
+    "t": 66.2,
+    "creator": "RPXStudio",
+    "url": "https://pixabay.com/videos/id-15298/",
+    "shows": "Mars, red planet, planet, space, astronomy, solar system, Sun, starfield, rotation, rotati"
+   },
+   {
+    "part": "p6",
+    "spec": "nasa:PIA04866",
+    "how": "pinned",
+    "line": "From here on, there is no ground to stand on.",
+    "t": 68.49,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA04866",
+    "shows": "Cassini Jupiter Portrait"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA01384",
+    "how": "pinned",
+    "line": "Jupiter, the endless fall.",
+    "t": 0.0,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01384",
+    "shows": "Jupiter Great Red Spot, Voyager 1"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA04866",
+    "how": "pinned",
+    "line": "Jupiter tries to get you before you even arrive. It is wrapped in belts of trapped radiation.",
+    "t": 1.85,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA04866",
+    "shows": "Cassini Jupiter Portrait"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA01081",
+    "how": "pinned",
+    "line": "Jupiter tries to get you before you even arrive. It is wrapped in belts of trapped radiation.",
+    "t": 3.9,
+    "creator": "NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA01081",
+    "shows": "Color Mosaic and Active Volcanic Plumes on Io",
+    "warn": "same"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA21771",
+    "how": "pinned",
+    "line": "Jupiter tries to get you before you even arrive. It is wrapped in belts of trapped radiation.",
+    "t": 5.94,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/PIA21771",
+    "shows": "Artist's concept: Juno Over Jupiter's South Pole (Illustration)"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA19048",
+    "how": "pinned",
+    "line": "The European Space Agency says an astronaut on its moon Europa would take a deadly dose within hours.",
+    "t": 7.99,
+    "creator": "NASA/JPL-Caltech/SETI Institute",
+    "url": "https://images.nasa.gov/details/PIA19048",
+    "shows": "Europa Stunning Surface"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:350577",
+    "how": "pinned",
+    "line": "The European Space Agency says an astronaut on its moon Europa would take a deadly dose within hours.",
+    "t": 10.52,
+    "creator": "nactivi",
+    "url": "https://pixabay.com/videos/id-350577/",
+    "shows": "Europa, Jupiter, moon, icy moon, astronomy, outer space, solar system, celestial body, ice"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA03451",
+    "how": "pinned",
+    "line": "The European Space Agency says an astronaut on its moon Europa would take a deadly dose within hours.",
+    "t": 13.05,
+    "creator": "NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA03451",
+    "shows": "Cassini Farewell to Jupiter",
+    "warn": "dark"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:101792",
+    "how": "pinned",
+    "line": "So we will be kind. The door opens below all that, inside the clouds, where the pressure is the same as at home.",
+    "t": 15.59,
+    "creator": "Ceos_Stock",
+    "url": "https://pixabay.com/videos/id-101792/",
+    "shows": "Jupiter, spacecraft, space probe, planet, gas giant, solar system, space, astronomy, space"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:6714",
+    "how": "pinned",
+    "line": "So we will be kind. The door opens below all that, inside the clouds, where the pressure is the same as at home.",
+    "t": 18.13,
+    "creator": "tv84",
+    "url": "https://pixabay.com/videos/id-6714/",
+    "shows": "door, open-door, doorway, light, bright-light, darkness, wooden-door, interior, threshold,"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:111179",
+    "how": "pinned",
+    "line": "So we will be kind. The door opens below all that, inside the clouds, where the pressure is the same as at home.",
+    "t": 20.67,
+    "creator": "RuslanSikunov",
+    "url": "https://pixabay.com/videos/id-111179/",
+    "shows": "cloud, cumulus cloud, cloudscape, sky, blue sky, white, blue, weather, nature, landscape, "
+   },
+   {
+    "part": "p7",
+    "spec": "pb:185273",
+    "how": "pinned",
+    "line": "Nothing crushes you, and nothing boils. It is about minus 160 degrees, already colder than Antarctica has ever been.",
+    "t": 23.22,
+    "creator": "santosjesus90",
+    "url": "https://pixabay.com/videos/id-185273/",
+    "shows": "penguin, emperor penguin, penguin chick, bird, seabird, colony, Antarctica, glacier, icebe"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:53906",
+    "how": "pinned",
+    "line": "Nothing crushes you, and nothing boils. It is about minus 160 degrees, already colder than Antarctica has ever been.",
+    "t": 26.24,
+    "creator": "spalla67",
+    "url": "https://pixabay.com/videos/id-53906/",
+    "shows": "iceberg, Antarctica, glacier, ice, sea, ocean, water, polar, frozen, cold, snow, mountain,"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:27983",
+    "how": "pinned",
+    "line": "Nothing crushes you, and nothing boils. It is about minus 160 degrees, already colder than Antarctica has ever been.",
+    "t": 29.25,
+    "creator": "dcpweb",
+    "url": "https://pixabay.com/videos/id-27983/",
+    "shows": "iceberg, ice, glacier, polar landscape, frozen ocean, reflection, ice mountain, snow, wint"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:9825",
+    "how": "pinned",
+    "line": "And there is no floor. You are falling, and gravity pulls more than twice as hard as on Earth.",
+    "t": 32.27,
+    "creator": "ZenJoe",
+    "url": "https://pixabay.com/videos/id-9825/",
+    "shows": "cloud, sky, blue-sky, white-cloud, gray-cloud, cumulus, cloudscape, timelapse, motion, nat"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:64767",
+    "how": "pinned",
+    "line": "And there is no floor. You are falling, and gravity pulls more than twice as hard as on Earth.",
+    "t": 35.25,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-64767/",
+    "shows": "cloud, cumulus, cloudscape, sky, atmosphere, weather, daytime, nature, outdoors, fluffy, w"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:187138",
+    "how": "pinned",
+    "line": "You breathe in. What you get is almost pure hydrogen and helium, with no oxygen for your blood to pick up.",
+    "t": 38.23,
+    "creator": "Matias_Luge",
+    "url": "https://pixabay.com/videos/id-187138/",
+    "shows": "pilot, aviator, cockpit, aircraft, flight, oxygen mask, flight goggles, flight helmet, lea"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:353619",
+    "how": "pinned",
+    "line": "You breathe in. What you get is almost pure hydrogen and helium, with no oxygen for your blood to pick up.",
+    "t": 40.67,
+    "creator": "u_rm7f18f82s",
+    "url": "https://pixabay.com/videos/id-353619/",
+    "shows": "red blood cell, blood cell, bloodstream, blood, cell, circulation, blood vessel, microscop"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:21617",
+    "how": "pinned",
+    "line": "You breathe in. What you get is almost pure hydrogen and helium, with no oxygen for your blood to pick up.",
+    "t": 43.11,
+    "creator": "allinonemovie",
+    "url": "https://pixabay.com/videos/id-21617/",
+    "shows": "red blood cell, bloodstream, artery, blood vessel, circulation, flow, human body, anatomy,"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:94427",
+    "how": "pinned",
+    "line": "Doctors have tested what that does. Volunteers took deep breaths of a gas with no oxygen in it, and they passed out after 17 to 20 seconds.",
+    "t": 45.56,
+    "creator": "faizanhanif1414",
+    "url": "https://pixabay.com/videos/id-94427/",
+    "shows": "doctor, patient, medical consultation, healthcare, clinic, hospital, physician, woman, con"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:61292",
+    "how": "pinned",
+    "line": "Doctors have tested what that does. Volunteers took deep breaths of a gas with no oxygen in it, and they passed out after 17 to 20 seconds.",
+    "t": 49.0,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-61292/",
+    "shows": "man, beard, bald, breathing, breath, exhale, portrait, face, gaze, black background, dark,"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:7416",
+    "how": "pinned",
+    "line": "Doctors have tested what that does. Volunteers took deep breaths of a gas with no oxygen in it, and they passed out after 17 to 20 seconds.",
+    "t": 52.45,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-7416/",
+    "shows": "clock, gear, clockwork, time, mechanism, cogwheel, animation, rotation, ticking, dial, clo"
+   },
+   {
+    "part": "p7",
+    "spec": "card:gas",
+    "how": "pinned",
+    "line": "Look at that number. In the vacuum chamber it was 14.",
+    "t": 55.9,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, size"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:15522",
+    "how": "pinned",
+    "line": "It is close, because it is the same problem. Your brain runs on the oxygen already in your blood, and that supply is only seconds long.",
+    "t": 59.54,
+    "creator": "QuoteMyLab",
+    "url": "https://pixabay.com/videos/id-15522/",
+    "shows": "neuron, nerve cell, neural network, dendrite, axon, synapse, brain, nervous system, neuros"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:26799",
+    "how": "pinned",
+    "line": "It is close, because it is the same problem. Your brain runs on the oxygen already in your blood, and that supply is only seconds long.",
+    "t": 62.63,
+    "creator": "motionstock",
+    "url": "https://pixabay.com/videos/id-26799/",
+    "shows": "red blood cell, erythrocyte, bloodstream, blood vessel, vein, blood flow, circulation, 3D "
+   },
+   {
+    "part": "p7",
+    "spec": "pb:131701",
+    "how": "pinned",
+    "line": "It is close, because it is the same problem. Your brain runs on the oxygen already in your blood, and that supply is only seconds long.",
+    "t": 65.71,
+    "creator": "RavendraSingh",
+    "url": "https://pixabay.com/videos/id-131701/",
+    "shows": "red blood cell, erythrocyte, blood cell, blood, cell, biconcave, microscopic, biology, med"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:113440",
+    "how": "pinned",
+    "line": "So on the planet with more air than any other, you pass out in under 20 seconds, for want of a single breath.",
+    "t": 68.8,
+    "creator": "11514282",
+    "url": "https://pixabay.com/videos/id-113440/",
+    "shows": "Jupiter, planet, gas giant, Great Red Spot, solar system, Milky Way, galaxy, star, starfie"
+   },
+   {
+    "part": "p7",
+    "spec": "pb:160398",
+    "how": "pinned",
+    "line": "So on the planet with more air than any other, you pass out in under 20 seconds, for want of a single breath.",
+    "t": 71.29,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-160398/",
+    "shows": "Jupiter, planet, gas giant, rotation, space, universe, cosmos, astronomy, solar system, Gr"
+   },
+   {
+    "part": "p7",
+    "spec": "nasa:PIA02873",
+    "how": "pinned",
+    "line": "So on the planet with more air than any other, you pass out in under 20 seconds, for want of a single breath.",
+    "t": 73.78,
+    "creator": "NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA02873",
+    "shows": "High Resolution Globe of Jupiter"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:PIA02873",
+    "how": "pinned",
+    "line": "Jupiter, round two.",
+    "t": 0.0,
+    "creator": "NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA02873",
+    "shows": "High Resolution Globe of Jupiter"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:25780",
+    "how": "pinned",
+    "line": "Now you have oxygen, and you keep falling. And something odd happens. It gets warmer.",
+    "t": 1.55,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-25780/",
+    "shows": "cloud, sky, sun, sunlight, sunbeam, cloudscape, cumulus, storm cloud, overcast, weather, a"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:158384",
+    "how": "pinned",
+    "line": "Now you have oxygen, and you keep falling. And something odd happens. It gets warmer.",
+    "t": 3.48,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-158384/",
+    "shows": "sky, cloud, cumulus cloud, cloudscape, blue sky, white cloud, cloud movement, drifting, wi"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:199558",
+    "how": "pinned",
+    "line": "Now you have oxygen, and you keep falling. And something odd happens. It gets warmer.",
+    "t": 5.41,
+    "creator": "skarletmotion",
+    "url": "https://pixabay.com/videos/id-199558/",
+    "shows": "abstract, bokeh, particle, sparkle, light, golden, glowing, dust, glitter, shimmer, twinkl"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:ARC-1989-AC89-0146-1",
+    "how": "pinned",
+    "line": "In 1995 a NASA probe fell this way, and it kept taking the temperature.",
+    "t": 7.34,
+    "creator": "NASA/ARC",
+    "url": "https://images.nasa.gov/details/ARC-1989-AC89-0146-1",
+    "shows": "Artist's concept: ARC-1989-AC89-0146-1"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:ARC-1989-AC89-0146-2",
+    "how": "pinned",
+    "line": "In 1995 a NASA probe fell this way, and it kept taking the temperature.",
+    "t": 9.24,
+    "creator": "NASA/ARC",
+    "url": "https://images.nasa.gov/details/ARC-1989-AC89-0146-2",
+    "shows": "Artist's concept: ARC-1989-AC89-0146-2"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:34517",
+    "how": "pinned",
+    "line": "In 1995 a NASA probe fell this way, and it kept taking the temperature.",
+    "t": 11.14,
+    "creator": "JuliusH",
+    "url": "https://pixabay.com/videos/id-34517/",
+    "shows": "Jupiter, planet, gas-giant, space, solar-system, spacecraft, probe, satellite, orbit, moon"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:168788",
+    "how": "pinned",
+    "line": "At 22 times Earth's pressure it was over 300 degrees Fahrenheit.",
+    "t": 13.05,
+    "creator": "MasterTux",
+    "url": "https://pixabay.com/videos/id-168788/",
+    "shows": "thermometer, temperature, heat, hot-weather, sun, sunlight, blue-sky, cloud, heatwave, sum"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:209885",
+    "how": "pinned",
+    "line": "At 22 times Earth's pressure it was over 300 degrees Fahrenheit.",
+    "t": 14.76,
+    "creator": "indiecoffeezip",
+    "url": "https://pixabay.com/videos/id-209885/",
+    "shows": "amplifier, audio, VU meter, analog, hi-fi, stereo, sound level, needle, gauge, dial, vinta"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:168788",
+    "how": "held",
+    "line": "At 22 times Earth's pressure it was over 300 degrees Fahrenheit.",
+    "t": 16.47,
+    "creator": "MasterTux",
+    "url": "https://pixabay.com/videos/id-168788/",
+    "shows": "thermometer, temperature, heat, hot-weather, sun, sunlight, blue-sky, cloud, heatwave, sum"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:22441",
+    "how": "pinned",
+    "line": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature. We worked out where.",
+    "t": 18.18,
+    "creator": "victorsteep",
+    "url": "https://pixabay.com/videos/id-22441/",
+    "shows": "sky, cloud, sun, sunlight, golden, orange, glow, atmosphere, nature, weather, cloudscape, "
+   },
+   {
+    "part": "p8",
+    "spec": "pb:204006",
+    "how": "pinned",
+    "line": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature. We worked out where.",
+    "t": 20.59,
+    "creator": "D-GM",
+    "url": "https://pixabay.com/videos/id-204006/",
+    "shows": "cloud, sky, sunset, golden-hour, cloudscape, aerial-view, sunlight, horizon, cumulus, dram"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:20122",
+    "how": "pinned",
+    "line": "So somewhere between the freezing top and that oven, there has to be a layer at room temperature. We worked out where.",
+    "t": 23.01,
+    "creator": "FeFoe",
+    "url": "https://pixabay.com/videos/id-20122/",
+    "shows": "student, studying, mathematics, calculator, calculation, pencil, worksheet, paper, documen"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:130236",
+    "how": "pinned",
+    "line": "It is where the pressure is six or seven times what you know. A scuba diver feels that about 180 feet down.",
+    "t": 25.42,
+    "creator": "RizqiPandu",
+    "url": "https://pixabay.com/videos/id-130236/",
+    "shows": "whale shark, shark, diver, scuba diving, underwater, ocean, marine life, wildlife, giant, "
+   },
+   {
+    "part": "p8",
+    "spec": "pb:314749",
+    "how": "pinned",
+    "line": "It is where the pressure is six or seven times what you know. A scuba diver feels that about 180 feet down.",
+    "t": 28.08,
+    "creator": "Anothai_Bakery",
+    "url": "https://pixabay.com/videos/id-314749/",
+    "shows": "scuba-diver, underwater, scuba-diving, ocean, sea, rocky-reef, seabed, blue-water, diving-"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:248",
+    "how": "pinned",
+    "line": "It is where the pressure is six or seven times what you know. A scuba diver feels that about 180 feet down.",
+    "t": 30.73,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-248/",
+    "shows": "scuba diving, scuba diver, cave diving, underwater cave, underwater, ocean, diver, diving,"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:1469",
+    "how": "pinned",
+    "line": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers have worked in.",
+    "t": 33.39,
+    "creator": "Prawny",
+    "url": "https://pixabay.com/videos/id-1469/",
+    "shows": "smoke, orange, red, black, abstract, background, animation, motion, plasma, flame, fire, f"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:9825",
+    "how": "pinned",
+    "line": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers have worked in.",
+    "t": 35.63,
+    "creator": "ZenJoe",
+    "url": "https://pixabay.com/videos/id-9825/",
+    "shows": "cloud, sky, blue-sky, white-cloud, gray-cloud, cumulus, cloudscape, timelapse, motion, nat"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:64759",
+    "how": "pinned",
+    "line": "So for a few minutes, falling through Jupiter, you would be warm, under a pressure that divers have worked in.",
+    "t": 37.87,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-64759/",
+    "shows": "cloud, cumulus, sky, cloudscape, fluffy, white, blue, weather, atmosphere, nature, daytime"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:262905",
+    "how": "pinned",
+    "line": "It does not last. Every mile down is hotter than the one before.",
+    "t": 40.1,
+    "creator": "conghuynh8",
+    "url": "https://pixabay.com/videos/id-262905/",
+    "shows": "volcano, eruption, lava, crater, molten rock, magma, lava flow, active volcano, volcanic l"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:206890",
+    "how": "pinned",
+    "line": "It does not last. Every mile down is hotter than the one before.",
+    "t": 42.25,
+    "creator": "alandsmann",
+    "url": "https://pixabay.com/videos/id-206890/",
+    "shows": "fire, flame, fireplace, wood, log, burning, ember, heat, cozy, hearth, flicker, orange, ye"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:PIA04866",
+    "how": "pinned",
+    "line": "You might even fall through the Great Red Spot, a storm wider than the whole Earth, with winds past 400 miles an hour. That is still not what stops you.",
+    "t": 44.4,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA04866",
+    "shows": "Cassini Jupiter Portrait"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:160178",
+    "how": "pinned",
+    "line": "You might even fall through the Great Red Spot, a storm wider than the whole Earth, with winds past 400 miles an hour. That is still not what stops you.",
+    "t": 47.99,
+    "creator": "BrunoMagic",
+    "url": "https://pixabay.com/videos/id-160178/",
+    "shows": "Jupiter, planet, gas giant, space, astronomy, solar system, universe, starfield, Great Red"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:107336",
+    "how": "pinned",
+    "line": "You might even fall through the Great Red Spot, a storm wider than the whole Earth, with winds past 400 miles an hour. That is still not what stops you.",
+    "t": 51.59,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-107336/",
+    "shows": "storm cloud, dark cloud, sky, weather, forest silhouette, treeline, sunset, timelapse, clo"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:1154",
+    "how": "pinned",
+    "line": "And there is no bottom to hit. NASA says a spacecraft would have nowhere to land. It would just be crushed, melted and turned to gas.",
+    "t": 55.19,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-1154/",
+    "shows": "cloud, cloudscape, sky, cumulus, cloud formation, cloud movement, weather, atmosphere, met"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:165041",
+    "how": "pinned",
+    "line": "And there is no bottom to hit. NASA says a spacecraft would have nowhere to land. It would just be crushed, melted and turned to gas.",
+    "t": 58.07,
+    "creator": "Gylfi",
+    "url": "https://pixabay.com/videos/id-165041/",
+    "shows": "volcano, lava, lava-field, volcanic-rock, basalt, landscape, Iceland, geology, nature, sol"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:234084",
+    "how": "pinned",
+    "line": "And there is no bottom to hit. NASA says a spacecraft would have nowhere to land. It would just be crushed, melted and turned to gas.",
+    "t": 60.95,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-234084/",
+    "shows": "volcano, lava, lava flow, eruption, Iceland, aerial view, volcanic rock, magma, smoke, fis"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:ARC-1995-ACD95-0126",
+    "how": "pinned",
+    "line": "The probe sent data for 58 minutes before it fell silent. It was built for this fall. You were not.",
+    "t": 63.83,
+    "creator": "NASA/ARC/Don Davis",
+    "url": "https://images.nasa.gov/details/ARC-1995-ACD95-0126",
+    "shows": "Artist's concept: ARC-1995-ACD95-0126"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:118787",
+    "how": "pinned",
+    "line": "The probe sent data for 58 minutes before it fell silent. It was built for this fall. You were not.",
+    "t": 66.04,
+    "creator": "mootlak",
+    "url": "https://pixabay.com/videos/id-118787/",
+    "shows": "cassette recorder, cassette, cassette player, audio cassette, vintage, retro, nostalgia, a"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:58013",
+    "how": "pinned",
+    "line": "The probe sent data for 58 minutes before it fell silent. It was built for this fall. You were not.",
+    "t": 68.24,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-58013/",
+    "shows": "analog television, static, screen, signal, interference, glitch, visual noise, scanline, b"
+   },
+   {
+    "part": "p8",
+    "spec": "pb:219833",
+    "how": "pinned",
+    "line": "On Jupiter, round two is an oven that you fall into.",
+    "t": 70.45,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-219833/",
+    "shows": "volcano, lava, lava flow, eruption, magma, crater, fissure, smoke, glowing, aerial, drone,"
+   },
+   {
+    "part": "p8",
+    "spec": "nasa:PIA21046",
+    "how": "pinned",
+    "line": "The next planet looks calmer. It is not.",
+    "t": 74.04,
+    "creator": "NASA/JPL-Caltech/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA21046",
+    "shows": "Saturn, Approaching Northern Summer"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:GSFC_20181217_Saturn_m12672_Rings",
+    "how": "pinned",
+    "line": "Saturn, the quiet one.",
+    "t": 0.0,
+    "creator": "NASA/Goddard Space Flight Center",
+    "url": "https://images.nasa.gov/details/GSFC_20181217_Saturn_m12672_Rings",
+    "shows": "Artist's concept: Saturn's Rings Are Disappearing",
+    "warn": "dark"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA11667",
+    "how": "pinned",
+    "line": "Saturn is the planet people would pick for the view.",
+    "t": 1.61,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA11667",
+    "shows": "The Rite of Spring"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA21628",
+    "how": "pinned",
+    "line": "Open the door a little too early, and you are in the rings. They look solid, but they are pieces of ice and rock, most of them between a grain of dust and a house in size.",
+    "t": 4.53,
+    "creator": "NASA/JPL-Caltech/SSI",
+    "url": "https://images.nasa.gov/details/PIA21628",
+    "shows": "Colorful Structure at Fine Scales"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:389190",
+    "how": "pinned",
+    "line": "Open the door a little too early, and you are in the rings. They look solid, but they are pieces of ice and rock, most of them between a grain of dust and a house in size.",
+    "t": 8.36,
+    "creator": "CosmicVoyage",
+    "url": "https://pixabay.com/videos/id-389190/",
+    "shows": "Saturn, planet, gas giant, planetary ring, ring, spacecraft, space probe, space exploratio"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA11142",
+    "how": "pinned",
+    "line": "Open the door a little too early, and you are in the rings. They look solid, but they are pieces of ice and rock, most of them between a grain of dust and a house in size.",
+    "t": 12.18,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA11142",
+    "shows": "A Full Sweep of Saturn Rings"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:215697",
+    "how": "pinned",
+    "line": "There is no air up there, so that would be the 14 seconds again. We aim lower, where the pressure feels like home.",
+    "t": 16.01,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-215697/",
+    "shows": "nebula, space, universe, star, starfield, galaxy, deep space, interstellar, cosmic dust, b"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:134308",
+    "how": "pinned",
+    "line": "There is no air up there, so that would be the 14 seconds again. We aim lower, where the pressure feels like home.",
+    "t": 18.39,
+    "creator": "Ipolypoly",
+    "url": "https://pixabay.com/videos/id-134308/",
+    "shows": "galaxy, Milky-Way, star, starfield, outer-space, universe, astronomy, cosmos, nebula, cosm"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:111179",
+    "how": "pinned",
+    "line": "There is no air up there, so that would be the 14 seconds again. We aim lower, where the pressure feels like home.",
+    "t": 20.77,
+    "creator": "RuslanSikunov",
+    "url": "https://pixabay.com/videos/id-111179/",
+    "shows": "cloud, cumulus cloud, cloudscape, sky, blue sky, white, blue, weather, nature, landscape, "
+   },
+   {
+    "part": "p9",
+    "spec": "pb:119600",
+    "how": "pinned",
+    "line": "Your body feels strangely normal. Even the pull is close to what you know on Earth.",
+    "t": 23.16,
+    "creator": "terryvalle",
+    "url": "https://pixabay.com/videos/id-119600/",
+    "shows": "fishing, angler, fishing rod, lake, forest, pine tree, shoreline, reflection, calm water, "
+   },
+   {
+    "part": "p9",
+    "spec": "pb:133435",
+    "how": "pinned",
+    "line": "Your body feels strangely normal. Even the pull is close to what you know on Earth.",
+    "t": 25.81,
+    "creator": "Marsel_beijing",
+    "url": "https://pixabay.com/videos/id-133435/",
+    "shows": "sea, water, stand-up-paddleboarding, paddleboard, paddle, person, group, wading, wave, sho"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:151214",
+    "how": "pinned",
+    "line": "But the thermometer says minus 218 degrees, and the winds near the equator blow at up to about 1,100 miles an hour.",
+    "t": 28.47,
+    "creator": "FilmujeDlaWas",
+    "url": "https://pixabay.com/videos/id-151214/",
+    "shows": "conifer, evergreen tree, snow, winter, branch, snowfall, falling snow, snow-covered, shaki"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:3127",
+    "how": "pinned",
+    "line": "But the thermometer says minus 218 degrees, and the winds near the equator blow at up to about 1,100 miles an hour.",
+    "t": 31.75,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-3127/",
+    "shows": "black, black screen, black background, blank screen, darkness, empty frame, solid black, b",
+    "warn": "dark"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:22070",
+    "how": "pinned",
+    "line": "But the thermometer says minus 218 degrees, and the winds near the equator blow at up to about 1,100 miles an hour.",
+    "t": 35.02,
+    "creator": "eyesonjason",
+    "url": "https://pixabay.com/videos/id-22070/",
+    "shows": "tornado, twister, funnel-cloud, storm, thunderstorm, severe-weather, extreme-weather, stor"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:283426",
+    "how": "pinned",
+    "line": "You might think the wind is the killer. But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
+    "t": 38.29,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-283426/",
+    "shows": "storm, storm cloud, cumulonimbus, dramatic sky, cloud, rain, rainstorm, weather, severe we"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:234784",
+    "how": "pinned",
+    "line": "You might think the wind is the killer. But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
+    "t": 41.05,
+    "creator": "TRAPHITHO",
+    "url": "https://pixabay.com/videos/id-234784/",
+    "shows": "fog, mist, mountain, forest, tree, ridge, cloud, black-and-white, monochrome, landscape, w"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:122448",
+    "how": "pinned",
+    "line": "You might think the wind is the killer. But wind only hurts when you stand against it. A tree breaks because its roots hold it still.",
+    "t": 43.82,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-122448/",
+    "shows": "palm tree, palm, tropical, tree, palm frond, leaf, wind, breeze, swaying, blue sky, sunny,"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:3258",
+    "how": "pinned",
+    "line": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf, while the whole sky carries you around the planet.",
+    "t": 46.58,
+    "creator": "Aleksandar1980",
+    "url": "https://pixabay.com/videos/id-3258/",
+    "shows": "tree, leaf, wind, foliage, tree-canopy, branch, green, sky, blue-sky, sunlight, nature, la"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:25780",
+    "how": "pinned",
+    "line": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf, while the whole sky carries you around the planet.",
+    "t": 49.78,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-25780/",
+    "shows": "cloud, sky, sun, sunlight, sunbeam, cloudscape, cumulus, storm cloud, overcast, weather, a"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:204006",
+    "how": "pinned",
+    "line": "Here nothing holds you still. After a short, violent moment you move with the wind, like a leaf, while the whole sky carries you around the planet.",
+    "t": 52.98,
+    "creator": "D-GM",
+    "url": "https://pixabay.com/videos/id-204006/",
+    "shows": "cloud, sky, sunset, golden-hour, cloudscape, aerial-view, sunlight, horizon, cumulus, dram"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:129938",
+    "how": "pinned",
+    "line": "So the wind does not win. The missing oxygen does. Less than 20 seconds, and the most beautiful view in the solar system fades out.",
+    "t": 56.18,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-129938/",
+    "shows": "Saturn, ring, planetary ring, space, planet, gas giant, solar system, astronomy, celestial"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:366577",
+    "how": "pinned",
+    "line": "So the wind does not win. The missing oxygen does. Less than 20 seconds, and the most beautiful view in the solar system fades out.",
+    "t": 59.17,
+    "creator": "u_85dgjv6xtc",
+    "url": "https://pixabay.com/videos/id-366577/",
+    "shows": "unconscious man, fallen man, man, collapse, unresponsive, wooden floor, hand, palm, indoor"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA21046",
+    "how": "pinned",
+    "line": "So the wind does not win. The missing oxygen does. Less than 20 seconds, and the most beautiful view in the solar system fades out.",
+    "t": 62.16,
+    "creator": "NASA/JPL-Caltech/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA21046",
+    "shows": "Saturn, Approaching Northern Summer"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:27983",
+    "how": "pinned",
+    "line": "Give yourself oxygen, and the cold takes over. It is 90 degrees colder than the coldest air ever measured on Earth, and the fall strips the warmth from you even faster.",
+    "t": 65.15,
+    "creator": "dcpweb",
+    "url": "https://pixabay.com/videos/id-27983/",
+    "shows": "iceberg, ice, glacier, polar landscape, frozen ocean, reflection, ice mountain, snow, wint"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:327101",
+    "how": "pinned",
+    "line": "Give yourself oxygen, and the cold takes over. It is 90 degrees colder than the coldest air ever measured on Earth, and the fall strips the warmth from you even faster.",
+    "t": 68.94,
+    "creator": "NguyenTham_NTB",
+    "url": "https://pixabay.com/videos/id-327101/",
+    "shows": "penguin, gentoo penguin, seabird, wildlife, animal, Antarctica, snow, ice, glacier, mounta"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:190370",
+    "how": "pinned",
+    "line": "Give yourself oxygen, and the cold takes over. It is 90 degrees colder than the coldest air ever measured on Earth, and the fall strips the warmth from you even faster.",
+    "t": 72.73,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-190370/",
+    "shows": "icicle, snow, frost, evergreen, conifer, winter, meltwater, droplet, thaw, ice, branch, ne"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:64767",
+    "how": "pinned",
+    "line": "Give yourself a warm suit, and you fall on, into the same rising heat and pressure as on Jupiter.",
+    "t": 76.51,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-64767/",
+    "shows": "cloud, cumulus, cloudscape, sky, atmosphere, weather, daytime, nature, outdoors, fluffy, w"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:199558",
+    "how": "pinned",
+    "line": "Give yourself a warm suit, and you fall on, into the same rising heat and pressure as on Jupiter.",
+    "t": 78.71,
+    "creator": "skarletmotion",
+    "url": "https://pixabay.com/videos/id-199558/",
+    "shows": "abstract, bokeh, particle, sparkle, light, golden, glowing, dust, glitter, shimmer, twinkl"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:35094",
+    "how": "pinned",
+    "line": "Give yourself a warm suit, and you fall on, into the same rising heat and pressure as on Jupiter.",
+    "t": 80.9,
+    "creator": "JuliusH",
+    "url": "https://pixabay.com/videos/id-35094/",
+    "shows": "submarine, U-boat, underwater, ocean, sea, naval vessel, military, silhouette, animation, "
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA21440",
+    "how": "pinned",
+    "line": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose, to protect its icy moons from a crash.",
+    "t": 83.1,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/PIA21440",
+    "shows": "Artist's concept: Cassini versus Saturn Illustration"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA22767",
+    "how": "pinned",
+    "line": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose, to protect its icy moons from a crash.",
+    "t": 86.71,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/PIA22767",
+    "shows": "Artist's concept: Grand Finale: Cassini in the Gap (Illustration)"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA06254",
+    "how": "pinned",
+    "line": "We have even watched something go this way. In 2017 NASA steered the Cassini spacecraft into Saturn on purpose, to protect its icy moons from a crash.",
+    "t": 90.32,
+    "creator": "NASA/JPL/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA06254",
+    "shows": "Zooming In On Enceladus Mosaic"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA17172",
+    "how": "pinned",
+    "line": "Cassini had studied the planet for 13 years. Then it became part of it.",
+    "t": 93.94,
+    "creator": "NASA/JPL-Caltech/SSI",
+    "url": "https://images.nasa.gov/details/PIA17172",
+    "shows": "The Day the Earth Smiled"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:124488",
+    "how": "pinned",
+    "line": "Cassini had studied the planet for 13 years. Then it became part of it.",
+    "t": 96.39,
+    "creator": "AdisResic",
+    "url": "https://pixabay.com/videos/id-124488/",
+    "shows": "Saturn, planet, ring, space, star, moon, asteroid, spacecraft, solar system, orbit, astron",
+    "warn": "dark"
+   },
+   {
+    "part": "p9",
+    "spec": "nasa:PIA21624",
+    "how": "pinned",
+    "line": "But before we leave Saturn, there is one door you should not skip. It is the one where you only need a coat.",
+    "t": 98.85,
+    "creator": "NASA/JPL-Caltech/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA21624",
+    "shows": "Two Titans"
+   },
+   {
+    "part": "p9",
+    "spec": "pb:20837",
+    "how": "pinned",
+    "line": "But before we leave Saturn, there is one door you should not skip. It is the one where you only need a coat.",
+    "t": 101.23,
+    "creator": "harambewashere2016",
+    "url": "https://pixabay.com/videos/id-20837/",
+    "shows": "corridor, hallway, empty, interior, dimly-lit, dark, eerie, perspective, vanishing-point, "
+   },
+   {
+    "part": "p9",
+    "spec": "pb:132363",
+    "how": "pinned",
+    "line": "But before we leave Saturn, there is one door you should not skip. It is the one where you only need a coat.",
+    "t": 103.6,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-132363/",
+    "shows": "Titan, moon, Saturn, Saturn moon, space, outer space, solar system, astronomy, celestial b"
+   },
+   {
+    "part": "p10",
+    "spec": "nasa:GSFC_20170728_Titan_m12467_Discovery_4k",
+    "how": "pinned",
+    "line": "Titan, the bonus door.",
+    "t": 0.0,
+    "creator": "NASA/Goddard Space Flight Center",
+    "url": "https://images.nasa.gov/details/GSFC_20170728_Titan_m12467_Discovery_4k",
+    "shows": "Artist's concept: A Titan Discovery"
+   },
+   {
+    "part": "p10",
+    "spec": "nasa:PIA21624",
+    "how": "pinned",
+    "line": "Titan is a moon of Saturn. It is bigger than Mercury, and it has something Mercury does not. Real air.",
+    "t": 1.73,
+    "creator": "NASA/JPL-Caltech/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA21624",
+    "shows": "Two Titans"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:132365",
+    "how": "pinned",
+    "line": "Titan is a moon of Saturn. It is bigger than Mercury, and it has something Mercury does not. Real air.",
+    "t": 4.05,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-132365/",
+    "shows": "Titan, moon, atmosphere, orange, horizon, cloud, cosmos, space, star, planet, celestial-bo"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:161328",
+    "how": "pinned",
+    "line": "Titan is a moon of Saturn. It is bigger than Mercury, and it has something Mercury does not. Real air.",
+    "t": 6.38,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-161328/",
+    "shows": "Titan, moon, Saturn moon, methane lake, hydrocarbon lake, astronomy, space, solar system, "
+   },
+   {
+    "part": "p10",
+    "spec": "pb:209885",
+    "how": "pinned",
+    "line": "The pressure on the ground is about 45 percent higher than at home. That is like the bottom of a deep swimming pool, about 15 feet down.",
+    "t": 8.71,
+    "creator": "indiecoffeezip",
+    "url": "https://pixabay.com/videos/id-209885/",
+    "shows": "amplifier, audio, VU meter, analog, hi-fi, stereo, sound level, needle, gauge, dial, vinta"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:83059",
+    "how": "pinned",
+    "line": "The pressure on the ground is about 45 percent higher than at home. That is like the bottom of a deep swimming pool, about 15 feet down.",
+    "t": 11.83,
+    "creator": "angelicavaihel",
+    "url": "https://pixabay.com/videos/id-83059/",
+    "shows": "pool, water, tile, blue, ripple, wave, sunlight, reflection, underwater, texture, abstract"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:314749",
+    "how": "pinned",
+    "line": "The pressure on the ground is about 45 percent higher than at home. That is like the bottom of a deep swimming pool, about 15 feet down.",
+    "t": 14.95,
+    "creator": "Anothai_Bakery",
+    "url": "https://pixabay.com/videos/id-314749/",
+    "shows": "scuba-diver, underwater, scuba-diving, ocean, sea, rocky-reef, seabed, blue-water, diving-"
+   },
+   {
+    "part": "p10",
+    "spec": "nasa:PIA08113",
+    "how": "pinned",
+    "line": "So nothing boils here, and nothing crushes you. You could leave the pressure suit at home.",
+    "t": 18.07,
+    "creator": "ESA/NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA08113",
+    "shows": "Mercator Projection of Huygens View"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:171362",
+    "how": "pinned",
+    "line": "So nothing boils here, and nothing crushes you. You could leave the pressure suit at home.",
+    "t": 20.71,
+    "creator": "spacetrip",
+    "url": "https://pixabay.com/videos/id-171362/",
+    "shows": "astronaut, spacesuit, helmet, walking, corridor, tunnel, science fiction, futuristic, blue"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:22441",
+    "how": "pinned",
+    "line": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use. Under 20 seconds, as usual.",
+    "t": 23.35,
+    "creator": "victorsteep",
+    "url": "https://pixabay.com/videos/id-22441/",
+    "shows": "sky, cloud, sun, sunlight, golden, orange, glow, atmosphere, nature, weather, cloudscape, "
+   },
+   {
+    "part": "p10",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use. Under 20 seconds, as usual.",
+    "t": 26.69,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:37006",
+    "how": "pinned",
+    "line": "Round one is still the breath. The air is about 95 percent nitrogen, with no oxygen you could use. Under 20 seconds, as usual.",
+    "t": 30.04,
+    "creator": "Conserjedeluniverso",
+    "url": "https://pixabay.com/videos/id-37006/",
+    "shows": "clock, watch, time, analog, clock-face, hand, second-hand, minute-hand, hour-hand, chronog"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:32082",
+    "how": "pinned",
+    "line": "Round two is the cold. Titan is at minus 290 degrees. Water ice plays the part of rock there, and the lakes and the rain are liquid methane.",
+    "t": 33.39,
+    "creator": "Domianick",
+    "url": "https://pixabay.com/videos/id-32082/",
+    "shows": "winter, snow, blizzard, snowfall, wind, fog, forest, tree, bare-tree, woodland, landscape,"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:47614",
+    "how": "pinned",
+    "line": "Round two is the cold. Titan is at minus 290 degrees. Water ice plays the part of rock there, and the lakes and the rain are liquid methane.",
+    "t": 36.99,
+    "creator": "kastaniubrunn",
+    "url": "https://pixabay.com/videos/id-47614/",
+    "shows": "glacier, lagoon, Iceland, iceberg, Jökulsárlón, Vatnajökull, aerial, drone, mountain, snow"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:292827",
+    "how": "pinned",
+    "line": "Round two is the cold. Titan is at minus 290 degrees. Water ice plays the part of rock there, and the lakes and the rain are liquid methane.",
+    "t": 40.6,
+    "creator": "RainMeditateHub",
+    "url": "https://pixabay.com/videos/id-292827/",
+    "shows": "Moraine Lake, Banff National Park, Canada, Alpine lake, Turquoise water, Rocky Mountains, "
+   },
+   {
+    "part": "p10",
+    "spec": "pb:187135",
+    "how": "pinned",
+    "line": "But look at what you would need to survive those two rounds. An oxygen mask, and the warmest clothes ever made.",
+    "t": 44.2,
+    "creator": "Matias_Luge",
+    "url": "https://pixabay.com/videos/id-187135/",
+    "shows": "pilot, aviator, Second World War, Luftwaffe, cockpit, aircraft, oxygen mask, flight goggle"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:329674",
+    "how": "pinned",
+    "line": "But look at what you would need to survive those two rounds. An oxygen mask, and the warmest clothes ever made.",
+    "t": 46.68,
+    "creator": "32215527",
+    "url": "https://pixabay.com/videos/id-329674/",
+    "shows": "winter, snow, snow-covered, pier, wooden bridge, boardwalk, walkway, person, walking, wint"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:189876",
+    "how": "pinned",
+    "line": "But look at what you would need to survive those two rounds. An oxygen mask, and the warmest clothes ever made.",
+    "t": 49.16,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-189876/",
+    "shows": "winter, forest, snow, snow-covered, conifer, spruce, forest path, person, dog, walking, do"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:47601",
+    "how": "pinned",
+    "line": "In all the places we have seen away from Earth, that is the shortest shopping list.",
+    "t": 51.65,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-47601/",
+    "shows": "shopping cart, supermarket, aisle, shopping, cart point of view, movement, moving through,"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:73144",
+    "how": "pinned",
+    "line": "In all the places we have seen away from Earth, that is the shortest shopping list.",
+    "t": 54.15,
+    "creator": "Dopeoganger",
+    "url": "https://pixabay.com/videos/id-73144/",
+    "shows": "writing, handwriting, hand, mechanical pencil, notebook, paper, mathematics, equation, for"
+   },
+   {
+    "part": "p10",
+    "spec": "nasa:PIA17172",
+    "how": "pinned",
+    "line": "And you could do more than stand there. The air is about four times as dense as ours, and gravity is only one seventh.",
+    "t": 56.66,
+    "creator": "NASA/JPL-Caltech/SSI",
+    "url": "https://images.nasa.gov/details/PIA17172",
+    "shows": "The Day the Earth Smiled"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:19641",
+    "how": "pinned",
+    "line": "And you could do more than stand there. The air is about four times as dense as ours, and gravity is only one seventh.",
+    "t": 59.31,
+    "creator": "ChristianBodhi",
+    "url": "https://pixabay.com/videos/id-19641/",
+    "shows": "galaxy, Andromeda, spiral galaxy, space, outer space, star, starfield, universe, astronomy"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:121799",
+    "how": "pinned",
+    "line": "And you could do more than stand there. The air is about four times as dense as ours, and gravity is only one seventh.",
+    "t": 61.97,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-121799/",
+    "shows": "space, cosmos, galaxy, nebula, vortex, spiral, particle, stardust, celestial, universe, as"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:375658",
+    "how": "pinned",
+    "line": "Some people have worked out that you could strap on a pair of wings, and simply fly.",
+    "t": 64.62,
+    "creator": "haruudu",
+    "url": "https://pixabay.com/videos/id-375658/",
+    "shows": "bird, seabird, flock, flight, sunset, sea, water, shoreline, horizon, silhouette, reflecti"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:140113",
+    "how": "pinned",
+    "line": "Some people have worked out that you could strap on a pair of wings, and simply fly.",
+    "t": 67.08,
+    "creator": "Natures_Embrace",
+    "url": "https://pixabay.com/videos/id-140113/",
+    "shows": "seagull, bird, flock, flight, flying, sunset, sun, sky, sea, ocean, tidal-flat, water, ref"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:126412",
+    "how": "pinned",
+    "line": "NASA is sending a flying robot first. It is called Dragonfly, and it should arrive in 2034.",
+    "t": 69.53,
+    "creator": "orlandoalan",
+    "url": "https://pixabay.com/videos/id-126412/",
+    "shows": "drone, quadcopter, unmanned aircraft, propeller, rotor, takeoff, flight, remote control, t"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:119278",
+    "how": "pinned",
+    "line": "NASA is sending a flying robot first. It is called Dragonfly, and it should arrive in 2034.",
+    "t": 71.94,
+    "creator": "EliasW98",
+    "url": "https://pixabay.com/videos/id-119278/",
+    "shows": "drone, quadcopter, camera drone, aerial photography, flying, hovering, propeller, camera, "
+   },
+   {
+    "part": "p10",
+    "spec": "pb:261051",
+    "how": "pinned",
+    "line": "NASA is sending a flying robot first. It is called Dragonfly, and it should arrive in 2034.",
+    "t": 74.35,
+    "creator": "MountainDweller",
+    "url": "https://pixabay.com/videos/id-261051/",
+    "shows": "pelican, bird, flight, flock, sunset, twilight, ocean, sea, sun, horizon, silhouette, wild"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:188778",
+    "how": "pinned",
+    "line": "On the ground of Titan, you would last as long as your air and your coat hold out. No planet but home can offer you that.",
+    "t": 76.76,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-188778/",
+    "shows": "winter, snow, person, walking, forest, snowy-path, tree, snowfall, winter-coat, back-view,"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:132363",
+    "how": "pinned",
+    "line": "On the ground of Titan, you would last as long as your air and your coat hold out. No planet but home can offer you that.",
+    "t": 79.34,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-132363/",
+    "shows": "Titan, moon, Saturn, Saturn moon, space, outer space, solar system, astronomy, celestial b"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:100316",
+    "how": "pinned",
+    "line": "On the ground of Titan, you would last as long as your air and your coat hold out. No planet but home can offer you that.",
+    "t": 81.92,
+    "creator": "NickyPe",
+    "url": "https://pixabay.com/videos/id-100316/",
+    "shows": "winter, snow, forest, walking, walking pole, Nordic walking, walker, hiking, trail, winter"
+   },
+   {
+    "part": "p10",
+    "spec": "nasa:PIA18182",
+    "how": "pinned",
+    "line": "Now back to the planets. Two are left, and one of them smells.",
+    "t": 84.5,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/PIA18182",
+    "shows": "Uranus as seen by NASA Voyager 2"
+   },
+   {
+    "part": "p10",
+    "spec": "pb:226381",
+    "how": "pinned",
+    "line": "Now back to the planets. Two are left, and one of them smells.",
+    "t": 86.65,
+    "creator": "CalfisArt",
+    "url": "https://pixabay.com/videos/id-226381/",
+    "shows": "Uranus, planet, ring, solar-system, space, astronomy, celestial-body, ice-giant, blue, tur"
+   },
+   {
+    "part": "p11",
+    "spec": "nasa:PIA18182",
+    "how": "pinned",
+    "line": "Uranus, the one that smells.",
+    "t": 0.0,
+    "creator": "NASA/JPL-Caltech",
+    "url": "https://images.nasa.gov/details/PIA18182",
+    "shows": "Uranus as seen by NASA Voyager 2"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:226381",
+    "how": "pinned",
+    "line": "Uranus is a pale blue green ball, tipped over on its side. Only one spacecraft has ever been there, Voyager 2, in January 1986.",
+    "t": 1.97,
+    "creator": "CalfisArt",
+    "url": "https://pixabay.com/videos/id-226381/",
+    "shows": "Uranus, planet, ring, solar-system, space, astronomy, celestial-body, ice-giant, blue, tur"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:382004",
+    "how": "pinned",
+    "line": "Uranus is a pale blue green ball, tipped over on its side. Only one spacecraft has ever been there, Voyager 2, in January 1986.",
+    "t": 5.66,
+    "creator": "JAI_SHREE_RAM_",
+    "url": "https://pixabay.com/videos/id-382004/",
+    "shows": "Uranus, planet, space, outer space, ring, gas giant, astronomy, solar system, celestial bo",
+    "warn": "same"
+   },
+   {
+    "part": "p11",
+    "spec": "nasa:PIA04495",
+    "how": "pinned",
+    "line": "Uranus is a pale blue green ball, tipped over on its side. Only one spacecraft has ever been there, Voyager 2, in January 1986.",
+    "t": 9.34,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA04495",
+    "shows": "Artist's concept: Artist Concept of Voyager"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:29342",
+    "how": "pinned",
+    "line": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide, the gas that gives rotten eggs their smell.",
+    "t": 13.03,
+    "creator": "Pentapfel",
+    "url": "https://pixabay.com/videos/id-29342/",
+    "shows": "observatory, telescope, astronomy, La Palma, Canary Islands, mountain, cloud, cloudscape, "
+   },
+   {
+    "part": "p11",
+    "spec": "pb:322655",
+    "how": "pinned",
+    "line": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide, the gas that gives rotten eggs their smell.",
+    "t": 16.25,
+    "creator": "19168820",
+    "url": "https://pixabay.com/videos/id-322655/",
+    "shows": "egg, frying pan, cracked egg, eggshell, yolk, egg white, raw egg, food, cooking, broken, s"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:220476",
+    "how": "pinned",
+    "line": "In 2018 astronomers found out what is in its upper clouds. It is hydrogen sulfide, the gas that gives rotten eggs their smell.",
+    "t": 19.47,
+    "creator": "19168820",
+    "url": "https://pixabay.com/videos/id-220476/",
+    "shows": "egg, fried egg, yolk, egg white, frying pan, frying, cooking, food, breakfast, protein, oi"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:30706",
+    "how": "pinned",
+    "line": "So is the smell the worst part? Patrick Irwin of Oxford, who led the study, said that suffocation and the cold would get you long before it did.",
+    "t": 22.69,
+    "creator": "iha31",
+    "url": "https://pixabay.com/videos/id-30706/",
+    "shows": "egg, yolk, egg white, cracking, glass bowl, raw, cooking, baking, ingredient, breakfast, k"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:21146",
+    "how": "pinned",
+    "line": "So is the smell the worst part? Patrick Irwin of Oxford, who led the study, said that suffocation and the cold would get you long before it did.",
+    "t": 25.85,
+    "creator": "AngelaL_17",
+    "url": "https://pixabay.com/videos/id-21146/",
+    "shows": "soap bubble, frozen bubble, frost, winter, cold, freezing, snow, ice, ice crystal, frost p"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:61292",
+    "how": "pinned",
+    "line": "So is the smell the worst part? Patrick Irwin of Oxford, who led the study, said that suffocation and the cold would get you long before it did.",
+    "t": 29.02,
+    "creator": "Engin_Akyurt",
+    "url": "https://pixabay.com/videos/id-61292/",
+    "shows": "man, beard, bald, breathing, breath, exhale, portrait, face, gaze, black background, dark,"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:122810",
+    "how": "pinned",
+    "line": "That is our round one and our round two, in the right order.",
+    "t": 32.18,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-122810/",
+    "shows": "wristwatch, watch, timepiece, analog, macro, close-up, gold, white, dial, Roman numeral, w"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:111179",
+    "how": "pinned",
+    "line": "Round one. The air is hydrogen, helium and a little methane. No oxygen, and under 20 seconds.",
+    "t": 35.68,
+    "creator": "RuslanSikunov",
+    "url": "https://pixabay.com/videos/id-111179/",
+    "shows": "cloud, cumulus cloud, cloudscape, sky, blue sky, white, blue, weather, nature, landscape, "
+   },
+   {
+    "part": "p11",
+    "spec": "pb:366577",
+    "how": "pinned",
+    "line": "Round one. The air is hydrogen, helium and a little methane. No oxygen, and under 20 seconds.",
+    "t": 39.27,
+    "creator": "u_85dgjv6xtc",
+    "url": "https://pixabay.com/videos/id-366577/",
+    "shows": "unconscious man, fallen man, man, collapse, unresponsive, wooden floor, hand, palm, indoor"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:345020",
+    "how": "pinned",
+    "line": "Round two. Where the pressure is like home, it is about minus 323 degrees. That is cold enough to turn the air in your tank liquid.",
+    "t": 42.86,
+    "creator": "Gylfi",
+    "url": "https://pixabay.com/videos/id-345020/",
+    "shows": "winter, snow, mountain, mountain-range, cliff, ridge, landscape, snowstorm, wind, blowing-"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:98025",
+    "how": "pinned",
+    "line": "Round two. Where the pressure is like home, it is about minus 323 degrees. That is cold enough to turn the air in your tank liquid.",
+    "t": 46.17,
+    "creator": "svetjekolem",
+    "url": "https://pixabay.com/videos/id-98025/",
+    "shows": "smoke, fog, vapor, cloud, mist, swirl, movement, abstract, background, texture, gray, whit"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "Round two. Where the pressure is like home, it is about minus 323 degrees. That is cold enough to turn the air in your tank liquid.",
+    "t": 49.49,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:7105",
+    "how": "pinned",
+    "line": "So on Uranus the cold attacks you and your rescue at the same time.",
+    "t": 52.81,
+    "creator": "Hans",
+    "url": "https://pixabay.com/videos/id-7105/",
+    "shows": "soap bubble, frozen bubble, ice crystal, crystallization, frost, freezing, winter, cold, i"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:236893",
+    "how": "pinned",
+    "line": "So on Uranus the cold attacks you and your rescue at the same time.",
+    "t": 55.03,
+    "creator": "Cristian-Manieri",
+    "url": "https://pixabay.com/videos/id-236893/",
+    "shows": "boat, vessel, cruising, drone, aerial, Greenland, Arctic, fjord, iceberg, glacier, sea, wa"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:7491",
+    "how": "pinned",
+    "line": "Farther up it is colder still. NASA lists a low of about minus 370, the lowest anyone has measured on any of the planets.",
+    "t": 57.25,
+    "creator": "monateliervideo",
+    "url": "https://pixabay.com/videos/id-7491/",
+    "shows": "icicle, ice, frost, winter, frozen water, cold, hanging ice, ice formation, wood, wooden b"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:281915",
+    "how": "pinned",
+    "line": "Farther up it is colder still. NASA lists a low of about minus 370, the lowest anyone has measured on any of the planets.",
+    "t": 60.36,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-281915/",
+    "shows": "solar system, planet, sun, orbit, astronomy, space, animation, diagram, infographic, educa"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:63281",
+    "how": "pinned",
+    "line": "Farther up it is colder still. NASA lists a low of about minus 370, the lowest anyone has measured on any of the planets.",
+    "t": 63.47,
+    "creator": "Simon",
+    "url": "https://pixabay.com/videos/id-63281/",
+    "shows": "blizzard, snowstorm, wind, blowing snow, snowfall, winter, evergreen, conifer, forest, tre"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:183279",
+    "how": "pinned",
+    "line": "And near the winter pole it is dark as well. Because the planet lies on its side, one half can sit in darkness for 21 years.",
+    "t": 66.58,
+    "creator": "TIMETORELAXSCREENSAVER",
+    "url": "https://pixabay.com/videos/id-183279/",
+    "shows": "star, starfield, night-sky, twinkle, sparkle, glow, light, background, dark-blue, celestia"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:202877",
+    "how": "pinned",
+    "line": "And near the winter pole it is dark as well. Because the planet lies on its side, one half can sit in darkness for 21 years.",
+    "t": 69.54,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-202877/",
+    "shows": "Mount Fuji, mountain, snow, cloud, night, star, sky, Japan, landscape, summit, silhouette,"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:103801",
+    "how": "pinned",
+    "line": "And near the winter pole it is dark as well. Because the planet lies on its side, one half can sit in darkness for 21 years.",
+    "t": 72.5,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-103801/",
+    "shows": "winter, snow, night, moonlight, full moon, forest, evergreen, pine tree, snowfall, stream,"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:91853",
+    "how": "pinned",
+    "line": "If you were born when that night began, you would be an adult at the first sunrise.",
+    "t": 75.46,
+    "creator": "KIMDAEJEUNG",
+    "url": "https://pixabay.com/videos/id-91853/",
+    "shows": "bicycle, cycling, parent and child, family, autumn, autumn foliage, tree-lined path, park,"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:212511",
+    "how": "pinned",
+    "line": "If you were born when that night began, you would be an adult at the first sunrise.",
+    "t": 77.93,
+    "creator": "MaxMedyk",
+    "url": "https://pixabay.com/videos/id-212511/",
+    "shows": "family, father, mother, daughter, child, parent, high-five, play, smile, affection, intera"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:3122",
+    "how": "pinned",
+    "line": "Far below you, there may be diamonds. In lab tests, scientists hit plastic with powerful lasers to copy the pressure inside these planets, and tiny diamonds formed.",
+    "t": 80.4,
+    "creator": "Vimeo-Free-Videos",
+    "url": "https://pixabay.com/videos/id-3122/",
+    "shows": "diamond, gemstone, jewel, precious stone, falling, floating, tumbling, rotation, sparkle, "
+   },
+   {
+    "part": "p11",
+    "spec": "pb:88226",
+    "how": "pinned",
+    "line": "Far below you, there may be diamonds. In lab tests, scientists hit plastic with powerful lasers to copy the pressure inside these planets, and tiny diamonds formed.",
+    "t": 84.44,
+    "creator": "Digital_Expert",
+    "url": "https://pixabay.com/videos/id-88226/",
+    "shows": "laser, laser cutting, laser processing, metal, sheet metal, steel, machine, CNC, industria"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:100879",
+    "how": "pinned",
+    "line": "Far below you, there may be diamonds. In lab tests, scientists hit plastic with powerful lasers to copy the pressure inside these planets, and tiny diamonds formed.",
+    "t": 88.47,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-100879/",
+    "shows": "gemstone, diamond, jewel, crystal, precious stone, cut stone, facet, sparkle, reflection, ",
+    "warn": "dark"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:6152",
+    "how": "pinned",
+    "line": "Some think they sink through the deep layers like slow rain. Others are not convinced. Either way, it happens thousands of miles below the place where you ran out of time.",
+    "t": 92.51,
+    "creator": "dianakuehn30010",
+    "url": "https://pixabay.com/videos/id-6152/",
+    "shows": "blue gemstone, sapphire, diamond, jewel, jewelry, blue, faceted, sparkle, shine, light ref"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:16160",
+    "how": "pinned",
+    "line": "Some think they sink through the deep layers like slow rain. Others are not convinced. Either way, it happens thousands of miles below the place where you ran out of time.",
+    "t": 96.23,
+    "creator": "Macb3t",
+    "url": "https://pixabay.com/videos/id-16160/",
+    "shows": "storm, ocean, lightning, wave, thundercloud, night, dark, blue, rough sea, horizon, seasca"
+   },
+   {
+    "part": "p11",
+    "spec": "pb:364463",
+    "how": "pinned",
+    "line": "Some think they sink through the deep layers like slow rain. Others are not convinced. Either way, it happens thousands of miles below the place where you ran out of time.",
+    "t": 99.95,
+    "creator": "xavier_dev",
+    "url": "https://pixabay.com/videos/id-364463/",
+    "shows": "diver, freediving, underwater, sea, dive, swimming, descent, sunbeam, blue, silhouette, de"
+   },
+   {
+    "part": "p11",
+    "spec": "nasa:PIA01492",
+    "how": "pinned",
+    "line": "There is one more planet, and it is the farthest from any help.",
+    "t": 103.67,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01492",
+    "shows": "Neptune with the Great Dark Spot"
+   },
+   {
+    "part": "p12",
+    "spec": "nasa:PIA00340",
+    "how": "pinned",
+    "line": "Neptune, the far end.",
+    "t": 0.0,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00340",
+    "shows": "Artist's concept: Montage of Neptune and Triton"
+   },
+   {
+    "part": "p12",
+    "spec": "nasa:PIA00317",
+    "how": "pinned",
+    "line": "The last door opens a little early, on Triton, the largest moon of Neptune. It is minus 391 degrees Fahrenheit there.",
+    "t": 1.6,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00317",
+    "shows": "Global Color Mosaic of Triton"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:47614",
+    "how": "pinned",
+    "line": "The last door opens a little early, on Triton, the largest moon of Neptune. It is minus 391 degrees Fahrenheit there.",
+    "t": 4.81,
+    "creator": "kastaniubrunn",
+    "url": "https://pixabay.com/videos/id-47614/",
+    "shows": "glacier, lagoon, Iceland, iceberg, Jökulsárlón, Vatnajökull, aerial, drone, mountain, snow"
+   },
+   {
+    "part": "p12",
+    "spec": "nasa:PIA01536",
+    "how": "pinned",
+    "line": "The last door opens a little early, on Triton, the largest moon of Neptune. It is minus 391 degrees Fahrenheit there.",
+    "t": 8.02,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01536",
+    "shows": "Detail of Triton Surface"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:7105",
+    "how": "pinned",
+    "line": "It is so cold that most of the ground is frozen nitrogen. And nitrogen is most of the air you are breathing right now.",
+    "t": 11.23,
+    "creator": "Hans",
+    "url": "https://pixabay.com/videos/id-7105/",
+    "shows": "soap bubble, frozen bubble, ice crystal, crystallization, frost, freezing, winter, cold, i"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:184538",
+    "how": "pinned",
+    "line": "It is so cold that most of the ground is frozen nitrogen. And nitrogen is most of the air you are breathing right now.",
+    "t": 13.91,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-184538/",
+    "shows": "woman, meditation, yoga, mindfulness, wellness, relaxation, breathing, concentration, lotu"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:1049",
+    "how": "pinned",
+    "line": "It is so cold that most of the ground is frozen nitrogen. And nitrogen is most of the air you are breathing right now.",
+    "t": 16.59,
+    "creator": "Coverr-Free-Footage",
+    "url": "https://pixabay.com/videos/id-1049/",
+    "shows": "person, sitting, lakeshore, pebble, relaxation, nature, landscape, solitude, peaceful, out"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:236893",
+    "how": "pinned",
+    "line": "So you are standing on frozen air, with almost nothing above it. 14 seconds.",
+    "t": 19.27,
+    "creator": "Cristian-Manieri",
+    "url": "https://pixabay.com/videos/id-236893/",
+    "shows": "boat, vessel, cruising, drone, aerial, Greenland, Arctic, fjord, iceberg, glacier, sea, wa"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:27983",
+    "how": "pinned",
+    "line": "So you are standing on frozen air, with almost nothing above it. 14 seconds.",
+    "t": 21.88,
+    "creator": "dcpweb",
+    "url": "https://pixabay.com/videos/id-27983/",
+    "shows": "iceberg, ice, glacier, polar landscape, frozen ocean, reflection, ice mountain, snow, wint"
+   },
+   {
+    "part": "p12",
+    "spec": "nasa:PIA01492",
+    "how": "pinned",
+    "line": "We try again, and this time we hit the planet. Neptune is about 2.8 billion miles from the Sun, and one year there takes 165 of ours.",
+    "t": 24.49,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01492",
+    "shows": "Neptune with the Great Dark Spot"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:133518",
+    "how": "pinned",
+    "line": "We try again, and this time we hit the planet. Neptune is about 2.8 billion miles from the Sun, and one year there takes 165 of ours.",
+    "t": 28.23,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-133518/",
+    "shows": "galaxy, spiral galaxy, edge-on, space, universe, cosmos, astronomy, star, starfield, galac"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:390869",
+    "how": "pinned",
+    "line": "We try again, and this time we hit the planet. Neptune is about 2.8 billion miles from the Sun, and one year there takes 165 of ours.",
+    "t": 31.96,
+    "creator": "nactivi",
+    "url": "https://pixabay.com/videos/id-390869/",
+    "shows": "Neptune, planet, blue planet, astronomy, 3D animation, globe, space, solar system, ice gia"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:201308",
+    "how": "pinned",
+    "line": "Noon is about 900 times dimmer than on Earth. To you it would look like dusk.",
+    "t": 35.7,
+    "creator": "SerajKaram",
+    "url": "https://pixabay.com/videos/id-201308/",
+    "shows": "sunset, sea, coast, rocky-shore, water, sky, cloud, sun, reflection, horizon, seascape, sh"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:22183",
+    "how": "pinned",
+    "line": "Noon is about 900 times dimmer than on Earth. To you it would look like dusk.",
+    "t": 38.57,
+    "creator": "Artvan93",
+    "url": "https://pixabay.com/videos/id-22183/",
+    "shows": "ocean, sea, wave, shoreline, beach, sunset, seascape, coast, water, seafoam, sand, horizon"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:107336",
+    "how": "pinned",
+    "line": "The winds are the fastest of any planet, past 1,200 miles an hour. As on Saturn, they would carry you more than they would hit you.",
+    "t": 41.45,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-107336/",
+    "shows": "storm cloud, dark cloud, sky, weather, forest silhouette, treeline, sunset, timelapse, clo"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:283426",
+    "how": "pinned",
+    "line": "The winds are the fastest of any planet, past 1,200 miles an hour. As on Saturn, they would carry you more than they would hit you.",
+    "t": 44.69,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-283426/",
+    "shows": "storm, storm cloud, cumulonimbus, dramatic sky, cloud, rain, rainstorm, weather, severe we"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:3258",
+    "how": "pinned",
+    "line": "The winds are the fastest of any planet, past 1,200 miles an hour. As on Saturn, they would carry you more than they would hit you.",
+    "t": 47.94,
+    "creator": "Aleksandar1980",
+    "url": "https://pixabay.com/videos/id-3258/",
+    "shows": "tree, leaf, wind, foliage, tree-canopy, branch, green, sky, blue-sky, sunlight, nature, la"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:9825",
+    "how": "pinned",
+    "line": "Round one is the same few seconds. Round two is minus 330 degrees.",
+    "t": 51.19,
+    "creator": "ZenJoe",
+    "url": "https://pixabay.com/videos/id-9825/",
+    "shows": "cloud, sky, blue-sky, white-cloud, gray-cloud, cumulus, cloudscape, timelapse, motion, nat"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:213424",
+    "how": "pinned",
+    "line": "Round one is the same few seconds. Round two is minus 330 degrees.",
+    "t": 53.99,
+    "creator": "TungArt7",
+    "url": "https://pixabay.com/videos/id-213424/",
+    "shows": "iceberg, ice, ocean, sea, polar region, glacier, snow, floating, water, reflection, overca"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:143016",
+    "how": "pinned",
+    "line": "So say everything works. You have air, heat and a suit. Then you are left with the distance.",
+    "t": 56.79,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-143016/",
+    "shows": "astronaut, black hole, space, space suit, silhouette, glowing ring, event horizon, floatin"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:19641",
+    "how": "pinned",
+    "line": "So say everything works. You have air, heat and a suit. Then you are left with the distance.",
+    "t": 59.78,
+    "creator": "ChristianBodhi",
+    "url": "https://pixabay.com/videos/id-19641/",
+    "shows": "galaxy, Andromeda, spiral galaxy, space, outer space, star, starfield, universe, astronomy"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:18740",
+    "how": "pinned",
+    "line": "The Sun is still up there. But it has shrunk to a tiny, bright point, more like a star than a sun.",
+    "t": 62.77,
+    "creator": "jodywhiteley",
+    "url": "https://pixabay.com/videos/id-18740/",
+    "shows": "star, starfield, space, cosmos, universe, blue, night-sky, bright, glow, twinkling, sparkl"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:183279",
+    "how": "pinned",
+    "line": "The Sun is still up there. But it has shrunk to a tiny, bright point, more like a star than a sun.",
+    "t": 64.8,
+    "creator": "TIMETORELAXSCREENSAVER",
+    "url": "https://pixabay.com/videos/id-183279/",
+    "shows": "star, starfield, night-sky, twinkle, sparkle, glow, light, background, dark-blue, celestia"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:169951",
+    "how": "pinned",
+    "line": "The Sun is still up there. But it has shrunk to a tiny, bright point, more like a star than a sun.",
+    "t": 66.83,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-169951/",
+    "shows": "star, night sky, Milky Way, mountain, mountain range, silhouette, cloud, dusk, nightscape,"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:40041",
+    "how": "pinned",
+    "line": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth. The answer needs four more.",
+    "t": 68.85,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-40041/",
+    "shows": "radio telescope, radio dish, radio astronomy, observatory, astronomy, science, research, s"
+   },
+   {
+    "part": "p12",
+    "spec": "card:call",
+    "how": "pinned",
+    "line": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth. The answer needs four more.",
+    "t": 71.7,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, distance"
+   },
+   {
+    "part": "p12",
+    "spec": "card:call@2",
+    "how": "pinned",
+    "line": "You call for help. The signal moves at the speed of light, and it still needs four hours to reach the Earth. The answer needs four more.",
+    "t": 74.54,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, distance",
+    "warn": "same"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:144178",
+    "how": "pinned",
+    "line": "That is eight hours to hear someone say hello.",
+    "t": 77.38,
+    "creator": "WN79",
+    "url": "https://pixabay.com/videos/id-144178/",
+    "shows": "mountain, snow, radio telescope, observatory, antenna, astronomy, summit, cloud, sky, sun,"
+   },
+   {
+    "part": "p12",
+    "spec": "nasa:PIA04495",
+    "how": "pinned",
+    "line": "And nobody is close. Only one spacecraft has ever been here, Voyager 2, and it flew past in 1989.",
+    "t": 80.2,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA04495",
+    "shows": "Artist's concept: Artist Concept of Voyager"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:256758",
+    "how": "pinned",
+    "line": "And nobody is close. Only one spacecraft has ever been here, Voyager 2, and it flew past in 1989.",
+    "t": 82.94,
+    "creator": "shivsnova",
+    "url": "https://pixabay.com/videos/id-256758/",
+    "shows": "space probe, spacecraft, planet, blue planet, outer space, star, deep space, space explora",
+    "warn": "dark"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:385798",
+    "how": "pinned",
+    "line": "And nobody is close. Only one spacecraft has ever been here, Voyager 2, and it flew past in 1989.",
+    "t": 85.69,
+    "creator": "CosmicVoyage",
+    "url": "https://pixabay.com/videos/id-385798/",
+    "shows": "Voyager One, spacecraft, space probe, interstellar space, space exploration, deep space, s"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:121799",
+    "how": "pinned",
+    "line": "At the far end, the last killer is not the air or the cold. It is being alone.",
+    "t": 88.43,
+    "creator": "tommyvideo",
+    "url": "https://pixabay.com/videos/id-121799/",
+    "shows": "space, cosmos, galaxy, nebula, vortex, spiral, particle, stardust, celestial, universe, as"
+   },
+   {
+    "part": "p12",
+    "spec": "pb:5",
+    "how": "pinned",
+    "line": "At the far end, the last killer is not the air or the cold. It is being alone.",
+    "t": 91.19,
+    "creator": "NASA-Imagery",
+    "url": "https://pixabay.com/videos/id-5/",
+    "shows": "space, star, galaxy, starfield, deep-space, cosmos, universe, interstellar, space-travel, "
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA18033",
+    "how": "pinned",
+    "line": "The final score.",
+    "t": 0.0,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/PIA18033",
+    "shows": "Earth"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA15164",
+    "how": "pinned",
+    "line": "So here is the score. Mercury and Mars, about 14 seconds.",
+    "t": 1.38,
+    "creator": "NASA/JHUAPL/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA15164",
+    "shows": "Mercury Globe: South Pole"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA00003",
+    "how": "pinned",
+    "line": "So here is the score. Mercury and Mars, about 14 seconds.",
+    "t": 3.65,
+    "creator": "NASA/JPL/USGS",
+    "url": "https://images.nasa.gov/details/PIA00003",
+    "shows": "Valles Marineris Hemisphere"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA02873",
+    "how": "pinned",
+    "line": "Jupiter, Saturn, Uranus and Neptune, under 20 seconds.",
+    "t": 5.91,
+    "creator": "NASA/JPL/University of Arizona",
+    "url": "https://images.nasa.gov/details/PIA02873",
+    "shows": "High Resolution Globe of Jupiter"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA00254",
+    "how": "pinned",
+    "line": "And Venus, probably the shortest of all, because there the heat gets to you before the gas does.",
+    "t": 9.97,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA00254",
+    "shows": "Venus - 3-D Perspective View of Maat Mons"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:262905",
+    "how": "pinned",
+    "line": "And Venus, probably the shortest of all, because there the heat gets to you before the gas does.",
+    "t": 13.0,
+    "creator": "conghuynh8",
+    "url": "https://pixabay.com/videos/id-262905/",
+    "shows": "volcano, eruption, lava, crater, molten rock, magma, lava flow, active volcano, volcanic l"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA12998",
+    "how": "pinned",
+    "line": "With a little help? On Mercury you last until you fall asleep. On Mars, until the first night.",
+    "t": 16.02,
+    "creator": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+    "url": "https://images.nasa.gov/details/PIA12998",
+    "shows": "Rachmaninoff in Concert with Recently Named Craters on Mercury"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:31569",
+    "how": "pinned",
+    "line": "With a little help? On Mercury you last until you fall asleep. On Mars, until the first night.",
+    "t": 19.14,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-31569/",
+    "shows": "night-sky, star, Milky-Way, tent, camping, astronomy, sky, night, starry-sky, universe, sp"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:385259",
+    "how": "pinned",
+    "line": "On Venus, the pressure is past anything a body has been tested for. And on the four giants nothing helps for long, because there is nowhere to stand.",
+    "t": 22.25,
+    "creator": "Hanna_Pankrat",
+    "url": "https://pixabay.com/videos/id-385259/",
+    "shows": "Venus, planet, astronomy, space, cosmos, solar-system, celestial-body, cloudy-atmosphere, "
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA01384",
+    "how": "pinned",
+    "line": "On Venus, the pressure is past anything a body has been tested for. And on the four giants nothing helps for long, because there is nowhere to stand.",
+    "t": 25.69,
+    "creator": "NASA/JPL",
+    "url": "https://images.nasa.gov/details/PIA01384",
+    "shows": "Jupiter Great Red Spot, Voyager 1"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:160398",
+    "how": "pinned",
+    "line": "On Venus, the pressure is past anything a body has been tested for. And on the four giants nothing helps for long, because there is nowhere to stand.",
+    "t": 29.12,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-160398/",
+    "shows": "Jupiter, planet, gas giant, rotation, space, universe, cosmos, astronomy, solar system, Gr"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:PIA21624",
+    "how": "pinned",
+    "line": "The best door away from home is Titan, with a mask and a coat. Second place, a balloon in the clouds of Venus.",
+    "t": 32.56,
+    "creator": "NASA/JPL-Caltech/Space Science Institute",
+    "url": "https://images.nasa.gov/details/PIA21624",
+    "shows": "Two Titans"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:132363",
+    "how": "pinned",
+    "line": "The best door away from home is Titan, with a mask and a coat. Second place, a balloon in the clouds of Venus.",
+    "t": 35.13,
+    "creator": "AiVreaSaStii",
+    "url": "https://pixabay.com/videos/id-132363/",
+    "shows": "Titan, moon, Saturn, Saturn moon, space, outer space, solar system, astronomy, celestial b"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:353193",
+    "how": "pinned",
+    "line": "The best door away from home is Titan, with a mask and a coat. Second place, a balloon in the clouds of Venus.",
+    "t": 37.71,
+    "creator": "nactivi",
+    "url": "https://pixabay.com/videos/id-353193/",
+    "shows": "Venus, planet, rocky-planet, terrestrial-planet, atmosphere, cloud, sulfuric-acid, yellow,"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:as17-148-22727",
+    "how": "pinned",
+    "line": "Six planets, one killer. You were never really fighting the planet. You were missing home.",
+    "t": 40.28,
+    "creator": "NASA",
+    "url": "https://images.nasa.gov/details/as17-148-22727",
+    "shows": "View of the Earth seen by the Apollo 17 crew traveling toward the moon"
+   },
+   {
+    "part": "p13",
+    "spec": "nasa:iss074e0779393",
+    "how": "pinned",
+    "line": "Six planets, one killer. You were never really fighting the planet. You were missing home.",
+    "t": 43.09,
+    "creator": "NASA/Chris Williams",
+    "url": "https://images.nasa.gov/details/iss074e0779393",
+    "shows": "A bright orange sunburst illuminates Earth's atmosphere during an orbital sunrise"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:184538",
+    "how": "pinned",
+    "line": "The breath you just took has about 21 percent oxygen in it. Nobody handed it to you. It was simply there.",
+    "t": 45.91,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-184538/",
+    "shows": "woman, meditation, yoga, mindfulness, wellness, relaxation, breathing, concentration, lotu"
+   },
+   {
+    "part": "p13",
+    "spec": "card:air",
+    "how": "pinned",
+    "line": "The breath you just took has about 21 percent oxygen in it. Nobody handed it to you. It was simply there.",
+    "t": 48.31,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "diagram, share"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:49981",
+    "how": "pinned",
+    "line": "The breath you just took has about 21 percent oxygen in it. Nobody handed it to you. It was simply there.",
+    "t": 50.71,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-49981/",
+    "shows": "forest, woodland, tree, meadow, grass, sunrise, morning, fog, mist, sunlight, sunbeam, sil"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:73144",
+    "how": "pinned",
+    "line": "None of the other seven planets has that. Not one.",
+    "t": 53.11,
+    "creator": "Dopeoganger",
+    "url": "https://pixabay.com/videos/id-73144/",
+    "shows": "writing, handwriting, hand, mechanical pencil, notebook, paper, mathematics, equation, for"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:6714",
+    "how": "pinned",
+    "line": "So if you had to step through one of these doors, which one would you pick? Tell me in the comments.",
+    "t": 56.6,
+    "creator": "tv84",
+    "url": "https://pixabay.com/videos/id-6714/",
+    "shows": "door, open-door, doorway, light, bright-light, darkness, wooden-door, interior, threshold,"
+   },
+   {
+    "part": "p13",
+    "spec": "pb:56751",
+    "how": "pinned",
+    "line": "So if you had to step through one of these doors, which one would you pick? Tell me in the comments.",
+    "t": 59.63,
+    "creator": "ccjmusic",
+    "url": "https://pixabay.com/videos/id-56751/",
+    "shows": "Earth, planet, globe, space, cosmos, universe, rotation, cloud, atmosphere, starfield, sun"
+   }
+  ],
+  "first": "nasa:jsc2022e045240"
  }
 ]
