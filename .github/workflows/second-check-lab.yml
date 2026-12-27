@@ -1,0 +1,36 @@
+name: second-check-lab
+# Try-out of free checkers for the second fact check (src/second_check.py). Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: {description: "probe, or arguments for tools/fact_judge_eval.py", default: "probe"}
+permissions: {contents: read, models: read}
+jobs:
+  probe:
+    if: inputs.cmd == 'probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: GitHub's own free models
+        env: {T: "${{ github.token }}"}
+        run: |
+          curl -s -m 20 -o cat.json -w 'catalog %{http_code}\n' https://models.github.ai/catalog/models || true
+          python3 -c "import json;d=json.load(open('cat.json'));print(len(d));[print(m['id'],m.get('rate_limit_tier')) for m in d]" || head -c 300 cat.json
+          curl -s -m 60 -w '\nanswer %{http_code}\n' https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Say OK"}]}' | head -c 600 || true
+      - name: Open models that can run on this machine
+        run: |
+          nproc; free -g | sed -n 2p; df -h / | tail -1; lscpu | grep -E 'Model name|avx512f' | cut -c1-100
+          python3 - <<'P'
+          import json,urllib.request as u
+          def g(x):
+              try: return json.load(u.urlopen(x,timeout=20))
+              except Exception as e: return {'error':str(e)}
+          for q in ('Qwen3.5-9B-GGUF','Qwen3.6-GGUF','gpt-oss-20b-GGUF','gemma-4-GGUF','MiniCheck','Bespoke-MiniCheck','granite-guardian-GGUF'):
+              r=g('https://huggingface.co/api/models?sort=downloads&limit=6&search='+q)
+              print('##',q)
+              for m in r if isinstance(r,list) else [r]: print('  ',m.get('id',m),m.get('downloads'),[t for t in m.get('tags',[]) if t.startswith('license')])
+          for i in ('unsloth/Qwen3.5-9B-GGUF','ggml-org/gpt-oss-20b-GGUF','unsloth/gpt-oss-20b-GGUF'):
+              r=g(f'https://huggingface.co/api/models/{i}/tree/main')
+              print('##',i,[(f['path'],round(f['size']/1e9,1)) for f in r if f['path'].endswith('.gguf')][:30] if isinstance(r,list) else r)
+          r=g('https://api.github.com/repos/ggml-org/llama.cpp/releases/latest'); print(r.get('tag_name'),[a['name'] for a in r.get('assets',[]) if 'ubuntu' in a['name']])
+          P
