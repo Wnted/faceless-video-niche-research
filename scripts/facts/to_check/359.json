@@ -1,0 +1,94 @@
+{
+ "id": "359",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If You Stood on Venus?",
+ "hook": "Venus's air squeezes like 930 meters of ocean.",
+ "hook_text": "930 M UNDERWATER",
+ "pattern": "what_if",
+ "hook_visual": "venus planet surface",
+ "claim": "Standing on the surface of Venus would mean pressure like 930 meters underwater and heat hot enough to melt lead",
+ "lines": [
+  {
+   "text": "Step out onto the surface and the air presses down about 93 times harder than at sea level on Earth.",
+   "visual": "venus planet surface",
+   "visual2": "deep ocean water pressure",
+   "label": "93 TIMES"
+  },
+  {
+   "text": "So every square centimeter of your skin would feel about 93 kilograms pressing on it.",
+   "visual": "heavy weight pressing down",
+   "visual2": "hand skin close up",
+   "label": "93 KG/CM2"
+  },
+  {
+   "text": "And the ground is about 467 degrees Celsius, hot enough to melt lead.",
+   "visual": "molten lead melting",
+   "visual2": "venus volcano lava",
+   "label": "467 C"
+  },
+  {
+   "text": "Ten Soviet Venera probes made it to the surface. The longest survivor lasted two hours, the shortest just 23 minutes.",
+   "visual": "venera lander spacecraft",
+   "visual2": "soviet space probe",
+   "label": "2 HOURS MAX"
+  },
+  {
+   "text": "Before they cooked, they sent photos of a dim, rocky land under a sky that is likely sulfur yellow.",
+   "visual": "venus surface venera photo",
+   "visual2": "venus planet yellow clouds"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "930 m of water over 1 square centimeter = 93,000 cubic centimeters of water = 93,000 grams = 93 kg (930 x 100 / 1000)",
+  "also": [],
+  "calc": [
+   {
+    "sum": "930 * 100 / 1000",
+    "gives": 93,
+    "unit": "kilograms per square centimeter"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Venus: Facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/",
+   "lines": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters)."
+  ],
+  "1": [
+   "The atmospheric pressure at the surface measures a crushing 93 times what it is at sea level on Earth."
+  ],
+  "2": [
+   "And atmospheric pressure at the surface squeezes with the same force as being more than 3,000 feet underwater on Earth (930 meters)."
+  ],
+  "3": [
+   "Its thick atmosphere traps heat in a runaway greenhouse effect, making it the hottest planet in our solar system with surface temperatures hot enough to melt lead — about 872 degrees Fahrenheit (467 Celsius)."
+  ],
+  "4": [
+   "The Soviet Union sent a series of probes to Venus between 1961 and 1984 as part of its Venera program (Venera is Russian for Venus).",
+   "Ten probes made it to the surface, and a few functioned briefly after landing.",
+   "The longest survivor lasted two hours; the shortest, 23 minutes."
+  ],
+  "5": [
+   "Photos they snapped before the landers cooked show a barren, dim, and rocky landscape, and a sky that is likely some shade of sulfur yellow."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

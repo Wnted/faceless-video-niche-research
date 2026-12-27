@@ -1,0 +1,103 @@
+{
+ "id": "360",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is the Ocean Salty?",
+ "hook": "The ocean's salt mostly came from rocks on land.",
+ "hook_text": "SALT FROM ROCKS",
+ "pattern": "why_question",
+ "hook_visual": "ocean waves rocky coast",
+ "claim": "The ocean is salty mainly because rain wears down rocks on land and rivers carry the dissolved salts to the sea",
+ "lines": [
+  {
+   "text": "Rain picks up a little carbon dioxide from the air, which makes it slightly acidic.",
+   "visual": "rain falling on rocks",
+   "visual2": "raindrops close up",
+   "label": "CARBONIC ACID"
+  },
+  {
+   "text": "That rain wears down rocks and carries their salts and minerals away, dissolved in the water.",
+   "visual": "rainwater flowing over rocks",
+   "visual2": "eroded rock stream"
+  },
+  {
+   "text": "Rivers bring it all to the ocean. Sea life uses some of it, but the rest builds up over time.",
+   "visual": "river flowing into ocean aerial",
+   "visual2": "river delta from above"
+  },
+  {
+   "text": "Today about 3.5 percent of seawater's weight is salt. So a 10 kilogram bucket of seawater holds about 350 grams.",
+   "visual": "bucket of seawater",
+   "visual2": "sea salt crystals close up",
+   "label": "3.5 PERCENT"
+  },
+  {
+   "text": "By some estimates, all that salt spread over the land would make a layer over 500 feet thick, as tall as a 40-story building.",
+   "visual": "salt flats aerial",
+   "visual2": "tall office building",
+   "label": "500 FEET"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "3.5 percent of 10 kg = 10 x 1000 g x 35 / 1000 = 350 g of salt",
+  "also": [],
+  "calc": [
+   {
+    "sum": "10 * 1000 * 35 / 1000",
+    "gives": 350,
+    "unit": "grams of salt in 10 kg of seawater"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NOAA National Ocean Service, Why is the ocean salty?",
+   "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "USGS Water Science School, Why is the ocean salty?",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "Rocks on land are the major source of salts dissolved in seawater."
+  ],
+  "1": [
+   "The rain that falls on the land contains some dissolved carbon dioxide from the surrounding air.",
+   "This causes the rainwater to be slightly acidic due to carbonic acid."
+  ],
+  "2": [
+   "The rain physically erodes the rock and the acids chemically break down the rocks and carries salts and minerals along in a dissolved state as ions."
+  ],
+  "3": [
+   "The ions in the runoff are carried to the streams and rivers and then to the ocean.",
+   "Many of the dissolved ions are used by organisms in the ocean and are removed from the water.",
+   "Others are not used up and are left for long periods of time where their concentrations increase over time."
+  ],
+  "4": [
+   "Stated in another way, about 3.5 percent of the weight of seawater comes from the dissolved salts."
+  ],
+  "5": [
+   "By some estimates, if the salt in the ocean could be removed and spread evenly over the Earth's land surface it would form a layer more than 500 feet (166 meters) thick, about the height of a 40-story office building (Source: NOAA)."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "id": "364",
+ "topic": "the human body",
+ "title": "What If You Dove as Deep as a Sperm Whale?",
+ "hook": "A sperm whale's dive would snap your bones.",
+ "hook_text": "BONES SNAP",
+ "pattern": "what_if",
+ "hook_visual": "sperm whale diving deep",
+ "claim": "Sperm whales dive to 7,000 feet or more, where the pressure would snap human bones, because their ribs and lungs can collapse safely",
+ "lines": [
+  {
+   "text": "At sea level, air presses on you at 14.7 pounds per square inch. Your body pushes back just as hard.",
+   "visual": "person standing on beach",
+   "visual2": "human body silhouette",
+   "label": "14.7 PSI"
+  },
+  {
+   "text": "Dive down, and every 33 feet of water adds one more atmosphere of pressure.",
+   "visual": "diver descending deep blue water",
+   "visual2": "scuba diver depth gauge",
+   "label": "33 FEET"
+  },
+  {
+   "text": "Sperm whales hunt giant squid 7,000 feet down. There the pressure is about 213 atmospheres, over 3,000 pounds on every square inch.",
+   "visual": "sperm whale deep ocean",
+   "visual2": "giant squid deep sea",
+   "label": "3,000 PSI"
+  },
+  {
+   "text": "The whale is fine. Its ribs are bound by loose, bendable cartilage, so the rib cage can collapse.",
+   "visual": "whale skeleton ribs",
+   "visual2": "sperm whale swimming"
+  },
+  {
+   "text": "Its lungs collapse safely too, so they never burst. Our bones would simply snap.",
+   "visual": "sperm whale diving down",
+   "visual2": "human rib cage x-ray",
+   "label": "LUNGS COLLAPSE"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "7,000 feet / 33 feet per atmosphere = 212 atmospheres of water + 1 of air = 213 atmospheres; 213 x 14.7 psi = 3,133 psi, over 3,000 pounds per square inch",
+  "also": [],
+  "calc": [
+   {
+    "sum": "7000 / 33 + 1",
+    "gives": 213,
+    "unit": "atmospheres"
+   },
+   {
+    "sum": "213 * 14.7",
+    "gives": 3131,
+    "unit": "pounds per square inch"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NOAA National Ocean Service, How does pressure change with ocean depth?",
+   "url": "https://oceanservice.noaa.gov/facts/pressure.html",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "Their ribs are bound by loose, bendable cartilage, which allows the rib cage to collapse at pressures that would easily snap our bones.",
+   "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more."
+  ],
+  "1": [
+   "At sea level, the air that surrounds us presses down on our bodies at 14.7 pounds per square inch.",
+   "You don't feel it because the fluids in your body are pushing outward with the same force."
+  ],
+  "2": [
+   "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
+  ],
+  "3": [
+   "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more.",
+   "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
+  ],
+  "4": [
+   "Their ribs are bound by loose, bendable cartilage, which allows the rib cage to collapse at pressures that would easily snap our bones."
+  ],
+  "5": [
+   "A whale's lungs can also collapse safely under pressure, which keeps them from rupturing.",
+   "Their ribs are bound by loose, bendable cartilage, which allows the rib cage to collapse at pressures that would easily snap our bones."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

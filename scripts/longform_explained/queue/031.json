@@ -1,0 +1,495 @@
+{
+ "id": "031",
+ "order": 1000,
+ "title": "How the Top of Everest Came From the Bottom of the Sea",
+ "topic": "Earth",
+ "style": "explained",
+ "pattern": "journey",
+ "hook_text": "SEAFLOOR ON TOP",
+ "thumb_text": "FOSSIL SHELLS",
+ "thumb_subject": "quiz/mount_fuji",
+ "alt_title": "Why Climbers on Everest Walk Over 450 Million Year Old Sea Shells",
+ "description": "The rock at the top of Mount Everest is limestone from a warm, shallow sea, full of fossils that are about 450 million years old. We follow India's long trip north across a vanished ocean, the crash that pushed that seafloor almost 9 kilometers into the sky, why the mountains still rise, and why the thin air on the summit changes with the weather.",
+ "tags": [
+  "mount everest",
+  "himalayas",
+  "plate tectonics",
+  "fossils",
+  "geology",
+  "limestone",
+  "india asia collision",
+  "k2",
+  "earth science",
+  "mountains"
+ ],
+ "insight": {
+  "chapter": 5,
+  "line": 4,
+  "math": "8,848 m / 0.01 m per year = 884,800 years = under 900,000 years. Also 6/8: 8,848 - 8,610 = 238 m; 737 / 238 = 3.1 = about three times. Also 4/9: 450 - 55 = 395 million years. Also 7/3: 737 / 100 = 7.4, so 100 m is about a seventh"
+ },
+ "hook": "Climb to the very top of Mount Everest, and you will walk over sea shells. Not shells that someone left there. Fossils, inside the rock itself. The highest point on Earth was once the floor of a warm, shallow sea. Here is how it got up there.",
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "note": "Written by writer run 52122725012. Lines from the IUGS, USGS and Eos pages, read with src/fact_pages.py on 2026-12-27. USGS dates the collision 40 to 50 million years ago, IUGS about 55 million; 4/1 says both and 4/9 uses 55 (IUGS). 3/7 converts 9 m a century to 9 cm a year. Own sums: 4/9, 5/4 (insight), 6/8, 7/3. Needs a second session."
+ },
+ "chapters": [
+  {
+   "heading": "Shells on the roof of the world",
+   "lines": [
+    {
+     "text": "Mount Everest is the highest point on Earth's crust. Its summit stands 8,848 meters above sea level.",
+     "visual": "mount everest summit aerial",
+     "visual2": "mount everest peak snow"
+    },
+    {
+     "text": "People call this region the Roof of the World, or the Third Pole.",
+     "visual": "himalaya mountains aerial",
+     "visual2": "tibetan plateau landscape"
+    },
+    {
+     "text": "The mountain sits on the border between Nepal and Tibet, in China.",
+     "visual": "mount everest aerial",
+     "visual2": "nepal tibet border mountains"
+    },
+    {
+     "text": "And the rock at the very top is limestone, a kind of rock that forms in the sea.",
+     "visual": "limestone rock close up",
+     "visual2": "mount everest summit close up"
+    },
+    {
+     "text": "Geologists call it fossiliferous marine limestone. In plain words, it is old seafloor, full of fossils.",
+     "visual": "fossil shells in limestone",
+     "visual2": "limestone rock layers close up"
+    },
+    {
+     "text": "From Gokyo Ri, a viewpoint at 5,350 meters, you can see it: pale grey limestone at the summit, sitting above sandstone called the Yellow Band.",
+     "visual": "mount everest from gokyo ri",
+     "visual2": "mount everest peak snow"
+    },
+    {
+     "text": "Scientists worked out its age in the 1970s, and research on it is still going on today.",
+     "visual": "geologist examining rock",
+     "visual2": "rock hammer field geology"
+    },
+    {
+     "text": "So how did the bottom of a sea end up as the highest place on the planet?",
+     "visual": "mount everest peak snow",
+     "visual2": "ocean floor"
+    },
+    {
+     "text": "The answer takes us back hundreds of millions of years, to a world with very different maps.",
+     "visual": "ancient earth map animation",
+     "visual2": "globe spinning"
+    }
+   ]
+  },
+  {
+   "heading": "A warm, shallow sea",
+   "lines": [
+    {
+     "text": "The highest rocks on Earth were laid down in a warm, shallow sea, some 450 million years ago.",
+     "visual": "shallow tropical sea",
+     "visual2": "coral reef shallow water"
+    },
+    {
+     "text": "Geologists name that time the Ordovician period.",
+     "visual": "geologic time scale",
+     "visual2": "fossil shells in limestone"
+    },
+    {
+     "text": "The rocks still hold the fossils of sea animals that lived in tropical waters.",
+     "visual": "fossil shells in limestone",
+     "visual2": "tropical sea underwater"
+    },
+    {
+     "text": "There are brachiopods, shellfish with two shells. There are crinoids, animals related to starfish, that stood on stalks. And there are conodonts, tiny toothlike fossils.",
+     "visual": "brachiopod shell fossil",
+     "visual2": "crinoid fossil in rock"
+    },
+    {
+     "text": "These animals lived during one of the most important moments in the history of life, a great burst of new kinds of sea creatures.",
+     "visual": "tropical sea underwater",
+     "visual2": "fossil collection museum"
+    },
+    {
+     "text": "Most of them were suspension feeders. They lived by catching tiny bits of food that floated past in the water.",
+     "visual": "crinoid underwater",
+     "visual2": "sea lily underwater"
+    },
+    {
+     "text": "The conodonts are so useful that scientists use them like a clock, to date the rocks very precisely.",
+     "visual": "microscope geology lab",
+     "visual2": "fossil close up"
+    },
+    {
+     "text": "Back then, this sea lay near the equator. The same group of animals lived in shallow seas that circled the globe.",
+     "visual": "globe equator line",
+     "visual2": "tropical sea underwater"
+    },
+    {
+     "text": "Near the summit, at about 8,500 meters, climbers cross pale grey and light brown limestone.",
+     "visual": "climbers mount everest summit ridge",
+     "visual2": "limestone rock close up"
+    },
+    {
+     "text": "There the rock shows repeating cycles of limestone and dolomite, a related rock, formed in shallow water near the tide line.",
+     "visual": "rock layers cliff",
+     "visual2": "tidal flat shallow water"
+    },
+    {
+     "text": "The same old rocks show up lower down too. Near a highway north of Nyalam, they crop out at about 4.5 kilometers altitude.",
+     "visual": "himalaya mountain road",
+     "visual2": "rock layers cliff"
+    },
+    {
+     "text": "The conodonts even record what happened to the rock later. Their color shows it was heated to somewhere between 350 and 550 degrees Celsius.",
+     "visual": "microscope geology lab",
+     "visual2": "glowing hot rock"
+    }
+   ]
+  },
+  {
+   "heading": "India's long trip north",
+   "lines": [
+    {
+     "text": "To understand how that seafloor climbed so high, we need to follow India.",
+     "visual": "india from space",
+     "visual2": "world map"
+    },
+    {
+     "text": "About 225 million years ago, India was a large island, still sitting off the coast of Australia.",
+     "visual": "australia from space",
+     "visual2": "ancient earth map animation"
+    },
+    {
+     "text": "Back then, India lay well south of the equator.",
+     "visual": "globe equator line",
+     "visual2": "ancient earth map animation"
+    },
+    {
+     "text": "A vast ocean, called the Tethys Sea, separated India from Asia.",
+     "visual": "ocean aerial waves",
+     "visual2": "ancient earth map animation"
+    },
+    {
+     "text": "When the supercontinent Pangaea broke apart, about 200 million years ago, India began to move north.",
+     "visual": "pangaea breakup animation",
+     "visual2": "continents drifting animation"
+    },
+    {
+     "text": "About 80 million years ago, it was still roughly 6,400 kilometers south of Asia.",
+     "visual": "world map",
+     "visual2": "india from space"
+    },
+    {
+     "text": "It was moving north at about 9 meters a century. That is about 9 centimeters a year.",
+     "visual": "ruler measuring centimeters",
+     "visual2": "continents drifting animation"
+    },
+    {
+     "text": "Scientists rebuilt this journey by studying the history of the Tethys Sea, and how it slowly closed.",
+     "visual": "ocean aerial waves",
+     "visual2": "geologist examining rock"
+    },
+    {
+     "text": "All in all, India traveled more than 6,000 kilometers north before it reached Asia.",
+     "visual": "continents drifting animation",
+     "visual2": "world map"
+    },
+    {
+     "text": "Nobody knows the exact size and shape of the plates back then, so maps of this journey are only approximate.",
+     "visual": "ancient earth map animation",
+     "visual2": "world map"
+    },
+    {
+     "text": "And the limestone of Everest? It was deposited in that ancient Tethyan Ocean, on the edge of India.",
+     "visual": "limestone rock layers close up",
+     "visual2": "shallow tropical sea"
+    }
+   ]
+  },
+  {
+   "heading": "The crash",
+   "lines": [
+    {
+     "text": "Then India hit Asia. The US Geological Survey puts the start of the collision at about 40 to 50 million years ago. Other geologists say about 55 million.",
+     "visual": "continents colliding animation",
+     "visual2": "himalaya mountains aerial"
+    },
+    {
+     "text": "Both landmasses have about the same rock density. So neither could slide down under the other.",
+     "visual": "rock layers cliff",
+     "visual2": "continents colliding animation"
+    },
+    {
+     "text": "The pressure had only one way out: up. The collision zone buckled and was thrust skyward.",
+     "visual": "folded rock layers",
+     "visual2": "himalaya mountains aerial"
+    },
+    {
+     "text": "India's advance slowed by about half, and the Himalayas were born.",
+     "visual": "himalaya mountains from space",
+     "visual2": "mount everest aerial"
+    },
+    {
+     "text": "And the crash is not over. The two landmasses are still pushing into each other today.",
+     "visual": "continents colliding animation",
+     "visual2": "himalaya range panorama"
+    },
+    {
+     "text": "Today the range stretches 2,900 kilometers along the border between India and Tibet.",
+     "visual": "himalaya mountains from space",
+     "visual2": "himalaya range panorama"
+    },
+    {
+     "text": "The US Geological Survey calls the Himalayas one of the most dramatic creations of plate tectonics.",
+     "visual": "himalaya range panorama",
+     "visual2": "mount everest aerial"
+    },
+    {
+     "text": "The old seafloor limestone was thrust and uplifted into its present position on top of Everest.",
+     "visual": "mount everest summit close up",
+     "visual2": "folded rock layers"
+    },
+    {
+     "text": "Do the math. The limestone is about 450 million years old. The crash began about 55 million years ago. So the rock was already about 395 million years old when it started to climb.",
+     "visual": "limestone rock close up",
+     "visual2": "clock time lapse"
+    }
+   ]
+  },
+  {
+   "heading": "Still rising",
+   "lines": [
+    {
+     "text": "The Himalayas and the Tibetan Plateau have risen very fast for mountains.",
+     "visual": "tibetan plateau landscape",
+     "visual2": "himalaya mountains aerial"
+    },
+    {
+     "text": "In just 50 million years, peaks such as Everest have risen to heights of more than 9 kilometers.",
+     "visual": "mount everest peak snow",
+     "visual2": "himalaya range panorama"
+    },
+    {
+     "text": "And India is still pushing. The Himalayas continue to rise by more than 1 centimeter a year.",
+     "visual": "ruler measuring centimeters",
+     "visual2": "himalaya mountains aerial"
+    },
+    {
+     "text": "That sounds slow. But at 1 centimeter a year, all 8,848 meters of Everest could be built in under 900,000 years.",
+     "visual": "mount everest summit aerial",
+     "visual2": "time lapse clouds mountain"
+    },
+    {
+     "text": "So why is it not much higher? Scientists believe the Eurasian Plate may now be stretching out, rather than thrusting up, and that stretching makes some of the land sink.",
+     "visual": "himalaya range panorama",
+     "visual2": "folded rock layers"
+    },
+    {
+     "text": "The push has other effects too. Huge stresses build up in the crust and are released in earthquakes along many faults.",
+     "visual": "earthquake damage",
+     "visual2": "seismograph needle"
+    },
+    {
+     "text": "Some of the most destructive earthquakes in history are tied to the same collision.",
+     "visual": "earthquake damage rubble",
+     "visual2": "seismograph needle"
+    },
+    {
+     "text": "North of the mountains, fossils show that Tibet once had a mild, wet climate, about 105 million years ago, when it lay closer to the equator.",
+     "visual": "tibetan plateau landscape",
+     "visual2": "fossil leaves in rock"
+    },
+    {
+     "text": "And India keeps pressing on Asia today, squeezing parts of it east, toward the Pacific Ocean.",
+     "visual": "asia from space",
+     "visual2": "pacific ocean aerial"
+    },
+    {
+     "text": "Fifty kilometers north of Lhasa, scientists found layers of pink sandstone with grains of a magnetic mineral called magnetite.",
+     "visual": "pink sandstone layers",
+     "visual2": "magnetite mineral"
+    },
+    {
+     "text": "Those grains recorded how Earth's magnetic field flipped back and forth over time. Together with fossils, they show that Tibet has shifted nearly 2,000 kilometers north.",
+     "visual": "compass needle spinning",
+     "visual2": "tibetan plateau landscape"
+    }
+   ]
+  },
+  {
+   "heading": "Thin air on the old seabed",
+   "lines": [
+    {
+     "text": "Climbing to that old seafloor is hard for one big reason: the air.",
+     "visual": "climbers on snowy ridge",
+     "visual2": "mountaineer gasping for breath"
+    },
+    {
+     "text": "Air pressure drops with height. On the summit, scientists found values roughly one third of the pressure at sea level.",
+     "visual": "barometer needle",
+     "visual2": "mount everest summit aerial"
+    },
+    {
+     "text": "Fewer air molecules means fewer oxygen molecules in every breath.",
+     "visual": "mountaineer gasping for breath",
+     "visual2": "oxygen mask"
+    },
+    {
+     "text": "Bottled oxygen is common above about 7,000 meters. Since 1979, just 177 people have reached the top without it.",
+     "visual": "climber oxygen mask mountain",
+     "visual2": "mountaineer reaching summit"
+    },
+    {
+     "text": "The mountaineer Reinhold Messner described climbing Everest without bottled oxygen like this: I am nothing more than a single, narrow, gasping lung.",
+     "visual": "mountaineer gasping for breath",
+     "visual2": "climber alone on ridge"
+    },
+    {
+     "text": "The weather changes the pressure from day to day. A team led by climate scientist Tom Matthews found it can change how high the summit feels by 737 meters.",
+     "visual": "storm clouds over everest",
+     "visual2": "weather station mountain"
+    },
+    {
+     "text": "They used weather stations near the summit to rebuild the air pressure there for every hour from 1979 to 2019.",
+     "visual": "weather station mountain",
+     "visual2": "mount everest summit aerial"
+    },
+    {
+     "text": "K2, the second highest mountain, is 8,610 meters tall. That is only 238 meters lower than Everest, so the weather swing is about three times bigger than the gap.",
+     "visual": "k2 mountain",
+     "visual2": "mount everest peak snow"
+    },
+    {
+     "text": "As Matthews put it: sometimes K2 is higher than Everest.",
+     "visual": "k2 mountain",
+     "visual2": "himalaya range panorama"
+    },
+    {
+     "text": "Pressure is highest in summer. But summer is monsoon season, with heavy snow, avalanches and whiteouts, so almost nobody climbs then.",
+     "visual": "avalanche mountain snow",
+     "visual2": "monsoon clouds himalaya"
+    },
+    {
+     "text": "The climbers who made it without oxygen all went up on days with pressures between 329 and 340 hectopascals.",
+     "visual": "barometer needle",
+     "visual2": "mountaineer reaching summit"
+    },
+    {
+     "text": "The team estimated the lowest pressure at which the climb could be possible without oxygen at 302. So far, nobody has tested the edge.",
+     "visual": "barometer needle",
+     "visual2": "storm clouds over everest"
+    }
+   ]
+  },
+  {
+   "heading": "A mountain that shrinks",
+   "lines": [
+    {
+     "text": "Matthews and his team also looked ahead. As the atmosphere warms, it becomes less dense, so there is more air above the summit.",
+     "visual": "earth atmosphere from space",
+     "visual2": "mount everest summit aerial"
+    },
+    {
+     "text": "If the air around Everest warmed by 2 degrees Celsius, the mountain would feel roughly 100 meters lower, and just a bit easier to climb.",
+     "visual": "thermometer rising",
+     "visual2": "climbers on snowy ridge"
+    },
+    {
+     "text": "Compare that with the weather. A 100 meter change from warming is only about a seventh of the 737 meter swing the weather can bring.",
+     "visual": "storm clouds over everest",
+     "visual2": "barometer needle"
+    },
+    {
+     "text": "Matthews put it simply: warming will shrink the mountain a little bit.",
+     "visual": "mount everest peak snow",
+     "visual2": "melting glacier"
+    },
+    {
+     "text": "He called it a sobering thought. The warming that we are responsible for, he said, is eroding that challenge.",
+     "visual": "melting glacier",
+     "visual2": "mount everest peak snow"
+    },
+    {
+     "text": "So the rock keeps rising by about a centimeter a year, while the air above it slowly makes the climb feel lower.",
+     "visual": "himalaya range panorama",
+     "visual2": "time lapse clouds mountain"
+    }
+   ]
+  },
+  {
+   "heading": "Walking on an ancient sea",
+   "lines": [
+    {
+     "text": "Most people climb Everest in May or October, when the weather is more settled.",
+     "visual": "everest base camp tents",
+     "visual2": "climbers on snowy ridge"
+    },
+    {
+     "text": "In winter the jet stream brings cold, strong winds and lower air pressure. Only one person has reached the top in winter without bottled oxygen: Ang Rita Sherpa, in 1987.",
+     "visual": "jet stream wind snow mountain",
+     "visual2": "sherpa climber"
+    },
+    {
+     "text": "But winter days vary a lot. As Matthews said, if you pick the right day, it can feel like climbing in spring.",
+     "visual": "winter mountain clear sky",
+     "visual2": "climbers on snowy ridge"
+    },
+    {
+     "text": "And when climbers finally stand on the summit, they stand on rock made in a tropical sea.",
+     "visual": "mountaineer reaching summit",
+     "visual2": "shallow tropical sea"
+    },
+    {
+     "text": "Under their boots are the remains of sea animals that lived some 450 million years ago.",
+     "visual": "fossil shells in limestone",
+     "visual2": "crinoid fossil in rock"
+    },
+    {
+     "text": "Scientists are still studying these rocks and their fossils, to piece together how this part of Earth's crust was built.",
+     "visual": "geologist examining rock",
+     "visual2": "fossil close up"
+    },
+    {
+     "text": "Those animals lived far from any mountain. Then a continent sailed north for millions of years, crashed into Asia, and lifted their seabed into the sky.",
+     "visual": "continents colliding animation",
+     "visual2": "himalaya mountains from space"
+    },
+    {
+     "text": "Everest is called a symbol of beauty and human achievement. It is also a record of an ocean that no longer exists.",
+     "visual": "mount everest summit aerial",
+     "visual2": "ocean aerial waves"
+    },
+    {
+     "text": "The highest place on Earth is a piece of ancient ocean floor.",
+     "visual": "mount everest summit aerial",
+     "visual2": "ocean floor"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "IUGS Geoheritage, The Ordovician rocks of Mount Everest: https://iugs-geoheritage.org/?p=3648",
+  "USGS, This Dynamic Earth: The Himalayas, two continents collide: https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+  "Eos (AGU), Mount Everest Can Sometimes Feel Lower Than K2: https://eos.org/articles/mount-everest-can-sometimes-feel-lower-than-k2"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/5, 1/6, 1/7, 2/1, 2/2, 2/3, 2/4, 2/5, 2/6, 2/7, 2/8, 2/9, 2/10, 2/11, 2/12, 3/11, 4/1, 4/8, 8/4, 8/5, 8/6, 8/7, 8/8, 8/9",
+   "url": "https://iugs-geoheritage.org/?p=3648",
+   "access": "opened"
+  },
+  {
+   "at": "3/2, 3/3, 3/4, 3/5, 3/6, 3/7, 3/8, 3/9, 3/10, 4/1, 4/2, 4/3, 4/4, 4/5, 4/6, 4/7, 5/1, 5/2, 5/3, 5/5, 5/6, 5/7, 5/8, 5/9, 5/10, 5/11, 8/7",
+   "url": "https://pubs.usgs.gov/gip/dynamic/himalaya.html",
+   "access": "opened"
+  },
+  {
+   "at": "1/1, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 6/8, 6/9, 6/10, 6/11, 6/12, 7/1, 7/2, 7/4, 7/5, 8/1, 8/2, 8/3",
+   "url": "https://eos.org/articles/mount-everest-can-sometimes-feel-lower-than-k2",
+   "access": "opened"
+  }
+ ]
+}

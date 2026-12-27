@@ -1,0 +1,121 @@
+{
+ "id": "361",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If You Drove to the Sun?",
+ "hook": "Driving to the Sun would take about 171 years.",
+ "hook_text": "171 YEARS",
+ "pattern": "what_if",
+ "hook_visual": "car driving highway toward sun",
+ "claim": "Driving nonstop to the Sun at 100 kilometers an hour would take about 171 years, while sunlight makes the trip in about eight minutes",
+ "lines": [
+  {
+   "text": "The Sun is about 150 million kilometers from Earth.",
+   "visual": "sun from space",
+   "visual2": "earth and sun from space",
+   "label": "150 MILLION KM"
+  },
+  {
+   "text": "At a steady 100 kilometers an hour, with no stops at all, that is about 171 years behind the wheel.",
+   "visual": "car driving highway sunset",
+   "visual2": "speedometer 100 km h",
+   "label": "171 YEARS"
+  },
+  {
+   "text": "Sunlight makes the same trip in about eight minutes.",
+   "visual": "sunlight rays from space",
+   "visual2": "sunrise over earth from orbit",
+   "label": "8 MINUTES"
+  },
+  {
+   "text": "NASA's Parker Solar Probe swings past the Sun at about 700,000 kilometers an hour.",
+   "visual": "parker solar probe spacecraft",
+   "visual2": "spacecraft near sun",
+   "label": "700,000 KM/H"
+  },
+  {
+   "text": "At that speed, the whole trip from Earth would take only about nine days.",
+   "visual": "spacecraft flying toward sun",
+   "visual2": "calendar pages flipping",
+   "label": "9 DAYS"
+  },
+  {
+   "text": "And its shield faces up to about 1,377 degrees Celsius. Your car would not.",
+   "visual": "parker solar probe heat shield",
+   "visual2": "sun surface close up",
+   "label": "1,377 C"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "150,000,000 km / 100 km per hour = 1,500,000 hours; / 24 / 365.25 = 171 years. Parker: 150,000,000 km / 700,000 km per hour = 214 hours / 24 = 8.9 days, about 9",
+  "also": [
+   0,
+   5
+  ],
+  "calc": [
+   {
+    "sum": "150 * 1e6 / 100 / 24 / 365.25",
+    "gives": 171,
+    "unit": "years"
+   },
+   {
+    "sum": "150 * 1e6 / 700000 / 24",
+    "gives": 8.93,
+    "unit": "days"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Earth: Facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Parker Solar Probe",
+   "url": "https://science.nasa.gov/mission/parker-solar-probe/",
+   "lines": [
+    4,
+    6
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "1": [
+   "The Sun is about 93 million miles (150 million kilometers) from Earth."
+  ],
+  "2": [
+   "The Sun is about 93 million miles (150 million kilometers) from Earth."
+  ],
+  "3": [
+   "It takes about eight minutes for light from the Sun to reach our planet."
+  ],
+  "4": [
+   "At closest approach, Parker Solar Probe hurtles around the Sun at approximately 430,000 mph (700,000 kph)."
+  ],
+  "5": [
+   "At closest approach, Parker Solar Probe hurtles around the Sun at approximately 430,000 mph (700,000 kph)."
+  ],
+  "6": [
+   "To perform its unprecedented investigations, the Parker Solar Probe and its instruments are protected from the Sun by a 4.5-inch-thick (11.43 cm) carbon-composite shield, which can withstand temperatures reaching nearly 2,500 degrees Fahrenheit (1,377 Celsius)."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

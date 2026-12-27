@@ -1,0 +1,99 @@
+{
+ "id": "362",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is the Top of Everest Made of Seafloor?",
+ "hook": "The top of Mount Everest is ancient seafloor.",
+ "hook_text": "SEAFLOOR ON TOP",
+ "pattern": "hidden_story",
+ "hook_visual": "mount everest summit close up",
+ "claim": "The rock at the summit of Mount Everest is limestone from an ancient tropical seafloor, still full of marine fossils",
+ "lines": [
+  {
+   "text": "The highest rocks on Earth are limestone, laid down in a warm, shallow sea about 450 million years ago.",
+   "visual": "limestone rock layers close up",
+   "visual2": "shallow tropical sea",
+   "label": "450 MILLION YRS"
+  },
+  {
+   "text": "They still hold fossils of ancient sea animals, like shellfish called brachiopods.",
+   "visual": "brachiopod shell fossil",
+   "visual2": "fossil shells in limestone",
+   "label": "SEA FOSSILS"
+  },
+  {
+   "text": "Then India collided with Asia, about 55 million years ago, and those rocks were thrust and pushed up.",
+   "visual": "himalaya mountains aerial",
+   "visual2": "mountain range from space",
+   "label": "55 MILLION YRS"
+  },
+  {
+   "text": "So the rock was already about 395 million years old when that crash began.",
+   "visual": "ancient rock strata cliff",
+   "visual2": "himalaya rock layers",
+   "label": "395 MILLION YRS"
+  },
+  {
+   "text": "Today climbers near the 8,848 meter summit walk across limestone made in a tropical sea.",
+   "visual": "climbers mount everest summit ridge",
+   "visual2": "mount everest peak snow",
+   "label": "8,848 M"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "450 million years (age of the limestone) - 55 million years (start of the India-Asia collision) = 395 million years",
+  "also": [],
+  "calc": [
+   {
+    "sum": "450 * 1e6 - 55 * 1e6",
+    "gives": 395000000,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "IUGS Geoheritage, The Ordovician rocks of Mount Everest",
+   "url": "https://iugs-geoheritage.org/?p=3648",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Eos (AGU), Mount Everest Can Sometimes Feel Lower Than K2",
+   "url": "https://eos.org/articles/mount-everest-can-sometimes-feel-lower-than-k2",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "The summit of the mountain is a tropical Middle Ordovician limestone with abundant and diverse marine fossils that formed part of an ancient seafloor long before the collision of India with the Asian continent, which started about 55 million years ago."
+  ],
+  "1": [
+   "The highest rocks on Earth, marking the summit of Mount Everest, are Ordovician limestones, deposited in a warm, shallow-water sea some 450 million years ago."
+  ],
+  "2": [
+   "More remarkably, these rocks still contain the fossils of marine animals such as brachiopods, conodonts and crinoids that occupied tropical habitats during one of the most important intervals in Earth history, the Great Ordovician Biodiversification Event (GOBE)."
+  ],
+  "3": [
+   "These rocks, deposited in an ancient Tethyan Ocean were thrust and uplifted into their present commanding position when Indian collided with the Asian continent some 55 million years ago."
+  ],
+  "5": [
+   "Climbers cross the pale grey and light brown limestones near the summit at 8500m, exhibiting cycles of shelf limestones and peritidal dolomites.",
+   "Now, inspired by these individuals who push human physiology to its limits, researchers have analyzed the availability of oxygen on the world’s highest peak (8,848 meters)."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

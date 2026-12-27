@@ -1,0 +1,91 @@
+{
+ "id": "366",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If You Mined Gold From the Ocean?",
+ "hook": "A cubic mile of seawater can hold 25 pounds of gold.",
+ "hook_text": "25 POUNDS OF GOLD",
+ "pattern": "what_if",
+ "hook_visual": "gold nugget in water",
+ "claim": "Seawater holds dissolved gold, up to 25 pounds per cubic mile, but so thinly that each pound is spread through about 44 billion gallons",
+ "lines": [
+  {
+   "text": "It is dissolved in the water, at about 0.000005 parts per million.",
+   "visual": "ocean water close up",
+   "visual2": "gold dust in water",
+   "label": "0.000005 PPM"
+  },
+  {
+   "text": "But a cubic mile of water is huge. It holds about 1.1 trillion gallons.",
+   "visual": "ocean aerial waves",
+   "visual2": "huge water reservoir",
+   "label": "1.1 TRILLION GAL"
+  },
+  {
+   "text": "So for every pound of gold, you would have to process about 44 billion gallons of seawater.",
+   "visual": "gold bar close up",
+   "visual2": "ocean horizon",
+   "label": "44 BILLION GAL"
+  },
+  {
+   "text": "Along the way, every cubic mile would also leave you about 120 million tons of salt.",
+   "visual": "salt pile industrial",
+   "visual2": "sea salt crystals close up",
+   "label": "120 MILLION TONS"
+  },
+  {
+   "text": "That is why the ocean's gold is still out there, spread through the sea.",
+   "visual": "ocean waves sunset",
+   "visual2": "gold nugget in water"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "1,101,117,147,000 gallons / 25 pounds = 44,044,685,880 gallons per pound, about 44 billion",
+  "also": [
+   5
+  ],
+  "calc": [
+   {
+    "sum": "1101117147000 / 25",
+    "gives": 44044685880,
+    "unit": "gallons per pound of gold"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "USGS Water Science School, Why is the ocean salty?",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+   "lines": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "And, just so you don't think seawater is worthless, a cubic mile of it also can contain up to 25 pounds of gold (at a concentration of 0.000005 parts per million)."
+  ],
+  "1": [
+   "And, just so you don't think seawater is worthless, a cubic mile of it also can contain up to 25 pounds of gold (at a concentration of 0.000005 parts per million)."
+  ],
+  "2": [
+   "Before you go out and try alchemy on seawater, though, just think about how big a cubic mile is (1 cubic mile contains 1,101,117,147,000 gallons!)."
+  ],
+  "3": [
+   "Before you go out and try alchemy on seawater, though, just think about how big a cubic mile is (1 cubic mile contains 1,101,117,147,000 gallons!).",
+   "And, just so you don't think seawater is worthless, a cubic mile of it also can contain up to 25 pounds of gold (at a concentration of 0.000005 parts per million)."
+  ],
+  "4": [
+   "In other words, about 35 of 1,000 (3.5%) of the weight of seawater comes from the dissolved salts; in a cubic mile of seawater the weight of the salt, as sodium chloride, would be about 120 million tons."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}
