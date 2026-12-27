@@ -138,8 +138,8 @@ def test_pinned_id_is_used_and_logged(world):
     out, log = build(world, script(clips=["px:1"]))
     c = log[-1]["clips"]; line1 = [x for x in c if x["line"].startswith("First")]
     assert [x["spec"] for x in line1] == ["px:1"] and line1[0]["how"] == "pinned" and line1[0]["creator"] == "maker1"
-    assert {x["how"] for x in c if not x["line"].startswith("First")} == {"searched", "loop"} and c[-1]["how"] == "loop" and c[-1]["spec"] == c[0]["spec"]
-    assert ("https://api.pexels.com/videos/search", "dog") not in w.calls  # never searched for the pinned line
+    assert {x["how"] for x in c if not x["line"].startswith("First")} == {"held", "loop"} and c[-1]["how"] == "loop" and c[-1]["spec"] == c[0]["spec"]
+    assert not any("search" in str(k[0]) for k in w.calls)  # one picked clip in the script: nothing is searched any more
     assert log[-1]["script"] == "t1" and log[-1]["id"] == "v" and log[-1]["first"] == c[0]["spec"]
     assert (world.tmp / "v-sheet.jpg").exists() and Image.open(world.tmp / "v-sheet.jpg").width > 300
 
@@ -154,11 +154,58 @@ def test_deleted_id_falls_back_to_next_spec_then_search(world):
     assert r["how"] == "searched" and r["query"] == "dog" and r["spec"] in ("px:2", "px:3")
 
 
-def test_search_never_takes_a_clip_pinned_later(world):
-    world(search=[1])
+def test_lines_before_the_only_picked_clip_hold_it(world):
+    world(search=[2])
+    sc = script(); sc["lines"][1]["clips"] = ["px:1"]
+    _, log = build(world, sc); c = log[-1]["clips"]
+    assert [x["spec"] for x in c] == ["px:1"] * 3 and [x["how"] for x in c] == ["held", "held", "loop"]  # the short last line is the hook again
+
+
+def test_search_never_takes_a_clip_pinned_later(world, monkeypatch):
+    world(search=[1]); monkeypatch.setattr(CS.Held, "nearest", lambda *a: None)  # as when no held clip can be had
     sc = script(); sc["lines"][1]["clips"] = ["px:1"]
     _, log = build(world, sc); c = log[-1]["clips"]
     assert [x["spec"] for x in c] == [None, None, "px:1"] and c[2]["how"] == "pinned"
+
+
+def test_a_script_without_picks_still_searches(world):
+    world(search=[2, 3, 4]); _, log = build(world, script())
+    assert {x["how"] for x in log[-1]["clips"]} == {"searched", "loop"}
+
+
+def held(*pins): return CS.Held([{"clips": list(p)} for p in pins])
+
+
+def test_held_takes_own_then_nearest_then_a_less_seen_one(monkeypatch):
+    monkeypatch.setattr(CS, "resolve", lambda s, *a: CS.register(s + ".mp4", s)); monkeypatch.setattr(CS, "length", lambda p: 10.0)
+    h = held(["px:1"], [], ["px:3"], ["px:4", "px:5"]); near = lambda i: CS.spec_of(h.nearest(i, 3, ".", False))
+    assert near(1) == "px:1" and near(2) == "px:3"  # the line before first, a line's own before all
+    assert h.show(CS.resolve("px:4"), 3) == (0.0, 1.0) and near(3) == "px:5"  # its other clip, not the one just shown
+    for _ in range(3): h.show("px:1.mp4", 3)
+    assert near(1) == "px:3" and near(0) == "px:1"
+    assert held([], []).nearest(0, 3, ".", False) is None
+
+
+def test_held_goes_further_on_and_closer_in(monkeypatch):
+    monkeypatch.setattr(CS, "length", lambda p: 8.0); h = held(["px:1"]); c = CS.register("a.mp4", "px:1")
+    assert [h.show(c, 3) for _ in range(4)] == [(0.0, 1.0), (3.0, 1.25), (0.0, 1.0), (5.0, 1.25)]  # never past the end of the file
+
+
+def test_held_skips_a_clip_that_does_not_load(monkeypatch):
+    monkeypatch.setattr(CS, "resolve", lambda s, *a: None if s == "px:1" else CS.register(s + ".mp4", s))
+    assert CS.spec_of(held(["px:1"], ["px:2"]).nearest(0, 3, ".", False)) == "px:2"
+
+
+def test_too_many_requests_is_waited_out(monkeypatch):
+    class A:
+        def __init__(self, code, **h): self.status_code, self.headers = code, h
+    todo = [A(429, **{"X-RateLimit-Reset": "12"}), A(503), A(200)]; slept = []; monkeypatch.setattr(CS, "WAITED", [0.0])
+    monkeypatch.setattr(CS.requests, "get", lambda url, **k: todo.pop(0))
+    assert CS.polite_get("x", sleep=slept.append).status_code == 200 and slept == [13, 10]
+    monkeypatch.setattr(CS.requests, "get", lambda url, **k: A(429)); slept.clear(); monkeypatch.setattr(CS, "WAITED", [0.0])
+    assert CS.polite_get("x", sleep=slept.append).status_code == 429 and slept == [5, 10, 20, 40, 65]
+    monkeypatch.setattr(CS.requests, "get", lambda url, **k: A(404)); slept.clear()
+    assert CS.polite_get("x", sleep=slept.append).status_code == 404 and not slept
 
 
 def test_hook_pins(world):

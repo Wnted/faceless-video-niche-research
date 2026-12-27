@@ -3,7 +3,7 @@
   "topic": "space, Earth and extreme nature",
   "title": "The Quadrantids Peak on January 3 to 4: When to Look",
   "hook": "The first big meteor shower of the year peaks fast.",
-  "hook_text": "FIRST SHOOTING STARS",
+  "hook_text": "SHOOTING STARS JAN 3-4",
   "pattern": "hidden_story",
   "hook_visual": "falling star",
   "claim": "The Quadrantid meteor shower peaks in the night of 3 to 4 January 2027 and its strongest part lasts only a few hours",
@@ -27,7 +27,7 @@
       "label": "AFTER MIDNIGHT",
       "clips": [
         "pb:285663",
-        "pb:22555"
+        "blender:meteors"
       ]
     },
     {

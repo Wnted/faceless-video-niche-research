@@ -38,9 +38,10 @@ LOG  state/clips_<channel>.json, a list with one entry per video:
   every id in data/clip_bans.json and every clip whose tags say it is AI-generated.
 """
 import datetime as dt
-import importlib, importlib.util, json, os, re, subprocess, sys, tempfile
+import importlib, importlib.util, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 import numpy as np
+
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -134,10 +135,26 @@ def px_files(files, landscape):
     return sorted(fit or fs, key=lambda f: abs(max(f["height"], f.get("width") or 0) - want))
 
 
+WAITED = [0.0]  # seconds this run has waited for a provider that said "too many requests"
+WAIT_MAX = 900  # ... and the most it may wait in total
+
+
+def polite_get(url, sleep=time.sleep, tries=6, **kw):
+    """requests.get that waits when a provider answers 429 or 5xx (Pixabay allows about 100 questions a minute: a long video has
+    more pins than that in a row). Waits as long as the provider asks, else 5, 10, 20 ... s, at most 65 s a time."""
+    for i in range(tries):
+        r = requests.get(url, **kw)
+        if (r.status_code != 429 and r.status_code < 500) or i == tries - 1 or WAITED[0] >= WAIT_MAX: return r
+        ask = next((v for v in (r.headers.get("Retry-After"), r.headers.get("X-RateLimit-Reset")) if str(v or "").isdigit()), None)
+        sec = min(65, max(1, int(ask) + 1) if ask else 5 * 2 ** i); WAITED[0] += sec
+        print(f"HTTP {r.status_code}, waiting {sec} s"); sleep(sec)
+    return r
+
+
 def _fetch(urls, tmp, stem):
     import facts
     for i, u in enumerate(urls[:2]):
-        r = requests.get(u, timeout=60)
+        r = polite_get(u, timeout=60)
         out = Path(tmp) / f"{stem}-{i}.mp4"
         if r.ok and len(r.content) > 20000:
             out.write_bytes(r.content)
@@ -149,7 +166,7 @@ def _fetch(urls, tmp, stem):
 def _px(name, seconds, tmp, landscape):
     k = os.environ.get("PEXELS_API_KEY")
     if not k or not name.isdigit(): return None
-    r = requests.get(f"https://api.pexels.com/videos/videos/{name}", headers={"Authorization": k}, timeout=20)
+    r = polite_get(f"https://api.pexels.com/videos/videos/{name}", headers={"Authorization": k}, timeout=20)
     if not r.ok: print(f"pinned clip px:{name}: HTTP {r.status_code}"); return None
     v = r.json()
     if not v.get("video_files"): return None
@@ -160,7 +177,7 @@ def _px(name, seconds, tmp, landscape):
 def _pb(name, seconds, tmp, landscape):
     k = os.environ.get("PIXABAY_API_KEY")
     if not k or not name.isdigit(): return None
-    r = requests.get("https://pixabay.com/api/videos/", params={"key": k, "id": name}, timeout=20)
+    r = polite_get("https://pixabay.com/api/videos/", params={"key": k, "id": name}, timeout=20)
     if not r.ok: print(f"pinned clip pb:{name}: HTTP {r.status_code}"); return None
     hits = [h for h in r.json().get("hits", []) if str(h.get("id")) == name]
     if not hits: return None
@@ -205,6 +222,38 @@ def pinned(clips, seconds, tmp, used, landscape, reuse=False):
         if out: used.update((("pin", c), key(c))); return out
         print("pinned clip not available:", c)
     return None
+
+
+def length(path):
+    """Seconds of a video file, 0.0 when it cannot be read."""
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture_output=True, text=True, timeout=30)
+        return float(r.stdout)
+    except Exception: return 0.0
+
+
+class Held:
+    """The hand-picked clips one video has shown so far. A cut without a clip of its own shows one of them again, closer in and
+    further on, because a search takes a clip that does not fit about 3 times out of 4 (698 searches judged by eye, December 2026)."""
+    def __init__(self, segs):
+        self.pins = [specs(s.get("clips")) for s in segs]; self.files, self.sec, self.cuts = {}, {}, {}
+
+    def show(self, clip, sec):
+        """A cut of `sec` s of this clip goes on screen: (start in the clip, zoom). The first time 0 and 1."""
+        s = spec_of(clip); at, n = self.sec.get(s, 0.0), self.cuts.get(s, 0)
+        self.files[s] = clip; self.sec[s] = at + sec; self.cuts[s] = n + 1
+        if n:
+            d = length(clip); at = at if at + sec <= d else max(0.0, d - sec) if n % 2 else 0.0
+        return at, 1.25 if n % 2 else 1.0
+
+    def nearest(self, si, seconds, tmp, landscape):
+        """The clip for a cut of line `si` that has none left: the line's own, else that of the nearest line (the one before first; a clip
+        already on screen 3 times lets the next nearest go first). None when nothing in this video is picked or loads."""
+        order = [(self.cuts.get(c, 0) >= 3 and i != si, abs(i - si), i > si, self.cuts.get(c, 0), c) for i, cs in enumerate(self.pins) for c in cs]
+        for *_, c in sorted(order):
+            clip = self.files.get(c) or resolve(c, seconds, tmp, landscape)
+            if clip: return clip
+        return None
 
 
 def hook_clips(script):

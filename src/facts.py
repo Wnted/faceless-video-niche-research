@@ -204,7 +204,7 @@ def _probe_ok(path):
 def _download(url, tmp, used):
     out = Path(tmp) / f"clip{len(used)}.mp4"
     for _ in range(2):  # one refetch, then give up on this file
-        r = requests.get(url, timeout=60)
+        r = CS.polite_get(url, timeout=60)
         if r.ok and len(r.content) > 20000:
             out.write_bytes(r.content)
             if _probe_ok(out): return out
@@ -228,7 +228,7 @@ def _pexels(query, dur, tmp, used, rng, landscape, key):
 
 def _pixabay(query, dur, tmp, used, rng, landscape, key):
     """Pixabay videos are mostly landscape; for Shorts prefer portrait hits, else the center crop is used."""
-    r = requests.get("https://pixabay.com/api/videos/", timeout=20,
+    r = CS.polite_get("https://pixabay.com/api/videos/", timeout=20,
                      params={"key": key, "q": query[:100], "per_page": 30, "safesearch": "true"}).json()
     hits = [h for h in r.get("hits", []) if ("pb", h["id"]) not in used and h.get("duration", 0) >= min(dur, 4)
             and not CS.unfit(h.get("tags"), h.get("isAiGenerated")) and f"pb:{h['id']}" not in CS.bans()]
@@ -588,6 +588,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
     inputs, filters, k, first_clip = [], [], 0, None
     global LAST_CLIPS
     LAST_CLIPS = []; CS.CONTEXT["script"] = script; prev, budget = None, [CS.REPICK_BUDGET]
+    held = CS.Held(segs)  # the hand-picked clips shown so far
     hook_clip = None  # portrait: the one clip of the hook (clip, how, look); shown again at the very end (ending "loop")
     for si, s in enumerate(segs):
         dur = s["dur"] + (tail if si == len(segs) - 1 else 0); hook = s["kind"] == "hook"; one = hook and not land and not fast
@@ -601,7 +602,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
         if back: cuts.append((dur, back))
         for pi, (at, pd) in enumerate(cuts):
             loop = bool(back) and pi == len(cuts) - 1; again = hook_clip if loop or (one and pi) else None
-            need = dur if one else pd; clip = lk = None; how, query, warn = "gradient", s["visual"], None
+            need = dur if one else pd; clip = lk = None; x0, c = 0.0, 1.0; how, query, warn = "gradient", s["visual"], None
             if again: clip, how, lk, slow = again
             elif pi == 0 and si in LAST_3D:
                 cap = min(B3D_BUDGET, B3D_LAND_LEFT) if land else B3D_BUDGET
@@ -619,6 +620,10 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             if not clip:  # exact clips named by the script, in order (clip_source.py), then today's search
                 clip = CS.pinned(s.get("clips"), need, tmp, used, land, reuse=pi == 0)
                 if clip: how = "pinned"
+            if not clip:  # no pin left for this cut: a picked clip again beats a search
+                clip = held.nearest(si, need, tmp, land)
+                if clip: how = "held"
+            if how in ("pinned", "held") and not again: x0, c = held.show(clip, need)
             if not clip:
                 # no hits: retry with the term's last word, then the script topic, before the gradient
                 qs = [queries[pi]] + ([s["visual"] + " closeup"] if pi else []) + [q for q in (queries[pi].split()[-1], script.get("topic")) if q and q != queries[pi]]
@@ -633,7 +638,7 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                 prev = lk or prev
                 if not again: slow = stretch(clip, need, how == "3d") if one else 1.0
                 if one and not again: hook_clip = clip, how, lk, slow
-                x0 = at if again and one else 0.0  # a hook that must cut stays on its clip: closer in, going on where it was
+                if again and one: x0, c = at, 1 + 0.25 * pi  # a hook that must cut stays on its clip: closer in, going on where it was
                 inputs += ["-stream_loop", "-1", "-t", f"{(x0 + pd) / slow:.3f}", "-i", str(clip)]
                 if first_clip is None: first_clip = clip
             else:
@@ -644,7 +649,6 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
-            c = 1 + 0.25 * pi if again and one else 1.0  # closer in
             filters.append(f"[{k}:v]" + (f"setpts=PTS*{slow:.4f}," if slow > 1 else "")
                            + f"scale={int(W * c)}:{int(H * c)}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
                            + ("tpad=stop_mode=clone:stop_duration=0.2," if slow > 1 else "")
