@@ -64,8 +64,8 @@
    "checked": "opened"
   },
   {
-   "name": "NASA Space Place, All About the Sun",
-   "url": "https://spaceplace.nasa.gov/all-about-the-sun/en/",
+   "name": "NASA Science, Earth: Facts",
+   "url": "https://science.nasa.gov/earth/facts/",
    "lines": [
     3
    ],
@@ -76,5 +76,21 @@
   "date": "2026-12-27",
   "pass": 1,
   "changed": []
+ },
+ "proof": {
+  "0": [
+   "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
+  ],
+  "1": [
+   "Nuclear reactions here – where hydrogen is fused to form helium – power the Sun’s heat and light.",
+   "Temperatures top 27 million °F (15 million °C)"
+  ],
+  "2": [
+   "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
+  ],
+  "3": [
+   "It takes about eight minutes for light from the Sun to reach our planet."
+  ],
+  "4": []
  }
 }

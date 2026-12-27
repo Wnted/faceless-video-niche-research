@@ -183,7 +183,7 @@ BY = "program: open model on GitHub's machine reads every line, code checks quot
 def key(s):
     """Changes when anything that is said, shown as text or claimed changes. A refused script is read again only after a repair."""
     import hashlib
-    k = {x: s.get(x) for x in ("title", "hook", "hook_text", "claim", "sources", "insight", "question")}
+    k = {x: s.get(x) for x in ("title", "hook", "hook_text", "claim", "sources", "insight", "question", "proof")}
     k["lines"] = [[l["text"], l.get("label", "")] for l in s["lines"]]
     return hashlib.sha1(json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]
 

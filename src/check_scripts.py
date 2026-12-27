@@ -40,6 +40,11 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
      Only numbers, + - * / ** and brackets. Every starting number must stand on a source page exactly as you use it (a
      plain conversion like 60, 365.25 or 30.48 needs no page); a later sum may use the result of an earlier one. The number
      that is spoken must be one of the results.
+  "proof" (new scripts, to_check): for every line the 1 to 4 sentences of the source page that prove it, copied word for word (0 = hook):
+     "proof": {"0": ["This radiation bounces around the radiative zone, taking about 170,000 years to get from the core ..."], "1": [...]}
+     At least 5 words each, and together they hold every number of the line. Only our own lines (insight "line" and "also") may go without.
+     Copy them from   python src/proof_check.py page URL WORD WORD   (prints the sentences of that page that hold these words) and look
+     them all up with   python src/proof_check.py scripts/facts/to_check/NUMBER.json   until it says "proof ok".
   "fact_check"."refused": the program that does the second check (src/second_check.py) writes here, in "why", which line it
      could not prove. Repair exactly those lines (a sentence closer to the page, a better page, or another fact), keep "pass": 1.
      It reads the script again by itself as soon as something in it has changed.
@@ -159,6 +164,12 @@ def check_calc(s, need):
     return errs
 
 
+def check_proof(s):
+    """New scripts only: a copied sentence for every line. Whether it stands on the page is looked up by src/proof_check.py (that opens pages)."""
+    import proof_check
+    return proof_check.format_faults(s)
+
+
 def check_second(s):
     """Queue only: a second session opened a source for every line (docstring, SECOND CHECK)."""
     errs, n = [], len(s.get("lines", []))
@@ -260,7 +271,7 @@ def check(path):
     if not lim[1][0] <= n <= lim[1][1]:
         errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
     if CH == "facts" and path.parent.name in ("queue", "to_check"):   # parked and done scripts predate these rules
-        errs += check_facts_sources(s) + check_repeat(s, path) + check_drawn(s) + check_calc(s, path.parent.name == "to_check")
+        errs += check_facts_sources(s) + check_repeat(s, path) + check_drawn(s) + check_calc(s, path.parent.name == "to_check") + (check_proof(s) if path.parent.name == "to_check" else [])
         if path.parent.name == "queue": errs += check_second(s)
     return errs
 

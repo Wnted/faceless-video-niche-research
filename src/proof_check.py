@@ -98,3 +98,61 @@ def decide(line, got, quotes, before="", own=False, calc=""):
             gone = N.missing(re.sub(r"\bhalf\b(?! (?:an?|the) )", "", p, flags=re.I), " ".join(quotes) + " " + (before if own else ""), calc)
             if gone: why.append(f"'{p}': where does {', '.join(gone)} come from?")
     return why
+
+
+# --- for the writer: is my proof right? No AI, a few seconds -------------------------------------------------------------------------------
+def lines_of_our_own(s):
+    ins = s.get("insight") or {}
+    return {ins.get("line")} | set(ins.get("also") or [])
+
+
+def format_faults(s):
+    """What can be seen without opening a page (src/check_scripts.py asks this for new scripts)."""
+    pr = s.get("proof")
+    if not isinstance(pr, dict): return ['missing proof: {"0": ["sentence copied word for word from the source page"], ...}, 0 = hook']
+    n = len(s.get("lines", [])); own = lines_of_our_own(s)
+    why = [f"proof {k}: no such line" for k in pr if k not in {str(i) for i in range(n + 1)}]
+    for i in range(n + 1):
+        q = pr.get(str(i), [])
+        if not isinstance(q, list) or not all(isinstance(x, str) for x in q): why.append(f"proof {i} must be a list of sentences"); continue
+        if not q and i not in own: why.append(f"no proof sentence for line {i}")
+        why += [f"proof {i}: at least {MIN_WORDS} words from the page: '{x}'" for x in q if len(flat(x).split()) < MIN_WORDS]
+        if len(q) > 4: why.append(f"proof {i}: at most 4 sentences")
+    return why
+
+
+def by_code(s):
+    """-> {line: (faults, found)}: every proof sentence looked up on the pages the script gives for that line."""
+    import fact_pages as P
+    L = C.line_texts(s); own = lines_of_our_own(s); text, shut, out = {}, {}, {}
+    for x in s["sources"]:
+        try: text[x["url"]] = (x["name"], P.text(x["url"]))
+        except P.PageError as e: shut[x["url"]] = str(e)
+    for i, line in enumerate(L):
+        q = (s.get("proof") or {}).get(str(i), []); mine = [x["url"] for x in s["sources"] if i in x["lines"]] or list(text)
+        why, found = cheap(line, q, [text[u] for u in mine if u in text], i in own, s["insight"].get("math", "") if i == s["insight"].get("line") else "")
+        out[i] = ([f"page does not open: {u} ({shut[u]})" for u in mine if u in shut and why] + why, found)
+    return out
+
+
+def main(argv):
+    """FILE.json...        looks up every proof sentence of these scripts on its page, exit 1 when something is wrong
+page URL WORD [WORD...]   prints the sentences of a page that hold all these words, to copy as proof"""
+    import fact_pages as P
+    if argv[:1] == ["page"] and len(argv) > 2:
+        try: t = P.text(argv[1])
+        except P.PageError as e: print("page does not open:", e, "\nTake another page."); return 1
+        hits = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", t) if all(w.lower() in x.lower() for w in argv[2:])]
+        print(*(f"- {x[:600]}" for x in hits[:12]), sep="\n"); print(f"{len(hits)} sentences"); return 0 if hits else 1
+    if not argv or argv[0].startswith("-") or argv[0] == "page": print(main.__doc__); return 2
+    bad = 0
+    for f in argv:
+        s = json.loads(open(f, encoding="utf-8").read()); why = format_faults(s)
+        if isinstance(s.get("proof"), dict): why += [f"line {i}: {x}" for i, (w, _) in by_code(s).items() for x in w if not x.startswith("no proof sentence")]
+        bad += bool(why); print(f, "proof ok" if not why else "\n  " + "\n  ".join(why))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main(sys.argv[1:]))

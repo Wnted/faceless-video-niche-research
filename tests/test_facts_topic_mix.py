@@ -151,6 +151,7 @@ def _script(**kw):
                    {"text": "Walk up at five kilometers a day of climbing and you would need four days without a single break to reach the top.", "visual": "hiker mountain"}],
          "sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1, 2], "checked": "opened"}],
          "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days", "calc": [{"sum": "20 / 5", "gives": 4, "unit": "days"}]},
+         "proof": {"0": ["A sentence copied from the source page."], "1": ["A sentence copied from the source page."], "2": ["A sentence copied from the source page."]},
          "fact_check": {"date": "2026-12-22", "pass": 2, "by": "second session", "changed": []}}
     s.update(kw); return s
 
@@ -299,3 +300,9 @@ def test_new_script_needs_its_sum_for_the_computer(cs, tmp_path):
     old = {"line": 3, "math": "20 km / 5 km per day = 4 days"}
     assert 'no "calc"' in _errs(cs, tmp_path, _script(insight=old), "to_check")
     assert _errs(cs, tmp_path, _script(insight=old)) == ""   # the queue's older scripts go on
+
+
+def test_new_script_needs_the_sentences_that_prove_it(cs, tmp_path):
+    assert "missing proof" in _errs(cs, tmp_path, _script(proof=None), "to_check")
+    assert "no proof sentence for line 1" in _errs(cs, tmp_path, _script(proof={"0": ["A sentence copied from the source page."]}), "to_check")
+    assert "proof" not in _errs(cs, tmp_path, _script(proof=None))      # the scripts already in the queue predate this
