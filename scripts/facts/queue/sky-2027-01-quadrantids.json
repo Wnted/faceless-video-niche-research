@@ -45,6 +45,7 @@
       "visual2": "shooting star night sky",
       "label": "ASTEROID DUST",
       "clips": [
+        "nasa:NHQ202007180001",
         "pb:9135",
         "pb:236105"
       ]

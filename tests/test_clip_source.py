@@ -182,13 +182,22 @@ def test_held_takes_own_then_nearest_then_a_less_seen_one(monkeypatch):
     assert near(1) == "px:1" and near(2) == "px:3"  # the line before first, a line's own before all
     assert h.show(CS.resolve("px:4"), 3) == (0.0, 1.0) and near(3) == "px:5"  # its other clip, not the one just shown
     for _ in range(3): h.show("px:1.mp4", 3)
-    assert near(1) == "px:3" and near(0) == "px:1"
+    assert near(1) == "px:3"; h.show(CS.resolve("px:3"), 3); assert near(0) == "px:1"
     assert held([], []).nearest(0, 3, ".", False) is None
 
 
 def test_held_goes_further_on_and_closer_in(monkeypatch):
     monkeypatch.setattr(CS, "length", lambda p: 8.0); h = held(["px:1"]); c = CS.register("a.mp4", "px:1")
-    assert [h.show(c, 3) for _ in range(4)] == [(0.0, 1.0), (3.0, 1.25), (0.0, 1.0), (5.0, 1.25)]  # never past the end of the file
+    assert [h.show(c, 3) for _ in range(4)] == [(0.0, 1.0), (1.0, 1.25), (0.0, 1.0), (1.0, 1.25)]  # stays in the 4 s that were judged
+    monkeypatch.setattr(CS, "length", lambda p: 3.5); h = held(["px:1"]); h.show(c, 3); assert h.show(c, 3) == (0.5, 1.25)  # nor past the end of the file
+
+
+def test_held_never_stays_on_one_clip_for_long(monkeypatch):
+    monkeypatch.setattr(CS, "resolve", lambda s, *a: CS.register(s + ".mp4", s)); monkeypatch.setattr(CS, "length", lambda p: 9.0)
+    h = held(["px:1"], ["px:2"], ["px:3"]); h.show(CS.resolve("px:2"), 3); near = lambda: CS.spec_of(h.nearest(1, 3, ".", False))
+    assert near() == "px:2"; h.show(CS.resolve("px:2"), 3); assert near() == "px:1"  # 9 s of the same would bore
+    h.show(CS.resolve("px:1"), 3); assert near() == "px:2"
+    h = held(["px:1"]); [h.show(CS.resolve("px:1"), 3) for _ in range(4)]; assert CS.spec_of(h.nearest(0, 3, ".", False)) == "px:1"  # the only one
 
 
 def test_held_skips_a_clip_that_does_not_load(monkeypatch):
