@@ -163,7 +163,56 @@ def prepare(s, i, text=None):
     for x in s["sources"]:
         try: pages.append((x["name"], P.text(x["url"]), i in x["lines"]))
         except P.PageError as e: bad.append(f"{x['url']}: {e}")
-    if not any(l for _, _, l in pages): raise P.PageError("no source of this line opens: " + "; ".join(bad))
+    needs = any(i in x["lines"] for x in s["sources"])   # our own sum or closing remark has no page of its own: then all pages count
+    if not any(l or not needs for _, _, l in pages): raise P.PageError("no source of this line opens: " + "; ".join(bad))
     before = " ".join(all_lines[max(0, i - 2):i])
     calc = s["insight"]["math"] if i == s["insight"].get("line") else ""
     return line, before, passages(line, before + " " + s["title"], pages), calc
+
+
+# --- a whole script: scripts/facts/to_check -> queue ---------------------------------------------------------------------------------------
+GOOD = re.compile(r"(^|\.)(gov|edu|mil|int|ac\.uk|gov\.uk|nhs\.uk|gov\.au|edu\.au|csiro\.au|gc\.ca|ac\.nz|govt\.nz|europa\.eu|cern|"
+                  r"arxiv\.org|nature\.com|science\.org|pnas\.org|plos\.org|royalsocietypublishing\.org|frontiersin\.org|wiley\.com|springer\.com|sciencedirect\.com|oup\.com|cambridge\.org|bmj\.com|jamanetwork\.com|cell\.com|aps\.org|iop\.org|agu\.org|mdpi\.com|acs\.org|"
+                  r"britannica\.com|nhm\.ac\.uk|amnh\.org|sciencemuseum\.org\.uk|exploratorium\.edu|fieldmuseum\.org|metmuseum\.org|britishmuseum\.org|rmg\.co\.uk|"
+                  r"mayoclinic\.org|clevelandclinic\.org|dukehealth\.org|hopkinsmedicine\.org|nationalgeographic\.com|smithsonianmag\.com|scientificamerican\.com|history\.com|phys\.org|guinnessworldrecords\.com|"
+                  r"seti\.org|planetary\.org|eso\.org|eumetsat\.int|metoffice\.gov\.uk|bbc\.co\.uk|bbc\.com|reuters\.com|apnews\.com)$")
+BY = "program: open model on GitHub's machine reads every line, code checks quotes, numbers and sums (src/second_check.py)"
+
+
+def key(s):
+    """Changes when anything that is said, shown as text or claimed changes. A refused script is read again only after a repair."""
+    import hashlib
+    k = {x: s.get(x) for x in ("title", "hook", "hook_text", "claim", "sources", "insight", "question")}
+    k["lines"] = [[l["text"], l.get("label", "")] for l in s["lines"]]
+    return hashlib.sha1(json.dumps(k, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def shown(s):
+    """Numbers in the title and on the screen must be the numbers that are said."""
+    said = " ".join(line_texts(s)); bad = []
+    for what, t in [("title", s.get("title", "")), ("hook_text", s.get("hook_text", ""))] + [(f"label of line {i}", l.get("label", "")) for i, l in enumerate(s["lines"], 1)]:
+        t = re.sub(r"(\d)M\b", r"\1 million", re.sub(r"\b(\d+)/(\d+)\b", lambda m: f"{int(m[1]) / max(int(m[2]), 1):.3f}", t))   # 300M, 1/7
+        for n in N.missing(t, said, ""): bad.append(f"{what} shows {n}, but no line says it")
+    return bad
+
+
+def check_script(s, think=False, extra=None):
+    """-> list of reasons (empty = passed)."""
+    from urllib.parse import urlparse
+    import own_sum
+    why = [f"not on our list of good sources: {x['url']}" for x in s["sources"] if not GOOD.search((urlparse(x["url"]).hostname or "").lower())] + shown(s)
+    text = []
+    for x in s["sources"]:
+        try: text.append(P.text(x["url"]))
+        except P.PageError as e: why.append(f"page does not open: {x['url']} ({e})")
+    bad, calc = own_sum.check(s["insight"].get("calc"), "\n".join(text)); why += bad
+    if why: return why   # the cheap checks first; no reading before they are right
+    for i in range(len(s["lines"]) + 1):
+        try: line, before, found, _ = prepare(s, i)
+        except P.PageError as e: why.append(f"line {i}: {e}"); continue
+        c = calc if i == s["insight"].get("line") else ""
+        if not found: why.append(f"line {i}: nothing on the pages is about this"); continue
+        got, _, sec = ask(question(line, s["title"], before, found, c), len(parts(line)), think=think, extra=extra)
+        r = decide(line, got, found, c); why += [f"line {i}: {x}" for x in r]
+        print(f"  line {i} {'ok' if not r else 'REFUSED'} ({sec} s)", flush=True)
+    return why
