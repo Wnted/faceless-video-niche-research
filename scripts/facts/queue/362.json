@@ -1,125 +1,145 @@
 {
- "id": "362",
- "topic": "space, Earth and extreme nature",
- "title": "Why Is the Top of Everest Made of Seafloor?",
- "hook": "The top of Mount Everest is ancient seafloor.",
- "hook_text": "SEAFLOOR ON TOP",
- "pattern": "hidden_story",
- "hook_visual": "mount everest",
- "claim": "The rock at the summit of Mount Everest is marine limestone that formed at the bottom of a warm ocean and was lifted up when India collided with Asia",
- "lines": [
-  {
-   "text": "At the summit, climbers are not standing on hard rock from volcanoes. They are standing on softer rock, called marine limestone.",
-   "visual": "mountain climbers",
-   "visual2": "limestone rock",
-   "label": "LIMESTONE"
+  "id": "362",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Is the Top of Everest Made of Seafloor?",
+  "hook": "The top of Mount Everest is ancient seafloor.",
+  "hook_text": "SEAFLOOR ON TOP",
+  "pattern": "hidden_story",
+  "hook_visual": "ammonite fossil",
+  "claim": "The rock at the summit of Mount Everest is marine limestone that formed at the bottom of a warm ocean and was lifted up when India collided with Asia",
+  "lines": [
+    {
+      "text": "At the summit, climbers are not standing on hard rock from volcanoes. They are standing on softer rock, called marine limestone.",
+      "visual": "mountain climbers",
+      "visual2": "limestone rock",
+      "label": "LIMESTONE",
+      "clips": [
+        "pb:258658",
+        "pb:8192"
+      ]
+    },
+    {
+      "text": "It was formed by the skeletons of creatures that lived in a warm ocean, off the northern coast of India.",
+      "visual": "seashells",
+      "visual2": "coral reef",
+      "label": "SEA CREATURES",
+      "clips": [
+        "pb:20223",
+        "pb:51594",
+        "pb:251963"
+      ]
+    },
+    {
+      "text": "So how did it get up there? India plowed north, and collided with Asia in slow motion.",
+      "visual": "himalaya",
+      "visual2": "world map",
+      "label": "INDIA HITS ASIA",
+      "clips": [
+        "pb:258656"
+      ]
+    },
+    {
+      "text": "The ocean between them was slowly raised and drained, its floor lifted into the Himalayas. India is still pushing today.",
+      "visual": "mountain range",
+      "visual2": "mountain aerial",
+      "clips": [
+        "pb:153821",
+        "pb:258654",
+        "pb:258653"
+      ]
+    },
+    {
+      "text": "The ocean floor lies 3.6 kilometers down on average. This old seafloor stands 8.8 kilometers up, about 2.4 times as far, the other way.",
+      "visual": "deep ocean",
+      "visual2": "mountain peak",
+      "label": "8.8 KM UP",
+      "clips": [
+        "pb:37712"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 5,
+    "math": "8.8 km (summit above sea level) / 3.6 km (average depth of the ocean) = 2.4 times",
+    "also": [],
+    "calc": [
+      {
+        "sum": "8.8 / 3.6",
+        "gives": 2.4,
+        "unit": "times"
+      }
+    ]
   },
-  {
-   "text": "It was formed by the skeletons of creatures that lived in a warm ocean, off the northern coast of India.",
-   "visual": "seashells",
-   "visual2": "coral reef",
-   "label": "SEA CREATURES"
+  "sources": [
+    {
+      "name": "NASA Earth Observatory, The Eight-Thousanders",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-eight-thousanders/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Earth Observatory, Mt. Everest",
+      "url": "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Earth: Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "The summit of Mount Everest is marine limestone,",
+      "Like Mount Everest, the summit of Dhaulagiri is geologically remarkable because it is comprised of limestone and dolomite rock layers that formed at the bottom of the ocean."
+    ],
+    "1": [
+      "In other words, when climbers reach the top of Mount Everest, they are not standing on hard igneous rocks produced by volcanoes.",
+      "Rather, they are perched on softer rock formed by the skeletons of creatures that lived in a warm ocean off the northern coast of India tens of millions of years ago.",
+      "The summit of Mount Everest is marine limestone,"
+    ],
+    "2": [
+      "Rather, they are perched on softer rock formed by the skeletons of creatures that lived in a warm ocean off the northern coast of India tens of millions of years ago."
+    ],
+    "3": [
+      "The geological story is one that began some 40 million years ago when the Indian subcontinent began a slow-motion collision with Asia, jamming the edges of the two continents into the massive ridges and valleys that make up the Himalaya and Karakoram today.",
+      "As the land mass continued to plow north and collide with Asia, the ocean was slowly raised up and drained, eventually being lifted up to form the Himalayan Mountains."
+    ],
+    "4": [
+      "As the land mass continued to plow north and collide with Asia, the ocean was slowly raised up and drained, eventually being lifted up to form the Himalayan Mountains.",
+      "The land mass, which is still moving north and forcing the land ahead of it upwards, is known as the Indian subcontinent."
+    ],
+    "5": [
+      "The summit of Mount Everest is about 8.8 kilometers (5.5 miles) above sea level.",
+      "Earth's global ocean, which covers about 71% of the planet's surface, has an average depth of about 2.3 miles (3.6 kilometers) and contains 97% of Earth's water."
+    ]
   },
-  {
-   "text": "So how did it get up there? India plowed north, and collided with Asia in slow motion.",
-   "visual": "himalaya",
-   "visual2": "world map",
-   "label": "INDIA HITS ASIA"
-  },
-  {
-   "text": "The ocean between them was slowly raised and drained, its floor lifted into the Himalayas. India is still pushing today.",
-   "visual": "mountain range",
-   "visual2": "mountain aerial"
-  },
-  {
-   "text": "The ocean floor lies 3.6 kilometers down on average. This old seafloor stands 8.8 kilometers up, about 2.4 times as far, the other way.",
-   "visual": "deep ocean",
-   "visual2": "mountain peak",
-   "label": "8.8 KM UP"
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "both source pages (IUGS, Eos) do not open here; the script now stands on three NASA pages that do",
+      "the ages 450, 55 and 395 million years are out: sources differ (rock 420 to 470, crash 40 to 59), so the subtraction gave a false exact number",
+      "new own sum: 8.8 km / 3.6 km average ocean depth = 2.4",
+      "claim no longer says 'still full of marine fossils'",
+      "last line put climbers near 8,848 m while its source spoke of 8,500 m; line replaced",
+      "search words made simple",
+      "third reader: last line compared a height with 'how deep the ocean is' and was hard to follow; it now says both numbers: 3.6 km down, 8.8 km up",
+      "third reader: line 4 said the ocean itself was lifted into the mountains; now its floor"
+    ]
   }
- ],
- "insight": {
-  "line": 5,
-  "math": "8.8 km (summit above sea level) / 3.6 km (average depth of the ocean) = 2.4 times",
-  "also": [],
-  "calc": [
-   {
-    "sum": "8.8 / 3.6",
-    "gives": 2.4,
-    "unit": "times"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "NASA Earth Observatory, The Eight-Thousanders",
-   "url": "https://science.nasa.gov/earth/earth-observatory/the-eight-thousanders/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Earth Observatory, Mt. Everest",
-   "url": "https://science.nasa.gov/earth/earth-observatory/mt-everest/",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Earth: Facts",
-   "url": "https://science.nasa.gov/earth/facts/",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "proof": {
-  "0": [
-   "The summit of Mount Everest is marine limestone,",
-   "Like Mount Everest, the summit of Dhaulagiri is geologically remarkable because it is comprised of limestone and dolomite rock layers that formed at the bottom of the ocean."
-  ],
-  "1": [
-   "In other words, when climbers reach the top of Mount Everest, they are not standing on hard igneous rocks produced by volcanoes.",
-   "Rather, they are perched on softer rock formed by the skeletons of creatures that lived in a warm ocean off the northern coast of India tens of millions of years ago.",
-   "The summit of Mount Everest is marine limestone,"
-  ],
-  "2": [
-   "Rather, they are perched on softer rock formed by the skeletons of creatures that lived in a warm ocean off the northern coast of India tens of millions of years ago."
-  ],
-  "3": [
-   "The geological story is one that began some 40 million years ago when the Indian subcontinent began a slow-motion collision with Asia, jamming the edges of the two continents into the massive ridges and valleys that make up the Himalaya and Karakoram today.",
-   "As the land mass continued to plow north and collide with Asia, the ocean was slowly raised up and drained, eventually being lifted up to form the Himalayan Mountains."
-  ],
-  "4": [
-   "As the land mass continued to plow north and collide with Asia, the ocean was slowly raised up and drained, eventually being lifted up to form the Himalayan Mountains.",
-   "The land mass, which is still moving north and forcing the land ahead of it upwards, is known as the Indian subcontinent."
-  ],
-  "5": [
-   "The summit of Mount Everest is about 8.8 kilometers (5.5 miles) above sea level.",
-   "Earth's global ocean, which covers about 71% of the planet's surface, has an average depth of about 2.3 miles (3.6 kilometers) and contains 97% of Earth's water."
-  ]
- },
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "both source pages (IUGS, Eos) do not open here; the script now stands on three NASA pages that do",
-   "the ages 450, 55 and 395 million years are out: sources differ (rock 420 to 470, crash 40 to 59), so the subtraction gave a false exact number",
-   "new own sum: 8.8 km / 3.6 km average ocean depth = 2.4",
-   "claim no longer says 'still full of marine fossils'",
-   "last line put climbers near 8,848 m while its source spoke of 8,500 m; line replaced",
-   "search words made simple",
-   "third reader: last line compared a height with 'how deep the ocean is' and was hard to follow; it now says both numbers: 3.6 km down, 8.8 km up",
-   "third reader: line 4 said the ocean itself was lifted into the mountains; now its floor"
-  ]
- }
 }

@@ -33,14 +33,17 @@
       "visual2": "spiral galaxy zoom",
       "label": "3X TOO FAR",
       "clips": [
-        "pb:84358"
+        "pb:192937"
       ]
     },
     {
       "text": "How? The universe keeps expanding, so space stretched while the light was on its way.",
-      "visual": "soap bubble",
-      "visual2": "blowing balloon",
-      "label": "SPACE STRETCHES"
+      "visual": "galaxies",
+      "visual2": "inflating balloon",
+      "label": "SPACE STRETCHES",
+      "clips": [
+        "pb:6797"
+      ]
     },
     {
       "text": "One galaxy's light traveled for 13.5 billion years to reach us. The galaxy itself is now much farther away than that. We only see how it looked back then.",
@@ -135,6 +138,6 @@
     ]
   },
   "hook_clips": [
-    "pb:77462"
+    "pb:84358"
   ]
 }

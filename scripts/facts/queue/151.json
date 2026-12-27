@@ -5,19 +5,19 @@
   "hook": "The deepest quarter of the ocean has no known fish.",
   "hook_text": "NO FISH DOWN HERE",
   "pattern": "why_question",
-  "hook_visual": "deep sea dark ocean floor",
+  "hook_visual": "submarine underwater",
   "claim": "No fish have been found below about 8,400 meters, and the molecule that protects fish from pressure may be what stops them",
   "lines": [
     {
       "text": "From 8,400 to 11,000 meters down, none has ever been found. That zone is 1.6 miles tall.",
-      "visual": "deep sea submersible lights",
-      "visual2": "dark deep ocean descent",
+      "visual": "underwater darkness",
+      "visual2": "submarine",
       "label": "1.6 MILES TALL"
     },
     {
       "text": "Yet scientists caught 185 shrimp-like animals at the deepest point of the Mariana Trench. So what stops fish?",
-      "visual": "shrimp",
-      "visual2": "krill",
+      "visual": "crustacean",
+      "visual2": "shrimp aquarium",
       "label": "185 CAUGHT"
     },
     {

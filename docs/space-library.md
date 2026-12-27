@@ -212,7 +212,7 @@ Drawings made by our own code, not photos. Never call them footage.
 | `nasa:GSFC_20210415_M13837_Flyover` | Video, 5 s. Real OSIRIS-REx image of boulders and gravel on the surface of asteroid Bennu, with a very slow move (landscape) | NASA/Goddard Space Flight Center |
 | `nasa:PIA05004` | The round pitted nucleus of comet Wild 2, black and white, from Stardust in 2004 (portrait) | NASA/JPL-Caltech |
 | `nasa:PIA13577` | Five real images of the nucleus of comet Hartley 2 on one picture, taken while EPOXI flew past (landscape) | NASA/JPL-Caltech/UMD |
-| `nasa:NHQ202007180001` | Comet NEOWISE in the night sky in July 2020; an upright frame also shows the line of the passing International Space Station at the top (landscape) | NASA/Bill Ingalls |
+| `nasa:NHQ202007180001` | Comet NEOWISE with its tail in the night sky in July 2020, cropped close and upright (made for Shorts) (portrait) | NASA/Bill Ingalls |
 | `nasa:PIA00135` | The long cratered asteroid Ida, black and white, from Galileo in 1993 (portrait) | NASA/JPL |
 
 ### Space telescopes (9)

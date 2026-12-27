@@ -5,14 +5,18 @@
   "hook": "Your skin falls off. Your tattoo doesn't.",
   "hook_text": "SKIN FALLS OFF",
   "pattern": "why_question",
-  "hook_visual": "tattoo",
+  "hook_visual": "tattooed man",
   "claim": "Tattoos last while skin is shed because immune cells hold the ink, and in mice new cells recapture it when the old ones die",
   "lines": [
     {
       "text": "You shed several billion skin cells a day. A new one takes about 28 days to travel up through the outer layer and drop off.",
       "visual": "hand skin wrinkles",
       "visual2": "washing hands",
-      "label": "28 DAYS"
+      "label": "28 DAYS",
+      "clips": [
+        "pb:34091",
+        "pb:38079"
+      ]
     },
     {
       "text": "That's about 13 new outer layers a year. So why is the ink still there?",

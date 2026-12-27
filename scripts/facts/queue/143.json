@@ -123,5 +123,8 @@
       "initiating up to hundreds of 26 Cloud-to-Ground (CG) strokes along their paths",
       "“The storm that produces a lightning strike doesn’t have to be over the top of you,”"
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:33049"
+  ]
 }

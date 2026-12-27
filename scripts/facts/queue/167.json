@@ -5,7 +5,7 @@
   "hook": "This mother in Pompeii was really a man.",
   "hook_text": "NOT A MOTHER",
   "pattern": "hidden_story",
-  "hook_visual": "pompeii plaster cast body",
+  "hook_visual": "roman statue",
   "claim": "DNA shows that a Pompeii victim long seen as a mother with her child was a man who was not related to the child",
   "lines": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "text": "Archaeologists poured plaster into them, and the people took shape again.",
-      "visual": "plaster",
-      "visual2": "archaeologist"
+      "visual": "plaster statue",
+      "visual2": "excavation"
     },
     {
       "text": "In 1974, four victims were cast in one house. By then, they had been in the ash for 1,895 years.",
@@ -35,7 +35,10 @@
     {
       "text": "One adult wore a golden bracelet and had a small child at the hip. Surely mother and child, people thought.",
       "visual": "gold bracelet",
-      "visual2": "mother child hands"
+      "visual2": "mother child hands",
+      "clips": [
+        "pb:115458"
+      ]
     },
     {
       "text": "But bone was still stuck in the plaster, and bone holds DNA. The adult was a man, and not related to the child. Why they died together, DNA cannot say.",

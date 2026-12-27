@@ -5,7 +5,7 @@
   "hook": "Your most vivid memories can quietly change.",
   "hook_text": "MEMORIES CHANGE",
   "pattern": "why_question",
-  "hook_visual": "photo album",
+  "hook_visual": "brain",
   "claim": "Eleven months after September 11, people gave the same answers about how they heard the news only 63 percent of the time, and stayed confident",
   "lines": [
     {
@@ -21,12 +21,15 @@
       "text": "Eleven months after the attack they asked again. On average, only 63 percent of the answers were the same.",
       "visual": "filling out form",
       "visual2": "calendar",
-      "label": "63 PERCENT"
+      "label": "63 PERCENT",
+      "clips": [
+        "pb:197976"
+      ]
     },
     {
       "text": "So about 37 of every 100 answers no longer matched. More than one in three.",
-      "visual": "puzzle pieces",
-      "visual2": "crumpled paper",
+      "visual": "question mark",
+      "visual2": "wrong answer",
       "label": "37 OF 100"
     },
     {
@@ -40,8 +43,8 @@
     },
     {
       "text": "It was not so much where they were, or who told them. The part they remembered worst was how they had felt.",
-      "visual": "sad woman looking window",
-      "visual2": "person face emotion close up",
+      "visual": "crying eye",
+      "visual2": "tears",
       "label": "HOW THEY FELT"
     }
   ],

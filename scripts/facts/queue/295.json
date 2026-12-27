@@ -12,7 +12,12 @@
       "text": "Split its light with a prism, and nearly every color comes out. Together, they look white.",
       "visual": "prism",
       "visual2": "rainbow",
-      "label": "NEARLY EVERY COLOR"
+      "label": "NEARLY EVERY COLOR",
+      "clips": [
+        "pb:3220",
+        "pb:21460",
+        "pb:54924"
+      ]
     },
     {
       "text": "So somewhere between the Sun and your eyes, the color changes. But where?",

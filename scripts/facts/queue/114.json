@@ -20,25 +20,37 @@
     {
       "text": "His name is Ian Waterman. His muscles still worked, but at first any move he made could end in a fall.",
       "visual": "wheelchair",
-      "visual2": "crutches"
+      "visual2": "crutches",
+      "clips": [
+        "pb:432"
+      ]
     },
     {
       "text": "The feeling never came back. At 61 it was still gone, 42 years later. And yet he walked on his own for many years. How?",
       "visual": "man walking alone",
       "visual2": "feet walking close up",
-      "label": "42 YEARS"
+      "label": "42 YEARS",
+      "clips": [
+        "pb:109277"
+      ]
     },
     {
       "text": "With his eyes. He steers his own body by sight, and it takes hard concentration.",
       "visual": "human eye",
       "visual2": "man staring",
-      "label": "BY SIGHT"
+      "label": "BY SIGHT",
+      "clips": [
+        "pb:6851"
+      ]
     },
     {
       "text": "Without sight, using objects almost completely falls apart. His eyes do the job of the sense he lost.",
       "visual": "hand reaching for cup",
       "visual2": "blindfold",
-      "label": "IN THE DARK"
+      "label": "IN THE DARK",
+      "clips": [
+        "pb:238823"
+      ]
     }
   ],
   "insight": {
@@ -121,5 +133,8 @@
     "5": [
       "This is surprising because, without vision, his object-directed actions almost completely break down."
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:231769"
+  ]
 }

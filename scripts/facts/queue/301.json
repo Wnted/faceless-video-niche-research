@@ -5,7 +5,7 @@
   "hook": "Earth's coldest spots are dips in the snow.",
   "hook_text": "DIPS IN THE SNOW",
   "pattern": "why_question",
-  "hook_visual": "snow drift",
+  "hook_visual": "snow field",
   "claim": "The coldest spots on Earth are hollows on the East Antarctic Plateau, where heavy cold air slides down and gets trapped",
   "lines": [
     {
@@ -14,6 +14,7 @@
       "visual2": "glacier crevasse",
       "label": "CRACKED SNOW",
       "clips": [
+        "pb:110975",
         "pb:30088"
       ]
     },
@@ -28,9 +29,12 @@
     },
     {
       "text": "Air in Siberia's coldest towns has dropped to 90 below. This snow got about 54 degrees colder.",
-      "visual": "snowy village",
-      "visual2": "icicles",
-      "label": "54°F COLDER"
+      "visual": "siberia winter",
+      "visual2": "frozen window",
+      "label": "54°F COLDER",
+      "clips": [
+        "pb:205615"
+      ]
     },
     {
       "text": "But why in the hollows, and not on top of the ridge? Under clear skies, the snow loses its heat to space and chills the air above it.",
@@ -47,7 +51,6 @@
       "visual2": "blowing snow over ice",
       "label": "COLD AIR SINKS",
       "clips": [
-        "pb:7096",
         "pb:91545"
       ]
     }

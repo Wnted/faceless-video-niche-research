@@ -22,14 +22,17 @@
       "text": "A haze of acid, ash and dust circled the Earth and blocked sunlight. The next summer, most of Europe got fog, even frost.",
       "visual": "fog field",
       "visual2": "frost grass",
-      "label": "NO SUMMER"
+      "label": "NO SUMMER",
+      "clips": [
+        "pb:44557",
+        "pb:258791"
+      ]
     },
     {
       "text": "That year Mary Shelley went on vacation at Lake Geneva. Three days of rain trapped her group in a villa.",
       "visual": "rain on window old house",
       "visual2": "lake geneva storm clouds",
       "clips": [
-        "pb:44512",
         "pb:28236",
         "pb:222008"
       ]
@@ -47,7 +50,10 @@
       "text": "One sleepless night of thunder and lightning, she saw it: a man stretched out, brought to life by an engine. Frankenstein.",
       "visual": "lightning strike",
       "visual2": "electric spark",
-      "label": "FRANKENSTEIN"
+      "label": "FRANKENSTEIN",
+      "clips": [
+        "pb:33049"
+      ]
     }
   ],
   "insight": {

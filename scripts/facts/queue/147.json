@@ -38,15 +38,18 @@
     },
     {
       "text": "How does a place with hardly any snow end up with that? The little snow that falls doesn't melt.",
-      "visual": "snowfall",
-      "visual2": "snowflake",
+      "visual": "snow texture",
+      "visual2": "ice crystals",
       "label": "IT DOESN'T MELT"
     },
     {
       "text": "It just piles up. The ice under the pole is as much as 140,000 years old. A desert built that, a little snow at a time.",
       "visual": "snowdrift",
       "visual2": "deep snow",
-      "label": "140,000 YEARS"
+      "label": "140,000 YEARS",
+      "clips": [
+        "pb:220305"
+      ]
     }
   ],
   "insight": {

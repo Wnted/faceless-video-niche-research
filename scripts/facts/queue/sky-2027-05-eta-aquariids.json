@@ -14,7 +14,10 @@
       "text": "Halley's Comet will not be back until 2061. But the dust it left behind burns up over your head every May.",
       "visual": "comet tail",
       "visual2": "milky way stars",
-      "label": "BACK IN 2061"
+      "label": "BACK IN 2061",
+      "clips": [
+        "pb:208579"
+      ]
     },
     {
       "text": "These are the eta Aquariids, and in 2027 they peak in the night of May fifth to sixth. The Moon is new, so the sky is dark.",
@@ -88,5 +91,8 @@
       "insight: arithmetic redone with JPL DE421 values",
       "sources: pages that could not be opened were replaced by pages that were read"
     ]
-  }
+  },
+  "hook_clips": [
+    "blender:meteors"
+  ]
 }

@@ -5,7 +5,7 @@
   "hook": "A wave carried a fishing boat over a forest.",
   "hook_text": "BOAT OVER THE TREES",
   "pattern": "why_question",
-  "hook_visual": "giant wave",
+  "hook_visual": "fishing boat sea",
   "claim": "In 1958 a rockslide in Lituya Bay, Alaska, made a wave that carried a boat over a forested spit and splashed 1,720 feet up a ridge",
   "lines": [
     {
@@ -14,29 +14,35 @@
       "visual2": "forest aerial",
       "label": "ALASKA, 1958",
       "clips": [
-        "pb:398141"
+        "pb:358982"
       ]
     },
     {
       "text": "Another boat was sunk. A third somehow rode it out.",
-      "visual": "boat storm",
-      "visual2": "stormy sea"
+      "visual": "shipwreck",
+      "visual2": "boat waves"
     },
     {
       "text": "On one ridge, the water splashed up 1,720 feet. That is about a third of a mile up a mountainside.",
       "visual": "wave splash",
       "visual2": "mountain forest",
-      "label": "1,720 FEET"
+      "label": "1,720 FEET",
+      "clips": [
+        "pb:228178"
+      ]
     },
     {
       "text": "How can a wave get that high? First, an earthquake shook the bay. But the shaking was only the trigger.",
       "visual": "seismograph",
-      "visual2": "alaska mountains"
+      "visual2": "alaska mountains",
+      "clips": [
+        "pb:100240"
+      ]
     },
     {
       "text": "A huge chunk of a mountain broke off and dropped 2,000 feet: 90 million tons of rock, straight into a narrow bay. The mountain had made the wave.",
-      "visual": "landslide",
-      "visual2": "falling rocks",
+      "visual": "fjord",
+      "visual2": "avalanche",
       "label": "90 MILLION TONS"
     }
   ],

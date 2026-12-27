@@ -19,25 +19,28 @@
     },
     {
       "text": "Two weeks later, what was left had nearly doubled in size.",
-      "visual": "liver",
-      "visual2": "balloon inflating",
+      "visual": "seedling growing",
+      "visual2": "dough rising",
       "label": "2 WEEKS"
     },
     {
       "text": "After six months it was at 84 percent of its old size. That is 2.7 times what the surgeons left behind.",
-      "visual": "hospital bed",
-      "visual2": "tape measure",
+      "visual": "ultrasound",
+      "visual2": "ruler",
       "label": "2.7X THE SIZE"
     },
     {
       "text": "So did the missing piece grow back? No. The removed lobes can't be rebuilt. The cells that stayed got bigger, then divided.",
       "visual": "cell division",
-      "visual2": "cells"
+      "visual2": "cells",
+      "clips": [
+        "pb:37720"
+      ]
     },
     {
       "text": "A newt can regrow a lost leg. Your liver can't regrow a lost piece. It just makes the rest bigger.",
-      "visual": "newt",
-      "visual2": "salamander"
+      "visual": "human anatomy",
+      "visual2": "human organs"
     }
   ],
   "insight": {
@@ -114,5 +117,8 @@
       "In fact, this process is not a true “regeneration” like that observed in limb or heart regeneration in newts",
       "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:120507"
+  ]
 }

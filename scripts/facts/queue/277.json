@@ -21,7 +21,10 @@
       "text": "On Earth, the strongest gust ever measured in a tropical cyclone hit 253 miles per hour. Neptune's winds pass 1,200, almost five times as fast.",
       "visual": "hurricane",
       "visual2": "hurricane satellite",
-      "label": "ALMOST 5X"
+      "label": "ALMOST 5X",
+      "clips": [
+        "pb:24372"
+      ]
     },
     {
       "text": "So where does the power come from? Neptune gives off more than twice as much energy as the Sun gives it.",

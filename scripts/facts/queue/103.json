@@ -48,7 +48,10 @@
     {
       "text": "That lets the head change shape on its way through the birth canal. And later, the same open seams leave room for a fast growing brain.",
       "visual": "sleeping baby",
-      "visual2": "baby head"
+      "visual2": "baby head",
+      "clips": [
+        "pb:33631"
+      ]
     }
   ],
   "insight": {

@@ -18,15 +18,22 @@
     },
     {
       "text": "Then the second robot lagged an extra 150 milliseconds. And most of the time, people said the late touch tickled more.",
-      "visual": "woman laughing",
-      "visual2": "child laughing",
-      "label": "150 MS EXTRA"
+      "visual": "feather",
+      "visual2": "laughing",
+      "label": "150 MS EXTRA",
+      "clips": [
+        "pb:45283"
+      ]
     },
     {
       "text": "That extra delay is only about half as long as a blink. So why does it matter?",
       "visual": "human eye macro",
       "visual2": "eye iris",
-      "label": "HALF A BLINK"
+      "label": "HALF A BLINK",
+      "clips": [
+        "pb:91698",
+        "pb:34848"
+      ]
     },
     {
       "text": "Because your brain predicts the feel of your own touch. When the touch matches, the brain turns the feeling down.",
@@ -41,7 +48,7 @@
       "visual": "neurons firing animation",
       "visual2": "person laughing tickled",
       "clips": [
-        "pb:159049"
+        "pb:143567"
       ]
     }
   ],

@@ -12,12 +12,15 @@
       "text": "It is called Olympus Mons, and it is about as tall as two and a half Mount Everests.",
       "visual": "everest",
       "visual2": "himalaya mountains",
-      "label": "2.5 EVERESTS"
+      "label": "2.5 EVERESTS",
+      "clips": [
+        "pb:208206"
+      ]
     },
     {
       "text": "Most of its slopes rise only a few degrees. But around its edge stands a cliff, in places 9 kilometers high.",
-      "visual": "steep cliff",
-      "visual2": "mauna loa",
+      "visual": "red rock cliff",
+      "visual2": "canyon cliff",
       "label": "9 KM CLIFF"
     },
     {

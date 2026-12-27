@@ -12,12 +12,15 @@
       "text": "That title belongs to Chimborazo, a volcano in Ecuador.",
       "visual": "chimborazo",
       "visual2": "ecuador flag",
-      "label": "CHIMBORAZO"
+      "label": "CHIMBORAZO",
+      "clips": [
+        "pb:149846"
+      ]
     },
     {
       "text": "Strange, because it is far shorter. Everest rises about 8,848 meters above the sea. Chimborazo only reaches about 6,268.",
-      "visual": "everest",
-      "visual2": "nepal mountains",
+      "visual": "prayer flags",
+      "visual2": "altimeter",
       "label": "6,268 METERS"
     },
     {
@@ -31,8 +34,8 @@
     },
     {
       "text": "So something underneath has to make up more than 4,580 meters. That is more than half an Everest.",
-      "visual": "himalaya",
-      "visual2": "mountain summit",
+      "visual": "globe",
+      "visual2": "spinning globe",
       "label": "OVER 4,580 M"
     },
     {
@@ -128,5 +131,8 @@
     "5": [
       "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:1099"
+  ]
 }

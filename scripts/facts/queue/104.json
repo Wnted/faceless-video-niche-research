@@ -45,12 +45,20 @@
       "text": "Their movements adapted fast. But not one of them reported seeing the world upright again.",
       "visual": "hand reaching for cup",
       "visual2": "feet walking stairs",
-      "label": "0 OF 4"
+      "label": "0 OF 4",
+      "clips": [
+        "pb:254"
+      ]
     },
     {
       "text": "So in that test, no brain turned the picture back. It just learned to live in an upside-down world.",
       "visual": "lake reflection",
-      "visual2": "handstand"
+      "visual2": "handstand",
+      "clips": [
+        "pb:188595",
+        "pb:186405",
+        "pb:80550"
+      ]
     }
   ],
   "insight": {

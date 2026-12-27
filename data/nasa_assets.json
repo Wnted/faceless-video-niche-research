@@ -2514,13 +2514,13 @@
   },
   "NHQ202007180001": {
    "title": "Comet NEOWISE and ISS",
-   "shows": "Comet NEOWISE in the night sky in July 2020; an upright frame also shows the line of the passing International Space Station at the top",
+   "shows": "Comet NEOWISE with its tail in the night sky in July 2020, cropped close and upright (made for Shorts)",
    "credit": "NASA/Bill Ingalls",
    "center": "HQ",
    "caption": "The International Space Station, with a crew of five onboard, is seen in this 10 second exposure above comet NEOWISE, Saturday, July 18, 2020 from Keys Gap, W.Va. The comet was discovered by NASA’s Near-Earth Object Wide-field Infrared Survey Explorer, or NEOWISE, on March 27. Since then, the comet — called comet C/2020 F3 NEOWISE and nicknamed comet NEOWISE — has been spotted by several NASA spacecraft, including Parker Solar Probe, NASA’s Solar and Terrestrial Relations Observatory, the ESA/NASA Solar and Heliospheric Observatory, and astronauts aboard the International Space Station. Onboard the International Space Station are Expedition 63 NASA astronauts Chris Cassidy, Douglas Hurley, Robert Behnken, and Roscosmos cosmonauts Anatoly Ivanishin and Ivan Vagner. Photo Credit: (NASA/Bill Ingalls)",
    "file": "https://images-assets.nasa.gov/image/NHQ202007180001/NHQ202007180001~orig.tif",
    "media_type": "image",
-   "orientation": "landscape",
+   "orientation": "portrait",
    "w": 5568,
    "h": 3712,
    "is_artist_concept": false,
@@ -2529,9 +2529,15 @@
    "people_ok_because": "The space station is only a line of light; the caption names its crew, but nobody can be seen.",
    "focus": [
     0.45,
-    0.62
+    0.5
    ],
-   "fit": "cover"
+   "fit": "cover",
+   "crop": [
+    0.4,
+    0.43,
+    0.71,
+    1.0
+   ]
   },
   "PIA00135": {
    "title": "Asteroid Ida - Five Frame Mosaic",

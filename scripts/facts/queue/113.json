@@ -10,15 +10,18 @@
   "lines": [
     {
       "text": "To snap one in a straight pull, you'd need about one newton of force. It leaves your head before that.",
-      "visual": "hand pulling a strand of hair",
-      "visual2": "hair roots scalp macro",
+      "visual": "tug of war",
+      "visual2": "plucking hair",
       "label": "1 NEWTON"
     },
     {
       "text": "One newton is the weight of about 102 grams, hanging from a single hair.",
       "visual": "apple hanging tree",
       "visual2": "balance scale",
-      "label": "102 GRAMS"
+      "label": "102 GRAMS",
+      "clips": [
+        "pb:91515"
+      ]
     },
     {
       "text": "So why does something that strong break in a hairbrush? Look inside a tangle.",
@@ -31,8 +34,8 @@
     },
     {
       "text": "There, one hair bends hard over another. In a lab, strands looped like that broke at lower stress than strands pulled straight.",
-      "visual": "two threads looped tension",
-      "visual2": "hair under microscope",
+      "visual": "rope knot",
+      "visual2": "sewing thread",
       "label": "SHARP BEND"
     },
     {

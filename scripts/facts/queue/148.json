@@ -20,15 +20,19 @@
     },
     {
       "text": "It got so hot that breathing on a thermometer made it drop. Their breath was cooler than the room.",
-      "visual": "thermometer",
-      "visual2": "temperature",
+      "visual": "glowing embers",
+      "visual2": "hot oven",
       "label": "COOL BREATH"
     },
     {
       "text": "At 260 degrees Fahrenheit, he breathed fine for seven minutes. Then his chest felt heavy, fear crept in, and he left.",
       "visual": "hourglass",
       "visual2": "sauna",
-      "label": "260°F"
+      "label": "260°F",
+      "clips": [
+        "pb:326934",
+        "pb:26452"
+      ]
     },
     {
       "text": "Back in cool air, his pulse was 144. That's 2.4 beats every second.",
@@ -38,9 +42,12 @@
     },
     {
       "text": "So why didn't he cook? Sweat. As it evaporates, it carries heat off your skin, and dry air lets it evaporate faster.",
-      "visual": "sweat",
-      "visual2": "sweating",
-      "label": "SWEAT"
+      "visual": "evaporation",
+      "visual2": "water drops skin",
+      "label": "SWEAT",
+      "clips": [
+        "pb:20107"
+      ]
     }
   ],
   "insight": {
@@ -112,5 +119,8 @@
       "Heat transfer is unidirectional for evaporative heat loss, moving from the skin to the environment",
       "the extent of evaporative loss can be promoted by having a high sweat rate and low Rh"
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:153663"
+  ]
 }

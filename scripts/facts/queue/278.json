@@ -33,13 +33,13 @@
       "visual2": "neptune planet from space",
       "label": "CAPTURED",
       "clips": [
-        "nasa:PIA01492"
+        "nasa:PIA01536"
       ]
     },
     {
       "text": "But the wrong way has a price. Neptune's gravity drags on Triton, and it sinks closer and closer.",
-      "visual": "neptune",
-      "visual2": "blue planet moon"
+      "visual": "neptune planet rotating",
+      "visual2": "gas giant"
     },
     {
       "text": "In perhaps a few billion years, Neptune will rip it apart, and its captured moon may become a bright ring.",

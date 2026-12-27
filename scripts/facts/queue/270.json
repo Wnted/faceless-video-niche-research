@@ -5,14 +5,18 @@
   "hook": "The deepest hole on Earth is nine inches wide.",
   "hook_text": "9 INCHES WIDE",
   "pattern": "why_question",
-  "hook_visual": "drilling rig",
+  "hook_visual": "drill bit",
   "claim": "The Kola Superdeep Borehole, 40,230 feet deep and 9 inches wide, was abandoned in 1992 because the rock was far hotter than expected",
   "lines": [
     {
       "text": "In 1970, Soviet geologists joined a race to drill deeper than anyone, on the Kola Peninsula.",
       "visual": "oil derrick",
       "visual2": "snow tundra",
-      "label": "1970"
+      "label": "1970",
+      "clips": [
+        "pb:24099",
+        "pb:102950"
+      ]
     },
     {
       "text": "Four miles down, they made one of their most interesting finds: fossils of microscopic plankton.",
@@ -35,8 +39,8 @@
     },
     {
       "text": "Then the planet pushed back. The drillers had expected 212 degrees Fahrenheit. They hit 356.",
-      "visual": "glowing hot rock close up",
-      "visual2": "thermometer rising heat",
+      "visual": "geyser",
+      "visual2": "boiling water",
       "label": "356°F, NOT 212°F"
     },
     {

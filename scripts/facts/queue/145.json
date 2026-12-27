@@ -10,8 +10,8 @@
   "lines": [
     {
       "text": "In April 1815, soldiers hundreds of miles away on Java thought they heard cannon fire. They went looking for a battle.",
-      "visual": "cannon",
-      "visual2": "redcoat soldiers",
+      "visual": "java indonesia",
+      "visual2": "fortress cannon",
       "label": "APRIL 1815"
     },
     {
@@ -45,8 +45,8 @@
     },
     {
       "text": "In 2004, scientists found a village under nearly 10 feet of ash, with two adults still buried there. The site is now called the Pompeii of the East.",
-      "visual": "archaeology",
-      "visual2": "human skeleton",
+      "visual": "skull",
+      "visual2": "excavation",
       "label": "FOUND IN 2004"
     }
   ],

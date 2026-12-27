@@ -1,132 +1,139 @@
 {
- "id": "364",
- "topic": "the human body",
- "title": "How Do Sperm Whales Survive 7,000 Feet Down?",
- "hook": "A sperm whale's lungs collapse when it dives deep.",
- "hook_text": "LUNGS COLLAPSE",
- "pattern": "what_if",
- "hook_visual": "sperm whale",
- "claim": "A sperm whale can hunt 7,000 feet down partly because its rib cage and lungs collapse safely under the pressure",
- "lines": [
-  {
-   "text": "Every 33 feet of water adds one more atmosphere of pressure.",
-   "visual": "scuba diver",
-   "visual2": "deep blue water",
-   "label": "33 FEET"
+  "id": "364",
+  "topic": "the human body",
+  "title": "How Do Sperm Whales Survive 7,000 Feet Down?",
+  "hook": "A sperm whale's lungs collapse when it dives deep.",
+  "hook_text": "LUNGS COLLAPSE",
+  "pattern": "what_if",
+  "hook_visual": "whale diving",
+  "claim": "A sperm whale can hunt 7,000 feet down partly because its rib cage and lungs collapse safely under the pressure",
+  "lines": [
+    {
+      "text": "Every 33 feet of water adds one more atmosphere of pressure.",
+      "visual": "scuba diver",
+      "visual2": "deep blue water",
+      "label": "33 FEET",
+      "clips": [
+        "pb:130239",
+        "pb:49883"
+      ]
+    },
+    {
+      "text": "Sperm whales hunt giant squid at depths of 7,000 feet or more.",
+      "visual": "squid underwater",
+      "visual2": "deep sea",
+      "label": "7,000 FEET"
+    },
+    {
+      "text": "Down there it is about 213 atmospheres. That is three times the most any human diver has taken, even in a test chamber.",
+      "visual": "deep blue water",
+      "visual2": "hyperbaric chamber",
+      "label": "213 ATMOSPHERES",
+      "clips": [
+        "pb:364463"
+      ]
+    },
+    {
+      "text": "The whale's trick is to give way. Loose, bendable cartilage holds its ribs, so the rib cage can fold.",
+      "visual": "whale bones",
+      "visual2": "whale swimming"
+    },
+    {
+      "text": "The lungs collapse safely instead of rupturing. That also limits how much nitrogen the whale absorbs, the gas behind the bends.",
+      "visual": "whale blowhole",
+      "visual2": "air bubbles",
+      "label": "NO RUPTURE"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "7,000 feet / 33 feet per atmosphere + 1 of air = 213 atmospheres; 213 / 71.1 atmospheres, the human record in a pressure chamber = 3.0 times",
+    "also": [],
+    "calc": [
+      {
+        "sum": "7000 / 33 + 1",
+        "gives": 213,
+        "unit": "atmospheres"
+      },
+      {
+        "sum": "213 / 71.1",
+        "gives": 3.0,
+        "unit": "times the human record"
+      }
+    ]
   },
-  {
-   "text": "Sperm whales hunt giant squid at depths of 7,000 feet or more.",
-   "visual": "whale underwater",
-   "visual2": "squid",
-   "label": "7,000 FEET"
+  "sources": [
+    {
+      "name": "NOAA National Ocean Service, How does pressure change with ocean depth?",
+      "url": "https://oceanservice.noaa.gov/facts/pressure.html",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Theoretical considerations on the ultimate depth that could be reached by saturation human divers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5110125/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Molecular adaptations in MMP genes support lung elasticity and diving adaptations in cetaceans",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12143041/",
+      "lines": [
+        0,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "A whale's lungs can also collapse safely under pressure, which keeps them from rupturing.",
+      "During diving, they experience extreme physiological challenges, including lung collapse, limited gas exchange, and the risk of decompression-related injuries.",
+      "In contrast, the lungs of deep-diving cetaceans collapse to a very low volume, likely due to the large amount of elastin fibers found in the visceral pleura",
+      "Sperm whales (Physeter macrocephalus) can dive to depths of up to 3,000 m, with maximum dive durations of 138 min"
+    ],
+    "1": [
+      "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
+    ],
+    "2": [
+      "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more."
+    ],
+    "3": [
+      "This has allowed human divers to reach depths up to 534.4 m (54.4 ATA) in the open sea as well as pressures up to 71.1 ATA corresponding to simulated depths of up to 701 m in hyperbaric chambers.",
+      "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere.",
+      "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more."
+    ],
+    "4": [
+      "Their ribs are bound by loose, bendable cartilage, which allows the rib cage to collapse at pressures that would easily snap our bones."
+    ],
+    "5": [
+      "A whale's lungs can also collapse safely under pressure, which keeps them from rupturing.",
+      "Lung collapse, which limits nitrogen absorption under high pressure, has long been considered a major physiological strategy in deep-diving marine mammals to avoid decompression sickness (DCS)"
+    ]
   },
-  {
-   "text": "Down there it is about 213 atmospheres. That is three times the most any human diver has taken, even in a test chamber.",
-   "visual": "deep blue water",
-   "visual2": "hyperbaric chamber",
-   "label": "213 ATMOSPHERES"
-  },
-  {
-   "text": "The whale's trick is to give way. Loose, bendable cartilage holds its ribs, so the rib cage can fold.",
-   "visual": "whale skeleton",
-   "visual2": "rib cage"
-  },
-  {
-   "text": "The lungs collapse safely instead of rupturing. That also limits how much nitrogen the whale absorbs, the gas behind the bends.",
-   "visual": "lungs",
-   "visual2": "whale surfacing",
-   "label": "NO RUPTURE"
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "'A sperm whale's dive would snap your bones' dropped from hook, claim and last line: it rests on one loose remark, and divers have lived through 71 atmospheres in a chamber without that; the hook is now the whale's lungs",
+      "title no longer promises what happens to a human at that depth",
+      "added the human record (71.1 atmospheres, in a pressure chamber) as comparison, with its own sum",
+      "'so they never burst' softened to what NOAA says; why collapsing helps added from a second study",
+      "search words made simple",
+      "third reader: 'Its trick' came right after the human diver and pointed at him; now 'The whale's trick'",
+      "third reader: 'whole rib cage' is now 'rib cage', as NOAA says",
+      "third reader: claim: 'partly because', the pages name more reasons",
+      "third reader: hook had only 'can collapse' as proof; the sentence that deep divers' lungs do collapse is added"
+    ]
   }
- ],
- "insight": {
-  "line": 3,
-  "math": "7,000 feet / 33 feet per atmosphere + 1 of air = 213 atmospheres; 213 / 71.1 atmospheres, the human record in a pressure chamber = 3.0 times",
-  "also": [],
-  "calc": [
-   {
-    "sum": "7000 / 33 + 1",
-    "gives": 213,
-    "unit": "atmospheres"
-   },
-   {
-    "sum": "213 / 71.1",
-    "gives": 3.0,
-    "unit": "times the human record"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "NOAA National Ocean Service, How does pressure change with ocean depth?",
-   "url": "https://oceanservice.noaa.gov/facts/pressure.html",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Theoretical considerations on the ultimate depth that could be reached by saturation human divers",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5110125/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Molecular adaptations in MMP genes support lung elasticity and diving adaptations in cetaceans",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12143041/",
-   "lines": [
-    0,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "proof": {
-  "0": [
-   "A whale's lungs can also collapse safely under pressure, which keeps them from rupturing.",
-   "During diving, they experience extreme physiological challenges, including lung collapse, limited gas exchange, and the risk of decompression-related injuries.",
-   "In contrast, the lungs of deep-diving cetaceans collapse to a very low volume, likely due to the large amount of elastin fibers found in the visceral pleura",
-   "Sperm whales (Physeter macrocephalus) can dive to depths of up to 3,000 m, with maximum dive durations of 138 min"
-  ],
-  "1": [
-   "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
-  ],
-  "2": [
-   "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more."
-  ],
-  "3": [
-   "This has allowed human divers to reach depths up to 534.4 m (54.4 ATA) in the open sea as well as pressures up to 71.1 ATA corresponding to simulated depths of up to 701 m in hyperbaric chambers.",
-   "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere.",
-   "This allows sperm whales to hunt for giant squid at depths of 7,000 feet or more."
-  ],
-  "4": [
-   "Their ribs are bound by loose, bendable cartilage, which allows the rib cage to collapse at pressures that would easily snap our bones."
-  ],
-  "5": [
-   "A whale's lungs can also collapse safely under pressure, which keeps them from rupturing.",
-   "Lung collapse, which limits nitrogen absorption under high pressure, has long been considered a major physiological strategy in deep-diving marine mammals to avoid decompression sickness (DCS)"
-  ]
- },
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "'A sperm whale's dive would snap your bones' dropped from hook, claim and last line: it rests on one loose remark, and divers have lived through 71 atmospheres in a chamber without that; the hook is now the whale's lungs",
-   "title no longer promises what happens to a human at that depth",
-   "added the human record (71.1 atmospheres, in a pressure chamber) as comparison, with its own sum",
-   "'so they never burst' softened to what NOAA says; why collapsing helps added from a second study",
-   "search words made simple",
-   "third reader: 'Its trick' came right after the human diver and pointed at him; now 'The whale's trick'",
-   "third reader: 'whole rib cage' is now 'rib cage', as NOAA says",
-   "third reader: claim: 'partly because', the pages name more reasons",
-   "third reader: hook had only 'can collapse' as proof; the sentence that deep divers' lungs do collapse is added"
-  ]
- }
 }

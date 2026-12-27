@@ -5,13 +5,13 @@
   "hook": "Your tongue has no sweet zone.",
   "hook_text": "NO SWEET ZONE",
   "pattern": "why_question",
-  "hook_visual": "lollipop",
+  "hook_visual": "candy",
   "claim": "The tongue map from school is wrong: every taste is picked up all over the tongue, and the map grew out of a badly drawn graph",
   "lines": [
     {
       "text": "So where did that school map come from? In 1901, a German scientist dripped flavors around the edges of the tongue. He found only tiny differences.",
-      "visual": "pipette",
-      "visual2": "antique bottles",
+      "visual": "water drop",
+      "visual2": "apothecary",
       "label": "1901"
     },
     {
@@ -20,7 +20,7 @@
       "visual2": "vintage psychology book",
       "label": "1940s",
       "clips": [
-        "pb:18440"
+        "pb:108459"
       ]
     },
     {
@@ -34,8 +34,8 @@
     },
     {
       "text": "Want to catch it lying? It says the front is for sweet. So touch a salted pretzel to the tip of your tongue. You'll taste the salt.",
-      "visual": "pretzel",
-      "visual2": "salt",
+      "visual": "salt shaker",
+      "visual2": "sea salt",
       "label": "TRY SALT"
     }
   ],

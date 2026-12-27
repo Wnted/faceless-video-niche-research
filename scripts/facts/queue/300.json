@@ -5,7 +5,7 @@
   "hook": "80 million trees fell, but where's the crater?",
   "hook_text": "80 MILLION TREES",
   "pattern": "hidden_story",
-  "hook_visual": "fallen trees",
+  "hook_visual": "deforestation",
   "claim": "In 1908 an asteroid exploded in the air over Siberia and flattened about 80 million trees",
   "lines": [
     {
@@ -42,8 +42,7 @@
       "label": "130 FEET",
       "clips": [
         "nasa:PIA00135",
-        "pb:61818",
-        "pb:7328"
+        "pb:61818"
       ]
     },
     {

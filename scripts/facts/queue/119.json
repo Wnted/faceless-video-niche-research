@@ -30,7 +30,12 @@
       "text": "That's 3,600 beeps an hour. Most were the same, a few were odd.",
       "visual": "metronome",
       "visual2": "loudspeaker",
-      "label": "3,600 AN HOUR"
+      "label": "3,600 AN HOUR",
+      "clips": [
+        "pb:16901",
+        "pb:11723",
+        "pb:66180"
+      ]
     },
     {
       "text": "The odd ones disturbed sleep more in the right ear, which reports to the left half. About a week later, that difference was gone.",

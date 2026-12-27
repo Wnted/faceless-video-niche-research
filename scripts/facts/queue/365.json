@@ -1,125 +1,145 @@
 {
- "id": "365",
- "topic": "space, Earth and extreme nature",
- "title": "Why Did Telegraph Paper Catch Fire in 1859?",
- "hook": "In 1859, the Sun set telegraph paper on fire.",
- "hook_text": "PAPER ON FIRE",
- "pattern": "why_question",
- "hook_visual": "old telegraph machine",
- "claim": "The strongest geomagnetic storm on record, set off by a solar flare in 1859, sent surges through telegraph wires that set some stations' paper on fire",
- "lines": [
-  {
-   "text": "A solar flare had set off the strongest geomagnetic storm on record, now called the Carrington Event.",
-   "visual": "solar flare",
-   "visual2": "sun close up",
-   "label": "1859"
+  "id": "365",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Did Telegraph Paper Catch Fire in 1859?",
+  "hook": "In 1859, the Sun set telegraph paper on fire.",
+  "hook_text": "PAPER ON FIRE",
+  "pattern": "why_question",
+  "hook_visual": "old telegraph machine",
+  "claim": "The strongest geomagnetic storm on record, set off by a solar flare in 1859, sent surges through telegraph wires that set some stations' paper on fire",
+  "lines": [
+    {
+      "text": "A solar flare had set off the strongest geomagnetic storm on record, now called the Carrington Event.",
+      "visual": "solar flare",
+      "visual2": "sun close up",
+      "label": "1859",
+      "clips": [
+        "nasa:GSFC_20160426_SDO_m12224_SolarFlare"
+      ]
+    },
+    {
+      "text": "The storm hit just 17.6 hours after the flare. Over 150 million kilometers, that is about 8.5 million kilometers an hour.",
+      "visual": "sun",
+      "visual2": "earth from space",
+      "label": "17.6 HOURS",
+      "clips": [
+        "pb:204738"
+      ]
+    },
+    {
+      "text": "Powerful surges hit the telegraph wires. Sparks shocked operators, and at some stations that marked paper with chemicals, it caught fire.",
+      "visual": "electric sparks",
+      "visual2": "burning paper",
+      "label": "SPARKS",
+      "clips": [
+        "pb:62457",
+        "pb:198077"
+      ]
+    },
+    {
+      "text": "Boston operators found they could unplug their batteries and still send messages to Portland, Maine, using only the aurora's current.",
+      "visual": "telegraph",
+      "visual2": "aurora borealis",
+      "label": "NO BATTERIES",
+      "clips": [
+        "pb:213425",
+        "pb:213423"
+      ]
+    },
+    {
+      "text": "In 1989, a weaker solar storm hit Quebec's power grid. Six million people were in the dark for about nine hours.",
+      "visual": "power lines",
+      "visual2": "city night",
+      "label": "6 MILLION",
+      "clips": [
+        "pb:91282"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "150 million km from the Sun to Earth / 17.6 hours = about 8.5 million km an hour on average",
+    "also": [],
+    "calc": [
+      {
+        "sum": "150 * 1e6 / 17.6",
+        "gives": 8500000,
+        "unit": "kilometers per hour"
+      }
+    ]
   },
-  {
-   "text": "The storm hit just 17.6 hours after the flare. Over 150 million kilometers, that is about 8.5 million kilometers an hour.",
-   "visual": "sun",
-   "visual2": "earth from space",
-   "label": "17.6 HOURS"
+  "sources": [
+    {
+      "name": "NASA Science, Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "History, A Perfect Solar Superstorm: The 1859 Carrington Event",
+      "url": "https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "The Carrington Solar Flares of 1859: Consequences on Life",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4669545/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "1, 1859, solar flare that triggered the event.",
+      "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
+    ],
+    "1": [
+      "The strongest geomagnetic storm on record is the Carrington Event, named for British astronomer Richard Carrington who observed the Sept.",
+      "1, 1859, solar flare that triggered the event."
+    ],
+    "2": [
+      "4Trace of the horizontal component of Earth’s magnetic field from Kew Observatory for 1–2 September 1859, showing the magnetic crochet at 11:15 UT on 1 September and the great geomagnetic storm that followed 17.6 h later and drove the record off scale.",
+      "The Sun is about 93 million miles (150 million kilometers) from Earth."
+    ],
+    "3": [
+      "Some telegraph stations that used chemicals to mark sheets reported that powerful surges caused telegraph paper to combust.",
+      "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
+    ],
+    "4": [
+      "When American Telegraph Company employees arrived at their Boston office at 8 a.m., they discovered it was impossible to transmit or receive dispatches.",
+      "The atmosphere was so charged, however, that operators made an incredible discovery: They could unplug their batteries and still transmit messages to Portland, Maine, at 30- to 90-second intervals using only the auroral current."
+    ],
+    "5": [
+      "Another solar flare on March 13, 1989, caused geomagnetic storms that disrupted electric power transmission from the Hydro Québec generating station in Canada, plunging 6 million people into darkness for 9 hours.",
+      "The strongest geomagnetic storm on record is the Carrington Event, named for British astronomer Richard Carrington who observed the Sept."
+    ]
   },
-  {
-   "text": "Powerful surges hit the telegraph wires. Sparks shocked operators, and at some stations that marked paper with chemicals, it caught fire.",
-   "visual": "electric sparks",
-   "visual2": "burning paper",
-   "label": "SPARKS"
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "the title asks why, but no line answered it: the surges in the wires and the chemically treated paper added from a second page (History)",
+      "the newspaper and Cuba line replaced by the operators who sent messages on the aurora's current alone, which belongs to the telegraph story",
+      "'nine hours' is now 'about nine hours' and the sum 'up to': another NASA page says twelve, and power came back bit by bit",
+      "claim: 'some' stations' paper burned, not everybody's",
+      "search words made simple",
+      "third reader: '54 million hours of darkness' is out: people times hours means nothing to a viewer and had left the 1859 story; new own sum: 150 million km / 17.6 hours = 8.5 million km an hour (17.6 hours from PMC4669545)",
+      "third reader: 1989 is now the last line and says 'weaker', which follows from 1859 being the strongest on record"
+    ]
   },
-  {
-   "text": "Boston operators found they could unplug their batteries and still send messages to Portland, Maine, using only the aurora's current.",
-   "visual": "telegraph",
-   "visual2": "aurora borealis",
-   "label": "NO BATTERIES"
-  },
-  {
-   "text": "In 1989, a weaker solar storm hit Quebec's power grid. Six million people were in the dark for about nine hours.",
-   "visual": "power lines",
-   "visual2": "city night",
-   "label": "6 MILLION"
-  }
- ],
- "insight": {
-  "line": 2,
-  "math": "150 million km from the Sun to Earth / 17.6 hours = about 8.5 million km an hour on average",
-  "also": [],
-  "calc": [
-   {
-    "sum": "150 * 1e6 / 17.6",
-    "gives": 8500000,
-    "unit": "kilometers per hour"
-   }
+  "hook_clips": [
+    "pb:165790"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Sun: Facts",
-   "url": "https://science.nasa.gov/sun/facts/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "History, A Perfect Solar Superstorm: The 1859 Carrington Event",
-   "url": "https://www.history.com/articles/a-perfect-solar-superstorm-the-1859-carrington-event",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "The Carrington Solar Flares of 1859: Consequences on Life",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4669545/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  }
- ],
- "proof": {
-  "0": [
-   "1, 1859, solar flare that triggered the event.",
-   "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
-  ],
-  "1": [
-   "The strongest geomagnetic storm on record is the Carrington Event, named for British astronomer Richard Carrington who observed the Sept.",
-   "1, 1859, solar flare that triggered the event."
-  ],
-  "2": [
-   "4Trace of the horizontal component of Earth’s magnetic field from Kew Observatory for 1–2 September 1859, showing the magnetic crochet at 11:15 UT on 1 September and the great geomagnetic storm that followed 17.6 h later and drove the record off scale.",
-   "The Sun is about 93 million miles (150 million kilometers) from Earth."
-  ],
-  "3": [
-   "Some telegraph stations that used chemicals to mark sheets reported that powerful surges caused telegraph paper to combust.",
-   "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
-  ],
-  "4": [
-   "When American Telegraph Company employees arrived at their Boston office at 8 a.m., they discovered it was impossible to transmit or receive dispatches.",
-   "The atmosphere was so charged, however, that operators made an incredible discovery: They could unplug their batteries and still transmit messages to Portland, Maine, at 30- to 90-second intervals using only the auroral current."
-  ],
-  "5": [
-   "Another solar flare on March 13, 1989, caused geomagnetic storms that disrupted electric power transmission from the Hydro Québec generating station in Canada, plunging 6 million people into darkness for 9 hours.",
-   "The strongest geomagnetic storm on record is the Carrington Event, named for British astronomer Richard Carrington who observed the Sept."
-  ]
- },
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "the title asks why, but no line answered it: the surges in the wires and the chemically treated paper added from a second page (History)",
-   "the newspaper and Cuba line replaced by the operators who sent messages on the aurora's current alone, which belongs to the telegraph story",
-   "'nine hours' is now 'about nine hours' and the sum 'up to': another NASA page says twelve, and power came back bit by bit",
-   "claim: 'some' stations' paper burned, not everybody's",
-   "search words made simple",
-   "third reader: '54 million hours of darkness' is out: people times hours means nothing to a viewer and had left the 1859 story; new own sum: 150 million km / 17.6 hours = 8.5 million km an hour (17.6 hours from PMC4669545)",
-   "third reader: 1989 is now the last line and says 'weaker', which follows from 1859 being the strongest on record"
-  ]
- }
 }

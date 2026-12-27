@@ -12,30 +12,39 @@
       "text": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
       "visual": "tall ship",
       "visual2": "rope",
-      "label": "1875"
+      "label": "1875",
+      "clips": [
+        "pb:119945"
+      ]
     },
     {
       "text": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
-      "visual": "deep sea",
-      "visual2": "seabed",
+      "visual": "ocean floor",
+      "visual2": "pacific ocean",
       "label": "27,000 FEET"
     },
     {
       "text": "Both times, the pressure crushed their thermometers.",
-      "visual": "broken glass",
-      "visual2": "thermometer"
+      "visual": "glass shatter",
+      "visual2": "cracked glass"
     },
     {
       "text": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
-      "visual": "everest",
-      "visual2": "deep ocean",
-      "label": "36,000 FEET"
+      "visual": "submarine",
+      "visual2": "submersible",
+      "label": "36,000 FEET",
+      "clips": [
+        "pb:37712"
+      ]
     },
     {
       "text": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
       "visual": "sailing ship",
       "visual2": "coal",
-      "label": "SAVED COAL"
+      "label": "SAVED COAL",
+      "clips": [
+        "pb:198073"
+      ]
     }
   ],
   "insight": {
@@ -114,5 +123,8 @@
       "Normally, the captain started the engines when data was being collected to hold the ship steady.",
       "But, with very light winds, he decided instead to save coal and float."
     ]
-  }
+  },
+  "hook_clips": [
+    "pb:374656"
+  ]
 }
