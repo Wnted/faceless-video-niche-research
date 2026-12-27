@@ -1,0 +1,140 @@
+{
+ "id": "288",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If Andromeda Hit the Milky Way?",
+ "hook": "A galaxy could hit ours and miss every star.",
+ "hook_text": "HIT, BUT NO STAR TOUCHED",
+ "pattern": "what_if",
+ "hook_visual": "two galaxies colliding",
+ "claim": "If the Andromeda galaxy hits the Milky Way, the stars are so far apart that they will not collide with each other",
+ "lines": [
+  {
+   "text": "The Andromeda galaxy is moving toward the Milky Way at about 250,000 miles per hour.",
+   "visual": "andromeda galaxy",
+   "visual2": "milky way galaxy spiral",
+   "label": "250,000 MPH"
+  },
+  {
+   "text": "Will it hit us in the next 10 billion years? One study says it's a coin flip. A newer one says 94 percent.",
+   "visual": "coin flip slow motion",
+   "visual2": "two spiral galaxies approaching",
+   "label": "50% OR 94%"
+  },
+  {
+   "text": "But even if it does, NASA says stars won't hit other stars. They're just too far apart.",
+   "visual": "dense star field",
+   "visual2": "galaxies merging",
+   "label": "NO STAR HITS"
+  },
+  {
+   "text": "How far? Put copies of the Sun in a row, and you'd need almost 29 million to reach the next star.",
+   "visual": "sun full disk in space",
+   "visual2": "proxima centauri star",
+   "label": "29 MILLION SUNS"
+  },
+  {
+   "text": "What breaks is the shape. The stars get thrown into new orbits, and two galaxies settle into one big oval.",
+   "visual": "elliptical galaxy",
+   "visual2": "galaxy merger simulation"
+  },
+  {
+   "text": "The Sun would likely be flung to a new part of the galaxy. And Earth? In no danger of being destroyed by it.",
+   "visual": "earth and sun from space",
+   "visual2": "milky way over night landscape"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "24.95 trillion miles to Proxima Centauri / 865,000 miles, the width of the Sun = 28.8 million Suns in a row",
+  "calc": [
+   {
+    "sum": "24.95 * 1000000000000 / 865000",
+    "gives": 28843931,
+    "unit": "Suns"
+   },
+   {
+    "sum": "28843931 / 1000000",
+    "gives": 28.8,
+    "unit": "million Suns"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Hubble: Milky Way and Andromeda collision",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-milky-way-is-destined-for-head-on-collision-with-andromeda-galaxy/",
+   "lines": [
+    0,
+    1,
+    3,
+    5,
+    6
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Hubble and Gaia revisit fate of our galaxy",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Hubble_and_Gaia_revisit_fate_of_our_galaxy",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "arXiv 2612.10982, Proper Motions of M31 and M33 From Gaia DR4",
+   "url": "https://arxiv.org/abs/2612.10982",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What Is a Light-Day",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "Although the galaxies will plow into each other, stars inside each galaxy are so far apart that they will not collide with other stars during the encounter."
+  ],
+  "1": [
+   "it has long been known that M31 is moving toward the Milky Way at about 250,000 miles per hour."
+  ],
+  "2": [
+   "They found that there is approximately a 50-50 chance of the two galaxies colliding within the next 10 billion years.",
+   "finding a merger probability of 94.3% within the next 10 Gyr"
+  ],
+  "3": [
+   "Although the galaxies will plow into each other, stars inside each galaxy are so far apart that they will not collide with other stars during the encounter."
+  ],
+  "4": [
+   "is about 4.24 light-years away (or, about 24.95 trillion miles, or 40.15 trillion kilometers).",
+   "Its diameter is about 865,000 miles (1.4 million kilometers)."
+  ],
+  "5": [
+   "However, the stars will be thrown into different orbits around the new galactic center.",
+   "for the interacting galaxies to completely merge under the tug of gravity and reshape into a single elliptical galaxy"
+  ],
+  "6": [
+   "It is likely the Sun will be flung into a new region of our galaxy, but our Earth and solar system are in no danger of being destroyed."
+  ]
+ }
+}

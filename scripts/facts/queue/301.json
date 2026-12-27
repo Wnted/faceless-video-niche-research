@@ -1,0 +1,130 @@
+{
+ "id": "301",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is Earth's Coldest Place Not on a Peak?",
+ "hook": "Earth's coldest spots are dips in the snow.",
+ "hook_text": "DIPS IN THE SNOW",
+ "pattern": "why_question",
+ "hook_visual": "antarctica snow surface low sun",
+ "claim": "The coldest spots on Earth are hollows on the East Antarctic Plateau, where heavy cold air slides down and gets trapped",
+ "lines": [
+  {
+   "text": "The hunt began with cracks. In East Antarctica, scientists saw splits in the snow, and wondered if extreme cold had shrunk it.",
+   "visual": "cracks in snow surface",
+   "visual2": "antarctica snow dunes",
+   "label": "CRACKED SNOW"
+  },
+  {
+   "text": "Satellites found the answer: hollows where the snow has dropped to about minus 144 degrees Fahrenheit.",
+   "visual": "satellite over antarctica",
+   "visual2": "antarctica night stars",
+   "label": "-144°F"
+  },
+  {
+   "text": "Air in Siberia's coldest towns has dropped to 90 below. This snow got about 54 degrees colder.",
+   "visual": "siberia town winter frost",
+   "visual2": "frozen eyelashes close up",
+   "label": "54°F COLDER"
+  },
+  {
+   "text": "But why in the hollows, and not on top of the ridge? Under clear skies, the snow loses its heat to space and chills the air above it.",
+   "visual": "clear sky over ice plateau",
+   "visual2": "milky way over snow",
+   "label": "HEAT ESCAPES"
+  },
+  {
+   "text": "Cold air is heavier. So it slides down the slope, gets stuck in the dips, and keeps on cooling.",
+   "visual": "cold fog flowing downhill",
+   "visual2": "blowing snow over ice",
+   "label": "COLD AIR SINKS"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "-98 C x 1.8 + 32 = -144.4 F (Antarctic snow surface); 144.4 F below zero - 90 F below zero (air in Verkhoyansk and Oimekon, Siberia) = 54.4 F, about 54",
+  "calc": [
+   {
+    "sum": "-98 * 1.8 + 32",
+    "gives": -144.4,
+    "unit": "degrees Fahrenheit"
+   },
+   {
+    "sum": "144.4 - 90",
+    "gives": 54.4,
+    "unit": "degrees Fahrenheit"
+   },
+   {
+    "sum": "144.4 - 90",
+    "gives": 54,
+    "unit": "degrees Fahrenheit"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Landsat 8 pinpoints the coldest spots on Earth",
+   "url": "https://www.nasa.gov/news-release/nasa-usgs-landsat-8-satellite-pinpoints-coldest-spots-on-earth/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, The Coldest Place in the World",
+   "url": "https://science.nasa.gov/science-research/earth-science/09dec_coldspot/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "PMC, Long-Term Variations of Global Solar Radiation at Dome C (gives the newer satellite record)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8910517/",
+   "lines": [
+    2,
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 2 and label: minus 133.6 F is the 2013 figure, the corrected satellite record is minus 98 C (minus 144 F)",
+   "line 3, label and sum: 44 degrees colder became 54, and the line now says that snow is compared with air",
+   "source added for the newer record"
+  ]
+ },
+ "proof": {
+  "0": [
+   "It is a high ridge in Antarctica on the East Antarctic Plateau where temperatures in several hollows can dip below minus 133.6 degrees Fahrenheit (minus 92 degrees Celsius) on a clear winter night."
+  ],
+  "1": [
+   "When the scientists looked closer, they noticed cracks in the snow surface between the dunes, possibly created when wintertime temperatures got so low the top snow layer shrunk.",
+   "This led scientists to wonder what the temperature range was, and prompted them to hunt for the coldest places using data from two types of satellite sensors."
+  ],
+  "2": [
+   "temperatures in several hollows can dip below minus 133.6 degrees Fahrenheit (minus 92 degrees Celsius) on a clear winter night.",
+   "A minimum surface temperature of −98 °C was observed during the winters of 2004–2016"
+  ],
+  "3": [
+   "the towns of Verkhoyansk and Oimekon dropped to a bone-chilling 90 degrees below zero Fahrenheit (minus 67.8 C) in 1892 and 1933, respectively."
+  ],
+  "4": [
+   "If clear skies persist for a few days, the ground chills as it radiates its remaining heat into space.",
+   "This creates a layer of super-chilled air above the surface of the snow and ice.",
+   "The coldest place on earth is in the East Antarctic Plateau, but not at the highest peak."
+  ],
+  "5": [
+   "This layer of air is denser than the relatively warmer air above it, which causes it to slide down the shallow slope of domes on the Antarctic plateau.",
+   "As it flows into the pockets, it can be trapped, and the cooling continues."
+  ]
+ }
+}

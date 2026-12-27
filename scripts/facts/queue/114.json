@@ -1,0 +1,122 @@
+{
+ "id": "114",
+ "topic": "the human body",
+ "title": "What Happens If You Lose Your Hidden Sense?",
+ "hook": "This man cannot feel where his body is.",
+ "hook_text": "NO BODY SENSE",
+ "pattern": "hidden_story",
+ "hook_visual": "hand reaching in dark",
+ "claim": "Ian Waterman lost touch and the sense of his body position from the neck down at 19, learned to walk again by steering his body with his eyes, and walked unaided for many years",
+ "lines": [
+  {
+   "text": "At 19, a virus took his sense of touch below the neck, and the sense that tells you where your limbs are.",
+   "visual": "virus microscope animation",
+   "visual2": "man lying hospital bed",
+   "label": "AGE 19"
+  },
+  {
+   "text": "His name is Ian Waterman. His muscles still worked, but at first any move he made could end in a fall.",
+   "visual": "man legs standing up",
+   "visual2": "person stumbling balance"
+  },
+  {
+   "text": "The feeling never came back. At 61 it was still gone, 42 years later. And yet he walked on his own for many years. How?",
+   "visual": "man walking alone",
+   "visual2": "feet walking close up",
+   "label": "42 YEARS"
+  },
+  {
+   "text": "With his eyes. He steers his own body by sight, and it takes hard concentration.",
+   "visual": "eye close up looking down",
+   "visual2": "man looking at his hands",
+   "label": "BY SIGHT"
+  },
+  {
+   "text": "Without sight, using objects almost completely falls apart. His eyes do the job of the sense he lost.",
+   "visual": "hand reaching for cup",
+   "visual2": "dark room hand",
+   "label": "IN THE DARK"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "61 years old when he was tested, 19 when he fell ill: 61 - 19 = 42 years",
+  "also": [],
+  "calc": [
+   {
+    "sum": "61 - 19",
+    "gives": 42,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Proprioceptive loss and the perception, control and learning of arm movements in humans (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6061502/",
+   "lines": [
+    0,
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Meeting highlights, Society for Neural Control of Movement 2017 (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5603406",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The importance of visual control and biomechanics in the regulation of gesture-speech synchrony (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9428168/",
+   "lines": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 3 and claim: added that he walked unaided for many years; the source says he now uses a wheelchair for more than a few metres, the old line suggested he still walks",
+   "line 1 and claim: he lost touch and position sense, but kept temperature and pain; line 1 now says 'sense of touch'"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Cole presented a number of studies he did with Ian Waterman, a patient who lost all proprioception and touch below level C3, but still had intact motor function"
+  ],
+  "1": [
+   "IW (male, 61 years old at time of participation, 100% left-handed according to the 10-item version of the Edinburgh inventory, Oldfield ) has no tactile, muscle or joint proprioceptive sensation from below the collar (C3) following a selective peripheral neuronopathy brought about by a viral infection at age 19 years.",
+   "This conclusion was drawn from an important case study of a person known as IW who lost the sense of his body movements and position (proprioception) from the neck down"
+  ],
+  "2": [
+   "Cole presented a number of studies he did with Ian Waterman, a patient who lost all proprioception and touch below level C3, but still had intact motor function",
+   "Any movement IW made created a risk of falling, due to the lack of anticipatory and reactive postural control."
+  ],
+  "3": [
+   "IW did walk unaided for many years",
+   "IW (male, 61 years old at time of participation",
+   "following a selective peripheral neuronopathy brought about by a viral infection at age 19 years."
+  ],
+  "4": [
+   "Waterman soon realized that he could control his limbs based on vision, learning to walk and hold heavy objects in the absence of proprioceptive or tactile feedback.",
+   "He has relearned essential instrumental routines (e.g., walking, grasping) through visually-guided and cognitively intensive control of his actions."
+  ],
+  "5": [
+   "This is surprising because, without vision, his object-directed actions almost completely break down."
+  ]
+ }
+}

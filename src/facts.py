@@ -56,7 +56,7 @@ def next_script(channel="facts", now=None, skip=()):
     if unchecked:
         print(f"skipped, no second fact check: {', '.join(unchecked)}", file=sys.stderr)
         scripts = [fs for fs in scripts if fs[0].name not in unchecked]
-    held = {f.name: why for f, sc in scripts if channel == "facts" and (why := visual_gate.hold(sc))}
+    held = {f.name: why for f, sc in scripts if channel == "facts" and (why := visual_gate.hold(sc) or visual_gate.unpicked(sc))}
     if held:
         print("skipped, " + "; ".join(f"{n}: {w}" for n, w in held.items()), file=sys.stderr)
         scripts = [fs for fs in scripts if fs[0].name not in held]

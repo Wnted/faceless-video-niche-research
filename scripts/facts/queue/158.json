@@ -1,0 +1,112 @@
+{
+ "id": "158",
+ "topic": "space, Earth and extreme nature",
+ "title": "Where Is the Hottest Ground on Earth?",
+ "hook": "Desert ground has hit 177 degrees Fahrenheit.",
+ "hook_text": "177°F GROUND",
+ "pattern": "why_question",
+ "hook_visual": "desert sand heat haze",
+ "claim": "The hottest ground measured by NASA satellites was 177.4 degrees Fahrenheit, in the Lut Desert in Iran and the Sonoran Desert in Mexico",
+ "lines": [
+  {
+   "text": "And it wasn't in Death Valley. The famous 134 degrees from 1913 was the air, not the ground.",
+   "visual": "death valley landscape",
+   "visual2": "desert thermometer",
+   "label": "134°F AIR"
+  },
+  {
+   "text": "Near Tucson, scientists once measured 108.5 degrees in the air, four feet up. Just under the soil surface, it was 160.7.",
+   "visual": "saguaro desert arizona midday",
+   "visual2": "cracked dry soil close up",
+   "label": "160.7°F SOIL"
+  },
+  {
+   "text": "That's a gap of about 52 degrees between your chest and your shoes.",
+   "visual": "boots walking on desert sand",
+   "visual2": "person standing in desert",
+   "label": "52 DEGREES"
+  },
+  {
+   "text": "So NASA satellites compared the ground all over the world. Two deserts tied: one in Mexico, and one in Iran.",
+   "visual": "satellite orbiting earth desert",
+   "visual2": "lut desert iran",
+   "label": "177.4°F"
+  },
+  {
+   "text": "What makes Iran's so hot? Lava blackened its sand, so it soaks up heat. And the mountains around it keep the air from moving.",
+   "visual": "black volcanic sand desert",
+   "visual2": "desert surrounded by mountains",
+   "label": "LUT DESERT, IRAN"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "160.7 F (just under the soil surface) - 108.5 F (air, four feet up) = 52.2 F",
+  "calc": [
+   {
+    "sum": "160.7 - 108.5",
+    "gives": 52.2,
+    "unit": "degrees Fahrenheit"
+   },
+   {
+    "sum": "160.7 - 108.5",
+    "gives": 52,
+    "unit": "degrees Fahrenheit"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Earth Observatory, Iran's Lut Desert",
+   "url": "https://science.nasa.gov/earth/earth-observatory/irans-lut-desert-153634/",
+   "lines": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, Where Is the Hottest Place on Earth?",
+   "url": "https://science.nasa.gov/earth/earth-observatory/where-is-the-hottest-place-on-earth/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 2: filler 'That matters.' cut",
+   "lines 4 and 5: the name Lut (a word the voice is not known to read right) moved from the speech to the label"
+  ]
+ },
+ "proof": {
+  "0": [
+   "found that MODIS recorded the hottest temperatures of 80.8°C (177.4°F) in both the Sonoran and Lut deserts."
+  ],
+  "1": [
+   "In July 1913, observers in Furnace Creek, California—Death Valley—watched the thermometer reach 56.7°C (134°F)",
+   "As opposed to air temperatures, which are measured 1.5 to 2 meters above the ground, land surface temperatures reflect the heat on a parcel of ground.",
+   "found that MODIS recorded the hottest temperatures of 80.8°C (177.4°F) in both the Sonoran and Lut deserts."
+  ],
+  "2": [
+   "an analysis of the temperature conditions of air and soil was conducted in the desert near Tucson, Arizona",
+   "In the midday sun, the temperature 0.4 centimeters below the soil surface was 71.5°C (160.7°F).",
+   "The air temperature, measured four feet above the ground, was 42.5°C (108.5°F)."
+  ],
+  "3": [],
+  "4": [
+   "In a study using 18 years of MODIS land surface temperature data, the Lut Desert ranked as having the hottest surface on Earth, tied with the Sonoran Desert in Mexico.",
+   "The analysis measured land surface temperatures from 2002 to 2019 around the world"
+  ],
+  "5": [
+   "Sand in Lut has been blackened by volcanic lava, making it heat-absorbing, and its mountain-surrounded terrain limits air movement."
+  ]
+ }
+}

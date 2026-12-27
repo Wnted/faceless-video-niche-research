@@ -348,7 +348,7 @@ def main():
             bad += 1; print("queue needs all 3 formats (quote, list, story)")
     if CH == "facts":
         print_unpinned(files); import visual_gate
-        held = {f.stem: w for f in files if (w := visual_gate.hold(json.loads(f.read_text(encoding="utf-8"))))}
+        held = {f.stem: w for f in files if (w := visual_gate.hold(d := json.loads(f.read_text(encoding="utf-8"))) or visual_gate.unpicked(d))}
         if held: print("held back from posting (not an error, src/visual_gate.py): " + "; ".join(f"{k}: {w}" for k, w in held.items()))
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
     ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]

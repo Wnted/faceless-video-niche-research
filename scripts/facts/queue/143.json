@@ -1,0 +1,111 @@
+{
+ "id": "143",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Did One Lightning Flash Reach 515 Miles?",
+ "hook": "One lightning flash stretched 515 miles.",
+ "hook_text": "515 MILE LIGHTNING",
+ "pattern": "why_question",
+ "hook_visual": "lightning spreading across clouds",
+ "claim": "A single lightning flash in October 2017 stretched 515 miles from eastern Texas to near Kansas City",
+ "lines": [
+  {
+   "text": "In October 2017, it ran from eastern Texas to near Kansas City, in about seven seconds.",
+   "visual": "lightning across night sky",
+   "visual2": "united states at night from space",
+   "label": "7 SECONDS"
+  },
+  {
+   "text": "Drive that far at 60 miles an hour, and you're on the road for more than eight and a half hours.",
+   "visual": "highway night drive",
+   "visual2": "lightning storm over highway",
+   "label": "8.5 HOUR DRIVE"
+  },
+  {
+   "text": "So how does lightning get that long? Most storms are under ten miles tall. So it spreads sideways, through the clouds.",
+   "visual": "lightning inside clouds",
+   "visual2": "thunderstorm cloud from the side",
+   "label": "SIDEWAYS"
+  },
+  {
+   "text": "A satellite recorded it, but its full length only came out after the old data was processed again in 2024.",
+   "visual": "weather satellite in orbit",
+   "visual2": "lightning from space",
+   "label": "FOUND IN 2024"
+  },
+  {
+   "text": "Along the way, 116 strikes hit the ground. So the storm behind a strike doesn't have to be right above you.",
+   "visual": "lightning bolt striking ground",
+   "visual2": "person looking at distant storm",
+   "label": "116 STRIKES"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "515 miles / 60 miles per hour = 8.58 hours, more than eight and a half",
+  "calc": [
+   {
+    "sum": "515 / 60",
+    "gives": 8.58,
+    "unit": "hours"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Smithsonian Magazine, 515-Mile-Long Megaflash",
+   "url": "https://www.smithsonianmag.com/smart-news/515-mile-long-megaflash-of-lightning-sets-a-new-world-record-spanning-eastern-texas-to-west-central-missouri-180987087/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Technical Reports, WMO-Certified Megaflash Record",
+   "url": "https://ntrs.nasa.gov/api/citations/20250007235/downloads/BAMS-D-25-0037_R2-1.pdf",
+   "lines": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "covering a total distance of 515 miles."
+  ],
+  "1": [
+   "(515 ± 5 mi) that extended from 19 eastern Texas to near Kansas City MO USA within a 22 October 2017 thunderstorm",
+   "duration of this 2017 flash would be 7.391 seconds"
+  ],
+  "2": [
+   "covering a total distance of 515 miles."
+  ],
+  "3": [
+   "The majority of thunderstorms are shorter than ten miles in height, so megaflashes extend horizontally over a wide area of ground.",
+   "flashes that extend for hundreds of kilometers through the clouds"
+  ],
+  "4": [
+   "In 2024, the entire GLM data record was reprocessed with new computational methods",
+   "reprocessing inspired a reevaluation of the 2017 megaflash-producing QLCS",
+   "The October 2017 event, for example, was recorded using GOES-16, a weather satellite run by NASA"
+  ],
+  "5": [
+   "The 116 CG strokes detected by the Earth Networks Total",
+   "initiating up to hundreds of 26 Cloud-to-Ground (CG) strokes along their paths",
+   "“The storm that produces a lightning strike doesn’t have to be over the top of you,”"
+  ]
+ }
+}

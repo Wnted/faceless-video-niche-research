@@ -1,0 +1,111 @@
+{
+ "id": "167",
+ "topic": "space, Earth and extreme nature",
+ "title": "Who Was the Pompeii Mother Really?",
+ "hook": "This mother in Pompeii was really a man.",
+ "hook_text": "NOT A MOTHER",
+ "pattern": "hidden_story",
+ "hook_visual": "pompeii plaster cast body",
+ "claim": "DNA shows that a Pompeii victim long seen as a mother with her child was a man who was not related to the child",
+ "lines": [
+  {
+   "text": "When Vesuvius erupted in 79 AD, ash hardened around the dead. The bodies decayed, and hollow shapes were left behind.",
+   "visual": "vesuvius volcano",
+   "visual2": "volcanic ash cloud falling",
+   "label": "79 AD"
+  },
+  {
+   "text": "Archaeologists poured plaster into them, and the people took shape again.",
+   "visual": "pompeii plaster casts",
+   "visual2": "pouring white plaster"
+  },
+  {
+   "text": "In 1974, four victims were cast in one house. By then, they had been in the ash for 1,895 years.",
+   "visual": "pompeii ruins house",
+   "visual2": "pompeii excavation ash",
+   "label": "1,895 YEARS"
+  },
+  {
+   "text": "One adult wore a golden bracelet and had a small child at the hip. Surely mother and child, people thought.",
+   "visual": "ancient roman gold bracelet",
+   "visual2": "pompeii fresco house"
+  },
+  {
+   "text": "But bone was still stuck in the plaster, and bone holds DNA. The adult was a man, and not related to the child. Why they died together, DNA cannot say.",
+   "visual": "dna laboratory ancient bone",
+   "visual2": "pompeii plaster cast close up",
+   "label": "DNA: A MAN"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "1974 - 79 = 1,895 years",
+  "also": [],
+  "calc": [
+   {
+    "sum": "1974 - 79",
+    "gives": 1895,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Current Biology 2024, Pompeii casts DNA study",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11627482/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, DNA evidence from Pompeii",
+   "url": "https://www.smithsonianmag.com/smart-news/dna-evidence-is-rewriting-the-stories-of-victims-who-perished-in-pompeii-nearly-2000-years-ago-180985426/",
+   "lines": [
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 5 said 'the child was not his'; DNA only shows they were not related by blood: now 'not related to the child'"
+  ]
+ },
+ "proof": {
+  "0": [
+   "For example, an adult wearing a golden bracelet with a child on their lap–often interpreted as mother and child–is genetically an adult male biologically unrelated to the child."
+  ],
+  "1": [
+   "While the soft tissue decayed, the outlines of the bodies remained and were recovered by excavators centuries later by filling the cavities with plaster.",
+   "The eruption of Somma-Vesuvius in 79 CE buried several nearby Roman towns, killing the inhabitants and burying under pumice lapilli and ash deposits a unique set of civil and private buildings, monuments, sculptures, paintings, and mosaics that provide a rich picture of life in the empire.",
+   "In 1863 Fiorelli set up a method to realize plaster casts on some of the victims of the eruption, pouring liquid chalk into the voids left by the bodies in the hardened ash^47."
+  ],
+  "2": [
+   "Nineteenth-century archaeologists created the casts by pouring plaster into people-shaped voids in the hardened ash that covered Pompeii, and the casts have come to represent tragic stories."
+  ],
+  "3": [
+   "Four plaster casts from the House of the Golden Bracelet were made in 1974.",
+   "In 1974, four victims were discovered in close vicinity to each other at the site and were interpreted as constituting a genetically related family^30.",
+   "It was destroyed by the 79 CE Plinian eruption of Somma-Vesuvius, also known as the “Pompeii eruption”."
+  ],
+  "4": [
+   "Individual 52 was traditionally interpreted as a woman and mother, due to the association with the child, and an intricate golden bracelet of exceptional weight (6.1 grams) worn on one arm, which also gave the house its name.",
+   "The first three victims were found at the foot of the staircase that led to the garden and seafront: two adults (Individuals 50 and 52) and a young child (Individual 51), apparently standing on Individual 52’s hip."
+  ],
+  "5": [
+   "For example, an adult wearing a golden bracelet with a child on their lap–often interpreted as mother and child–is genetically an adult male biologically unrelated to the child.",
+   "After analyzing DNA from ancient skeletal material fused to the plaster casts, researchers concluded that none of these victims are related."
+  ]
+ }
+}

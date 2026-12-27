@@ -1,0 +1,95 @@
+{
+ "id": "105",
+ "topic": "the human body",
+ "title": "Why Is the Tongue Map Wrong?",
+ "hook": "Your tongue has no sweet zone.",
+ "hook_text": "NO SWEET ZONE",
+ "pattern": "why_question",
+ "hook_visual": "tongue sticking out close up",
+ "claim": "The tongue map from school is wrong: every taste is picked up all over the tongue, and the map grew out of a badly drawn graph",
+ "lines": [
+  {
+   "text": "So where did that school map come from? In 1901, a German scientist dripped flavors around the edges of the tongue. He found only tiny differences.",
+   "visual": "dropper liquid on tongue",
+   "visual2": "old german laboratory",
+   "label": "1901"
+  },
+  {
+   "text": "In the 1940s, a Harvard professor redrew his graph with no meaningful scale. Tiny differences now looked like separate zones.",
+   "visual": "hand drawing graph on paper",
+   "visual2": "vintage psychology book",
+   "label": "1940s"
+  },
+  {
+   "text": "In 2017, 116 years after the German's paper, a taste scientist wrote that classrooms were still teaching the map.",
+   "visual": "teacher classroom blackboard",
+   "visual2": "school textbook pages",
+   "label": "116 YEARS"
+  },
+  {
+   "text": "Want to catch it lying? It says the front is for sweet. So touch a salted pretzel to the tip of your tongue. You'll taste the salt.",
+   "visual": "eating salted pretzel close up",
+   "visual2": "tongue tip close up",
+   "label": "TRY SALT"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "2017 (the year of the Smithsonian article, which says the map is still taught) - 1901 (Hänig's paper) = 116 years",
+  "calc": [
+   {
+    "sum": "2017 - 1901",
+    "gives": 116,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Smithsonian Magazine, The taste map of the tongue is all wrong",
+   "url": "https://www.smithsonianmag.com/science-nature/neat-and-tidy-map-tastes-tongue-you-learned-school-all-wrong-180963407/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 3: 'after he published that' pointed at the 1940s professor of line 2, now 'after the German's paper'",
+   "line 4: ended without saying what the test shows, now 'You'll taste the salt', with its proof sentence"
+  ]
+ },
+ "proof": {
+  "0": [
+   "If the tongue map were correct, one would expect sweet receptors to be localized to the front of the tongue and bitter receptors restricted to the back.",
+   "Rather, each receptor type is found across all taste areas in the mouth."
+  ],
+  "1": [
+   "That familiar but not-quite-right map has its roots in a 1901 paper, Zur Psychophysik des Geschmackssinnes, by German scientist David P Hänig.",
+   "by dripping stimuli corresponding to salty, sweet, sour and bitter tastes in intervals around the edges of the tongue.",
+   "Different parts of the tongue do have a lower threshold for perceiving certain tastes, but these differences are rather minute."
+  ],
+  "2": [
+   "In the 1940s, this graph was reimagined by Boring, a Harvard psychology professor, in his book Sensation and Perception in the History of Experimental Psychology.",
+   "Boring’s version also had no meaningful scale, leading to each taste’s most sensitive area being sectioned off in what we now know as the tongue map."
+  ],
+  "3": [
+   "the tongue map has burrowed its way into common knowledge and is still taught in many classrooms and textbooks today.",
+   "1901 paper, Zur Psychophysik des Geschmackssinnes, by German scientist David P Hänig.",
+   "Steven D Munger, The Conversation May 23, 2017"
+  ],
+  "4": [
+   "Sweet in the front, salty and sour on the sides and bitter at the back.",
+   "Touch a salted pretzel to the tip of the tongue.",
+   "In any test, it becomes clear the tongue can perceive these tastes all over."
+  ]
+ }
+}

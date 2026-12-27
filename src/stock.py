@@ -53,7 +53,7 @@ def walk(times, scripts, gate):
 
 def facts_shorts(now):
     import facts, visual_gate
-    ok = [s for s in _scripts("scripts/facts/queue") if facts.second_checked(s) and not visual_gate.hold(s)]
+    ok = [s for s in _scripts("scripts/facts/queue") if facts.second_checked(s) and not visual_gate.hold(s) and not visual_gate.unpicked(s)]
     return walk(slots("produce-facts.yml", now), ok, facts.date_gate)
 
 

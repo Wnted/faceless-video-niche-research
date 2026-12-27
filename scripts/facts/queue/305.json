@@ -1,0 +1,117 @@
+{
+ "id": "305",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Did Oatmeal Boxes Reveal the Center of the Earth?",
+ "hook": "Oatmeal boxes helped reveal Earth's hidden inner core.",
+ "hook_text": "OATMEAL BOXES?!",
+ "pattern": "hidden_story",
+ "hook_visual": "oatmeal box",
+ "claim": "Inge Lehmann found Earth's inner core from earthquake records she kept on cardboard slips in oatmeal boxes",
+ "lines": [
+  {
+   "text": "Scientists used to think Earth's core was all liquid. They couldn't look, so they listened to earthquakes.",
+   "visual": "molten lava flowing",
+   "visual2": "seismograph needle recording",
+   "label": "LIQUID CORE?"
+  },
+  {
+   "text": "In 1929, one shook New Zealand. Inge Lehmann noticed faint waves in places where they shouldn't have been.",
+   "visual": "new zealand mountains aerial",
+   "visual2": "seismograph paper close up",
+   "label": "1929"
+  },
+  {
+   "text": "She had no computer. She tracked the data on slips of cardboard, stored in old oatmeal boxes.",
+   "visual": "cardboard index cards",
+   "visual2": "oatmeal box",
+   "label": "NO COMPUTER"
+  },
+  {
+   "text": "Her answer, published in 1936: there's another core hidden inside the core. Others proposed it was solid. That was only shown in 1971.",
+   "visual": "earth core cutaway",
+   "visual2": "seismometer instrument",
+   "label": "1936"
+  },
+  {
+   "text": "Today we know that hidden ball of iron and nickel is about 70 percent as wide as the Moon.",
+   "visual": "full moon close up",
+   "visual2": "earth core glowing iron ball",
+   "label": "70% MOON WIDTH"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "Inner core radius 759 miles / Moon radius 1,080 miles = 0.70, so 70 percent as wide",
+  "calc": [
+   {
+    "sum": "759 / 1080 * 100",
+    "gives": 70,
+    "unit": "percent"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Smithsonian Magazine, Inge Lehmann",
+   "url": "https://www.smithsonianmag.com/smart-news/happy-birthday-inge-lehmann-180955246/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "arXiv 1905.10416, Fluid Dynamics of Earth's Core",
+   "url": "https://arxiv.org/html/1905.10416v1",
+   "lines": [
+    0,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Earth: Facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 4, hook and claim credited Lehmann with a SOLID core proven in 1970 (Smithsonian); the science review says she found the inner core, Birch (1940) and Jacobs (1953) proposed it was solid, and Dziewonski and Gilbert showed it in 1971; rewritten, source added"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Without computers to help analyze the data, Lehmann kept track of it all on slips of cardboard she stored in old oatmeal boxes.",
+   "She thus discovered the inner core, a sphere 1221 km in radius"
+  ],
+  "1": [
+   "was made a liquid core surrounded by a solid mantle that the crust sat on top of.",
+   "geophysicists collected data from seismic monitoring stations set up around the world in order to record earthquake vibrations as they pinged around the center of the planet."
+  ],
+  "2": [
+   "after a 1929 earthquake in New Zealand, Lehmann discovered that a few faint P-waves had been recorded in places where they"
+  ],
+  "3": [
+   "Without computers to help analyze the data, Lehmann kept track of it all on slips of cardboard she stored in old oatmeal boxes."
+  ],
+  "4": [
+   "These anomalous arrivals, called P’, have been attributed by Lehmann (1936) to P-waves reflected at a discontinuity inside the core",
+   "When Lehmann published her findings in 1936, her solid core model was quickly adopted by the scientific community.",
+   "Birch (1940) and Jacobs (1953) have proposed that the inner core is a solid sphere of the same metal constituting the outer core, while the actual solidity has been demonstrated only several years later by Dziewonski and Gilbert (1971)."
+  ],
+  "5": [
+   "The inner core is a solid sphere made of iron and nickel metals about 759 miles (1,221 kilometers) in radius.",
+   "With a radius of 1,080 miles (1,738 kilometers), the Moon is the fifth largest moon in our solar system"
+  ]
+ }
+}

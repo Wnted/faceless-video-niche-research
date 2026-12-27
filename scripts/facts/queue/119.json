@@ -1,0 +1,103 @@
+{
+ "id": "119",
+ "topic": "the human body",
+ "title": "Why Do You Sleep Badly in a New Place?",
+ "hook": "In a strange bed, half your brain keeps watch.",
+ "hook_text": "HALF ON GUARD",
+ "pattern": "why_question",
+ "hook_visual": "woman awake in hotel bed",
+ "claim": "In the first sleep cycle in a new place, part of the left half of the brain sleeps lighter and reacts more to strange sounds, like a night watch",
+ "lines": [
+  {
+   "text": "Scientists scanned the first sleep cycle of people new to their lab. In one network, the left half slept lighter than the right.",
+   "visual": "sleep lab patient electrodes",
+   "visual2": "brain mri scan",
+   "label": "LEFT HALF LIGHTER"
+  },
+  {
+   "text": "Then they played beeps to a new group, one every second, in one ear at a time.",
+   "visual": "sleeping person ear close up",
+   "visual2": "sound wave animation",
+   "label": "EVERY SECOND"
+  },
+  {
+   "text": "That's 3,600 beeps an hour. Most were the same, a few were odd.",
+   "visual": "audio equipment laboratory",
+   "visual2": "sound waves monitor",
+   "label": "3,600 AN HOUR"
+  },
+  {
+   "text": "The odd ones disturbed sleep more in the right ear, which reports to the left half. About a week later, that difference was gone.",
+   "visual": "right ear close up",
+   "visual2": "woman sleeping peacefully",
+   "label": "RIGHT EAR"
+  },
+  {
+   "text": "So why only the first time? The scientists think it's a night watch: in a place you don't know, part of you stays alert.",
+   "visual": "dark hotel room",
+   "visual2": "man opening eyes in bed night",
+   "label": "NIGHT WATCH"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "one beep every second: 60 x 60 = 3,600 beeps an hour",
+  "also": [],
+  "calc": [
+   {
+    "sum": "60 * 60",
+    "gives": 3600,
+    "unit": "beeps an hour"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Tamaki et al., Night watch in one brain hemisphere during sleep (Current Biology)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864126/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 1 and claim: brain activity was only measured in the first sleep cycle; the old text sounded like the whole night"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Here we show that the FNE is a manifestation of one hemisphere being more vigilant than the other as a night watch to monitor unfamiliar surroundings during sleep"
+  ],
+  "1": [
+   "Is the regionally lighter sleep in the left hemisphere shown in the results of Experiment 1 on day 1 related to higher vigilance to external signals?",
+   "The interhemispheric asymmetry of sleep depth associated with the FNE was found in the default-mode network (DMN) involved with spontaneous internal thoughts during wakeful rest",
+   "Second, we measured brain activity only during the first sleep cycle.",
+   "SWA in the left DMN on day 1 was significantly smaller than SWA in the right DMN on day 1"
+  ],
+  "2": [
+   "Both infrequent deviant and frequent standard beeps were presented every 1s monaurally while subjects were asleep."
+  ],
+  "3": [
+   "Both infrequent deviant and frequent standard beeps were presented every 1s monaurally while subjects were asleep."
+  ],
+  "4": [
+   "These results indicate that the left hemisphere showed more arousals with deviant external stimuli than the right hemisphere during sleep on day 1 when the FNE occurred.",
+   "Here, a trial on which a deviant sound was presented to the right (left) ear is called a left- (right-) hemisphere trial",
+   "However, this left-hemisphere dominance in the arousal occurrence vanished on day 2",
+   "All experiments had 2 sleep sessions, which were conducted approximately a week apart."
+  ],
+  "5": [
+   "These lines of evidence are in accord with the hypothesis that troubled sleep in an unfamiliar environment is an act for survival over an unfamiliar and potentially dangerous environment by keeping one hemisphere partially more vigilant than the other hemisphere as a night watch which wakes the sleeper up when unfamiliar external signals are detected."
+  ]
+ }
+}

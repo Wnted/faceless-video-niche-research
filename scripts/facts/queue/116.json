@@ -1,0 +1,93 @@
+{
+ "id": "116",
+ "topic": "the human body",
+ "title": "Why Can't You Trust Your Most Vivid Memories?",
+ "hook": "Your most vivid memories can quietly change.",
+ "hook_text": "MEMORIES CHANGE",
+ "pattern": "why_question",
+ "hook_visual": "old polaroid photos in hands",
+ "claim": "Eleven months after September 11, people gave the same answers about how they heard the news only 63 percent of the time, and stayed confident",
+ "lines": [
+  {
+   "text": "One week after September 11, researchers asked people in seven US cities how they had heard the news.",
+   "visual": "new york skyline",
+   "visual2": "person filling out questionnaire",
+   "label": "7 CITIES"
+  },
+  {
+   "text": "Eleven months after the attack they asked again. On average, only 63 percent of the answers were the same.",
+   "visual": "survey form pen",
+   "visual2": "calendar pages turning",
+   "label": "63 PERCENT"
+  },
+  {
+   "text": "So about 37 of every 100 answers no longer matched. More than one in three.",
+   "visual": "eraser erasing writing",
+   "visual2": "blurry old photo",
+   "label": "37 OF 100"
+  },
+  {
+   "text": "Did people doubt themselves? Hardly. They still felt very sure. So which part of the memory slipped?",
+   "visual": "confident woman talking",
+   "visual2": "man thinking close up"
+  },
+  {
+   "text": "It was not so much where they were, or who told them. The part they remembered worst was how they had felt.",
+   "visual": "sad woman looking window",
+   "visual2": "person face emotion close up",
+   "label": "HOW THEY FELT"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "63 percent of the answers matched: 100 - 63 = 37 of every 100 did not",
+  "also": [],
+  "calc": [
+   {
+    "sum": "100 - 63",
+    "gives": 37,
+    "unit": "of every 100 answers"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Hirst et al., Long-term memory for the terrorist attack of September 11 (PMC)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2925254/",
+   "lines": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 4: 'Did people notice? No' is not on the page; it only reports that confidence stayed high"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Finally, although the flashbulb memories were not consistent across surveys, confidence ratings were high"
+  ],
+  "1": [
+   "More than 3,000 individuals from seven US cities reported on their memories of learning of the terrorist attacks of September 11, as well as details about the attack, one week, 11 months, and/or 35 months after the assault."
+  ],
+  "2": [
+   "As Table 4 reveals, 11 months after the attack (when Survey 2 was administered), participants offered consistent answers about their flashbulb memories only 63% of the time, on average."
+  ],
+  "3": [],
+  "4": [
+   "Finally, although the flashbulb memories were not consistent across surveys, confidence ratings were high"
+  ],
+  "5": [
+   "the strong emotional reactions elicited by flashbulb events are remembered poorly, worse than non-emotional features such as where and from whom one learned of the attack"
+  ]
+ }
+}

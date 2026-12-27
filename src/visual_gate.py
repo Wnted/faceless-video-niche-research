@@ -5,6 +5,8 @@ A script with "maps" or "cards" is posted (facts.next_script, longform_facts.py)
 score = the lowest score of its scenes and cards at phone size, 0-10; under 7 is not used. "of" is the code of the pictures that were looked
 at: any later change to a map or card changes the code, and the script waits again. The spoken text is not part of the code.
 
+unpicked(): an undated Short without clips picked by eye waits as well (facts.next_script and stock.py).
+
   python src/visual_gate.py                                   -> every script with drawings, and why it waits
   python src/visual_gate.py score <script id> <score> "<who>" -> writes the visual_check (only after looking at the rendered frames)
 """
@@ -27,6 +29,15 @@ def hold(sc):
     if isinstance(n, bool) or not isinstance(n, (int, float)) or not str(v.get("by", "")).strip(): return "its drawn pictures have no score from a second viewer"
     if n < MIN: return f"its drawn pictures scored {n}, under {MIN}"
     return "" if v.get("of") == code(sc) else "its drawn pictures changed after they were scored"
+
+
+def unpicked(sc):
+    """Why an undated Short waits until its stock clips are picked by eye; "" = go. Search alone gave a hedgehog for "newborn baby close up"
+    and a squirrel for "drill pipe" (five test renders, 27 December 2026). A dated script still goes out: its window closes."""
+    if sc.get("post_from") or sc.get("post_until") or sc.get("maps") or sc.get("cards"): return ""
+    rows = [sc.get("hook_clips") or (sc.get("lines") or [{}])[0].get("hook_clips")] + [l.get("clips") or str(l.get("needs_visual") or "").strip() for l in sc.get("lines", [])]
+    n = sum(not r for r in rows)
+    return f"{n} of {len(rows)} lines have no clip picked by eye (tools/clip_candidates.py)" if not rows[0] or n > len(rows) / 2 else ""
 
 
 def files(): return [f for d in ("queue", "to_check") for f in sorted((ROOT / "scripts" / "facts" / d).glob("*.json"))]

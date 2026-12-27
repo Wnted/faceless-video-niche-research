@@ -197,7 +197,7 @@
    "heading": "The one in the middle",
    "lines": [
     {
-     "text": "Between the star size and the giants, there is a gap. Astronomers have only a few candidates for it.",
+     "text": "Between the star size and the giants, there is a gap. Astronomers have many candidates for it, but they are hard to confirm.",
      "visual": "star cluster",
      "visual2": "telescope night"
     },
@@ -207,22 +207,22 @@
      "visual2": "stars moving"
     },
     {
-     "text": "If that is right, it weighs at least 8,200 Suns. Other astronomers still doubt it.",
+     "text": "If that is right, how heavy is it? One study said at least 8,200 Suns. A newer one says at least about twice that. Other astronomers still doubt it.",
      "visual": "telescope night",
      "visual2": "astronomer"
     },
     {
-     "text": "Its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.",
+     "text": "At 8,200 Suns, its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.",
      "visual": "earth from space",
      "visual2": "closed door"
     },
     {
-     "text": "Now make it a little heavier. At around 15,000 Suns, the two lines meet.",
+     "text": "But make it heavier. At around 15,000 Suns, the two lines meet.",
      "visual": "crossing roads aerial",
      "visual2": "writing equations"
     },
     {
-     "text": "And above that, the order changes. You cross the edge first, and only then does it begin to hurt.",
+     "text": "And above that, the order changes. You cross the edge first, and only then does it begin to hurt. If the newer study is right, this one is already past that point.",
      "visual": "door opening",
      "visual2": "dark tunnel"
     },
@@ -297,12 +297,12 @@
      "visual2": "empty gauge"
     },
     {
-     "text": "And then there is TON 618, one of the heaviest that we know. By one estimate, it is 40 billion Suns.",
+     "text": "And then there is TON 618. NASA calls it the most massive black hole ever observed. It weighs as much as 66 billion Suns.",
      "visual": "black hole",
      "visual2": "deep space"
     },
     {
-     "text": "From its edge to its center, you would fall for three whole days.",
+     "text": "From its edge to its center, you would fall for five whole days.",
      "visual": "sunrise time lapse",
      "visual2": "calendar pages"
     },
@@ -337,12 +337,12 @@
      "visual2": "bright light"
     },
     {
-     "text": "So we did the math. Even from 160 light years away, it would look as bright as our Sun does in the sky.",
+     "text": "So we did the math. Even from 150 light years away, it would look at least as bright as our Sun does in the sky.",
      "visual": "sun in sky",
      "visual2": "writing equations"
     },
     {
-     "text": "At ten light years, it is about 260 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.",
+     "text": "At ten light years, it is at least 250 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.",
      "visual": "sun surface",
      "visual2": "fire close up"
     },
@@ -352,9 +352,14 @@
      "visual2": "bright light"
     },
     {
-     "text": "The one in our own galaxy is quiet, for now. Very little is falling in. It is still the best choice on the list.",
+     "text": "And the one in our own galaxy? Very little falls in, and it gives off only about as much light as a hundred Suns. But a hundred Suns, from as close as our own Sun is, would still cook you.",
      "visual": "milky way",
      "visual2": "calm water"
+    },
+    {
+     "text": "So now a small one is the best choice. The black hole with the star like ours is dark. As far as we know, almost nothing falls into it.",
+     "visual": "black hole",
+     "visual2": "star field"
     }
    ]
   },
@@ -382,7 +387,7 @@
      "visual2": "warning sign"
     },
     {
-     "text": "Park there, above our own Sagittarius A star. You go around about once every half hour, and time itself runs slower for you.",
+     "text": "Switch the lights off again, and park there, above our own Sagittarius A star. Seen from Earth, you go around about once every half hour, and time itself runs slower for you.",
      "visual": "clock ticking",
      "visual2": "orbit animation"
     },
@@ -412,9 +417,9 @@
      "visual2": "oxygen tank"
     },
     {
-     "text": "But that was with the lights off. With the lights on, stay away from the bright ones, and take the quiet one at home. Then 28 seconds is the best that anybody can offer you.",
+     "text": "But that was with the lights off. With the lights on, the giants cook you on the way in, even the quiet one at home. So on our list, the small dark one wins. You float for 14 minutes from the one million mile mark, and then comes your tenth of a second.",
      "visual": "light switch",
-     "visual2": "milky way"
+     "visual2": "black hole"
     },
     {
      "text": "And what would your friends see, if they watched from far away? Not that. For them, you get slower and slower as you come close to the edge. You fade, and they never see you cross.",
@@ -430,27 +435,30 @@
   }
  ],
  "sources": [
+  "Wikipedia, Extravehicular Mobility Unit: https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
+  "Wikipedia, Spaghettification: https://en.wikipedia.org/wiki/Spaghettification",
   "NASA Science, Black Holes: https://science.nasa.gov/universe/black-holes/",
   "NASA Science, Black Hole Types: https://science.nasa.gov/universe/black-holes/types/",
-  "NASA Science, Black Hole Anatomy: https://science.nasa.gov/universe/black-holes/anatomy/",
   "Gravitational effects of a small primordial black hole passing through the human body (2025): https://arxiv.org/abs/2502.09734",
   "A Sun-like star orbiting a black hole, Gaia BH1 (2022): https://arxiv.org/abs/2209.06833",
+  "NASA Science, Black Hole Anatomy: https://science.nasa.gov/universe/black-holes/anatomy/",
+  "Wikipedia, Blinking: https://en.wikipedia.org/wiki/Blinking",
   "Häberle et al., Fast-moving stars around an intermediate-mass black hole in Omega Centauri (2024): https://arxiv.org/abs/2405.06015",
+  "Goold et al., Improved constraints on the central black hole in Omega Centauri (2026): https://arxiv.org/abs/2612.17784",
+  "The intermediate mass black hole in Omega Centauri: constraints on accretion from JWST (2025): https://arxiv.org/html/2511.20945v1",
+  "NASA, animation sizes up the universe's biggest black holes: https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
   "GRAVITY Collaboration, mass distribution in the Galactic Centre (2022): https://arxiv.org/abs/2112.07478",
   "Event Horizon Telescope Collaboration, M87 shadow and mass (2019): https://arxiv.org/abs/1906.11243",
-  "Wikipedia, Spaghettification: https://en.wikipedia.org/wiki/Spaghettification",
-  "Wikipedia, Primordial black hole: https://en.wikipedia.org/wiki/Primordial_black_hole",
-  "Wikipedia, Gaia BH1: https://en.wikipedia.org/wiki/Gaia_BH1",
-  "Wikipedia, Omega Centauri: https://en.wikipedia.org/wiki/Omega_Centauri",
-  "Wikipedia, Supermassive black hole: https://en.wikipedia.org/wiki/Supermassive_black_hole",
-  "Wikipedia, Sagittarius A*: https://en.wikipedia.org/wiki/Sagittarius_A*",
-  "Wikipedia, Messier 87: https://en.wikipedia.org/wiki/Messier_87",
-  "Wikipedia, TON 618: https://en.wikipedia.org/wiki/TON_618",
+  "NASA Science, Pluto facts: https://science.nasa.gov/dwarf-planets/pluto/facts/",
   "Wikipedia, Cygnus X-1: https://en.wikipedia.org/wiki/Cygnus_X-1",
-  "Wikipedia, Innermost stable circular orbit: https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit",
-  "Wikipedia, Black hole: https://en.wikipedia.org/wiki/Black_hole",
-  "Wikipedia, Extravehicular Mobility Unit: https://en.wikipedia.org/wiki/Extravehicular_Mobility_Unit",
-  "Wikipedia, Blinking: https://en.wikipedia.org/wiki/Blinking"
+  "Shemmer et al., near-infrared spectroscopy of high-redshift quasars, light of TON 618 (2004): https://arxiv.org/pdf/astro-ph/0406559",
+  "NASA Science, Sun facts: https://science.nasa.gov/sun/facts/",
+  "Event Horizon Telescope Collaboration, First Sagittarius A* results I, light of Sagittarius A* and M87 (2022): https://arxiv.org/abs/2311.08680",
+  "No X-rays or radio from the nearest black holes, Gaia BH1 (2023): https://arxiv.org/abs/2311.05685",
+  "Matsumoto and Tanikawa, Are Gaia dormant black holes really dormant? (2026): https://arxiv.org/abs/2612.18671",
+  "Innermost stable circular orbits in Schwarzschild and Kerr space-times (2015): https://arxiv.org/html/1503.07060v2",
+  "NASA Science, new black hole visualization takes viewers beyond the brink: https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+  "Wikipedia, Black hole: https://en.wikipedia.org/wiki/Black_hole"
  ],
  "evidence": [
   {
@@ -469,22 +477,22 @@
   },
   {
    "at": "1/6",
-   "url": "https://en.wikipedia.org/wiki/Spaghettification",
-   "access": "opened"
-  },
-  {
-   "at": "1/6",
    "url": "https://science.nasa.gov/universe/black-holes/",
    "access": "opened"
   },
   {
+   "at": "1/6",
+   "url": "https://en.wikipedia.org/wiki/Spaghettification",
+   "access": "opened"
+  },
+  {
    "at": "1/7",
-   "url": "https://en.wikipedia.org/wiki/Black_hole",
+   "url": "https://science.nasa.gov/universe/black-holes/",
    "access": "opened"
   },
   {
    "at": "2/1",
-   "url": "https://en.wikipedia.org/wiki/Primordial_black_hole",
+   "url": "https://science.nasa.gov/universe/black-holes/types/",
    "access": "opened"
   },
   {
@@ -518,11 +526,6 @@
   {
    "at": "3/1",
    "url": "https://science.nasa.gov/universe/black-holes/types/",
-   "access": "opened"
-  },
-  {
-   "at": "3/2",
-   "url": "https://en.wikipedia.org/wiki/Gaia_BH1",
    "access": "opened"
   },
   {
@@ -570,7 +573,7 @@
   },
   {
    "at": "5/1",
-   "url": "https://arxiv.org/abs/2405.06015",
+   "url": "https://science.nasa.gov/universe/black-holes/types/",
    "access": "opened"
   },
   {
@@ -580,7 +583,17 @@
   },
   {
    "at": "5/3",
-   "url": "https://en.wikipedia.org/wiki/Omega_Centauri",
+   "url": "https://arxiv.org/abs/2405.06015",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://arxiv.org/abs/2612.17784",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://arxiv.org/html/2511.20945v1",
    "access": "opened"
   },
   {
@@ -592,8 +605,12 @@
    "calc": "Rs = limit radius when (2GM/c2)^3 = 2GML/a, so M = 14,500 Suns"
   },
   {
+   "at": "5/6",
+   "calc": "newer lower limit 16,600 Suns: Rs = 30,470 miles, limit at 27,840 miles, so the edge comes first"
+  },
+  {
    "at": "6/1",
-   "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+   "url": "https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
    "access": "opened"
   },
   {
@@ -608,11 +625,6 @@
   {
    "at": "6/3",
    "calc": "2GM x 2 m / Rs^3 = 0.0011 m/s2, about 9,000 times weaker than 9.8 m/s2"
-  },
-  {
-   "at": "6/3",
-   "url": "https://en.wikipedia.org/wiki/Supermassive_black_hole",
-   "access": "opened"
   },
   {
    "at": "6/4",
@@ -630,30 +642,39 @@
   },
   {
    "at": "7/1",
-   "url": "https://en.wikipedia.org/wiki/Messier_87",
+   "url": "https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
    "access": "opened"
   },
   {
    "at": "7/2",
-   "url": "https://en.wikipedia.org/wiki/Messier_87",
+   "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
    "access": "opened"
   },
   {
+   "at": "7/2",
+   "calc": "6.5e9 x 2.954 km = 1.92e10 km = 128 AU; Pluto is 30 to 49.3 AU from the Sun, middle 39.7: 128 / 39.7 = 3.2 times"
+  },
+  {
    "at": "7/3",
-   "calc": "6.57e-6 s x 6.5e9 = 42,700 s = 11.9 h"
+   "calc": "6.57e-6 s x 6.5e9 = 42,700 s = 11.9 h (with NASA's newer 5.4 billion Suns 9.9 h, still more than the 8.5 h of air)"
   },
   {
    "at": "7/5",
-   "url": "https://en.wikipedia.org/wiki/TON_618",
+   "url": "https://science.nasa.gov/universe/black-holes/",
    "access": "opened"
   },
   {
    "at": "7/6",
-   "calc": "6.57e-6 s x 40.7e9 = 267,000 s = 3.1 days (with the other estimate, 66 billion Suns: 5.0 days)"
+   "calc": "6.57e-6 s x 66e9 = 433,500 s = 5.0 days"
   },
   {
    "at": "8/2",
    "url": "https://science.nasa.gov/universe/black-holes/anatomy/",
+   "access": "opened"
+  },
+  {
+   "at": "8/2",
+   "url": "https://en.wikipedia.org/wiki/Cygnus_X-1",
    "access": "opened"
   },
   {
@@ -663,25 +684,43 @@
   },
   {
    "at": "8/4",
-   "url": "https://en.wikipedia.org/wiki/TON_618",
+   "url": "https://arxiv.org/pdf/astro-ph/0406559",
    "access": "opened"
   },
   {
+   "at": "8/4",
+   "calc": "table 2, TON 618: log light at 5100 A = 47.31 erg/s; the paper's factor to all light is 5 to 9: 1.0e48 to 1.8e48 erg/s = 270 to 480 trillion Suns, so more than 100 trillion"
+  },
+  {
    "at": "8/5",
-   "calc": "4e40 W / (4 pi d2) = 1,361 W/m2: d = 1.53e18 m = 162 light years (equal in all directions, nothing in the way). 4e40 W is 104 trillion Suns of 3.83e26 W"
+   "calc": "with only 100 trillion Suns: sqrt(1e14) x 1.496e11 m = 1.5e18 m = 158 light years for 1 times sunlight; at 150 light years 1.1 times (equal in all directions, nothing in the way)"
   },
   {
    "at": "8/6",
-   "calc": "(162/10)^2 = 261; nearest star 4.24 light years"
+   "calc": "(158 / 10)^2 = 250; nearest star 4.24 light years"
   },
   {
    "at": "8/6",
-   "url": "https://en.wikipedia.org/wiki/Gaia_BH27",
+   "url": "https://science.nasa.gov/sun/facts/",
    "access": "opened"
   },
   {
    "at": "8/8",
-   "url": "https://en.wikipedia.org/wiki/Sagittarius_A*",
+   "url": "https://arxiv.org/abs/2311.08680",
+   "access": "opened"
+  },
+  {
+   "at": "8/8",
+   "calc": "about 100 Suns of light at the distance Earth has from the Sun = 100 times sunlight, 136 kW/m2; from there the fall to the centre takes (2/3) x sqrt(r^3/(2GM)) = 1,140 s = 19 min"
+  },
+  {
+   "at": "8/9",
+   "url": "https://arxiv.org/abs/2311.05685",
+   "access": "opened"
+  },
+  {
+   "at": "8/9",
+   "url": "https://arxiv.org/abs/2612.18671",
    "access": "opened"
   },
   {
@@ -691,8 +730,12 @@
   },
   {
    "at": "9/4",
-   "url": "https://en.wikipedia.org/wiki/Innermost_stable_circular_orbit",
+   "url": "https://arxiv.org/html/1503.07060v2",
    "access": "opened"
+  },
+  {
+   "at": "9/4",
+   "calc": "6GM/c2 against the edge 2GM/c2 = 3 times"
   },
   {
    "at": "9/5",
@@ -703,14 +746,45 @@
    "calc": "8.5 h / 0.707 = 12.0 h"
   },
   {
+   "at": "10/3",
+   "calc": "M87: 1e42 erg/s = 1e35 W = 260,000 Suns (same EHT paper); at its edge, 128 times the Earth-Sun distance: 260,000 / 128^2 = 16 times sunlight, for hours"
+  },
+  {
+   "at": "10/3",
+   "url": "https://arxiv.org/abs/2311.08680",
+   "access": "opened"
+  },
+  {
+   "at": "10/4",
+   "url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/",
+   "access": "opened"
+  },
+  {
    "at": "10/4",
    "url": "https://en.wikipedia.org/wiki/Black_hole",
    "access": "opened"
   }
  ],
  "fact_check": {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "pass": 1,
-  "note": "Written and checked by the writer. Open for the second check: do every calculation again; the limit of 10 g over 2 m is our own choice and the script says so; Omega Centauri is disputed (said in 5/3); the masses of TON 618 differ (40.7 or 66 billion Suns); 8/8 'very little is falling in' rests on the Wikipedia passages on its low luminosity; M87 7.2 billion in an older paper. TON 618's light: the Wikipedia page gives 4e40 W and also 140 trillion Suns, which do not agree (4e40 W is 104 trillion). 8/4 to 8/6 all use 4e40 W; with 140 trillion it would be 187 light years and 350 times."
+  "by": "third agent, rewritten lines and sources read again",
+  "changed": [
+   "5/1: NASA says numerous candidates, not a few; was \"Between the star size and the giants, there is a gap. Astronomers have only a few candidates for it.\"",
+   "8/8: called the best choice with the lights on, but at 100 Suns it is far too bright to come near; was \"The one in our own galaxy is quiet, for now. Very little is falling in. It is still the best choice on the list.\"",
+   "8/9: new line, the real winner with the lights on",
+   "9/5: 33 minutes is the time on a clock far away, on your own it is 23; and the lights must be off here; was \"Park there, above our own Sagittarius A star. You go around about once every half hour, and time itself runs slower for you.\"",
+   "10/3: 28 seconds as the best with the lights on was wrong, you would not reach the edge of Sagittarius A star alive; was \"But that was with the lights off. With the lights on, stay away from the bright ones, and take the quiet one at home. Then 28 seconds is the best that anybody can offer you.\"",
+   "10/3: picture black hole instead of milky way",
+   "third check, 5/3: a December 2026 study gives a lower limit of 16,600 Suns, twice the old one; was \"If that is right, it weighs at least 8,200 Suns. Other astronomers still doubt it.\"",
+   "third check, 5/4: follows 5/3; was \"Its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.\"",
+   "third check, 5/5: follows 5/3; was \"Now make it a little heavier. At around 15,000 Suns, the two lines meet.\"",
+   "third check, 5/6: 16,600 Suns is above the 14,500 where the two lines meet; was \"And above that, the order changes. You cross the edge first, and only then does it begin to hurt.\"",
+   "third check, 7/5: 40 billion stood only on Wikipedia; NASA says 66 billion and the most massive observed; was \"And then there is TON 618, one of the heaviest that we know. By one estimate, it is 40 billion Suns.\"",
+   "third check, 7/6: 66 billion Suns: 5.0 days; was \"From its edge to its center, you would fall for three whole days.\"",
+   "third check, 8/5: the light of TON 618 is now worked out from Shemmer et al. 2004; 100 trillion Suns is the safe floor, that is 158 light years; was \"So we did the math. Even from 160 light years away, it would look as bright as our Sun does in the sky.\"",
+   "third check, 8/6: follows 8/5; was \"At ten light years, it is about 260 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.\""
+  ],
+  "note": "All sums done again in python by the third agent. Our own choices, said in the text: 10 g over 2 m, no spin. Omega Centauri is disputed (5/3). TON 618: 66 billion Suns is NASA's number, other estimates go from 40 to 70 billion. 6/5: NASA's film says 12.8 seconds from the edge until its camera is torn apart, because that camera orbits first and comes in near the speed of light; ours falls from rest far away, 4GM/3c3 = 28 seconds. Wikipedia stays for 1/1, 1/4, 1/6, 4/6, 6/4, 8/2 (the rubbing), 8/3 and the fading in 10/4, page opened, no record or debated number."
  }
 }

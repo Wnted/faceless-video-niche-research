@@ -1,0 +1,106 @@
+{
+ "id": "160",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Did a Wave Carry a Boat Over a Forest?",
+ "hook": "A wave carried a fishing boat over a forest.",
+ "hook_text": "BOAT OVER THE TREES",
+ "pattern": "why_question",
+ "hook_visual": "huge wave fishing boat storm",
+ "claim": "In 1958 a rockslide in Lituya Bay, Alaska, made a wave that carried a boat over a forested spit and splashed 1,720 feet up a ridge",
+ "lines": [
+  {
+   "text": "It was July 9, 1958, in a bay in Alaska. On the crest, the fisherman looked down and saw trees below him.",
+   "visual": "alaska fjord fishing boat",
+   "visual2": "forest treetops from above",
+   "label": "ALASKA, 1958"
+  },
+  {
+   "text": "Another boat was sunk. A third somehow rode it out.",
+   "visual": "small boat big waves",
+   "visual2": "fishing boat rough sea"
+  },
+  {
+   "text": "On one ridge, the water splashed up 1,720 feet. That is about a third of a mile up a mountainside.",
+   "visual": "steep forest mountain alaska coast",
+   "visual2": "water splash cliff huge",
+   "label": "1,720 FEET"
+  },
+  {
+   "text": "How can a wave get that high? First, an earthquake shook the bay. But the shaking was only the trigger.",
+   "visual": "earthquake shaking ground",
+   "visual2": "alaska glacier bay mountains"
+  },
+  {
+   "text": "A huge chunk of a mountain broke off and dropped 2,000 feet: 90 million tons of rock, straight into a narrow bay. The mountain had made the wave.",
+   "visual": "rockslide falling into water",
+   "visual2": "cliff collapse into sea",
+   "label": "90 MILLION TONS"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "1,720 feet / 5,280 feet in a mile = 0.33, about a third of a mile",
+  "also": [],
+  "calc": [
+   {
+    "sum": "1720 / 5280",
+    "gives": 0.326,
+    "unit": "miles"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Earth Observatory, Lituya Bay's Apocalyptic Wave",
+   "url": "https://science.nasa.gov/earth/earth-observatory/lituya-bays-apocalyptic-wave-147557/",
+   "lines": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "USGS, Lituya Bay, 1958",
+   "url": "https://www.usgs.gov/media/images/lituya-bay-1958",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "One fisherman described his boat being lofted over a forested spit on the crest of one wave and looking down at trees below."
+  ],
+  "1": [
+   "One fisherman described his boat being lofted over a forested spit on the crest of one wave and looking down at trees below.",
+   "A giant wave generated on July 9, 1958, by a rockslide from the cliff at the head of the bay (background, left) destroyed the forest over the light areas to a maximum altitude of 1,720 feet and to a maximum distance of 3,600 feet in from the high-tide shoreline at Fish Lake (foreground, left).",
+   "Giant waves in Lituya Bay, Alaska: USGS Professional Paper 354-C"
+  ],
+  "2": [
+   "A fishing boat anchored in the cove was carried over the spit in the foreground; a boat under way near the entrance was sunk; and a third boat, anchored in the bay (foreground, right), rode out the wave."
+  ],
+  "3": [
+   "On one ridge opposite the slide, waves splashed up to an elevation of 1,720 feet (524 meters)—taller than New York’s Empire State Building."
+  ],
+  "4": [
+   "After a 7.8 earthquake throttled the nearby Fairweather Fault, a rockslide sent 90 million tons of rock plunging into the bay—an amount equivalent to 8 million dump truck loads.",
+   "Eyewitness reports describe a chaotic and surreal scene: Intense shaking for several minutes, an explosive boom, and a shattered glacier soaring hundreds of feet into the air."
+  ],
+  "5": [
+   "One of the causes of the enormous waves in Lituya Bay was that an entire chunk of a mountain peak—estimated to be 2,400 feet by 3,000 feet by 300 feet—broke free from a cliff and dropped 2,000 feet.",
+   "After a 7.8 earthquake throttled the nearby Fairweather Fault, a rockslide sent 90 million tons of rock plunging into the bay—an amount equivalent to 8 million dump truck loads.",
+   "After the initial blast, Lituya Bay’s narrow shape and U-shaped seafloor also amplified the waves, causing them to slosh back and forth like swells in a huge bath tub."
+  ]
+ }
+}

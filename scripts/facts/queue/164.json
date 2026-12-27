@@ -1,0 +1,122 @@
+{
+ "id": "164",
+ "topic": "space, Earth and extreme nature",
+ "title": "Who Planted the Island That Was Born in 1963?",
+ "hook": "This island was planted mostly by birds.",
+ "hook_text": "PLANTED BY BIRDS",
+ "pattern": "hidden_story",
+ "hook_visual": "green volcanic island iceland aerial",
+ "claim": "On Surtsey, an island born in 1963, there is evidence that 62 of the 78 plant species, or close relatives of them, can travel as seeds inside birds",
+ "lines": [
+  {
+   "text": "Surtsey rose out of the sea off Iceland in 1963. New volcanic land, about 20 miles from the coast.",
+   "visual": "surtsey island iceland",
+   "visual2": "volcano eruption in ocean",
+   "label": "BORN IN 1963"
+  },
+  {
+   "text": "To watch how life arrives, the island was protected, with strict measures so researchers would not bring in seeds.",
+   "visual": "black lava field bare rock",
+   "visual2": "scientist measuring plants field"
+  },
+  {
+   "text": "Plants came anyway: 78 species recorded so far. But how did they cross the sea?",
+   "visual": "small plant growing in lava rock",
+   "visual2": "ocean waves around island",
+   "label": "78 SPECIES"
+  },
+  {
+   "text": "You would guess the wind or the waves. Most of these plants have no special features for that.",
+   "visual": "seeds blowing in wind",
+   "visual2": "waves crashing on lava coast"
+  },
+  {
+   "text": "One clue is bird droppings. For 62 of the 78, evidence shows their seeds, or a close relative's, can travel through a bird's gut. That is 79 percent, almost four in five.",
+   "visual": "seagull flying over cliff",
+   "visual2": "gull colony grass nest",
+   "label": "79 PERCENT"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "62 species / 78 species x 100 = 79 percent, almost 4 in 5 (80 percent)",
+  "also": [],
+  "calc": [
+   {
+    "sum": "62 / 78 * 100",
+    "gives": 79,
+    "unit": "percent"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Ecology Letters 2025, Wasowicz et al.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12530702/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Biodiversity Data Journal 2020, Surtsey plants",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7360633/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, The Infant Island of Surtsey",
+   "url": "https://science.nasa.gov/earth/earth-observatory/the-infant-island-of-surtsey-iceland-4499/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 5 and claim said the evidence covers all 62 species; for 21 of them it is only from the same genus: now 'their seeds, or a close relative's'",
+   "line 5 'the best clue' is not on the page: now 'one clue'",
+   "line 3: 78 is every species ever recorded, some have died out: now 'recorded so far'"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Most of the 78 species that arrived lacked any expected traits, whereas aquatic birds were the dominant vectors of these dry‐fruited plants through gut passage."
+  ],
+  "1": [
+   "Located over 30 km off Iceland's southern coast, the island emerged in November 1963 (Þórarinsson ) and has been strictly protected and closely monitored.",
+   "Surtsey is a volcanic island located approximately 32 km off the south coast of Iceland.",
+   "Within a day, Surtsey, a new volcanic island, had formed off the southern coast of Iceland."
+  ],
+  "2": [
+   "The emergence of volcanic islands is such an occasion; it is a unique event that allows a natural experiment in the study of colonisation processes and primary succession.",
+   "In 1965, the whole island became legally protected due to its special scientific value and the research opportunities that arose with its formation.",
+   "From the beginning, strict measures were implemented to minimise the risk of researchers unintentionally introducing plant seeds to the island."
+  ],
+  "3": [
+   "A total of 78 vascular plant species have been recorded on Surtsey since 1965 (Table S1)."
+  ],
+  "4": [
+   "Most of the 78 species that arrived lacked any expected traits, whereas aquatic birds were the dominant vectors of these dry‐fruited plants through gut passage.",
+   "It is widely assumed that adaptations for long‐distance dispersal are identifiable from seed and fruit traits used to define ‘dispersal syndromes’."
+  ],
+  "5": [
+   "Despite only one of the 78 colonising species being allocated an ‘endozoochory syndrome,’ observational evidence supports an endozoochory mechanism for 62 of these species.",
+   "For 41 species, there is documented endozoochory in Europe by aquatic birds at the species level (often corroborated by multiple sources) (Table S1, Figures 4, S1).",
+   "For an additional 21 species, evidence exists at the genus level, leaving only 16 species with no direct avian endozoochory records.",
+   "To assess endozoochory (the dispersal of intact seeds via gut passage), we examined seed contents from three sources"
+  ]
+ }
+}

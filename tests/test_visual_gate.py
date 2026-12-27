@@ -24,3 +24,14 @@ def test_the_picker_skips_held_scripts(monkeypatch, tmp_path):
     with pytest.raises(SystemExit, match="1 for a look at their drawings"): facts.next_script("facts")
     (q / "2.json").write_text(json.dumps({**SC, "id": "2", "cards": {}})); assert facts.next_script("facts")[1]["id"] == "2"
     (q / "2.json").unlink(); (q / "1.json").write_text(json.dumps(scored(SC))); assert facts.next_script("facts")[1]["id"] == "1"
+
+
+def test_undated_short_waits_until_its_clips_are_picked():
+    line = {"text": "a", "visual": "newborn baby feet"}
+    bare = {"id": "103", "lines": [dict(line), dict(line)]}
+    assert "3 of 3" in G.unpicked(bare)
+    picked = {"id": "103", "hook_clips": ["pb:1"], "lines": [{**line, "clips": ["pb:2"]}, {**line, "clips": ["pb:3"]}]}
+    assert G.unpicked(picked) == ""
+    assert G.unpicked({**picked, "hook_clips": []})  # the first frame counts most
+    assert G.unpicked({**bare, "post_until": "2027-01-04"}) == ""  # a dated script goes out before its window closes
+    assert G.unpicked({**bare, "maps": {"m": {}}}) == ""  # drawn pictures have their own score, see hold()

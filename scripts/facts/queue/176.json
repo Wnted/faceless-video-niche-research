@@ -1,0 +1,128 @@
+{
+ "id": "176",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Did a Volcano Help Create Frankenstein?",
+ "hook": "Frankenstein's monster began with a volcano.",
+ "hook_text": "BORN FROM A VOLCANO",
+ "pattern": "hidden_story",
+ "hook_visual": "volcano eruption night lightning",
+ "claim": "The 1815 eruption of Tambora helped ruin the next summer in Europe, and bad weather trapped Mary Shelley indoors, where Frankenstein was born",
+ "lines": [
+  {
+   "text": "In 1815, Tambora in Indonesia blew a plume 25 miles high. About 4.5 times the height of Mount Everest.",
+   "visual": "volcano ash plume eruption",
+   "visual2": "mount everest summit clouds",
+   "label": "25 MILES HIGH"
+  },
+  {
+   "text": "A haze of acid, ash and dust circled the Earth and blocked sunlight. The next summer, most of Europe got fog, even frost.",
+   "visual": "hazy sun through ash sky",
+   "visual2": "foggy frozen field summer",
+   "label": "NO SUMMER"
+  },
+  {
+   "text": "That year Mary Shelley went on vacation at Lake Geneva. Three days of rain trapped her group in a villa.",
+   "visual": "rain on window old house",
+   "visual2": "lake geneva storm clouds"
+  },
+  {
+   "text": "So the poet Lord Byron set a challenge: write a ghost story. But Mary had no idea what to write.",
+   "visual": "candle light writing quill",
+   "visual2": "old book candle dark room"
+  },
+  {
+   "text": "One sleepless night of thunder and lightning, she saw it: a man stretched out, brought to life by an engine. Frankenstein.",
+   "visual": "lightning storm over lake night",
+   "visual2": "frankenstein laboratory electricity",
+   "label": "FRANKENSTEIN"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "25 miles x 5,280 feet = 132,000 feet; 132,000 / 29,029 feet (Everest) = 4.5 times",
+  "also": [],
+  "calc": [
+   {
+    "sum": "25 * 5280",
+    "gives": 132000,
+    "unit": "feet"
+   },
+   {
+    "sum": "132000 / 29029",
+    "gives": 4.5,
+    "unit": "times"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "HISTORY, Frankenstein Was Born During a Ghastly Vacation",
+   "url": "https://www.history.com/articles/frankenstein-true-story-mary-shelley",
+   "lines": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, Blast from the Past",
+   "url": "https://www.smithsonianmag.com/history/blast-from-the-past-65102374/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NOAA Ocean Service, highest point on Earth",
+   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 2 said the warm season never came, with no place, as if worldwide: now 'most of Europe got fog and even frost'",
+   "claim said the eruption alone ruined the summer; Smithsonian says 'partly responsible': now 'helped ruin'"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Strangely enough, the saga of Frankenstein started not with a vision but with a volcano."
+  ],
+  "1": [
+   "Then, on April 10, came the volcano’s terrible finale: three columns of fire shot from the mountain, and a plume of smoke and gas reached 25 miles into the atmosphere.",
+   "More than 13,000 feet high, Tambora blew up in 1815 and blasted 12 cubic miles of gases, dust and rock into the atmosphere and onto the island of Sumbawa and the surrounding area.",
+   "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters]."
+  ],
+  "2": [
+   "Propelled by stratospheric winds, a haze of sulfuric acid aerosol, ash and dust circled the earth and blocked sunlight.",
+   "The next summer, the warm growing season never came.",
+   "Instead of sunshine, most of Europe was covered in fog and even frost."
+  ],
+  "3": [
+   "Mary Shelley was among them—but when she arrived at Lake Geneva in May 1816, she was looking for a vacation, not literary inspiration.",
+   "By the time three days of rain trapped them inside the villa, tensions had reached a boiling point."
+  ],
+  "4": [
+   "One night, as they sat in the candlelit darkness, Byron gave them all a challenge: write a ghost story that was better than the ones they had just read.",
+   "Mary wanted to write a story, too, but she couldn’t land on a subject.",
+   "Percy and Byron, who had been fans of one another’s work, soon formed an intense friendship.",
+   "At the time, Claire was pregnant with a child by Lord Byron, the groundbreaking poet whose personal affairs had made him one of England’s most divisive celebrities."
+  ],
+  "5": [
+   "But one sleepless night, as thunder and lightning echoed off the lake, she had a vision.",
+   "“I saw the hideous phantasm of a man stretched out,” she wrote, “and then, on the working of some powerful engine, show signs of life.”",
+   "The next morning, she could say yes when she was asked if she had a ghost story in mind.",
+   "Her book, Frankenstein, or the Modern Prometheus, incorporated the eerie setting of the Villa Diodati and the morbid conversations of the poets."
+  ]
+ }
+}

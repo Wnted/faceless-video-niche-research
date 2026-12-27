@@ -1,0 +1,112 @@
+{
+ "id": "148",
+ "topic": "the human body",
+ "title": "How Did a Man Survive a 260-Degree Room?",
+ "hook": "He stood in air hotter than boiling water.",
+ "hook_text": "HOTTER THAN BOILING",
+ "pattern": "hidden_story",
+ "hook_visual": "man sweating in sauna",
+ "claim": "In the 1770s Charles Blagden stayed about eight minutes in dry air at 260 degrees Fahrenheit, because evaporating sweat cooled him",
+ "lines": [
+  {
+   "text": "In 1774, five men walked into a room that was being heated with dry air. One of them was Charles Blagden.",
+   "visual": "old wooden door opening",
+   "visual2": "fire burning in old stove",
+   "label": "1774"
+  },
+  {
+   "text": "It got so hot that breathing on a thermometer made it drop. Their breath was cooler than the room.",
+   "visual": "old mercury thermometer close up",
+   "visual2": "man breathing out close up",
+   "label": "COOL BREATH"
+  },
+  {
+   "text": "At 260 degrees Fahrenheit, he breathed fine for seven minutes. Then his chest felt heavy, fear crept in, and he left.",
+   "visual": "hot air shimmer",
+   "visual2": "man wiping sweat from face",
+   "label": "260°F"
+  },
+  {
+   "text": "Back in cool air, his pulse was 144. That's 2.4 beats every second.",
+   "visual": "checking pulse on wrist",
+   "visual2": "heart rate monitor",
+   "label": "144 PULSE"
+  },
+  {
+   "text": "So why didn't he cook? Sweat. As it evaporates, it carries heat off your skin, and dry air lets it evaporate faster.",
+   "visual": "sweat drops on skin macro",
+   "visual2": "steam rising from skin",
+   "label": "SWEAT"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "144 beats a minute / 60 seconds = 2.4 beats a second",
+  "calc": [
+   {
+    "sum": "144 / 60",
+    "gives": 2.4,
+    "unit": "beats a second"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PMC, Peripheral Catecholamine Systems (quotes Blagden's 1775 report)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12824854/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "PMC, Fundamental Concepts of Human Thermoregulation",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7662600/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 1: 'had it heated' (they ordered it) is not on the page, the room was heated while they were in it",
+   "line 2: 'His own breath was the cool thing in the room' said more than the page, which says 'we' and only that breath was cold compared with the room",
+   "line 3 and label: 260 degrees had no unit, now Fahrenheit",
+   "claim: tied the 260 degrees to 1774, other accounts put that session later, now 'in the 1770s'"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Eventually the temperature exceeded that of boiling water"
+  ],
+  "1": [
+   "On January 23, 1774 five men including Blagden entered a room that was heated progressively with dry air."
+  ],
+  "2": [
+   "so that the temperature of Blagden’s exhaled breath was relatively cold compared to the temperature in the room",
+   "Whenever we breathed on a thermometer the quicksilver sank several degrees"
+  ],
+  "3": [
+   "[At 260°] I sweated, but not very profusely.",
+   "For seven minutes my breathing continued perfectly good; but after that time I began to feel an oppression in my lungs, attended with a sense of anxiety",
+   "I thought it most prudent to put an end to the experiment, and immediately left the room."
+  ],
+  "4": [
+   "My pulse, counted as soon as I came into the cool air, was found to beat at the rate of 144 pulsations in a minute"
+  ],
+  "5": [
+   "demonstrated for the first time the remarkable ability of humans to tolerate extremely high ambient temperature via evaporative heat loss",
+   "Heat transfer is unidirectional for evaporative heat loss, moving from the skin to the environment",
+   "the extent of evaporative loss can be promoted by having a high sweat rate and low Rh"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "id": "304",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Do Astronauts Turn Pee Into Drinking Water?",
+ "hook": "On the space station, pee becomes drinking water.",
+ "hook_text": "PEE TO DRINKING WATER",
+ "pattern": "why_question",
+ "hook_visual": "astronaut drinking water in space",
+ "claim": "The space station can recover 98 percent of its water, urine included, and NASA's team says the result is cleaner than what we drink on Earth",
+ "lines": [
+  {
+   "text": "Each astronaut needs about a gallon of water a day. On a trip far from Earth, nobody can bring more.",
+   "visual": "floating water ball in space station",
+   "visual2": "rocket flying into deep space",
+   "label": "1 GALLON DAILY"
+  },
+  {
+   "text": "So the station catches the water in their breath, sweat and urine, and makes it drinkable again. But a leftover brine still had water in it.",
+   "visual": "astronaut inside space station",
+   "visual2": "international space station in orbit"
+  },
+  {
+   "text": "Then NASA blew warm, dry air over that brine. Water recovery went from 93 or 94 percent to 98.",
+   "visual": "space station equipment astronaut working",
+   "visual2": "water drops condensation",
+   "label": "UP TO 98%"
+  },
+  {
+   "text": "Sounds tiny? Send 100 gallons around ten times. At 94 percent, 54 are left. At 98, it's 82.",
+   "visual": "water pouring into glass",
+   "visual2": "water tank filling",
+   "label": "54 VS 82"
+  },
+  {
+   "text": "And that recycled pee? The team says it's cleaner than what we drink here on Earth.",
+   "visual": "astronaut drinking water in space",
+   "visual2": "glass of clean water close up",
+   "label": "CLEANER THAN YOURS"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "100 gallons x 0.94, ten times over = 53.9 gallons; 100 gallons x 0.98, ten times over = 81.7 gallons",
+  "calc": [
+   {
+    "sum": "100 * (94 / 100) ** 10",
+    "gives": 54,
+    "unit": "gallons left"
+   },
+   {
+    "sum": "100 * (98 / 100) ** 10",
+    "gives": 82,
+    "unit": "gallons left"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Water Recovery Milestone on International Space Station",
+   "url": "https://www.nasa.gov/missions/station/iss-research/nasa-achieves-water-recovery-milestone-on-international-space-station/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "claim: 'recovers 98 percent' to 'can recover' (NASA: demonstrated that it can reach it), and 'cleaner' now credited to NASA's team"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Another subsystem, the Urine Processor Assembly (UPA), recovers water from urine using vacuum distillation.",
+   "This system collects wastewater and sends it to the Water Processor Assembly (WPA), which produces drinkable water."
+  ],
+  "1": [
+   "Each crew member needs about a gallon of water per day for consumption, food preparation, and hygiene such as brushing teeth.",
+   "For space missions that venture beyond low Earth orbit, new challenges include how to provide basic needs for crew members without resupply missions from the ground."
+  ],
+  "2": [
+   "One specialized component uses advanced dehumidifiers to capture moisture released into the cabin air from crew breath and sweat.",
+   "This system collects wastewater and sends it to the Water Processor Assembly (WPA), which produces drinkable water.",
+   "Another subsystem, the Urine Processor Assembly (UPA), recovers water from urine using vacuum distillation.",
+   "Distillation produces water and a urine brine that still contains some reclaimable water."
+  ],
+  "3": [
+   "then blows warm, dry air over the brine to evaporate the water.",
+   "“Before the BPA, our total water recovery was between 93 and 94% overall,”",
+   "“We have now demonstrated that we can reach total water recovery of 98%, thanks to the brine processor.”"
+  ],
+  "4": [
+   "“Before the BPA, our total water recovery was between 93 and 94% overall,”"
+  ],
+  "5": [
+   "they are drinking water that has been reclaimed, filtered, and cleaned such that it is cleaner than what we drink here on Earth."
+  ]
+ }
+}

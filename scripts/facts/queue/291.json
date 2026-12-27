@@ -1,0 +1,123 @@
+{
+ "id": "291",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is the Universe Too Big for Its Age?",
+ "hook": "The universe looks too big for its age.",
+ "hook_text": "TOO BIG FOR ITS AGE",
+ "pattern": "why_question",
+ "hook_visual": "deep field galaxies",
+ "claim": "The observable universe is about 92 billion light-years across although the universe is only about 13.8 billion years old, because it is expanding",
+ "lines": [
+  {
+   "text": "It's about 13.8 billion years old. And a light-year is how far light gets in one year.",
+   "visual": "deep field galaxies",
+   "visual2": "light beam in dark space",
+   "label": "13.8 BILLION YEARS"
+  },
+  {
+   "text": "So you'd expect to see that many light-years each way. But NASA estimates the part we can see is about 92 billion across.",
+   "visual": "james webb deep field",
+   "visual2": "milky way night sky stargazer",
+   "label": "92 BILLION WIDE"
+  },
+  {
+   "text": "That's 46 billion to each side, more than three times farther than light had time to travel.",
+   "visual": "stars flying past in space",
+   "visual2": "spiral galaxy zoom",
+   "label": "3X TOO FAR"
+  },
+  {
+   "text": "How? The universe keeps expanding, so space stretched while the light was on its way.",
+   "visual": "balloon inflating close up",
+   "visual2": "galaxies moving apart",
+   "label": "SPACE STRETCHES"
+  },
+  {
+   "text": "One galaxy's light traveled for 13.5 billion years to reach us. The galaxy itself is now much farther away than that. We only see how it looked back then.",
+   "visual": "james webb space telescope",
+   "visual2": "distant red galaxy",
+   "label": "13.5 BILLION YEARS"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "92 billion light-years / 2 = 46 billion to each side; 46 / 13.8 = 3.3 times",
+  "calc": [
+   {
+    "sum": "92 / 2",
+    "gives": 46,
+    "unit": "billion light-years"
+   },
+   {
+    "sum": "46 / 13.8",
+    "gives": 3.33,
+    "unit": "times"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, How Big is Space? We Asked a NASA Expert",
+   "url": "https://www.nasa.gov/science-research/astrophysics/how-big-is-space-we-asked-a-nasa-expert-episode-61/",
+   "lines": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Webb and galaxy MoM-z14",
+   "url": "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "we can estimate that the observable universe is about 92 billion light-years across.",
+   "for about 13.5 of the universe’s estimated 13.8 billion years of existence."
+  ],
+  "1": [
+   "for about 13.5 of the universe’s estimated 13.8 billion years of existence.",
+   "A light-year is the distance light travels in one year"
+  ],
+  "2": [
+   "we can estimate that the observable universe is about 92 billion light-years across.",
+   "for about 13.5 of the universe’s estimated 13.8 billion years of existence."
+  ],
+  "3": [],
+  "4": [
+   "Because the universe is expanding, those most distant galaxies are actually much further away than 13 and a half billion light years.",
+   "its light has been travelling through (expanding) space, being stretched"
+  ],
+  "5": [
+   "its light has been travelling through (expanding) space, being stretched and “shifted” to longer, redder wavelengths, for about 13.5 of the universe’s estimated 13.8 billion years of existence.",
+   "Because the universe is expanding, those most distant galaxies are actually much further away than 13 and a half billion light years.",
+   "shows galaxy MoM-z14 as it appeared in the distant past"
+  ]
+ }
+}

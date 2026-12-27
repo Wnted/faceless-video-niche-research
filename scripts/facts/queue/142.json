@@ -1,0 +1,135 @@
+{
+ "id": "142",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is Jupiter's Giant Storm Getting Taller?",
+ "hook": "Jupiter's giant storm is shrinking and growing taller.",
+ "hook_text": "SHRINKING, BUT TALLER",
+ "pattern": "why_question",
+ "hook_visual": "jupiter great red spot close up",
+ "claim": "Jupiter's Great Red Spot has lost more than 15,000 miles of its length since the late 1800s and is growing taller as it shrinks",
+ "lines": [
+  {
+   "text": "In the late 1800s, the Great Red Spot was measured at up to 25,500 miles long. Room for three Earths.",
+   "visual": "jupiter great red spot",
+   "visual2": "old telescope observatory",
+   "label": "25,500 MILES"
+  },
+  {
+   "text": "By 2021, NASA put it at only about 10,000.",
+   "visual": "hubble space telescope in orbit",
+   "visual2": "jupiter great red spot close up",
+   "label": "10,000 MILES"
+  },
+  {
+   "text": "So more than 15,000 miles of storm are gone. That's almost two Earths, side by side.",
+   "visual": "earth from space full globe",
+   "visual2": "jupiter rotating",
+   "label": "ALMOST 2 EARTHS"
+  },
+  {
+   "text": "Scientists expected faster winds, like a skater pulling in her arms. The outer winds did speed up, by up to 8 percent. But the storm also seems to stretch up a little.",
+   "visual": "figure skater spinning fast",
+   "visual2": "jupiter clouds swirling"
+  },
+  {
+   "text": "It's like clay on a potter's wheel. Make the base smaller, and the pot grows taller. How long it will keep shrinking, nobody knows.",
+   "visual": "potter shaping clay on wheel",
+   "visual2": "jupiter great red spot"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "25,500 miles - 10,000 miles = 15,500 miles; divided by Earth's 7,926 miles = 1.96 Earths, almost two",
+  "calc": [
+   {
+    "sum": "25500 - 10000",
+    "gives": 15500,
+    "unit": "miles"
+   },
+   {
+    "sum": "15500 / 7926",
+    "gives": 1.96,
+    "unit": "Earths"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA, Jupiter's Great Red Spot Getting Taller as it Shrinks",
+   "url": "https://www.nasa.gov/missions/jupiters-great-red-spot-getting-taller-as-it-shrinks-nasa-team-finds/",
+   "lines": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Hubble Shows Great Red Spot Smaller than Ever Measured",
+   "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-shows-jupiters-great-red-spot-is-smaller-than-ever-measured/",
+   "lines": [
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Hubble Shows Winds in Jupiter's Great Red Spot Are Speeding Up",
+   "url": "https://science.nasa.gov/missions/hubble/hubble-shows-winds-in-jupiters-great-red-spot-are-speeding-up",
+   "lines": [
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Earth: Facts",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 4 said the winds did not speed up ('Instead ...'); NASA in 2021: the outer winds did, by up to 8 percent; line rewritten, source added",
+   "line 2: undated 10,250 miles was the 2014 measurement; now NASA's 10,000 miles from 2021, sum redone (15,500 miles, 1.96 Earths)",
+   "label '2 EARTHS GONE' to 'ALMOST 2 EARTHS'",
+   "line 4: the change in height is small on the page, 'a little' added",
+   "claim: 'about' to 'more than' 15,000 miles"
+  ]
+ },
+ "proof": {
+  "0": [
+   "The storm seems to have increased in area at least once along the way, and it’s growing taller as it gets smaller."
+  ],
+  "1": [
+   "Historic observations as far back as the late 1800s gauged the storm to be as large as 25,500 miles on its long axis.",
+   "Though once big enough to swallow three Earths with room to spare, Jupiter’s Great Red Spot has been shrinking for a century and a half."
+  ],
+  "2": [
+   "NASA Hubble Mission Team Goddard Space Flight Center Sep 27, 2021",
+   "The current diameter is 10,000 miles across, meaning that Earth could still fit inside it."
+  ],
+  "3": [
+   "With an equatorial diameter of 7,926 miles (12,756 kilometers), Earth is the biggest of the terrestrial planets"
+  ],
+  "4": [
+   "the researchers expected to find the already-powerful internal winds becoming even stronger, like an ice skater who spins faster as she pulls in her arms.",
+   "Instead of spinning faster, the storm appears to be forced to stretch up.",
+   "the average wind speed just within the boundaries of the storm, known as a high-speed ring, has increased by up to 8 percent from 2009 to 2020.",
+   "the change in height is small relative to the area that the storm covers, but it’s still noticeable."
+  ],
+  "5": [
+   "It’s almost like clay being shaped on a potter’s wheel.",
+   "The smaller he makes the base, the taller the vessel will grow.",
+   "Nobody is sure how long the storm will continue to contract or whether it will disappear altogether."
+  ]
+ }
+}
