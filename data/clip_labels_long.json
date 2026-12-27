@@ -1,0 +1,2616 @@
+[
+ {
+  "id": "024",
+  "where": "ch1 line 1",
+  "query": "astronaut floating",
+  "fits": [
+   "pb:126662",
+   "pb:143016",
+   "pb:126663"
+  ],
+  "wrong": [
+   "pb:226200"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 1",
+  "query": "astronaut helmet",
+  "fits": [
+   "pb:132347",
+   "pb:170275",
+   "pb:126663"
+  ],
+  "wrong": [
+   "pb:171362"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 2",
+  "query": "falling through space",
+  "fits": [],
+  "wrong": [
+   "pb:226200",
+   "pb:10871",
+   "pb:138553",
+   "pb:122003"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 2",
+  "query": "stars moving",
+  "fits": [
+   "pb:350727"
+  ],
+  "wrong": [
+   "pb:42665",
+   "pb:381222",
+   "pb:40261"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 3",
+  "query": "black hole",
+  "fits": [
+   "pb:140733",
+   "pb:139586",
+   "pb:318"
+  ],
+  "wrong": [
+   "pb:175323"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 3",
+  "query": "light switch",
+  "fits": [],
+  "wrong": [
+   "pb:726",
+   "pb:72712",
+   "pb:59357",
+   "pb:34626"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 4",
+  "query": "gravity",
+  "fits": [
+   "pb:10"
+  ],
+  "wrong": [
+   "pb:241",
+   "pb:364463",
+   "pb:26452"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 4",
+  "query": "rope pulling",
+  "fits": [],
+  "wrong": [
+   "pb:109413",
+   "pb:122440",
+   "pb:200657",
+   "pb:181915"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 5",
+  "query": "feet dangling",
+  "fits": [],
+  "wrong": [
+   "pb:3627",
+   "pb:3171",
+   "pb:4722",
+   "pb:198367"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 5",
+  "query": "stretching rubber band",
+  "fits": [],
+  "wrong": [
+   "pb:445",
+   "pb:1630",
+   "pb:1275",
+   "pb:27541"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 6",
+  "query": "spaghetti",
+  "fits": [
+   "pb:20737",
+   "pb:33255"
+  ],
+  "wrong": [
+   "pb:33256",
+   "pb:33262"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 6",
+  "query": "weight scale",
+  "fits": [],
+  "wrong": [
+   "pb:78639",
+   "pb:148212",
+   "pb:148208",
+   "pb:148202"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 7",
+  "query": "spinning galaxy",
+  "fits": [],
+  "wrong": [
+   "pb:19641",
+   "pb:64349",
+   "pb:180122",
+   "pb:201587"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch1 line 7",
+  "query": "writing equations",
+  "fits": [
+   "pb:161739",
+   "pb:73144"
+  ],
+  "wrong": [
+   "pb:1046",
+   "pb:10822"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 1",
+  "query": "big bang",
+  "fits": [
+   "pb:159088",
+   "pb:174453"
+  ],
+  "wrong": [
+   "pb:535",
+   "pb:2837"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 1",
+  "query": "deep space",
+  "fits": [],
+  "wrong": [
+   "pb:6044",
+   "pb:134308",
+   "pb:215697",
+   "pb:133518"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 2",
+  "query": "asteroid",
+  "fits": [
+   "pb:9135",
+   "pb:141783"
+  ],
+  "wrong": [
+   "pb:192935",
+   "pb:236105"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 2",
+  "query": "mountain peak",
+  "fits": [],
+  "wrong": [
+   "pb:88207",
+   "pb:22512",
+   "pb:277097",
+   "pb:270940"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 3",
+  "query": "atom model",
+  "fits": [
+   "pb:98110",
+   "pb:16585"
+  ],
+  "wrong": [
+   "pb:47452",
+   "pb:36895"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 3",
+  "query": "microscope",
+  "fits": [],
+  "wrong": [
+   "pb:262188",
+   "pb:262187",
+   "pb:5456",
+   "pb:197486"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 4",
+  "query": "scientist writing",
+  "fits": [],
+  "wrong": [
+   "pb:226198",
+   "pb:197488",
+   "pb:1046",
+   "pb:10822"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 4",
+  "query": "bullet slow motion",
+  "fits": [],
+  "wrong": [
+   "pb:27803",
+   "pb:161178",
+   "pb:63341",
+   "pb:5178"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 5",
+  "query": "shock wave",
+  "fits": [],
+  "wrong": [
+   "pb:24216",
+   "pb:4006",
+   "pb:4634",
+   "pb:67358"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 6",
+  "query": "x ray body",
+  "fits": [
+   "pb:57695"
+  ],
+  "wrong": [
+   "pb:357549",
+   "pb:177207",
+   "pb:701"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 6",
+  "query": "human silhouette",
+  "fits": [
+   "pb:187964"
+  ],
+  "wrong": [
+   "pb:226547",
+   "pb:76430",
+   "pb:76005"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 7",
+  "query": "sleeping person",
+  "fits": [
+   "pb:729"
+  ],
+  "wrong": [
+   "pb:235759",
+   "pb:226811",
+   "pb:39520"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch2 line 7",
+  "query": "starry sky",
+  "fits": [
+   "pb:169951"
+  ],
+  "wrong": [
+   "pb:10339",
+   "pb:285663",
+   "pb:283431"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 1",
+  "query": "supernova explosion",
+  "fits": [
+   "pb:174453",
+   "pb:257464"
+  ],
+  "wrong": [
+   "pb:10672",
+   "pb:217751"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 1",
+  "query": "dying star",
+  "fits": [],
+  "wrong": [
+   "pb:183136",
+   "pb:132774",
+   "pb:208576",
+   "pb:73478"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 2",
+  "query": "star field",
+  "fits": [],
+  "wrong": [
+   "pb:137662",
+   "pb:10871",
+   "pb:118675",
+   "pb:224142"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 3",
+  "query": "city aerial night",
+  "fits": [],
+  "wrong": [
+   "pb:180386",
+   "pb:21118",
+   "pb:13441",
+   "pb:2611"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 3",
+  "query": "highway driving",
+  "fits": [
+   "pb:1101",
+   "pb:23232",
+   "pb:2165"
+  ],
+  "wrong": [
+   "pb:230707"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 4",
+  "query": "light beam dark",
+  "fits": [],
+  "wrong": [
+   "pb:121213",
+   "pb:6714",
+   "pb:121746",
+   "pb:121750"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 5",
+  "query": "clock ticking",
+  "fits": [
+   "pb:68062",
+   "pb:21222",
+   "pb:43295"
+  ],
+  "wrong": [
+   "pb:43613"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 6",
+  "query": "calm water",
+  "fits": [],
+  "wrong": [
+   "pb:233867",
+   "pb:286278",
+   "pb:304019",
+   "pb:217850"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 7",
+  "query": "speed lights tunnel",
+  "fits": [
+   "pb:221903",
+   "pb:204924"
+  ],
+  "wrong": [
+   "pb:14037",
+   "pb:73913"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 8",
+  "query": "stopwatch",
+  "fits": [
+   "pb:43295"
+  ],
+  "wrong": [
+   "pb:7515",
+   "pb:558",
+   "pb:140912"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch3 line 8",
+  "query": "dark tunnel",
+  "fits": [],
+  "wrong": [
+   "pb:45340",
+   "pb:27726",
+   "pb:45341",
+   "pb:207863"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 1",
+  "query": "calculator",
+  "fits": [
+   "pb:5438"
+  ],
+  "wrong": [
+   "pb:80314",
+   "pb:349089",
+   "pb:9788"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 2",
+  "query": "numbers on screen",
+  "fits": [],
+  "wrong": [
+   "pb:2637",
+   "pb:171",
+   "pb:74711",
+   "pb:75633"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 3",
+  "query": "sun surface",
+  "fits": [
+   "pb:56995"
+  ],
+  "wrong": [
+   "pb:176935",
+   "pb:201078",
+   "pb:144403"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 3",
+  "query": "galaxy",
+  "fits": [
+   "pb:215018"
+  ],
+  "wrong": [
+   "pb:6044",
+   "pb:169951",
+   "pb:183279"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 4",
+  "query": "scales balance",
+  "fits": [],
+  "wrong": [
+   "pb:198890",
+   "pb:198896",
+   "pb:151600",
+   "pb:165638"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 5",
+  "query": "strong athlete",
+  "fits": [
+   "pb:200657",
+   "pb:394783"
+  ],
+  "wrong": [
+   "pb:20115",
+   "pb:8294"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 6",
+  "query": "eye blinking close up",
+  "fits": [],
+  "wrong": [
+   "pb:171802",
+   "pb:130789",
+   "pb:79392",
+   "pb:77785"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch4 line 7",
+  "query": "road sign fork",
+  "fits": [],
+  "wrong": [
+   "pb:133608",
+   "pb:128506",
+   "pb:133619",
+   "pb:133604"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 1",
+  "query": "star cluster",
+  "fits": [],
+  "wrong": [
+   "pb:129936",
+   "pb:192937",
+   "pb:98478",
+   "pb:32153"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 1",
+  "query": "telescope night",
+  "fits": [],
+  "wrong": [
+   "pb:338880",
+   "pb:197923",
+   "pb:120168",
+   "pb:2528"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 3",
+  "query": "astronomer",
+  "fits": [],
+  "wrong": [
+   "pb:127432",
+   "pb:42691",
+   "pb:2619",
+   "pb:231596"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 4",
+  "query": "earth from space",
+  "fits": [],
+  "wrong": [
+   "pb:212499",
+   "pb:145367",
+   "pb:135988",
+   "pb:204738"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 4",
+  "query": "closed door",
+  "fits": [
+   "pb:20459",
+   "pb:214855"
+  ],
+  "wrong": [
+   "pb:171138",
+   "pb:95045"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 5",
+  "query": "crossing roads aerial",
+  "fits": [
+   "pb:370702",
+   "pb:132316",
+   "pb:132318"
+  ],
+  "wrong": [
+   "pb:22705"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 6",
+  "query": "door opening",
+  "fits": [],
+  "wrong": [
+   "pb:88883",
+   "pb:89272",
+   "pb:116862",
+   "pb:158664"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch5 line 7",
+  "query": "open door light",
+  "fits": [
+   "pb:6714"
+  ],
+  "wrong": [
+   "pb:293817",
+   "pb:117386",
+   "pb:216581"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 1",
+  "query": "milky way",
+  "fits": [
+   "pb:169951",
+   "pb:19641"
+  ],
+  "wrong": [
+   "pb:2118",
+   "pb:535"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 2",
+  "query": "sun",
+  "fits": [
+   "pb:2172"
+  ],
+  "wrong": [
+   "pb:15779",
+   "pb:206272",
+   "pb:7127"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 3",
+  "query": "standing feet",
+  "fits": [],
+  "wrong": [
+   "pb:114437",
+   "pb:90994",
+   "pb:4757",
+   "pb:90993"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 4",
+  "query": "checking watch",
+  "fits": [],
+  "wrong": [
+   "pb:34855",
+   "pb:15629",
+   "pb:136740",
+   "pb:146436"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 5",
+  "query": "dead end road",
+  "fits": [],
+  "wrong": [
+   "pb:1371",
+   "pb:124058",
+   "pb:128259",
+   "pb:141675"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 6",
+  "query": "empty room",
+  "fits": [],
+  "wrong": [
+   "pb:1191",
+   "pb:20267",
+   "pb:20269",
+   "pb:51730"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch6 line 7",
+  "query": "light fading",
+  "fits": [],
+  "wrong": [
+   "pb:17767",
+   "pb:66499",
+   "pb:96303",
+   "pb:96304"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 1",
+  "query": "telescope dish array",
+  "fits": [
+   "pb:40041",
+   "pb:60028",
+   "pb:40039"
+  ],
+  "wrong": [
+   "pb:179780"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 2",
+  "query": "pluto planet",
+  "fits": [
+   "pb:188989",
+   "pb:175210",
+   "pb:150724"
+  ],
+  "wrong": [
+   "pb:202591"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 2",
+  "query": "solar system",
+  "fits": [],
+  "wrong": [
+   "pb:15299",
+   "pb:72540",
+   "pb:222271",
+   "pb:15298"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 4",
+  "query": "oxygen tank",
+  "fits": [],
+  "wrong": [
+   "pb:146034",
+   "pb:21617",
+   "pb:189681",
+   "pb:234416"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 6",
+  "query": "sunrise time lapse",
+  "fits": [
+   "pb:58480"
+  ],
+  "wrong": [
+   "pb:201424",
+   "pb:103542",
+   "pb:204680"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 6",
+  "query": "calendar pages",
+  "fits": [
+   "pb:197973"
+  ],
+  "wrong": [
+   "pb:197974",
+   "pb:9085",
+   "pb:199293"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch7 line 7",
+  "query": "thumbs up",
+  "fits": [],
+  "wrong": [
+   "pb:21829",
+   "pb:44639",
+   "pb:12720",
+   "pb:133899"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 2",
+  "query": "water drain vortex",
+  "fits": [
+   "pb:4344",
+   "pb:2348",
+   "pb:271"
+  ],
+  "wrong": [
+   "pb:180728"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 2",
+  "query": "hot glowing gas",
+  "fits": [
+   "pb:237014"
+  ],
+  "wrong": [
+   "pb:2172",
+   "pb:2154",
+   "pb:75534"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 3",
+  "query": "blue star",
+  "fits": [],
+  "wrong": [
+   "pb:183136",
+   "pb:18492",
+   "pb:223164",
+   "pb:227583"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 3",
+  "query": "x ray",
+  "fits": [],
+  "wrong": [
+   "pb:49809",
+   "pb:4122",
+   "pb:6282",
+   "pb:49812"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 4",
+  "query": "quasar",
+  "fits": [
+   "pb:138192",
+   "pb:131499",
+   "pb:137698",
+   "pb:58807"
+  ],
+  "wrong": []
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 4",
+  "query": "bright light",
+  "fits": [
+   "pb:4753"
+  ],
+  "wrong": [
+   "pb:17723",
+   "pb:27594",
+   "pb:2818"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 5",
+  "query": "sun in sky",
+  "fits": [],
+  "wrong": [
+   "pb:22372",
+   "pb:55036",
+   "pb:101565",
+   "pb:15779"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 6",
+  "query": "fire close up",
+  "fits": [
+   "pb:150540",
+   "pb:206890",
+   "pb:215009",
+   "pb:140380"
+  ],
+  "wrong": []
+ },
+ {
+  "id": "024",
+  "where": "ch8 line 7",
+  "query": "closed gate",
+  "fits": [
+   "pb:214855",
+   "pb:2346"
+  ],
+  "wrong": [
+   "pb:132069",
+   "pb:27467"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 1",
+  "query": "orbit animation",
+  "fits": [
+   "pb:171276"
+  ],
+  "wrong": [
+   "pb:4788",
+   "pb:1236",
+   "pb:236653"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 1",
+  "query": "spinning top",
+  "fits": [],
+  "wrong": [
+   "pb:49399",
+   "pb:49400",
+   "pb:48285",
+   "pb:48111"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 2",
+  "query": "vacuum cleaner",
+  "fits": [],
+  "wrong": [
+   "pb:364463",
+   "pb:166239",
+   "pb:85344",
+   "pb:216289"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 2",
+  "query": "planet orbit",
+  "fits": [],
+  "wrong": [
+   "pb:2118",
+   "pb:5194",
+   "pb:4788",
+   "pb:1236"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 3",
+  "query": "frozen landscape",
+  "fits": [
+   "pb:142579",
+   "pb:25477",
+   "pb:325502"
+  ],
+  "wrong": [
+   "pb:206294"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 4",
+  "query": "whirlpool",
+  "fits": [],
+  "wrong": [
+   "pb:76681",
+   "pb:49184",
+   "pb:225284",
+   "pb:225287"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 4",
+  "query": "warning sign",
+  "fits": [],
+  "wrong": [
+   "pb:33883",
+   "pb:137272",
+   "pb:72712",
+   "pb:40821"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 6",
+  "query": "opening front door",
+  "fits": [],
+  "wrong": [
+   "pb:55710",
+   "pb:88883",
+   "pb:89272",
+   "pb:34826"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch9 line 7",
+  "query": "hourglass",
+  "fits": [
+   "pb:26452",
+   "pb:113733",
+   "pb:201528"
+  ],
+  "wrong": [
+   "pb:2887"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch10 line 1",
+  "query": "podium",
+  "fits": [],
+  "wrong": [
+   "pb:329737",
+   "pb:124683",
+   "pb:96946",
+   "pb:370569"
+  ]
+ },
+ {
+  "id": "024",
+  "where": "ch10 line 5",
+  "query": "two people looking",
+  "fits": [],
+  "wrong": [
+   "pb:253997",
+   "pb:3627",
+   "pb:21116",
+   "pb:6387"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 1",
+  "query": "science fair",
+  "fits": [],
+  "wrong": [
+   "pb:3834",
+   "pb:5",
+   "pb:168213",
+   "pb:1175"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 1",
+  "query": "high school",
+  "fits": [
+   "pb:271387"
+  ],
+  "wrong": [
+   "pb:69573",
+   "pb:114945",
+   "pb:76898"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 2",
+  "query": "teenager",
+  "fits": [],
+  "wrong": [
+   "pb:144",
+   "pb:182265",
+   "pb:35070",
+   "pb:60630"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 2",
+  "query": "alarm clock",
+  "fits": [
+   "pb:15629",
+   "pb:21222",
+   "pb:8503"
+  ],
+  "wrong": [
+   "pb:19044"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 3",
+  "query": "calendar days",
+  "fits": [
+   "pb:197976"
+  ],
+  "wrong": [
+   "pb:9085",
+   "pb:72856",
+   "pb:65750"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 3",
+  "query": "clock face",
+  "fits": [
+   "pb:197658",
+   "pb:15604",
+   "pb:8503"
+  ],
+  "wrong": [
+   "pb:370958"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 4",
+  "query": "writing in notebook",
+  "fits": [
+   "pb:4952"
+  ],
+  "wrong": [
+   "pb:10822",
+   "pb:1046",
+   "pb:2340"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 4",
+  "query": "doctor checking patient",
+  "fits": [
+   "pb:49815"
+  ],
+  "wrong": [
+   "pb:143992",
+   "pb:49813",
+   "pb:49814"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 5",
+  "query": "newspaper",
+  "fits": [],
+  "wrong": [
+   "pb:5398",
+   "pb:174030",
+   "pb:174330",
+   "pb:99856"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 5",
+  "query": "university campus",
+  "fits": [],
+  "wrong": [
+   "pb:90907",
+   "pb:90933",
+   "pb:32708",
+   "pb:378576"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 6",
+  "query": "pinball machine",
+  "fits": [],
+  "wrong": [
+   "pb:46989",
+   "pb:232561",
+   "pb:200157",
+   "pb:3975"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 6",
+  "query": "reporters",
+  "fits": [],
+  "wrong": [
+   "pb:26531",
+   "pb:31772",
+   "pb:108459",
+   "pb:5398"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 7",
+  "query": "doctor worried",
+  "fits": [],
+  "wrong": [
+   "pb:49809",
+   "pb:49813",
+   "pb:49814",
+   "pb:142542"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch1 line 7",
+  "query": "hospital corridor",
+  "fits": [],
+  "wrong": [
+   "pb:120417",
+   "pb:116429",
+   "pb:846",
+   "pb:3593"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 1",
+  "query": "tired eyes",
+  "fits": [
+   "pb:83875",
+   "pb:215751",
+   "pb:272667"
+  ],
+  "wrong": [
+   "pb:81"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 1",
+  "query": "blurry vision",
+  "fits": [],
+  "wrong": [
+   "pb:66810",
+   "pb:28860",
+   "pb:191159",
+   "pb:18244"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 2",
+  "query": "foggy street",
+  "fits": [
+   "pb:75100"
+  ],
+  "wrong": [
+   "pb:10795",
+   "pb:384657",
+   "pb:83880"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 2",
+  "query": "dark shadow",
+  "fits": [
+   "pb:11721"
+  ],
+  "wrong": [
+   "pb:221180",
+   "pb:203449",
+   "pb:38108"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 3",
+  "query": "numbers on blackboard",
+  "fits": [],
+  "wrong": [
+   "pb:18399",
+   "pb:18398",
+   "pb:18439",
+   "pb:131309"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 3",
+  "query": "calculator",
+  "fits": [
+   "pb:5438"
+  ],
+  "wrong": [
+   "pb:80314",
+   "pb:349089",
+   "pb:9788"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 4",
+  "query": "confused man",
+  "fits": [
+   "pb:284347"
+  ],
+  "wrong": [
+   "pb:564",
+   "pb:181376",
+   "pb:282995"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 4",
+  "query": "person forgetting",
+  "fits": [],
+  "wrong": [
+   "pb:202987",
+   "pb:38084",
+   "pb:3171",
+   "pb:1049"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 5",
+  "query": "sleeping teenager",
+  "fits": [
+   "pb:729"
+  ],
+  "wrong": [
+   "pb:144",
+   "pb:35733",
+   "pb:138220"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 5",
+  "query": "bed",
+  "fits": [
+   "pb:729",
+   "pb:120483"
+  ],
+  "wrong": [
+   "pb:236256",
+   "pb:107573"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 6",
+  "query": "morning sunlight",
+  "fits": [
+   "pb:49981",
+   "pb:83880",
+   "pb:59291"
+  ],
+  "wrong": [
+   "pb:66810"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch2 line 6",
+  "query": "waking up",
+  "fits": [],
+  "wrong": [
+   "pb:19044",
+   "pb:142005",
+   "pb:61355",
+   "pb:30702"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 1",
+  "query": "radio studio",
+  "fits": [
+   "pb:201676",
+   "pb:27465",
+   "pb:54575"
+  ],
+  "wrong": [
+   "pb:128393"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 1",
+  "query": "microphone",
+  "fits": [
+   "pb:131411",
+   "pb:156076"
+  ],
+  "wrong": [
+   "pb:132630",
+   "pb:286879"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 2",
+  "query": "times square",
+  "fits": [],
+  "wrong": [
+   "pb:122848",
+   "pb:121994",
+   "pb:1666",
+   "pb:137799"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 2",
+  "query": "glass booth",
+  "fits": [
+   "pb:121113"
+  ],
+  "wrong": [
+   "pb:39249",
+   "pb:123642",
+   "pb:6409"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 3",
+  "query": "radio host",
+  "fits": [],
+  "wrong": [
+   "pb:40041",
+   "pb:26967",
+   "pb:26968",
+   "pb:171435"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 3",
+  "query": "hallucination",
+  "fits": [
+   "pb:967",
+   "pb:256713"
+  ],
+  "wrong": [
+   "pb:312400",
+   "pb:311461"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 4",
+  "query": "clock night",
+  "fits": [
+   "pb:8897",
+   "pb:202921",
+   "pb:224421"
+  ],
+  "wrong": [
+   "pb:132072"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 5",
+  "query": "doctor injection",
+  "fits": [
+   "pb:72620"
+  ],
+  "wrong": [
+   "pb:72551",
+   "pb:75637",
+   "pb:377966"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 5",
+  "query": "hospital",
+  "fits": [],
+  "wrong": [
+   "pb:49813",
+   "pb:66598",
+   "pb:66602",
+   "pb:66601"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 6",
+  "query": "two portraits",
+  "fits": [],
+  "wrong": [
+   "pb:6713",
+   "pb:88010",
+   "pb:3816",
+   "pb:240102"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 6",
+  "query": "comparison",
+  "fits": [],
+  "wrong": [
+   "pb:18440",
+   "pb:185023",
+   "pb:139336",
+   "pb:69999"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 7",
+  "query": "sleep lab",
+  "fits": [
+   "pb:26732"
+  ],
+  "wrong": [
+   "pb:39009",
+   "pb:262187",
+   "pb:161739"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 7",
+  "query": "research notes",
+  "fits": [
+   "pb:12040"
+  ],
+  "wrong": [
+   "pb:159030",
+   "pb:69628",
+   "pb:139803"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 8",
+  "query": "record book",
+  "fits": [],
+  "wrong": [
+   "pb:140595",
+   "pb:65390",
+   "pb:38388",
+   "pb:185092"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch3 line 8",
+  "query": "trophy",
+  "fits": [],
+  "wrong": [
+   "pb:105437",
+   "pb:105438",
+   "pb:96946",
+   "pb:48670"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 1",
+  "query": "eyes closing",
+  "fits": [],
+  "wrong": [
+   "pb:209855",
+   "pb:233037",
+   "pb:6574",
+   "pb:141630"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 1",
+  "query": "head nodding",
+  "fits": [],
+  "wrong": [
+   "pb:18244",
+   "pb:203923",
+   "pb:208385",
+   "pb:137614"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 2",
+  "query": "open eyes",
+  "fits": [],
+  "wrong": [
+   "pb:75360",
+   "pb:210316",
+   "pb:218538",
+   "pb:110536"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 2",
+  "query": "blank stare",
+  "fits": [],
+  "wrong": [
+   "pb:62911",
+   "pb:62594",
+   "pb:124523",
+   "pb:124522"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 3",
+  "query": "driving at night",
+  "fits": [
+   "pb:35277",
+   "pb:243"
+  ],
+  "wrong": [
+   "pb:88481",
+   "pb:6455"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 3",
+  "query": "classroom",
+  "fits": [
+   "pb:215475",
+   "pb:296169",
+   "pb:215471"
+  ],
+  "wrong": [
+   "pb:215470"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 4",
+  "query": "danger sign",
+  "fits": [],
+  "wrong": [
+   "pb:33883",
+   "pb:137272",
+   "pb:72712",
+   "pb:178311"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 4",
+  "query": "warning light",
+  "fits": [
+   "pb:62672"
+  ],
+  "wrong": [
+   "pb:172148",
+   "pb:147972",
+   "pb:72712"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 5",
+  "query": "road lines",
+  "fits": [
+   "pb:77078",
+   "pb:62004"
+  ],
+  "wrong": [
+   "pb:266987",
+   "pb:113396"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 5",
+  "query": "truck driver",
+  "fits": [],
+  "wrong": [
+   "pb:145620",
+   "pb:52895",
+   "pb:143479",
+   "pb:217279"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 6",
+  "query": "chemistry molecule",
+  "fits": [
+   "pb:234416"
+  ],
+  "wrong": [
+   "pb:27020",
+   "pb:55759",
+   "pb:6213"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 6",
+  "query": "brain chemistry",
+  "fits": [
+   "pb:6840",
+   "pb:143567",
+   "pb:206173"
+  ],
+  "wrong": [
+   "pb:113367"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 7",
+  "query": "hourglass",
+  "fits": [
+   "pb:26452",
+   "pb:113733",
+   "pb:201528"
+  ],
+  "wrong": [
+   "pb:2887"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 7",
+  "query": "filling glass",
+  "fits": [
+   "pb:129723",
+   "pb:8253"
+  ],
+  "wrong": [
+   "pb:148148",
+   "pb:63545"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 8",
+  "query": "sunrise",
+  "fits": [
+   "pb:7127",
+   "pb:83880"
+  ],
+  "wrong": [
+   "pb:204006",
+   "pb:275633"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 8",
+  "query": "morning stretch",
+  "fits": [
+   "pb:151297"
+  ],
+  "wrong": [
+   "pb:49981",
+   "pb:83880",
+   "pb:66810"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 9",
+  "query": "coffee cup",
+  "fits": [
+   "pb:27230",
+   "pb:180"
+  ],
+  "wrong": [
+   "pb:233024",
+   "pb:236256"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 9",
+  "query": "espresso",
+  "fits": [
+   "pb:46989",
+   "pb:27230",
+   "pb:1631",
+   "pb:69546"
+  ],
+  "wrong": []
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 10",
+  "query": "australia city",
+  "fits": [
+   "pb:214822",
+   "pb:110736"
+  ],
+  "wrong": [
+   "pb:205119",
+   "pb:215246"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 10",
+  "query": "research lab",
+  "fits": [],
+  "wrong": [
+   "pb:262187",
+   "pb:197485",
+   "pb:262464",
+   "pb:161739"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 11",
+  "query": "drunk driving",
+  "fits": [],
+  "wrong": [
+   "pb:184734",
+   "pb:11490",
+   "pb:53902",
+   "pb:2165"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 12",
+  "query": "night clock",
+  "fits": [
+   "pb:8897",
+   "pb:224421"
+  ],
+  "wrong": [
+   "pb:202921",
+   "pb:132072"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch4 line 12",
+  "query": "late night city",
+  "fits": [
+   "pb:21985",
+   "pb:14385",
+   "pb:21116"
+  ],
+  "wrong": [
+   "pb:28860"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 1",
+  "query": "university building",
+  "fits": [],
+  "wrong": [
+   "pb:32708",
+   "pb:18088",
+   "pb:256696",
+   "pb:36950"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 1",
+  "query": "laboratory",
+  "fits": [
+   "pb:197486",
+   "pb:197489"
+  ],
+  "wrong": [
+   "pb:6973",
+   "pb:144023"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 2",
+  "query": "lab rat",
+  "fits": [
+   "pb:6281"
+  ],
+  "wrong": [
+   "pb:262187",
+   "pb:26732",
+   "pb:161739"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 3",
+  "query": "rats cage",
+  "fits": [
+   "pb:20908"
+  ],
+  "wrong": [
+   "pb:218792",
+   "pb:4041",
+   "pb:109705"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 3",
+  "query": "laboratory animals",
+  "fits": [],
+  "wrong": [
+   "pb:6973",
+   "pb:197486",
+   "pb:144023",
+   "pb:197489"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 4",
+  "query": "rat eating",
+  "fits": [
+   "pb:6281"
+  ],
+  "wrong": [
+   "pb:2339",
+   "pb:3904",
+   "pb:1288"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 4",
+  "query": "weight scale",
+  "fits": [],
+  "wrong": [
+   "pb:78639",
+   "pb:148212",
+   "pb:148208",
+   "pb:148202"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 5",
+  "query": "thermometer",
+  "fits": [],
+  "wrong": [
+   "pb:144009",
+   "pb:168788",
+   "pb:39136",
+   "pb:100280"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 5",
+  "query": "sick animal",
+  "fits": [],
+  "wrong": [
+   "pb:90199",
+   "pb:47159",
+   "pb:120739",
+   "pb:251873"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 6",
+  "query": "empty cage",
+  "fits": [],
+  "wrong": [
+   "pb:51771",
+   "pb:51772",
+   "pb:103567",
+   "pb:218792"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 6",
+  "query": "sad lab",
+  "fits": [
+   "pb:262187"
+  ],
+  "wrong": [
+   "pb:26732",
+   "pb:161739",
+   "pb:197485"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 7",
+  "query": "question mark",
+  "fits": [
+   "pb:545",
+   "pb:28243",
+   "pb:216420"
+  ],
+  "wrong": [
+   "pb:37304"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 7",
+  "query": "microscope lab",
+  "fits": [],
+  "wrong": [
+   "pb:262187",
+   "pb:5445",
+   "pb:5456",
+   "pb:262188"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 8",
+  "query": "hospital bed",
+  "fits": [
+   "pb:142527"
+  ],
+  "wrong": [
+   "pb:49813",
+   "pb:40354",
+   "pb:272628"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 8",
+  "query": "medical scan",
+  "fits": [],
+  "wrong": [
+   "pb:4122",
+   "pb:6282",
+   "pb:118729",
+   "pb:100932"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 9",
+  "query": "brain model",
+  "fits": [
+   "pb:32267",
+   "pb:73922",
+   "pb:37422"
+  ],
+  "wrong": [
+   "pb:177207"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 9",
+  "query": "family photo",
+  "fits": [],
+  "wrong": [
+   "pb:117048",
+   "pb:91",
+   "pb:253998",
+   "pb:3565"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 10",
+  "query": "hospital room",
+  "fits": [],
+  "wrong": [
+   "pb:144001",
+   "pb:144010",
+   "pb:144003",
+   "pb:143996"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 10",
+  "query": "medical monitor",
+  "fits": [
+   "pb:1210"
+  ],
+  "wrong": [
+   "pb:8449",
+   "pb:40353",
+   "pb:144014"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 11",
+  "query": "dinner table",
+  "fits": [
+   "pb:136727",
+   "pb:82790"
+  ],
+  "wrong": [
+   "pb:3152",
+   "pb:33244"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch5 line 11",
+  "query": "sleeping cat",
+  "fits": [],
+  "wrong": [
+   "pb:138220",
+   "pb:35733",
+   "pb:39013",
+   "pb:217857"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 1",
+  "query": "human body",
+  "fits": [],
+  "wrong": [
+   "pb:35461",
+   "pb:4041",
+   "pb:4061",
+   "pb:6583"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 1",
+  "query": "medical illustration",
+  "fits": [
+   "pb:57691"
+  ],
+  "wrong": [
+   "pb:5460",
+   "pb:37422",
+   "pb:5458"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 2",
+  "query": "brain illustration",
+  "fits": [
+   "pb:37422",
+   "pb:32267",
+   "pb:16530"
+  ],
+  "wrong": [
+   "pb:13944"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 3",
+  "query": "science journal",
+  "fits": [],
+  "wrong": [
+   "pb:4952",
+   "pb:26771",
+   "pb:5",
+   "pb:1175"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 3",
+  "query": "research paper",
+  "fits": [
+   "pb:212508"
+  ],
+  "wrong": [
+   "pb:12040",
+   "pb:123759",
+   "pb:159030"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 4",
+  "query": "blood vessels",
+  "fits": [
+   "pb:57692",
+   "pb:57691"
+  ],
+  "wrong": [
+   "pb:178599",
+   "pb:29668"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 4",
+  "query": "flowing water",
+  "fits": [],
+  "wrong": [
+   "pb:233867",
+   "pb:358693",
+   "pb:304019",
+   "pb:24515"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 5",
+  "query": "night sky",
+  "fits": [],
+  "wrong": [
+   "pb:7093",
+   "pb:285663",
+   "pb:169951",
+   "pb:90877"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 5",
+  "query": "sleeping mouse",
+  "fits": [],
+  "wrong": [
+   "pb:51890",
+   "pb:1046",
+   "pb:2967",
+   "pb:46688"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 6",
+  "query": "cells microscope",
+  "fits": [],
+  "wrong": [
+   "pb:26799",
+   "pb:25598",
+   "pb:17799",
+   "pb:21617"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 6",
+  "query": "brain cells",
+  "fits": [
+   "pb:257748",
+   "pb:85063",
+   "pb:29155"
+  ],
+  "wrong": [
+   "pb:143365"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 7",
+  "query": "alzheimer brain",
+  "fits": [
+   "pb:6840",
+   "pb:143567",
+   "pb:206173"
+  ],
+  "wrong": [
+   "pb:91633"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 7",
+  "query": "elderly person",
+  "fits": [],
+  "wrong": [
+   "pb:125430",
+   "pb:202987",
+   "pb:38084",
+   "pb:3171"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 8",
+  "query": "brain pet scan",
+  "fits": [],
+  "wrong": [
+   "pb:6282",
+   "pb:4122",
+   "pb:6840",
+   "pb:143567"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 8",
+  "query": "medical imaging",
+  "fits": [],
+  "wrong": [
+   "pb:4122",
+   "pb:6016",
+   "pb:100932",
+   "pb:100933"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 9",
+  "query": "angry person",
+  "fits": [
+   "pb:61299"
+  ],
+  "wrong": [
+   "pb:202987",
+   "pb:38084",
+   "pb:3171"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 9",
+  "query": "stressed person",
+  "fits": [
+   "pb:61299",
+   "pb:61290"
+  ],
+  "wrong": [
+   "pb:202987",
+   "pb:3171"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 10",
+  "query": "calm water",
+  "fits": [],
+  "wrong": [
+   "pb:233867",
+   "pb:286278",
+   "pb:304019",
+   "pb:217850"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 10",
+  "query": "brain connection",
+  "fits": [
+   "pb:143567",
+   "pb:159049"
+  ],
+  "wrong": [
+   "pb:91633",
+   "pb:209409"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 11",
+  "query": "car brakes",
+  "fits": [
+   "pb:150406"
+  ],
+  "wrong": [
+   "pb:21770",
+   "pb:12769",
+   "pb:67"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch6 line 11",
+  "query": "stress",
+  "fits": [
+   "pb:205519",
+   "pb:83875",
+   "pb:202135"
+  ],
+  "wrong": [
+   "pb:61706"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 1",
+  "query": "peaceful sleep",
+  "fits": [
+   "pb:729",
+   "pb:151295"
+  ],
+  "wrong": [
+   "pb:39009",
+   "pb:11543"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 1",
+  "query": "dark bedroom",
+  "fits": [
+   "pb:729"
+  ],
+  "wrong": [
+   "pb:172144",
+   "pb:19044",
+   "pb:224421"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 2",
+  "query": "sleep stages",
+  "fits": [
+   "pb:729"
+  ],
+  "wrong": [
+   "pb:39009",
+   "pb:35733",
+   "pb:182225"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 2",
+  "query": "brain waves",
+  "fits": [],
+  "wrong": [
+   "pb:208501",
+   "pb:6840",
+   "pb:143567",
+   "pb:206173"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 4",
+  "query": "night window",
+  "fits": [
+   "pb:11722"
+  ],
+  "wrong": [
+   "pb:150154",
+   "pb:12421",
+   "pb:45340"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 5",
+  "query": "clock ticking",
+  "fits": [],
+  "wrong": [
+   "pb:43613",
+   "pb:68062",
+   "pb:21222",
+   "pb:43295"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 6",
+  "query": "car night",
+  "fits": [],
+  "wrong": [
+   "pb:88481",
+   "pb:230471",
+   "pb:176533",
+   "pb:149878"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 6",
+  "query": "highway lights",
+  "fits": [
+   "pb:126285",
+   "pb:12128"
+  ],
+  "wrong": [
+   "pb:88921",
+   "pb:243119"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 7",
+  "query": "teen sleeping",
+  "fits": [],
+  "wrong": [
+   "pb:54162",
+   "pb:129288",
+   "pb:129291",
+   "pb:129292"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 8",
+  "query": "student studying",
+  "fits": [
+   "pb:131990",
+   "pb:131989",
+   "pb:215471",
+   "pb:139804"
+  ],
+  "wrong": []
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 8",
+  "query": "piano practice",
+  "fits": [
+   "pb:16621",
+   "pb:3487"
+  ],
+  "wrong": [
+   "pb:16576",
+   "pb:16575"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 9",
+  "query": "phone night",
+  "fits": [
+   "pb:42408",
+   "pb:61704"
+  ],
+  "wrong": [
+   "pb:4893",
+   "pb:4891"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 9",
+  "query": "scrolling phone",
+  "fits": [
+   "pb:103",
+   "pb:64594",
+   "pb:169445"
+  ],
+  "wrong": [
+   "pb:3172"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 10",
+  "query": "sleeping peacefully",
+  "fits": [
+   "pb:729"
+  ],
+  "wrong": [
+   "pb:35733",
+   "pb:138220",
+   "pb:35693"
+  ]
+ },
+ {
+  "id": "009",
+  "where": "ch7 line 10",
+  "query": "night stars",
+  "fits": [
+   "pb:18492"
+  ],
+  "wrong": [
+   "pb:285663",
+   "pb:90877",
+   "pb:183279"
+  ]
+ }
+]
