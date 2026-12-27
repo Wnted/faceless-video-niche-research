@@ -6,6 +6,10 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - Things only Jacob can do (sign-in, identity, payment) go to "Jacob still has to do" in the vault note Faceless Video Business/Overview.md. Never block on them: skip to the next item.
 - Add new valuable ideas at the right priority. Delete ideas that turned out useless.
 
+## Products (money-research 2026-12-27; nothing goes live before 2027-07-11)
+- [ ] **Payhip quiz bundle:** `products/` builds one bundle PDF set (the four quiz packs + picture pack, shared cover, one listing text in docs/listings.md, test that the page counts match). Research: bundles list at ~$23 vs single packs ~A$14.50; we have no bundle. Kill rule: no sale 60 days after launch = no more work.
+- [ ] **Payhip holiday family quiz pack:** new builder entry in `products/quiz_pack.py` (6 rounds x 10 original questions, picture round, host guide, answer sheet, team score sheet), written from our own facts, no Open Trivia DB, no "1%" wording. Research: occasion themes (Christmas, Thanksgiving, milestone birthdays) are the common Etsy/Payhip pattern; ready as stockpile for the first holiday after launch.
+
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)
 17 ranked items with full specs in docs/sprint-1222.json (queue[].slug). Branches are sprint/<slug>. Do not start these from another chat or the pacer while the claim is held.
 - [x] MERGED TO MAIN 2026-12-24 (sprint/tiktok-fast-quiz; suite 1482 passed, 15 skipped in run 51601987455, smoke 51601813901 green on 8fff29a4) **Fast TikTok quiz:** `make_video.py --channel quiz --format emoji|flags|fakeflag --pace tiktok` (src/tiktok_quiz.py): seven levels in 22 s, first answer at 2 s, off by default. For posts by hand; the difficulty order is judged by eye. Open: a person listens, and compare watch time with the slow cut (24 Dec: 3.8 of 22.9 s, 60 views).
