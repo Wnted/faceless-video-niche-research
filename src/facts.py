@@ -635,10 +635,11 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
                     clip, lk, warn = CS.vet(clip, prev, lambda: pexels_clip(query, need, tmp, used, rng, land), budget, land)
             if clip:
                 if how != "searched" and not again: lk = CS.look(clip, land); warn = CS.fault(lk, prev)  # a pinned clip is only reported
+                if how == "held" and warn == "same": warn = None  # the same clip again on purpose, closer in
                 prev = lk or prev
                 if not again: slow = stretch(clip, need, how == "3d") if one else 1.0
                 if one and not again: hook_clip = clip, how, lk, slow
-                if again and one: x0, c = at, 1 + 0.25 * pi  # a hook that must cut stays on its clip: closer in, going on where it was
+                if again and one: x0, c = at, 1.0 if CS.lettered(CS.spec_of(clip)) else 1 + 0.25 * pi  # a hook that must cut stays on its clip: closer in, going on where it was
                 inputs += ["-stream_loop", "-1", "-t", f"{(x0 + pd) / slow:.3f}", "-i", str(clip)]
                 if first_clip is None: first_clip = clip
             else:

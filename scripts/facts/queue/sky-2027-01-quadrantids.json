@@ -40,14 +40,20 @@
       ]
     },
     {
-      "text": "And most shooting stars come from comets. These seem to come from an asteroid, called 2003 EH1.",
+      "text": "And most shooting stars come from comets.",
+      "visual": "comet",
+      "clips": [
+        "nasa:GSFC_20131121_ISON_m11384_Comet"
+      ]
+    },
+    {
+      "text": "These seem to come from an asteroid, called 2003 EH1.",
       "visual": "asteroid in space",
       "visual2": "shooting star night sky",
       "label": "ASTEROID DUST",
       "clips": [
-        "nasa:NHQ202007180001",
-        "pb:9135",
-        "pb:236105"
+        "pb:236105",
+        "pb:9135"
       ]
     }
   ],
@@ -63,7 +69,8 @@
         0,
         1,
         2,
-        4
+        4,
+        5
       ],
       "checked": "opened"
     },

@@ -188,15 +188,21 @@ def test_held_takes_own_then_nearest_then_a_less_seen_one(monkeypatch):
 
 def test_held_goes_further_on_and_closer_in(monkeypatch):
     monkeypatch.setattr(CS, "length", lambda p: 8.0); h = held(["px:1"]); c = CS.register("a.mp4", "px:1")
-    assert [h.show(c, 3) for _ in range(4)] == [(0.0, 1.0), (1.0, 1.25), (0.0, 1.0), (1.0, 1.25)]  # stays in the 4 s that were judged
+    assert [h.show(c, 3) for _ in range(4)] == [(0.0, 1.0), (1.0, 1.25), (0.5, 1.12), (0.0, 1.0)]  # stays in the 4 s that were judged
     monkeypatch.setattr(CS, "length", lambda p: 3.5); h = held(["px:1"]); h.show(c, 3); assert h.show(c, 3) == (0.5, 1.25)  # nor past the end of the file
+
+
+def test_pictures_with_words_are_never_zoomed(monkeypatch):
+    monkeypatch.setattr(CS, "length", lambda p: 7.0); h = held(["nasa:X"]); c = CS.register("n.mp4", "nasa:X")
+    assert [h.show(c, 3) for _ in range(3)] == [(0.0, 1.0), (3.0, 1.0), (0.0, 1.0)] and not CS.lettered("pb:1") and CS.lettered("map:a")
 
 
 def test_held_never_stays_on_one_clip_for_long(monkeypatch):
     monkeypatch.setattr(CS, "resolve", lambda s, *a: CS.register(s + ".mp4", s)); monkeypatch.setattr(CS, "length", lambda p: 9.0)
-    h = held(["px:1"], ["px:2"], ["px:3"]); h.show(CS.resolve("px:2"), 3); near = lambda: CS.spec_of(h.nearest(1, 3, ".", False))
-    assert near() == "px:2"; h.show(CS.resolve("px:2"), 3); assert near() == "px:1"  # 9 s of the same would bore
-    h.show(CS.resolve("px:1"), 3); assert near() == "px:2"
+    h = held(["px:1"], [], ["px:3"]); h.show(CS.resolve("px:1"), 3); near = lambda i: CS.spec_of(h.nearest(i, 3, ".", False))
+    assert near(1) == "px:1"; h.show(CS.resolve("px:1"), 3); assert near(1) == "px:3"  # 9 s of the same would bore
+    assert near(0) == "px:1"  # but a line's own clip surely fits: never swapped for a neighbour's
+    h = held(["px:1", "px:2"]); h.show(CS.resolve("px:1"), 3); h.show(CS.resolve("px:2"), 3); assert near(0) == "px:1"; h.show(CS.resolve("px:1"), 3); assert near(0) == "px:2"
     h = held(["px:1"]); [h.show(CS.resolve("px:1"), 3) for _ in range(4)]; assert CS.spec_of(h.nearest(0, 3, ".", False)) == "px:1"  # the only one
 
 
