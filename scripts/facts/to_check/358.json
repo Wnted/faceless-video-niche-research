@@ -1,0 +1,68 @@
+{
+ "id": "358",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Does Sunlight Take 170,000 Years to Escape the Sun?",
+ "hook": "Sunlight spends about 170,000 years trapped inside the Sun.",
+ "hook_text": "170,000 YEARS INSIDE",
+ "pattern": "why_question",
+ "hook_visual": "sun surface close up",
+ "claim": "Sunlight takes about 170,000 years to escape the Sun, then about 8 minutes to reach Earth",
+ "lines": [
+  {
+   "text": "The energy is made in the core, where hydrogen fuses into helium at about 15 million degrees Celsius.",
+   "visual": "sun surface close up",
+   "visual2": "solar flare close up",
+   "label": "15 MILLION C"
+  },
+  {
+   "text": "NASA says this radiation bounces around the Sun's dense interior for about 170,000 years before it gets out.",
+   "visual": "solar flare sun eruption",
+   "visual2": "sun corona telescope",
+   "label": "170,000 YEARS"
+  },
+  {
+   "text": "That is more than 10 billion times longer than the roughly 8 minutes the trip to Earth takes.",
+   "visual": "earth from space sunrise",
+   "visual2": "sunlight rays from space",
+   "label": "10 BILLION X"
+  },
+  {
+   "text": "So the energy warming your skin today began its journey about 170,000 years ago.",
+   "visual": "sunlight on skin",
+   "visual2": "sunbeam through window",
+   "label": "170,000 YEARS"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "170,000 years x 365.25 days x 24 hours x 60 minutes = 89,413,200,000 minutes; 8 min 20 s = 8.33 minutes; 89,413,200,000 / 8.33 = 10.7 billion, more than 10 billion times",
+  "also": [
+   4
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    0,
+    1,
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Space Place, All About the Sun",
+   "url": "https://spaceplace.nasa.gov/all-about-the-sun/en/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}
