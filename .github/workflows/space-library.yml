@@ -22,7 +22,7 @@ jobs:
           import json, os, sys
           sys.path.insert(0, "src"); import blender_library as B
           t = os.environ["SHOTS"]
-          s = [x.strip() for x in t.split(",") if x.strip()] or list(B.SHOTS); assert set(s) <= set(B.SHOTS), s
+          s = [x.strip() for x in t.split(",") if x.strip()] or [k for k, v in B.SHOTS.items() if "args" in v]; assert all("args" in B.SHOTS[x] for x in s), s
           print("shots=" + json.dumps(s)); print("matrix=" + json.dumps([{"shot": x, "piece": p, "of": B.PIECES} for x in s for p in range(B.PIECES)]))
           P
   piece:

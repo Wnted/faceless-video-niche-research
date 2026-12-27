@@ -14,7 +14,11 @@
       "text": "The Quadrantids peak in the night of January third to fourth. Most showers have a two-day peak. This one lasts only a few hours.",
       "visual": "meteor",
       "visual2": "milky way stars",
-      "label": "A FEW HOURS"
+      "label": "A FEW HOURS",
+      "clips": [
+        "pb:134308",
+        "pb:174750"
+      ]
     },
     {
       "text": "If you live in the northern half of the world, look after midnight, until dawn. The far south sees none.",
@@ -83,5 +87,8 @@
       "insight: arithmetic redone with JPL DE421 values",
       "sources: pages that could not be opened were replaced by pages that were read"
     ]
-  }
+  },
+  "hook_clips": [
+    "blender:meteors"
+  ]
 }

@@ -1,428 +1,616 @@
 {
- "id": "009",
- "order": 40,
- "title": "What Happens to Your Brain If You Stop Sleeping?",
- "topic": "science and the human body",
- "pattern": "what_if",
- "hook_text": "11 DAYS WITHOUT SLEEP",
- "thumb_text": "11 DAYS AWAKE",
- "thumb_subject": "eye",
- "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By the end, he lost his way in the middle of a simple sum. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
- "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that died without sleep, and the 2013 mouse study suggesting that the brain cleans itself much faster during sleep, and why scientists still argue about it.",
- "chapters": [
-  {
-   "heading": "The science fair experiment",
-   "lines": [
+  "id": "009",
+  "order": 40,
+  "title": "What Happens to Your Brain If You Stop Sleeping?",
+  "topic": "science and the human body",
+  "pattern": "what_if",
+  "hook_text": "11 DAYS WITHOUT SLEEP",
+  "thumb_text": "11 DAYS AWAKE",
+  "thumb_subject": "eye",
+  "hook": "In 1964, a seventeen year old stayed awake for eleven days straight for a school science fair. By the end, he lost his way in the middle of a simple sum. But the strangest discovery was not what broke in his brain. It was what your brain secretly does every night, that he skipped.",
+  "description": "What really happens when a human stops sleeping? This video follows Randy Gardner's 11 day record, the radio host who saw things that were not there, the lab rats that died without sleep, and the 2013 mouse study suggesting that the brain cleans itself much faster during sleep, and why scientists still argue about it.",
+  "chapters": [
     {
-     "text": "In December 1963, a high school student in San Diego started a science fair project that nobody could ignore.",
-     "visual": "science fair",
-     "visual2": "high school"
+      "heading": "The science fair experiment",
+      "lines": [
+        {
+          "text": "In December 1963, a high school student in San Diego started a science fair project that nobody could ignore.",
+          "visual": "science fair",
+          "visual2": "high school",
+          "clips": [
+            "pb:215471",
+            "pb:131990"
+          ]
+        },
+        {
+          "text": "His name was Randy Gardner. He was seventeen, and he wanted to beat the world record for staying awake.",
+          "visual": "teenager",
+          "visual2": "alarm clock",
+          "clips": [
+            "pb:61621"
+          ]
+        },
+        {
+          "text": "At that time, the record was 260 hours, almost eleven days. Randy decided to go past it.",
+          "visual": "calendar days",
+          "visual2": "clock face",
+          "clips": [
+            "pb:197976"
+          ]
+        },
+        {
+          "text": "Two of his classmates kept a log. A Navy doctor named John Ross kept an eye on his health.",
+          "visual": "writing in notebook",
+          "visual2": "doctor checking patient",
+          "clips": [
+            "pb:12040"
+          ]
+        },
+        {
+          "text": "News spread, and sleep researchers travelled to San Diego. One of them was William Dement from Stanford University.",
+          "visual": "newspaper",
+          "visual2": "university campus"
+        },
+        {
+          "text": "Dement reported that on the tenth day, the exhausted teenager could still beat him at pinball. To him, Randy seemed to be coping well.",
+          "visual": "pinball",
+          "visual2": "arcade game"
+        },
+        {
+          "text": "Randy wanted to prove that bad things did not happen if you went without sleep. But there was real concern that he might never be the same again.",
+          "visual": "stethoscope",
+          "visual2": "doctor listening heart"
+        }
+      ]
     },
     {
-     "text": "His name was Randy Gardner. He was seventeen, and he wanted to beat the world record for staying awake.",
-     "visual": "teenager",
-     "visual2": "alarm clock"
+      "heading": "Eleven days awake",
+      "lines": [
+        {
+          "text": "But the doctor saw something else. Randy became moody. He had trouble concentrating, and his short term memory began to fail.",
+          "visual": "tired eyes",
+          "visual2": "blurry vision"
+        },
+        {
+          "text": "And it got stranger. Ross also reported paranoia, and hallucinations. Randy was seeing things that were not there.",
+          "visual": "foggy street",
+          "visual2": "dark shadow",
+          "clips": [
+            "pb:75100"
+          ]
+        },
+        {
+          "text": "On the eleventh day, he was asked to start at one hundred and keep taking away seven. He got as far as sixty five, and stopped.",
+          "visual": "numbers on blackboard",
+          "visual2": "calculator"
+        },
+        {
+          "text": "They asked him why he had stopped. He said he had forgotten what he was doing.",
+          "visual": "confused man",
+          "visual2": "person forgetting",
+          "clips": [
+            "pb:284347"
+          ]
+        },
+        {
+          "text": "In January 1964, after about 264 hours, he finally went to sleep. He had stayed awake for eleven days.",
+          "visual": "sleeping teenager",
+          "visual2": "bed",
+          "clips": [
+            "pb:729"
+          ]
+        },
+        {
+          "text": "He then slept for almost fifteen hours, and woke up feeling like his normal self.",
+          "visual": "morning sunlight",
+          "visual2": "waking up",
+          "clips": [
+            "pb:83880"
+          ]
+        },
+        {
+          "text": "So did his brain fully recover? And why did it seem to cope so well, when others did not?",
+          "visual": "waking up",
+          "visual2": "morning sunlight",
+          "clips": [
+            "pb:94744"
+          ]
+        }
+      ]
     },
     {
-     "text": "At that time, the record was 260 hours, almost eleven days. Randy decided to go past it.",
-     "visual": "calendar days",
-     "visual2": "clock face"
+      "heading": "The man in the glass booth",
+      "lines": [
+        {
+          "text": "Five years before Randy, a famous New York radio host named Peter Tripp tried something similar for charity.",
+          "visual": "radio studio",
+          "visual2": "microphone",
+          "clips": [
+            "pb:27465"
+          ]
+        },
+        {
+          "text": "In 1959, he stayed awake for 201 hours, much of it in a glass booth in Times Square, while doctors watched him.",
+          "visual": "times square",
+          "visual2": "glass booth",
+          "clips": [
+            "pb:332901",
+            "pb:121113"
+          ]
+        },
+        {
+          "text": "He kept broadcasting every day. But after a few days, he started seeing things that were not there.",
+          "visual": "radio host",
+          "visual2": "hallucination",
+          "clips": [
+            "pb:967"
+          ]
+        },
+        {
+          "text": "The visions began after about seventy two hours. He also became depressed. Eventually, he stopped making sense.",
+          "visual": "dark shadow",
+          "visual2": "clock night",
+          "clips": [
+            "pb:224421"
+          ]
+        },
+        {
+          "text": "For the last 66 hours, the scientists and doctors around him gave him drugs to help him stay awake.",
+          "visual": "doctor injection",
+          "visual2": "hospital",
+          "clips": [
+            "pb:72620"
+          ]
+        },
+        {
+          "text": "The two stories are very different. Randy was seventeen and took no stimulants. Tripp was thirty two, on air every day, and on drugs near the end. That makes it hard to say what the lost sleep alone did to him.",
+          "visual": "two portraits",
+          "visual2": "comparison",
+          "clips": [
+            "pb:54575"
+          ]
+        },
+        {
+          "text": "Sleep researchers learned an important lesson. People respond to sleep loss very differently, and no record attempt is truly safe.",
+          "visual": "sleep lab",
+          "visual2": "research notes",
+          "clips": [
+            "pb:26732"
+          ]
+        },
+        {
+          "text": "Today, Guinness World Records no longer accepts attempts to stay awake, because of the health risks.",
+          "visual": "stop sign",
+          "visual2": "gold trophy"
+        },
+        {
+          "text": "Both men also showed a hidden problem. As the days went by, they were not truly awake the whole time. What was going on?",
+          "visual": "trophy",
+          "visual2": "record book"
+        }
+      ]
     },
     {
-     "text": "Two of his classmates kept a log. A Navy doctor named John Ross kept an eye on his health.",
-     "visual": "writing in notebook",
-     "visual2": "doctor checking patient"
+      "heading": "The brain takes over",
+      "lines": [
+        {
+          "text": "Sleep researchers have noticed something important about people who stay awake for too long. They keep slipping into very short moments of sleep.",
+          "visual": "eyes closing",
+          "visual2": "head nodding",
+          "clips": [
+            "pb:44647"
+          ]
+        },
+        {
+          "text": "They are called microsleeps. They can last just a few seconds, and they can happen even while your eyes are open.",
+          "visual": "open eyes",
+          "visual2": "blank stare",
+          "clips": [
+            "pb:80615",
+            "pb:215751"
+          ]
+        },
+        {
+          "text": "During a microsleep, your brain stops taking in the world. You do not see the road. You do not hear the teacher. And afterwards, you often do not know it happened.",
+          "visual": "driving at night",
+          "visual2": "classroom",
+          "clips": [
+            "pb:243",
+            "pb:215475"
+          ]
+        },
+        {
+          "text": "Wait. This is the dangerous part. The brain does not ask permission. If you push it too far, it takes sleep by force.",
+          "visual": "danger sign",
+          "visual2": "warning light",
+          "clips": [
+            "pb:62672",
+            "pb:7013"
+          ]
+        },
+        {
+          "text": "Long distance drivers know this feeling. The lines on the road start to blur, your head drops, and a moment later you jerk awake with no memory of the last stretch of road.",
+          "visual": "road lines",
+          "visual2": "truck driver",
+          "clips": [
+            "pb:77078"
+          ]
+        },
+        {
+          "text": "So what makes you sleepy in the first place? Part of the answer is a chemical called adenosine.",
+          "visual": "chemistry molecule",
+          "visual2": "brain chemistry",
+          "clips": [
+            "pb:234416",
+            "pb:206173"
+          ]
+        },
+        {
+          "text": "While you are awake, adenosine slowly builds up in your brain. The more there is, the stronger the pressure to sleep.",
+          "visual": "hourglass",
+          "visual2": "filling glass",
+          "clips": [
+            "pb:40135"
+          ]
+        },
+        {
+          "text": "Sleep clears it away. That is why you wake up feeling fresh, at least on a good night.",
+          "visual": "sunrise",
+          "visual2": "morning stretch",
+          "clips": [
+            "pb:151297",
+            "pb:7127"
+          ]
+        },
+        {
+          "text": "Caffeine works by blocking the brain's adenosine receptors. It does not remove the tiredness. It hides it for a while.",
+          "visual": "coffee cup",
+          "visual2": "espresso",
+          "clips": [
+            "pb:31673",
+            "pb:46989",
+            "pb:1631"
+          ]
+        },
+        {
+          "text": "In 2000, researchers in Australia measured how sleep loss affects people compared to alcohol.",
+          "visual": "australia city",
+          "visual2": "research lab",
+          "clips": [
+            "pb:214822",
+            "pb:207717",
+            "pb:63545"
+          ]
+        },
+        {
+          "text": "After 17 to 19 hours awake, people did as badly on some tests as they did with a blood alcohol level of 0.05 percent, or even worse.",
+          "visual": "drunk driving",
+          "visual2": "breathalyzer",
+          "clips": [
+            "pb:67394"
+          ]
+        },
+        {
+          "text": "That is the same as staying up from seven in the morning until about midnight or two at night.",
+          "visual": "night clock",
+          "visual2": "late night city",
+          "clips": [
+            "pb:8897",
+            "pb:14385"
+          ]
+        },
+        {
+          "text": "So on some tasks, a very long day can slow you down as much as alcohol does. But what happens if sleep loss goes on for weeks?",
+          "visual": "late night city",
+          "visual2": "night clock"
+        }
+      ]
     },
     {
-     "text": "News spread, and sleep researchers travelled to San Diego. One of them was William Dement from Stanford University.",
-     "visual": "newspaper",
-     "visual2": "university campus"
+      "heading": "What happened to the rats",
+      "lines": [
+        {
+          "text": "In the 1980s, a researcher at the University of Chicago named Allan Rechtschaffen ran one of the most disturbing experiments in sleep science.",
+          "visual": "university building",
+          "visual2": "laboratory",
+          "clips": [
+            "pb:192281"
+          ]
+        },
+        {
+          "text": "Rats were placed on a small disc above a shallow pool of water. Every time a rat fell asleep, the disc turned, and the rat had to move to avoid getting wet.",
+          "visual": "lab rat",
+          "visual2": "water tank",
+          "clips": [
+            "pb:139658"
+          ]
+        },
+        {
+          "text": "Control rats got the same movement but could sleep in between. Only the test rats lost almost all of their sleep.",
+          "visual": "rats cage",
+          "visual2": "laboratory animals",
+          "clips": [
+            "pb:1288"
+          ]
+        },
+        {
+          "text": "Over the following weeks, the sleepless rats ate more and more food, but they still lost weight.",
+          "visual": "rat eating",
+          "visual2": "weight scale",
+          "clips": [
+            "pb:6281"
+          ]
+        },
+        {
+          "text": "Their bodies seemed to be burning energy faster than they could take it in. Their body temperature went down, and their fur and skin got worse.",
+          "visual": "rat close up",
+          "visual2": "thermometer snow"
+        },
+        {
+          "text": "Within 11 to 32 days, all of the sleepless rats in one study had died, or were so close to death that they were put down. The researchers found no physical cause of death in their bodies.",
+          "visual": "empty cage",
+          "visual2": "sad lab",
+          "clips": [
+            "pb:262187"
+          ]
+        },
+        {
+          "text": "One suspicion was that without sleep, the rats could no longer control their body heat.",
+          "visual": "question mark",
+          "visual2": "microscope lab"
+        },
+        {
+          "text": "Humans can suffer something similar, though it is extremely rare. There is a disease called fatal familial insomnia.",
+          "visual": "hospital bed",
+          "visual2": "medical scan",
+          "clips": [
+            "pb:142527"
+          ]
+        },
+        {
+          "text": "It was first described in 1986, by doctors in Italy. A faulty protein slowly damages a part of the brain called the thalamus, which helps control sleep.",
+          "visual": "brain model",
+          "visual2": "family photo",
+          "clips": [
+            "pb:32267",
+            "pb:73922"
+          ]
+        },
+        {
+          "text": "Patients lose the ability to sleep normally. Over months, their health falls apart, and the disease is fatal.",
+          "visual": "hospital room",
+          "visual2": "medical monitor",
+          "clips": [
+            "pb:1210"
+          ]
+        },
+        {
+          "text": "Pause on that. Sleep is not a luxury that we add on top of life. For those rats, it was as necessary as food.",
+          "visual": "dinner table",
+          "visual2": "sleeping cat",
+          "clips": [
+            "pb:163382"
+          ]
+        },
+        {
+          "text": "But why? What is the brain doing at night that is so important it cannot be skipped?",
+          "visual": "sleeping cat",
+          "visual2": "dinner table",
+          "clips": [
+            "pb:159049"
+          ]
+        }
+      ]
     },
     {
-     "text": "Dement reported that on the tenth day, the exhausted teenager could still beat him at pinball. To him, Randy seemed to be coping well.",
-     "visual": "pinball",
-     "visual2": "arcade game"
+      "heading": "The night shift in your brain",
+      "lines": [
+        {
+          "text": "For a long time, scientists had a puzzle. Most of the body uses a system called the lymphatic system to clear out waste.",
+          "visual": "human body",
+          "visual2": "medical illustration",
+          "clips": [
+            "pb:57692"
+          ]
+        },
+        {
+          "text": "But inside the brain itself, nobody could find one. So how does it clean itself?",
+          "visual": "brain illustration",
+          "visual2": "brain model",
+          "clips": [
+            "pb:16530"
+          ]
+        },
+        {
+          "text": "In 2013, a team led by Maiken Nedergaard at the University of Rochester published an answer in the journal Science.",
+          "visual": "science journal",
+          "visual2": "research paper",
+          "clips": [
+            "pb:197489"
+          ]
+        },
+        {
+          "text": "Working with mice, they had found that fluid flows through the brain along channels around blood vessels, and seems to flush waste away.",
+          "visual": "blood vessels",
+          "visual2": "flowing water",
+          "clips": [
+            "pb:21617"
+          ]
+        },
+        {
+          "text": "They had named it the glymphatic system a year earlier. And here is the surprise. In their mice, it was far more active during sleep than when they were awake.",
+          "visual": "night sky",
+          "visual2": "sleeping mouse"
+        },
+        {
+          "text": "During sleep, the spaces between brain cells grew by about 60 percent, letting fluid wash through more easily. But in 2024, a team in London measured it another way and found the opposite, so scientists are still arguing.",
+          "visual": "cells microscope",
+          "visual2": "brain cells",
+          "clips": [
+            "pb:362487",
+            "pb:29155",
+            "pb:250975"
+          ]
+        },
+        {
+          "text": "One of the waste products the brain has to clear is called beta amyloid. It is a protein that builds up in the brains of people with Alzheimer's disease.",
+          "visual": "alzheimer brain",
+          "visual2": "elderly person",
+          "clips": [
+            "pb:6840",
+            "pb:143567"
+          ]
+        },
+        {
+          "text": "In 2018, a study in humans found that just one night without sleep raised the level of beta amyloid in parts of the brain.",
+          "visual": "brain pet scan",
+          "visual2": "medical imaging",
+          "clips": [
+            "pb:119670",
+            "pb:49809"
+          ]
+        },
+        {
+          "text": "Sleep loss also changes your emotions. In a 2007 study, people who missed one night of sleep had a fear and emotion centre called the amygdala that reacted about 60 percent more to upsetting pictures.",
+          "visual": "angry person",
+          "visual2": "stressed person",
+          "clips": [
+            "pb:61299",
+            "pb:44637"
+          ]
+        },
+        {
+          "text": "The parts of the brain that normally calm that reaction were less connected to it.",
+          "visual": "calm water",
+          "visual2": "brain connection",
+          "clips": [
+            "pb:111083"
+          ]
+        },
+        {
+          "text": "That is why a short night can make small problems feel huge. Your brain is still running, but the brakes are weaker.",
+          "visual": "car brakes",
+          "visual2": "stress",
+          "clips": [
+            "pb:129427",
+            "pb:28176"
+          ]
+        },
+        {
+          "text": "So the brain seems to use sleep to calm its emotions, and perhaps to clean itself. Which brings us back to Randy. How did he come out fine?",
+          "visual": "stress",
+          "visual2": "car brakes",
+          "clips": [
+            "pb:84373"
+          ]
+        }
+      ]
     },
     {
-     "text": "Randy wanted to prove that bad things did not happen if you went without sleep. But there was real concern that he might never be the same again.",
-     "visual": "stethoscope",
-     "visual2": "doctor listening heart"
+      "heading": "The final answer",
+      "lines": [
+        {
+          "text": "When Randy Gardner finally slept, his brain did something clever. It did not try to pay back every lost hour. After the first long sleep, the next night was only about ten and a half hours.",
+          "visual": "peaceful sleep",
+          "visual2": "dark bedroom"
+        },
+        {
+          "text": "Instead, his recovery sleep held extra deep sleep and extra dreaming sleep. It is as if the brain went straight for the kinds of sleep it had missed most.",
+          "visual": "sleeping woman",
+          "visual2": "man sleeping bed"
+        },
+        {
+          "text": "After about four days, he was functioning normally again.",
+          "visual": "morning sunlight",
+          "visual2": "waking up"
+        },
+        {
+          "text": "Decades later, though, he said he had developed serious insomnia, and he blamed the experiment for it.",
+          "visual": "night window",
+          "visual2": "sleepless",
+          "clips": [
+            "pb:40797"
+          ]
+        },
+        {
+          "text": "And remember the microsleeps. Even during his famous record, his brain was likely stealing tiny naps he could not control.",
+          "visual": "asleep at desk",
+          "visual2": "yawning"
+        },
+        {
+          "text": "That is the real answer to the question in the title. You cannot truly stop sleeping. If you try, your brain will grab sleep in seconds, whether you are in a glass booth, in a classroom, or behind the wheel.",
+          "visual": "car night",
+          "visual2": "highway lights",
+          "clips": [
+            "pb:12128",
+            "pb:296169"
+          ]
+        },
+        {
+          "text": "And your brain wants a lot of it. Most adults need seven to nine hours a night, and teenagers need even more.",
+          "visual": "alarm clock",
+          "visual2": "teen sleeping",
+          "clips": [
+            "pb:8503",
+            "pb:151295"
+          ]
+        },
+        {
+          "text": "Sleep is also when the brain sorts the day. Studies show that people remember new skills and facts better after a night of sleep than after the same number of hours awake.",
+          "visual": "student studying",
+          "visual2": "piano practice",
+          "clips": [
+            "pb:4953",
+            "pb:250873"
+          ]
+        },
+        {
+          "text": "So the next time you are tempted to scroll for one more hour, think about what is waiting for you on the other side.",
+          "visual": "phone night",
+          "visual2": "scrolling phone",
+          "clips": [
+            "pb:169445",
+            "pb:61704"
+          ]
+        },
+        {
+          "text": "A night shift crew that calms your emotions, saves your day to memory, and may even wash your brain.",
+          "visual": "sleeping peacefully",
+          "visual2": "night stars"
+        },
+        {
+          "text": "It only works if you turn off the lights and let it in.",
+          "visual": "night stars",
+          "visual2": "sleeping peacefully",
+          "clips": [
+            "pb:120483"
+          ]
+        }
+      ]
     }
-   ]
-  },
-  {
-   "heading": "Eleven days awake",
-   "lines": [
-    {
-     "text": "But the doctor saw something else. Randy became moody. He had trouble concentrating, and his short term memory began to fail.",
-     "visual": "tired eyes",
-     "visual2": "blurry vision"
-    },
-    {
-     "text": "And it got stranger. Ross also reported paranoia, and hallucinations. Randy was seeing things that were not there.",
-     "visual": "foggy street",
-     "visual2": "dark shadow"
-    },
-    {
-     "text": "On the eleventh day, he was asked to start at one hundred and keep taking away seven. He got as far as sixty five, and stopped.",
-     "visual": "numbers on blackboard",
-     "visual2": "calculator"
-    },
-    {
-     "text": "They asked him why he had stopped. He said he had forgotten what he was doing.",
-     "visual": "confused man",
-     "visual2": "person forgetting"
-    },
-    {
-     "text": "In January 1964, after about 264 hours, he finally went to sleep. He had stayed awake for eleven days.",
-     "visual": "sleeping teenager",
-     "visual2": "bed"
-    },
-    {
-     "text": "He then slept for almost fifteen hours, and woke up feeling like his normal self.",
-     "visual": "morning sunlight",
-     "visual2": "waking up"
-    },
-    {
-     "text": "So did his brain fully recover? And why did it seem to cope so well, when others did not?",
-     "visual": "waking up",
-     "visual2": "morning sunlight"
-    }
-   ]
-  },
-  {
-   "heading": "The man in the glass booth",
-   "lines": [
-    {
-     "text": "Five years before Randy, a famous New York radio host named Peter Tripp tried something similar for charity.",
-     "visual": "radio studio",
-     "visual2": "microphone"
-    },
-    {
-     "text": "In 1959, he stayed awake for 201 hours, much of it in a glass booth in Times Square, while doctors watched him.",
-     "visual": "times square",
-     "visual2": "glass booth"
-    },
-    {
-     "text": "He kept broadcasting every day. But after a few days, he started seeing things that were not there.",
-     "visual": "radio host",
-     "visual2": "hallucination"
-    },
-    {
-     "text": "The visions began after about seventy two hours. He also became depressed. Eventually, he stopped making sense.",
-     "visual": "dark shadow",
-     "visual2": "clock night"
-    },
-    {
-     "text": "For the last 66 hours, the scientists and doctors around him gave him drugs to help him stay awake.",
-     "visual": "doctor injection",
-     "visual2": "hospital"
-    },
-    {
-     "text": "The two stories are very different. Randy was seventeen and took no stimulants. Tripp was thirty two, on air every day, and on drugs near the end. That makes it hard to say what the lost sleep alone did to him.",
-     "visual": "two portraits",
-     "visual2": "comparison"
-    },
-    {
-     "text": "Sleep researchers learned an important lesson. People respond to sleep loss very differently, and no record attempt is truly safe.",
-     "visual": "sleep lab",
-     "visual2": "research notes"
-    },
-    {
-     "text": "Today, Guinness World Records no longer accepts attempts to stay awake, because of the health risks.",
-     "visual": "stop sign",
-     "visual2": "gold trophy"
-    },
-    {
-     "text": "Both men also showed a hidden problem. As the days went by, they were not truly awake the whole time. What was going on?",
-     "visual": "trophy",
-     "visual2": "record book"
-    }
-   ]
-  },
-  {
-   "heading": "The brain takes over",
-   "lines": [
-    {
-     "text": "Sleep researchers have noticed something important about people who stay awake for too long. They keep slipping into very short moments of sleep.",
-     "visual": "eyes closing",
-     "visual2": "head nodding"
-    },
-    {
-     "text": "They are called microsleeps. They can last just a few seconds, and they can happen even while your eyes are open.",
-     "visual": "open eyes",
-     "visual2": "blank stare"
-    },
-    {
-     "text": "During a microsleep, your brain stops taking in the world. You do not see the road. You do not hear the teacher. And afterwards, you often do not know it happened.",
-     "visual": "driving at night",
-     "visual2": "classroom"
-    },
-    {
-     "text": "Wait. This is the dangerous part. The brain does not ask permission. If you push it too far, it takes sleep by force.",
-     "visual": "danger sign",
-     "visual2": "warning light"
-    },
-    {
-     "text": "Long distance drivers know this feeling. The lines on the road start to blur, your head drops, and a moment later you jerk awake with no memory of the last stretch of road.",
-     "visual": "road lines",
-     "visual2": "truck driver"
-    },
-    {
-     "text": "So what makes you sleepy in the first place? Part of the answer is a chemical called adenosine.",
-     "visual": "chemistry molecule",
-     "visual2": "brain chemistry"
-    },
-    {
-     "text": "While you are awake, adenosine slowly builds up in your brain. The more there is, the stronger the pressure to sleep.",
-     "visual": "hourglass",
-     "visual2": "filling glass"
-    },
-    {
-     "text": "Sleep clears it away. That is why you wake up feeling fresh, at least on a good night.",
-     "visual": "sunrise",
-     "visual2": "morning stretch"
-    },
-    {
-     "text": "Caffeine works by blocking the brain's adenosine receptors. It does not remove the tiredness. It hides it for a while.",
-     "visual": "coffee cup",
-     "visual2": "espresso"
-    },
-    {
-     "text": "In 2000, researchers in Australia measured how sleep loss affects people compared to alcohol.",
-     "visual": "australia city",
-     "visual2": "research lab"
-    },
-    {
-     "text": "After 17 to 19 hours awake, people did as badly on some tests as they did with a blood alcohol level of 0.05 percent, or even worse.",
-     "visual": "drunk driving",
-     "visual2": "breathalyzer"
-    },
-    {
-     "text": "That is the same as staying up from seven in the morning until about midnight or two at night.",
-     "visual": "night clock",
-     "visual2": "late night city"
-    },
-    {
-     "text": "So on some tasks, a very long day can slow you down as much as alcohol does. But what happens if sleep loss goes on for weeks?",
-     "visual": "late night city",
-     "visual2": "night clock"
-    }
-   ]
-  },
-  {
-   "heading": "What happened to the rats",
-   "lines": [
-    {
-     "text": "In the 1980s, a researcher at the University of Chicago named Allan Rechtschaffen ran one of the most disturbing experiments in sleep science.",
-     "visual": "university building",
-     "visual2": "laboratory"
-    },
-    {
-     "text": "Rats were placed on a small disc above a shallow pool of water. Every time a rat fell asleep, the disc turned, and the rat had to move to avoid getting wet.",
-     "visual": "lab rat",
-     "visual2": "water tank"
-    },
-    {
-     "text": "Control rats got the same movement but could sleep in between. Only the test rats lost almost all of their sleep.",
-     "visual": "rats cage",
-     "visual2": "laboratory animals"
-    },
-    {
-     "text": "Over the following weeks, the sleepless rats ate more and more food, but they still lost weight.",
-     "visual": "rat eating",
-     "visual2": "weight scale"
-    },
-    {
-     "text": "Their bodies seemed to be burning energy faster than they could take it in. Their body temperature went down, and their fur and skin got worse.",
-     "visual": "rat close up",
-     "visual2": "thermometer snow"
-    },
-    {
-     "text": "Within 11 to 32 days, all of the sleepless rats in one study had died, or were so close to death that they were put down. The researchers found no physical cause of death in their bodies.",
-     "visual": "empty cage",
-     "visual2": "sad lab"
-    },
-    {
-     "text": "One suspicion was that without sleep, the rats could no longer control their body heat.",
-     "visual": "question mark",
-     "visual2": "microscope lab"
-    },
-    {
-     "text": "Humans can suffer something similar, though it is extremely rare. There is a disease called fatal familial insomnia.",
-     "visual": "hospital bed",
-     "visual2": "medical scan"
-    },
-    {
-     "text": "It was first described in 1986, by doctors in Italy. A faulty protein slowly damages a part of the brain called the thalamus, which helps control sleep.",
-     "visual": "brain model",
-     "visual2": "family photo"
-    },
-    {
-     "text": "Patients lose the ability to sleep normally. Over months, their health falls apart, and the disease is fatal.",
-     "visual": "hospital room",
-     "visual2": "medical monitor"
-    },
-    {
-     "text": "Pause on that. Sleep is not a luxury that we add on top of life. For those rats, it was as necessary as food.",
-     "visual": "dinner table",
-     "visual2": "sleeping cat"
-    },
-    {
-     "text": "But why? What is the brain doing at night that is so important it cannot be skipped?",
-     "visual": "sleeping cat",
-     "visual2": "dinner table"
-    }
-   ]
-  },
-  {
-   "heading": "The night shift in your brain",
-   "lines": [
-    {
-     "text": "For a long time, scientists had a puzzle. Most of the body uses a system called the lymphatic system to clear out waste.",
-     "visual": "human body",
-     "visual2": "medical illustration"
-    },
-    {
-     "text": "But inside the brain itself, nobody could find one. So how does it clean itself?",
-     "visual": "brain illustration",
-     "visual2": "brain model"
-    },
-    {
-     "text": "In 2013, a team led by Maiken Nedergaard at the University of Rochester published an answer in the journal Science.",
-     "visual": "science journal",
-     "visual2": "research paper"
-    },
-    {
-     "text": "Working with mice, they had found that fluid flows through the brain along channels around blood vessels, and seems to flush waste away.",
-     "visual": "blood vessels",
-     "visual2": "flowing water"
-    },
-    {
-     "text": "They had named it the glymphatic system a year earlier. And here is the surprise. In their mice, it was far more active during sleep than when they were awake.",
-     "visual": "night sky",
-     "visual2": "sleeping mouse"
-    },
-    {
-     "text": "During sleep, the spaces between brain cells grew by about 60 percent, letting fluid wash through more easily. But in 2024, a team in London measured it another way and found the opposite, so scientists are still arguing.",
-     "visual": "cells microscope",
-     "visual2": "brain cells"
-    },
-    {
-     "text": "One of the waste products the brain has to clear is called beta amyloid. It is a protein that builds up in the brains of people with Alzheimer's disease.",
-     "visual": "alzheimer brain",
-     "visual2": "elderly person"
-    },
-    {
-     "text": "In 2018, a study in humans found that just one night without sleep raised the level of beta amyloid in parts of the brain.",
-     "visual": "brain pet scan",
-     "visual2": "medical imaging"
-    },
-    {
-     "text": "Sleep loss also changes your emotions. In a 2007 study, people who missed one night of sleep had a fear and emotion centre called the amygdala that reacted about 60 percent more to upsetting pictures.",
-     "visual": "angry person",
-     "visual2": "stressed person"
-    },
-    {
-     "text": "The parts of the brain that normally calm that reaction were less connected to it.",
-     "visual": "calm water",
-     "visual2": "brain connection"
-    },
-    {
-     "text": "That is why a short night can make small problems feel huge. Your brain is still running, but the brakes are weaker.",
-     "visual": "car brakes",
-     "visual2": "stress"
-    },
-    {
-     "text": "So the brain seems to use sleep to calm its emotions, and perhaps to clean itself. Which brings us back to Randy. How did he come out fine?",
-     "visual": "stress",
-     "visual2": "car brakes"
-    }
-   ]
-  },
-  {
-   "heading": "The final answer",
-   "lines": [
-    {
-     "text": "When Randy Gardner finally slept, his brain did something clever. It did not try to pay back every lost hour. After the first long sleep, the next night was only about ten and a half hours.",
-     "visual": "peaceful sleep",
-     "visual2": "dark bedroom"
-    },
-    {
-     "text": "Instead, his recovery sleep held extra deep sleep and extra dreaming sleep. It is as if the brain went straight for the kinds of sleep it had missed most.",
-     "visual": "sleeping woman",
-     "visual2": "man sleeping bed"
-    },
-    {
-     "text": "After about four days, he was functioning normally again.",
-     "visual": "morning sunlight",
-     "visual2": "waking up"
-    },
-    {
-     "text": "Decades later, though, he said he had developed serious insomnia, and he blamed the experiment for it.",
-     "visual": "night window",
-     "visual2": "sleepless"
-    },
-    {
-     "text": "And remember the microsleeps. Even during his famous record, his brain was likely stealing tiny naps he could not control.",
-     "visual": "asleep at desk",
-     "visual2": "yawning"
-    },
-    {
-     "text": "That is the real answer to the question in the title. You cannot truly stop sleeping. If you try, your brain will grab sleep in seconds, whether you are in a glass booth, in a classroom, or behind the wheel.",
-     "visual": "car night",
-     "visual2": "highway lights"
-    },
-    {
-     "text": "And your brain wants a lot of it. Most adults need seven to nine hours a night, and teenagers need even more.",
-     "visual": "alarm clock",
-     "visual2": "teen sleeping"
-    },
-    {
-     "text": "Sleep is also when the brain sorts the day. Studies show that people remember new skills and facts better after a night of sleep than after the same number of hours awake.",
-     "visual": "student studying",
-     "visual2": "piano practice"
-    },
-    {
-     "text": "So the next time you are tempted to scroll for one more hour, think about what is waiting for you on the other side.",
-     "visual": "phone night",
-     "visual2": "scrolling phone"
-    },
-    {
-     "text": "A night shift crew that calms your emotions, saves your day to memory, and may even wash your brain.",
-     "visual": "sleeping peacefully",
-     "visual2": "night stars"
-    },
-    {
-     "text": "It only works if you turn off the lights and let it in.",
-     "visual": "night stars",
-     "visual2": "sleeping peacefully"
-    }
-   ]
-  }
- ],
- "sources": [
-  "Stanford University, William C. Dement on Randy Gardner (Dement, The Promise of Sleep, 1999)",
-  "Rechtschaffen, A. et al., Physiological correlates of prolonged sleep deprivation in rats, Science, 1983",
-  "Williamson, A. M. and Feyer, A. M., Occupational and Environmental Medicine, 2000",
-  "Xie, L. et al., Sleep drives metabolite clearance from the adult brain, Science, 2013",
-  "Miao, A. et al., Brain clearance is reduced during sleep and anesthesia, Nature Neuroscience, 2024",
-  "Shokri Kojori, E. et al., PNAS, 2018",
-  "Yoo, S. S. et al., The human emotional brain without sleep, Current Biology, 2007",
-  "Lugaresi, E. et al., Fatal familial insomnia, New England Journal of Medicine, 1986",
-  "Everson, C. A. et al., Sleep deprivation in the rat: III. Total sleep deprivation, Sleep, 1989",
-  "Sleep Advances, 2025 (PMC11983271), a sleep researcher on the Gardner vigil and recovery sleep",
-  "Hirshkowitz, M. et al., National Sleep Foundation sleep duration recommendations, Sleep Health, 2015",
-  "Wikipedia, Randy Gardner sleep deprivation experiment and Peter Tripp"
- ],
- "tags": [
-  "sleep",
-  "sleep deprivation",
-  "randy gardner",
-  "brain",
-  "what if",
-  "science explained",
-  "health"
- ],
- "alt_title": "A Teen Stayed Awake for 11 Days. Here's What Happened to His Brain"
+  ],
+  "sources": [
+    "Stanford University, William C. Dement on Randy Gardner (Dement, The Promise of Sleep, 1999)",
+    "Rechtschaffen, A. et al., Physiological correlates of prolonged sleep deprivation in rats, Science, 1983",
+    "Williamson, A. M. and Feyer, A. M., Occupational and Environmental Medicine, 2000",
+    "Xie, L. et al., Sleep drives metabolite clearance from the adult brain, Science, 2013",
+    "Miao, A. et al., Brain clearance is reduced during sleep and anesthesia, Nature Neuroscience, 2024",
+    "Shokri Kojori, E. et al., PNAS, 2018",
+    "Yoo, S. S. et al., The human emotional brain without sleep, Current Biology, 2007",
+    "Lugaresi, E. et al., Fatal familial insomnia, New England Journal of Medicine, 1986",
+    "Everson, C. A. et al., Sleep deprivation in the rat: III. Total sleep deprivation, Sleep, 1989",
+    "Sleep Advances, 2025 (PMC11983271), a sleep researcher on the Gardner vigil and recovery sleep",
+    "Hirshkowitz, M. et al., National Sleep Foundation sleep duration recommendations, Sleep Health, 2015",
+    "Wikipedia, Randy Gardner sleep deprivation experiment and Peter Tripp"
+  ],
+  "tags": [
+    "sleep",
+    "sleep deprivation",
+    "randy gardner",
+    "brain",
+    "what if",
+    "science explained",
+    "health"
+  ],
+  "alt_title": "A Teen Stayed Awake for 11 Days. Here's What Happened to His Brain"
 }

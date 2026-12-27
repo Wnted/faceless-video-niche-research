@@ -26,6 +26,7 @@ SHOTS = {
                "args": ["--scene", "planet_spin", "--planet", "saturn", "--speed", "0.5", "--cam=-4.5,-8,1.6;3.5,-7,2.4;0,0,0;50"]},
     "black_hole": {"shows": "A black hole with a glowing orange disk of gas turning around it", "args": ["--scene", "black_hole", "--speed", "0.5"]},
     "stars": {"shows": "A slow flight through a field of stars, a faint blue haze behind", "args": ["--scene", "starfield_fly", "--speed", "0.08"]},
+    "meteors": {"shows": "A meteor shower over a tree line with the Milky Way behind (drawn, not a photo)", "drawn_by": "tools/make_meteors.py"},  # not a Blender scene: no "args"
 }
 
 
