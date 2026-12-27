@@ -7,6 +7,7 @@ on:
       models: {description: "JSON list, names from tools/llm_server.sh (-think, -mid = lets it think longer)", default: '["qwen9"]'}
       parts: {description: "JSON list of machines per model", default: "[0]"}
       of: {description: "how many machines the lines are split over", default: "1"}
+      how: {description: "run = the model looks for the proof, prove = the writer brings it", default: "prove"}
       limit: {description: "at most so many lines per machine, 0 = all", default: "0"}
 permissions: {contents: read}   # GitHub's own free models are dead: on 27 December 2026 every request answered only the text OK
 jobs:
@@ -49,14 +50,14 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix: {model: "${{ fromJSON(inputs.models) }}", part: "${{ fromJSON(inputs.parts) }}"}
-    env: {MODEL: "${{ matrix.model }}", PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", LIMIT: "${{ inputs.limit }}", GH_TOKEN: "${{ github.token }}"}
+    env: {MODEL: "${{ matrix.model }}", PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", LIMIT: "${{ inputs.limit }}", HOW: "${{ inputs.how }}", GH_TOKEN: "${{ github.token }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {name: pages, path: .cache/pages}
       - run: pip install -q requests lxml pypdf cryptography
       - run: bash tools/llm_server.sh "${MODEL%%-*}"
-      - run: python tools/fact_judge_llm.py run "$MODEL" "$PART" "$OF" "out-$MODEL-$PART.json" "$LIMIT"
+      - run: python tools/fact_judge_llm.py "$HOW" "$MODEL" "$PART" "$OF" "out-$MODEL-$PART.json" "$LIMIT"
       - if: always()
         run: grep -E "eval time|error|slot launch" llm/server.log | tail -8 | cut -c1-200
       - if: always()
