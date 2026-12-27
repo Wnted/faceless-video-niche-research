@@ -5,43 +5,43 @@
  "hook": "Driving to the Sun would take about 171 years.",
  "hook_text": "171 YEARS",
  "pattern": "what_if",
- "hook_visual": "car driving highway toward sun",
+ "hook_visual": "highway sunset",
  "claim": "Driving nonstop to the Sun at 100 kilometers an hour would take about 171 years, while sunlight makes the trip in about eight minutes",
  "lines": [
   {
    "text": "The Sun is about 150 million kilometers from Earth.",
-   "visual": "sun from space",
-   "visual2": "earth and sun from space",
+   "visual": "sun",
+   "visual2": "earth space",
    "label": "150 MILLION KM"
   },
   {
    "text": "At a steady 100 kilometers an hour, with no stops at all, that is about 171 years behind the wheel.",
-   "visual": "car driving highway sunset",
-   "visual2": "speedometer 100 km h",
+   "visual": "car highway",
+   "visual2": "speedometer",
    "label": "171 YEARS"
   },
   {
    "text": "Sunlight makes the same trip in about eight minutes.",
-   "visual": "sunlight rays from space",
-   "visual2": "sunrise over earth from orbit",
+   "visual": "sun rays",
+   "visual2": "sunrise",
    "label": "8 MINUTES"
   },
   {
-   "text": "NASA's Parker Solar Probe swings past the Sun at about 700,000 kilometers an hour.",
-   "visual": "parker solar probe spacecraft",
-   "visual2": "spacecraft near sun",
+   "text": "At its closest, NASA's Parker Solar Probe races around the Sun at about 700,000 kilometers an hour.",
+   "visual": "space probe",
+   "visual2": "sun",
    "label": "700,000 KM/H"
   },
   {
    "text": "At that speed, the whole trip from Earth would take only about nine days.",
-   "visual": "spacecraft flying toward sun",
-   "visual2": "calendar pages flipping",
+   "visual": "rocket launch",
+   "visual2": "calendar",
    "label": "9 DAYS"
   },
   {
-   "text": "And its shield faces up to about 1,377 degrees Celsius. Your car would not.",
-   "visual": "parker solar probe heat shield",
-   "visual2": "sun surface close up",
+   "text": "And its shield can take nearly 1,377 degrees Celsius. Your car has nothing like that.",
+   "visual": "fire flames",
+   "visual2": "car",
    "label": "1,377 C"
   }
  ],
@@ -115,7 +115,13 @@
  },
  "fact_check": {
   "date": "2026-12-27",
-  "pass": 1,
-  "changed": []
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "the 700,000 km/h is now said to be the speed at closest approach",
+   "the shield 'can take nearly 1,377 degrees' (what it withstands), not 'faces up to'",
+   "unproved 'your car would not' replaced",
+   "search words made simple"
+  ]
  }
 }

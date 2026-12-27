@@ -1,0 +1,122 @@
+{
+ "id": "363",
+ "topic": "the human body",
+ "title": "Is Mount Everest Too Tall for Humans?",
+ "hook": "Everest is almost too tall for humans.",
+ "hook_text": "ALMOST TOO TALL",
+ "pattern": "what_if",
+ "hook_visual": "mount everest",
+ "claim": "The air on Everest's summit is so thin that it sits close to the limit of what a human can climb without bottled oxygen",
+ "lines": [
+  {
+   "text": "The air on top is so thin that early studies said nobody could reach it without bottled oxygen.",
+   "visual": "snowy mountain peak",
+   "visual2": "oxygen mask"
+  },
+  {
+   "text": "Then, in May 1978, Reinhold Messner and his partner did exactly that.",
+   "visual": "mountain climber",
+   "visual2": "climber snow summit",
+   "label": "MAY 1978"
+  },
+  {
+   "text": "But the air pressure up there keeps changing. The lowest recorded on a climb without oxygen support is 329 millibars.",
+   "visual": "storm clouds mountain",
+   "visual2": "barometer",
+   "label": "329 MILLIBARS"
+  },
+  {
+   "text": "In February 1993, it fell to an estimated 309. Nobody is known to have climbed it without oxygen in air that thin.",
+   "visual": "snow storm mountain",
+   "visual2": "empty snowy mountain",
+   "label": "309 MILLIBARS"
+  },
+  {
+   "text": "For a very fit climber without bottled oxygen, researchers put the limit at about 302. That day, the air was only 2.3 percent above it.",
+   "visual": "exhausted hiker",
+   "visual2": "mount everest",
+   "label": "2.3 PERCENT"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "lowest estimated summit pressure 309 hPa against an estimated limit of 302 hPa: (309 - 302) / 302 x 100 = 2.3 percent",
+  "also": [],
+  "calc": [
+   {
+    "sum": "(309 - 302) / 302 * 100",
+    "gives": 2.32,
+    "unit": "percent above the limit"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "iScience 2020, Into Thick(er) Air? Oxygen Availability on Mount Everest",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7756134/",
+   "lines": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Notes and Records of the Royal Society, Experimental physiology, Everest and oxygen",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607278/",
+   "lines": [
+    2
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Frontiers in Physiology 2021, Death Zone Weather Extremes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8287323/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "Everest's summit is so close to the limits of human physiology that the earliest of these studies concluded it could not be reached without climbers breathing bottled oxygen (; )."
+  ],
+  "1": [
+   "Everest's summit is so close to the limits of human physiology that the earliest of these studies concluded it could not be reached without climbers breathing bottled oxygen (; )."
+  ],
+  "2": [
+   "It was only when Reinhold Messner and Peter Habeler summited on May 8, 1978 without supplemental oxygen (an “oxygenless ascent” hereafter) that the highest point on Earth was confirmed as within reach of human physiology.",
+   "Then, in May 1978, Peter Habeler and Reinhold Messner did exactly that."
+  ],
+  "3": [
+   "A BP of 329 hPa is the lowest recorded for any ascent of Everest unsupported by oxygen (; )."
+  ],
+  "4": [
+   "the minimum pressure event in February 1993 (309 hPa) would result in a VO2 max 15.9% lower still",
+   "A BP of 329 hPa is the lowest recorded for any ascent of Everest unsupported by oxygen (; )."
+  ],
+  "5": [
+   "The 302 hPa value we applied is representative of very fit mountaineers, with a sea level VO2 max of approximately 57 mL kg^−1 min^−1",
+   "the minimum pressure event in February 1993 (309 hPa) would result in a VO2 max 15.9% lower still",
+   "We also highlight that, although we used 302 hPa as the lower limit for an oxygenless ascent, variability in individuals' aerobic fitness means that this threshold is not static."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "Only source (Eos) does not open here: every line moved to the study behind it (iScience 2020, PMC7756134) and two more pages that open",
+   "177 people since 1979 dropped: the count stops in 2019 and is outdated (about 226 now)",
+   "hook, title and claim changed to the limit itself, which the study states",
+   "the 302 hPa limit now said to hold for very fit climbers, and the 309 hPa as an estimate for one day in February 1993, not 'the thinnest air days'",
+   "hectopascals spoken as millibars (the same unit)",
+   "search words made simple",
+   "third reader: last line said 'Everest was 2.3 percent above' the limit, which sounds like height; it is the air pressure, and the limit is for climbing without bottled oxygen: both now said"
+  ]
+ }
+}

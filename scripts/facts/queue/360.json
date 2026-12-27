@@ -1,0 +1,112 @@
+{
+ "id": "360",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Is the Ocean Salty?",
+ "hook": "Ocean salt could bury all land 500 feet deep.",
+ "hook_text": "500 FEET OF SALT",
+ "pattern": "why_question",
+ "hook_visual": "salt flats",
+ "claim": "The ocean is salty mainly because rain wears down rocks on land and rivers carry the dissolved salts to the sea",
+ "lines": [
+  {
+   "text": "By some estimates, spread over all the land, it would stand about as tall as a 40-story building.",
+   "visual": "skyscraper",
+   "visual2": "salt pile",
+   "label": "40 STORIES"
+  },
+  {
+   "text": "In the sea, that salt is only about 3.5 percent of the weight. A 10 kilogram bucket of seawater holds about 350 grams.",
+   "visual": "water bucket",
+   "visual2": "sea salt",
+   "label": "3.5 PERCENT"
+  },
+  {
+   "text": "So where did it come from? Mostly from rocks on land. Rain picks up carbon dioxide from the air, which makes it slightly acidic.",
+   "visual": "rain",
+   "visual2": "rocks",
+   "label": "ROCKS ON LAND"
+  },
+  {
+   "text": "That rain breaks down the rocks and carries away their dissolved salts and minerals.",
+   "visual": "stream rocks",
+   "visual2": "waterfall"
+  },
+  {
+   "text": "Rivers bring them to the ocean. Sea life uses up many of them, but others stay, and build up over time.",
+   "visual": "river",
+   "visual2": "ocean waves"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "3.5 percent of 10 kg = 10 x 1000 g x 35 / 1000 = 350 g of salt",
+  "also": [],
+  "calc": [
+   {
+    "sum": "10 * 1000 * 35 / 1000",
+    "gives": 350,
+    "unit": "grams of salt in 10 kg of seawater"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NOAA National Ocean Service, Why is the ocean salty?",
+   "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+   "lines": [
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "USGS Water Science School, Why is the ocean salty?",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+   "lines": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "By some estimates, if the salt in the ocean could be removed and spread evenly over the Earth's land surface it would form a layer more than 500 feet (166 meters) thick, about the height of a 40-story office building (Source: NOAA)."
+  ],
+  "1": [
+   "By some estimates, if the salt in the ocean could be removed and spread evenly over the Earth's land surface it would form a layer more than 500 feet (166 meters) thick, about the height of a 40-story office building (Source: NOAA)."
+  ],
+  "2": [
+   "Stated in another way, about 3.5 percent of the weight of seawater comes from the dissolved salts."
+  ],
+  "3": [
+   "Rocks on land are the major source of salts dissolved in seawater.",
+   "The rain that falls on the land contains some dissolved carbon dioxide from the surrounding air.",
+   "This causes the rainwater to be slightly acidic due to carbonic acid."
+  ],
+  "4": [
+   "The rain physically erodes the rock and the acids chemically break down the rocks and carries salts and minerals along in a dissolved state as ions."
+  ],
+  "5": [
+   "The ions in the runoff are carried to the streams and rivers and then to the ocean.",
+   "Many of the dissolved ions are used by organisms in the ocean and are removed from the water.",
+   "Others are not used up and are left for long periods of time where their concentrations increase over time."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "hook was a plain statement, now the 500 feet of salt; the explanation comes at the end",
+   "'Rivers bring it all' is now 'bring them', and 'some of it' is now 'many of them' as on the USGS page",
+   "label CARBONIC ACID removed: the line never says it",
+   "3.5 percent no longer credited to USGS, it stands on the NOAA page",
+   "search words made simple",
+   "third reader: line 1 opened flat ('That is by some estimates') and never said the salt is spread over the land; now it does"
+  ]
+ }
+}

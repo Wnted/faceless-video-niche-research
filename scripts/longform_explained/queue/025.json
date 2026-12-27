@@ -112,7 +112,7 @@
      "visual2": "small island"
     },
     {
-     "text": "You breathe in. Nothing smells wrong. And less than half a minute later, you are on the floor.",
+     "text": "You breathe in, and you look at the view. And less than half a minute later, you are on the ground.",
      "visual": "breathing deeply",
      "visual2": "blurred vision"
     },
@@ -122,12 +122,12 @@
      "visual2": "dark sky"
     },
     {
-     "text": "When people breathed pure nitrogen in a test, they passed out after 17 to 20 seconds. That is only four or five breaths.",
+     "text": "When people breathed pure nitrogen in a test, they passed out after 17 to 20 seconds. At a normal pace, that is only four or five breaths.",
      "visual": "warning sign",
      "visual2": "alarm light"
     },
     {
-     "text": "Your body does fight. You breathe harder and harder, but there is nothing in this air to find.",
+     "text": "Your body does fight. You breathe harder and harder, but there is almost no oxygen to find.",
      "visual": "falling down",
      "visual2": "ocean waves"
     },
@@ -142,7 +142,7 @@
    "heading": "The billion boring years",
    "lines": [
     {
-     "text": "Then tiny living things in the water learned to make oxygen from sunlight. Around 2.4 billion years ago, it began to stay in the air.",
+     "text": "Some of those tiny living things learned to make oxygen with sunlight. Nobody is sure when. But around 2.4 billion years ago, the oxygen began to stay in the air.",
      "visual": "sunlight underwater",
      "visual2": "green algae"
     },
@@ -182,17 +182,17 @@
      "visual2": "frozen landscape"
     },
     {
-     "text": "The Earth has frozen over, almost completely. Even at the equator, the average on land may be 40 degrees below zero.",
+     "text": "The Earth has frozen over, almost completely. In one computer model, the land at the equator is 40 degrees below zero on average.",
      "visual": "antarctica",
      "visual2": "iceberg"
     },
     {
-     "text": "And the air does not help. By one model, the oxygen fell again as the ice came, to less than a tenth of today. That is far worse than the top of Everest.",
+     "text": "And the air does not help. By another model, the oxygen fell again as the ice came, to less than a tenth of today. That is far worse than the top of Everest.",
      "visual": "mountain climber snow",
      "visual2": "mount everest"
     },
     {
-     "text": "So it is like standing higher than any mountain on Earth, in a T-shirt, and you are also at the beach.",
+     "text": "So it is like standing higher than any mountain on Earth, in a T-shirt, and you are also at the beach. We give you less than a minute.",
      "visual": "frozen beach",
      "visual2": "snow storm"
     },
@@ -227,7 +227,7 @@
      "visual2": "mountain aerial"
     },
     {
-     "text": "People have lived for two years at about that height. You would have a headache, you would be out of breath, and you could get very sick. But you would probably still be there in the evening.",
+     "text": "Miners in Chile have lived for up to two years at about that height. You would have a headache, you would be out of breath, and you could get very sick. But you would probably still be there in the evening.",
      "visual": "mountain village",
      "visual2": "sunset sea"
     },
@@ -237,7 +237,7 @@
      "visual2": "starry sky"
     },
     {
-     "text": "Look behind you, though. There are no trees, no grass and no flowers. The land is almost bare rock.",
+     "text": "Look behind you, though. There are no trees, no grass and no flowers. The land is almost bare.",
      "visual": "rocky desert",
      "visual2": "bare mountain"
     },
@@ -277,7 +277,7 @@
      "visual2": "lightning storm"
     },
     {
-     "text": "And you have company. There is a relative of the dragonfly here with wings more than two feet across. And a kind of millipede that grew longer than a tall man.",
+     "text": "And you have company. There is a relative of the dragonfly here with wings more than two feet across. And a relative of the millipede that grew longer than a tall man.",
      "visual": "dragonfly",
      "visual2": "millipede"
     },
@@ -307,7 +307,7 @@
      "visual2": "desert storm"
     },
     {
-     "text": "Giant eruptions in Siberia are pouring out gas. By one estimate, the carbon dioxide in the air has gone up about six times.",
+     "text": "Giant eruptions in Siberia are pouring out gas. By one estimate, there is now about six times as much carbon dioxide in the air as before.",
      "visual": "lava eruption",
      "visual2": "smoke rising"
     },
@@ -357,7 +357,7 @@
      "visual2": "asteroid impact"
     },
     {
-     "text": "After that, by one model, almost no sunlight reaches the ground for more than a year. And far from the equator, it stays freezing for three to four years.",
+     "text": "After that, by one model, almost no sunlight reaches the ground for more than a year. And halfway between the equator and the poles, it stays freezing for three to four years.",
      "visual": "dark sky",
      "visual2": "snow falling"
     },
@@ -377,7 +377,7 @@
      "visual2": "snow landscape"
     },
     {
-     "text": "The world is about 11 degrees Fahrenheit colder than before we began to burn coal. The sea is about 440 feet lower than now, because all that water sits on the land as ice.",
+     "text": "The world is about 11 degrees Fahrenheit colder than it was before we built factories. The sea is about 440 feet lower than now, because all that water sits on the land as ice.",
      "visual": "iceberg",
      "visual2": "low tide beach"
     },
@@ -412,7 +412,7 @@
      "visual2": "fireworks"
     },
     {
-     "text": "When can we be fairly sure that you could breathe? Old charcoal tells us. Since about 420 million years ago, there has been enough oxygen for fire.",
+     "text": "When can we be fairly sure that you could breathe? Old charcoal tells us. For about 420 million years, there has been enough oxygen for fire.",
      "visual": "burning wood",
      "visual2": "charcoal"
     },
@@ -443,12 +443,10 @@
   "Death by nitrogen anoxia: on the integrated physiology of human execution (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11215468/",
   "NASA Science, Earth facts: https://science.nasa.gov/earth/facts/",
   "Design and conduct of Caudwell Xtreme Everest (2010): https://pmc.ncbi.nlm.nih.gov/articles/PMC2988011/",
-  "Wikipedia, Death zone: https://en.wikipedia.org/wiki/Death_zone",
   "Krause et al., Stepwise oxygenation of the Paleozoic atmosphere (2018): https://pmc.ncbi.nlm.nih.gov/articles/PMC6172248/",
   "Krause et al., Extreme variability in atmospheric oxygen levels in the late Precambrian (2022): https://pmc.ncbi.nlm.nih.gov/articles/PMC9565794/",
   "The timescale of forming Earth's earliest water ocean in the Hadean Eon (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13870052/",
   "The Emergence of an Urable Earth (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13608292/",
-  "Wikipedia, Carbon dioxide: https://en.wikipedia.org/wiki/Carbon_dioxide",
   "Catling and Zahnle, The Archean atmosphere (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912/",
   "Korenaga, Was There Land on the Early Earth? (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8623345/",
   "Olson et al., Earth: Atmospheric Evolution of a Habitable Planet (2018): https://arxiv.org/pdf/1803.05967",
@@ -457,18 +455,14 @@
   "Hoffman et al., Snowball Earth climate dynamics (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351/",
   "Large equatorial seasonal cycle during Marinoan snowball Earth (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC7269644/",
   "Low oxygen but dynamic marine redox conditions permitted the Cambrian Radiation (2025): https://pmc.ncbi.nlm.nih.gov/articles/PMC11759046/",
-  "Wikipedia, Effects of high altitude on humans: https://en.wikipedia.org/wiki/Effects_of_high_altitude_on_humans",
-  "Wikipedia, Evolutionary history of plants: https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
   "Evidence for coal forest refugia in the Pennsylvanian tropical lowlands (2014): https://pmc.ncbi.nlm.nih.gov/articles/PMC4226648/",
   "Delayed fungal evolution did not cause the Paleozoic peak in coal production (2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC4780611/",
   "The impact of fire on the Late Paleozoic Earth system (2015): https://pmc.ncbi.nlm.nih.gov/articles/PMC4585212/",
   "Palaeozoic giant dragonflies were hawker predators (2018): https://pmc.ncbi.nlm.nih.gov/articles/PMC6092361/",
-  "Wikipedia, Arthropleura: https://en.wikipedia.org/wiki/Arthropleura",
   "Habitability at the edge of the redox boundary during the Permian-Triassic mass extinction (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13087033/",
   "Six-fold increase of atmospheric pCO2 during the Permian-Triassic mass extinction (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8035180/",
   "Benton, Hyperthermal-driven mass extinctions (2018): https://pmc.ncbi.nlm.nih.gov/articles/PMC6127390/",
   "Stanley, Estimates of the magnitudes of major marine mass extinctions (2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC5081622/",
-  "Wikipedia, Cretaceous: https://en.wikipedia.org/wiki/Cretaceous",
   "Bardeen et al., climate change at the Cretaceous-Paleogene boundary (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5594694/",
   "Estimating maximum bite performance in Tyrannosaurus rex (2012): https://pmc.ncbi.nlm.nih.gov/articles/PMC3391458/",
   "The fast and the frugal: limb lengthening in theropod dinosaurs (2020): https://pmc.ncbi.nlm.nih.gov/articles/PMC7220109/",
@@ -477,7 +471,14 @@
   "Glacial CO2 drawdown by plankton metabolic balance (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13812070/",
   "Lambeck et al., Sea level and global ice volumes from the Last Glacial Maximum (2014): https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/",
   "The evolution of modern human brain shape (2018): https://pmc.ncbi.nlm.nih.gov/articles/PMC5783678/",
-  "Earliest land plants created modern levels of atmospheric oxygen (2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC5024600/"
+  "Earliest land plants created modern levels of atmospheric oxygen (2016): https://pmc.ncbi.nlm.nih.gov/articles/PMC5024600/",
+  "Death Zone Weather Extremes Mountaineers Have Experienced (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8287323/",
+  "Carbon dioxide poisoning: a literature review (2017): https://pmc.ncbi.nlm.nih.gov/articles/PMC5380556/",
+  "Impact of High Altitude on Cardiovascular Health (2021): https://pmc.ncbi.nlm.nih.gov/articles/PMC8197622/",
+  "The timescale of early land plant evolution (2018): https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938/",
+  "Bring me the head of Arthropleura (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11463269/",
+  "Diversity in obscurity: fossil flowers and the early history of angiosperms (2010): https://pmc.ncbi.nlm.nih.gov/articles/PMC2838257/",
+  "Head anatomy and phylogenomics show the Carboniferous giant Arthropleura belonged to a millipede-centipede group (2024): https://pmc.ncbi.nlm.nih.gov/articles/PMC11463278/"
  ],
  "evidence": [
   {
@@ -502,7 +503,7 @@
   },
   {
    "at": "1/4",
-   "url": "https://en.wikipedia.org/wiki/Death_zone",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8287323/",
    "access": "opened"
   },
   {
@@ -540,7 +541,7 @@
   },
   {
    "at": "2/5",
-   "url": "https://en.wikipedia.org/wiki/Carbon_dioxide",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380556/",
    "access": "opened"
   },
   {
@@ -678,12 +679,12 @@
   },
   {
    "at": "6/4",
-   "url": "https://en.wikipedia.org/wiki/Effects_of_high_altitude_on_humans",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8197622/",
    "access": "opened"
   },
   {
    "at": "6/6",
-   "url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938/",
    "access": "opened"
   },
   {
@@ -718,12 +719,17 @@
   },
   {
    "at": "7/5",
-   "url": "https://en.wikipedia.org/wiki/Arthropleura",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11463269/",
+   "access": "opened"
+  },
+  {
+   "at": "7/5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11463278/",
    "access": "opened"
   },
   {
    "at": "7/7",
-   "url": "https://en.wikipedia.org/wiki/Evolutionary_history_of_plants",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2838257/",
    "access": "opened"
   },
   {
@@ -771,7 +777,7 @@
   },
   {
    "at": "9/1",
-   "url": "https://en.wikipedia.org/wiki/Cretaceous",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2838257/",
    "access": "opened"
   },
   {
@@ -866,8 +872,8 @@
  ],
  "fact_check": {
   "date": "2026-12-27",
-  "pass": 1,
-  "by": "third agent, rewritten lines and sources read again",
+  "pass": 2,
+  "by": "third agent, every changed line and number opened again",
   "changed": [
    "3/2: the page behind 0 to 40 C could not be opened; now what the Archean page says; was \"There is sea almost everywhere, and very little land. On average it is somewhere between freezing and a hot summer day.\"",
    "3/4: one millionth was only on a page that could not be opened; two opened pages say below 0.001 percent; was \"There is no oxygen. Less than one millionth of what we have now.\"",
@@ -918,8 +924,24 @@
    "third check, description: follows 3/5; was \"Step through a door into nine moments of Earth's past, in the clothes you are wearing now. For most of the history of our planet you would pass out after one or two breaths, on a beach that looks perfectly nice. We walk from the first hot ocean to the ice age, with the air, the heat and the animals of each time, and find the first evening you could have watched. The numbers for old air come from rocks and are still debated.\"",
    "third check, thumb_text: follows 3/5; was \"TWO BREATHS\"",
    "third check, insight: 420 instead of 430 million years; was \"Earth 4,540 million years = 365 days; first charcoal, so enough oxygen, 430 million years ago: 430 / 4,540 x 365 = 34.6 days before the end = 27 November\"",
-   "third check, 9/4: the opened page says 10 km on the Yucatan peninsula, not at least, and nothing about the sea; was \"But the real danger here is the calendar. One day, a rock at least six miles wide falls into the sea near Mexico.\""
+   "third check, 9/4: the opened page says 10 km on the Yucatan peninsula, not at least, and nothing about the sea; was \"But the real danger here is the calendar. One day, a rock at least six miles wide falls into the sea near Mexico.\"",
+   "last check, 3/3: no page says how that air smells, and there is no floor outdoors; was \"You breathe in. Nothing smells wrong. And less than half a minute later, you are on the floor.\"",
+   "last check, 3/5: the page counts the breaths at a normal pace, more if you breathe harder, which 3/6 says you do; was \"When people breathed pure nitrogen in a test, they passed out after 17 to 20 seconds. That is only four or five breaths.\"",
+   "last check, 3/6: 3/4 says almost none, not none; was \"Your body does fight. You breathe harder and harder, but there is nothing in this air to find.\"",
+   "last check, 4/1: they may have made oxygen already 3 billion years ago, so \"then\" had the order wrong; was \"Then tiny living things in the water learned to make oxygen from sunlight. Around 2.4 billion years ago, it began to stay in the air.\"",
+   "last check, 5/2: the number is a model result, said now; was \"The Earth has frozen over, almost completely. Even at the equator, the average on land may be 40 degrees below zero.\"",
+   "last check, 5/3: follows 5/2; was \"And the air does not help. By one model, the oxygen fell again as the ice came, to less than a tenth of today. That is far worse than the top of Everest.\"",
+   "last check, 5/4: the only stop without a time, our guess, same air as stop three; was \"So it is like standing higher than any mountain on Earth, in a T-shirt, and you are also at the beach.\"",
+   "last check, 6/4: a paper instead of Wikipedia: up to two years, near 6,000 m; was \"People have lived for two years at about that height. You would have a headache, you would be out of breath, and you could get very sick. But you would probably still be there in the evening.\"",
+   "last check, 6/6: \"bare rock\" stood on no page; was \"Look behind you, though. There are no trees, no grass and no flowers. The land is almost bare rock.\"",
+   "last check, 7/5: two papers put it beside the millipedes, not among them; was \"And you have company. There is a relative of the dragonfly here with wings more than two feet across. And a kind of millipede that grew longer than a tall man.\"",
+   "last check, 8/2: six-fold, 426 to 2,507; \"gone up six times\" can be heard as seven-fold; was \"Giant eruptions in Siberia are pouring out gas. By one estimate, the carbon dioxide in the air has gone up about six times.\"",
+   "last check, 9/5: the page says middle latitudes, not far from the equator; was \"After that, by one model, almost no sunlight reaches the ground for more than a year. And far from the equator, it stays freezing for three to four years.\"",
+   "last check, 10/2: the page compares with preindustrial times; people burned coal long before; was \"The world is about 11 degrees Fahrenheit colder than before we began to burn coal. The sea is about 440 feet lower than now, because all that water sits on the land as ice.\"",
+   "last check, 11/2: the two agents had 420 and 430; both are true with \"at least\"; was \"When can we be fairly sure that you could breathe? Old charcoal tells us. Since about 420 million years ago, there has been enough oxygen for fire.\"",
+   "last check, sources: all seven Wikipedia pages replaced by papers that were opened (1/4, 2/5, 6/4, 6/6, 7/5, 7/7, 9/1)",
+   "reading of the last check, 11/2: the opened page (PMC5024600) puts charcoal at 420 to 400 million years, so \"at least 420\" said more than it, and 11/3 counts with 420; was \"When can we be fairly sure that you could breathe? Old charcoal tells us. For at least 420 million years, there has been enough oxygen for fire.\""
   ],
-  "note": "The papers on pmc.ncbi.nlm.nih.gov do open through NCBI's own service (src/fact_pages.py), so the lines that the second agent moved to Wikipedia stand on papers again. How long a person lasts at each stop is our own guess, and the script says so. Oxygen estimates differ a lot between papers, said in 1/6. Older charcoal than 420 million years has been reported, but no page with it opened; 11/2 does not say oldest. Wikipedia stays for 1/4 (the death zone), 2/5 (carbon dioxide), 6/4, 6/6, 7/5 (the millipede), 7/7 and 9/1 (the flowers), page opened."
+  "note": "The papers on pmc.ncbi.nlm.nih.gov open through NCBI's own service (src/fact_pages.py). How long a person lasts at each stop is our own guess, and the script says so; only 17 to 20 seconds in air without oxygen is measured. Oxygen estimates differ a lot between papers, said in 1/6. Charcoal of 430 million years has been reported (Glasspool and Gastaldo 2022, seen only as a search excerpt, the pages are blocked here), so 11/2 stays at about 420, the oldest number on an opened page. The 40 below zero in 5/2 is a model of the later of the two snowball times, about 635 million years ago."
  }
 }

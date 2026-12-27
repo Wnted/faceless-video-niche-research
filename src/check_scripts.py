@@ -349,7 +349,9 @@ def main():
     if CH == "facts":
         print_unpinned(files); import visual_gate
         held = {f.stem: w for f in files if (w := visual_gate.hold(d := json.loads(f.read_text(encoding="utf-8"))) or visual_gate.unpicked(d))}
-        if held: print("held back from posting (not an error, src/visual_gate.py): " + "; ".join(f"{k}: {w}" for k, w in held.items()))
+        bare = [k for k, w in held.items() if "picked by eye" in w]
+        if bare: print(f"{len(bare)} wait for clips picked by eye (not an error, tools/clip_candidates.py): {', '.join(bare)}")
+        if len(held) > len(bare): print("held back from posting (not an error, src/visual_gate.py): " + "; ".join(f"{k}: {w}" for k, w in held.items() if k not in bare))
     parked = list((QUEUE.parent / "parked").glob("*.json")) if CH == "facts" else []  # their ids are taken too
     ids = [int(f.stem) for f in files + waiting + sorted(DONE.glob("*.json")) + parked if f.stem.isdigit()]
     print(f"queue: {len(files)} scripts, " + (f"to_check: {len(waiting)}, " if CH == "facts" else "") + f"next free id: {max(ids, default=0) + 1:03d}, errors: {bad}")

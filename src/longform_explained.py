@@ -21,7 +21,7 @@ import numpy as np
 from PIL import ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
-import facts, thumbs, render as R
+import facts, thumbs, visual_gate, render as R
 from make_video import tts_factory
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,6 +75,7 @@ def pick(scripts, used, made, now):
     left = sorted((x for x in left if x[0] in ("open", "due")), key=lambda x: (x[1].get("order", 1000), x[1]["id"]))
     due = [s for g, s in left if g == "due"]
     if due: return min(due, key=lambda s: str(s.get("post_until") or "9999"))  # the window that closes first
+    left = [x for x in left if not visual_gate.unpicked_long(x[1])] or left  # searched clips often show the wrong thing: only when nothing else is left
     last = made[-1].get("style", "explained") if made else "scene"  # explained goes first
     return next((s for _, s in left if s.get("style", "explained") != last), left[0][1] if left else None)
 

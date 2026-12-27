@@ -2,40 +2,40 @@
  "id": "359",
  "topic": "space, Earth and extreme nature",
  "title": "What If You Stood on Venus?",
- "hook": "Venus's air squeezes like 930 meters of ocean.",
+ "hook": "Air on Venus squeezes like 930 meters of ocean.",
  "hook_text": "930 M UNDERWATER",
  "pattern": "what_if",
- "hook_visual": "venus planet surface",
+ "hook_visual": "venus planet",
  "claim": "Standing on the surface of Venus would mean pressure like 930 meters underwater and heat hot enough to melt lead",
  "lines": [
   {
    "text": "Step out onto the surface and the air presses down about 93 times harder than at sea level on Earth.",
-   "visual": "venus planet surface",
-   "visual2": "deep ocean water pressure",
+   "visual": "venus planet",
+   "visual2": "deep ocean",
    "label": "93 TIMES"
   },
   {
    "text": "So every square centimeter of your skin would feel about 93 kilograms pressing on it.",
-   "visual": "heavy weight pressing down",
-   "visual2": "hand skin close up",
+   "visual": "dumbbell weights",
+   "visual2": "hand skin",
    "label": "93 KG/CM2"
   },
   {
    "text": "And the ground is about 467 degrees Celsius, hot enough to melt lead.",
-   "visual": "molten lead melting",
-   "visual2": "venus volcano lava",
+   "visual": "molten metal",
+   "visual2": "lava",
    "label": "467 C"
   },
   {
-   "text": "Ten Soviet Venera probes made it to the surface. The longest survivor lasted two hours, the shortest just 23 minutes.",
-   "visual": "venera lander spacecraft",
-   "visual2": "soviet space probe",
-   "label": "2 HOURS MAX"
+   "text": "Ten Soviet probes made it to the surface. The longest survivor lasted about two hours, the shortest just 23 minutes.",
+   "visual": "space probe",
+   "visual2": "stopwatch",
+   "label": "ABOUT 2 HOURS"
   },
   {
-   "text": "Before they cooked, they sent photos of a dim, rocky land under a sky that is likely sulfur yellow.",
-   "visual": "venus surface venera photo",
-   "visual2": "venus planet yellow clouds"
+   "text": "Before they cooked, some sent back photos of a dim, rocky land under a sky that is likely sulfur yellow.",
+   "visual": "rocky desert",
+   "visual2": "yellow sky"
   }
  ],
  "insight": {
@@ -62,6 +62,14 @@
     5
    ],
    "checked": "opened"
+  },
+  {
+   "name": "NASA, Venus Rover Challenge winners",
+   "url": "https://www.nasa.gov/solar-system/nasas-venus-rover-challenge-winners-announced/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
   }
  ],
  "proof": {
@@ -80,7 +88,8 @@
   "4": [
    "The Soviet Union sent a series of probes to Venus between 1961 and 1984 as part of its Venera program (Venera is Russian for Venus).",
    "Ten probes made it to the surface, and a few functioned briefly after landing.",
-   "The longest survivor lasted two hours; the shortest, 23 minutes."
+   "The longest survivor lasted two hours; the shortest, 23 minutes.",
+   "The longest any spacecraft has survived on the surface of Venus is a little over two hours – a record set by the Soviet Union’s Venera 13 probe in 1981."
   ],
   "5": [
    "Photos they snapped before the landers cooked show a barren, dim, and rocky landscape, and a sky that is likely some shade of sulfur yellow."
@@ -88,7 +97,14 @@
  },
  "fact_check": {
   "date": "2026-12-27",
-  "pass": 1,
-  "changed": []
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "'Venera probes' is now 'Soviet probes': the ten landings include the two Vega landers",
+   "two hours is now 'about two hours' (Venera 13 lasted a little over two), and the label no longer says MAX",
+   "'they sent photos' is now 'some sent back photos'",
+   "hook wording smoother, same fact",
+   "search words made simple"
+  ]
  }
 }

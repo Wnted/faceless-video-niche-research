@@ -47,3 +47,13 @@ def test_next_script_takes_picked_clips_first_and_unpicked_only_when_nothing_els
         if len(skip) == len(list(q.glob("*.json"))): return  # everything is picked: nothing to test
     left = [json.loads(f.read_text(encoding="utf-8")) for f in q.glob("*.json") if f not in skip]
     assert all(G.unpicked(s) or G.hold(s) or not facts.second_checked(s) or facts.date_gate(s, dt.datetime.now(dt.timezone.utc)) not in ("due", "open") for s in left)
+
+
+def test_long_script_waits_until_its_clips_are_picked():
+    import datetime as dt, longform_explained as L
+    def long(i, order, *clips, **kw): return {"id": i, "order": order, "chapters": [{"lines": [{"text": "a", **({"clips": [c]} if c else {})} for c in clips]}], **kw}
+    bare, half, first = long("1", 1, "", "", ""), long("2", 2, "pb:1", "pb:2", ""), long("3", 3, "", "pb:1", "pb:2")
+    assert "3 of 3" in G.unpicked_long(bare) and G.unpicked_long(half) == "" and G.unpicked_long(first)  # the first line is the first frame
+    assert G.unpicked_long({**bare, "post_until": "2027-01-04"}) == ""
+    now = dt.datetime(2026, 12, 27, tzinfo=dt.timezone.utc)
+    assert L.pick([bare, half], [], [], now)["id"] == "2" and L.pick([bare, half], ["2"], [], now)["id"] == "1"

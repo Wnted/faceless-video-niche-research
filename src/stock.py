@@ -58,9 +58,9 @@ def facts_shorts(now):
 
 
 def explained(now):
-    import facts
+    import facts, visual_gate
     used = set(_json("state/longform_explained.json", {}).get("used", []))
-    ok = [s for s in _scripts("scripts/longform_explained/queue") if s["id"] not in used and ("fact_check" not in s or facts.second_checked(s))]
+    ok = [s for s in _scripts("scripts/longform_explained/queue") if s["id"] not in used and ("fact_check" not in s or facts.second_checked(s)) and not visual_gate.unpicked_long(s)]
     return walk(slots("longform-explained.yml", now), ok, facts.date_gate)
 
 

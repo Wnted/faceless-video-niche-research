@@ -57,7 +57,7 @@
      "visual2": "stretching rubber band"
     },
     {
-     "text": "Scientists really call this spaghettification. We say that you are lost when the stretch reaches ten times your normal weight. That limit is our own choice, and you will soon see why it hardly matters.",
+     "text": "Scientists really call this spaghettification. We say that you are lost when that difference reaches ten times the gravity on Earth. That limit is our own choice, and you will soon see why it hardly matters.",
      "visual": "spaghetti",
      "visual2": "weight scale"
     },
@@ -177,13 +177,13 @@
      "visual2": "falling through space"
     },
     {
-     "text": "And if you are tougher than we think? Say you can stand a hundred times your weight. Then you get even less. Only the last 0.03 seconds would hurt.",
+     "text": "And if you are tougher than we think? Say you can stand ten times more than that. Then it is over even faster. Only the last 0.03 seconds would hurt.",
      "visual": "strong athlete",
      "visual2": "stopwatch"
     },
     {
-     "text": "From the first gentle pull, as strong as hanging from a bar, to the very end, there are 0.3 seconds. That is one slow blink.",
-     "visual": "hanging from bar",
+     "text": "And when does the pulling start? Take the moment when the difference between your feet and your head is just as strong as the gravity on Earth. From there to the very end, there are 0.3 seconds. That is one slow blink.",
+     "visual": "feet dangling",
      "visual2": "eye blinking close up"
     },
     {
@@ -202,17 +202,17 @@
      "visual2": "telescope night"
     },
     {
-     "text": "One of them may sit in a huge ball of stars called Omega Centauri. Seven stars in its middle move so fast that something heavy seems to hold them.",
+     "text": "One of them may sit in a huge ball of stars called Omega Centauri. At least seven stars in its middle move so fast that something heavy seems to hold them.",
      "visual": "star cluster",
      "visual2": "stars moving"
     },
     {
-     "text": "If that is right, how heavy is it? One study said at least 8,200 Suns. A newer one says at least about twice that. Other astronomers still doubt it.",
+     "text": "If that is right, how heavy is it? One study said at least 8,200 Suns. A newer one says at least about twice that. But another team thinks it is not one black hole at all, but a crowd of dead stars.",
      "visual": "telescope night",
      "visual2": "astronomer"
     },
     {
-     "text": "At 8,200 Suns, its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.",
+     "text": "Say it is there, with 8,200 Suns. Its edge would be about 15,000 miles from the center. And our limit is reached at 22,000 miles. So you are lost just outside the door.",
      "visual": "earth from space",
      "visual2": "closed door"
     },
@@ -222,7 +222,7 @@
      "visual2": "writing equations"
     },
     {
-     "text": "And above that, the order changes. You cross the edge first, and only then does it begin to hurt. If the newer study is right, this one is already past that point.",
+     "text": "And above that, the order changes. You cross the edge first, and only then do you reach our limit. If the newer study is right, this one is already past that point.",
      "visual": "door opening",
      "visual2": "dark tunnel"
     },
@@ -277,7 +277,7 @@
    "heading": "The giants",
    "lines": [
     {
-     "text": "It gets stranger. In the galaxy M87, there is a black hole of six and a half billion Suns. It was the first one that we ever got a picture of.",
+     "text": "It gets stranger. In the galaxy M87, there is a black hole of about six and a half billion Suns. It was the first one that we ever got a picture of.",
      "visual": "galaxy",
      "visual2": "telescope dish array"
     },
@@ -287,7 +287,7 @@
      "visual2": "solar system"
     },
     {
-     "text": "Fall through that edge, and you have almost twelve hours until the center.",
+     "text": "Fall through that edge, and you have almost twelve hours until the center. A newer estimate makes it a bit lighter. Even then, you have almost ten.",
      "visual": "clock ticking",
      "visual2": "falling through space"
     },
@@ -352,7 +352,7 @@
      "visual2": "bright light"
     },
     {
-     "text": "And the one in our own galaxy? Very little falls in, and it gives off only about as much light as a hundred Suns. But a hundred Suns, from as close as our own Sun is, would still cook you.",
+     "text": "And the one in our own galaxy? Very little falls in, and it gives off no more light than a few hundred Suns. But even a hundred Suns, from as close as our own Sun is, would cook you.",
      "visual": "milky way",
      "visual2": "calm water"
     },
@@ -445,6 +445,7 @@
   "Wikipedia, Blinking: https://en.wikipedia.org/wiki/Blinking",
   "Häberle et al., Fast-moving stars around an intermediate-mass black hole in Omega Centauri (2024): https://arxiv.org/abs/2405.06015",
   "Goold et al., Improved constraints on the central black hole in Omega Centauri (2026): https://arxiv.org/abs/2612.17784",
+  "Bañares-Hernández et al., New constraints on the central mass contents of Omega Centauri from stellar kinematics and pulsar timing (2024): https://arxiv.org/abs/2408.00939",
   "The intermediate mass black hole in Omega Centauri: constraints on accretion from JWST (2025): https://arxiv.org/html/2511.20945v1",
   "NASA, animation sizes up the universe's biggest black holes: https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
   "GRAVITY Collaboration, mass distribution in the Galactic Centre (2022): https://arxiv.org/abs/2112.07478",
@@ -564,7 +565,7 @@
   },
   {
    "at": "4/6",
-   "calc": "a = 9.8 m/s2: (2/3) x sqrt(2/9.8) = 0.30 s"
+   "calc": "a = 9.8 m/s2: (2/3) x sqrt(2/9.8) = 0.30 s; a difference of 9.8 m/s2 between head and feet, not the force in the body (that is about 1/8 of it for an even rod)"
   },
   {
    "at": "4/6",
@@ -589,6 +590,11 @@
   {
    "at": "5/3",
    "url": "https://arxiv.org/abs/2612.17784",
+   "access": "opened"
+  },
+  {
+   "at": "5/3",
+   "url": "https://arxiv.org/abs/2408.00939",
    "access": "opened"
   },
   {
@@ -656,7 +662,12 @@
   },
   {
    "at": "7/3",
-   "calc": "6.57e-6 s x 6.5e9 = 42,700 s = 11.9 h (with NASA's newer 5.4 billion Suns 9.9 h, still more than the 8.5 h of air)"
+   "calc": "6.57e-6 s x 6.5e9 = 42,700 s = 11.9 h; with NASA's newer 5.4 billion Suns 9.9 h, still more than the 8.5 h of air"
+  },
+  {
+   "at": "7/3",
+   "url": "https://www.nasa.gov/universe/nasa-animation-sizes-up-the-universes-biggest-black-holes/",
+   "access": "opened"
   },
   {
    "at": "7/5",
@@ -711,7 +722,7 @@
   },
   {
    "at": "8/8",
-   "calc": "about 100 Suns of light at the distance Earth has from the Sun = 100 times sunlight, 136 kW/m2; from there the fall to the centre takes (2/3) x sqrt(r^3/(2GM)) = 1,140 s = 19 min"
+   "calc": "upper limit 1e36 erg/s / 3.83e33 = 260 Suns (the paper itself says about 100); about 100 Suns of light at the distance Earth has from the Sun = 100 times sunlight, 136 kW/m2; from there the fall to the centre takes (2/3) x sqrt(r^3/(2GM)) = 1,140 s = 19 min"
   },
   {
    "at": "8/9",
@@ -767,8 +778,8 @@
  ],
  "fact_check": {
   "date": "2026-12-27",
-  "pass": 1,
-  "by": "third agent, rewritten lines and sources read again",
+  "pass": 2,
+  "by": "third agent, every changed line and number opened again",
   "changed": [
    "5/1: NASA says numerous candidates, not a few; was \"Between the star size and the giants, there is a gap. Astronomers have only a few candidates for it.\"",
    "8/8: called the best choice with the lights on, but at 100 Suns it is far too bright to come near; was \"The one in our own galaxy is quiet, for now. Very little is falling in. It is still the best choice on the list.\"",
@@ -783,8 +794,18 @@
    "third check, 7/5: 40 billion stood only on Wikipedia; NASA says 66 billion and the most massive observed; was \"And then there is TON 618, one of the heaviest that we know. By one estimate, it is 40 billion Suns.\"",
    "third check, 7/6: 66 billion Suns: 5.0 days; was \"From its edge to its center, you would fall for three whole days.\"",
    "third check, 8/5: the light of TON 618 is now worked out from Shemmer et al. 2004; 100 trillion Suns is the safe floor, that is 158 light years; was \"So we did the math. Even from 160 light years away, it would look as bright as our Sun does in the sky.\"",
-   "third check, 8/6: follows 8/5; was \"At ten light years, it is about 260 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.\""
+   "third check, 8/6: follows 8/5; was \"At ten light years, it is about 260 times as strong as sunlight. That is much farther than the nearest star is from us, and you are already cooked.\"",
+   "last check, 1/6: our sum uses the difference in pull between head and feet, not the force in the body; was \"Scientists really call this spaghettification. We say that you are lost when the stretch reaches ten times your normal weight. That limit is our own choice, and you will soon see why it hardly matters.\"",
+   "last check, 4/5: same limit in the same words as 1/6, and \"even less\" sounded as if a tough person dies sooner; was \"And if you are tougher than we think? Say you can stand a hundred times your weight. Then you get even less. Only the last 0.03 seconds would hurt.\"",
+   "last check, 4/6: a difference of 1 g over the body stretches its middle with only an eighth of your weight, so it is not like hanging from a bar; was \"From the first gentle pull, as strong as hanging from a bar, to the very end, there are 0.3 seconds. That is one slow blink.\"",
+   "last check, 5/2: the December 2026 study counts ten; was \"One of them may sit in a huge ball of stars called Omega Centauri. Seven stars in its middle move so fast that something heavy seems to hold them.\"",
+   "last check, 5/3: says who doubts and why, from the 2024 pulsar study; was \"If that is right, how heavy is it? One study said at least 8,200 Suns. A newer one says at least about twice that. Other astronomers still doubt it.\"",
+   "last check, 5/6: just above 14,500 Suns the stretch at the edge is still almost 10 g, so it hurts before the edge; was \"And above that, the order changes. You cross the edge first, and only then does it begin to hurt. If the newer study is right, this one is already past that point.\"",
+   "last check, 7/1: estimates differ; was \"It gets stranger. In the galaxy M87, there is a black hole of six and a half billion Suns. It was the first one that we ever got a picture of.\"",
+   "last check, 7/3: NASA now uses 5.4 billion Suns, 9.9 hours; was \"Fall through that edge, and you have almost twelve hours until the center.\"",
+   "last check, 8/8: the paper gives an upper limit of 1e36 erg/s, which is 260 Suns, and calls it about 100; was \"And the one in our own galaxy? Very little falls in, and it gives off only about as much light as a hundred Suns. But a hundred Suns, from as close as our own Sun is, would still cook you.\"",
+   "reading of the last check, 4/6: \"the difference\" was last explained in 1/6, so a listener could not know which; was \"And when does the pulling start? Take the moment when the difference is just as strong as the gravity on Earth. From there to the very end, there are 0.3 seconds. That is one slow blink.\""
   ],
-  "note": "All sums done again in python by the third agent. Our own choices, said in the text: 10 g over 2 m, no spin. Omega Centauri is disputed (5/3). TON 618: 66 billion Suns is NASA's number, other estimates go from 40 to 70 billion. 6/5: NASA's film says 12.8 seconds from the edge until its camera is torn apart, because that camera orbits first and comes in near the speed of light; ours falls from rest far away, 4GM/3c3 = 28 seconds. Wikipedia stays for 1/1, 1/4, 1/6, 4/6, 6/4, 8/2 (the rubbing), 8/3 and the fading in 10/4, page opened, no record or debated number."
+  "note": "All sums done again in python by the third agent. Our own choices, said in the text: 10 g over 2 m, no spin. Omega Centauri is disputed (5/3). TON 618: 66 billion Suns is NASA's number, other estimates go from 40 to 70 billion. 6/5: NASA's film says 12.8 seconds from the edge until its camera is torn apart, because that camera orbits first and comes in near the speed of light; ours falls from rest far away, 4GM/3c3 = 28 seconds. Wikipedia stays for 1/1, 1/4, 1/6, 4/6, 6/4, 8/2 (the rubbing), 8/3 and the fading in 10/4, page opened, no record or debated number. Last check: M87 is 6.5 billion Suns by the EHT and 5.4 billion by NASA's animation page, both now in 7/3. 2408.00939 allows at most 6,000 Suns for one black hole in Omega Centauri."
  }
 }

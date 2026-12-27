@@ -85,6 +85,7 @@ def test_new_space_scripts_wait_until_checked():
 def test_real_queue_runs_in_the_planned_order():
     q = [json.loads(p.read_text(encoding="utf-8")) for p in L.QUEUE.glob("*.json")]
     q = [{k: v for k, v in s.items() if k != "fact_check"} for s in q if s["id"] in {"012", "005", "011", "019", "020", "021", "009", "022", "023"}]  # order once all are checked
+    for l in (l for s in q for c in s["chapters"] for l in c["lines"]): l["clips"] = l.get("clips") or ["pb:1"]  # ... and have picked clips (that lock: test_visual_gate.py)
     t0, used, got = dt.datetime(2026, 12, 24, 14, 17, tzinfo=dt.timezone.utc), [], []
     while (s := L.pick(q, used, S, t0)): used.append(s["id"]); got.append(s["id"])
     assert got == [i for i in ("019", "023", "020", "022", "012", "009", "005", "011") if i in {s["id"] for s in q}]  # 021 waits for its date
