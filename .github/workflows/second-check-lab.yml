@@ -3,20 +3,14 @@ name: second-check-lab
 on:
   workflow_dispatch:
     inputs:
-      cmd: {description: "probe, or arguments for tools/fact_judge_eval.py", default: "probe"}
-permissions: {contents: read, models: read}
+      cmd: {description: "probe = which open models can run here", default: "probe"}
+permissions: {contents: read}   # GitHub's own free models are dead: on 27 December 2026 every request answered only the text OK
 jobs:
   probe:
     if: inputs.cmd == 'probe'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: GitHub's own free models
-        env: {T: "${{ github.token }}"}
-        run: |
-          curl -s -m 20 -o cat.json -w 'catalog %{http_code}\n' https://models.github.ai/catalog/models || true
-          python3 -c "import json;d=json.load(open('cat.json'));print(len(d));[print(m['id'],m.get('rate_limit_tier')) for m in d]" || head -c 300 cat.json
-          curl -s -m 60 -w '\nanswer %{http_code}\n' https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $T" -H 'Content-Type: application/json' -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Say OK"}]}' | head -c 600 || true
       - name: Open models that can run on this machine
         run: |
           nproc; free -g | sed -n 2p; df -h / | tail -1; lscpu | grep -E 'Model name|avx512f' | cut -c1-100
