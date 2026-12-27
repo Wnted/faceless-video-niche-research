@@ -1,4 +1,4 @@
-import json, sys
+import datetime as dt, json, sys
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,3 +35,15 @@ def test_undated_short_waits_until_its_clips_are_picked():
     assert G.unpicked({**picked, "hook_clips": []})  # the first frame counts most
     assert G.unpicked({**bare, "post_until": "2027-01-04"}) == ""  # a dated script goes out before its window closes
     assert G.unpicked({**bare, "maps": {"m": {}}}) == ""  # drawn pictures have their own score, see hold()
+
+
+def test_next_script_takes_picked_clips_first_and_unpicked_only_when_nothing_else_is_left():
+    import facts
+    q = facts.ROOT / "scripts/facts/queue"; skip = []
+    while True:  # the real queue, slot after slot
+        p, sc = facts.next_script("facts", skip=tuple(skip))
+        if G.unpicked(sc): break
+        skip.append(p)
+        if len(skip) == len(list(q.glob("*.json"))): return  # everything is picked: nothing to test
+    left = [json.loads(f.read_text(encoding="utf-8")) for f in q.glob("*.json") if f not in skip]
+    assert all(G.unpicked(s) or G.hold(s) or not facts.second_checked(s) or facts.date_gate(s, dt.datetime.now(dt.timezone.utc)) not in ("due", "open") for s in left)

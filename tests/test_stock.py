@@ -6,7 +6,7 @@ sys.path.insert(0, str(REPO / "src"))
 import facts, stock
 
 NOW = dt.datetime(2026, 12, 30, 12, 0, tzinfo=dt.timezone.utc)   # a Wednesday
-OK = {"fact_check": {"pass": 2}}
+OK = {"fact_check": {"pass": 2}, "hook_clips": ["pb:1"], "lines": [{"text": "a", "clips": ["pb:2"]}]}
 
 
 def tree(tmp_path, monkeypatch, wf, cron, folder, scripts):
@@ -23,7 +23,7 @@ def test_slots_follow_the_cron_lines(tmp_path, monkeypatch):
 
 def test_facts_count_only_what_may_be_posted(tmp_path, monkeypatch):
     tree(tmp_path, monkeypatch, "produce-facts.yml", '{cron: "7 1 * * *"}, {cron: "7 16 * * *"}', "scripts/facts/queue",
-         [OK, OK, OK, {"fact_check": {"pass": 1}}, {}, {**OK, "maps": {"a": 1}}, {**OK, "post_until": "2026-12-29"}])
+         [OK, OK, OK, {"fact_check": {"pass": 1}}, {}, {**OK, "maps": {"a": 1}}, {**OK, "hook_clips": []}, {**OK, "post_until": "2026-12-29"}])
     n, day = stock.facts_shorts(NOW)
     assert n == 3 and day == dt.datetime(2027, 1, 1, 1, 7, tzinfo=dt.timezone.utc)
 

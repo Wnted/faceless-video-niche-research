@@ -56,7 +56,7 @@ def next_script(channel="facts", now=None, skip=()):
     if unchecked:
         print(f"skipped, no second fact check: {', '.join(unchecked)}", file=sys.stderr)
         scripts = [fs for fs in scripts if fs[0].name not in unchecked]
-    held = {f.name: why for f, sc in scripts if channel == "facts" and (why := visual_gate.hold(sc) or visual_gate.unpicked(sc))}
+    held = {f.name: why for f, sc in scripts if channel == "facts" and (why := visual_gate.hold(sc))}
     if held:
         print("skipped, " + "; ".join(f"{n}: {w}" for n, w in held.items()), file=sys.stderr)
         scripts = [fs for fs in scripts if fs[0].name not in held]
@@ -67,6 +67,9 @@ def next_script(channel="facts", now=None, skip=()):
     rest = {k for k, v in RF.failed_renders(ROOT, channel).items() if RF.resting(v, now, ends.get(k))}
     if rest: print(f"skipped, the render failed before: {', '.join(sorted(rest))}", file=sys.stderr)
     scripts = [fs for fs in scripts if fs[0].name not in rest] or scripts
+    bare = {f.name for f, sc in scripts if channel == "facts" and visual_gate.unpicked(sc)}  # only when nothing else is left: searched clips often show the wrong thing
+    if bare and len(bare) < len(scripts):
+        print(f"waiting, stock clips not picked by eye: {len(bare)} scripts", file=sys.stderr); scripts = [fs for fs in scripts if fs[0].name not in bare]
     due = [fs for fs in scripts if gates[fs[0]] == "due"]
     if due:  # the window that closes first wins
         return min(due, key=lambda fs: (_utc(fs[1].get("post_until")) or dt.datetime.max.replace(tzinfo=dt.timezone.utc), fs[0].name))
