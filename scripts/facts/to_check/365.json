@@ -1,0 +1,104 @@
+{
+ "id": "365",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Did Telegraph Paper Catch Fire in 1859?",
+ "hook": "In 1859, the Sun set telegraph paper on fire.",
+ "hook_text": "PAPER ON FIRE",
+ "pattern": "why_question",
+ "hook_visual": "old telegraph machine",
+ "claim": "A solar flare in 1859 caused the Carrington Event, the strongest geomagnetic storm on record, when sparks shocked telegraph operators and set their paper on fire",
+ "lines": [
+  {
+   "text": "A solar flare set off the strongest geomagnetic storm on record. It is called the Carrington Event.",
+   "visual": "solar flare close up",
+   "visual2": "sun eruption",
+   "label": "1859"
+  },
+  {
+   "text": "Telegraph systems around the world went haywire. Sparks shocked the operators.",
+   "visual": "old telegraph machine",
+   "visual2": "electric sparks close up",
+   "label": "SPARKS"
+  },
+  {
+   "text": "Before dawn the next day, auroras were seen as far south as Cuba and Hawaii, reportedly bright enough to read a newspaper.",
+   "visual": "aurora borealis night sky",
+   "visual2": "old newspaper close up",
+   "label": "AURORA IN CUBA"
+  },
+  {
+   "text": "In 1989, another flare's storm cut power from Hydro Quebec. Six million people sat in the dark for nine hours.",
+   "visual": "city blackout night",
+   "visual2": "power lines at night",
+   "label": "6 MILLION"
+  },
+  {
+   "text": "That adds up to 54 million hours of darkness, over 6,000 years for one person.",
+   "visual": "dark room candle",
+   "visual2": "clock time lapse",
+   "label": "54 MILLION HOURS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "6,000,000 people x 9 hours = 54,000,000 hours; 54,000,000 / 8,766 hours per year = 6,160 years, over 6,000 years",
+  "also": [],
+  "calc": [
+   {
+    "sum": "6 * 1e6 * 9",
+    "gives": 54000000,
+    "unit": "hours"
+   },
+   {
+    "sum": "54000000 / 8766",
+    "gives": 6160,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "proof": {
+  "0": [
+   "1, 1859, solar flare that triggered the event.",
+   "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
+  ],
+  "1": [
+   "The strongest geomagnetic storm on record is the Carrington Event, named for British astronomer Richard Carrington who observed the Sept.",
+   "1, 1859, solar flare that triggered the event."
+  ],
+  "2": [
+   "Telegraph systems worldwide went haywire.",
+   "Spark discharges shocked telegraph operators and set their telegraph paper on fire."
+  ],
+  "3": [
+   "Just before dawn the next day, skies all over Earth erupted in red, green, and purple auroras – the result of energy and particles from the Sun interacting with Earth’s atmosphere.",
+   "Reportedly, the auroras were so brilliant that newspapers could be read as easily as in daylight.",
+   "The auroras, or Northern Lights, were visible as far south as Cuba, the Bahamas, Jamaica, El Salvador, and Hawaii."
+  ],
+  "4": [
+   "Another solar flare on March 13, 1989, caused geomagnetic storms that disrupted electric power transmission from the Hydro Québec generating station in Canada, plunging 6 million people into darkness for 9 hours."
+  ],
+  "5": [
+   "Another solar flare on March 13, 1989, caused geomagnetic storms that disrupted electric power transmission from the Hydro Québec generating station in Canada, plunging 6 million people into darkness for 9 hours."
+  ]
+ },
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "changed": []
+ }
+}

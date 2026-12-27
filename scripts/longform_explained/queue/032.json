@@ -1,0 +1,487 @@
+{
+ "id": "032",
+ "order": 1000,
+ "title": "Why Is the Ocean Salty, and Why Can't You Drink It?",
+ "topic": "Earth",
+ "style": "explained",
+ "pattern": "why_question",
+ "hook_text": "SALT FROM ROCKS",
+ "thumb_text": "FROM THE ROCKS",
+ "thumb_subject": "quiz/water_wave",
+ "alt_title": "Where the Ocean's Salt Really Comes From",
+ "description": "Almost every culture has a story about why the sea is salty. The real answer starts with rain that eats rock. We follow the salt from mountains to rivers to the sea, down to hot vents in the seafloor, find out what is in a sip of seawater, why your kidneys lose against it, and how we turn the sea back into drinking water. Numbers from USGS and NOAA.",
+ "tags": [
+  "why is the ocean salty",
+  "ocean",
+  "sea salt",
+  "seawater",
+  "salinity",
+  "hydrothermal vents",
+  "desalination",
+  "drinking seawater",
+  "earth science",
+  "geology"
+ ],
+ "insight": {
+  "chapter": 4,
+  "line": 5,
+  "math": "35 parts in 1,000 = 3.5 percent; 10 kg x 1,000 g x 35 / 1,000 = 350 g of salt. Also 4/10: 1,101,117,147,000 gallons / 25 pounds = 44,044,685,880 = about 44 billion gallons per pound. Also 5/5: 35,000 / 1,000 = 35 times. Also 7/10: 588 / 50 = 11.8 = almost 12 times"
+ },
+ "hook": "Scoop up a glass of seawater and taste it, and you will spit it out. Rivers are fresh. Rain is fresh. So where does all that salt come from? The answer starts on land, high up in the mountains, with rain that slowly eats away at rock.",
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "note": "Written by writer run 52122725012. Lines from two NOAA and three USGS pages, read with src/fact_pages.py on 2026-12-27. NOAA puts chloride plus sodium at around 85 percent of dissolved ions, USGS at over 90: 4/2 gives both. 3/3: NOAA says the water is heated by magma; the line says hot rock. Own sums: 4/5 (insight), 4/10, 5/5, 7/10. The kidney lines follow NOAA's wording. Needs a second session."
+ },
+ "chapters": [
+  {
+   "heading": "An old question",
+   "lines": [
+    {
+     "text": "Oceans cover about 70 percent of Earth's surface. And about 97 percent of all the water on and in the Earth is salty.",
+     "visual": "ocean from space",
+     "visual2": "ocean waves aerial"
+    },
+    {
+     "text": "That is a lot of salty water on our planet.",
+     "visual": "ocean horizon",
+     "visual2": "ocean waves aerial"
+    },
+    {
+     "text": "Scientists call it saline water: water with a lot of dissolved salt. The best known salt is sodium chloride, the same salt you put on your food.",
+     "visual": "table salt close up",
+     "visual2": "salt shaker"
+    },
+    {
+     "text": "People have wondered about that salt for a very long time. Almost every culture has a folk story that explains how the oceans became salty.",
+     "visual": "old book illustration sea",
+     "visual2": "ancient ship painting"
+    },
+    {
+     "text": "Rivers and lakes taste fresh, and yet they keep flowing into the sea. So why does the sea taste so different?",
+     "visual": "lake shore calm",
+     "visual2": "river flowing into ocean aerial"
+    },
+    {
+     "text": "The US Geological Survey says the real answer is very simple. The salt in the ocean comes from rocks on land.",
+     "visual": "rocky mountain landscape",
+     "visual2": "rocks close up"
+    },
+    {
+     "text": "But the way it gets from a mountain into the sea is a slow and surprising trip.",
+     "visual": "mountain river valley",
+     "visual2": "river flowing into ocean aerial"
+    },
+    {
+     "text": "It starts with something you would never call salty: rain.",
+     "visual": "rain falling on rocks",
+     "visual2": "raindrops close up"
+    }
+   ]
+  },
+  {
+   "heading": "Rain that eats rock",
+   "lines": [
+    {
+     "text": "When rain falls through the air, it picks up a little carbon dioxide.",
+     "visual": "raindrops close up",
+     "visual2": "rain clouds"
+    },
+    {
+     "text": "That makes the rainwater slightly acidic. It now holds a weak acid called carbonic acid.",
+     "visual": "rain falling on rocks",
+     "visual2": "bubbles in water close up"
+    },
+    {
+     "text": "When it lands, the rain wears rock away by force. At the same time, the acid breaks rock down chemically.",
+     "visual": "rainwater flowing over rocks",
+     "visual2": "eroded rock stream"
+    },
+    {
+     "text": "The salts and minerals from the rock dissolve into the water. They travel as ions, tiny charged particles you cannot see.",
+     "visual": "clear stream water close up",
+     "visual2": "mineral crystals close up"
+    },
+    {
+     "text": "The runoff flows into streams, the streams flow into rivers, and the rivers flow into the ocean.",
+     "visual": "stream in forest",
+     "visual2": "river delta from above"
+    },
+    {
+     "text": "Rivers drain the whole landscape around them, so they gather this dissolved rock from huge areas of land.",
+     "visual": "river valley aerial",
+     "visual2": "river delta from above"
+    },
+    {
+     "text": "From space you can watch it happen. Satellites have photographed the Rio de la Plata in South America pouring mineral rich water into the Atlantic.",
+     "visual": "river mouth satellite view",
+     "visual2": "river flowing into ocean aerial"
+    },
+    {
+     "text": "In the ocean, many of these ions are used by sea life and removed from the water.",
+     "visual": "plankton under microscope",
+     "visual2": "coral reef close up"
+    },
+    {
+     "text": "But others are not used up. They stay for very long times, and their concentration grows.",
+     "visual": "ocean waves aerial",
+     "visual2": "sea salt crystals close up"
+    },
+    {
+     "text": "So the ocean is the end of the line. Water can leave it again. The salt mostly stays behind.",
+     "visual": "ocean horizon",
+     "visual2": "sea salt crystals close up"
+    }
+   ]
+  },
+  {
+   "heading": "Salt from below",
+   "lines": [
+    {
+     "text": "Rocks on land are the main source. But some salt comes up from the seafloor itself.",
+     "visual": "ocean floor",
+     "visual2": "deep sea vent"
+    },
+    {
+     "text": "On the crests of ocean ridges there are hydrothermal vents.",
+     "visual": "deep sea hydrothermal vent",
+     "visual2": "black smoker vent"
+    },
+    {
+     "text": "Ocean water seeps into cracks in the seafloor, where hot rock heats it up.",
+     "visual": "deep sea vent",
+     "visual2": "magma glowing"
+    },
+    {
+     "text": "The heat sets off chemical reactions. The water loses oxygen, magnesium and sulfates, and picks up metals like iron, zinc and copper from the rocks around it.",
+     "visual": "black smoker vent",
+     "visual2": "copper ore close up"
+    },
+    {
+     "text": "Then the hot water bursts back out through the vents, carrying those metals with it.",
+     "visual": "deep sea hydrothermal vent",
+     "visual2": "bubbles rising underwater"
+    },
+    {
+     "text": "By some estimates, the whole volume of the world's oceans could pass through these vent systems every 10 to 20 million years.",
+     "visual": "ocean from space",
+     "visual2": "deep sea vent"
+    },
+    {
+     "text": "But it is not a one way street. Some dissolved salts react with the rock of the ocean crust and are taken back out of the seawater.",
+     "visual": "ocean floor rocks",
+     "visual2": "deep sea vent"
+    },
+    {
+     "text": "Volcanoes that erupt under the sea add salt too. Seawater reacts with the hot rock and dissolves some of its minerals.",
+     "visual": "underwater volcano eruption",
+     "visual2": "lava meeting sea"
+    },
+    {
+     "text": "Underwater volcanoes add minerals too. In 2004, scientists near the Mariana Islands saw small white chimneys pouring out a cloudy white fluid near the top of an undersea volcano.",
+     "visual": "underwater volcano eruption",
+     "visual2": "bubbles rising underwater"
+    },
+    {
+     "text": "At the base of the East Flower Garden Bank, about 240 feet down, there is a brine seep: super salty water flowing out from under the seafloor.",
+     "visual": "brine pool deep sea",
+     "visual2": "underwater rov camera"
+    },
+    {
+     "text": "And in the Gulf of America, huge underground domes of salt add even more.",
+     "visual": "salt dome cave",
+     "visual2": "gulf coast aerial"
+    },
+    {
+     "text": "These salt domes are vast deposits that formed over geological timescales, and they are found under land and sea around the world.",
+     "visual": "salt dome cave",
+     "visual2": "salt mine tunnel"
+    }
+   ]
+  },
+  {
+   "heading": "What is in a sip",
+   "lines": [
+    {
+     "text": "So what exactly is dissolved in seawater?",
+     "visual": "glass of seawater",
+     "visual2": "ocean water close up"
+    },
+    {
+     "text": "Mostly two ions: chloride and sodium. Together they make table salt. NOAA puts them at around 85 percent of all the dissolved ions. The US Geological Survey says over 90.",
+     "visual": "table salt close up",
+     "visual2": "sea salt crystals close up"
+    },
+    {
+     "text": "Magnesium and sulfate make up about another 10 percent. Everything else comes in very small amounts.",
+     "visual": "mineral crystals close up",
+     "visual2": "chemistry lab"
+    },
+    {
+     "text": "On average, seawater holds about 35 parts of salt in every 1,000. That means about 3.5 percent of its weight is salt.",
+     "visual": "sea salt crystals close up",
+     "visual2": "ocean water close up"
+    },
+    {
+     "text": "Picture a bucket that holds 10 kilograms of seawater. About 350 grams of it would be salt.",
+     "visual": "bucket of seawater",
+     "visual2": "salt pile on table"
+    },
+    {
+     "text": "The saltiness is not the same everywhere. It changes with temperature, evaporation and rain.",
+     "visual": "ocean map salinity",
+     "visual2": "rain over ocean"
+    },
+    {
+     "text": "Scientists measure it with instruments lowered into the sea, which record the conductivity, temperature and depth of the water.",
+     "visual": "ctd rosette ocean instrument",
+     "visual2": "research ship at sea"
+    },
+    {
+     "text": "In general, the sea is less salty near the equator and the poles, and saltier at the middle latitudes.",
+     "visual": "globe equator line",
+     "visual2": "ocean from space"
+    },
+    {
+     "text": "And here is a strange bonus. A cubic mile of seawater holds about 120 million tons of salt, and it can hold up to 25 pounds of gold.",
+     "visual": "gold nugget close up",
+     "visual2": "ocean waves aerial"
+    },
+    {
+     "text": "Do not get your hopes up. A cubic mile holds about 1.1 trillion gallons. That is about 44 billion gallons of water for every pound of gold.",
+     "visual": "ocean horizon",
+     "visual2": "gold bar close up"
+    }
+   ]
+  },
+  {
+   "heading": "Mountains of salt",
+   "lines": [
+    {
+     "text": "How much salt is out there in total?",
+     "visual": "ocean from space",
+     "visual2": "salt flats aerial"
+    },
+    {
+     "text": "By some estimates, if you took all the salt out of the ocean and spread it evenly over the land, it would form a layer more than 500 feet, or 166 meters, thick.",
+     "visual": "salt flats aerial",
+     "visual2": "desert landscape aerial"
+    },
+    {
+     "text": "That is about the height of a 40 story office building.",
+     "visual": "tall office building",
+     "visual2": "city skyline"
+    },
+    {
+     "text": "Scientists measure saltiness in parts per million. Fresh water has less than 1,000 parts per million of dissolved salts.",
+     "visual": "glass of water",
+     "visual2": "stream in forest"
+    },
+    {
+     "text": "Ocean water has about 35,000. That is 35 times the limit for fresh water.",
+     "visual": "ocean water close up",
+     "visual2": "sea salt crystals close up"
+    },
+    {
+     "text": "For scale, 10,000 parts per million means 1 percent of the water's weight is salt.",
+     "visual": "salt pile on table",
+     "visual2": "glass of water"
+    },
+    {
+     "text": "Slightly salty water, between 1,000 and 3,000 parts per million, can still be useful. In Colorado, water with up to 2,500 is used to irrigate crops.",
+     "visual": "farm irrigation",
+     "visual2": "colorado farmland"
+    },
+    {
+     "text": "Salty water is not only in the sea. There is a lot of very salty water in the ground in the western United States.",
+     "visual": "desert landscape",
+     "visual2": "dry riverbed"
+    },
+    {
+     "text": "In New Mexico, about 75 percent of the groundwater is too salty for most uses without treatment.",
+     "visual": "new mexico desert",
+     "visual2": "water well"
+    },
+    {
+     "text": "Some of it may be left over from ancient seas that once covered the region. Some comes from rain that seeps down and dissolves salty minerals in the rock.",
+     "visual": "ancient sea illustration",
+     "visual2": "rock layers cliff"
+    },
+    {
+     "text": "Groundwater can flow underground for thousands of years, and over that time it can become as salty as ocean water.",
+     "visual": "underground water cave",
+     "visual2": "water well"
+    },
+    {
+     "text": "Salty water has its fans too. Some people fill their backyard pools with it, because it helps keep the water free of microbes.",
+     "visual": "backyard swimming pool",
+     "visual2": "pool water close up"
+    },
+    {
+     "text": "And then there is the Dead Sea, so salty and dense that it holds swimmers up like a mattress.",
+     "visual": "dead sea floating person",
+     "visual2": "dead sea shore salt"
+    }
+   ]
+  },
+  {
+   "heading": "Why you cannot drink it",
+   "lines": [
+    {
+     "text": "With so much water around us, why do we ever run short? Because seawater is the wrong quality, not the wrong amount.",
+     "visual": "ocean waves aerial",
+     "visual2": "dry cracked earth"
+    },
+    {
+     "text": "Drinking water that is too salty is dangerous to health, and it tastes bad. You would not brush your teeth with it, or water your tomatoes with it.",
+     "visual": "person spitting water",
+     "visual2": "tomato plants garden"
+    },
+    {
+     "text": "Your body does need salt. Your cells depend on it to keep their chemistry in balance. But too much sodium can be deadly.",
+     "visual": "salt shaker",
+     "visual2": "human cells under microscope"
+    },
+    {
+     "text": "When you eat salty food, you also drink water, and that dilutes the salt to a healthy level.",
+     "visual": "glass of water",
+     "visual2": "salty snack"
+    },
+    {
+     "text": "Seawater gives you both at once, and the salt wins. Its salt content is far higher than the human body can handle.",
+     "visual": "glass of seawater",
+     "visual2": "person drinking water"
+    },
+    {
+     "text": "When you drink seawater, your cells take in both the water and the salt.",
+     "visual": "human cells under microscope",
+     "visual2": "glass of seawater"
+    },
+    {
+     "text": "Here is the trap. Your kidneys can only make urine that is less salty than seawater.",
+     "visual": "kidney anatomy",
+     "visual2": "person drinking water"
+    },
+    {
+     "text": "So to get rid of all that extra salt, you would have to pass more water than you drank.",
+     "visual": "glass of water",
+     "visual2": "hourglass sand"
+    },
+    {
+     "text": "In the end, you would die of dehydration, while getting thirstier and thirstier.",
+     "visual": "thirsty person desert",
+     "visual2": "dry cracked earth"
+    },
+    {
+     "text": "Farmers face a similar problem. Salty water can harm crops and machines, and even cows will not drink it.",
+     "visual": "cows drinking water",
+     "visual2": "farm irrigation"
+    },
+    {
+     "text": "Some industries cannot use it either, because it damages their equipment.",
+     "visual": "factory machinery",
+     "visual2": "rusted metal pipes"
+    }
+   ]
+  },
+  {
+   "heading": "Turning the sea back into rain",
+   "lines": [
+    {
+     "text": "So people take the salt out. The process is called desalination, and it is used more and more around the world.",
+     "visual": "desalination plant",
+     "visual2": "water treatment plant"
+    },
+    {
+     "text": "The simplest way is to boil seawater, catch the steam and let it cool back into water.",
+     "visual": "boiling water steam",
+     "visual2": "water condensation"
+    },
+    {
+     "text": "Another way is reverse osmosis, where water is forced through a membrane that holds the salt back.",
+     "visual": "reverse osmosis membrane",
+     "visual2": "desalination plant"
+    },
+    {
+     "text": "Both cost a lot of energy and need big plants to be useful.",
+     "visual": "desalination plant aerial",
+     "visual2": "power plant"
+    },
+    {
+     "text": "But many dry regions have no rivers or lakes to draw from, and some underground water is growing saltier as it is pumped out.",
+     "visual": "dry desert landscape",
+     "visual2": "water well pump"
+    },
+    {
+     "text": "According to the International Desalination Association, more than 300 million people get their water from desalination plants.",
+     "visual": "desalination plant",
+     "visual2": "tap water glass"
+    },
+    {
+     "text": "The largest plant in North America, near San Diego, makes 50 million gallons of fresh water a day.",
+     "visual": "desalination plant san diego",
+     "visual2": "san diego coast aerial"
+    },
+    {
+     "text": "It serves about 110,000 customers, and its water costs about twice as much as water from other sources.",
+     "visual": "san diego coast aerial",
+     "visual2": "water bill"
+    },
+    {
+     "text": "In 2015, a few US states already supplied some public drinking water from treated seawater or salty groundwater.",
+     "visual": "tap water glass",
+     "visual2": "water treatment plant"
+    },
+    {
+     "text": "The largest in the world, Jebel Ali in Dubai, makes over 588 million gallons a day. That is almost 12 times as much.",
+     "visual": "dubai coast aerial",
+     "visual2": "desalination plant aerial"
+    },
+    {
+     "text": "But nature has been doing this for free all along. Evaporation from the sea is a giant solar desalination plant, and it gives us rain.",
+     "visual": "ocean evaporation sunlight",
+     "visual2": "rain clouds forming"
+    },
+    {
+     "text": "And that rain falls on rocks, picks up a little salt, and carries it back to the sea, where the trip began.",
+     "visual": "rain falling on rocks",
+     "visual2": "river flowing into ocean aerial"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "USGS Water Science School, Why is the ocean salty?: https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+  "NOAA National Ocean Service, Why is the ocean salty?: https://oceanservice.noaa.gov/facts/whysalty.html",
+  "USGS Water Science School, Saline water and salinity: https://www.usgs.gov/special-topics/water-science-school/science/saline-water-and-salinity",
+  "NOAA National Ocean Service, Can humans drink seawater?: https://oceanservice.noaa.gov/facts/drinksw.html",
+  "USGS Water Science School, Desalination: https://www.usgs.gov/special-topics/water-science-school/science/desalination"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/1, 1/2, 1/4, 1/6, 1/8, 2/1, 2/2, 2/3, 2/4, 2/5, 2/6, 2/7, 2/8, 2/9, 3/2, 3/3, 3/6, 3/7, 3/8, 3/9, 4/2, 4/4, 4/9, 4/10, 5/2, 5/3, 7/12",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+   "access": "opened"
+  },
+  {
+   "at": "2/8, 2/9, 3/1, 3/3, 3/4, 3/5, 3/9, 3/10, 3/11, 3/12, 4/2, 4/3, 4/4, 4/6, 4/8, 5/2",
+   "url": "https://oceanservice.noaa.gov/facts/whysalty.html",
+   "access": "opened"
+  },
+  {
+   "at": "1/3, 2/7, 5/4, 5/5, 5/6, 5/7, 5/8, 5/9, 5/10, 5/11, 5/12, 5/13, 6/1, 6/2, 6/10, 6/11",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/saline-water-and-salinity",
+   "access": "opened"
+  },
+  {
+   "at": "4/7, 6/3, 6/4, 6/5, 6/6, 6/7, 6/8, 6/9",
+   "url": "https://oceanservice.noaa.gov/facts/drinksw.html",
+   "access": "opened"
+  },
+  {
+   "at": "7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 7/7, 7/8, 7/9, 7/10, 7/11",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/desalination",
+   "access": "opened"
+  }
+ ]
+}

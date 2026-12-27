@@ -1,0 +1,515 @@
+{
+ "id": "030",
+ "order": 1000,
+ "title": "How a Sunbeam Escapes the Sun, and Why It Takes So Long",
+ "topic": "space",
+ "style": "explained",
+ "pattern": "journey",
+ "hook_text": "170,000 YEARS INSIDE",
+ "thumb_text": "170,000 YEARS",
+ "thumb_subject": "sun",
+ "alt_title": "The Sunlight on Your Skin Started Its Trip 170,000 Years Ago",
+ "description": "The light on your face left the Sun about eight minutes ago, but its energy set off much earlier. We follow it from the core, packed tighter than gold, through 170,000 years in the radiative zone, up through bubbles of plasma, past a crown that is hotter than the surface, and across 150 million kilometers to you. All numbers from NASA.",
+ "tags": [
+  "sun",
+  "sunlight",
+  "how the sun works",
+  "sun core",
+  "radiative zone",
+  "photosphere",
+  "corona",
+  "parker solar probe",
+  "space",
+  "astronomy"
+ ],
+ "insight": {
+  "chapter": 3,
+  "line": 7,
+  "math": "170,000 years x 365.25 x 24 x 60 = 89,413,200,000 minutes = about 89 billion; 89,413,200,000 / 8 = 11,176,650,000 = about 11 billion times longer. Also 3/5: 700,000 km / (170,000 x 365.25 x 24 hours) = 0.00047 km per hour = 0.47 meters per hour"
+ },
+ "hook": "Step outside on a sunny day and feel the warmth on your face. That light left the Sun about eight minutes ago. But its energy set off long before that. It spent about 170,000 years just getting out of the Sun. This is the story of that trip.",
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 1,
+  "note": "Written by writer run 52122725012. Every line is from the three NASA pages, read with src/fact_pages.py on 2026-12-27. Own sums: 3/5 (0.47 m per hour over the radius, a simplification: the path from core to the top of the convection zone is a bit shorter than the radius) and 3/7 (11 billion times, insight). Needs a second session."
+ },
+ "chapters": [
+  {
+   "heading": "Where the light is born",
+   "lines": [
+    {
+     "text": "The Sun is a huge ball of hydrogen and helium, held together by its own gravity.",
+     "visual": "sun from space",
+     "visual2": "sun surface close up"
+    },
+    {
+     "text": "It is about 4.5 billion years old, and it sits about 150 million kilometers from Earth.",
+     "visual": "earth and sun from space",
+     "visual2": "sunrise over earth from orbit"
+    },
+    {
+     "text": "Its diameter is about 1.4 million kilometers, roughly 100 times wider than Earth.",
+     "visual": "sun and earth size comparison",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "It is so big that it would take 1.3 million Earths to fill it.",
+     "visual": "sun and earth size comparison",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "It holds 99.8 percent of all the mass in our solar system. Its gravity keeps the planets, asteroids and comets in orbit around it.",
+     "visual": "solar system animation",
+     "visual2": "planets orbiting sun"
+    },
+    {
+     "text": "And still, NASA calls it only an average star in size. Stars up to 100 times larger have been found.",
+     "visual": "stars night sky",
+     "visual2": "star cluster telescope"
+    },
+    {
+     "text": "At its center is the core. It is about 138,000 kilometers thick, and it is the hottest part of the Sun.",
+     "visual": "sun interior diagram",
+     "visual2": "glowing plasma close up"
+    },
+    {
+     "text": "The temperature there tops 15 million degrees Celsius.",
+     "visual": "glowing plasma close up",
+     "visual2": "nuclear fusion animation"
+    },
+    {
+     "text": "That heat drives nuclear reactions. Hydrogen is fused to form helium, and those reactions power the Sun's heat and light.",
+     "visual": "nuclear fusion animation",
+     "visual2": "sun surface close up"
+    },
+    {
+     "text": "Every bit of light in this story starts right here.",
+     "visual": "sun surface close up",
+     "visual2": "sun rays"
+    }
+   ]
+  },
+  {
+   "heading": "Heavier than gold",
+   "lines": [
+    {
+     "text": "The core is not only hot. It is packed tight.",
+     "visual": "glowing plasma close up",
+     "visual2": "sun interior diagram"
+    },
+    {
+     "text": "Its density is about 150 grams per cubic centimeter.",
+     "visual": "gold bars close up",
+     "visual2": "lead weights"
+    },
+    {
+     "text": "That is about 8 times the density of gold, and about 13 times the density of lead.",
+     "visual": "gold bars close up",
+     "visual2": "lead ingot"
+    },
+    {
+     "text": "And yet it is not solid. The whole Sun is made of plasma, a super hot, electrically charged gas. NASA calls it a soup of ionized atoms.",
+     "visual": "sun plasma close up",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "It would take more than 330,000 Earths to match the mass of the Sun.",
+     "visual": "earth from space",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "All of that mass is pulled inward by gravity. So why does the Sun not collapse?",
+     "visual": "sun from space",
+     "visual2": "gravity animation"
+    },
+    {
+     "text": "Because the heat of the core creates pressure that pushes outward. That pressure holds up the Sun's gigantic mass.",
+     "visual": "sun surface close up",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "The energy made in the core has to get out through all of this. It cannot just fly straight out. NASA says it is carried outward by radiation.",
+     "visual": "sun rays",
+     "visual2": "sun interior diagram"
+    },
+    {
+     "text": "And the next layer is where the long wait begins.",
+     "visual": "sun surface close up",
+     "visual2": "hourglass sand"
+    }
+   ]
+  },
+  {
+   "heading": "Lost in the radiative zone",
+   "lines": [
+    {
+     "text": "Around the core lies a layer called the radiative zone.",
+     "visual": "sun interior diagram",
+     "visual2": "glowing plasma close up"
+    },
+    {
+     "text": "Here the radiation bounces around. It does not travel in a straight line.",
+     "visual": "light bouncing between mirrors",
+     "visual2": "glowing plasma close up"
+    },
+    {
+     "text": "Think of a pinball, knocked one way and then another, again and again.",
+     "visual": "pinball machine close up",
+     "visual2": "light bouncing between mirrors"
+    },
+    {
+     "text": "NASA says it takes about 170,000 years to get from the core to the top of the next layer, the convection zone.",
+     "visual": "sun interior diagram",
+     "visual2": "hourglass sand"
+    },
+    {
+     "text": "The Sun's radius is about 700,000 kilometers. Spread over 170,000 years, that is an average of less than half a meter an hour. About one step, every hour.",
+     "visual": "person walking slowly",
+     "visual2": "clock time lapse"
+    },
+    {
+     "text": "Light from the Sun reaches Earth in about eight minutes.",
+     "visual": "sunlight rays from space",
+     "visual2": "sunrise over earth from orbit"
+    },
+    {
+     "text": "Now compare the two. 170,000 years is roughly 89 billion minutes. Divide that by eight, and the slow part of the trip takes about 11 billion times longer than the fast part.",
+     "visual": "clock time lapse",
+     "visual2": "stars time lapse"
+    },
+    {
+     "text": "So almost all of a sunbeam's journey is spent inside the Sun, not on the way to you.",
+     "visual": "sunbeam through clouds",
+     "visual2": "sun surface close up"
+    }
+   ]
+  },
+  {
+   "heading": "Bubbles of fire",
+   "lines": [
+    {
+     "text": "Then the energy reaches the convection zone, and the temperature drops below 2 million degrees Celsius.",
+     "visual": "boiling liquid bubbles close up",
+     "visual2": "sun surface granulation"
+    },
+    {
+     "text": "Here, large bubbles of hot plasma rise up toward the surface, a bit like a pot of soup on the stove.",
+     "visual": "sun surface granulation",
+     "visual2": "boiling soup pot close up"
+    },
+    {
+     "text": "Only the Sun does not have a solid surface at all. What we call its surface is a layer named the photosphere.",
+     "visual": "sun surface close up",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "The word photosphere means light sphere. It is the layer that gives off the most visible light, and it is what we see from Earth.",
+     "visual": "sun through telescope filter",
+     "visual2": "sun in sky"
+    },
+    {
+     "text": "It is about 250 miles thick, and about 5,500 degrees Celsius.",
+     "visual": "sun surface close up",
+     "visual2": "sunspots close up"
+    },
+    {
+     "text": "That is far cooler than the core, but still hot enough to make carbon, like diamonds and graphite, not just melt but boil.",
+     "visual": "diamond close up",
+     "visual2": "graphite pencil"
+    },
+    {
+     "text": "Look closely and the surface is busy. Dark sunspots are areas a little cooler than the rest, where bits of the magnetic field poke out.",
+     "visual": "sunspots close up",
+     "visual2": "sun surface close up"
+    },
+    {
+     "text": "Some sunspots are 1,600 kilometers across. Some are 160,900 kilometers.",
+     "visual": "sunspots close up",
+     "visual2": "sun and earth size comparison"
+    },
+    {
+     "text": "And at any moment, as many as 10 million jets of plasma called spicules shoot up at up to 100 kilometers a second.",
+     "visual": "sun spicules close up",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "Most of the Sun's radiation finally escapes from this layer, out into space.",
+     "visual": "sun rays from space",
+     "visual2": "sunlight rays from space"
+    }
+   ]
+  },
+  {
+   "heading": "A restless star",
+   "lines": [
+    {
+     "text": "The Sun also spins, but not like a solid ball. Since it is made of plasma, different parts turn at different speeds.",
+     "visual": "sun rotation time lapse",
+     "visual2": "sun surface close up"
+    },
+    {
+     "text": "At its equator, it turns once every 25 Earth days. At its poles, it takes 36.",
+     "visual": "sun rotation time lapse",
+     "visual2": "earth rotation animation"
+    },
+    {
+     "text": "And roughly every 11 years, its magnetic poles swap places. North becomes south, and south becomes north.",
+     "visual": "compass needle spinning",
+     "visual2": "sun magnetic loops"
+    },
+    {
+     "text": "This is the solar cycle. It swings from quiet and calm to violently active.",
+     "visual": "sun magnetic loops",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "At its peak, called solar maximum, sunspots, flares and huge eruptions become common.",
+     "visual": "sunspots close up",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "There are also huge, snakelike shapes called prominences, made of cooler, denser material and held above the surface by strong magnetic fields.",
+     "visual": "solar prominence close up",
+     "visual2": "sun magnetic loops"
+    },
+    {
+     "text": "When that magnetic hold becomes unstable, a prominence can erupt and fling its plasma out into space.",
+     "visual": "solar prominence eruption",
+     "visual2": "coronal mass ejection"
+    },
+    {
+     "text": "And there are coronal holes, dark patches where the magnetic field opens out into space. Solar material escapes through them in a fast stream of solar wind.",
+     "visual": "coronal hole ultraviolet sun",
+     "visual2": "solar wind animation"
+    },
+    {
+     "text": "So the light you see might look calm and steady. The star making it is anything but.",
+     "visual": "sun in sky",
+     "visual2": "solar flare close up"
+    }
+   ]
+  },
+  {
+   "heading": "The crown that is too hot",
+   "lines": [
+    {
+     "text": "Above the photosphere are the thin chromosphere, a thin transition zone and the huge corona.",
+     "visual": "solar eclipse corona",
+     "visual2": "sun corona telescope"
+    },
+    {
+     "text": "Corona means crown. During a total solar eclipse, when the Moon covers the bright surface, it shows up as a white crown around the Sun.",
+     "visual": "total solar eclipse",
+     "visual2": "solar eclipse corona"
+    },
+    {
+     "text": "And here is one of the Sun's biggest mysteries. The corona reaches up to 2 million degrees Celsius, much hotter than the surface below it.",
+     "visual": "solar eclipse corona",
+     "visual2": "campfire flames night"
+    },
+    {
+     "text": "NASA compares it to walking away from a bonfire, only to get warmer.",
+     "visual": "campfire flames night",
+     "visual2": "person walking away from fire"
+    },
+    {
+     "text": "To find out why, NASA sent the Parker Solar Probe. In 2021, it became the first spacecraft to fly through the corona.",
+     "visual": "parker solar probe spacecraft",
+     "visual2": "spacecraft near sun"
+    },
+    {
+     "text": "It flies more than seven times closer to the Sun than any spacecraft before it, within about 6.2 million kilometers.",
+     "visual": "parker solar probe spacecraft",
+     "visual2": "sun corona telescope"
+    },
+    {
+     "text": "Over seven years, it is planned to complete 24 orbits around the Sun, each one bringing it closer.",
+     "visual": "parker solar probe orbit animation",
+     "visual2": "spacecraft near sun"
+    },
+    {
+     "text": "At its closest, it races around the Sun at about 700,000 kilometers an hour. That is fast enough to get from Philadelphia to Washington, D.C., in one second.",
+     "visual": "parker solar probe spacecraft",
+     "visual2": "city skyline aerial"
+    },
+    {
+     "text": "A carbon shield 11.43 centimeters thick protects it, and that shield can take nearly 1,377 degrees Celsius.",
+     "visual": "parker solar probe heat shield",
+     "visual2": "spacecraft heat shield"
+    },
+    {
+     "text": "The probe is named after Eugene Parker. In the 1950s, he worked out a theory that predicted the solar wind.",
+     "visual": "old physics lecture chalkboard",
+     "visual2": "solar wind animation"
+    }
+   ]
+  },
+  {
+   "heading": "Eight minutes to Earth",
+   "lines": [
+    {
+     "text": "Once the light leaves the photosphere, it races across space.",
+     "visual": "sunlight rays from space",
+     "visual2": "sun in sky"
+    },
+    {
+     "text": "It crosses about 150 million kilometers, and it reaches Earth in about eight minutes.",
+     "visual": "earth and sun from space",
+     "visual2": "sunrise over earth from orbit"
+    },
+    {
+     "text": "The Sun also sends out something else: the solar wind, a stream of charged gas that blows outward in all directions.",
+     "visual": "solar wind animation",
+     "visual2": "aurora borealis"
+    },
+    {
+     "text": "That wind forms a vast bubble around the Sun, called the heliosphere. It reaches beyond the orbits of the planets.",
+     "visual": "heliosphere animation",
+     "visual2": "solar system animation"
+    },
+    {
+     "text": "So in a way, Earth lives inside the Sun's atmosphere.",
+     "visual": "earth from space",
+     "visual2": "aurora from space"
+    },
+    {
+     "text": "Sometimes that atmosphere gets violent. Solar flares are the most powerful explosions in the solar system, with energy like billions of hydrogen bombs.",
+     "visual": "solar flare close up",
+     "visual2": "sun eruption"
+    },
+    {
+     "text": "Huge clouds of particles can follow, blasted out at over a million miles an hour.",
+     "visual": "coronal mass ejection",
+     "visual2": "solar flare close up"
+    },
+    {
+     "text": "In 1859, a flare set off the strongest geomagnetic storm on record, the Carrington Event.",
+     "visual": "solar flare close up",
+     "visual2": "old telegraph machine"
+    },
+    {
+     "text": "Telegraph operators got shocked by sparks. Auroras lit the sky so brightly that people could reportedly read newspapers by them.",
+     "visual": "old telegraph machine",
+     "visual2": "aurora borealis night sky"
+    },
+    {
+     "text": "And in December 2005, X-rays from a solar storm disrupted GPS navigation signals for about 10 minutes.",
+     "visual": "gps navigation screen",
+     "visual2": "satellite in orbit"
+    }
+   ]
+  },
+  {
+   "heading": "The Sun's own journey",
+   "lines": [
+    {
+     "text": "While its light travels to us, the Sun is on a journey of its own.",
+     "visual": "milky way galaxy",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "It sits in a spiral arm of the Milky Way called the Orion Spur, and it orbits the center of the galaxy.",
+     "visual": "milky way spiral arms animation",
+     "visual2": "milky way night sky"
+    },
+    {
+     "text": "It takes the whole solar system along, at an average of about 720,000 kilometers an hour.",
+     "visual": "solar system moving animation",
+     "visual2": "milky way galaxy"
+    },
+    {
+     "text": "Even at that speed, one lap around the galaxy takes about 230 million years.",
+     "visual": "milky way galaxy rotation",
+     "visual2": "stars time lapse"
+    },
+    {
+     "text": "The nearest star after the Sun is Proxima Centauri, a small red dwarf 4.24 light years away.",
+     "visual": "proxima centauri star",
+     "visual2": "stars night sky"
+    },
+    {
+     "text": "A light year is the distance light travels in one year, about 9.5 trillion kilometers. So light from our nearest neighbor star needs over four years to reach us.",
+     "visual": "stars night sky",
+     "visual2": "telescope at night"
+    },
+    {
+     "text": "Our own sunlight needs eight minutes for the last part of its trip. The hard part was getting out of the Sun.",
+     "visual": "sunlight rays from space",
+     "visual2": "sun surface close up"
+    }
+   ]
+  },
+  {
+   "heading": "The light on your face",
+   "lines": [
+    {
+     "text": "In 1989, another solar storm cut the power from a generating station in Quebec. Six million people sat in the dark for nine hours.",
+     "visual": "power lines at night",
+     "visual2": "city blackout night"
+    },
+    {
+     "text": "But on most days, all the Sun sends us is light and warmth. And life on Earth is only possible because of it.",
+     "visual": "sunlight through trees forest",
+     "visual2": "sun over field"
+    },
+    {
+     "text": "So the next time you feel sunlight on your skin, think about the trip behind it.",
+     "visual": "sunlight on skin",
+     "visual2": "sunbeam through window"
+    },
+    {
+     "text": "The energy was made in a core hotter than 15 million degrees, packed tighter than gold.",
+     "visual": "glowing plasma close up",
+     "visual2": "gold bars close up"
+    },
+    {
+     "text": "It bounced around inside the Sun for about 170,000 years, then rose through bubbles of hot plasma.",
+     "visual": "sun surface granulation",
+     "visual2": "hourglass sand"
+    },
+    {
+     "text": "Then it flew the last 150 million kilometers in about eight minutes.",
+     "visual": "sunlight rays from space",
+     "visual2": "earth and sun from space"
+    },
+    {
+     "text": "The Sun is a little less than halfway through its life. It should keep shining for another 5 billion years or so.",
+     "visual": "sun from space",
+     "visual2": "sunset over ocean"
+    },
+    {
+     "text": "After that, it will swell into a red giant, so large that it will swallow Mercury and Venus, and possibly Earth.",
+     "visual": "red giant star animation",
+     "visual2": "sun from space"
+    },
+    {
+     "text": "Until then, every sunny day brings you light that started its trip long before anyone was there to feel it.",
+     "visual": "sunlight on face",
+     "visual2": "sunrise over field"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "NASA Science, Sun: Facts: https://science.nasa.gov/sun/facts/",
+  "NASA Science, Earth: Facts: https://science.nasa.gov/earth/facts/",
+  "NASA Science, Parker Solar Probe: https://science.nasa.gov/mission/parker-solar-probe/"
+ ],
+ "evidence": [
+  {
+   "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/5, 1/6, 1/7, 1/8, 1/9, 2/1, 2/2, 2/3, 2/4, 2/5, 2/7, 2/8, 3/1, 3/2, 3/4, 3/5, 3/6, 3/8, 4/1, 4/2, 4/3, 4/4, 4/5, 4/6, 4/7, 4/8, 4/9, 4/10, 5/1, 5/2, 5/3, 5/4, 5/5, 5/6, 5/7, 5/8, 6/1, 6/2, 6/3, 6/4, 7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 7/7, 7/8, 7/9, 7/10, 8/2, 8/3, 8/4, 8/5, 8/6, 9/1, 9/2, 9/4, 9/5, 9/6, 9/7, 9/8",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "hook, 3/6, 7/2, 9/6",
+   "url": "https://science.nasa.gov/earth/facts/",
+   "access": "opened"
+  },
+  {
+   "at": "6/5, 6/6, 6/7, 6/8, 6/9, 6/10",
+   "url": "https://science.nasa.gov/mission/parker-solar-probe/",
+   "access": "opened"
+  }
+ ]
+}

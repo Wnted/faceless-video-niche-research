@@ -74,7 +74,8 @@
  ],
  "fact_check": {
   "date": "2026-12-27",
-  "pass": 1,
+  "pass": 2,
+  "by": "writer run 52122725012, second session",
   "changed": []
  },
  "proof": {
