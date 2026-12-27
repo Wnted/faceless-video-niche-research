@@ -649,8 +649,9 @@ def build(script, voice, style_idx, out_path, tts, seed, badge="FACT", grade="eq
             frames = int(pd * 30) + 1; rate = 0.0006 * rng.uniform(0.8, 1.3)
             if fast: rate *= 0.5  # longer cuts: same total drift, calmer
             z = f"1+{rate:.5f}*on" if rng.random() < 0.6 else f"{1 + rate * frames:.4f}-{rate:.5f}*on"  # zoom in or out
+            up = ":(iw-ow)/2:(ih-oh)*0.35" if how == "held" and c > 1 else ""  # closer in on the upper part: heads and skies, captions lie below
             filters.append(f"[{k}:v]" + (f"setpts=PTS*{slow:.4f}," if slow > 1 else "")
-                           + f"scale={int(W * c)}:{int(H * c)}:force_original_aspect_ratio=increase,crop={W}:{H},fps=30,"
+                           + f"scale={int(W * c)}:{int(H * c)}:force_original_aspect_ratio=increase,crop={W}:{H}{up},fps=30,"
                            + ("tpad=stop_mode=clone:stop_duration=0.2," if slow > 1 else "")
                            + f"setsar=1,{g},scale=out_range=tv,trim=start={x0:.3f}:duration={pd:.3f},setpts=PTS-STARTPTS,"
                            + ("" if fast else f"scale={2 * W}:{2 * H},")

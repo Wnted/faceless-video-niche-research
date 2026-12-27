@@ -235,21 +235,25 @@ def length(path):
 class Held:
     """The hand-picked clips one video has shown so far. A cut without a clip of its own shows one of them again, closer in and
     further on, because a search takes a clip that does not fit about 3 times out of 4 (698 searches judged by eye, December 2026)."""
+    SEEN = 4.0  # the picks were judged on frames of the first 4 s: later on the subject may be gone (the Moon went behind a cloud)
+    ROW = 6.5   # most seconds of one clip in a row, as long as there is another one
+
     def __init__(self, segs):
-        self.pins = [specs(s.get("clips")) for s in segs]; self.files, self.sec, self.cuts = {}, {}, {}
+        self.pins = [specs(s.get("clips")) for s in segs]; self.files, self.sec, self.cuts, self.last, self.run = {}, {}, {}, None, 0.0
 
     def show(self, clip, sec):
         """A cut of `sec` s of this clip goes on screen: (start in the clip, zoom). The first time 0 and 1."""
         s = spec_of(clip); at, n = self.sec.get(s, 0.0), self.cuts.get(s, 0)
+        self.run = sec + (self.run if s == self.last else 0.0); self.last = s
         self.files[s] = clip; self.sec[s] = at + sec; self.cuts[s] = n + 1
-        if n:
-            d = length(clip); at = at if at + sec <= d else max(0.0, d - sec) if n % 2 else 0.0
-        return at, 1.25 if n % 2 else 1.0
+        if not n % 2: return 0.0, 1.0
+        return min(at, max(0.0, min(length(clip), self.SEEN) - sec)), 1.25
 
     def nearest(self, si, seconds, tmp, landscape):
         """The clip for a cut of line `si` that has none left: the line's own, else that of the nearest line (the one before first; a clip
         already on screen 3 times lets the next nearest go first). None when nothing in this video is picked or loads."""
-        order = [(self.cuts.get(c, 0) >= 3 and i != si, abs(i - si), i > si, self.cuts.get(c, 0), c) for i, cs in enumerate(self.pins) for c in cs]
+        order = [(c == self.last and self.run + seconds > self.ROW, self.cuts.get(c, 0) >= 3 and i != si, abs(i - si), i > si, self.cuts.get(c, 0), c)
+                 for i, cs in enumerate(self.pins) for c in cs]
         for *_, c in sorted(order):
             clip = self.files.get(c) or resolve(c, seconds, tmp, landscape)
             if clip: return clip
