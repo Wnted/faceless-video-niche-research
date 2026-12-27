@@ -1,7 +1,7 @@
 """How good is the second fact check without Claude? Runs it on lines whose answer we know (tests/data/fact_judge_lines.json):
 true = 593 lines of finished scripts, "real mistake" = faults a second session once found, the rest = lines falsified on purpose (12 per kind).
 Now: only the plain number check (src/fact_numbers.py) against every source page of the script. `python tools/fact_judge_eval.py`
-27 December 2026: refuses 9 of 12 wrong dates, 4 of 12 wrong numbers, 5 of 20 real mistakes, next to nothing of the other kinds, and 22 of 563 true lines."""
+27 December 2026: refuses 9 of 12 wrong dates, 4 of 12 wrong numbers, 5 of 22 real mistakes, next to nothing of the other kinds, and 22 of 572 true lines."""
 import collections, glob, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(ROOT / "src"))

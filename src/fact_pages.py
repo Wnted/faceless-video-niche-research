@@ -28,6 +28,7 @@ def _get(url, **params):
             try:
                 r = requests.get(url, params=params or None, headers=UA, timeout=(10, 40), stream=True)
                 body = r.raw.read(MAX_BYTES + 1, decode_content=True)
+            except requests.exceptions.ProxyError: why = "blocked by the network here"; break
             except requests.RequestException as e: why = type(e).__name__; continue
             except Exception as e: why = type(e).__name__; continue
             finally: _last[host] = time.time()
