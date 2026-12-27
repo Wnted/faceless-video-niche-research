@@ -1,0 +1,21 @@
+name: clip-measure
+# Measures how well a small open image model picks stock clips, on clips judged by eye (tools/measure_clip_rule.py). By hand only, changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: 'Names from src/clip_judge.py, comma separated', default: 'clip-b32,clip-b16,clip-l14,siglip-b16', type: string}
+permissions: {contents: read}
+env: {MODELS: "${{ inputs.models }}"}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pillow requests onnxruntime tokenizers
+      - run: python tools/measure_clip_rule.py embed --models "$MODELS" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: clip-measure, path: out, retention-days: 14}
