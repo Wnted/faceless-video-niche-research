@@ -21,10 +21,10 @@
    "label": "170,000 YEARS"
   },
   {
-   "text": "That is more than 10 billion times longer than the roughly 8 minutes the trip to Earth takes.",
+   "text": "That is about 11 billion times longer than the roughly 8 minutes the trip to Earth takes.",
    "visual": "earth from space sunrise",
    "visual2": "sunlight rays from space",
-   "label": "10 BILLION X"
+   "label": "11 BILLION X"
   },
   {
    "text": "So the energy warming your skin today began its journey about 170,000 years ago.",
@@ -35,9 +35,21 @@
  ],
  "insight": {
   "line": 3,
-  "math": "170,000 years x 365.25 days x 24 hours x 60 minutes = 89,413,200,000 minutes; 8 min 20 s = 8.33 minutes; 89,413,200,000 / 8.33 = 10.7 billion, more than 10 billion times",
+  "math": "170,000 years x 365.25 days x 24 hours x 60 minutes = 89,413,200,000 minutes; divided by 8 minutes = 11.2 billion, about 11 billion times (with 8 min 20 s: 10.7 billion, also about 11)",
   "also": [
    4
+  ],
+  "calc": [
+   {
+    "sum": "170000 * 365.25 * 24 * 60",
+    "gives": 89413200000,
+    "unit": "minutes"
+   },
+   {
+    "sum": "89413200000 / 8",
+    "gives": 11176650000,
+    "unit": "times"
+   }
   ]
  },
  "sources": [

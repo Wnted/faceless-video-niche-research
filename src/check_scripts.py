@@ -35,6 +35,14 @@ Facts writer rules (Shorts are 25-45 s, retention decides reach):
      The video description lists opened sources only.
   "insight": {"line": 4, "math": "3.8 cm x 57 years = 217 cm = 7.1 feet", "also": [5]}: one comparison, calculation or
      mechanism of our own that stock footage could not supply, spoken in that line, with the arithmetic written out.
+     New scripts (to_check) also need "calc": the same arithmetic for the computer, which does it again (src/own_sum.py):
+     "calc": [{"sum": "3.8 * 57", "gives": 217, "unit": "cm"}, {"sum": "217 / 30.48", "gives": 7.1, "unit": "feet"}]
+     Only numbers, + - * / ** and brackets. Every starting number must stand on a source page exactly as you use it (a
+     plain conversion like 60, 365.25 or 30.48 needs no page); a later sum may use the result of an earlier one. The number
+     that is spoken must be one of the results.
+  "fact_check"."refused": the program that does the second check (src/second_check.py) writes here, in "why", which line it
+     could not prove. Repair exactly those lines (a sentence closer to the page, a better page, or another fact), keep "pass": 1.
+     It reads the script again by itself as soon as something in it has changed.
   Legends: a line that repeats a legend sets "legend": true and must say so in words (legend, myth, story, people say).
 - NO REPEATS: the main claim may not be one the channel already posted, nor one already in the queue
   (tools/build_claims_index.py; grep data/claims_index.json before writing).
@@ -135,6 +143,19 @@ def check_facts_sources(s):
         try: when.append(dt.datetime.fromisoformat(str(s[k]).strip().replace("Z", "+00:00")).replace(tzinfo=None) if s.get(k) else None)
         except ValueError: errs.append(f"{k} is not a UTC date like 2027-02-14 or 2027-02-14T06:00"); when.append(None)
     if all(when) and when[0] > when[1]: errs.append("post_from is after post_until")
+    return errs
+
+
+def check_calc(s, need):
+    """The arithmetic of the insight, done again. need = a new script must have it; older ones only when they have it."""
+    import fact_numbers as N, own_sum
+    ins = s.get("insight") if isinstance(s.get("insight"), dict) else {}
+    if "calc" not in ins and not need: return []
+    errs, _ = own_sum.check(ins.get("calc")); i = ins.get("line"); L = s.get("lines", [])
+    if errs or not isinstance(i, int) or not 1 <= i <= len(L): return errs
+    said = [n for n in N.find(L[i - 1].get("text", "")) if not N.small(n)]
+    gives = [N.Num(float(c["gives"]), "", False, "") for c in ins["calc"]]
+    if said and not any(N.match(n if n.unit in ("%", "percent") else n._replace(unit=""), g) for n in said for g in gives): errs.append(f"insight calc: no result is a number that line {i} says")
     return errs
 
 
@@ -239,7 +260,7 @@ def check(path):
     if not lim[1][0] <= n <= lim[1][1]:
         errs.append(f"{n} words (want {lim[1][0]}-{lim[1][1]})")
     if CH == "facts" and path.parent.name in ("queue", "to_check"):   # parked and done scripts predate these rules
-        errs += check_facts_sources(s) + check_repeat(s, path) + check_drawn(s)
+        errs += check_facts_sources(s) + check_repeat(s, path) + check_drawn(s) + check_calc(s, path.parent.name == "to_check")
         if path.parent.name == "queue": errs += check_second(s)
     return errs
 

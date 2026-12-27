@@ -34,17 +34,17 @@ def solve(text):
 def close(a, b, tol=.02): return abs(a - b) <= tol * max(abs(a), abs(b))
 
 
-def check(calc, page_text):
-    """-> (faults, the sums in words for the reader). page_text = all source pages of the script together."""
+def check(calc, page_text=None):
+    """-> (faults, the sums in words for the reader). page_text = all source pages of the script together; None = only do the sums again."""
     if not isinstance(calc, list) or not calc: return ['insight has no "calc" (see src/own_sum.py)'], ""
     bad, good, results = [], [], []
-    page = [n.value for n in N.find(page_text)]
+    page = [n.value for n in N.find(page_text or "")]
     for c in calc:
         if not isinstance(c, dict) or type(c.get("gives")) not in (int, float): bad.append(f"calc needs sum and gives: {c}"); continue
         try: v, used = solve(c.get("sum"))
         except ValueError as e: bad.append(f"cannot do the sum {c.get('sum')}: {e}"); continue
         if not close(v, c["gives"]): bad.append(f"{c['sum']} is {v:.6g}, not {c['gives']}")
-        for u in used:
+        for u in used if page_text is not None else ():
             if u not in CONST and not any(close(u, x, .005) for x in results + page): bad.append(f"{u:g} in {c['sum']} stands on no source page")
         results += [v, float(c["gives"])]; good.append(f"{c['sum']} = {c['gives']} {c.get('unit', '')}".strip())
     return bad, "; ".join(good)

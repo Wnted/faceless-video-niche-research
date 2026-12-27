@@ -150,7 +150,7 @@ def _script(**kw):
                    {"text": "Lava kept pouring out of the same hole for millions of years, because the crust there never moved away.", "visual": "lava flow"},
                    {"text": "Walk up at five kilometers a day of climbing and you would need four days without a single break to reach the top.", "visual": "hiker mountain"}],
          "sources": [{"name": "NASA", "url": "https://science.nasa.gov/x/", "lines": [0, 1, 2], "checked": "opened"}],
-         "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days"},
+         "insight": {"line": 3, "math": "20 km / 5 km per day = 4 days", "calc": [{"sum": "20 / 5", "gives": 4, "unit": "days"}]},
          "fact_check": {"date": "2026-12-22", "pass": 2, "by": "second session", "changed": []}}
     s.update(kw); return s
 
@@ -293,3 +293,9 @@ def test_dated_sky_shorts_post_inside_their_windows(tmp_path, monkeypatch):
     assert set(got) == set(dated)
     for k, s in dated.items(): assert s["post_from"] <= got[k].date().isoformat() <= s["post_until"], (k, got[k])
     assert got["sky-2027-01-calendar"].date() == dt.date(2026, 12, 26) and got["sky-2027-01-quadrantids"].date() == dt.date(2026, 12, 30)
+
+
+def test_new_script_needs_its_sum_for_the_computer(cs, tmp_path):
+    old = {"line": 3, "math": "20 km / 5 km per day = 4 days"}
+    assert 'no "calc"' in _errs(cs, tmp_path, _script(insight=old), "to_check")
+    assert _errs(cs, tmp_path, _script(insight=old)) == ""   # the queue's older scripts go on

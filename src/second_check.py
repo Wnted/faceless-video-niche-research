@@ -247,6 +247,23 @@ def settle(f, s, why, day, move=True):
         f.rename(to)
 
 
+def rules(f):
+    """The queue's own rules (src/check_scripts.py) for this one file, in a fresh process. -> the faults."""
+    import subprocess, sys
+    r = subprocess.run([sys.executable, str(FOLDER.parent.parent / "src" / "check_scripts.py"), "--channel", "facts"], capture_output=True, text=True, encoding="utf-8")
+    if "errors:" not in r.stdout: raise SystemExit("check_scripts.py did not finish: " + r.stderr[-500:])
+    return [l.split(": ", 1)[1] for l in r.stdout.splitlines() if l.startswith(f.name + ": ")]
+
+
+def finish(f, s, why, day):
+    """settle, then the queue's rules on the moved file. Breaks it one: only this file goes back, the others are saved."""
+    before = json.loads(json.dumps(s)); settle(f, s, why, day)
+    if why: return why
+    moved = FOLDER / "queue" / f.name; bad = rules(moved)
+    if bad: moved.unlink(); settle(f, before, ["breaks a rule of the queue: " + x for x in bad], day)
+    return ["breaks a rule of the queue: " + x for x in bad]
+
+
 def main(argv):
     """pending: how many wait (for the workflow)   run [MAX]: check them   try FILE...: check and print, change nothing"""
     import datetime
@@ -258,7 +275,7 @@ def main(argv):
     if argv[:1] != ["run"]: print(main.__doc__); return 2
     day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     for f, s in waiting()[:int((argv + ["6"])[1])]:
-        print(f"{f.name}: {s['title']}", flush=True); why = check_script(s); settle(f, s, why, day)
+        print(f"{f.name}: {s['title']}", flush=True); why = finish(f, s, check_script(s), day)
         print("  PASSED, moved to queue" if not why else "  REFUSED\n    " + "\n    ".join(why), flush=True)
     return 0
 
