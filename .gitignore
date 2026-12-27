@@ -9,3 +9,4 @@ watch/
 .cache/
 tools/tiktok_pc/data/
 tools/tiktok_pc/.venv/
+llm/

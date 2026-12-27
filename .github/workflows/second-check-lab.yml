@@ -3,7 +3,11 @@ name: second-check-lab
 on:
   workflow_dispatch:
     inputs:
-      cmd: {description: "probe = which open models can run here", default: "probe"}
+      cmd: {description: "probe = which open models can run here, measure = try models on lines with known answers", default: "probe"}
+      models: {description: "JSON list, names from tools/llm_server.sh (-think, -mid = lets it think longer)", default: '["qwen9"]'}
+      parts: {description: "JSON list of machines per model", default: "[0]"}
+      of: {description: "how many machines the lines are split over", default: "1"}
+      limit: {description: "at most so many lines per machine, 0 = all", default: "0"}
 permissions: {contents: read}   # GitHub's own free models are dead: on 27 December 2026 every request answered only the text OK
 jobs:
   probe:
@@ -28,3 +32,33 @@ jobs:
               print('##',i,[(f['path'],round(f['size']/1e9,1)) for f in r if f['path'].endswith('.gguf')][:30] if isinstance(r,list) else r)
           r=g('https://api.github.com/repos/ggml-org/llama.cpp/releases/latest'); print(r.get('tag_name'),[a['name'] for a in r.get('assets',[]) if 'ubuntu' in a['name']])
           P
+  pages:
+    if: inputs.cmd == 'measure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests lxml pypdf cryptography && python tools/fact_judge_llm.py pages
+      - uses: actions/upload-artifact@v4
+        with: {name: pages, path: .cache/pages, include-hidden-files: true, retention-days: 1}
+  measure:
+    needs: pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {model: "${{ fromJSON(inputs.models) }}", part: "${{ fromJSON(inputs.parts) }}"}
+    env: {MODEL: "${{ matrix.model }}", PART: "${{ matrix.part }}", OF: "${{ inputs.of }}", LIMIT: "${{ inputs.limit }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: pages, path: .cache/pages}
+      - run: pip install -q requests lxml pypdf cryptography
+      - run: bash tools/llm_server.sh "${MODEL%%-*}"
+      - run: python tools/fact_judge_llm.py run "$MODEL" "$PART" "$OF" "out-$MODEL-$PART.json" "$LIMIT"
+      - if: always()
+        run: grep -E "eval time|error|slot launch" llm/server.log | tail -8 | cut -c1-200
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "out-${{ matrix.model }}-${{ matrix.part }}", path: "out-*.json", retention-days: 5}
