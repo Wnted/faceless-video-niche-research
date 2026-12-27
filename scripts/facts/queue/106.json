@@ -1,107 +1,126 @@
 {
- "id": "106",
- "topic": "the human body",
- "title": "How Did We Learn Where Your Blood Goes?",
- "hook": "A famous doctor thought your body eats its own blood.",
- "hook_text": "EATS ITS OWN BLOOD?",
- "pattern": "hidden_story",
- "hook_visual": "red blood cells flowing",
- "claim": "William Harvey estimated that the heart pumps about 245 kilograms of blood a day, which showed that the body cannot simply use blood up: it goes round in loops",
- "lines": [
-  {
-   "text": "In ancient Rome, Galen taught that your liver sent out blood and your body used it up. One sum proved him wrong.",
-   "visual": "ancient roman ruins",
-   "visual2": "human liver anatomy model",
-   "label": "GALEN"
+  "id": "106",
+  "topic": "the human body",
+  "title": "How Did We Learn Where Your Blood Goes?",
+  "hook": "A famous doctor thought your body eats its own blood.",
+  "hook_text": "EATS ITS OWN BLOOD?",
+  "pattern": "hidden_story",
+  "hook_visual": "red blood cells flowing",
+  "claim": "William Harvey estimated that the heart pumps about 245 kilograms of blood a day, which showed that the body cannot simply use blood up: it goes round in loops",
+  "lines": [
+    {
+      "text": "In ancient Rome, Galen taught that your liver sent out blood and your body used it up. One sum proved him wrong.",
+      "visual": "ancient roman ruins",
+      "visual2": "human liver anatomy model",
+      "label": "GALEN",
+      "clips": [
+        "pb:33241",
+        "pb:120507"
+      ]
+    },
+    {
+      "text": "William Harvey estimated how much blood leaves the heart with each beat, and added it up: about 245 kilos a day.",
+      "visual": "anatomical heart",
+      "visual2": "old book pages",
+      "label": "245 KILOS",
+      "clips": [
+        "pb:385816"
+      ]
+    },
+    {
+      "text": "And his number was far too low. A real heart averages 5 liters a minute. That is 7,200 liters a day, roughly thirty times more.",
+      "visual": "heart monitor pulse",
+      "visual2": "blood flowing in vein",
+      "label": "7,200 LITERS",
+      "clips": [
+        "pb:20985",
+        "pb:4170",
+        "pb:189681"
+      ]
+    },
+    {
+      "text": "So where does it all go? Nowhere. The same 5 liters go around in loops, and all of it makes the trip in about one minute.",
+      "visual": "blood vessel",
+      "visual2": "red blood cells",
+      "label": "1 MINUTE",
+      "clips": [
+        "pb:57691",
+        "pb:26799"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "5 liters a minute x 60 x 24 = 7,200 liters a day; Harvey had about 245 kg a day: 7,200 / 245 = 29.4, and as a liter of blood weighs slightly over a kilo it is roughly thirty times",
+    "also": [],
+    "calc": [
+      {
+        "sum": "5 * 60 * 24",
+        "gives": 7200,
+        "unit": "liters a day"
+      },
+      {
+        "sum": "7200 / 245",
+        "gives": 29.4,
+        "unit": "times"
+      }
+    ]
   },
-  {
-   "text": "William Harvey estimated how much blood leaves the heart with each beat, and added it up: about 245 kilos a day.",
-   "visual": "human heart beating animation",
-   "visual2": "old anatomy book",
-   "label": "245 KILOS"
+  "sources": [
+    {
+      "name": "Friedland, history of the discovery of the circulation (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3721262/",
+      "lines": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Electrolytes, Fluids, Acid-Base Analysis, and Transfusion Therapy (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7176182/",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3: 'he guessed far too low' became 'his number was far too low' (the page calls it an estimate and does not say he aimed for the true value)"
+    ]
   },
-  {
-   "text": "And his number was far too low. A real heart averages 5 liters a minute. That is 7,200 liters a day, roughly thirty times more.",
-   "visual": "heart monitor pulse",
-   "visual2": "blood flowing in vein",
-   "label": "7,200 LITERS"
+  "proof": {
+    "0": [
+      "But he erroneously thought that arterial blood originated in the heart and venous blood in the liver, and that the liver pumped blood to the rest of the body where it was consumed."
+    ],
+    "1": [
+      "Long before Harvey, Galen, born on 9 September AD 129 in Pergamon, Greece, discovered the pulmonary circulation.",
+      "Later, when he moved to Rome, he carried out vivisections on monkeys and pigs, and again observed the pulmonary circulation.",
+      "But he erroneously thought that arterial blood originated in the heart and venous blood in the liver, and that the liver pumped blood to the rest of the body where it was consumed.",
+      "This proved the theory that the body consumed blood was incorrect."
+    ],
+    "2": [
+      "He estimated that the capacity of the heart was 43 g, that about 6 g of blood went through the heart every time it pumped, and that the heart beats 1 000 times every half hour.",
+      "This means that it pumps about 5 kg of blood in a half hour, or about 245 kg in a day."
+    ],
+    "3": [
+      "Therefore on average, the cardiac output is 5 L per minute."
+    ],
+    "4": [
+      "These two volumes added together make up the blood volume which is 2 + 3 = 5 L",
+      "The entire blood volume circulates in the closed circulatory tree (aorta → arteries → arterioles → capillaries → venules → veins → vena cava) in about one minute (60 s).",
+      "Therefore on average, the cardiac output is 5 L per minute.",
+      "Harvey also proved that blood flows in two separate loops, the pulmonary circulation and the systemic circulation."
+    ]
   },
-  {
-   "text": "So where does it all go? Nowhere. The same 5 liters go around in loops, and all of it makes the trip in about one minute.",
-   "visual": "circulatory system animation",
-   "visual2": "red blood cells flowing",
-   "label": "1 MINUTE"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "5 liters a minute x 60 x 24 = 7,200 liters a day; Harvey had about 245 kg a day: 7,200 / 245 = 29.4, and as a liter of blood weighs slightly over a kilo it is roughly thirty times",
-  "also": [],
-  "calc": [
-   {
-    "sum": "5 * 60 * 24",
-    "gives": 7200,
-    "unit": "liters a day"
-   },
-   {
-    "sum": "7200 / 245",
-    "gives": 29.4,
-    "unit": "times"
-   }
+  "hook_clips": [
+    "pb:131701"
   ]
- },
- "sources": [
-  {
-   "name": "Friedland, history of the discovery of the circulation (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3721262/",
-   "lines": [
-    0,
-    1,
-    2,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Electrolytes, Fluids, Acid-Base Analysis, and Transfusion Therapy (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7176182/",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3: 'he guessed far too low' became 'his number was far too low' (the page calls it an estimate and does not say he aimed for the true value)"
-  ]
- },
- "proof": {
-  "0": [
-   "But he erroneously thought that arterial blood originated in the heart and venous blood in the liver, and that the liver pumped blood to the rest of the body where it was consumed."
-  ],
-  "1": [
-   "Long before Harvey, Galen, born on 9 September AD 129 in Pergamon, Greece, discovered the pulmonary circulation.",
-   "Later, when he moved to Rome, he carried out vivisections on monkeys and pigs, and again observed the pulmonary circulation.",
-   "But he erroneously thought that arterial blood originated in the heart and venous blood in the liver, and that the liver pumped blood to the rest of the body where it was consumed.",
-   "This proved the theory that the body consumed blood was incorrect."
-  ],
-  "2": [
-   "He estimated that the capacity of the heart was 43 g, that about 6 g of blood went through the heart every time it pumped, and that the heart beats 1 000 times every half hour.",
-   "This means that it pumps about 5 kg of blood in a half hour, or about 245 kg in a day."
-  ],
-  "3": [
-   "Therefore on average, the cardiac output is 5 L per minute."
-  ],
-  "4": [
-   "These two volumes added together make up the blood volume which is 2 + 3 = 5 L",
-   "The entire blood volume circulates in the closed circulatory tree (aorta → arteries → arterioles → capillaries → venules → veins → vena cava) in about one minute (60 s).",
-   "Therefore on average, the cardiac output is 5 L per minute.",
-   "Harvey also proved that blood flows in two separate loops, the pulmonary circulation and the systemic circulation."
-  ]
- }
 }

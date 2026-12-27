@@ -1,95 +1,109 @@
 {
- "id": "107",
- "topic": "the human body",
- "title": "Why Does Thinking Hard Burn Almost No Extra Energy?",
- "hook": "Thinking hard burns almost no extra energy.",
- "hook_text": "ALMOST NO EXTRA",
- "pattern": "why_question",
- "hook_visual": "student thinking hard exam",
- "claim": "Your brain uses about 20 percent of your energy, but a hard task often adds less than 5 percent to that, because most of the energy goes to work that never stops",
- "lines": [
-  {
-   "text": "That sounds wrong. Your brain is about 2 percent of your weight, yet it uses 20 percent of all your energy.",
-   "visual": "human brain model",
-   "visual2": "person eating meal",
-   "label": "2% VS 20%"
+  "id": "107",
+  "topic": "the human body",
+  "title": "Why Does Thinking Hard Burn Almost No Extra Energy?",
+  "hook": "Thinking hard burns almost no extra energy.",
+  "hook_text": "ALMOST NO EXTRA",
+  "pattern": "why_question",
+  "hook_visual": "student thinking hard exam",
+  "claim": "Your brain uses about 20 percent of your energy, but a hard task often adds less than 5 percent to that, because most of the energy goes to work that never stops",
+  "lines": [
+    {
+      "text": "That sounds wrong. Your brain is about 2 percent of your weight, yet it uses 20 percent of all your energy.",
+      "visual": "human brain model",
+      "visual2": "person eating meal",
+      "label": "2% VS 20%",
+      "clips": [
+        "pb:73922",
+        "pb:32267"
+      ]
+    },
+    {
+      "text": "But when it gets busy with something, its own energy use often goes up by less than 5 percent.",
+      "visual": "student writing math",
+      "visual2": "chess player thinking",
+      "label": "LESS THAN 5%",
+      "clips": [
+        "pb:80",
+        "pb:19598"
+      ]
+    },
+    {
+      "text": "Five percent of that 20 percent is just 1 percent of your whole body's energy.",
+      "visual": "students studying",
+      "visual2": "person doing puzzle",
+      "label": "1%"
+    },
+    {
+      "text": "So what burns all the rest? Mostly its own chatter: brain cells signaling to each other, task or no task. One brain scientist named it dark energy. Even while you stare at a wall, the bill stays almost the same.",
+      "visual": "neurons firing animation",
+      "visual2": "man staring out window",
+      "label": "DARK ENERGY",
+      "clips": [
+        "pb:85063"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "a rise of 5% on a brain that uses 20% of the body's energy: 0.05 x 20 = 1% of the whole body's energy (at most, for the usual rise of less than 5%)",
+    "also": [],
+    "calc": [
+      {
+        "sum": "5 / 100 * 20",
+        "gives": 1,
+        "unit": "percent of the body's energy"
+      }
+    ]
   },
-  {
-   "text": "But when it gets busy with something, its own energy use often goes up by less than 5 percent.",
-   "visual": "student writing math",
-   "visual2": "chess player thinking",
-   "label": "LESS THAN 5%"
+  "sources": [
+    {
+      "name": "Raichle, The restless brain (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4387513/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Physical mechanisms of human brain functions (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12806051/",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": []
   },
-  {
-   "text": "Five percent of that 20 percent is just 1 percent of your whole body's energy.",
-   "visual": "person doing puzzle",
-   "visual2": "exam hall students writing",
-   "label": "1%"
+  "proof": {
+    "0": [
+      "Relative to this very high rate of ongoing energy consumption in the resting state, the additional energy consumption associated with changes in brain activity is remarkably small, often less than 5% of the baseline level of activity",
+      "is little affected by task performance, an observation first made more than 50 years ago by Louis Sokoloff, Seymour Kety and their colleagues"
+    ],
+    "1": [
+      "In the average adult human, the brain represents about 2% of the total body weight yet it accounts for 20% of all the energy consumed"
+    ],
+    "2": [
+      "Relative to this very high rate of ongoing energy consumption in the resting state, the additional energy consumption associated with changes in brain activity is remarkably small, often less than 5% of the baseline level of activity"
+    ],
+    "3": [],
+    "4": [
+      "It only accounts for 2% of the total body mass, but consumes 20% of the total energy, where most of which is consumed by the ongoing neuronal signaling and the task‐related consumption is much less than the resting energy consumption",
+      "From these data, it is clear that the brain's enormous energy consumption (something I have dubbed the brain's dark energy",
+      "is little affected by task performance, an observation first made more than 50 years ago by Louis Sokoloff, Seymour Kety and their colleagues",
+      "would suggest that 60–80% of overall brain energy consumption is devoted to spike-generated glutamate cycling and, hence, neural signalling processes"
+    ]
   },
-  {
-   "text": "So what burns all the rest? Mostly its own chatter: brain cells signaling to each other, task or no task. One brain scientist named it dark energy. Even while you stare at a wall, the bill stays almost the same.",
-   "visual": "neurons firing animation",
-   "visual2": "man staring out window",
-   "label": "DARK ENERGY"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "a rise of 5% on a brain that uses 20% of the body's energy: 0.05 x 20 = 1% of the whole body's energy (at most, for the usual rise of less than 5%)",
-  "also": [],
-  "calc": [
-   {
-    "sum": "5 / 100 * 20",
-    "gives": 1,
-    "unit": "percent of the body's energy"
-   }
+  "hook_clips": [
+    "pb:159049"
   ]
- },
- "sources": [
-  {
-   "name": "Raichle, The restless brain (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4387513/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Physical mechanisms of human brain functions (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12806051/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": []
- },
- "proof": {
-  "0": [
-   "Relative to this very high rate of ongoing energy consumption in the resting state, the additional energy consumption associated with changes in brain activity is remarkably small, often less than 5% of the baseline level of activity",
-   "is little affected by task performance, an observation first made more than 50 years ago by Louis Sokoloff, Seymour Kety and their colleagues"
-  ],
-  "1": [
-   "In the average adult human, the brain represents about 2% of the total body weight yet it accounts for 20% of all the energy consumed"
-  ],
-  "2": [
-   "Relative to this very high rate of ongoing energy consumption in the resting state, the additional energy consumption associated with changes in brain activity is remarkably small, often less than 5% of the baseline level of activity"
-  ],
-  "3": [],
-  "4": [
-   "It only accounts for 2% of the total body mass, but consumes 20% of the total energy, where most of which is consumed by the ongoing neuronal signaling and the task‐related consumption is much less than the resting energy consumption",
-   "From these data, it is clear that the brain's enormous energy consumption (something I have dubbed the brain's dark energy",
-   "is little affected by task performance, an observation first made more than 50 years ago by Louis Sokoloff, Seymour Kety and their colleagues",
-   "would suggest that 60–80% of overall brain energy consumption is devoted to spike-generated glutamate cycling and, hence, neural signalling processes"
-  ]
- }
 }

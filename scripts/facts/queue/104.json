@@ -1,127 +1,140 @@
 {
- "id": "104",
- "topic": "the human body",
- "title": "What If You Wore Upside-Down Goggles for 10 Days?",
- "hook": "The picture inside your eye is upside down.",
- "hook_text": "UPSIDE DOWN",
- "pattern": "what_if",
- "hook_visual": "human eye close up",
- "claim": "Four people wore inverting glasses for six to ten days: their movements adapted fast, but none of them reported seeing the world upright again",
- "lines": [
-  {
-   "text": "So what if goggles flipped the whole world on top of that? Would your brain turn it back?",
-   "visual": "person wearing goggles close up",
-   "visual2": "upside down city street"
+  "id": "104",
+  "topic": "the human body",
+  "title": "What If You Wore Upside-Down Goggles for 10 Days?",
+  "hook": "The picture inside your eye is upside down.",
+  "hook_text": "UPSIDE DOWN",
+  "pattern": "what_if",
+  "hook_visual": "human eye close up",
+  "claim": "Four people wore inverting glasses for six to ten days: their movements adapted fast, but none of them reported seeing the world upright again",
+  "lines": [
+    {
+      "text": "So what if goggles flipped the whole world on top of that? Would your brain turn it back?",
+      "visual": "ski goggles",
+      "visual2": "city reflection water",
+      "clips": [
+        "pb:115005"
+      ]
+    },
+    {
+      "text": "A scientist named Stratton tried it on himself for 8 days, even on his walks indoors and outdoors.",
+      "visual": "man walking silhouette",
+      "visual2": "old house interior",
+      "label": "8 DAYS"
+    },
+    {
+      "text": "One retelling says the world ended up looking normal to him. So researchers tested it again, on four people, for up to 10 days.",
+      "visual": "scientists talking",
+      "visual2": "research team",
+      "label": "4 PEOPLE",
+      "clips": [
+        "pb:192281"
+      ]
+    },
+    {
+      "text": "Ten days is 240 hours of waiting for the world to flip back.",
+      "visual": "clock time lapse",
+      "visual2": "calendar days turning",
+      "label": "240 HOURS",
+      "clips": [
+        "pb:202770",
+        "pb:197658"
+      ]
+    },
+    {
+      "text": "Their movements adapted fast. But not one of them reported seeing the world upright again.",
+      "visual": "hand reaching for cup",
+      "visual2": "feet walking stairs",
+      "label": "0 OF 4"
+    },
+    {
+      "text": "So in that test, no brain turned the picture back. It just learned to live in an upside-down world.",
+      "visual": "lake reflection",
+      "visual2": "handstand"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "10 days x 24 hours = 240 hours",
+    "also": [],
+    "calc": [
+      {
+        "sum": "10 * 24",
+        "gives": 240,
+        "unit": "hours"
+      }
+    ]
   },
-  {
-   "text": "A scientist named Stratton tried it on himself for 8 days, even on his walks indoors and outdoors.",
-   "visual": "man walking street pov",
-   "visual2": "upside down trees walking",
-   "label": "8 DAYS"
+  "sources": [
+    {
+      "name": "Case report on reversal-of-vision metamorphopsia (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759126/",
+      "lines": [
+        0
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Exploring the effects of ecological activities during exposure to optical prisms (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3569946/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Is Consciousness First in Virtual Reality? (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8873142/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Linden et al., The myth of upright vision (Perception)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10664787/",
+      "lines": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "claim: was about 'people' in general and 'never'; now only the four people in that test, who did not report upright vision"
+    ]
   },
-  {
-   "text": "One retelling says the world ended up looking normal to him. So researchers tested it again, on four people, for up to 10 days.",
-   "visual": "scientist laboratory notes",
-   "visual2": "upside down view of room",
-   "label": "4 PEOPLE"
+  "proof": {
+    "0": [
+      "The resulting inability to process the normally inverted retinal images may explain RVM."
+    ],
+    "1": [
+      "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
+    ],
+    "2": [
+      "In an early seminal study Stratton (, ) reported his own experience with prismatic lenses reversing upside down the visual scene; for 8 days he wore prismatic goggles during the day for several hours, while performing activities of daily life, such as walking indoor or outdoor"
+    ],
+    "3": [
+      "Stratton where a subject wore inverting lenses for several days and eventually adapted so that the vision seemed normal.",
+      "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
+    ],
+    "4": [],
+    "5": [
+      "Subjects showed rapid adaptation of visuomotor functions, but did not report return of upright vision.",
+      "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
+    ],
+    "6": [
+      "Subjects showed rapid adaptation of visuomotor functions, but did not report return of upright vision.",
+      "The persistence of the transformed visual image was confirmed by the subjects' perception of shape from shading."
+    ]
   },
-  {
-   "text": "Ten days is 240 hours of waiting for the world to flip back.",
-   "visual": "clock time lapse",
-   "visual2": "calendar days turning",
-   "label": "240 HOURS"
-  },
-  {
-   "text": "Their movements adapted fast. But not one of them reported seeing the world upright again.",
-   "visual": "hand reaching for cup",
-   "visual2": "feet walking stairs",
-   "label": "0 OF 4"
-  },
-  {
-   "text": "So in that test, no brain turned the picture back. It just learned to live in an upside-down world.",
-   "visual": "upside down person hanging",
-   "visual2": "upside down landscape"
-  }
- ],
- "insight": {
-  "line": 4,
-  "math": "10 days x 24 hours = 240 hours",
-  "also": [],
-  "calc": [
-   {
-    "sum": "10 * 24",
-    "gives": 240,
-    "unit": "hours"
-   }
+  "hook_clips": [
+    "pb:199039"
   ]
- },
- "sources": [
-  {
-   "name": "Case report on reversal-of-vision metamorphopsia (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10759126/",
-   "lines": [
-    0
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Exploring the effects of ecological activities during exposure to optical prisms (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3569946/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Is Consciousness First in Virtual Reality? (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8873142/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Linden et al., The myth of upright vision (Perception)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/10664787/",
-   "lines": [
-    1,
-    3,
-    5,
-    6
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "claim: was about 'people' in general and 'never'; now only the four people in that test, who did not report upright vision"
-  ]
- },
- "proof": {
-  "0": [
-   "The resulting inability to process the normally inverted retinal images may explain RVM."
-  ],
-  "1": [
-   "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
-  ],
-  "2": [
-   "In an early seminal study Stratton (, ) reported his own experience with prismatic lenses reversing upside down the visual scene; for 8 days he wore prismatic goggles during the day for several hours, while performing activities of daily life, such as walking indoor or outdoor"
-  ],
-  "3": [
-   "Stratton where a subject wore inverting lenses for several days and eventually adapted so that the vision seemed normal.",
-   "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
-  ],
-  "4": [],
-  "5": [
-   "Subjects showed rapid adaptation of visuomotor functions, but did not report return of upright vision.",
-   "The adaptation to inverting prisms and mirror spectacles was studied in four subjects over periods of six to ten days."
-  ],
-  "6": [
-   "Subjects showed rapid adaptation of visuomotor functions, but did not report return of upright vision.",
-   "The persistence of the transformed visual image was confirmed by the subjects' perception of shape from shading."
-  ]
- }
 }
