@@ -1,0 +1,103 @@
+{
+ "id": "293",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Long Would Voyager 1 Need to Reach the Nearest Star?",
+ "hook": "Voyager 1 flew 49 years. Light needs one day.",
+ "hook_text": "49 YEARS VS 1 DAY",
+ "pattern": "why_question",
+ "hook_visual": "voyager spacecraft in space",
+ "claim": "At Voyager 1's average pace so far, reaching the nearest star would take about 76,000 years",
+ "lines": [
+  {
+   "text": "Voyager 1 launched in 1977, and nothing else humans ever made has gone this far.",
+   "visual": "rocket launch 1970s",
+   "visual2": "voyager spacecraft in space",
+   "label": "LAUNCHED 1977"
+  },
+  {
+   "text": "In November 2026 it finally reached one light-day, about 16 billion miles from Earth.",
+   "visual": "voyager spacecraft in space",
+   "visual2": "earth from deep space",
+   "label": "16 BILLION MILES"
+  },
+  {
+   "text": "The nearest star after the Sun is Proxima Centauri, about 4.24 light-years away. So how long would that take?",
+   "visual": "red dwarf star",
+   "visual2": "starry night sky",
+   "label": "4.24 LIGHT-YEARS"
+  },
+  {
+   "text": "At one light-day every 49 years, about 76,000 years.",
+   "visual": "star field flying through space",
+   "visual2": "milky way timelapse",
+   "label": "76,000 YEARS"
+  },
+  {
+   "text": "And it is not even going there. Voyager is heading in the direction of another star, and in 40,000 years it will still miss that one by about 1.7 light-years.",
+   "visual": "spacecraft drifting in deep space",
+   "visual2": "single bright star in space",
+   "label": "1.7 LY MISS"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "4.24 light-years x 365.25 days = 1,549 light-days; x 49 years per light-day (Voyager 1's average since launch) = about 75,900, so about 76,000 years",
+  "calc": [
+   {
+    "sum": "4.24 * 365.25",
+    "gives": 1548.66,
+    "unit": "light-days"
+   },
+   {
+    "sum": "1548.66 * 49",
+    "gives": 75884,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Voyager 1: What Is a Light-Day",
+   "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "hook named no subject: Voyager 1 is now in it",
+   "line 5: 'toward another star' is now 'in the direction of', as NASA says"
+  ]
+ },
+ "proof": {
+  "0": [
+   "18, the spacecraft had taken 49 years, two months, and 11 days to travel one light-day beyond Earth — a huge milestone by any measure, and a day worth celebrating.",
+   "A light-day is the distance that light will travel in 24 hours, or 16,094,799,096 miles (25,902,068,356 kilometers)."
+  ],
+  "1": [
+   "The Voyager 1 spacecraft, traveling for nearly 50 years, has crossed a mile marker reached by no other human-made object — one light-day away from Earth.",
+   "5, 1977 — two weeks after its twin, Voyager 2, which took a slower path to Jupiter — to Jupiter, then Saturn, then away from the planets toward interstellar space, which it entered in August 2012."
+  ],
+  "2": [
+   "That’s the distance a particle of light can travel in 24 hours, equaling about 16 billion miles (about 26 billion kilometers), a point that Voyager 1 reached on Wednesday, Nov. 18, 2026"
+  ],
+  "3": [
+   "The closest neighboring solar system to our own, the star Proxima Centauri and its one or more planets, is about 4.24 light-years away (or, about 24.95 trillion miles, or 40.15 trillion kilometers)."
+  ],
+  "4": [],
+  "5": [
+   "Voyager 1 is headed in the direction of a star more than 17 light-years away from Earth called AC +79 3888, also known as Gliese 445.",
+   "It’s an obscure star now in the constellation Ursa Minor (the Little Bear or Little Dipper), and Voyager 1 is expected to pass within about 1.7 light-years of it — in 40,000 years."
+  ]
+ }
+}

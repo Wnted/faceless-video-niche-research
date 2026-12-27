@@ -1,0 +1,109 @@
+{
+ "id": "287",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Far Can You See Without a Telescope?",
+ "hook": "Your eyes can see 2.5 million years into the past.",
+ "hook_text": "2.5 MILLION YEARS",
+ "pattern": "why_question",
+ "hook_visual": "andromeda galaxy",
+ "claim": "The Andromeda Galaxy, 2.5 million light-years away, is the most distant thing easily visible to the unaided eye",
+ "lines": [
+  {
+   "text": "All you need is a dark sky. Look for a faint, cloudy smudge in the constellation Andromeda.",
+   "visual": "night sky stars person looking up",
+   "visual2": "andromeda constellation",
+   "label": "FAINT SMUDGE"
+  },
+  {
+   "text": "That smudge is a whole other galaxy. It's so far away that its light needs 2.5 million years to get here.",
+   "visual": "andromeda galaxy",
+   "visual2": "spiral galaxy",
+   "label": "ANDROMEDA GALAXY"
+  },
+  {
+   "text": "So who was around when that light set off? Not us. The oldest known fossils of our species are about 300,000 years old.",
+   "visual": "ancient human skull fossil",
+   "visual2": "fossil excavation",
+   "label": "300,000 YEARS"
+  },
+  {
+   "text": "By the time those people lived, the light had already been flying for 2.2 million years.",
+   "visual": "light speed stars",
+   "visual2": "campfire night cave",
+   "label": "2.2 MILLION YEARS"
+  },
+  {
+   "text": "It's the farthest thing most people can easily see with their own eyes. And that whole trip ends inside yours.",
+   "visual": "human eye close up",
+   "visual2": "milky way night sky person"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "2,500,000 years of light travel - 300,000 years = 2,200,000 years already travelled",
+  "calc": [
+   {
+    "sum": "2.5 * 1000000 - 300000",
+    "gives": 2200000,
+    "unit": "years"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA APOD, Andromeda in a Single Shot",
+   "url": "https://science.nasa.gov/image-article/apod-2021-june-25-andromeda-in-a-single-shot/",
+   "lines": [
+    0,
+    2,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA APOD, M31: The Andromeda Galaxy",
+   "url": "https://science.nasa.gov/image-article/apod-2024-september-8-m31-the-andromeda-galaxy/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, oldest modern human fossils",
+   "url": "https://www.smithsonianmag.com/science-nature/east-africas-oldest-modern-human-fossil-is-way-older-than-previously-thought-180979384/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "The Andromeda Galaxy , 2.5 million light years away, is the most distant object easily seen by the unaided eye."
+  ],
+  "1": [
+   "Even at some two and a half million light-year s distant, this immense spiral galaxy -- spanning over 200,000 light years -- is visible, although as a faint, nebulous cloud in the constellation Andromeda ."
+  ],
+  "2": [
+   "The Andromeda Galaxy , 2.5 million light years away, is the most distant object easily seen by the unaided eye."
+  ],
+  "3": [
+   "(The partial skull and skeleton were considered the oldest until the 2017 discovery of 300,000-year-old skull, jaw and tooth fragments from Jebel Irhoud, Morocco.) In 2005, radioactive dating study pushed back the age of the fossil skull significantly, to 195,000 years ago."
+  ],
+  "4": [
+   "The Andromeda Galaxy , 2.5 million light years away, is the most distant object easily seen by the unaided eye.",
+   "(The partial skull and skeleton were considered the oldest until the 2017 discovery of 300,000-year-old skull, jaw and tooth fragments from Jebel Irhoud, Morocco.) In 2005, radioactive dating study pushed back the age of the fossil skull significantly, to 195,000 years ago."
+  ],
+  "5": [
+   "Explanation: The most distant object easily visible to the unaided eye is M31 , the great Andromeda Galaxy ."
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "292",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Did This Giant Star Suddenly Go Dim?",
+ "hook": "A star spat out several Moons' worth of itself.",
+ "hook_text": "IT LOST SEVERAL MOONS",
+ "pattern": "why_question",
+ "hook_visual": "red giant star",
+ "claim": "Betelgeuse most likely dimmed in 2019 because it threw off a chunk of its surface that likely weighed several times as much as our Moon",
+ "lines": [
+  {
+   "text": "It's Betelgeuse, the red one in Orion's shoulder. Put it where our Sun is, and it would swallow Earth and Mars.",
+   "visual": "orion constellation",
+   "visual2": "mars planet",
+   "label": "SWALLOWS MARS"
+  },
+  {
+   "text": "In fall 2019 it faded. Some scientists wondered if it was about to explode.",
+   "visual": "orion constellation night sky",
+   "visual2": "supernova explosion",
+   "label": "FALL 2019"
+  },
+  {
+   "text": "Most likely, it had just blown off a piece of itself, several times heavier than our Moon. That cooled into dust, hiding about a quarter of the star.",
+   "visual": "red giant star surface",
+   "visual2": "dust cloud space",
+   "label": "A QUARTER HIDDEN"
+  },
+  {
+   "text": "By April 2020 it was back to normal brightness. Except none of this was news.",
+   "visual": "night sky stars timelapse",
+   "visual2": "orion constellation",
+   "label": "APRIL 2020"
+  },
+  {
+   "text": "The Hubble team puts it about 725 light-years away. By that estimate, the outburst we saw in 2019 happened around the year 1294.",
+   "visual": "medieval castle night",
+   "visual2": "red giant star",
+   "label": "AROUND 1294"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "2019 - 725 years of light travel = 1294, by the Hubble team's estimate of the distance (NASA rounds it to around 1300; other estimates are nearer, about 548 light-years)",
+  "calc": [
+   {
+    "sum": "2019 - 725",
+    "gives": 1294,
+    "unit": "year"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, What is Betelgeuse?",
+   "url": "https://science.nasa.gov/universe/what-is-betelgeuse-inside-the-strange-volatile-star",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Hubble, Betelgeuse's dimming",
+   "url": "https://science.nasa.gov/missions/hubble-space-telescope/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst",
+   "lines": [
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Watch the Skies, Betelgeuse",
+   "url": "https://www.nasa.gov/blogs/watch-the-skies/2024/09/06/betelgeuse-betelgeuse-betelgeuse-stargazers-wont-see-ghosts-but-supergiant-star-for-spooky-season/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 1 and label: 'past Jupiter's orbit' became 'swallow Earth and Mars' (newer radius, 724 to 764 Suns, ends well inside Jupiter's orbit; the smaller claim holds on every page)",
+   "line 5: the distance and the year 1294 were told as settled; now told as the Hubble team's estimate (another NASA page says roughly 548 light-years and uncertain)",
+   "line 3 and claim: 'most likely' added, as the Hubble page says"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Betelgeuse blew 400 billion times as much mass as is usually emitted during a coronal mass ejection, and the chunk it spewed out into space likely weighed several times as much as our Moon."
+  ],
+  "1": [
+   "The \"right shoulder\" in the constellation Orion (or left shoulder, as seen from Earth), Betelgeuse (or Alpha Orionis) is one of the brightest stars in the night sky and one of the largest stars ever discovered.",
+   "Betelgeuse is a red supergiant star with a distinctive orange-red hue.",
+   "If it sat at the center of our solar system, it would swallow the orbits of Mercury, Venus, Earth, and Mars."
+  ],
+  "2": [
+   "In the fall of 2019, Betelgeuse started to drastically dip in brightness, outside of its typical brightening and fading cycle.",
+   "This sudden dimming was so significant that some scientists wondered if Betelgeuse was entering a \"pre-supernova\" phase, which precludes a massive star’s explosive “death” in a supernova."
+  ],
+  "3": [
+   "Betelgeuse blew 400 billion times as much mass as is usually emitted during a coronal mass ejection, and the chunk it spewed out into space likely weighed several times as much as our Moon.",
+   "The resulting dust cloud blocked light from about a quarter of the star's surface, beginning in late 2019.",
+   "Once in space, this material cooled into a dust cloud that temporarily blocked the light from the star.",
+   "Observations by NASA's Hubble Space Telescope are showing that the unexpected dimming of the supergiant star Betelgeuse was most likely caused by an immense amount of hot material ejected into space, forming a dust cloud that blocked starlight coming from Betelgeuse's surface."
+  ],
+  "4": [
+   "By April of 2020, Betelgeuse had returned to its normal brightness."
+  ],
+  "5": [
+   "The star is relatively nearby, about 725 light-years away, which means the dimming would have happened around the year 1300.",
+   "The resulting dust cloud blocked light from about a quarter of the star's surface, beginning in late 2019."
+  ]
+ }
+}

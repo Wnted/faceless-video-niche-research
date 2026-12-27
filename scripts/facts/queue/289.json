@@ -1,0 +1,129 @@
+{
+ "id": "289",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Long Does the Sun Take to Circle the Galaxy?",
+ "hook": "The Sun's last lap began when dinosaurs were new.",
+ "hook_text": "ONE LAP AGO",
+ "pattern": "why_question",
+ "hook_visual": "milky way galaxy spiral",
+ "claim": "The Sun takes about 230 million years to circle the Milky Way; one lap ago the dinosaurs were just getting started",
+ "lines": [
+  {
+   "text": "Our whole solar system is circling the center of the Milky Way at about 450,000 miles per hour.",
+   "visual": "solar system animation",
+   "visual2": "milky way galaxy spiral",
+   "label": "450,000 MPH"
+  },
+  {
+   "text": "Even at that speed, one trip around takes about 230 million years.",
+   "visual": "milky way galaxy rotating",
+   "visual2": "stars moving space",
+   "label": "230 MILLION YEARS"
+  },
+  {
+   "text": "Go back one lap, and the dinosaurs are just getting started. The first ones were fairly small animals.",
+   "visual": "small dinosaur",
+   "visual2": "dinosaur fossil skeleton",
+   "label": "FIRST DINOSAURS"
+  },
+  {
+   "text": "They took over the planet. Then, 66 million years ago, an impact killed off all but the birds, and the Sun was still on the same lap.",
+   "visual": "asteroid impact earth",
+   "visual2": "tyrannosaurus rex",
+   "label": "66 MILLION YEARS"
+  },
+  {
+   "text": "And us? Squeeze that lap into one day, and our species shows up for only about the last 113 seconds.",
+   "visual": "clock midnight close up",
+   "visual2": "crowd of people city",
+   "label": "113 SECONDS"
+  }
+ ],
+ "insight": {
+  "line": 5,
+  "math": "300,000 years of Homo sapiens / 230,000,000 years per lap x 86,400 seconds in a day = 112.7 seconds, about 113",
+  "calc": [
+   {
+    "sum": "300000 / (230 * 1000000) * 86400",
+    "gives": 112.7,
+    "unit": "seconds"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Sun: Facts",
+   "url": "https://science.nasa.gov/sun/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, Tracking the Origin of Dinosaurs",
+   "url": "https://www.smithsonianmag.com/science-nature/tracking-the-origin-of-dinosaurs-70638045/",
+   "lines": [
+    0,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Earth Observatory, Yucatan impact",
+   "url": "https://science.nasa.gov/earth/earth-observatory/sediment-swirls-off-the-yucatan-149114/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, oldest modern human fossils",
+   "url": "https://www.smithsonianmag.com/science-nature/east-africas-oldest-modern-human-fossil-is-way-older-than-previously-thought-180979384/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "title said the Sun has not finished a lap since the first dinosaurs, the hook and both pages (230 million and 230 million years) say one lap: title replaced",
+   "hook and line 3: 'first dinosaurs' at exactly one lap became 'dinosaurs were new / just getting started' (other papers put the first ones 233 to 245 million years back)",
+   "line 4: 'killed them off' became 'killed off all but the birds' (the page names the birds as the exception)",
+   "line 5: 'about' added to 113 seconds"
+  ]
+ },
+ "proof": {
+  "0": [
+   "But even at this speed, it takes about 230 million years for the Sun to make one complete trip around the Milky Way.",
+   "Recent discoveries have identified creatures such as Asilisaurus as among their closest relatives, hence providing paleontologists with clues as to what the ancestors of the first dinosaurs might have been like, but it was not until about 230 million years ago in the Late Triassic that the first true dinosaurs appeared."
+  ],
+  "1": [
+   "Our solar system is moving with an average velocity of 450,000 miles per hour (720,000 kilometers per hour).",
+   "The Sun orbits the center of the Milky Way, bringing with it the planets, asteroids, comets, and other objects in our solar system."
+  ],
+  "2": [
+   "But even at this speed, it takes about 230 million years for the Sun to make one complete trip around the Milky Way."
+  ],
+  "3": [
+   "Recent discoveries have identified creatures such as Asilisaurus as among their closest relatives, hence providing paleontologists with clues as to what the ancestors of the first dinosaurs might have been like, but it was not until about 230 million years ago in the Late Triassic that the first true dinosaurs appeared.",
+   "They were relatively small animals that lived in a warm, seasonal world inhabited by many other archosaurs, but another mass extinction at the end of the Triassic about 200 million years ago (possibly triggered by intense volcanic activity) cleared away many of the archosaur lineages."
+  ],
+  "4": [
+   "Sixty-six million years ago, an asteroid or comet about 10 miles (14 kilometers) wide smashed into Earth.",
+   "The collision and its aftermath ultimately killed off 75 percent of all life on Earth, including the dinosaurs.",
+   "Dinosaurs rose to prominence because of mass extinctions, yet most of them (the exception being their bird descendants) succumbed to another ecological catastrophe 65 million years ago."
+  ],
+  "5": [
+   "But even at this speed, it takes about 230 million years for the Sun to make one complete trip around the Milky Way.",
+   "(The partial skull and skeleton were considered the oldest until the 2017 discovery of 300,000-year-old skull, jaw and tooth fragments from Jebel Irhoud, Morocco.) In 2005, radioactive dating study pushed back the age of the fossil skull significantly, to 195,000 years ago."
+  ]
+ }
+}

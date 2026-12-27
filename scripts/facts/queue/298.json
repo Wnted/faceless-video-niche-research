@@ -1,0 +1,127 @@
+{
+ "id": "298",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Did NASA Fix a Computer 15 Billion Miles Away?",
+ "hook": "NASA fixed a computer 15 billion miles away.",
+ "hook_text": "15 BILLION MILES",
+ "pattern": "why_question",
+ "hook_visual": "voyager spacecraft in space",
+ "claim": "In 2024 engineers got Voyager 1 working again from more than 15 billion miles away by moving code off a dead chip",
+ "lines": [
+  {
+   "text": "In November 2023, Voyager 1 stopped making sense. It just sent home a repeating pattern of ones and zeros.",
+   "visual": "binary code on screen",
+   "visual2": "voyager spacecraft in space",
+   "label": "ONES AND ZEROS"
+  },
+  {
+   "text": "A single chip had failed, and part of its software was stored there. Nobody could swap it.",
+   "visual": "computer chip close up",
+   "visual2": "old circuit board",
+   "label": "1 DEAD CHIP"
+  },
+  {
+   "text": "The spacecraft was more than 60,000 times as far away as the Moon. Every answer took 45 hours.",
+   "visual": "radio telescope dish night",
+   "visual2": "full moon over antenna",
+   "label": "45 HOURS"
+  },
+  {
+   "text": "So engineers cut the affected code into pieces and stored them elsewhere in the memory. Then they waited.",
+   "visual": "engineer typing code",
+   "visual2": "mission control room",
+   "label": "CODE IN PIECES"
+  },
+  {
+   "text": "On April 20, the answer came back. It worked. For the first time in five months, they could check on Voyager.",
+   "visual": "people celebrating in control room",
+   "visual2": "radio telescope dish sunrise",
+   "label": "IT WORKED"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "15 billion miles / 239,000 miles to the Moon = 62,762 times, so more than 60,000 times",
+  "calc": [
+   {
+    "sum": "15 * 1000000000 / 239000",
+    "gives": 62762,
+    "unit": "times the distance to the Moon"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Voyager 1 Resumes Sending Engineering Updates to Earth",
+   "url": "https://science.nasa.gov/blogs/voyager/2024/04/22/nasas-voyager-1-resumes-sending-engineering-updates-to-earth/",
+   "lines": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Smithsonian Magazine, Voyager 1 Is Glitching",
+   "url": "https://www.smithsonianmag.com/smart-news/nasas-voyager-1-is-glitching-sending-nonsense-from-interstellar-space-180983448/",
+   "lines": [
+    1,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Voyager 1 Resumes Sending Science Data from Two Instruments",
+   "url": "https://science.nasa.gov/blogs/voyager/2024/05/22/voyager-1-resumes-sending-science-data-from-two-instruments/",
+   "lines": [
+    1,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Moon Facts",
+   "url": "https://science.nasa.gov/moon/facts/",
+   "lines": [
+    3
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 4: code was not 'lost' or 'hid', NASA says affected code was divided and stored elsewhere",
+   "line 3: 'times farther away than' is now 'times as far away as', which is what the sum gives"
+  ]
+ },
+ "proof": {
+  "0": [
+   "A radio signal takes about 22 ½ hours to reach Voyager 1, which is over 15 billion miles (24 billion kilometers) from Earth, and another 22 ½ hours for a signal to come back to Earth.",
+   "When the mission flight team heard back from the spacecraft on April 20, they saw that the modification worked: For the first time in five months, they have been able to check the health and status of the spacecraft."
+  ],
+  "1": [
+   "NASA’s Voyager 1 probe is experiencing a glitch that’s causing it to send a repeating, gibberish pattern of ones and zeroes back to Earth, the agency announced this week.",
+   "Voyager 1 has resumed returning science data from two of its four instruments for the first time since a computer issue arose with the spacecraft in November 2023."
+  ],
+  "2": [
+   "The team discovered that a single chip responsible for storing a portion of the FDS memory — including some of the FDS computer’s software code — isn’t working.",
+   "Unable to repair the chip, the team decided to place the affected code elsewhere in the FDS memory."
+  ],
+  "3": [
+   "This means it takes 45 hours to determine whether a command to the spacecraft has had the intended outcome.",
+   "It goes around the Earth at a distance of about 239,000 miles (385,000 kilometers)."
+  ],
+  "4": [
+   "So they devised a plan to divide the affected code into sections and store those sections in different places in the FDS."
+  ],
+  "5": [
+   "When the mission flight team heard back from the spacecraft on April 20, they saw that the modification worked: For the first time in five months, they have been able to check the health and status of the spacecraft.",
+   "Voyager 1 has resumed returning science data from two of its four instruments for the first time since a computer issue arose with the spacecraft in November 2023."
+  ]
+ }
+}

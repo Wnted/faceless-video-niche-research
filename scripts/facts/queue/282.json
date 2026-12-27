@@ -1,0 +1,118 @@
+{
+ "id": "282",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Isn't This Giant Moon a Planet?",
+ "hook": "This moon is bigger than the planet Mercury.",
+ "hook_text": "BIGGER THAN MERCURY",
+ "pattern": "why_question",
+ "hook_visual": "ganymede moon close up",
+ "claim": "Jupiter's moon Ganymede is bigger than Mercury, but it is not a planet because it orbits Jupiter, not the Sun",
+ "lines": [
+  {
+   "text": "It is Jupiter's Ganymede, the largest moon in the solar system. It beats Mercury by about 240 miles across.",
+   "visual": "ganymede moon jupiter",
+   "visual2": "mercury planet close up",
+   "label": "+240 MILES"
+  },
+  {
+   "text": "It even behaves like a planet: it is the only moon known to have its own magnetic field, and auroras glow around its poles.",
+   "visual": "aurora from space",
+   "visual2": "ganymede moon surface",
+   "label": "OWN AURORAS"
+  },
+  {
+   "text": "Under its ice, scientists think there is more water than on all of Earth's surface.",
+   "visual": "underwater dark ocean ice",
+   "visual2": "ice surface cracks aerial"
+  },
+  {
+   "text": "So why is it only a moon? Because size is not the first rule. A planet must orbit the Sun.",
+   "visual": "planets orbiting sun animation",
+   "visual2": "solar system orbit",
+   "label": "ORBIT THE SUN"
+  },
+  {
+   "text": "Ganymede circles Jupiter instead. So little Mercury gets the title, and the giant stays a moon.",
+   "visual": "jupiter and ganymede moon",
+   "visual2": "mercury planet and sun"
+  }
+ ],
+ "insight": {
+  "line": 1,
+  "math": "Mercury: 1,516 miles radius x 2 = 3,032 miles across; Ganymede 3,270 - 3,032 = 238, about 240 miles",
+  "also": [],
+  "calc": [
+   {
+    "sum": "1516 * 2",
+    "gives": 3032,
+    "unit": "miles"
+   },
+   {
+    "sum": "3270 - 3032",
+    "gives": 238,
+    "unit": "miles"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Ganymede: Facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Mercury: Facts",
+   "url": "https://science.nasa.gov/mercury/facts/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, What Is a Planet?",
+   "url": "https://science.nasa.gov/solar-system/planets/what-is-a-planet/",
+   "lines": [
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "Jupiter’s moon Ganymede is the largest moon in our solar system, bigger than the planet Mercury and dwarf planet Pluto."
+  ],
+  "1": [
+   "Jupiter’s moon Ganymede is the largest moon in our solar system, bigger than the planet Mercury and dwarf planet Pluto.",
+   "Ganymede's diameter is about 3, 270 miles (5,260 kilometers).",
+   "With a radius of 1,516 miles (2,440 kilometers), Mercury is a little more than 1/3 the width of Earth."
+  ],
+  "2": [
+   "Ganymede is the only moon known to have its own magnetic field – a discovery made by NASA’s Galileo spacecraft in 1996.",
+   "The magnetic field causes auroras, which are ribbons of glowing, hot, electrified gas, in regions circling the north and south poles of the moon."
+  ],
+  "3": [
+   "The ocean is thought to have more water than all the water on Earth's surface.",
+   "NASA’s Hubble Space Telescope has found the best evidence yet for an underground saltwater ocean on Ganymede."
+  ],
+  "4": [
+   "A planet is a celestial body that (a) is in orbit around the Sun, (b) has sufficient mass for its self-gravity to overcome rigid body forces so that it assumes a hydrostatic equilibrium (nearly round) shape, and (c) has cleared the neighborhood around its orbit."
+  ],
+  "5": [
+   "Ganymede is about 665,000 miles (1.07 million kilometers) from Jupiter, which orbits about 484 million miles (778 million kilometers) from the Sun.",
+   "Jupiter’s moon Ganymede is the largest moon in our solar system, bigger than the planet Mercury and dwarf planet Pluto."
+  ]
+ }
+}

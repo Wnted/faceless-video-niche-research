@@ -1,0 +1,106 @@
+{
+ "id": "280",
+ "topic": "space, Earth and extreme nature",
+ "title": "How Did Scientists Predict Volcanoes Nobody Had Seen?",
+ "hook": "This moon's volcanoes were predicted before anyone saw them.",
+ "hook_text": "PREDICTED FIRST",
+ "pattern": "hidden_story",
+ "hook_visual": "io moon volcano eruption",
+ "claim": "Scientists predicted an active Io in a paper published days before Voyager 1 found the first erupting volcano beyond Earth",
+ "lines": [
+  {
+   "text": "The moon is Io. Jupiter's gravity pulls hard on it, while two other moons, Europa and Ganymede, tug back.",
+   "visual": "jupiter and io moon",
+   "visual2": "jupiter moons orbiting",
+   "label": "IO"
+  },
+  {
+   "text": "That makes solid ground rise and fall by up to 330 feet, over five times Earth's highest ocean tides.",
+   "visual": "io moon surface close up",
+   "visual2": "high tide low tide harbor",
+   "label": "330 FEET"
+  },
+  {
+   "text": "In March 1979, scientists wrote that all this bending had probably melted much of Io's inside.",
+   "visual": "molten lava close up",
+   "visual2": "scientist writing equations",
+   "label": "MARCH 1979"
+  },
+  {
+   "text": "Just three days later, Voyager 1 flew past. Would its pictures show any sign of it?",
+   "visual": "voyager spacecraft in space",
+   "visual2": "jupiter close up voyager",
+   "label": "3 DAYS LATER"
+  },
+  {
+   "text": "Days later, engineer Linda Morabito spotted a strange shape beside Io: the first active volcano ever seen beyond Earth.",
+   "visual": "io moon volcanic plume",
+   "visual2": "volcano eruption plume",
+   "label": "FIRST BEYOND EARTH"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "330 feet on Io / 60 feet for Earth's highest tides = 5.5, over five times",
+  "also": [],
+  "calc": [
+   {
+    "sum": "330 / 60",
+    "gives": 5.5,
+    "unit": "times"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "Linda Morabito, Discovery of Volcanic Activity on Io (arXiv)",
+   "url": "https://arxiv.org/pdf/1211.2554",
+   "lines": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Io: Facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/",
+   "lines": [
+    1,
+    2
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "Steve Synnott said coincidentally he had been at lunch with a group of people discussing Stanton Peale’s article, Stanton Peale of the University of California at Santa Barbara, which had predicted a volcanically active Io, and had been publi shed before the encounter."
+  ],
+  "1": [
+   "Io’s remarkable activity is the result of a tug-of-war between Jupiter's powerful gravity and smaller but precisely timed pulls from two neighboring moons that orbit farther from Jupiter – Europa and Ganymede."
+  ],
+  "2": [
+   "These forces cause Io's surface to bulge up and down (or in and out) by as much as 330 feet (100 meters).",
+   "On Earth, in the place where tides are highest, the difference between low and high tides is only 60 feet (18 meters), and this is for water, not solid ground."
+  ],
+  "3": [
+   "Abstract In the 2 March 1979 issue of Science 203 S.",
+   "Reynolds published their paper “Melting of Io by tidal dissipation” indicating “the dissipation of tidal energy in Jupiter’s moon Io is likely to have melted a major fraction of the mass.” The conclusion of their paper was that “consequences of a largely molten interior may be evident in pictures of Io’s surface returned by Voyager 1.” Just three days after that, the Voyager 1 spacecraft would pass within 0.3 Jupiter radii of Io."
+  ],
+  "4": [
+   "Reynolds published their paper “Melting of Io by tidal dissipation” indicating “the dissipation of tidal energy in Jupiter’s moon Io is likely to have melted a major fraction of the mass.” The conclusion of their paper was that “consequences of a largely molten interior may be evident in pictures of Io’s surface returned by Voyager 1.” Just three days after that, the Voyager 1 spacecraft would pass within 0.3 Jupiter radii of Io."
+  ],
+  "5": [
+   "The cognizant engineer of the Optical Navigation Image Processing system was astronomer Linda Morabito.",
+   "Four days after the Voyager 1 encounter with Jupiter, after performing image processing on a picture of Io taken by the spacecraft the day before, something anomalous emerged off the limb of Io.",
+   "This historical review written by the discoverer recounts her minute-by-minute quest to identify what was a volcanic plume, the first evidence of active volcanism seen beyond Earth."
+  ]
+ }
+}

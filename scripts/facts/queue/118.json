@@ -1,0 +1,108 @@
+{
+ "id": "118",
+ "topic": "the human body",
+ "title": "How Do Fingers Move Without Any Muscles?",
+ "hook": "There are no muscles inside your fingers.",
+ "hook_text": "ZERO MUSCLES",
+ "pattern": "why_question",
+ "hook_visual": "fingers moving close up",
+ "claim": "Fingers have no muscles in them; muscles in the forearm and palm pull them by tendons",
+ "lines": [
+  {
+   "text": "So what moves them? During hand surgery on five people, scientists put a force sensor on a tendon of the long finger.",
+   "visual": "surgeons operating hand",
+   "visual2": "hand anatomy tendons",
+   "label": "5 PATIENTS"
+  },
+  {
+   "text": "Then the patients tapped a computer key with that finger.",
+   "visual": "finger pressing keyboard key",
+   "visual2": "typing keyboard close up"
+  },
+  {
+   "text": "The tendon pulled four to seven times harder than the fingertip pressed.",
+   "visual": "hand tendons animation",
+   "visual2": "finger pressing keyboard key",
+   "label": "4-7X HARDER"
+  },
+  {
+   "text": "The average peak was about 13 newtons. That is like hanging a 1.3 kilogram weight on it, for one keystroke.",
+   "visual": "weight hanging on rope",
+   "visual2": "typing keyboard close up",
+   "label": "1.3 KG"
+  },
+  {
+   "text": "And the muscles doing the pulling sit in your forearm and palm. Your fingers are puppets, and the tendons are the strings.",
+   "visual": "forearm muscles close up",
+   "visual2": "puppet strings hand"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "12.9 newtons / 9.81 = 1.3 kilograms hanging still",
+  "calc": [
+   {
+    "sum": "12.9 / 9.81",
+    "gives": 1.31,
+    "unit": "kilograms"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "The extensor mechanism of the fingers (biomechanics journal article)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12271525/",
+   "lines": [
+    0,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Journal of Orthopaedic Research, finger tendon force while tapping on a keyswitch",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2665300/",
+   "lines": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Mechanical capabilities of limbs and fingers (journal article)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2839389/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "The functional differences compared with the trivial model speaks to the evolutionary pressures that may have driven the evolution of the topology of the extensor mechanism in the first place, given the anatomical constraints that the fingers do not have any muscles in them and must be actuated by muscles in the palm and forearm."
+  ],
+  "1": [
+   "During the open carpal tunnel release surgery of five human subjects, a tendon-force transducer was inserted on the flexor digitorum super-ficialis of the long finger."
+  ],
+  "2": [
+   "During surgery, subjects tapped with the long finger on a computer keyswitch, instrumented with a keycap load cell."
+  ],
+  "3": [
+   "The average tendon maximum forces during a keystroke ranged from 8.3 to 16.6 N (mean = 12.9 N, SD = 3.3 N) for the subjects, four to seven times larger than the maximum forces observed at the fingertip."
+  ],
+  "4": [
+   "The average tendon maximum forces during a keystroke ranged from 8.3 to 16.6 N (mean = 12.9 N, SD = 3.3 N) for the subjects, four to seven times larger than the maximum forces observed at the fingertip."
+  ],
+  "5": [
+   "Fingers have the anatomical constraint that their muscles are housed in the forearm and palm and are thus unable to have mono-articular muscles like larger limbs do.",
+   "the fingers do not have any muscles in them and must be actuated by muscles in the palm and forearm"
+  ]
+ }
+}

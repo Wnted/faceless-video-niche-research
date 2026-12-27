@@ -1,0 +1,138 @@
+{
+ "id": "294",
+ "topic": "space, Earth and extreme nature",
+ "title": "What If a Starquake Happened Close to Earth?",
+ "hook": "A starquake 30,000 light-years away disturbed Earth's atmosphere.",
+ "hook_text": "30,000 LIGHT-YEARS",
+ "pattern": "what_if",
+ "hook_visual": "magnetar neutron star flare",
+ "claim": "In 2004 a flare from a magnetar about 30,000 light-years away disturbed Earth's upper atmosphere",
+ "lines": [
+  {
+   "text": "On December 27, 2004, a flash of gamma rays reached Earth. For 0.2 seconds, it was brighter than the full Moon, but in light your eyes can't see.",
+   "visual": "full moon night sky",
+   "visual2": "earth from space at night",
+   "label": "0.2 SECONDS"
+  },
+  {
+   "text": "It came from a magnetar, a neutron star with an ultra-high magnetic field. Scientists think its crust had cracked.",
+   "visual": "neutron star magnetic field",
+   "visual2": "neutron star close up",
+   "label": "MAGNETAR"
+  },
+  {
+   "text": "Flares this big are rare. In 50 years of watching, only three have been seen from magnetars in our galaxy.",
+   "visual": "milky way galaxy",
+   "visual2": "neutron star explosion",
+   "label": "ONLY 3 SEEN"
+  },
+  {
+   "text": "So what if it had been just 10 light-years away? The blast would hit us about 9 million times harder.",
+   "visual": "gamma ray burst animation",
+   "visual2": "earth hit by radiation",
+   "label": "9 MILLION X"
+  },
+  {
+   "text": "The European Space Agency says a similar blast within 10 light-years would have destroyed our ozone layer. Luckily, the closest known magnetars are thousands of light-years away.",
+   "visual": "earth atmosphere from space",
+   "visual2": "starry sky over earth",
+   "label": "OZONE GONE"
+  }
+ ],
+ "insight": {
+  "line": 4,
+  "math": "Radiation spreads with the square of the distance: 30,000 light-years / 10 light-years = 3,000 times closer; 3,000 squared = 9,000,000 times stronger",
+  "calc": [
+   {
+    "sum": "30000 / 10",
+    "gives": 3000,
+    "unit": "times closer"
+   },
+   {
+    "sum": "3000 ** 2",
+    "gives": 9000000,
+    "unit": "times stronger"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "ESA, Dead star lights up nearby galaxy",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Integral/Dead_star_lights_up_nearby_galaxy",
+   "lines": [
+    0,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "ESA, Cluster and Double Star see star crack during massive starquake",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Cluster/Cluster_and_Double_Star_see_star_crack_during_massive_starquake",
+   "lines": [
+    2,
+    4,
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Palmer et al. 2005, Gamma-ray observations of a giant flare from the magnetar SGR 1806-20",
+   "url": "https://arxiv.org/pdf/astro-ph/0503030",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Introduction to the Electromagnetic Spectrum",
+   "url": "https://science.nasa.gov/ems/01_intro/",
+   "lines": [
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Ding et al. 2020, A magnetar parallax",
+   "url": "https://arxiv.org/abs/2008.06438",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "distance 50,000 light-years (2005) is outdated: ESA now says 30,000 (Bibby 2008: 8.7 kpc); hook, claim and hook text corrected",
+   "sum followed the wrong distance: 25 million times is now 9 million",
+   "line 3: 'the Sun's energy of 250,000 years' does not fit the corrected distance (Bibby: a factor of three less), replaced by ESA's only three giant flares in 50 years",
+   "line 5: 'closest known magnetar is 13,000 light-years away' is outdated (XTE J1810-197 measured at 2.5 kpc, about 8,000), now 'thousands of light-years'",
+   "line 2: 'far side of our galaxy' removed, the cracked crust is now what scientists think"
+  ]
+ },
+ "proof": {
+  "0": [
+   "These outbursts are very strong: one that was detected in December 2004, came from 30 000 light-years from us but was still powerful enough to affect the upper layers of Earth’s atmosphere."
+  ],
+  "1": [
+   "2–4 Here we report that, on 2004 December 27, SGR 1806–20 emitted the brightest extra-solar transien t event ever recorded, even surpassing the full moon brightness for 0.2 seconds.",
+   "The human eye can only detect only a small portion of this spectrum called visible light."
+  ],
+  "2": [
+   "SGR 1806-20 is a ‘magnetar’, a class of neutron star characterised by an ultra-high magnetic field.",
+   "Schwartz and colleagues provide the first observational evidence that the giant flare was produced when the crust of the magnetar could no longer plastically compensate the internal magnetic stress and finally cracked."
+  ],
+  "3": [
+   "However, in the past 50 years of gamma-ray observations, only three giant flares have been seen from magnetars in our galaxy."
+  ],
+  "4": [],
+  "5": [
+   "A similar blast within 10 light-years of our planet would have destroyed Earth’s ozone layer and be similar to a major nuclear blast.",
+   "Fortunately, the closest known magnetar is 13 000 light-years away.",
+   "The parallax of $0.40\\pm0.05\\,$mas corresponds to a most probable distance $2.5^{+0.4}_{-0.3}\\,$kpc for J1810."
+  ]
+ }
+}

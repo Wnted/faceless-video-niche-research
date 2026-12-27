@@ -1,0 +1,122 @@
+{
+ "id": "101",
+ "topic": "the human body",
+ "title": "Why Doesn't Your Stomach Digest Itself?",
+ "hook": "Your stomach could digest itself. Something stops it.",
+ "hook_text": "WHY NOT ITSELF?",
+ "pattern": "why_question",
+ "hook_visual": "stomach acid animation",
+ "claim": "The stomach does not digest itself because it keeps renewing a thin layer of mucus, neutralizes the acid behind it and replaces its surface cells",
+ "lines": [
+  {
+   "text": "Your stomach acid is strong enough to break chemical bonds, and the enzymes in there cut up protein.",
+   "visual": "stomach acid bubbling",
+   "visual2": "human stomach 3d animation"
+  },
+  {
+   "text": "Between them and the stomach wall lies a layer of slime, only about 0.2 millimeters thick.",
+   "visual": "slime close up",
+   "visual2": "stomach lining endoscopy",
+   "label": "0.2 MM"
+  },
+  {
+   "text": "The stomach wall keeps feeding it something that cancels acid. So behind the slime there is about 100,000 times less acid than in front.",
+   "visual": "stomach cross section animation",
+   "visual2": "ph test strip",
+   "label": "100,000X LESS"
+  },
+  {
+   "text": "But the slime gets digested too. So your stomach has to keep making more, all the time.",
+   "visual": "mucus slime dripping",
+   "visual2": "stomach digestion animation"
+  },
+  {
+   "text": "Even the surface cells behind it are replaced about every 3 to 5 days. Your stomach isn't digestion proof. It keeps rebuilding itself.",
+   "visual": "cells dividing microscope",
+   "visual2": "human stomach 3d animation",
+   "label": "3-5 DAYS"
+  }
+ ],
+ "insight": {
+  "line": 3,
+  "math": "pH 2 in the stomach and pH 7 at the wall: each pH step is 10 times less acid, so 10 to the power (7 - 2) = 100,000 times less (more with pH 1; less if the wall is only near neutral, about pH 6, as another review says)",
+  "calc": [
+   {
+    "sum": "10 ** (7 - 2)",
+    "gives": 100000,
+    "unit": "times"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "The mucus and mucins of the goblet cells, first defense line of the gut (journal review)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4281373/",
+   "lines": [
+    0,
+    1
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The gastrointestinal mucus barriers (journal review)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3322271/",
+   "lines": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "Human gastric epithelial progenitor-like cell lines (journal article)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10280148/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "The Role of Gastrokine 1 in Gastric Cancer (journal review)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4199881/",
+   "lines": [
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 3: 'at least 100,000 times' became 'about': the pages say pH 7 or 'nearly neutral' at the wall, so it is no lower limit",
+   "line 3: 'That is enough' gave the slime all the credit; the page says bicarbonate from the stomach wall neutralizes the acid, now said",
+   "claim: the acid being neutralized added"
+  ]
+ },
+ "proof": {
+  "0": [
+   "The question of how the stomach is able to digest food without digesting itself is one of the clearest examples of the dynamic barrier properties of mucus secretions.",
+   "The gastrointestinal mucus system is important for lowering the exposure of antigens to the immune system, but the mucus system is even more important for protecting from self-digestion."
+  ],
+  "1": [
+   "The concentration of hydrochloric acid in the stomach is high enough to hydrolyze chemical bonds; the digestive proteases are capable of cleaving all types of peptide bonds and bile salts are able to dissolve cell membranes."
+  ],
+  "2": [
+   "The gastric mucosa sustains a gradient from pH 1–2 to pH 7 over a mucus thickness of only about 200 µm."
+  ],
+  "3": [
+   "bicarbonate ions continuously secreted by the epithelium neutralizes acid before it reaches the epithelium",
+   "The gastric mucosa sustains a gradient from pH 1–2 to pH 7 over a mucus thickness of only about 200 µm."
+  ],
+  "4": [
+   "The constant presence of acid and enzymes in the stomach actively degrades mucus, which must be counterbalanced by continual mucus secretion"
+  ],
+  "5": [
+   "The stomach epithelium is capable of rapid renewal: the pit region has a rapid turnover rate of roughly 3–5 days, and the renewal rate will be faster if it is stimulated by certain external stimuli.",
+   "Generally, the gastrointestinal epithelium is characterized by a very high cellular turnover rate, which leads to renewal of the epithelium every 3 to 5 days."
+  ]
+ }
+}

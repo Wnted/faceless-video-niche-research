@@ -1,0 +1,103 @@
+{
+ "id": "283",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Does Rain Fall in Slow Motion on Titan?",
+ "hook": "On Saturn's moon Titan, rain falls in slow motion.",
+ "hook_text": "SLOW MOTION RAIN",
+ "pattern": "why_question",
+ "hook_visual": "titan moon saturn",
+ "claim": "Raindrops on Saturn's moon Titan should hit the ground about ten times slower than raindrops on Earth",
+ "lines": [
+  {
+   "text": "Drops should hit the ground there at about one meter per second. On Earth, it's about ten.",
+   "visual": "rain drops slow motion",
+   "visual2": "heavy rain falling ground",
+   "label": "1 M/S"
+  },
+  {
+   "text": "At that pace, the last kilometer down would take a drop about 17 minutes. On Earth, under two.",
+   "visual": "single water drop falling slow motion",
+   "visual2": "rain clouds sky",
+   "label": "17 MINUTES"
+  },
+  {
+   "text": "Titan's weak gravity is one reason. But the drops aren't water. At minus 179 degrees Celsius, water there is ice that acts like rock. So what's falling?",
+   "visual": "ice rocks frozen ground",
+   "visual2": "titan moon surface",
+   "label": "-179 C"
+  },
+  {
+   "text": "Methane. The slow rain is liquid natural gas. And it carves real rivers and fills great lakes.",
+   "visual": "titan lakes",
+   "visual2": "river aerial view dark",
+   "label": "METHANE RAIN"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "1,000 meters / 1 meter per second = 1,000 seconds = 16.7 minutes; on Earth 1,000 / 10 = 100 seconds = 1.7 minutes (landing speed used for the whole last kilometer, so 'about')",
+  "calc": [
+   {
+    "sum": "1000 / 1 / 60",
+    "gives": 16.7,
+    "unit": "minutes"
+   },
+   {
+    "sum": "1000 / 10 / 60",
+    "gives": 1.67,
+    "unit": "minutes"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "PMC, experiments on methane and ethane rain on Titan",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9940721/",
+   "lines": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "checked": "opened"
+  },
+  {
+   "name": "NASA Science, Titan: Facts",
+   "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+   "lines": [
+    3,
+    4
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": [
+   "line 2: 'takes' became 'would take' (a worked-out time at a modelled speed, nobody timed a drop)",
+   "line 4: filler 'That's right' removed"
+  ]
+ },
+ "proof": {
+  "0": [
+   "Because of Titan’s low gravity (1.35 m/s^2), Titan’s rain has a lower impact velocity^21 (∼1 m/s) compared to Earth (∼10 m/s) and has a hypothesized size of droplet upon impact of tenths of a millimeter to a few millimeters in radius.^21 The low impact velocity and small droplet size of Titan’s rain may result in favorable conditions for the formation of floating liquid droplets on the surface of Titan’s hydrocarbon lakes and seas during hydrocarbon rainfall."
+  ],
+  "1": [
+   "Because of Titan’s low gravity (1.35 m/s^2), Titan’s rain has a lower impact velocity^21 (∼1 m/s) compared to Earth (∼10 m/s) and has a hypothesized size of droplet upon impact of tenths of a millimeter to a few millimeters in radius.^21 The low impact velocity and small droplet size of Titan’s rain may result in favorable conditions for the formation of floating liquid droplets on the surface of Titan’s hydrocarbon lakes and seas during hydrocarbon rainfall."
+  ],
+  "2": [
+   "Because of Titan’s low gravity (1.35 m/s^2), Titan’s rain has a lower impact velocity^21 (∼1 m/s) compared to Earth (∼10 m/s) and has a hypothesized size of droplet upon impact of tenths of a millimeter to a few millimeters in radius.^21 The low impact velocity and small droplet size of Titan’s rain may result in favorable conditions for the formation of floating liquid droplets on the surface of Titan’s hydrocarbon lakes and seas during hydrocarbon rainfall."
+  ],
+  "3": [
+   "Because of Titan’s low gravity (1.35 m/s^2), Titan’s rain has a lower impact velocity^21 (∼1 m/s) compared to Earth (∼10 m/s) and has a hypothesized size of droplet upon impact of tenths of a millimeter to a few millimeters in radius.^21 The low impact velocity and small droplet size of Titan’s rain may result in favorable conditions for the formation of floating liquid droplets on the surface of Titan’s hydrocarbon lakes and seas during hydrocarbon rainfall.",
+   "Here it is so cold (-290 degrees Fahrenheit or -179 degrees Celsius) that water ice plays the role of rock."
+  ],
+  "4": [
+   "It has clouds, rain, rivers, lakes and seas of liquid hydrocarbons like methane and ethane.",
+   "Titan’s surface is sculpted by flowing methane and ethane, which carves river channels and fills great lakes with liquid natural gas.",
+   "It is the sole other place in the solar system known to have an earthlike cycle of liquids raining from clouds, flowing across its surface, filling lakes and seas, and evaporating back into the sky (akin to Earth’s water cycle)."
+  ]
+ }
+}

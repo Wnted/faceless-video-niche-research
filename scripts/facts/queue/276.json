@@ -1,0 +1,101 @@
+{
+ "id": "276",
+ "topic": "space, Earth and extreme nature",
+ "title": "Why Does Winter on Uranus Last 21 Years?",
+ "hook": "One dark winter on Uranus lasts 21 years.",
+ "hook_text": "21 YEARS OF DARK",
+ "pattern": "why_question",
+ "hook_visual": "uranus planet close up",
+ "claim": "Half of Uranus goes through a dark winter that lasts 21 years, because the planet lies on its side",
+ "lines": [
+  {
+   "text": "It is not because Uranus turns slowly. One day there takes only about 17 hours.",
+   "visual": "uranus rotating in space",
+   "visual2": "planet spinning animation",
+   "label": "17-HOUR DAY"
+  },
+  {
+   "text": "So in one winter the planet spins more than 10,000 times, and the dark half still waits for the Sun.",
+   "visual": "dark side of planet space",
+   "visual2": "planet rotating shadow",
+   "label": "10,000 SPINS"
+  },
+  {
+   "text": "The reason is how it spins: tipped over by almost 98 degrees, circling the Sun like a rolling ball.",
+   "visual": "uranus rings tilted",
+   "visual2": "ball rolling on floor",
+   "label": "TILT: 98°"
+  },
+  {
+   "text": "That points one pole straight at the Sun for years, while the other half of the planet stays dark.",
+   "visual": "sunlight on planet from space",
+   "visual2": "uranus planet telescope image"
+  },
+  {
+   "text": "And what knocked a whole planet over? Possibly a crash with an object the size of Earth, long ago.",
+   "visual": "planet collision animation",
+   "visual2": "asteroid impact planet",
+   "label": "EARTH-SIZED HIT"
+  }
+ ],
+ "insight": {
+  "line": 2,
+  "math": "21 years x 365.25 days x 24 hours = 184,086 hours; divided by 17 hours per spin = 10,829 spins, more than 10,000",
+  "also": [],
+  "calc": [
+   {
+    "sum": "21 * 365.25 * 24",
+    "gives": 184086,
+    "unit": "hours"
+   },
+   {
+    "sum": "184086 / 17",
+    "gives": 10829,
+    "unit": "spins"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "name": "NASA Science, Uranus: Facts",
+   "url": "https://science.nasa.gov/uranus/facts/",
+   "lines": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "checked": "opened"
+  }
+ ],
+ "fact_check": {
+  "date": "2026-12-27",
+  "pass": 2,
+  "by": "second agent, every source page opened again",
+  "changed": []
+ },
+ "proof": {
+  "0": [
+   "For nearly a quarter of each Uranian year, the Sun shines directly over each pole, plunging the other half of the planet into a 21-year-long, dark winter."
+  ],
+  "1": [
+   "One day on Uranus takes about 17 hours."
+  ],
+  "2": [
+   "For nearly a quarter of each Uranian year, the Sun shines directly over each pole, plunging the other half of the planet into a 21-year-long, dark winter.",
+   "One day on Uranus takes about 17 hours."
+  ],
+  "3": [
+   "This unique tilt makes Uranus appear to spin sideways, orbiting the Sun like a rolling ball.",
+   "Uranus is the only planet whose equator is nearly at a right angle to its orbit, with a tilt of 97.77 degrees."
+  ],
+  "4": [
+   "For nearly a quarter of each Uranian year, the Sun shines directly over each pole, plunging the other half of the planet into a 21-year-long, dark winter."
+  ],
+  "5": [
+   "This may be the result of a collision with an Earth-sized object long ago."
+  ]
+ }
+}
