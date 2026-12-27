@@ -1,112 +1,127 @@
 {
- "id": "109",
- "topic": "the human body",
- "title": "Why Do Smells Bring Back Your Childhood?",
- "hook": "Smells wake up older memories than words do.",
- "hook_text": "OLDER THAN WORDS",
- "pattern": "why_question",
- "hook_visual": "woman smelling food eyes closed",
- "claim": "In a test with 93 older adults, smells mostly brought back memories from before age 10, while words and pictures mostly brought back ages 11 to 20",
- "lines": [
-  {
-   "text": "Scientists gave 93 older adults a word, a picture or a smell, and asked for any memory it brought up.",
-   "visual": "elderly woman smelling flower",
-   "visual2": "old photo in hand",
-   "label": "93 PEOPLE"
+  "id": "109",
+  "topic": "the human body",
+  "title": "Why Do Smells Bring Back Your Childhood?",
+  "hook": "Smells wake up older memories than words do.",
+  "hook_text": "OLDER THAN WORDS",
+  "pattern": "why_question",
+  "hook_visual": "woman smelling food eyes closed",
+  "claim": "In a test with 93 older adults, smells mostly brought back memories from before age 10, while words and pictures mostly brought back ages 11 to 20",
+  "lines": [
+    {
+      "text": "Scientists gave 93 older adults a word, a picture or a smell, and asked for any memory it brought up.",
+      "visual": "senior woman portrait",
+      "visual2": "photo album",
+      "label": "93 PEOPLE"
+    },
+    {
+      "text": "Words and pictures brought back the years from 11 to 20 most. Smells went deeper: most memories were from before age 10.",
+      "visual": "old photo album teenagers",
+      "visual2": "child baking with grandmother",
+      "label": "BEFORE AGE 10",
+      "clips": [
+        "pb:233024"
+      ]
+    },
+    {
+      "text": "They were about 74 on average. So a memory from before age 10 was at least 64 years old.",
+      "visual": "elderly man thinking",
+      "visual2": "vintage film child playing",
+      "label": "64 YEARS",
+      "clips": [
+        "pb:95606"
+      ]
+    },
+    {
+      "text": "Why? Your other senses pass through a hub in the brain, the thalamus. Smell skips it.",
+      "visual": "human brain 3d animation",
+      "visual2": "nose close up",
+      "label": "SKIPS THE THALAMUS",
+      "clips": [
+        "pb:380493"
+      ]
+    },
+    {
+      "text": "It goes straight to a region tied to memory and emotion. Scientists say that shortcut ties smells so strongly to emotional memories.",
+      "visual": "steam from hot soup",
+      "visual2": "woman smelling bread smiling",
+      "clips": [
+        "pb:267"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "mean age 74.32 in the study, memories from before age 10: 74 - 10 = 64 years or more",
+    "also": [],
+    "calc": [
+      {
+        "sum": "74.32 - 10",
+        "gives": 64.3,
+        "unit": "years"
+      }
+    ]
   },
-  {
-   "text": "Words and pictures brought back the years from 11 to 20 most. Smells went deeper: most memories were from before age 10.",
-   "visual": "old photo album teenagers",
-   "visual2": "child baking with grandmother",
-   "label": "BEFORE AGE 10"
+  "sources": [
+    {
+      "name": "Willander and Larsson, Smell your way back to childhood (Psychonomic Bulletin and Review)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16892988/",
+      "lines": [
+        0,
+        1,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Is the Proust phenomenon fact or fiction? Meta-analysis (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710685",
+      "lines": [
+        0,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Olfactory memory networks (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4330889/",
+      "lines": [
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3: 'roughly 64 years' became 'at least 64 years old' for a memory from before age 10, average age 74",
+      "line 5: 'that shortcut is why one whiff can take you back' said more than the page, which links the pathway to the bond between smell and emotional memory"
+    ]
   },
-  {
-   "text": "They were about 74 on average. So a memory from before age 10 was at least 64 years old.",
-   "visual": "elderly man thinking",
-   "visual2": "vintage film child playing",
-   "label": "64 YEARS"
+  "proof": {
+    "0": [
+      "The results showed that autobiographical memories triggered by olfactory information were older than memories associated with verbal and visual information.",
+      "indicating that odor-evoked AMs are older or more likely to come from childhood than those evoked by other cues"
+    ],
+    "1": [
+      "Ninety-three older adults were presented with one of three cue types (word, picture, or odor) and were asked to relate any autobiographical event for the given cue."
+    ],
+    "2": [
+      "Specifically, most odor-cued memories were located to the first decade of life (<10 years), whereas memories associated with verbal and visual cues peaked in early adulthood (11-20 years)."
+    ],
+    "3": [],
+    "4": [
+      "Indeed, unlike the other sensory systems, the sense of smell does not pass through the thalamus to be routed to the cortex."
+    ],
+    "5": [
+      "Decades of research have indicated that the neural basis for this strong “odor-emotional memory” connection is due to the uniqueness of the anatomy of the olfactory pathways.",
+      "Rather, odor information is relayed directly to the limbic system, a brain region typically associated with memory and emotional processes."
+    ]
   },
-  {
-   "text": "Why? Your other senses pass through a hub in the brain, the thalamus. Smell skips it.",
-   "visual": "human brain 3d animation",
-   "visual2": "nose close up",
-   "label": "SKIPS THE THALAMUS"
-  },
-  {
-   "text": "It goes straight to a region tied to memory and emotion. Scientists say that shortcut ties smells so strongly to emotional memories.",
-   "visual": "steam from hot soup",
-   "visual2": "woman smelling bread smiling"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "mean age 74.32 in the study, memories from before age 10: 74 - 10 = 64 years or more",
-  "also": [],
-  "calc": [
-   {
-    "sum": "74.32 - 10",
-    "gives": 64.3,
-    "unit": "years"
-   }
+  "hook_clips": [
+    "pb:205216"
   ]
- },
- "sources": [
-  {
-   "name": "Willander and Larsson, Smell your way back to childhood (Psychonomic Bulletin and Review)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/16892988/",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Is the Proust phenomenon fact or fiction? Meta-analysis (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13710685",
-   "lines": [
-    0,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Olfactory memory networks (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4330889/",
-   "lines": [
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3: 'roughly 64 years' became 'at least 64 years old' for a memory from before age 10, average age 74",
-   "line 5: 'that shortcut is why one whiff can take you back' said more than the page, which links the pathway to the bond between smell and emotional memory"
-  ]
- },
- "proof": {
-  "0": [
-   "The results showed that autobiographical memories triggered by olfactory information were older than memories associated with verbal and visual information.",
-   "indicating that odor-evoked AMs are older or more likely to come from childhood than those evoked by other cues"
-  ],
-  "1": [
-   "Ninety-three older adults were presented with one of three cue types (word, picture, or odor) and were asked to relate any autobiographical event for the given cue."
-  ],
-  "2": [
-   "Specifically, most odor-cued memories were located to the first decade of life (<10 years), whereas memories associated with verbal and visual cues peaked in early adulthood (11-20 years)."
-  ],
-  "3": [],
-  "4": [
-   "Indeed, unlike the other sensory systems, the sense of smell does not pass through the thalamus to be routed to the cortex."
-  ],
-  "5": [
-   "Decades of research have indicated that the neural basis for this strong “odor-emotional memory” connection is due to the uniqueness of the anatomy of the olfactory pathways.",
-   "Rather, odor information is relayed directly to the limbic system, a brain region typically associated with memory and emotional processes."
-  ]
- }
 }

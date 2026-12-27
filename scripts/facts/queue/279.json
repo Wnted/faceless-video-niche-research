@@ -1,130 +1,143 @@
 {
- "id": "279",
- "topic": "space, Earth and extreme nature",
- "title": "Why Did Tiny Mars Grow the Biggest Volcano?",
- "hook": "Mars has a volcano nearly 22 kilometers tall.",
- "hook_text": "22 KM TALL",
- "pattern": "why_question",
- "hook_visual": "olympus mons mars",
- "claim": "The biggest volcano in the solar system is on Mars, because no moving plates carried it away from the hot spot that fed it",
- "lines": [
-  {
-   "text": "It is called Olympus Mons, and it is about as tall as two and a half Mount Everests.",
-   "visual": "mount everest summit",
-   "visual2": "olympus mons mars from orbit",
-   "label": "2.5 EVERESTS"
+  "id": "279",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Did Tiny Mars Grow the Biggest Volcano?",
+  "hook": "Mars has a volcano nearly 22 kilometers tall.",
+  "hook_text": "22 KM TALL",
+  "pattern": "why_question",
+  "hook_visual": "olympus mons mars",
+  "claim": "The biggest volcano in the solar system is on Mars, because no moving plates carried it away from the hot spot that fed it",
+  "lines": [
+    {
+      "text": "It is called Olympus Mons, and it is about as tall as two and a half Mount Everests.",
+      "visual": "everest",
+      "visual2": "himalaya mountains",
+      "label": "2.5 EVERESTS"
+    },
+    {
+      "text": "Most of its slopes rise only a few degrees. But around its edge stands a cliff, in places 9 kilometers high.",
+      "visual": "steep cliff",
+      "visual2": "mauna loa",
+      "label": "9 KM CLIFF"
+    },
+    {
+      "text": "So why there, on a planet only about half as wide as Earth? Look at Hawaii.",
+      "visual": "mars planet rotating",
+      "visual2": "hawaii islands from space",
+      "label": "HALF OF EARTH",
+      "clips": [
+        "pb:65129"
+      ]
+    },
+    {
+      "text": "Hawaii's volcanoes ride on a moving plate. It carries each one away from the hot spot that feeds it.",
+      "visual": "hawaii volcano lava flow",
+      "visual2": "lava flowing into ocean",
+      "clips": [
+        "pb:144678"
+      ]
+    },
+    {
+      "text": "Mars has no moving plates. So its giant just sat over the heat, and grew bigger and bigger.",
+      "visual": "olympus mons caldera",
+      "visual2": "lava eruption close up",
+      "label": "IT NEVER MOVED",
+      "clips": [
+        "pb:149029",
+        "pb:262905"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 1,
+    "math": "nearly 22 km = 22,000 m; 22,000 / 8,848 m (Everest) = 2.5",
+    "also": [],
+    "calc": [
+      {
+        "sum": "22 * 1000 / 8848",
+        "gives": 2.5,
+        "unit": "Everests"
+      }
+    ]
   },
-  {
-   "text": "Most of its slopes rise only a few degrees. But around its edge stands a cliff, in places 9 kilometers high.",
-   "visual": "gentle volcano slope",
-   "visual2": "olympus mons cliff mars",
-   "label": "9 KM CLIFF"
+  "sources": [
+    {
+      "name": "ESA, In the shadow of volcanic giants",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/in-the-shadow-of-volcanic-giants",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Mars: Facts",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "lines": [
+        1,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA, Astronomy Picture of the Day, Olympus Mons",
+      "url": "https://science.nasa.gov/image-article/apod-2023-april-4-olympus-mons-largest-volcano-in-the-solar-system/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Smithsonian Magazine, The Tallest Mountains in the Solar System",
+      "url": "https://www.smithsonianmag.com/science-nature/the-tallest-mountains-in-the-solar-system-16525451/",
+      "lines": [
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "ESA, At the foot of the Red Planet's giant volcano",
+      "url": "https://www.esa.int/Our_Activities/Space_Science/Mars_Express/At_the_foot_of_the_Red_Planet_s_giant_volcano",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 2: \"climbing it would not be hard\" left out the cliff around the whole volcano, up to 9 km high (ESA), and that the page also counts on low gravity; the cliff is now in the line"
+    ]
   },
-  {
-   "text": "So why there, on a planet only about half as wide as Earth? Look at Hawaii.",
-   "visual": "mars planet rotating",
-   "visual2": "hawaii islands from space",
-   "label": "HALF OF EARTH"
+  "proof": {
+    "0": [
+      "The largest, Olympus Mons, is nearly 22 km tall, over twice the height of Earth’s Mount Everest (this behemoth is not visible here; it is located around 2500 km to the west, out the top of frame)."
+    ],
+    "1": [
+      "The largest, Olympus Mons, is nearly 22 km tall, over twice the height of Earth’s Mount Everest (this behemoth is not visible here; it is located around 2500 km to the west, out the top of frame).",
+      "It dwarfs Earth's highest peak, Mount Everest, which rises 29,029 feet, or 8,848 meters, above the Earth's surface."
+    ],
+    "2": [
+      "Covering an area greater than the entire Hawaiian volcano chain , the slopes of Olympus Mons typically rise only a few degrees at a time.",
+      "But unlike other shield volcanoes, it has an abrupt cliff edge, or scarp, separating it from the surrounding plains.",
+      "The scarp circles the entire volcano, in places reaching 9 km high."
+    ],
+    "3": [
+      "Interestingly, while Mars is about half the diameter of Earth, its surface has nearly the same area as Earth’s dry land."
+    ],
+    "4": [
+      "Mauna Loa is one of many active and dormant volcanoes created by a hotspot beneath the Pacific Ocean plate.",
+      "As the plate moves over the hotspot, which has been active for at least 30 million years, new islands begin to form and old ones, no longer being built up through volcanic activity, whither wither away."
+    ],
+    "5": [
+      "They can get this big because, unlike on Earth, there are no plate tectonics on Mars that can drag a volcano away from its hotspot–they just sit in one volcanically active place and grow bigger and bigger."
+    ]
   },
-  {
-   "text": "Hawaii's volcanoes ride on a moving plate. It carries each one away from the hot spot that feeds it.",
-   "visual": "hawaii volcano lava flow",
-   "visual2": "lava flowing into ocean"
-  },
-  {
-   "text": "Mars has no moving plates. So its giant just sat over the heat, and grew bigger and bigger.",
-   "visual": "olympus mons caldera",
-   "visual2": "lava eruption close up",
-   "label": "IT NEVER MOVED"
-  }
- ],
- "insight": {
-  "line": 1,
-  "math": "nearly 22 km = 22,000 m; 22,000 / 8,848 m (Everest) = 2.5",
-  "also": [],
-  "calc": [
-   {
-    "sum": "22 * 1000 / 8848",
-    "gives": 2.5,
-    "unit": "Everests"
-   }
+  "hook_clips": [
+    "pb:191254"
   ]
- },
- "sources": [
-  {
-   "name": "ESA, In the shadow of volcanic giants",
-   "url": "https://www.esa.int/articles/about-us/directorates/science/mars-express/in-the-shadow-of-volcanic-giants",
-   "lines": [
-    0,
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Mars: Facts",
-   "url": "https://science.nasa.gov/mars/facts/",
-   "lines": [
-    1,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA, Astronomy Picture of the Day, Olympus Mons",
-   "url": "https://science.nasa.gov/image-article/apod-2023-april-4-olympus-mons-largest-volcano-in-the-solar-system/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Smithsonian Magazine, The Tallest Mountains in the Solar System",
-   "url": "https://www.smithsonianmag.com/science-nature/the-tallest-mountains-in-the-solar-system-16525451/",
-   "lines": [
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "ESA, At the foot of the Red Planet's giant volcano",
-   "url": "https://www.esa.int/Our_Activities/Space_Science/Mars_Express/At_the_foot_of_the_Red_Planet_s_giant_volcano",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 2: \"climbing it would not be hard\" left out the cliff around the whole volcano, up to 9 km high (ESA), and that the page also counts on low gravity; the cliff is now in the line"
-  ]
- },
- "proof": {
-  "0": [
-   "The largest, Olympus Mons, is nearly 22 km tall, over twice the height of Earth’s Mount Everest (this behemoth is not visible here; it is located around 2500 km to the west, out the top of frame)."
-  ],
-  "1": [
-   "The largest, Olympus Mons, is nearly 22 km tall, over twice the height of Earth’s Mount Everest (this behemoth is not visible here; it is located around 2500 km to the west, out the top of frame).",
-   "It dwarfs Earth's highest peak, Mount Everest, which rises 29,029 feet, or 8,848 meters, above the Earth's surface."
-  ],
-  "2": [
-   "Covering an area greater than the entire Hawaiian volcano chain , the slopes of Olympus Mons typically rise only a few degrees at a time.",
-   "But unlike other shield volcanoes, it has an abrupt cliff edge, or scarp, separating it from the surrounding plains.",
-   "The scarp circles the entire volcano, in places reaching 9 km high."
-  ],
-  "3": [
-   "Interestingly, while Mars is about half the diameter of Earth, its surface has nearly the same area as Earth’s dry land."
-  ],
-  "4": [
-   "Mauna Loa is one of many active and dormant volcanoes created by a hotspot beneath the Pacific Ocean plate.",
-   "As the plate moves over the hotspot, which has been active for at least 30 million years, new islands begin to form and old ones, no longer being built up through volcanic activity, whither wither away."
-  ],
-  "5": [
-   "They can get this big because, unlike on Earth, there are no plate tectonics on Mars that can drag a volcano away from its hotspot–they just sit in one volcanically active place and grow bigger and bigger."
-  ]
- }
 }

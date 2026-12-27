@@ -1,123 +1,140 @@
 {
- "id": "300",
- "topic": "space, Earth and extreme nature",
- "title": "What Flattened 80 Million Trees Without a Crater?",
- "hook": "80 million trees fell, but where's the crater?",
- "hook_text": "80 MILLION TREES",
- "pattern": "hidden_story",
- "hook_visual": "flattened forest fallen trees aerial",
- "claim": "In 1908 an asteroid exploded in the air over Siberia and flattened about 80 million trees",
- "lines": [
-  {
-   "text": "In June 1908, a fireball exploded over Siberia. 40 miles away, a man was thrown out of his chair and briefly passed out.",
-   "visual": "fireball meteor in sky",
-   "visual2": "siberian forest aerial",
-   "label": "JUNE 1908"
+  "id": "300",
+  "topic": "space, Earth and extreme nature",
+  "title": "What Flattened 80 Million Trees Without a Crater?",
+  "hook": "80 million trees fell, but where's the crater?",
+  "hook_text": "80 MILLION TREES",
+  "pattern": "hidden_story",
+  "hook_visual": "fallen trees",
+  "claim": "In 1908 an asteroid exploded in the air over Siberia and flattened about 80 million trees",
+  "lines": [
+    {
+      "text": "In June 1908, a fireball exploded over Siberia. 40 miles away, a man was thrown out of his chair and briefly passed out.",
+      "visual": "fireball meteor in sky",
+      "visual2": "siberian forest aerial",
+      "label": "JUNE 1908",
+      "clips": [
+        "pb:333382"
+      ]
+    },
+    {
+      "text": "The place was so remote, and Russia so shaken by war and revolution, that no scientific expedition reached it until 1927.",
+      "visual": "siberian taiga wilderness",
+      "visual2": "wilderness river",
+      "label": "19 YEARS LATER",
+      "clips": [
+        "pb:111366"
+      ]
+    },
+    {
+      "text": "They found the ruined forest, but no trace of the thing that did it.",
+      "visual": "uprooted tree",
+      "visual2": "storm damage forest",
+      "label": "NOTHING THERE",
+      "clips": [
+        "pb:217738"
+      ]
+    },
+    {
+      "text": "Some scientists think it was only about 130 feet across. That is about 615,000 trees for every foot of it.",
+      "visual": "asteroid close up space",
+      "visual2": "aerial view endless forest",
+      "label": "130 FEET",
+      "clips": [
+        "nasa:PIA00135",
+        "pb:61818",
+        "pb:7328"
+      ]
+    },
+    {
+      "text": "So where did it go? Most likely it blew up miles above the ground and turned to vapor, and the blast flattened the forest.",
+      "visual": "meteor explosion in sky",
+      "visual2": "shockwave explosion",
+      "label": "BLEW UP MID-AIR",
+      "clips": [
+        "pb:213406"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "80 million trees / 130 feet = 615,385 trees per foot",
+    "calc": [
+      {
+        "sum": "80 * 1000000 / 130",
+        "gives": 615385,
+        "unit": "trees per foot"
+      }
+    ]
   },
-  {
-   "text": "The place was so remote, and Russia so shaken by war and revolution, that no scientific expedition reached it until 1927.",
-   "visual": "siberian taiga wilderness",
-   "visual2": "old expedition horses snow",
-   "label": "19 YEARS LATER"
+  "sources": [
+    {
+      "name": "NASA History, 115 Years Ago: The Tunguska Asteroid Impact Event",
+      "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/",
+      "lines": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA On a Mission, The Sky Is Falling",
+      "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/",
+      "lines": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Earth Observatory, A Cosmic Explosion Over Siberia",
+      "url": "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488/",
+      "lines": [
+        0,
+        1,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 2 gave remoteness as the only reason; NASA says partly remoteness, partly World War I, revolution and civil war"
+    ]
   },
-  {
-   "text": "They found the ruined forest, but no trace of the thing that did it.",
-   "visual": "flattened forest fallen trees aerial",
-   "visual2": "dead tree trunks forest",
-   "label": "NOTHING THERE"
-  },
-  {
-   "text": "Some scientists think it was only about 130 feet across. That is about 615,000 trees for every foot of it.",
-   "visual": "asteroid close up space",
-   "visual2": "aerial view endless forest",
-   "label": "130 FEET"
-  },
-  {
-   "text": "So where did it go? Most likely it blew up miles above the ground and turned to vapor, and the blast flattened the forest.",
-   "visual": "meteor explosion in sky",
-   "visual2": "shockwave explosion",
-   "label": "BLEW UP MID-AIR"
+  "proof": {
+    "0": [
+      "Over 800 square miles of forest – 80 million trees — were immediately flattened.",
+      "Direct evidence of craters or the bolide that caused the explosion remains elusive and a topic of ongoing study and debate."
+    ],
+    "1": [
+      "On June 30, 1908, an incoming fireball exploded kilometers above Earth’s surface, scorching and toppling large numbers of trees.",
+      "Forty miles away from the epicenter of the Tunguska air burst, a man sitting on a porch was thrown clear out of his chair, and briefly lost consciousness.",
+      "Over a hundred years ago, in 1908, a rock from space exploded near the Podkamennaya Tunguska river in Siberia."
+    ],
+    "2": [
+      "The first scientific expedition did not reach the area until 1927, but still found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction.",
+      "No scientific expeditions to the Tunguska site took place for nearly 20 years, partly due to its remote location and partly due to distractions such as World War I, the Russian Revolution, and the ensuing civil war."
+    ],
+    "3": [
+      "Though he failed to find physical evidence of the bolide, Kulik’s multiple expeditions started to help make sense of what had happened.",
+      "The first scientific expedition did not reach the area until 1927, but still found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction."
+    ],
+    "4": [
+      "The asteroid, called a bolide once in the Earth’s atmosphere, with a diameter estimated by some scientists to be 130 feet, had an entry angle of about 30 degrees based on the trail it left in the sky, and may have exploded at an altitude of about 6 miles."
+    ],
+    "5": [
+      "A mid-air explosion most likely vaporized the object.",
+      "The resultant shock wave and thermal radiation most likely correlate with the eyewitness reports and with the destruction described by later expeditions.",
+      "The explosion, an airburst, likely occurred about 6 to 10 kilometers (4 to 6 miles) above the surface of the present-day Evenkiysky district of Krasnoyarsk Krai, vaporizing the vast majority of the incoming bolide, injuring eyewitnesses, and toppling and scorching trees across hundreds of square kilometers."
+    ]
   }
- ],
- "insight": {
-  "line": 4,
-  "math": "80 million trees / 130 feet = 615,385 trees per foot",
-  "calc": [
-   {
-    "sum": "80 * 1000000 / 130",
-    "gives": 615385,
-    "unit": "trees per foot"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "NASA History, 115 Years Ago: The Tunguska Asteroid Impact Event",
-   "url": "https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/",
-   "lines": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA On a Mission, The Sky Is Falling",
-   "url": "https://www.nasa.gov/podcasts/on-a-mission/season-two-episode-1-the-sky-is-falling/",
-   "lines": [
-    0,
-    1,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Earth Observatory, A Cosmic Explosion Over Siberia",
-   "url": "https://science.nasa.gov/earth/earth-observatory/a-cosmic-explosion-over-siberia-154488/",
-   "lines": [
-    0,
-    1,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 2 gave remoteness as the only reason; NASA says partly remoteness, partly World War I, revolution and civil war"
-  ]
- },
- "proof": {
-  "0": [
-   "Over 800 square miles of forest – 80 million trees — were immediately flattened.",
-   "Direct evidence of craters or the bolide that caused the explosion remains elusive and a topic of ongoing study and debate."
-  ],
-  "1": [
-   "On June 30, 1908, an incoming fireball exploded kilometers above Earth’s surface, scorching and toppling large numbers of trees.",
-   "Forty miles away from the epicenter of the Tunguska air burst, a man sitting on a porch was thrown clear out of his chair, and briefly lost consciousness.",
-   "Over a hundred years ago, in 1908, a rock from space exploded near the Podkamennaya Tunguska river in Siberia."
-  ],
-  "2": [
-   "The first scientific expedition did not reach the area until 1927, but still found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction.",
-   "No scientific expeditions to the Tunguska site took place for nearly 20 years, partly due to its remote location and partly due to distractions such as World War I, the Russian Revolution, and the ensuing civil war."
-  ],
-  "3": [
-   "Though he failed to find physical evidence of the bolide, Kulik’s multiple expeditions started to help make sense of what had happened.",
-   "The first scientific expedition did not reach the area until 1927, but still found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction."
-  ],
-  "4": [
-   "The asteroid, called a bolide once in the Earth’s atmosphere, with a diameter estimated by some scientists to be 130 feet, had an entry angle of about 30 degrees based on the trail it left in the sky, and may have exploded at an altitude of about 6 miles."
-  ],
-  "5": [
-   "A mid-air explosion most likely vaporized the object.",
-   "The resultant shock wave and thermal radiation most likely correlate with the eyewitness reports and with the destruction described by later expeditions.",
-   "The explosion, an airburst, likely occurred about 6 to 10 kilometers (4 to 6 miles) above the surface of the present-day Evenkiysky district of Krasnoyarsk Krai, vaporizing the vast majority of the incoming bolide, injuring eyewitnesses, and toppling and scorching trees across hundreds of square kilometers."
-  ]
- }
 }

@@ -1,114 +1,131 @@
 {
- "id": "285",
- "topic": "space, Earth and extreme nature",
- "title": "Why Does Pluto's Heart Beat?",
- "hook": "Pluto's icy heart beats once every Pluto day.",
- "hook_text": "PLUTO'S HEARTBEAT",
- "pattern": "why_question",
- "hook_visual": "pluto heart",
- "claim": "The nitrogen ice in Pluto's heart turns to gas by day and refreezes by night, a kind of heartbeat that drives the winds",
- "lines": [
-  {
-   "text": "A NASA probe photographed the heart in 2015. Its left half is a plain of frozen nitrogen.",
-   "visual": "pluto heart",
-   "visual2": "pluto planet close up",
-   "label": "FROZEN NITROGEN"
+  "id": "285",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Does Pluto's Heart Beat?",
+  "hook": "Pluto's icy heart beats once every Pluto day.",
+  "hook_text": "PLUTO'S HEARTBEAT",
+  "pattern": "why_question",
+  "hook_visual": "pluto heart",
+  "claim": "The nitrogen ice in Pluto's heart turns to gas by day and refreezes by night, a kind of heartbeat that drives the winds",
+  "lines": [
+    {
+      "text": "A NASA probe photographed the heart in 2015. Its left half is a plain of frozen nitrogen.",
+      "visual": "pluto heart",
+      "visual2": "pluto planet close up",
+      "label": "FROZEN NITROGEN",
+      "clips": [
+        "pb:188989",
+        "pb:131503"
+      ]
+    },
+    {
+      "text": "When sunlight hits it, some of that ice turns into gas. At night, the gas freezes back. That's one beat, and it takes about six and a half Earth days.",
+      "visual": "ice vapor sublimation",
+      "visual2": "pluto planet rotating",
+      "label": "6.5 DAYS",
+      "clips": [
+        "pb:202591"
+      ]
+    },
+    {
+      "text": "So Pluto's heart beats about 56 times in a whole Earth year. A normal resting human heart does that in under a minute.",
+      "visual": "heartbeat monitor",
+      "visual2": "human heart beating",
+      "label": "56 A YEAR",
+      "clips": [
+        "pb:4170"
+      ]
+    },
+    {
+      "text": "But what is it pumping? Air. In weather models, that slow beat drives Pluto's winds, and high up they blow backward, against the planet's spin.",
+      "visual": "pluto atmosphere haze",
+      "visual2": "pluto planet",
+      "label": "BACKWARD WINDS",
+      "clips": [
+        "nasa:PIA19948",
+        "pb:175210"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "365.25 days / 6.5 days per beat = 56 beats per Earth year; at 60 beats per minute (the low end of normal at rest) 56 beats take 0.94 minutes",
+    "calc": [
+      {
+        "sum": "365.25 / 6.5",
+        "gives": 56,
+        "unit": "beats per year"
+      },
+      {
+        "sum": "56 / 60",
+        "gives": 0.93,
+        "unit": "minutes"
+      }
+    ]
   },
-  {
-   "text": "When sunlight hits it, some of that ice turns into gas. At night, the gas freezes back. That's one beat, and it takes about six and a half Earth days.",
-   "visual": "ice vapor sublimation",
-   "visual2": "pluto planet rotating",
-   "label": "6.5 DAYS"
+  "sources": [
+    {
+      "name": "Smithsonian Magazine, Pluto's nitrogen heartbeat",
+      "url": "https://www.smithsonianmag.com/smart-news/pluto-has-nitrogen-heartbeat-180974157/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Pluto: Facts",
+      "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+      "lines": [
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "PMC, normal resting heart rhythm",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12932262/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3: 'Yours, at rest' became 'a normal resting human heart' (60-100 is the normal range on the page, not every viewer's heart)"
+    ]
   },
-  {
-   "text": "So Pluto's heart beats about 56 times in a whole Earth year. A normal resting human heart does that in under a minute.",
-   "visual": "heartbeat monitor",
-   "visual2": "human heart beating",
-   "label": "56 A YEAR"
+  "proof": {
+    "0": [
+      "Pluto has a heartbeat of sorts, according to a new study from NASAâs New Horizons team.",
+      "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research."
+    ],
+    "1": [
+      "This image showing Pluto's \"heart\" was taken by NASA’s New Horizons spacecraft on July 13, 2015, when the spacecraft was 476,000 miles (768,000 kilometers) from the surface.",
+      "The left lobe of Pluto's distinctive heart is called Sputnik Planitia, covered with craterless plains of frozen nitrogen that vaporize each day."
+    ],
+    "2": [
+      "Each day, sunlight hits the Sputnik Planitia basinâthe left side of the heartâand nitrogen ice vaporizes.",
+      "At night, Plutoâs temperature drops, and the vaporized nitrogen condenses back to ice.",
+      "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research."
+    ],
+    "3": [
+      "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research.",
+      "AF is a very rapid atrial rhythm, exciting the atria irregularly at a rate of 400–600 beats per minute (bpm), compared to normal resting “sinus rhythm”, at a rate of 60–100 bpm."
+    ],
+    "4": [
+      "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research.",
+      "They used a weather forecasting model to test how Sputnik Planitiaâs âheartbeatâ affects the winds of Plutoâs haze, which is about 100,000 times thinner than Earthâs atmosphere.",
+      "They found that two and a half miles above ground, the winds blow westward, opposite the direction of Plutoâs rotation."
+    ]
   },
-  {
-   "text": "But what is it pumping? Air. In weather models, that slow beat drives Pluto's winds, and high up they blow backward, against the planet's spin.",
-   "visual": "pluto atmosphere haze",
-   "visual2": "pluto planet",
-   "label": "BACKWARD WINDS"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "365.25 days / 6.5 days per beat = 56 beats per Earth year; at 60 beats per minute (the low end of normal at rest) 56 beats take 0.94 minutes",
-  "calc": [
-   {
-    "sum": "365.25 / 6.5",
-    "gives": 56,
-    "unit": "beats per year"
-   },
-   {
-    "sum": "56 / 60",
-    "gives": 0.93,
-    "unit": "minutes"
-   }
+  "hook_clips": [
+    "nasa:PIA19952"
   ]
- },
- "sources": [
-  {
-   "name": "Smithsonian Magazine, Pluto's nitrogen heartbeat",
-   "url": "https://www.smithsonianmag.com/smart-news/pluto-has-nitrogen-heartbeat-180974157/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Pluto: Facts",
-   "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
-   "lines": [
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "PMC, normal resting heart rhythm",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12932262/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3: 'Yours, at rest' became 'a normal resting human heart' (60-100 is the normal range on the page, not every viewer's heart)"
-  ]
- },
- "proof": {
-  "0": [
-   "Pluto has a heartbeat of sorts, according to a new study from NASAâs New Horizons team.",
-   "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research."
-  ],
-  "1": [
-   "This image showing Pluto's \"heart\" was taken by NASA’s New Horizons spacecraft on July 13, 2015, when the spacecraft was 476,000 miles (768,000 kilometers) from the surface.",
-   "The left lobe of Pluto's distinctive heart is called Sputnik Planitia, covered with craterless plains of frozen nitrogen that vaporize each day."
-  ],
-  "2": [
-   "Each day, sunlight hits the Sputnik Planitia basinâthe left side of the heartâand nitrogen ice vaporizes.",
-   "At night, Plutoâs temperature drops, and the vaporized nitrogen condenses back to ice.",
-   "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research."
-  ],
-  "3": [
-   "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research.",
-   "AF is a very rapid atrial rhythm, exciting the atria irregularly at a rate of 400–600 beats per minute (bpm), compared to normal resting “sinus rhythm”, at a rate of 60–100 bpm."
-  ],
-  "4": [
-   "The cycle repeats every Plutonian day, which is about six and a half Earth days long, and powers the winds that shaped the dwarf planetâs landscape, per the study published on February 4 in the Journal of Geophysical Research.",
-   "They used a weather forecasting model to test how Sputnik Planitiaâs âheartbeatâ affects the winds of Plutoâs haze, which is about 100,000 times thinner than Earthâs atmosphere.",
-   "They found that two and a half miles above ground, the winds blow westward, opposite the direction of Plutoâs rotation."
-  ]
- }
 }

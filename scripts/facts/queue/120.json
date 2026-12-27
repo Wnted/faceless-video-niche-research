@@ -1,122 +1,150 @@
 {
- "id": "120",
- "topic": "the human body",
- "title": "What If You Put Your Face in Ice Water?",
- "hook": "One person's heart slowed to 5.6 beats a minute.",
- "hook_text": "5.6 BEATS A MINUTE",
- "pattern": "what_if",
- "hook_visual": "face in ice water bowl",
- "claim": "Holding your breath with your face in cold water slows the heart, in one person down to 5.6 beats a minute",
- "lines": [
-  {
-   "text": "Hold your breath, put your face in ice water, and the average heart drops from 70 beats a minute to 45.",
-   "visual": "face in ice water bowl",
-   "visual2": "heart rate monitor",
-   "label": "70 TO 45"
-  },
-  {
-   "text": "Some hearts go much further. In a test with 27 healthy people, five dropped below 15.",
-   "visual": "heart rate monitor",
-   "visual2": "face underwater bubbles",
-   "label": "BELOW 15"
-  },
-  {
-   "text": "And one active person went as low as 5.6, again and again.",
-   "visual": "pulse on heart monitor",
-   "visual2": "beating heart animation",
-   "label": "5.6 BEATS"
-  },
-  {
-   "text": "That is one heartbeat about every 11 seconds.",
-   "visual": "beating heart animation",
-   "visual2": "stopwatch ticking close up",
-   "label": "11 SECONDS"
-  },
-  {
-   "text": "But why would a body slow its own heart? To save oxygen. Some blood vessels tighten, and the oxygen is saved for the heart and brain.",
-   "visual": "blood vessel animation",
-   "visual2": "brain activity animation"
-  },
-  {
-   "text": "Every animal with a backbone that breathes air has this reflex, and holding your breath sets it off.",
-   "visual": "seal swimming underwater",
-   "visual2": "frog diving underwater"
-  },
-  {
-   "text": "So you're bent over a bowl, and your body thinks it's diving. Don't try this one at home.",
-   "visual": "face in ice water bowl",
-   "visual2": "free diver underwater"
-  }
- ],
- "insight": {
-  "line": 4,
-  "math": "60 seconds / 5.6 beats = 10.7 seconds per beat, about 11",
-  "also": [
-   7
+  "id": "120",
+  "topic": "the human body",
+  "title": "What If You Put Your Face in Ice Water?",
+  "hook": "One person's heart slowed to 5.6 beats a minute.",
+  "hook_text": "5.6 BEATS A MINUTE",
+  "pattern": "what_if",
+  "hook_visual": "face in ice water bowl",
+  "claim": "Holding your breath with your face in cold water slows the heart, in one person down to 5.6 beats a minute",
+  "lines": [
+    {
+      "text": "Hold your breath, put your face in ice water, and the average heart drops from 70 beats a minute to 45.",
+      "visual": "ice cubes water",
+      "visual2": "heart rate monitor",
+      "label": "70 TO 45",
+      "clips": [
+        "pb:4170",
+        "pb:203660"
+      ]
+    },
+    {
+      "text": "Some hearts go much further. In a test with 27 healthy people, five dropped below 15.",
+      "visual": "heart rate monitor",
+      "visual2": "face underwater bubbles",
+      "label": "BELOW 15",
+      "clips": [
+        "pb:20985"
+      ]
+    },
+    {
+      "text": "And one active person went as low as 5.6, again and again.",
+      "visual": "pulse on heart monitor",
+      "visual2": "beating heart animation",
+      "label": "5.6 BEATS",
+      "clips": [
+        "pb:54825"
+      ]
+    },
+    {
+      "text": "That is one heartbeat about every 11 seconds.",
+      "visual": "beating heart animation",
+      "visual2": "stopwatch ticking close up",
+      "label": "11 SECONDS",
+      "clips": [
+        "pb:160366"
+      ]
+    },
+    {
+      "text": "But why would a body slow its own heart? To save oxygen. Some blood vessels tighten, and the oxygen is saved for the heart and brain.",
+      "visual": "blood vessel animation",
+      "visual2": "brain activity animation",
+      "clips": [
+        "pb:57691",
+        "pb:94745"
+      ]
+    },
+    {
+      "text": "Every animal with a backbone that breathes air has this reflex, and holding your breath sets it off.",
+      "visual": "seal swimming underwater",
+      "visual2": "frog diving underwater",
+      "clips": [
+        "pb:273316",
+        "pb:273311",
+        "pb:35427"
+      ]
+    },
+    {
+      "text": "So you're bent over a bowl, and your body thinks it's diving. Don't try this one at home.",
+      "visual": "face in ice water bowl",
+      "visual2": "free diver underwater",
+      "clips": [
+        "pb:130239"
+      ]
+    }
   ],
-  "calc": [
-   {
-    "sum": "60 / 5.6",
-    "gives": 10.7,
-    "unit": "seconds per beat"
-   }
+  "insight": {
+    "line": 4,
+    "math": "60 seconds / 5.6 beats = 10.7 seconds per beat, about 11",
+    "also": [
+      7
+    ],
+    "calc": [
+      {
+        "sum": "60 / 5.6",
+        "gives": 10.7,
+        "unit": "seconds per beat"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Extremes in human breath hold, facial immersion bradycardia (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4071845/",
+      "lines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Diving bradycardia: a mechanism of defence against hypoxic damage (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21330930/",
+      "lines": [
+        5,
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "hook: said cold water alone slows the heart, while the test and the page have people holding their breath; now the 5.6 beats, which also matches the text on screen",
+      "on-screen hook text: question mark removed, the page states the number",
+      "line 5: 'blood vessels tighten' became 'some', the page says selected vascular beds",
+      "line 3: 'again and again' added, the page says consistently",
+      "last line: 'never test it alone' invited people to test it, now 'Don't try this one at home'"
+    ]
+  },
+  "proof": {
+    "0": [
+      "One physically active individual consistently had dive heart rates as low as 5.6 beats/min."
+    ],
+    "1": [
+      "Although the average human response to apneic facial immersion in ice water is a reduction in heart rate from 70 to 45 beats/min, a small proportion of healthy subjects develop diving bradycardia to less than 20 beats/min."
+    ],
+    "2": [
+      "Twenty-seven healthy subjects performed resting, seated, 30-s mid-inspiratory breath hold, facial immersion in a basin of water.",
+      "Five subjects developed asymptomatic diving bradycardia to less than 15 beats/min."
+    ],
+    "3": [
+      "One physically active individual consistently had dive heart rates as low as 5.6 beats/min."
+    ],
+    "4": [],
+    "5": [
+      "The vasoconstriction is associated with a redistribution of the blood flow, which saves O2 for the O2-sensitive organs, such as the heart and brain."
+    ],
+    "6": [
+      "A feature of all air-breathing vertebrates, diving bradycardia is triggered by apnoea and accentuated by immersion of the face or whole body in cold water."
+    ],
+    "7": []
+  },
+  "hook_clips": [
+    "pb:385816"
   ]
- },
- "sources": [
-  {
-   "name": "Extremes in human breath hold, facial immersion bradycardia (PubMed)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/4071845/",
-   "lines": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Diving bradycardia: a mechanism of defence against hypoxic damage (PubMed)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/21330930/",
-   "lines": [
-    5,
-    6
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "hook: said cold water alone slows the heart, while the test and the page have people holding their breath; now the 5.6 beats, which also matches the text on screen",
-   "on-screen hook text: question mark removed, the page states the number",
-   "line 5: 'blood vessels tighten' became 'some', the page says selected vascular beds",
-   "line 3: 'again and again' added, the page says consistently",
-   "last line: 'never test it alone' invited people to test it, now 'Don't try this one at home'"
-  ]
- },
- "proof": {
-  "0": [
-   "One physically active individual consistently had dive heart rates as low as 5.6 beats/min."
-  ],
-  "1": [
-   "Although the average human response to apneic facial immersion in ice water is a reduction in heart rate from 70 to 45 beats/min, a small proportion of healthy subjects develop diving bradycardia to less than 20 beats/min."
-  ],
-  "2": [
-   "Twenty-seven healthy subjects performed resting, seated, 30-s mid-inspiratory breath hold, facial immersion in a basin of water.",
-   "Five subjects developed asymptomatic diving bradycardia to less than 15 beats/min."
-  ],
-  "3": [
-   "One physically active individual consistently had dive heart rates as low as 5.6 beats/min."
-  ],
-  "4": [],
-  "5": [
-   "The vasoconstriction is associated with a redistribution of the blood flow, which saves O2 for the O2-sensitive organs, such as the heart and brain."
-  ],
-  "6": [
-   "A feature of all air-breathing vertebrates, diving bradycardia is triggered by apnoea and accentuated by immersion of the face or whole body in cold water."
-  ],
-  "7": []
- }
 }

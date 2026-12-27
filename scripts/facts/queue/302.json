@@ -1,151 +1,175 @@
 {
- "id": "302",
- "topic": "space, Earth and extreme nature",
- "title": "Why Do the Northern Lights Look Red Far From the Arctic?",
- "hook": "Far from the Arctic, the northern lights usually look red.",
- "hook_text": "WHY RED?",
- "pattern": "why_question",
- "hook_visual": "red aurora night sky",
- "claim": "Far from the Arctic the northern lights usually look red, because the red part sits highest and can be seen from farther away",
- "lines": [
-  {
-   "text": "Europeans living far from the Arctic usually saw them as a faint red glow in the north, like dawn.",
-   "visual": "red aurora on horizon",
-   "visual2": "red dawn sky",
-   "label": "FAINT RED GLOW"
-  },
-  {
-   "text": "But the most common color is green. So where did it go?",
-   "visual": "green aurora borealis",
-   "visual2": "green northern lights over snow",
-   "label": "GREEN = COMMON"
-  },
-  {
-   "text": "Oxygen makes both, at different heights. Green glows about 60 to 120 miles up. Red glows above that.",
-   "visual": "aurora from space station",
-   "visual2": "red and green aurora",
-   "label": "RED IS HIGHER"
-  },
-  {
-   "text": "On a round Earth, a glow 120 miles up drops out of sight about 980 miles away in a straight line. Red reaches up to 310 miles, visible from about 1,600.",
-   "visual": "earth curvature from orbit",
-   "visual2": "aurora from space above earth",
-   "label": "980 VS 1,600"
-  },
-  {
-   "text": "So the green can still be there, too low to see. Only the red top sticks up over the horizon.",
-   "visual": "aurora borealis from space",
-   "visual2": "red aurora night sky"
-  }
- ],
- "insight": {
-  "line": 4,
-  "math": "Straight-line distance to the horizon for a light at height h: square root of (2 x Earth's radius x h + h x h). Radius 7,926 / 2 = 3,963 miles. h = 120 miles: 983 miles. h = 500 km = 310 miles: 1,598 miles. (Along the ground: 963 and 1,519 miles.)",
-  "also": [
-   5
+  "id": "302",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Do the Northern Lights Look Red Far From the Arctic?",
+  "hook": "Far from the Arctic, the northern lights usually look red.",
+  "hook_text": "WHY RED?",
+  "pattern": "why_question",
+  "hook_visual": "red aurora night sky",
+  "claim": "Far from the Arctic the northern lights usually look red, because the red part sits highest and can be seen from farther away",
+  "lines": [
+    {
+      "text": "Europeans living far from the Arctic usually saw them as a faint red glow in the north, like dawn.",
+      "visual": "red aurora on horizon",
+      "visual2": "red dawn sky",
+      "label": "FAINT RED GLOW",
+      "clips": [
+        "pb:242214",
+        "pb:163910"
+      ]
+    },
+    {
+      "text": "But the most common color is green. So where did it go?",
+      "visual": "green aurora borealis",
+      "visual2": "green northern lights over snow",
+      "label": "GREEN = COMMON",
+      "clips": [
+        "pb:74183",
+        "pb:161095"
+      ]
+    },
+    {
+      "text": "Oxygen makes both, at different heights. Green glows about 60 to 120 miles up. Red glows above that.",
+      "visual": "aurora from space station",
+      "visual2": "red and green aurora",
+      "label": "RED IS HIGHER",
+      "clips": [
+        "nasa:iss072e147641",
+        "nasa:iss044e012986"
+      ]
+    },
+    {
+      "text": "On a round Earth, a glow 120 miles up drops out of sight about 980 miles away in a straight line. Red reaches up to 310 miles, visible from about 1,600.",
+      "visual": "earth curvature from orbit",
+      "visual2": "aurora from space above earth",
+      "label": "980 VS 1,600",
+      "clips": [
+        "pb:124999",
+        "pb:95414",
+        "nasa:iss074e0672767"
+      ]
+    },
+    {
+      "text": "So the green can still be there, too low to see. Only the red top sticks up over the horizon.",
+      "visual": "aurora borealis from space",
+      "visual2": "red aurora night sky",
+      "clips": [
+        "nasa:iss072e159172",
+        "nasa:iss052e007904"
+      ]
+    }
   ],
-  "calc": [
-   {
-    "sum": "7926 / 2",
-    "gives": 3963,
-    "unit": "miles, Earth's radius"
-   },
-   {
-    "sum": "500 * 0.6214",
-    "gives": 310,
-    "unit": "miles up"
-   },
-   {
-    "sum": "(2 * 3963 * 120 + 120 ** 2) ** 0.5",
-    "gives": 980,
-    "unit": "miles"
-   },
-   {
-    "sum": "(2 * 3963 * 310 + 310 ** 2) ** 0.5",
-    "gives": 1600,
-    "unit": "miles"
-   }
+  "insight": {
+    "line": 4,
+    "math": "Straight-line distance to the horizon for a light at height h: square root of (2 x Earth's radius x h + h x h). Radius 7,926 / 2 = 3,963 miles. h = 120 miles: 983 miles. h = 500 km = 310 miles: 1,598 miles. (Along the ground: 963 and 1,519 miles.)",
+    "also": [
+      5
+    ],
+    "calc": [
+      {
+        "sum": "7926 / 2",
+        "gives": 3963,
+        "unit": "miles, Earth's radius"
+      },
+      {
+        "sum": "500 * 0.6214",
+        "gives": 310,
+        "unit": "miles up"
+      },
+      {
+        "sum": "(2 * 3963 * 120 + 120 ** 2) ** 0.5",
+        "gives": 980,
+        "unit": "miles"
+      },
+      {
+        "sum": "(2 * 3963 * 310 + 310 ** 2) ** 0.5",
+        "gives": 1600,
+        "unit": "miles"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA Science, Auroras",
+      "url": "https://science.nasa.gov/sun/auroras/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Aurora Australis",
+      "url": "https://science.nasa.gov/earth/earth-observatory/aurora-australis-1346/",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "arXiv 2405.08821, Low-Latitude Auroras",
+      "url": "https://arxiv.org/html/2405.08821v1",
+      "lines": [
+        0,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "arXiv 2407.07665, The Solar and Geomagnetic Storms in May 2024",
+      "url": "https://arxiv.org/pdf/2407.07665v1",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Earth: Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "hook and title said the lights always turn red; the page says 'usually' and 'normally': 'usually look red'",
+      "line 4: 980 and 1,600 miles are straight-line distances (963 and 1,519 along the ground), now said in the line"
+    ]
+  },
+  "proof": {
+    "0": [
+      "Europeans living far from the Arctic Circle usually experienced auroras as a faint red glow to the north",
+      "This is why the low to mid-latitude aurora is normally red in color"
+    ],
+    "1": [
+      "Europeans living far from the Arctic Circle usually experienced auroras as a faint red glow to the north, resembling the reddish glow in the east at dawn."
+    ],
+    "2": [
+      "The most common color is green, which is produced when oxygen is excited by electrons around 60 mi (100 km) above Earth's surface."
+    ],
+    "3": [
+      "Oxygen excited to different energy levels can produce green and red.",
+      "Green occurs roughly between 60 to 120 miles (100-200 km) altitude, and red occurs above 120 miles (200 km)."
+    ],
+    "4": [
+      "With an equatorial diameter of 7,926 miles (12,756 kilometers), Earth is the biggest of the terrestrial planets",
+      "Red aurora occurs from 200 km to as high as 500 km altitude"
+    ],
+    "5": [
+      "Greenish aurorae cannot be spotted by eye as far south, generally because they occur at lower altitude.",
+      "However, due to higher altitudes, the red color is prominently seen from the lower latitudes."
+    ]
+  },
+  "hook_clips": [
+    "pb:236537"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Auroras",
-   "url": "https://science.nasa.gov/sun/auroras/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Aurora Australis",
-   "url": "https://science.nasa.gov/earth/earth-observatory/aurora-australis-1346/",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "arXiv 2405.08821, Low-Latitude Auroras",
-   "url": "https://arxiv.org/html/2405.08821v1",
-   "lines": [
-    0,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "arXiv 2407.07665, The Solar and Geomagnetic Storms in May 2024",
-   "url": "https://arxiv.org/pdf/2407.07665v1",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Earth: Facts",
-   "url": "https://science.nasa.gov/earth/facts/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "hook and title said the lights always turn red; the page says 'usually' and 'normally': 'usually look red'",
-   "line 4: 980 and 1,600 miles are straight-line distances (963 and 1,519 along the ground), now said in the line"
-  ]
- },
- "proof": {
-  "0": [
-   "Europeans living far from the Arctic Circle usually experienced auroras as a faint red glow to the north",
-   "This is why the low to mid-latitude aurora is normally red in color"
-  ],
-  "1": [
-   "Europeans living far from the Arctic Circle usually experienced auroras as a faint red glow to the north, resembling the reddish glow in the east at dawn."
-  ],
-  "2": [
-   "The most common color is green, which is produced when oxygen is excited by electrons around 60 mi (100 km) above Earth's surface."
-  ],
-  "3": [
-   "Oxygen excited to different energy levels can produce green and red.",
-   "Green occurs roughly between 60 to 120 miles (100-200 km) altitude, and red occurs above 120 miles (200 km)."
-  ],
-  "4": [
-   "With an equatorial diameter of 7,926 miles (12,756 kilometers), Earth is the biggest of the terrestrial planets",
-   "Red aurora occurs from 200 km to as high as 500 km altitude"
-  ],
-  "5": [
-   "Greenish aurorae cannot be spotted by eye as far south, generally because they occur at lower altitude.",
-   "However, due to higher altitudes, the red color is prominently seen from the lower latitudes."
-  ]
- }
 }

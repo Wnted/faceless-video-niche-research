@@ -1,112 +1,133 @@
 {
- "id": "108",
- "topic": "the human body",
- "title": "What If You Were in Space Without a Suit?",
- "hook": "In open space, you black out in seconds.",
- "hook_text": "OUT IN SECONDS",
- "pattern": "what_if",
- "hook_visual": "astronaut floating in space",
- "claim": "Without a suit in space you black out in about 9 to 11 seconds, but a rescue within about 90 seconds might still save you",
- "lines": [
-  {
-   "text": "NASA puts it at 9 to 11 seconds. In a vacuum, your body can't take in new oxygen.",
-   "visual": "astronaut helmet close up",
-   "visual2": "earth from orbit",
-   "label": "9-11 SECONDS"
+  "id": "108",
+  "topic": "the human body",
+  "title": "What If You Were in Space Without a Suit?",
+  "hook": "In open space, you black out in seconds.",
+  "hook_text": "OUT IN SECONDS",
+  "pattern": "what_if",
+  "hook_visual": "astronaut floating in space",
+  "claim": "Without a suit in space you black out in about 9 to 11 seconds, but a rescue within about 90 seconds might still save you",
+  "lines": [
+    {
+      "text": "NASA puts it at 9 to 11 seconds. In a vacuum, your body can't take in new oxygen.",
+      "visual": "astronaut helmet close up",
+      "visual2": "earth from orbit",
+      "label": "9-11 SECONDS",
+      "clips": [
+        "pb:126662",
+        "pb:170275"
+      ]
+    },
+    {
+      "text": "Next, water inside your body starts turning to vapor, at normal body temperature.",
+      "visual": "water boiling bubbles close up",
+      "visual2": "vapor bubbles black background",
+      "label": "WATER TO VAPOR",
+      "clips": [
+        "pb:199840",
+        "pb:111693"
+      ]
+    },
+    {
+      "text": "That vapor makes a body swell. In tests at very low pressure, a bare hand puffed up clearly. Strangely, that didn't hurt.",
+      "visual": "hand palm",
+      "visual2": "astronaut glove close up",
+      "label": "NO PAIN",
+      "clips": [
+        "nasa:jsc2022e045240"
+      ]
+    },
+    {
+      "text": "So are you dead? Not yet. A NASA report told emergency planners to count on 90 seconds at most.",
+      "visual": "stopwatch close up",
+      "visual2": "mission control room",
+      "label": "90 SECONDS",
+      "clips": [
+        "pb:103690"
+      ]
+    },
+    {
+      "text": "Take off the 11 you were awake for, and someone has 79 seconds to get you back into air.",
+      "visual": "spacecraft airlock hatch",
+      "visual2": "astronaut spacewalk space station",
+      "label": "79 SECONDS",
+      "clips": [
+        "pb:137085",
+        "pb:7"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 5,
+    "math": "90 seconds (longest survival time to plan with) - 11 seconds (awake) = 79 seconds",
+    "calc": [
+      {
+        "sum": "90 - 11",
+        "gives": 79,
+        "unit": "seconds"
+      }
+    ]
   },
-  {
-   "text": "Next, water inside your body starts turning to vapor, at normal body temperature.",
-   "visual": "water boiling bubbles close up",
-   "visual2": "vapor bubbles black background",
-   "label": "WATER TO VAPOR"
+  "sources": [
+    {
+      "name": "NASA, Ebullism (medical condition file, 2023)",
+      "url": "https://www.nasa.gov/wp-content/uploads/2026/08/ebullism-cliff-2023.pdf",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "PubMed, Pathophysiology, prevention, and treatment of ebullism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23447845/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA technical report, Pressure (E. M. Roth)",
+      "url": "https://ntrs.nasa.gov/api/citations/19690003264/downloads/19690003264.pdf",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 1: 'no pressure to push oxygen into you' had no proof on the page, now what NASA says: a vacuum stops the body taking in new oxygen",
+      "line 3: the hand was at 5 to 30 mm Hg, 'near vacuum' is now 'very low pressure'",
+      "line 4: the report speaks to people planning emergency procedures, not to rescuers"
+    ]
   },
-  {
-   "text": "That vapor makes a body swell. In tests at very low pressure, a bare hand puffed up clearly. Strangely, that didn't hurt.",
-   "visual": "human hand close up dark background",
-   "visual2": "astronaut glove close up",
-   "label": "NO PAIN"
+  "proof": {
+    "0": [
+      "Hypoxia from hypobaric hypoxia occurs and results in loss of consciousness in 9-11 seconds."
+    ],
+    "1": [
+      "Hypoxia from hypobaric hypoxia occurs and results in loss of consciousness in 9-11 seconds.",
+      "Since exposure to vacuum interrupts the body's ability to acquire new oxygen to support cellular respiration, only existing physiological reserves are available."
+    ],
+    "2": [
+      "Ebullism is the spontaneous evolution of liquid water in tissues to water vapor at body temperature when the ambient pressure is 47 mmHg or less."
+    ],
+    "3": [
+      "Exposure of only the hand to pressures of 5 to 30 mm Hg results in marked swelling with latencies which range from 0.",
+      "Decompression up to 130, 000 ft (2 mm Hg) result in violent evolution of water vapor with swelling of the whole body of dogs.",
+      "There is no pain associated with the swelling but only paresthesias in the area."
+    ],
+    "4": [
+      "For planning emergency procedures following decompression of protected humans to vacuum or near-vacuum conditions, a maximum survival time of 90 seconds should be used."
+    ],
+    "5": []
   },
-  {
-   "text": "So are you dead? Not yet. A NASA report told emergency planners to count on 90 seconds at most.",
-   "visual": "stopwatch close up",
-   "visual2": "mission control room",
-   "label": "90 SECONDS"
-  },
-  {
-   "text": "Take off the 11 you were awake for, and someone has 79 seconds to get you back into air.",
-   "visual": "spacecraft airlock hatch",
-   "visual2": "astronaut spacewalk space station",
-   "label": "79 SECONDS"
-  }
- ],
- "insight": {
-  "line": 5,
-  "math": "90 seconds (longest survival time to plan with) - 11 seconds (awake) = 79 seconds",
-  "calc": [
-   {
-    "sum": "90 - 11",
-    "gives": 79,
-    "unit": "seconds"
-   }
+  "hook_clips": [
+    "pb:213648"
   ]
- },
- "sources": [
-  {
-   "name": "NASA, Ebullism (medical condition file, 2023)",
-   "url": "https://www.nasa.gov/wp-content/uploads/2026/08/ebullism-cliff-2023.pdf",
-   "lines": [
-    0,
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "PubMed, Pathophysiology, prevention, and treatment of ebullism",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/23447845/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA technical report, Pressure (E. M. Roth)",
-   "url": "https://ntrs.nasa.gov/api/citations/19690003264/downloads/19690003264.pdf",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 1: 'no pressure to push oxygen into you' had no proof on the page, now what NASA says: a vacuum stops the body taking in new oxygen",
-   "line 3: the hand was at 5 to 30 mm Hg, 'near vacuum' is now 'very low pressure'",
-   "line 4: the report speaks to people planning emergency procedures, not to rescuers"
-  ]
- },
- "proof": {
-  "0": [
-   "Hypoxia from hypobaric hypoxia occurs and results in loss of consciousness in 9-11 seconds."
-  ],
-  "1": [
-   "Hypoxia from hypobaric hypoxia occurs and results in loss of consciousness in 9-11 seconds.",
-   "Since exposure to vacuum interrupts the body's ability to acquire new oxygen to support cellular respiration, only existing physiological reserves are available."
-  ],
-  "2": [
-   "Ebullism is the spontaneous evolution of liquid water in tissues to water vapor at body temperature when the ambient pressure is 47 mmHg or less."
-  ],
-  "3": [
-   "Exposure of only the hand to pressures of 5 to 30 mm Hg results in marked swelling with latencies which range from 0.",
-   "Decompression up to 130, 000 ft (2 mm Hg) result in violent evolution of water vapor with swelling of the whole body of dogs.",
-   "There is no pain associated with the swelling but only paresthesias in the area."
-  ],
-  "4": [
-   "For planning emergency procedures following decompression of protected humans to vacuum or near-vacuum conditions, a maximum survival time of 90 seconds should be used."
-  ],
-  "5": []
- }
 }

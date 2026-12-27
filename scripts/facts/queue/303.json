@@ -1,118 +1,140 @@
 {
- "id": "303",
- "topic": "space, Earth and extreme nature",
- "title": "Why Is It High Tide on the Side Away From the Moon?",
- "hook": "The ocean also bulges away from the Moon.",
- "hook_text": "WRONG SIDE?",
- "pattern": "why_question",
- "hook_visual": "full moon over ocean waves",
- "claim": "The ocean bulges on both the side facing the Moon and the side facing away from it",
- "lines": [
-  {
-   "text": "On the side facing the Moon, it makes sense. The Moon's gravity pulls the water toward it.",
-   "visual": "full moon over ocean waves",
-   "visual2": "tide coming in beach",
-   "label": "NEAR SIDE"
+  "id": "303",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Is It High Tide on the Side Away From the Moon?",
+  "hook": "The ocean also bulges away from the Moon.",
+  "hook_text": "WRONG SIDE?",
+  "pattern": "why_question",
+  "hook_visual": "full moon over ocean waves",
+  "claim": "The ocean bulges on both the side facing the Moon and the side facing away from it",
+  "lines": [
+    {
+      "text": "On the side facing the Moon, it makes sense. The Moon's gravity pulls the water toward it.",
+      "visual": "full moon over ocean waves",
+      "visual2": "tide coming in beach",
+      "label": "NEAR SIDE",
+      "clips": [
+        "pb:136322",
+        "pb:24216"
+      ]
+    },
+    {
+      "text": "But there is a second bulge on the opposite side of the planet. Earth turns through both, so high tides come 12 hours and 25 minutes apart.",
+      "visual": "earth rotating from space",
+      "visual2": "high tide waves on rocks",
+      "label": "12H 25MIN",
+      "clips": [
+        "pb:41882",
+        "pb:213026"
+      ]
+    },
+    {
+      "text": "That adds up to about 700 high tides a year on most coasts.",
+      "visual": "tide timelapse harbor",
+      "visual2": "boats at low tide",
+      "label": "700 A YEAR",
+      "clips": [
+        "pb:158349"
+      ]
+    },
+    {
+      "text": "So what lifts the water on the far side? Out there, the Moon's pull is actually the weakest.",
+      "visual": "ocean from space",
+      "visual2": "dark ocean waves at night",
+      "label": "WEAKEST PULL",
+      "clips": [
+        "pb:51559",
+        "pb:71122"
+      ]
+    },
+    {
+      "text": "NOAA, the US ocean agency, says inertia wins. The water tries to keep going in a straight line, away from Earth, and that makes the second bulge.",
+      "visual": "ocean swell aerial",
+      "visual2": "earth rotating from space",
+      "label": "INERTIA",
+      "clips": [
+        "pb:86977",
+        "pb:231738"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "12 hours 25 minutes = 745 minutes; one year = 525,960 minutes; 525,960 / 745 = 706, about 700",
+    "calc": [
+      {
+        "sum": "12 * 60 + 25",
+        "gives": 745,
+        "unit": "minutes between high tides"
+      },
+      {
+        "sum": "365.25 * 24 * 60 / 745",
+        "gives": 706,
+        "unit": "high tides a year"
+      }
+    ]
   },
-  {
-   "text": "But there is a second bulge on the opposite side of the planet. Earth turns through both, so high tides come 12 hours and 25 minutes apart.",
-   "visual": "earth rotating from space",
-   "visual2": "high tide waves on rocks",
-   "label": "12H 25MIN"
+  "sources": [
+    {
+      "name": "NOAA, Gravity, Inertia, and the Two Bulges",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html",
+      "lines": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NOAA, Frequency of Tides: The Lunar Day",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
+      "lines": [
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Tides",
+      "url": "https://science.nasa.gov/moon/tides/",
+      "lines": [
+        0,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": []
   },
-  {
-   "text": "That adds up to about 700 high tides a year on most coasts.",
-   "visual": "tide timelapse harbor",
-   "visual2": "boats at low tide",
-   "label": "700 A YEAR"
+  "proof": {
+    "0": [
+      "On Earth, the Moon’s gravitational pull causes the oceans to bulge out on both the side closest to the Moon and the side farthest from the Moon."
+    ],
+    "1": [
+      "On the “near” side of the Earth (the side facing the moon), the gravitational force of the moon pulls the ocean’s waters toward it, creating one bulge."
+    ],
+    "2": [
+      "Gravity and inertia act in opposition on the Earth’s oceans, creating tidal bulges on opposite sites of the planet.",
+      "High tides occur 12 hours and 25 minutes apart.",
+      "Because the Earth rotates through two tidal “bulges” every lunar day, coastal areas experience two high and two low tides every 24 hours and 50 minutes."
+    ],
+    "3": [
+      "Most coastal areas, with some exceptions, experience two high tides and two low tides every day."
+    ],
+    "4": [
+      "The strongest pull occurs on the points closest to the Moon, and the weakest on the points farthest away, but every bit of water is affected."
+    ],
+    "5": [
+      "Here, inertia exceeds the gravitational force, and the water tries to keep going in a straight line, moving away from the Earth, also forming a bulge (Ross, D.A., 1995)."
+    ]
   },
-  {
-   "text": "So what lifts the water on the far side? Out there, the Moon's pull is actually the weakest.",
-   "visual": "ocean from space",
-   "visual2": "dark ocean waves at night",
-   "label": "WEAKEST PULL"
-  },
-  {
-   "text": "NOAA, the US ocean agency, says inertia wins. The water tries to keep going in a straight line, away from Earth, and that makes the second bulge.",
-   "visual": "ocean swell aerial",
-   "visual2": "earth rotating from space",
-   "label": "INERTIA"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "12 hours 25 minutes = 745 minutes; one year = 525,960 minutes; 525,960 / 745 = 706, about 700",
-  "calc": [
-   {
-    "sum": "12 * 60 + 25",
-    "gives": 745,
-    "unit": "minutes between high tides"
-   },
-   {
-    "sum": "365.25 * 24 * 60 / 745",
-    "gives": 706,
-    "unit": "high tides a year"
-   }
+  "hook_clips": [
+    "pb:108302"
   ]
- },
- "sources": [
-  {
-   "name": "NOAA, Gravity, Inertia, and the Two Bulges",
-   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides03_gravity.html",
-   "lines": [
-    0,
-    1,
-    2,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NOAA, Frequency of Tides: The Lunar Day",
-   "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html",
-   "lines": [
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Tides",
-   "url": "https://science.nasa.gov/moon/tides/",
-   "lines": [
-    0,
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": []
- },
- "proof": {
-  "0": [
-   "On Earth, the Moon’s gravitational pull causes the oceans to bulge out on both the side closest to the Moon and the side farthest from the Moon."
-  ],
-  "1": [
-   "On the “near” side of the Earth (the side facing the moon), the gravitational force of the moon pulls the ocean’s waters toward it, creating one bulge."
-  ],
-  "2": [
-   "Gravity and inertia act in opposition on the Earth’s oceans, creating tidal bulges on opposite sites of the planet.",
-   "High tides occur 12 hours and 25 minutes apart.",
-   "Because the Earth rotates through two tidal “bulges” every lunar day, coastal areas experience two high and two low tides every 24 hours and 50 minutes."
-  ],
-  "3": [
-   "Most coastal areas, with some exceptions, experience two high tides and two low tides every day."
-  ],
-  "4": [
-   "The strongest pull occurs on the points closest to the Moon, and the weakest on the points farthest away, but every bit of water is affected."
-  ],
-  "5": [
-   "Here, inertia exceeds the gravitational force, and the water tries to keep going in a straight line, moving away from the Earth, also forming a bulge (Ross, D.A., 1995)."
-  ]
- }
 }

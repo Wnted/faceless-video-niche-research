@@ -1,111 +1,133 @@
 {
- "id": "286",
- "topic": "space, Earth and extreme nature",
- "title": "Why Is This Star's Air Only Centimeters High?",
- "hook": "This star's atmosphere is just a couple centimeters high.",
- "hook_text": "CENTIMETERS OF AIR",
- "pattern": "why_question",
- "hook_visual": "neutron star",
- "claim": "A neutron star's atmosphere is only a couple of centimeters high, because its gravity is so extreme",
- "lines": [
-  {
-   "text": "It's a neutron star, what can be left when a giant star runs out of fuel and blows up.",
-   "visual": "supernova explosion",
-   "visual2": "neutron star",
-   "label": "DEAD STAR"
-  },
-  {
-   "text": "It's heavier than our Sun, but only as small as a city. So its gravity gets ridiculous.",
-   "visual": "city from above at night",
-   "visual2": "neutron star",
-   "label": "CITY SIZED"
-  },
-  {
-   "text": "At the surface, the pull can be about 200 billion times stronger than on Earth. A single gram would weigh as much as 200,000 metric tons does here.",
-   "visual": "paper clip close up",
-   "visual2": "mountain aerial",
-   "label": "200 BILLION X"
-  },
-  {
-   "text": "Farther down, even atoms give up. They're squished into a sea of mostly neutrons.",
-   "visual": "atom animation",
-   "visual2": "particles compressed animation",
-   "label": "SEA OF NEUTRONS"
-  },
-  {
-   "text": "So a layer of gas never stands a chance. This star's whole sky would reach about as high as your thumb is wide.",
-   "visual": "thumb close up",
-   "visual2": "neutron star"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "200 billion times Earth's gravity: 1 gram there weighs like 200,000,000,000 grams here; divided by 1,000,000 grams per metric ton = 200,000 metric tons (check: 2 x 10^12 m/s2 / 9.8 = about 2 x 10^11)",
-  "also": [
-   5
+  "id": "286",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Is This Star's Air Only Centimeters High?",
+  "hook": "This star's atmosphere is just a couple centimeters high.",
+  "hook_text": "CENTIMETERS OF AIR",
+  "pattern": "why_question",
+  "hook_visual": "neutron star",
+  "claim": "A neutron star's atmosphere is only a couple of centimeters high, because its gravity is so extreme",
+  "lines": [
+    {
+      "text": "It's a neutron star, what can be left when a giant star runs out of fuel and blows up.",
+      "visual": "supernova explosion",
+      "visual2": "neutron star",
+      "label": "DEAD STAR",
+      "clips": [
+        "nasa:GSFC_20181010_FERMI_m13058_Pulsar4K",
+        "pb:257464",
+        "pb:115477"
+      ]
+    },
+    {
+      "text": "It's heavier than our Sun, but only as small as a city. So its gravity gets ridiculous.",
+      "visual": "city aerial",
+      "visual2": "neutron star",
+      "label": "CITY SIZED",
+      "clips": [
+        "nasa:GSFC_20150211_SDO_m11762_5Years"
+      ]
+    },
+    {
+      "text": "At the surface, the pull can be about 200 billion times stronger than on Earth. A single gram would weigh as much as 200,000 metric tons does here.",
+      "visual": "cargo ship",
+      "visual2": "kitchen scale",
+      "label": "200 BILLION X",
+      "clips": [
+        "pb:287760"
+      ]
+    },
+    {
+      "text": "Farther down, even atoms give up. They're squished into a sea of mostly neutrons.",
+      "visual": "atom animation",
+      "visual2": "particles compressed animation",
+      "label": "SEA OF NEUTRONS",
+      "clips": [
+        "pb:129306",
+        "pb:208899"
+      ]
+    },
+    {
+      "text": "So a layer of gas never stands a chance. This star's whole sky would reach about as high as your thumb is wide.",
+      "visual": "thumb close up",
+      "visual2": "neutron star",
+      "clips": [
+        "pb:131327",
+        "pb:99786"
+      ]
+    }
   ],
-  "calc": [
-   {
-    "sum": "200 * 1000000000 / 1000000",
-    "gives": 200000,
-    "unit": "metric tons"
-   }
+  "insight": {
+    "line": 3,
+    "math": "200 billion times Earth's gravity: 1 gram there weighs like 200,000,000,000 grams here; divided by 1,000,000 grams per metric ton = 200,000 metric tons (check: 2 x 10^12 m/s2 / 9.8 = about 2 x 10^11)",
+    "also": [
+      5
+    ],
+    "calc": [
+      {
+        "sum": "200 * 1000000000 / 1000000",
+        "gives": 200000,
+        "unit": "metric tons"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA Science, What's Inside a 'Dead' Star?",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/",
+      "lines": [
+        0,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Neutron Stars Are Weird",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/",
+      "lines": [
+        1,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "arXiv, thesis on neutron star properties, introduction",
+      "url": "https://arxiv.org/html/2305.02065",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3, label and sum: '100 trillion times' became '200 billion times' and '100 million tons' became '200,000 metric tons'; the NASA caption used before is wrong (it is the value in cm/s2, not times Earth), a second paper gives 2 x 10^12 m/s2",
+      "line 1: 'what's left' became 'what can be left' (the heaviest stars leave a black hole)"
+    ]
+  },
+  "proof": {
+    "0": [
+      "At the surface, there’s a really thin (just a couple centimeters high) atmosphere of hydrogen or helium."
+    ],
+    "1": [
+      "When a star bigger and more massive than our Sun runs out of fuel at the end of its life, its core collapses while the outer layers are blown off in a supernova explosion.",
+      "If it’s roughly 7 to 19 times the mass of our Sun, we are left with a neutron star."
+    ],
+    "2": [
+      "They can’t help it; it’s just what happens when you have a star that’s heavier than our Sun but as small as a city."
+    ],
+    "3": [
+      "The gravitational field at the surface of the NS is about ∼200\\sim 200 billion times larger than the field at the surface of the Earth."
+    ],
+    "4": [
+      "In the outer core, atoms have broken down into their building blocks – protons, neutrons, and electrons – and the immense pressure has squished most of the protons and electrons together to form a sea of mostly neutrons."
+    ],
+    "5": []
+  },
+  "hook_clips": [
+    "pb:379155"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, What's Inside a 'Dead' Star?",
-   "url": "https://science.nasa.gov/universe/stories/quick-reads/whats-inside-a-dead-star/",
-   "lines": [
-    0,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Neutron Stars Are Weird",
-   "url": "https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/",
-   "lines": [
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "arXiv, thesis on neutron star properties, introduction",
-   "url": "https://arxiv.org/html/2305.02065",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3, label and sum: '100 trillion times' became '200 billion times' and '100 million tons' became '200,000 metric tons'; the NASA caption used before is wrong (it is the value in cm/s2, not times Earth), a second paper gives 2 x 10^12 m/s2",
-   "line 1: 'what's left' became 'what can be left' (the heaviest stars leave a black hole)"
-  ]
- },
- "proof": {
-  "0": [
-   "At the surface, there’s a really thin (just a couple centimeters high) atmosphere of hydrogen or helium."
-  ],
-  "1": [
-   "When a star bigger and more massive than our Sun runs out of fuel at the end of its life, its core collapses while the outer layers are blown off in a supernova explosion.",
-   "If it’s roughly 7 to 19 times the mass of our Sun, we are left with a neutron star."
-  ],
-  "2": [
-   "They can’t help it; it’s just what happens when you have a star that’s heavier than our Sun but as small as a city."
-  ],
-  "3": [
-   "The gravitational field at the surface of the NS is about ∼200\\sim 200 billion times larger than the field at the surface of the Earth."
-  ],
-  "4": [
-   "In the outer core, atoms have broken down into their building blocks – protons, neutrons, and electrons – and the immense pressure has squished most of the protons and electrons together to form a sea of mostly neutrons."
-  ],
-  "5": []
- }
 }

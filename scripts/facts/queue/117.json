@@ -1,115 +1,118 @@
 {
- "id": "117",
- "topic": "the human body",
- "title": "Does Your Liver Really Grow Back?",
- "hook": "A cut-out piece of your liver never grows back.",
- "hook_text": "NEVER GROWS BACK",
- "pattern": "why_question",
- "hook_visual": "human liver 3d animation",
- "claim": "A removed piece of liver does not grow back; the part that is left gets bigger instead",
- "lines": [
-  {
-   "text": "People still give most of it away. In one study of living donors, on average only 31 percent of the liver was left after surgery.",
-   "visual": "surgeons operating room",
-   "visual2": "human liver 3d animation",
-   "label": "31% LEFT"
+  "id": "117",
+  "topic": "the human body",
+  "title": "Does Your Liver Really Grow Back?",
+  "hook": "A cut-out piece of your liver never grows back.",
+  "hook_text": "NEVER GROWS BACK",
+  "pattern": "why_question",
+  "hook_visual": "human liver 3d animation",
+  "claim": "A removed piece of liver does not grow back; the part that is left gets bigger instead",
+  "lines": [
+    {
+      "text": "People still give most of it away. In one study of living donors, on average only 31 percent of the liver was left after surgery.",
+      "visual": "surgery",
+      "visual2": "surgical instruments",
+      "label": "31% LEFT",
+      "clips": [
+        "pb:378726"
+      ]
+    },
+    {
+      "text": "Two weeks later, what was left had nearly doubled in size.",
+      "visual": "liver",
+      "visual2": "balloon inflating",
+      "label": "2 WEEKS"
+    },
+    {
+      "text": "After six months it was at 84 percent of its old size. That is 2.7 times what the surgeons left behind.",
+      "visual": "hospital bed",
+      "visual2": "tape measure",
+      "label": "2.7X THE SIZE"
+    },
+    {
+      "text": "So did the missing piece grow back? No. The removed lobes can't be rebuilt. The cells that stayed got bigger, then divided.",
+      "visual": "cell division",
+      "visual2": "cells"
+    },
+    {
+      "text": "A newt can regrow a lost leg. Your liver can't regrow a lost piece. It just makes the rest bigger.",
+      "visual": "newt",
+      "visual2": "salamander"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "84 percent of the old size after 6 months / 31 percent left after surgery = 2.7 times",
+    "calc": [
+      {
+        "sum": "84 / 31",
+        "gives": 2.7,
+        "unit": "times"
+      }
+    ]
   },
-  {
-   "text": "Two weeks later, what was left had nearly doubled in size.",
-   "visual": "human liver 3d animation",
-   "visual2": "ct scan abdomen",
-   "label": "2 WEEKS"
+  "sources": [
+    {
+      "name": "Cellular and Molecular Basis of Liver Regeneration (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7108750/",
+      "lines": [
+        0,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Hepatic regeneration in living donors after right hepatic lobectomy (journal study)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600052/",
+      "lines": [
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "To divide or not to divide: revisiting liver regeneration (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3695844/",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "hook: 'It never returns' could be heard as the whole liver, which the script itself contradicts; now the piece never grows back",
+      "line 3 label: '2.7X BIGGER' became '2.7X THE SIZE', 84 / 31 is 2.7 times as big",
+      "line 2: it is the piece left behind that nearly doubled, now said",
+      "line 4: 'multiplied' became 'divided', a word the voice reads right"
+    ]
   },
-  {
-   "text": "After six months it was at 84 percent of its old size. That is 2.7 times what the surgeons left behind.",
-   "visual": "ct scan abdomen",
-   "visual2": "hospital patient recovery",
-   "label": "2.7X THE SIZE"
-  },
-  {
-   "text": "So did the missing piece grow back? No. The removed lobes can't be rebuilt. The cells that stayed got bigger, then divided.",
-   "visual": "liver cells microscope",
-   "visual2": "cells dividing microscope"
-  },
-  {
-   "text": "A newt can regrow a lost leg. Your liver can't regrow a lost piece. It just makes the rest bigger.",
-   "visual": "newt close up",
-   "visual2": "human liver 3d animation"
+  "proof": {
+    "0": [
+      "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
+    ],
+    "1": [
+      "After lobectomy, the residual left lobe remnant was 31% of baseline hepatic volume by CT/MRI.",
+      "We quantified rates of hepatic regeneration and functional recovery for 6 months after right hepatic lobectomy in living donors for liver transplantation."
+    ],
+    "2": [
+      "In the first 2 weeks post-donation, hepatic volume nearly doubled, and regeneration rate was 0.60 mL d^-1 kg^-1 body weight by CT/MRI and 0.54 mL d^-1 kg^-1 body weight by SPECT."
+    ],
+    "3": [
+      "At 6 months post-donation, donors achieved only 84% (CT/MRI) to 92% (SPECT) of their baseline hepatic volume.",
+      "After lobectomy, the residual left lobe remnant was 31% of baseline hepatic volume by CT/MRI."
+    ],
+    "4": [
+      "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
+    ],
+    "5": [
+      "In fact, this process is not a true “regeneration” like that observed in limb or heart regeneration in newts",
+      "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
+    ]
   }
- ],
- "insight": {
-  "line": 3,
-  "math": "84 percent of the old size after 6 months / 31 percent left after surgery = 2.7 times",
-  "calc": [
-   {
-    "sum": "84 / 31",
-    "gives": 2.7,
-    "unit": "times"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "Cellular and Molecular Basis of Liver Regeneration (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7108750/",
-   "lines": [
-    0,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Hepatic regeneration in living donors after right hepatic lobectomy (journal study)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3600052/",
-   "lines": [
-    1,
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "To divide or not to divide: revisiting liver regeneration (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3695844/",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "hook: 'It never returns' could be heard as the whole liver, which the script itself contradicts; now the piece never grows back",
-   "line 3 label: '2.7X BIGGER' became '2.7X THE SIZE', 84 / 31 is 2.7 times as big",
-   "line 2: it is the piece left behind that nearly doubled, now said",
-   "line 4: 'multiplied' became 'divided', a word the voice reads right"
-  ]
- },
- "proof": {
-  "0": [
-   "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
-  ],
-  "1": [
-   "After lobectomy, the residual left lobe remnant was 31% of baseline hepatic volume by CT/MRI.",
-   "We quantified rates of hepatic regeneration and functional recovery for 6 months after right hepatic lobectomy in living donors for liver transplantation."
-  ],
-  "2": [
-   "In the first 2 weeks post-donation, hepatic volume nearly doubled, and regeneration rate was 0.60 mL d^-1 kg^-1 body weight by CT/MRI and 0.54 mL d^-1 kg^-1 body weight by SPECT."
-  ],
-  "3": [
-   "At 6 months post-donation, donors achieved only 84% (CT/MRI) to 92% (SPECT) of their baseline hepatic volume.",
-   "After lobectomy, the residual left lobe remnant was 31% of baseline hepatic volume by CT/MRI."
-  ],
-  "4": [
-   "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
-  ],
-  "5": [
-   "In fact, this process is not a true “regeneration” like that observed in limb or heart regeneration in newts",
-   "After PHx, the resected liver lobes cannot be reconstructed; consequently, hepatocytes in the remaining lobes undergo compensatory hypertrophy (enlargement of hepatocytes) followed by hyperplasia (proliferation of hepatocytes)"
-  ]
- }
 }

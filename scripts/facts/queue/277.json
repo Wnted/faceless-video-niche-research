@@ -1,124 +1,133 @@
 {
- "id": "277",
- "topic": "space, Earth and extreme nature",
- "title": "If Not the Sun, What Powers Neptune's Wild Wind?",
- "hook": "On Neptune, high noon looks like dim twilight.",
- "hook_text": "NOON ON NEPTUNE",
- "pattern": "why_question",
- "hook_visual": "neptune planet close up",
- "claim": "Scientists think Neptune's wild winds are powered by heat from inside the planet, because hardly any sunlight reaches it",
- "lines": [
-  {
-   "text": "Sunlight there is about 900 times weaker than ours. And yet Neptune is the windiest planet in our solar system.",
-   "visual": "distant sun from space",
-   "visual2": "neptune planet from space",
-   "label": "900X DIMMER"
+  "id": "277",
+  "topic": "space, Earth and extreme nature",
+  "title": "If Not the Sun, What Powers Neptune's Wild Wind?",
+  "hook": "On Neptune, high noon looks like dim twilight.",
+  "hook_text": "NOON ON NEPTUNE",
+  "pattern": "why_question",
+  "hook_visual": "neptune planet close up",
+  "claim": "Scientists think Neptune's wild winds are powered by heat from inside the planet, because hardly any sunlight reaches it",
+  "lines": [
+    {
+      "text": "Sunlight there is about 900 times weaker than ours. And yet Neptune is the windiest planet in our solar system.",
+      "visual": "distant sun from space",
+      "visual2": "neptune planet from space",
+      "label": "900X DIMMER",
+      "clips": [
+        "pb:2172"
+      ]
+    },
+    {
+      "text": "On Earth, the strongest gust ever measured in a tropical cyclone hit 253 miles per hour. Neptune's winds pass 1,200, almost five times as fast.",
+      "visual": "hurricane",
+      "visual2": "hurricane satellite",
+      "label": "ALMOST 5X"
+    },
+    {
+      "text": "So where does the power come from? Neptune gives off more than twice as much energy as the Sun gives it.",
+      "visual": "neptune planet rotating",
+      "visual2": "glowing planet core animation",
+      "label": "OVER TWICE",
+      "clips": [
+        "pb:398"
+      ]
+    },
+    {
+      "text": "Much of that heat is left over from the planet's birth. Scientists think it drives some of the most powerful winds in the solar system.",
+      "visual": "lava planet",
+      "visual2": "neptune",
+      "label": "HEAT FROM INSIDE"
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "1,200 mph on Neptune / 253 mph, the record cyclone gust on Earth = 4.7, almost five times",
+    "also": [],
+    "calc": [
+      {
+        "sum": "1200 / 253",
+        "gives": 4.7,
+        "unit": "times"
+      }
+    ]
   },
-  {
-   "text": "On Earth, the strongest gust ever measured in a tropical cyclone hit 253 miles per hour. Neptune's winds pass 1,200, almost five times as fast.",
-   "visual": "hurricane wind palm trees",
-   "visual2": "neptune clouds close up",
-   "label": "ALMOST 5X"
+  "sources": [
+    {
+      "name": "NASA Science, Neptune: Facts",
+      "url": "https://science.nasa.gov/neptune/facts/",
+      "lines": [
+        0,
+        1,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Smithsonian Magazine, discoveries about Neptune",
+      "url": "https://www.smithsonianmag.com/science-nature/the-six-most-amazing-discoveries-weve-made-about-neptune-180985333/",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Examining Ice Giants With Webb",
+      "url": "https://science.nasa.gov/missions/webb/examining-ice-giants-with-nasas-webb-telescope/",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "HISTORY, strongest wind gusts ever recorded",
+      "url": "https://www.history.com/articles/strongest-wind-recorded-mount-washington",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Warmer Uranus Than Once Thought",
+      "url": "https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/",
+      "lines": [
+        3,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 2: \"Earth's strongest winds reach about 250 mph\" is wrong for tornadoes (over 300 mph); now the measured cyclone record, 253 mph, and the sum is done with 253",
+      "line 3: \"about twice\" changed to \"more than twice\", the figure on the newer NASA page",
+      "line 4 and claim: the inner heat as the engine of the winds was stated as settled, the Smithsonian page calls it open; now \"scientists think\""
+    ]
   },
-  {
-   "text": "So where does the power come from? Neptune gives off more than twice as much energy as the Sun gives it.",
-   "visual": "neptune planet rotating",
-   "visual2": "glowing planet core animation",
-   "label": "OVER TWICE"
+  "proof": {
+    "0": [
+      "Neptune is so far from the Sun that high noon on the big blue planet would seem like dim twilight to us."
+    ],
+    "1": [
+      "The warm light we see here on our home planet is roughly 900 times as bright as sunlight on Neptune.",
+      "Neptune is our solar system's windiest world."
+    ],
+    "2": [
+      "The record was finally bested on April 10, 1996, when an unmanned weather station on Australia’s Barrow Island recorded 253 mph winds in the midst of Tropical Cyclone Olivia.",
+      "These winds whip clouds of frozen methane across the planet at speeds of more than 1,200 miles per hour (2,000 kilometers per hour)."
+    ],
+    "3": [
+      "These studies suggest Uranus it has its own heat, though still far less than its neighbor Neptune, which emits more than twice the energy it receives."
+    ],
+    "4": [
+      "The solar system’s other giant planets — Saturn, Jupiter, and Neptune — emit more heat than they receive, which means the extra heat is coming from inside, much of it left over from the high-energy processes that formed the planets 4.5 billion years ago.",
+      "inner heat as the power source.",
+      "That heat source generates some of the most powerful winds and the most short-lived atmospheric vortices and cloud features of anywhere in the solar system."
+    ]
   },
-  {
-   "text": "Much of that heat is left over from the planet's birth. Scientists think it drives some of the most powerful winds in the solar system.",
-   "visual": "planet forming space animation",
-   "visual2": "neptune dark spot storm",
-   "label": "HEAT FROM INSIDE"
-  }
- ],
- "insight": {
-  "line": 2,
-  "math": "1,200 mph on Neptune / 253 mph, the record cyclone gust on Earth = 4.7, almost five times",
-  "also": [],
-  "calc": [
-   {
-    "sum": "1200 / 253",
-    "gives": 4.7,
-    "unit": "times"
-   }
+  "hook_clips": [
+    "nasa:PIA01492"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Neptune: Facts",
-   "url": "https://science.nasa.gov/neptune/facts/",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Smithsonian Magazine, discoveries about Neptune",
-   "url": "https://www.smithsonianmag.com/science-nature/the-six-most-amazing-discoveries-weve-made-about-neptune-180985333/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Examining Ice Giants With Webb",
-   "url": "https://science.nasa.gov/missions/webb/examining-ice-giants-with-nasas-webb-telescope/",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "HISTORY, strongest wind gusts ever recorded",
-   "url": "https://www.history.com/articles/strongest-wind-recorded-mount-washington",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Warmer Uranus Than Once Thought",
-   "url": "https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/",
-   "lines": [
-    3,
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 2: \"Earth's strongest winds reach about 250 mph\" is wrong for tornadoes (over 300 mph); now the measured cyclone record, 253 mph, and the sum is done with 253",
-   "line 3: \"about twice\" changed to \"more than twice\", the figure on the newer NASA page",
-   "line 4 and claim: the inner heat as the engine of the winds was stated as settled, the Smithsonian page calls it open; now \"scientists think\""
-  ]
- },
- "proof": {
-  "0": [
-   "Neptune is so far from the Sun that high noon on the big blue planet would seem like dim twilight to us."
-  ],
-  "1": [
-   "The warm light we see here on our home planet is roughly 900 times as bright as sunlight on Neptune.",
-   "Neptune is our solar system's windiest world."
-  ],
-  "2": [
-   "The record was finally bested on April 10, 1996, when an unmanned weather station on Australia’s Barrow Island recorded 253 mph winds in the midst of Tropical Cyclone Olivia.",
-   "These winds whip clouds of frozen methane across the planet at speeds of more than 1,200 miles per hour (2,000 kilometers per hour)."
-  ],
-  "3": [
-   "These studies suggest Uranus it has its own heat, though still far less than its neighbor Neptune, which emits more than twice the energy it receives."
-  ],
-  "4": [
-   "The solar system’s other giant planets — Saturn, Jupiter, and Neptune — emit more heat than they receive, which means the extra heat is coming from inside, much of it left over from the high-energy processes that formed the planets 4.5 billion years ago.",
-   "inner heat as the power source.",
-   "That heat source generates some of the most powerful winds and the most short-lived atmospheric vortices and cloud features of anywhere in the solar system."
-  ]
- }
 }

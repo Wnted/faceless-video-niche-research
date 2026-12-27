@@ -1,118 +1,134 @@
 {
- "id": "145",
- "topic": "space, Earth and extreme nature",
- "title": "What Did the Volcano Tambora Bury in 1815?",
- "hook": "One volcano wiped out an entire kingdom.",
- "hook_text": "A KINGDOM, GONE",
- "pattern": "hidden_story",
- "hook_visual": "volcano eruption ash cloud",
- "claim": "The 1815 eruption of Tambora destroyed the Kingdom of Tambora, and remains of a village were found under nearly 10 feet of ash in 2004",
- "lines": [
-  {
-   "text": "In April 1815, soldiers hundreds of miles away on Java thought they heard cannon fire. They went looking for a battle.",
-   "visual": "old cannon firing smoke",
-   "visual2": "soldiers marching reenactment 1800s",
-   "label": "APRIL 1815"
+  "id": "145",
+  "topic": "space, Earth and extreme nature",
+  "title": "What Did the Volcano Tambora Bury in 1815?",
+  "hook": "One volcano wiped out an entire kingdom.",
+  "hook_text": "A KINGDOM, GONE",
+  "pattern": "hidden_story",
+  "hook_visual": "volcano eruption ash cloud",
+  "claim": "The 1815 eruption of Tambora destroyed the Kingdom of Tambora, and remains of a village were found under nearly 10 feet of ash in 2004",
+  "lines": [
+    {
+      "text": "In April 1815, soldiers hundreds of miles away on Java thought they heard cannon fire. They went looking for a battle.",
+      "visual": "cannon",
+      "visual2": "redcoat soldiers",
+      "label": "APRIL 1815"
+    },
+    {
+      "text": "It was Tambora, a volcano in Indonesia, building up to the largest eruption in recorded history.",
+      "visual": "volcano eruption explosion",
+      "visual2": "volcano lava eruption night",
+      "clips": [
+        "pb:44737",
+        "pb:260564",
+        "pb:41159"
+      ]
+    },
+    {
+      "text": "The mountain sank from about 14,000 feet to 9,000. That is around 5,000 feet gone, almost a mile.",
+      "visual": "volcano caldera aerial",
+      "visual2": "volcano crater rim drone",
+      "label": "ABOUT 5,000 FEET",
+      "clips": [
+        "pb:160630",
+        "pb:37079"
+      ]
+    },
+    {
+      "text": "On its slopes lay the Kingdom of Tambora. The eruption destroyed it. So was anything left?",
+      "visual": "volcanic ash falling on village",
+      "visual2": "ash covered houses volcano",
+      "clips": [
+        "pb:191354",
+        "pb:152085"
+      ]
+    },
+    {
+      "text": "In 2004, scientists found a village under nearly 10 feet of ash, with two adults still buried there. The site is now called the Pompeii of the East.",
+      "visual": "archaeology",
+      "visual2": "human skeleton",
+      "label": "FOUND IN 2004"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "about 14,000 feet - 9,000 feet = about 5,000 feet; 5,000 / 5,280 feet in a mile = 0.95 mile, almost a mile (the old height is an estimate: NASA says 13,123 feet)",
+    "also": [],
+    "calc": [
+      {
+        "sum": "14000 - 9000",
+        "gives": 5000,
+        "unit": "feet"
+      },
+      {
+        "sum": "5000 / 5280",
+        "gives": 0.947,
+        "unit": "miles"
+      }
+    ]
   },
-  {
-   "text": "It was Tambora, a volcano in Indonesia, building up to the largest eruption in recorded history.",
-   "visual": "volcano eruption explosion",
-   "visual2": "volcano lava eruption night"
+  "sources": [
+    {
+      "name": "NASA Earth Observatory, Mount Tambora Volcano",
+      "url": "https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/",
+      "lines": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Smithsonian Magazine, Blast from the Past",
+      "url": "https://www.smithsonianmag.com/history/blast-from-the-past-65102374/",
+      "lines": [
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "HISTORY, Tambora eruption, April 10 1815",
+      "url": "https://www.history.com/this-day-in-history/april-10/volcanic-eruption-kills-80000",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "title said 'under the volcano'; the village lay under ash in a gully on its flank: now 'What Did the Volcano Tambora Bury in 1815?'",
+      "line 3 gave 14,000 feet as exact, NASA estimates 13,123: now 'about 14,000' and 'around 5,000 feet', label the same"
+    ]
   },
-  {
-   "text": "The mountain sank from about 14,000 feet to 9,000. That is around 5,000 feet gone, almost a mile.",
-   "visual": "volcano caldera aerial",
-   "visual2": "volcano crater rim drone",
-   "label": "ABOUT 5,000 FEET"
+  "proof": {
+    "0": [
+      "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it."
+    ],
+    "1": [
+      "In repose for thousands of years, the volcano began rumbling in early April of 1815.",
+      "Soldiers hundreds of miles away on Java, thinking they heard cannon fire, went looking for a battle."
+    ],
+    "2": [
+      "On April 10, 1815, the Tambora Volcano produced the largest eruption in recorded history.",
+      "Mount Tambora Volcano, Sumbawa Island, Indonesia"
+    ],
+    "3": [
+      "In all, so much rock and ash was thrown out of Tambora that the volcano sank into itself and its height reduced from 14,000 to 9,000 feet."
+    ],
+    "4": [
+      "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it."
+    ],
+    "5": [
+      "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it.",
+      "The similarity of the Tambora remains to those associated with the AD 79 eruption of Mount Vesuvius has led to the Tambora site’s description as “the Pompeii of the East.”"
+    ]
   },
-  {
-   "text": "On its slopes lay the Kingdom of Tambora. The eruption destroyed it. So was anything left?",
-   "visual": "volcanic ash falling on village",
-   "visual2": "ash covered houses volcano"
-  },
-  {
-   "text": "In 2004, scientists found a village under nearly 10 feet of ash, with two adults still buried there. The site is now called the Pompeii of the East.",
-   "visual": "archaeologists digging excavation",
-   "visual2": "archaeology excavation brush soil",
-   "label": "FOUND IN 2004"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "about 14,000 feet - 9,000 feet = about 5,000 feet; 5,000 / 5,280 feet in a mile = 0.95 mile, almost a mile (the old height is an estimate: NASA says 13,123 feet)",
-  "also": [],
-  "calc": [
-   {
-    "sum": "14000 - 9000",
-    "gives": 5000,
-    "unit": "feet"
-   },
-   {
-    "sum": "5000 / 5280",
-    "gives": 0.947,
-    "unit": "miles"
-   }
+  "hook_clips": [
+    "pb:266433"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Earth Observatory, Mount Tambora Volcano",
-   "url": "https://science.nasa.gov/earth/earth-observatory/mount-tambora-volcano-sumbawa-island-indonesia-39412/",
-   "lines": [
-    0,
-    2,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Smithsonian Magazine, Blast from the Past",
-   "url": "https://www.smithsonianmag.com/history/blast-from-the-past-65102374/",
-   "lines": [
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "HISTORY, Tambora eruption, April 10 1815",
-   "url": "https://www.history.com/this-day-in-history/april-10/volcanic-eruption-kills-80000",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "title said 'under the volcano'; the village lay under ash in a gully on its flank: now 'What Did the Volcano Tambora Bury in 1815?'",
-   "line 3 gave 14,000 feet as exact, NASA estimates 13,123: now 'about 14,000' and 'around 5,000 feet', label the same"
-  ]
- },
- "proof": {
-  "0": [
-   "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it."
-  ],
-  "1": [
-   "In repose for thousands of years, the volcano began rumbling in early April of 1815.",
-   "Soldiers hundreds of miles away on Java, thinking they heard cannon fire, went looking for a battle."
-  ],
-  "2": [
-   "On April 10, 1815, the Tambora Volcano produced the largest eruption in recorded history.",
-   "Mount Tambora Volcano, Sumbawa Island, Indonesia"
-  ],
-  "3": [
-   "In all, so much rock and ash was thrown out of Tambora that the volcano sank into itself and its height reduced from 14,000 to 9,000 feet."
-  ],
-  "4": [
-   "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it."
-  ],
-  "5": [
-   "In 2004, scientists discovered the remains of a village, and two adults buried under approximately 3 meters (nearly 10 feet) of ash in a gully on Tambora’s flank—remnants of the former Kingdom of Tambora preserved by the 1815 eruption that destroyed it.",
-   "The similarity of the Tambora remains to those associated with the AD 79 eruption of Mount Vesuvius has led to the Tambora site’s description as “the Pompeii of the East.”"
-  ]
- }
 }

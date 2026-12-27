@@ -1,113 +1,125 @@
 {
- "id": "110",
- "topic": "the human body",
- "title": "Why Can't You Tickle Yourself?",
- "hook": "A robot can help you tickle yourself.",
- "hook_text": "A ROBOT TICKLES YOU",
- "pattern": "why_question",
- "hook_visual": "robot arm touching hand",
- "claim": "Your own touch hardly tickles because the brain predicts it, and a short robot delay makes it feel more ticklish",
- "lines": [
-  {
-   "text": "In a lab, people moved one robot with their right hand. A second robot copied the stroke onto their left arm.",
-   "visual": "robot arm moving laboratory",
-   "visual2": "robot arm touching skin"
+  "id": "110",
+  "topic": "the human body",
+  "title": "Why Can't You Tickle Yourself?",
+  "hook": "A robot can help you tickle yourself.",
+  "hook_text": "A ROBOT TICKLES YOU",
+  "pattern": "why_question",
+  "hook_visual": "robot arm touching hand",
+  "claim": "Your own touch hardly tickles because the brain predicts it, and a short robot delay makes it feel more ticklish",
+  "lines": [
+    {
+      "text": "In a lab, people moved one robot with their right hand. A second robot copied the stroke onto their left arm.",
+      "visual": "robot hand",
+      "visual2": "robot arm moving laboratory",
+      "clips": [
+        "pb:159021"
+      ]
+    },
+    {
+      "text": "Then the second robot lagged an extra 150 milliseconds. And most of the time, people said the late touch tickled more.",
+      "visual": "woman laughing",
+      "visual2": "child laughing",
+      "label": "150 MS EXTRA"
+    },
+    {
+      "text": "That extra delay is only about half as long as a blink. So why does it matter?",
+      "visual": "human eye macro",
+      "visual2": "eye iris",
+      "label": "HALF A BLINK"
+    },
+    {
+      "text": "Because your brain predicts the feel of your own touch. When the touch matches, the brain turns the feeling down.",
+      "visual": "brain activity animation",
+      "visual2": "fingers touching arm",
+      "clips": [
+        "pb:385369"
+      ]
+    },
+    {
+      "text": "A late touch misses the prediction. So your brain treats your own touch as if it came from outside.",
+      "visual": "neurons firing animation",
+      "visual2": "person laughing tickled",
+      "clips": [
+        "pb:159049"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "an extra delay of 150 milliseconds (194 instead of 44) / an average blink of 284.5 milliseconds = 0.53, about half a blink",
+    "calc": [
+      {
+        "sum": "150 / 284.5",
+        "gives": 0.53,
+        "unit": "of a blink"
+      }
+    ]
   },
-  {
-   "text": "Then the second robot lagged an extra 150 milliseconds. And most of the time, people said the late touch tickled more.",
-   "visual": "robot arm close up",
-   "visual2": "person laughing tickled",
-   "label": "150 MS EXTRA"
+  "sources": [
+    {
+      "name": "eLife, Rapid learning and unlearning of predicted sensory delays in self-generated touch",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860990/",
+      "lines": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Journal of Cognitive Neuroscience, perception of self-produced stimuli (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10511643/",
+      "lines": [
+        0
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Analysis of eye blinking in high-frame-rate video, 80 volunteers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638546/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "lines 2 and 3 and label: the late touch was 194 ms late, not 150; the robots always lag 44 ms, so 150 ms is the extra delay",
+      "line 5: 'your own hand' became 'your own touch', which is what the page says"
+    ]
   },
-  {
-   "text": "That extra delay is only about half as long as a blink. So why does it matter?",
-   "visual": "eye blinking close up",
-   "visual2": "human eye slow motion",
-   "label": "HALF A BLINK"
+  "proof": {
+    "0": [
+      "Using this robotic setup we were able to manipulate the correspondence between the action of the subjects' left hand and the tactile stimulus on their right hand.",
+      "The tickliness rating increased significantly with increasing delay and trajectory perturbation."
+    ],
+    "1": [
+      "To this end, we performed an additional experiment in which a new group of thirty participants moved the arm of a robot with their right hand to apply touch on their left forearm through a second robot."
+    ],
+    "2": [
+      "The second robot (slave) copied the movement of the first robot (master) either with a 0 ms or a 150 ms delay (intrinsic delay of the robots’ setup ≅ 44 ms) (Figure 3a).",
+      "As expected from the literature, after exposure to the 0 ms delay participants judged more frequently the delayed touch as being more ticklish than the immediate touch (median frequency = 0.8, mean frequency = 0.73).",
+      "Therefore, the experimental conditions labeled ‘0 ms’ and ‘150 ms’ in the tickling experiment actually correspond to effective delays of 44 ms and 194 ms."
+    ],
+    "3": [
+      "The volunteers blinked an average of 16.12 times per minute, and the average blinking duration was 284.5ms."
+    ],
+    "4": [
+      "Accordingly, self-tickling sensations are cancelled because the somatosensory feedback of our movement matches the tactile prediction of the internal model and thus gets attenuated."
+    ],
+    "5": [
+      "touch that is artificially delayed (even by only 100 ms) shows reduced attenuation and is attributed to external causes rather than the self",
+      "In contrast, ticklish sensations arise from discrepancies (prediction errors) between the predicted feedback of the internal model and the actual somatosensory input"
+    ]
   },
-  {
-   "text": "Because your brain predicts the feel of your own touch. When the touch matches, the brain turns the feeling down.",
-   "visual": "brain activity animation",
-   "visual2": "fingers touching arm"
-  },
-  {
-   "text": "A late touch misses the prediction. So your brain treats your own touch as if it came from outside.",
-   "visual": "neurons firing animation",
-   "visual2": "person laughing tickled"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "an extra delay of 150 milliseconds (194 instead of 44) / an average blink of 284.5 milliseconds = 0.53, about half a blink",
-  "calc": [
-   {
-    "sum": "150 / 284.5",
-    "gives": 0.53,
-    "unit": "of a blink"
-   }
+  "hook_clips": [
+    "pb:160974"
   ]
- },
- "sources": [
-  {
-   "name": "eLife, Rapid learning and unlearning of predicted sensory delays in self-generated touch",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860990/",
-   "lines": [
-    0,
-    1,
-    2,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Journal of Cognitive Neuroscience, perception of self-produced stimuli (PubMed)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/10511643/",
-   "lines": [
-    0
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Analysis of eye blinking in high-frame-rate video, 80 volunteers",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638546/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "lines 2 and 3 and label: the late touch was 194 ms late, not 150; the robots always lag 44 ms, so 150 ms is the extra delay",
-   "line 5: 'your own hand' became 'your own touch', which is what the page says"
-  ]
- },
- "proof": {
-  "0": [
-   "Using this robotic setup we were able to manipulate the correspondence between the action of the subjects' left hand and the tactile stimulus on their right hand.",
-   "The tickliness rating increased significantly with increasing delay and trajectory perturbation."
-  ],
-  "1": [
-   "To this end, we performed an additional experiment in which a new group of thirty participants moved the arm of a robot with their right hand to apply touch on their left forearm through a second robot."
-  ],
-  "2": [
-   "The second robot (slave) copied the movement of the first robot (master) either with a 0 ms or a 150 ms delay (intrinsic delay of the robots’ setup ≅ 44 ms) (Figure 3a).",
-   "As expected from the literature, after exposure to the 0 ms delay participants judged more frequently the delayed touch as being more ticklish than the immediate touch (median frequency = 0.8, mean frequency = 0.73).",
-   "Therefore, the experimental conditions labeled ‘0 ms’ and ‘150 ms’ in the tickling experiment actually correspond to effective delays of 44 ms and 194 ms."
-  ],
-  "3": [
-   "The volunteers blinked an average of 16.12 times per minute, and the average blinking duration was 284.5ms."
-  ],
-  "4": [
-   "Accordingly, self-tickling sensations are cancelled because the somatosensory feedback of our movement matches the tactile prediction of the internal model and thus gets attenuated."
-  ],
-  "5": [
-   "touch that is artificially delayed (even by only 100 ms) shows reduced attenuation and is attributed to external causes rather than the self",
-   "In contrast, ticklish sensations arise from discrepancies (prediction errors) between the predicted feedback of the internal model and the actual somatosensory input"
-  ]
- }
 }

@@ -1,116 +1,136 @@
 {
- "id": "284",
- "topic": "space, Earth and extreme nature",
- "title": "Why Is There Ice on the Planet Closest to the Sun?",
- "hook": "The planet closest to the Sun is hiding ice.",
- "hook_text": "ICE ON MERCURY",
- "pattern": "why_question",
- "hook_visual": "mercury planet close up",
- "claim": "Mercury, the planet closest to the Sun, has water ice in polar craters that never see sunlight",
- "lines": [
-  {
-   "text": "By day, the ground on Mercury can reach 430 degrees Celsius. So where could ice possibly survive?",
-   "visual": "mercury planet surface",
-   "visual2": "sun surface close up",
-   "label": "430 C"
+  "id": "284",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Is There Ice on the Planet Closest to the Sun?",
+  "hook": "The planet closest to the Sun is hiding ice.",
+  "hook_text": "ICE ON MERCURY",
+  "pattern": "why_question",
+  "hook_visual": "mercury planet close up",
+  "claim": "Mercury, the planet closest to the Sun, has water ice in polar craters that never see sunlight",
+  "lines": [
+    {
+      "text": "By day, the ground on Mercury can reach 430 degrees Celsius. So where could ice possibly survive?",
+      "visual": "mercury planet surface",
+      "visual2": "sun surface close up",
+      "label": "430 C",
+      "clips": [
+        "pb:287865"
+      ]
+    },
+    {
+      "text": "The first clue was a set of spots near the north pole. They lit up on radar. For years, ice was only a guess.",
+      "visual": "radio telescope dish",
+      "visual2": "mercury planet craters",
+      "label": "RADAR CLUE",
+      "clips": [
+        "pb:179780",
+        "pb:42065"
+      ]
+    },
+    {
+      "text": "Then NASA's MESSENGER probe went into orbit and checked. The data matched nearly pure water ice, colder than minus 173 degrees.",
+      "visual": "ice texture",
+      "visual2": "ice block",
+      "label": "-173 C",
+      "clips": [
+        "nasa:PIA10398"
+      ]
+    },
+    {
+      "text": "That's a gap of at least 603 degrees on one small planet.",
+      "visual": "mercury planet half shadow",
+      "visual2": "mercury planet rotating",
+      "label": "603 DEGREES",
+      "clips": [
+        "nasa:PIA15164"
+      ]
+    },
+    {
+      "text": "The trick is that Mercury spins almost perfectly upright. At the poles, sunlight never gets down into some craters. The ice is simply hiding in the dark.",
+      "visual": "crater dark shadow moon",
+      "visual2": "moon crater shadow close up",
+      "label": "ALMOST NO TILT",
+      "clips": [
+        "nasa:PIA19247",
+        "pb:103882"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "430 C minus (-173 C) = 603 degrees Celsius; the icy craters stay below -173 C, so the gap is at least 603",
+    "calc": [
+      {
+        "sum": "430 + 173",
+        "gives": 603,
+        "unit": "degrees Celsius"
+      }
+    ]
   },
-  {
-   "text": "The first clue was a set of spots near the north pole. They lit up on radar. For years, ice was only a guess.",
-   "visual": "radio telescope dish",
-   "visual2": "mercury planet craters",
-   "label": "RADAR CLUE"
+  "sources": [
+    {
+      "name": "NASA Science, Mercury: Facts",
+      "url": "https://science.nasa.gov/mercury/facts/",
+      "lines": [
+        0,
+        1,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA APOD, Northern Mercury",
+      "url": "https://science.nasa.gov/image-article/apod-2012-december-1-northern-mercury/",
+      "lines": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, MESSENGER",
+      "url": "https://science.nasa.gov/mission/messenger/",
+      "lines": [
+        3,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 4: 'about 603' became 'at least 603' (the page says the craters stay below -173 C)"
+    ]
   },
-  {
-   "text": "Then NASA's MESSENGER probe went into orbit and checked. The data matched nearly pure water ice, colder than minus 173 degrees.",
-   "visual": "spacecraft orbiting planet",
-   "visual2": "ice crystals close up",
-   "label": "-173 C"
+  "proof": {
+    "0": [
+      "Mercury is the smallest planet in our solar system and nearest to the Sun.",
+      "But new results based on data from the Mercury orbiting MESSENGER spacecraft indicate that it does have substantial water ice in permanently shadowed regions within craters near its north pole."
+    ],
+    "1": [
+      "During the day, temperatures on the surface can reach 800 degrees Fahrenheit (430 degrees Celsius)."
+    ],
+    "2": [
+      "The possibility of ice on Mercury has been entertained for years, inspired by the discovery of radar bright, hence highly reflective, regions near the north pole."
+    ],
+    "3": [
+      "MESSENGER's neutron spectroscopy and thermal models for the craters indicate material in these regions has a hydrogen content consistent with nearly pure water ice and is trapped in an area with temperatures that remain below 100 kelvins (-280 deg.F, -173 deg.C).",
+      "MESSENGER finally entered orbit around Mercury at 00:45 UT March 18, 2011, nearly seven years after launch."
+    ],
+    "4": [
+      "During the day, temperatures on the surface can reach 800 degrees Fahrenheit (430 degrees Celsius).",
+      "MESSENGER's neutron spectroscopy and thermal models for the craters indicate material in these regions has a hydrogen content consistent with nearly pure water ice and is trapped in an area with temperatures that remain below 100 kelvins (-280 deg.F, -173 deg.C)."
+    ],
+    "5": [
+      "It was also during this first extended mission that the spacecraft found evidence of water ice at Mercury’s poles, frozen at locations that never see the sunlight (made possible by the fact that the tilt of Mercury’s rotational axis is almost zero.)"
+    ]
   },
-  {
-   "text": "That's a gap of at least 603 degrees on one small planet.",
-   "visual": "mercury planet half shadow",
-   "visual2": "mercury planet rotating",
-   "label": "603 DEGREES"
-  },
-  {
-   "text": "The trick is that Mercury spins almost perfectly upright. At the poles, sunlight never gets down into some craters. The ice is simply hiding in the dark.",
-   "visual": "crater dark shadow moon",
-   "visual2": "moon crater shadow close up",
-   "label": "ALMOST NO TILT"
-  }
- ],
- "insight": {
-  "line": 4,
-  "math": "430 C minus (-173 C) = 603 degrees Celsius; the icy craters stay below -173 C, so the gap is at least 603",
-  "calc": [
-   {
-    "sum": "430 + 173",
-    "gives": 603,
-    "unit": "degrees Celsius"
-   }
+  "hook_clips": [
+    "pb:33065"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Mercury: Facts",
-   "url": "https://science.nasa.gov/mercury/facts/",
-   "lines": [
-    0,
-    1,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA APOD, Northern Mercury",
-   "url": "https://science.nasa.gov/image-article/apod-2012-december-1-northern-mercury/",
-   "lines": [
-    0,
-    2,
-    3,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, MESSENGER",
-   "url": "https://science.nasa.gov/mission/messenger/",
-   "lines": [
-    3,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 4: 'about 603' became 'at least 603' (the page says the craters stay below -173 C)"
-  ]
- },
- "proof": {
-  "0": [
-   "Mercury is the smallest planet in our solar system and nearest to the Sun.",
-   "But new results based on data from the Mercury orbiting MESSENGER spacecraft indicate that it does have substantial water ice in permanently shadowed regions within craters near its north pole."
-  ],
-  "1": [
-   "During the day, temperatures on the surface can reach 800 degrees Fahrenheit (430 degrees Celsius)."
-  ],
-  "2": [
-   "The possibility of ice on Mercury has been entertained for years, inspired by the discovery of radar bright, hence highly reflective, regions near the north pole."
-  ],
-  "3": [
-   "MESSENGER's neutron spectroscopy and thermal models for the craters indicate material in these regions has a hydrogen content consistent with nearly pure water ice and is trapped in an area with temperatures that remain below 100 kelvins (-280 deg.F, -173 deg.C).",
-   "MESSENGER finally entered orbit around Mercury at 00:45 UT March 18, 2011, nearly seven years after launch."
-  ],
-  "4": [
-   "During the day, temperatures on the surface can reach 800 degrees Fahrenheit (430 degrees Celsius).",
-   "MESSENGER's neutron spectroscopy and thermal models for the craters indicate material in these regions has a hydrogen content consistent with nearly pure water ice and is trapped in an area with temperatures that remain below 100 kelvins (-280 deg.F, -173 deg.C)."
-  ],
-  "5": [
-   "It was also during this first extended mission that the spacecraft found evidence of water ice at Mercury’s poles, frozen at locations that never see the sunlight (made possible by the fact that the tilt of Mercury’s rotational axis is almost zero.)"
-  ]
- }
 }

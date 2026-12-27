@@ -1,74 +1,94 @@
 {
- "id": "357",
- "topic": "space, Earth and extreme nature",
- "title": "Why Is the Sun's Air Hotter Than Its Surface?",
- "hook": "The Sun's air can be over 300 times hotter than its surface.",
- "hook_text": "OVER 300 TIMES HOTTER",
- "pattern": "why_question",
- "follows": "lSIYnTpoFvk",
- "hook_visual": "solar eclipse corona",
- "claim": "The Sun's outer atmosphere, the corona, is hundreds of times hotter than its visible surface",
- "lines": [
-  {
-   "text": "The surface we see is about 5,500 degrees Celsius. The corona, the outer atmosphere above it, reaches up to 2 million degrees.",
-   "visual": "sun surface close up",
-   "visual2": "solar eclipse corona",
-   "label": "2 MILLION C"
+  "id": "357",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Is the Sun's Air Hotter Than Its Surface?",
+  "hook": "The Sun's air can be over 300 times hotter than its surface.",
+  "hook_text": "OVER 300 TIMES HOTTER",
+  "pattern": "why_question",
+  "follows": "lSIYnTpoFvk",
+  "hook_visual": "solar eclipse corona",
+  "claim": "The Sun's outer atmosphere, the corona, is hundreds of times hotter than its visible surface",
+  "lines": [
+    {
+      "text": "The surface we see is about 5,500 degrees Celsius. The corona, the outer atmosphere above it, reaches up to 2 million degrees.",
+      "visual": "sun surface close up",
+      "visual2": "solar eclipse corona",
+      "label": "2 MILLION C",
+      "clips": [
+        "pb:53882",
+        "pb:138739"
+      ]
+    },
+    {
+      "text": "That is backwards. Normally you get cooler as you move away from a fire. Here it gets hotter.",
+      "visual": "campfire flames night",
+      "visual2": "solar flare sun",
+      "clips": [
+        "pb:192687",
+        "pb:5081",
+        "pb:44698"
+      ]
+    },
+    {
+      "text": "At its hottest, the corona is about 350 times hotter than the surface.",
+      "visual": "solar eclipse corona",
+      "visual2": "sun corona telescope",
+      "label": "350 TIMES",
+      "clips": [
+        "pb:144769"
+      ]
+    },
+    {
+      "text": "One leading idea is countless tiny bursts called nanoflares. Each one is too faint to see on its own.",
+      "visual": "solar flare close up",
+      "visual2": "sun magnetic loops",
+      "label": "NANOFLARES",
+      "clips": [
+        "nasa:GSFC_20160624_SDO_m12292_Bursts",
+        "pb:95236"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "(2,000,000 + 273.15) / (5,500 + 273.15) = 2,000,273 / 5,773 = 346.5, about 350 times in kelvin",
+    "also": []
   },
-  {
-   "text": "That is backwards. Normally you get cooler as you move away from a fire. Here it gets hotter.",
-   "visual": "campfire flames night",
-   "visual2": "solar flare sun"
+  "sources": [
+    {
+      "name": "NASA Science, Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "lines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Goddard, Best Evidence Yet For Coronal Heating Theory",
+      "url": "https://www.nasa.gov/solar-system/best-evidence-yet-for-coronal-heating-theory-detected-by-nasa-sounding-rocket/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-26",
+    "pass": 2,
+    "by": "second session, both NASA pages opened again",
+    "changed": [
+      "hook said 300 times, line 3 says 350: the hook now says over 300 (346.5 in kelvin, up to 2 million C)"
+    ]
   },
-  {
-   "text": "At its hottest, the corona is about 350 times hotter than the surface.",
-   "visual": "solar eclipse corona",
-   "visual2": "sun corona telescope",
-   "label": "350 TIMES"
-  },
-  {
-   "text": "One leading idea is countless tiny bursts called nanoflares. Each one is too faint to see on its own.",
-   "visual": "solar flare close up",
-   "visual2": "sun magnetic loops",
-   "label": "NANOFLARES"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "(2,000,000 + 273.15) / (5,500 + 273.15) = 2,000,273 / 5,773 = 346.5, about 350 times in kelvin",
-  "also": []
- },
- "sources": [
-  {
-   "name": "NASA Science, Sun: Facts",
-   "url": "https://science.nasa.gov/sun/facts/",
-   "lines": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Goddard, Best Evidence Yet For Coronal Heating Theory",
-   "url": "https://www.nasa.gov/solar-system/best-evidence-yet-for-coronal-heating-theory-detected-by-nasa-sounding-rocket/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-26",
-  "pass": 2,
-  "by": "second session, both NASA pages opened again",
-  "changed": [
-   "hook said 300 times, line 3 says 350: the hook now says over 300 (346.5 in kelvin, up to 2 million C)"
+  "hook_clips": [
+    "pb:56995",
+    "pb:160401"
   ]
- }
 }

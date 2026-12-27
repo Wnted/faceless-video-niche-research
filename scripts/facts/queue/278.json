@@ -1,138 +1,154 @@
 {
- "id": "278",
- "topic": "space, Earth and extreme nature",
- "title": "Why Does Neptune's Biggest Moon Orbit Backwards?",
- "hook": "Neptune's biggest moon orbits the wrong way.",
- "hook_text": "THE WRONG WAY",
- "pattern": "why_question",
- "hook_visual": "neptune and triton moon",
- "claim": "Neptune's moon Triton orbits backwards because it was probably captured, and Neptune will one day tear it apart",
- "lines": [
-  {
-   "text": "It is called Triton, the only large moon in the solar system that circles against its planet's spin.",
-   "visual": "triton moon close up",
-   "visual2": "moon orbiting planet animation",
-   "label": "TRITON"
+  "id": "278",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Does Neptune's Biggest Moon Orbit Backwards?",
+  "hook": "Neptune's biggest moon orbits the wrong way.",
+  "hook_text": "THE WRONG WAY",
+  "pattern": "why_question",
+  "hook_visual": "neptune and triton moon",
+  "claim": "Neptune's moon Triton orbits backwards because it was probably captured, and Neptune will one day tear it apart",
+  "lines": [
+    {
+      "text": "It is called Triton, the only large moon in the solar system that circles against its planet's spin.",
+      "visual": "triton moon close up",
+      "visual2": "moon orbiting planet animation",
+      "label": "TRITON",
+      "clips": [
+        "nasa:PIA00317",
+        "pb:188511"
+      ]
+    },
+    {
+      "text": "And it is no pebble. Triton is about 78 percent as wide as our own Moon.",
+      "visual": "full moon close up",
+      "visual2": "triton moon surface",
+      "label": "78% OF MOON",
+      "clips": [
+        "pb:209892"
+      ]
+    },
+    {
+      "text": "The backwards path is a clue. Scientists think Triton came from the Kuiper Belt, until Neptune's gravity caught it.",
+      "visual": "kuiper belt icy objects",
+      "visual2": "neptune planet from space",
+      "label": "CAPTURED",
+      "clips": [
+        "nasa:PIA01492"
+      ]
+    },
+    {
+      "text": "But the wrong way has a price. Neptune's gravity drags on Triton, and it sinks closer and closer.",
+      "visual": "neptune",
+      "visual2": "blue planet moon"
+    },
+    {
+      "text": "In perhaps a few billion years, Neptune will rip it apart, and its captured moon may become a bright ring.",
+      "visual": "moon breaking apart space",
+      "visual2": "planet rings close up",
+      "label": "FUTURE RING",
+      "clips": [
+        "pb:339357"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "our Moon: 1,080 miles radius x 2 = 2,160 miles wide; Triton 1,680 / 2,160 x 100 = 78 percent",
+    "also": [],
+    "calc": [
+      {
+        "sum": "1080 * 2",
+        "gives": 2160,
+        "unit": "miles"
+      },
+      {
+        "sum": "1680 / 2160 * 100",
+        "gives": 78,
+        "unit": "percent"
+      }
+    ]
   },
-  {
-   "text": "And it is no pebble. Triton is about 78 percent as wide as our own Moon.",
-   "visual": "full moon close up",
-   "visual2": "triton moon surface",
-   "label": "78% OF MOON"
+  "sources": [
+    {
+      "name": "NASA Science, Triton",
+      "url": "https://science.nasa.gov/neptune/moons/triton/",
+      "lines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Neptune Moons: Facts",
+      "url": "https://science.nasa.gov/neptune/moons/facts/",
+      "lines": [
+        0,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Moon: Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Triton is doomed (tour of the solar system)",
+      "url": "https://science.nasa.gov/resource/haunted-hayride-through-the-sinister-solar-system/",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Technical Reports, Tidal evolution in the Neptune-Triton system",
+      "url": "https://ntrs.nasa.gov/citations/19890064536",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 5: \"Millions of years from now\" was off by about a thousand times; the tidal study gives 3.6 or 1.4 billion years and another NASA page \"a few billion\"",
+      "line 4: \"slows Triton down\" softened to \"drags on Triton\", a moon that sinks inward does not move slower"
+    ]
   },
-  {
-   "text": "The backwards path is a clue. Scientists think Triton came from the Kuiper Belt, until Neptune's gravity caught it.",
-   "visual": "kuiper belt icy objects",
-   "visual2": "neptune planet from space",
-   "label": "CAPTURED"
+  "proof": {
+    "0": [
+      "It is unusual because it is the only large moon in our solar system that orbits in the opposite direction of its planet's rotation―a retrograde orbit.",
+      "Triton (not to be confused with Saturn's moon, Titan), is far and away the largest of Neptune's satellites."
+    ],
+    "1": [
+      "It is unusual because it is the only large moon in our solar system that orbits in the opposite direction of its planet's rotation―a retrograde orbit."
+    ],
+    "2": [
+      "Triton has a diameter of 1,680 miles (2,700 kilometers).",
+      "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth."
+    ],
+    "3": [
+      "Scientists think Triton is a Kuiper Belt Object captured by Neptune's gravity millions of years ago."
+    ],
+    "4": [
+      "Neptune's gravity acts as a drag on the counter-orbiting Triton, slowing it down and making it drop closer and closer to the planet."
+    ],
+    "5": [
+      "In perhaps a few billion years, Triton will get too close to Neptune to survive.",
+      "Gravity from the planet will pull on Triton’s near side so much harder than on its far side that the moon will be torn to pieces.",
+      "Millions of years from now, Triton will come close enough for gravitational forces to break it apart – possibly forming a ring around Neptune bright enough for Lassell to have seen with his telescope."
+    ]
   },
-  {
-   "text": "But the wrong way has a price. Neptune's gravity drags on Triton, and it sinks closer and closer.",
-   "visual": "moon close to giant planet",
-   "visual2": "neptune gravity orbit animation"
-  },
-  {
-   "text": "In perhaps a few billion years, Neptune will rip it apart, and its captured moon may become a bright ring.",
-   "visual": "moon breaking apart space",
-   "visual2": "planet rings close up",
-   "label": "FUTURE RING"
-  }
- ],
- "insight": {
-  "line": 2,
-  "math": "our Moon: 1,080 miles radius x 2 = 2,160 miles wide; Triton 1,680 / 2,160 x 100 = 78 percent",
-  "also": [],
-  "calc": [
-   {
-    "sum": "1080 * 2",
-    "gives": 2160,
-    "unit": "miles"
-   },
-   {
-    "sum": "1680 / 2160 * 100",
-    "gives": 78,
-    "unit": "percent"
-   }
+  "hook_clips": [
+    "nasa:PIA00340"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Triton",
-   "url": "https://science.nasa.gov/neptune/moons/triton/",
-   "lines": [
-    0,
-    1,
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Neptune Moons: Facts",
-   "url": "https://science.nasa.gov/neptune/moons/facts/",
-   "lines": [
-    0,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Moon: Facts",
-   "url": "https://science.nasa.gov/moon/facts/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Triton is doomed (tour of the solar system)",
-   "url": "https://science.nasa.gov/resource/haunted-hayride-through-the-sinister-solar-system/",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Technical Reports, Tidal evolution in the Neptune-Triton system",
-   "url": "https://ntrs.nasa.gov/citations/19890064536",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 5: \"Millions of years from now\" was off by about a thousand times; the tidal study gives 3.6 or 1.4 billion years and another NASA page \"a few billion\"",
-   "line 4: \"slows Triton down\" softened to \"drags on Triton\", a moon that sinks inward does not move slower"
-  ]
- },
- "proof": {
-  "0": [
-   "It is unusual because it is the only large moon in our solar system that orbits in the opposite direction of its planet's rotation―a retrograde orbit.",
-   "Triton (not to be confused with Saturn's moon, Titan), is far and away the largest of Neptune's satellites."
-  ],
-  "1": [
-   "It is unusual because it is the only large moon in our solar system that orbits in the opposite direction of its planet's rotation―a retrograde orbit."
-  ],
-  "2": [
-   "Triton has a diameter of 1,680 miles (2,700 kilometers).",
-   "With a radius of about 1,080 miles (1,740 kilometers), the Moon is less than a third of the width of Earth."
-  ],
-  "3": [
-   "Scientists think Triton is a Kuiper Belt Object captured by Neptune's gravity millions of years ago."
-  ],
-  "4": [
-   "Neptune's gravity acts as a drag on the counter-orbiting Triton, slowing it down and making it drop closer and closer to the planet."
-  ],
-  "5": [
-   "In perhaps a few billion years, Triton will get too close to Neptune to survive.",
-   "Gravity from the planet will pull on Triton’s near side so much harder than on its far side that the moon will be torn to pieces.",
-   "Millions of years from now, Triton will come close enough for gravitational forces to break it apart – possibly forming a ring around Neptune bright enough for Lassell to have seen with his telescope."
-  ]
- }
 }

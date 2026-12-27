@@ -1,118 +1,118 @@
 {
- "id": "132",
- "topic": "space, Earth and extreme nature",
- "title": "How Was the Deepest Trench on Earth Found With a Rope?",
- "hook": "Sailors found the deepest trench with a rope.",
- "hook_text": "FOUND WITH A ROPE",
- "pattern": "hidden_story",
- "hook_visual": "rope lowered into ocean from ship",
- "claim": "In 1875 the crew of HMS Challenger found the Mariana Trench, without knowing it was a trench, by lowering a weighted rope nearly 27,000 feet, after the captain let the ship float to save coal",
- "lines": [
-  {
-   "text": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
-   "visual": "old sailing ship ocean",
-   "visual2": "rope running over ship rail",
-   "label": "1875"
+  "id": "132",
+  "topic": "space, Earth and extreme nature",
+  "title": "How Was the Deepest Trench on Earth Found With a Rope?",
+  "hook": "Sailors found the deepest trench with a rope.",
+  "hook_text": "FOUND WITH A ROPE",
+  "pattern": "hidden_story",
+  "hook_visual": "ship rope",
+  "claim": "In 1875 the crew of HMS Challenger found the Mariana Trench, without knowing it was a trench, by lowering a weighted rope nearly 27,000 feet, after the captain let the ship float to save coal",
+  "lines": [
+    {
+      "text": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
+      "visual": "tall ship",
+      "visual2": "rope",
+      "label": "1875"
+    },
+    {
+      "text": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
+      "visual": "deep sea",
+      "visual2": "seabed",
+      "label": "27,000 FEET"
+    },
+    {
+      "text": "Both times, the pressure crushed their thermometers.",
+      "visual": "broken glass",
+      "visual2": "thermometer"
+    },
+    {
+      "text": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
+      "visual": "everest",
+      "visual2": "deep ocean",
+      "label": "36,000 FEET"
+    },
+    {
+      "text": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
+      "visual": "sailing ship",
+      "visual2": "coal",
+      "label": "SAVED COAL"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "36,000 feet - 29,029 feet (Everest) = 6,971 feet; 6,971 / 5,280 feet in a mile = 1.3 miles",
+    "also": [],
+    "calc": [
+      {
+        "sum": "36000 - 29029",
+        "gives": 6971,
+        "unit": "feet"
+      },
+      {
+        "sum": "6971 / 5280",
+        "gives": 1.3,
+        "unit": "miles"
+      }
+    ]
   },
-  {
-   "text": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
-   "visual": "rope coil on ship deck",
-   "visual2": "dark deep water descent",
-   "label": "27,000 FEET"
+  "sources": [
+    {
+      "name": "HISTORY, The 1875 Expedition That Found the Deepest Part of the Ocean",
+      "url": "https://www.history.com/articles/mariana-trench-hms-challenger",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NOAA Ocean Service, highest point on Earth",
+      "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+      "lines": [
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 2 and claim left out that the crew did not know they were above a trench (same page): added"
+    ]
   },
-  {
-   "text": "Both times, the pressure crushed their thermometers.",
-   "visual": "broken glass thermometer",
-   "visual2": "deep ocean dark water"
-  },
-  {
-   "text": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
-   "visual": "mount everest peak",
-   "visual2": "deep sea trench animation",
-   "label": "36,000 FEET"
-  },
-  {
-   "text": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
-   "visual": "old ship calm sea",
-   "visual2": "steam ship engine coal",
-   "label": "SAVED COAL"
+  "proof": {
+    "0": [
+      "The Mariana Trench remained undiscovered until a crew from the HMS Challenger unsuspectingly lowered a rope into its immense depths.",
+      "As subsequent expeditions would reveal, the Mariana Trench actually plunges some 36,000 feet, or nearly seven miles, below the surface at its deepest point."
+    ],
+    "1": [
+      "On March 23, 1875, the HMS Challenger stopped in the middle of the Pacific Ocean, southwest of the Mariana Islands, to conduct a routine depth sounding.",
+      "As they’d done countless times before, the British scientists and sailors onboard lowered a weighted rope into the water.",
+      "Unlike those other times, however, the rope kept falling, seemingly without end."
+    ],
+    "2": [
+      "After nearly 27,000 feet, or about five miles, it finally hit bottom—the first human foray into what became known as the Mariana Trench.",
+      "“They were astonished,” Macdougall says of the scientists.",
+      "The experiment was repeated, and the results held.",
+      "The Challenger’s scientists didn’t realize they were above a trench."
+    ],
+    "3": [
+      "Both times, Macdougall says, the immense water pressure at such depths crushed the thermometers on the sounding rope."
+    ],
+    "4": [
+      "As subsequent expeditions would reveal, the Mariana Trench actually plunges some 36,000 feet, or nearly seven miles, below the surface at its deepest point.",
+      "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters]."
+    ],
+    "5": [
+      "The Challenger also located the Mariana Trench, an event that came about unexpectedly.",
+      "Normally, the captain started the engines when data was being collected to hold the ship steady.",
+      "But, with very light winds, he decided instead to save coal and float."
+    ]
   }
- ],
- "insight": {
-  "line": 4,
-  "math": "36,000 feet - 29,029 feet (Everest) = 6,971 feet; 6,971 / 5,280 feet in a mile = 1.3 miles",
-  "also": [],
-  "calc": [
-   {
-    "sum": "36000 - 29029",
-    "gives": 6971,
-    "unit": "feet"
-   },
-   {
-    "sum": "6971 / 5280",
-    "gives": 1.3,
-    "unit": "miles"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "HISTORY, The 1875 Expedition That Found the Deepest Part of the Ocean",
-   "url": "https://www.history.com/articles/mariana-trench-hms-challenger",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NOAA Ocean Service, highest point on Earth",
-   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-   "lines": [
-    4
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 2 and claim left out that the crew did not know they were above a trench (same page): added"
-  ]
- },
- "proof": {
-  "0": [
-   "The Mariana Trench remained undiscovered until a crew from the HMS Challenger unsuspectingly lowered a rope into its immense depths.",
-   "As subsequent expeditions would reveal, the Mariana Trench actually plunges some 36,000 feet, or nearly seven miles, below the surface at its deepest point."
-  ],
-  "1": [
-   "On March 23, 1875, the HMS Challenger stopped in the middle of the Pacific Ocean, southwest of the Mariana Islands, to conduct a routine depth sounding.",
-   "As they’d done countless times before, the British scientists and sailors onboard lowered a weighted rope into the water.",
-   "Unlike those other times, however, the rope kept falling, seemingly without end."
-  ],
-  "2": [
-   "After nearly 27,000 feet, or about five miles, it finally hit bottom—the first human foray into what became known as the Mariana Trench.",
-   "“They were astonished,” Macdougall says of the scientists.",
-   "The experiment was repeated, and the results held.",
-   "The Challenger’s scientists didn’t realize they were above a trench."
-  ],
-  "3": [
-   "Both times, Macdougall says, the immense water pressure at such depths crushed the thermometers on the sounding rope."
-  ],
-  "4": [
-   "As subsequent expeditions would reveal, the Mariana Trench actually plunges some 36,000 feet, or nearly seven miles, below the surface at its deepest point.",
-   "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters]."
-  ],
-  "5": [
-   "The Challenger also located the Mariana Trench, an event that came about unexpectedly.",
-   "Normally, the captain started the engines when data was being collected to hold the ship steady.",
-   "But, with very light winds, he decided instead to save coal and float."
-  ]
- }
 }

@@ -1,110 +1,123 @@
 {
- "id": "111",
- "topic": "the human body",
- "title": "Why Don't Tattoos Fall Off With Your Skin?",
- "hook": "Your skin falls off. Your tattoo doesn't.",
- "hook_text": "SKIN FALLS OFF",
- "pattern": "why_question",
- "hook_visual": "tattooed arm close up",
- "claim": "Tattoos last while skin is shed because immune cells hold the ink, and in mice new cells recapture it when the old ones die",
- "lines": [
-  {
-   "text": "You shed several billion skin cells a day. A new one takes about 28 days to travel up through the outer layer and drop off.",
-   "visual": "dry skin flakes close up",
-   "visual2": "skin surface macro",
-   "label": "28 DAYS"
+  "id": "111",
+  "topic": "the human body",
+  "title": "Why Don't Tattoos Fall Off With Your Skin?",
+  "hook": "Your skin falls off. Your tattoo doesn't.",
+  "hook_text": "SKIN FALLS OFF",
+  "pattern": "why_question",
+  "hook_visual": "tattoo",
+  "claim": "Tattoos last while skin is shed because immune cells hold the ink, and in mice new cells recapture it when the old ones die",
+  "lines": [
+    {
+      "text": "You shed several billion skin cells a day. A new one takes about 28 days to travel up through the outer layer and drop off.",
+      "visual": "hand skin wrinkles",
+      "visual2": "washing hands",
+      "label": "28 DAYS"
+    },
+    {
+      "text": "That's about 13 new outer layers a year. So why is the ink still there?",
+      "visual": "tattoo artist tattooing arm",
+      "visual2": "old man with faded tattoos",
+      "label": "13X A YEAR",
+      "clips": [
+        "pb:153297",
+        "pb:44579"
+      ]
+    },
+    {
+      "text": "Because it sits in another layer of your skin, locked up inside immune cells.",
+      "visual": "tattoo needle in skin macro",
+      "visual2": "macrophage cell microscope",
+      "label": "IMMUNE CELLS",
+      "clips": [
+        "pb:44578"
+      ]
+    },
+    {
+      "text": "But those cells die too. When scientists killed them in tattooed mice, the ink spilled out, and the tattoo still looked the same.",
+      "visual": "laboratory mouse close up",
+      "visual2": "ink drop spreading in water",
+      "label": "THE INK SPILLS",
+      "clips": [
+        "pb:197486"
+      ]
+    },
+    {
+      "text": "Then new cells moved in and swallowed the same ink. In mice at least, a tattoo is ink handed from dying cells to fresh ones.",
+      "visual": "immune cells moving microscope",
+      "visual2": "full sleeve tattoo close up",
+      "label": "SAME INK",
+      "clips": [
+        "pb:44577"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "365.25 days / 28 days per trip through the outer layer = 13 times a year that the layer is renewed",
+    "calc": [
+      {
+        "sum": "365.25 / 28",
+        "gives": 13.04,
+        "unit": "times a year"
+      },
+      {
+        "sum": "365.25 / 28",
+        "gives": 13,
+        "unit": "times a year"
+      }
+    ]
   },
-  {
-   "text": "That's about 13 new outer layers a year. So why is the ink still there?",
-   "visual": "tattoo artist tattooing arm",
-   "visual2": "old man with faded tattoos",
-   "label": "13X A YEAR"
+  "sources": [
+    {
+      "name": "PMC, Impact of epidermal desquamation on tissue stores of iron",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3374011/",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Journal of Experimental Medicine, How skin macrophages keep tattoos",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881467/",
+      "lines": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 2: '13 trips a year' read as one cell going 13 times, a cell goes once: now '13 new outer layers a year'"
+    ]
   },
-  {
-   "text": "Because it sits in another layer of your skin, locked up inside immune cells.",
-   "visual": "tattoo needle in skin macro",
-   "visual2": "macrophage cell microscope",
-   "label": "IMMUNE CELLS"
-  },
-  {
-   "text": "But those cells die too. When scientists killed them in tattooed mice, the ink spilled out, and the tattoo still looked the same.",
-   "visual": "laboratory mouse close up",
-   "visual2": "ink drop spreading in water",
-   "label": "THE INK SPILLS"
-  },
-  {
-   "text": "Then new cells moved in and swallowed the same ink. In mice at least, a tattoo is ink handed from dying cells to fresh ones.",
-   "visual": "immune cells moving microscope",
-   "visual2": "full sleeve tattoo close up",
-   "label": "SAME INK"
+  "proof": {
+    "0": [
+      "Although several billion corneocytes are shed from human skin daily",
+      "During the adult life, several cycles of pigment capture–release–recapture can occur, accounting for long-term tattoo persistence."
+    ],
+    "1": [
+      "Although several billion corneocytes are shed from human skin daily",
+      "It normally takes 28 days for a basal cell to traverse the epidermis and to desquamate in humans"
+    ],
+    "2": [],
+    "3": [
+      "demonstrate that dermal macrophages constitute the primary store of dermal tattoo pigment in both mice and humans."
+    ],
+    "4": [
+      "it is likely that most of the green pigment particles released after DT-induced green macrophage death remained in an extracellular form at the site of tattooing",
+      "even at time points when green macrophages were absent and green pigment particles were extracellular (for instance, day 2 after DT), the tattoo kept the appearance it had just before DT treatment"
+    ],
+    "5": [
+      "they were progressively recaptured by incoming dermal macrophages originating from circulating Ly-6C blood monocytes",
+      "when tattoo-pigment-laden macrophages die during the course of adult life, neighboring macrophages recapture the released pigments and ensure in a dynamic manner the macroscopic stability and long-term persistence of tattoos."
+    ]
   }
- ],
- "insight": {
-  "line": 2,
-  "math": "365.25 days / 28 days per trip through the outer layer = 13 times a year that the layer is renewed",
-  "calc": [
-   {
-    "sum": "365.25 / 28",
-    "gives": 13.04,
-    "unit": "times a year"
-   },
-   {
-    "sum": "365.25 / 28",
-    "gives": 13,
-    "unit": "times a year"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "PMC, Impact of epidermal desquamation on tissue stores of iron",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3374011/",
-   "lines": [
-    0,
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Journal of Experimental Medicine, How skin macrophages keep tattoos",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881467/",
-   "lines": [
-    0,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 2: '13 trips a year' read as one cell going 13 times, a cell goes once: now '13 new outer layers a year'"
-  ]
- },
- "proof": {
-  "0": [
-   "Although several billion corneocytes are shed from human skin daily",
-   "During the adult life, several cycles of pigment capture–release–recapture can occur, accounting for long-term tattoo persistence."
-  ],
-  "1": [
-   "Although several billion corneocytes are shed from human skin daily",
-   "It normally takes 28 days for a basal cell to traverse the epidermis and to desquamate in humans"
-  ],
-  "2": [],
-  "3": [
-   "demonstrate that dermal macrophages constitute the primary store of dermal tattoo pigment in both mice and humans."
-  ],
-  "4": [
-   "it is likely that most of the green pigment particles released after DT-induced green macrophage death remained in an extracellular form at the site of tattooing",
-   "even at time points when green macrophages were absent and green pigment particles were extracellular (for instance, day 2 after DT), the tattoo kept the appearance it had just before DT treatment"
-  ],
-  "5": [
-   "they were progressively recaptured by incoming dermal macrophages originating from circulating Ly-6C blood monocytes",
-   "when tattoo-pigment-laden macrophages die during the course of adult life, neighboring macrophages recapture the released pigments and ensure in a dynamic manner the macroscopic stability and long-term persistence of tattoos."
-  ]
- }
 }

@@ -1,104 +1,124 @@
 {
- "id": "299",
- "topic": "space, Earth and extreme nature",
- "title": "What If the Dinosaur Asteroid Hit 30 Seconds Later?",
- "hook": "Thirty seconds later, the dinosaurs might have lived.",
- "hook_text": "30 SECONDS LATER",
- "pattern": "what_if",
- "hook_visual": "asteroid heading toward earth",
- "claim": "Researchers think the dinosaur asteroid was so deadly because it hit shallow water, which less than a minute earlier or later it would likely have missed",
- "lines": [
-  {
-   "text": "About 66 million years ago, an asteroid roughly nine miles wide hit Earth at 40,000 miles an hour.",
-   "visual": "asteroid heading toward earth",
-   "visual2": "asteroid impact explosion",
-   "label": "66 MILLION YEARS"
+  "id": "299",
+  "topic": "space, Earth and extreme nature",
+  "title": "What If the Dinosaur Asteroid Hit 30 Seconds Later?",
+  "hook": "Thirty seconds later, the dinosaurs might have lived.",
+  "hook_text": "30 SECONDS LATER",
+  "pattern": "what_if",
+  "hook_visual": "asteroid heading toward earth",
+  "claim": "Researchers think the dinosaur asteroid was so deadly because it hit shallow water, which less than a minute earlier or later it would likely have missed",
+  "lines": [
+    {
+      "text": "About 66 million years ago, an asteroid roughly nine miles wide hit Earth at 40,000 miles an hour.",
+      "visual": "asteroid heading toward earth",
+      "visual2": "asteroid impact explosion",
+      "label": "66 MILLION YEARS",
+      "clips": [
+        "pb:57786"
+      ]
+    },
+    {
+      "text": "So fast that it covered its own width in about 0.8 seconds.",
+      "visual": "meteor streaking through sky",
+      "visual2": "asteroid close up space",
+      "label": "0.8 SECONDS",
+      "clips": [
+        "nasa:GSFC_20210511_M13857_OREx_Imagery"
+      ]
+    },
+    {
+      "text": "But it wasn't the size that killed the dinosaurs, says scientist Ben Garrod. It was the place.",
+      "visual": "dinosaur",
+      "visual2": "gulf of mexico from space",
+      "clips": [
+        "nasa:PIA18033"
+      ]
+    },
+    {
+      "text": "It hit shallow water off Mexico, and threw up a dense cloud with billions of tons of sulfur. The cloud blocked the Sun, and the cold may have lasted more than a decade.",
+      "visual": "dark storm clouds blocking sun",
+      "visual2": "frozen landscape snow storm",
+      "label": "YEARS OF COLD",
+      "clips": [
+        "pb:190573",
+        "pb:174996",
+        "pb:142579"
+      ]
+    },
+    {
+      "text": "Less than a minute earlier or later, it would likely have hit the deep Atlantic or Pacific instead. And with the dinosaurs still around, our own ancestors might never have had their turn.",
+      "visual": "deep ocean waves aerial",
+      "visual2": "small mammal in forest at night",
+      "label": "<1 MINUTE",
+      "clips": [
+        "pb:33194"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "40,000 miles per hour / 3,600 seconds = 11.1 miles per second; 9 miles / 11.1 = 0.8 seconds",
+    "calc": [
+      {
+        "sum": "40000 / 3600",
+        "gives": 11.11,
+        "unit": "miles per second"
+      },
+      {
+        "sum": "9 / 11.11",
+        "gives": 0.81,
+        "unit": "seconds"
+      }
+    ]
   },
-  {
-   "text": "So fast that it covered its own width in about 0.8 seconds.",
-   "visual": "meteor streaking through sky",
-   "visual2": "asteroid close up space",
-   "label": "0.8 SECONDS"
+  "sources": [
+    {
+      "name": "HISTORY, 30 Seconds May Have Made All the Difference for Dinosaurs",
+      "url": "https://www.history.com/articles/30-seconds-may-have-made-all-the-difference-for-dinosaurs",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 4: 'as much as 100 billion tons' of sulfur is disputed (studies give 67 to 325 billion), now 'billions of tons'",
+      "line 4: length of the cold is a model result that is still debated, now 'may have lasted'",
+      "label of line 4 followed the hedge"
+    ]
   },
-  {
-   "text": "But it wasn't the size that killed the dinosaurs, says scientist Ben Garrod. It was the place.",
-   "visual": "dinosaur skeleton museum",
-   "visual2": "gulf of mexico from space"
+  "proof": {
+    "0": [
+      "30 Seconds May Have Made All the Difference for Dinosaurs",
+      "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs."
+    ],
+    "1": [
+      "Scientists may have solved the 66-million-year-old mystery of what doomed the dinosaurs.",
+      "They estimate that the asteroid was 9 miles wide, tiny in comparison to Earth (according to The Times, that’s like a grain of sand hitting a bowling ball), and traveling at 40,000 mph."
+    ],
+    "2": [],
+    "3": [
+      "As professor Ben Garrod, a co-presenter of “The Day the Dinosaurs Died” special, told the BBC, “it wasn’t the size of the asteroid, the scale of blast, or even its global reach that made dinosaurs extinct–it was where the impact happened.”"
+    ],
+    "4": [
+      "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs.",
+      "The resulting massive cloud blocked out the sun, leading to a dramatic cooling period, or “global winter,” which lasted for more than a decade and saw temperatures drop below the freezing level."
+    ],
+    "5": [
+      "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs.",
+      "The disappearance of these fearsome predators allowed for other animals, including our own mammal ancestors to thrive."
+    ]
   },
-  {
-   "text": "It hit shallow water off Mexico, and threw up a dense cloud with billions of tons of sulfur. The cloud blocked the Sun, and the cold may have lasted more than a decade.",
-   "visual": "dark storm clouds blocking sun",
-   "visual2": "frozen landscape snow storm",
-   "label": "YEARS OF COLD"
-  },
-  {
-   "text": "Less than a minute earlier or later, it would likely have hit the deep Atlantic or Pacific instead. And with the dinosaurs still around, our own ancestors might never have had their turn.",
-   "visual": "deep ocean waves aerial",
-   "visual2": "small mammal in forest at night",
-   "label": "<1 MINUTE"
-  }
- ],
- "insight": {
-  "line": 2,
-  "math": "40,000 miles per hour / 3,600 seconds = 11.1 miles per second; 9 miles / 11.1 = 0.8 seconds",
-  "calc": [
-   {
-    "sum": "40000 / 3600",
-    "gives": 11.11,
-    "unit": "miles per second"
-   },
-   {
-    "sum": "9 / 11.11",
-    "gives": 0.81,
-    "unit": "seconds"
-   }
+  "hook_clips": [
+    "pb:67794"
   ]
- },
- "sources": [
-  {
-   "name": "HISTORY, 30 Seconds May Have Made All the Difference for Dinosaurs",
-   "url": "https://www.history.com/articles/30-seconds-may-have-made-all-the-difference-for-dinosaurs",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 4: 'as much as 100 billion tons' of sulfur is disputed (studies give 67 to 325 billion), now 'billions of tons'",
-   "line 4: length of the cold is a model result that is still debated, now 'may have lasted'",
-   "label of line 4 followed the hedge"
-  ]
- },
- "proof": {
-  "0": [
-   "30 Seconds May Have Made All the Difference for Dinosaurs",
-   "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs."
-  ],
-  "1": [
-   "Scientists may have solved the 66-million-year-old mystery of what doomed the dinosaurs.",
-   "They estimate that the asteroid was 9 miles wide, tiny in comparison to Earth (according to The Times, that’s like a grain of sand hitting a bowling ball), and traveling at 40,000 mph."
-  ],
-  "2": [],
-  "3": [
-   "As professor Ben Garrod, a co-presenter of “The Day the Dinosaurs Died” special, told the BBC, “it wasn’t the size of the asteroid, the scale of blast, or even its global reach that made dinosaurs extinct–it was where the impact happened.”"
-  ],
-  "4": [
-   "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs.",
-   "The resulting massive cloud blocked out the sun, leading to a dramatic cooling period, or “global winter,” which lasted for more than a decade and saw temperatures drop below the freezing level."
-  ],
-  "5": [
-   "Researchers believe that if the 9-mile wide asteroid had made impact less than a minute before or after it did, it likely would have crashed into the much deeper Atlantic or Pacific oceans, and not in the Gulf of Mexico, where shallower waters resulted in a massive, dense cloud of vaporized sulfur (as much as 100 billion tons worth) that wiped out the dinosaurs.",
-   "The disappearance of these fearsome predators allowed for other animals, including our own mammal ancestors to thrive."
-  ]
- }
 }

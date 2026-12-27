@@ -1,97 +1,117 @@
 {
- "id": "358",
- "topic": "space, Earth and extreme nature",
- "title": "Why Does Sunlight Take 170,000 Years to Escape the Sun?",
- "hook": "Sunlight spends about 170,000 years trapped inside the Sun.",
- "hook_text": "170,000 YEARS INSIDE",
- "pattern": "why_question",
- "hook_visual": "sun surface close up",
- "claim": "Sunlight takes about 170,000 years to escape the Sun, then about 8 minutes to reach Earth",
- "lines": [
-  {
-   "text": "The energy is made in the core, where hydrogen fuses into helium at about 15 million degrees Celsius.",
-   "visual": "sun surface close up",
-   "visual2": "solar flare close up",
-   "label": "15 MILLION C"
-  },
-  {
-   "text": "NASA says this radiation bounces around the Sun's dense interior for about 170,000 years before it gets out.",
-   "visual": "solar flare sun eruption",
-   "visual2": "sun corona telescope",
-   "label": "170,000 YEARS"
-  },
-  {
-   "text": "That is about 11 billion times longer than the roughly 8 minutes the trip to Earth takes.",
-   "visual": "earth from space sunrise",
-   "visual2": "sunlight rays from space",
-   "label": "11 BILLION X"
-  },
-  {
-   "text": "So the energy warming your skin today began its journey about 170,000 years ago.",
-   "visual": "sunlight on skin",
-   "visual2": "sunbeam through window",
-   "label": "170,000 YEARS"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "170,000 years x 365.25 days x 24 hours x 60 minutes = 89,413,200,000 minutes; divided by 8 minutes = 11.2 billion, about 11 billion times (with 8 min 20 s: 10.7 billion, also about 11)",
-  "also": [
-   4
+  "id": "358",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Does Sunlight Take 170,000 Years to Escape the Sun?",
+  "hook": "Sunlight spends about 170,000 years trapped inside the Sun.",
+  "hook_text": "170,000 YEARS INSIDE",
+  "pattern": "why_question",
+  "hook_visual": "sun surface close up",
+  "claim": "Sunlight takes about 170,000 years to escape the Sun, then about 8 minutes to reach Earth",
+  "lines": [
+    {
+      "text": "The energy is made in the core, where hydrogen fuses into helium at about 15 million degrees Celsius.",
+      "visual": "sun surface close up",
+      "visual2": "solar flare close up",
+      "label": "15 MILLION C",
+      "clips": [
+        "pb:145149",
+        "pb:139107"
+      ]
+    },
+    {
+      "text": "NASA says this radiation bounces around the Sun's dense interior for about 170,000 years before it gets out.",
+      "visual": "solar flare sun eruption",
+      "visual2": "sun corona telescope",
+      "label": "170,000 YEARS",
+      "clips": [
+        "pb:191326",
+        "nasa:GSFC_20140911_SDO_m11651_Flare",
+        "nasa:GSFC_20150630_SDO_m11908_ArchingEruption"
+      ]
+    },
+    {
+      "text": "That is about 11 billion times longer than the roughly 8 minutes the trip to Earth takes.",
+      "visual": "earth from space sunrise",
+      "visual2": "sunlight rays from space",
+      "label": "11 BILLION X",
+      "clips": [
+        "nasa:iss074e0779393",
+        "pb:62777"
+      ]
+    },
+    {
+      "text": "So the energy warming your skin today began its journey about 170,000 years ago.",
+      "visual": "sunlight on skin",
+      "visual2": "hand sunlight",
+      "label": "170,000 YEARS",
+      "clips": [
+        "pb:178472"
+      ]
+    }
   ],
-  "calc": [
-   {
-    "sum": "170000 * 365.25 * 24 * 60",
-    "gives": 89413200000,
-    "unit": "minutes"
-   },
-   {
-    "sum": "89413200000 / 8",
-    "gives": 11176650000,
-    "unit": "times"
-   }
+  "insight": {
+    "line": 3,
+    "math": "170,000 years x 365.25 days x 24 hours x 60 minutes = 89,413,200,000 minutes; divided by 8 minutes = 11.2 billion, about 11 billion times (with 8 min 20 s: 10.7 billion, also about 11)",
+    "also": [
+      4
+    ],
+    "calc": [
+      {
+        "sum": "170000 * 365.25 * 24 * 60",
+        "gives": 89413200000,
+        "unit": "minutes"
+      },
+      {
+        "sum": "89413200000 / 8",
+        "gives": 11176650000,
+        "unit": "times"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA Science, Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "lines": [
+        0,
+        1,
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Earth: Facts",
+      "url": "https://science.nasa.gov/earth/facts/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "writer run 52122725012, second session",
+    "changed": []
+  },
+  "proof": {
+    "0": [
+      "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
+    ],
+    "1": [
+      "Nuclear reactions here – where hydrogen is fused to form helium – power the Sun’s heat and light.",
+      "Temperatures top 27 million °F (15 million °C)"
+    ],
+    "2": [
+      "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
+    ],
+    "3": [
+      "It takes about eight minutes for light from the Sun to reach our planet."
+    ],
+    "4": []
+  },
+  "hook_clips": [
+    "pb:108295",
+    "nasa:PIA03149"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Sun: Facts",
-   "url": "https://science.nasa.gov/sun/facts/",
-   "lines": [
-    0,
-    1,
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Earth: Facts",
-   "url": "https://science.nasa.gov/earth/facts/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "writer run 52122725012, second session",
-  "changed": []
- },
- "proof": {
-  "0": [
-   "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
-  ],
-  "1": [
-   "Nuclear reactions here – where hydrogen is fused to form helium – power the Sun’s heat and light.",
-   "Temperatures top 27 million °F (15 million °C)"
-  ],
-  "2": [
-   "This radiation bounces around the radiative zone, taking about 170,000 years to get from the core to the top of the convection zone."
-  ],
-  "3": [
-   "It takes about eight minutes for light from the Sun to reach our planet."
-  ],
-  "4": []
- }
 }

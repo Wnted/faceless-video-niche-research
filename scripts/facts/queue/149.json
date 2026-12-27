@@ -1,126 +1,132 @@
 {
- "id": "149",
- "topic": "space, Earth and extreme nature",
- "title": "Why Isn't Everest the Closest Mountain to the Stars?",
- "hook": "Everest is not the closest point to the stars.",
- "hook_text": "NOT EVEREST",
- "pattern": "why_question",
- "hook_visual": "mount everest summit night stars",
- "claim": "Chimborazo in Ecuador, not Everest, is the point on Earth's surface closest to the stars, because it sits on Earth's bulge",
- "lines": [
-  {
-   "text": "That title belongs to Chimborazo, a volcano in Ecuador.",
-   "visual": "chimborazo volcano ecuador",
-   "visual2": "snow capped volcano andes",
-   "label": "CHIMBORAZO"
+  "id": "149",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Isn't Everest the Closest Mountain to the Stars?",
+  "hook": "Everest is not the closest point to the stars.",
+  "hook_text": "NOT EVEREST",
+  "pattern": "why_question",
+  "hook_visual": "mount everest summit night stars",
+  "claim": "Chimborazo in Ecuador, not Everest, is the point on Earth's surface closest to the stars, because it sits on Earth's bulge",
+  "lines": [
+    {
+      "text": "That title belongs to Chimborazo, a volcano in Ecuador.",
+      "visual": "chimborazo",
+      "visual2": "ecuador flag",
+      "label": "CHIMBORAZO"
+    },
+    {
+      "text": "Strange, because it is far shorter. Everest rises about 8,848 meters above the sea. Chimborazo only reaches about 6,268.",
+      "visual": "everest",
+      "visual2": "nepal mountains",
+      "label": "6,268 METERS"
+    },
+    {
+      "text": "Yet measured from the center of the Earth, Chimborazo's summit is more than 2,000 meters farther out than Everest's.",
+      "visual": "earth rotating from space",
+      "visual2": "andes mountains aerial",
+      "label": "2,000 M FARTHER",
+      "clips": [
+        "pb:2118"
+      ]
+    },
+    {
+      "text": "So something underneath has to make up more than 4,580 meters. That is more than half an Everest.",
+      "visual": "himalaya",
+      "visual2": "mountain summit",
+      "label": "OVER 4,580 M"
+    },
+    {
+      "text": "It is the planet itself. The Earth is not a perfect ball. It bulges at the equator, and Chimborazo sits almost on top of that bulge.",
+      "visual": "earth from space equator",
+      "visual2": "milky way over mountain",
+      "label": "EARTH'S BULGE",
+      "clips": [
+        "nasa:as17-148-22727"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "8,848 m - 6,268 m = 2,580 m shorter; 2,580 m + more than 2,000 m = more than 4,580 m; 4,580 / 8,848 = 0.52, more than half an Everest",
+    "also": [],
+    "calc": [
+      {
+        "sum": "8848 - 6268",
+        "gives": 2580,
+        "unit": "m"
+      },
+      {
+        "sum": "2580 + 2000",
+        "gives": 4580,
+        "unit": "m"
+      },
+      {
+        "sum": "4580 / 8848",
+        "gives": 0.52,
+        "unit": "of Everest"
+      }
+    ]
   },
-  {
-   "text": "Strange, because it is far shorter. Everest rises about 8,848 meters above the sea. Chimborazo only reaches about 6,268.",
-   "visual": "mount everest peak aerial",
-   "visual2": "chimborazo summit snow",
-   "label": "6,268 METERS"
+  "sources": [
+    {
+      "name": "NOAA Ocean Service, highest point on Earth",
+      "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
+      "lines": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA, Highest, Tallest, and Closest to the Stars",
+      "url": "https://science.nasa.gov/image-article/apod-2016-february-25-highest-tallest-and-closest-to-the-stars/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3 said exactly 2,072 meters, the pages say 'over': now 'more than 2,000 meters' (NASA)",
+      "line 4 built an exact 4,652 on that lower limit: now 'more than 4,580 meters', sum done again (0.52 of Everest)",
+      "line 2 heights now 'about' (newer surveys differ by up to 5 m)"
+    ]
   },
-  {
-   "text": "Yet measured from the center of the Earth, Chimborazo's summit is more than 2,000 meters farther out than Everest's.",
-   "visual": "earth rotating from space",
-   "visual2": "andes mountains aerial",
-   "label": "2,000 M FARTHER"
-  },
-  {
-   "text": "So something underneath has to make up more than 4,580 meters. That is more than half an Everest.",
-   "visual": "mountain base clouds aerial",
-   "visual2": "himalaya mountains drone",
-   "label": "OVER 4,580 M"
-  },
-  {
-   "text": "It is the planet itself. The Earth is not a perfect ball. It bulges at the equator, and Chimborazo sits almost on top of that bulge.",
-   "visual": "earth from space equator",
-   "visual2": "milky way over mountain",
-   "label": "EARTH'S BULGE"
+  "proof": {
+    "0": [
+      "That makes Chimborazo's summit the place on Earth's surface closest to the stars .",
+      "The top of Mount Chimborazo is farther from the Earth's center than Mount Everest."
+    ],
+    "1": [
+      "At right, beneath the arc of the Milky Way is the Andean mountain Chimborazo in Ecuador .",
+      "The highest equatorial mountain, the Chimborazo volcano's peak elevation is 6,268 meters above sea level.",
+      "That makes Chimborazo's summit the place on Earth's surface closest to the stars ."
+    ],
+    "2": [
+      "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters].",
+      "The summit of Chimborazo is 6,268 meters above sea level."
+    ],
+    "3": [
+      "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
+    ],
+    "4": [
+      "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters].",
+      "The summit of Chimborazo is 6,268 meters above sea level.",
+      "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
+    ],
+    "5": [
+      "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
+    ]
   }
- ],
- "insight": {
-  "line": 4,
-  "math": "8,848 m - 6,268 m = 2,580 m shorter; 2,580 m + more than 2,000 m = more than 4,580 m; 4,580 / 8,848 = 0.52, more than half an Everest",
-  "also": [],
-  "calc": [
-   {
-    "sum": "8848 - 6268",
-    "gives": 2580,
-    "unit": "m"
-   },
-   {
-    "sum": "2580 + 2000",
-    "gives": 4580,
-    "unit": "m"
-   },
-   {
-    "sum": "4580 / 8848",
-    "gives": 0.52,
-    "unit": "of Everest"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "NOAA Ocean Service, highest point on Earth",
-   "url": "https://oceanservice.noaa.gov/facts/highestpoint.html",
-   "lines": [
-    0,
-    2,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA, Highest, Tallest, and Closest to the Stars",
-   "url": "https://science.nasa.gov/image-article/apod-2016-february-25-highest-tallest-and-closest-to-the-stars/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3 said exactly 2,072 meters, the pages say 'over': now 'more than 2,000 meters' (NASA)",
-   "line 4 built an exact 4,652 on that lower limit: now 'more than 4,580 meters', sum done again (0.52 of Everest)",
-   "line 2 heights now 'about' (newer surveys differ by up to 5 m)"
-  ]
- },
- "proof": {
-  "0": [
-   "That makes Chimborazo's summit the place on Earth's surface closest to the stars .",
-   "The top of Mount Chimborazo is farther from the Earth's center than Mount Everest."
-  ],
-  "1": [
-   "At right, beneath the arc of the Milky Way is the Andean mountain Chimborazo in Ecuador .",
-   "The highest equatorial mountain, the Chimborazo volcano's peak elevation is 6,268 meters above sea level.",
-   "That makes Chimborazo's summit the place on Earth's surface closest to the stars ."
-  ],
-  "2": [
-   "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters].",
-   "The summit of Chimborazo is 6,268 meters above sea level."
-  ],
-  "3": [
-   "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
-  ],
-  "4": [
-   "Mount Everest's peak is the highest altitude above mean sea level at 29,029 feet [8,848 meters].",
-   "The summit of Chimborazo is 6,268 meters above sea level.",
-   "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
-  ],
-  "5": [
-   "Sitting nearly on top of Earth's greatest equatorial bulge, Chimborazo's peak is the farthest point on the planet's surface from the center, over 2,000 meters farther from the center of the Earth than Everest's peak."
-  ]
- }
 }

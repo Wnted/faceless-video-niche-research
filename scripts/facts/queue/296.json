@@ -1,114 +1,134 @@
 {
- "id": "296",
- "topic": "the human body",
- "title": "Why Are Some Astronauts' Bones Still Weaker a Year Later?",
- "hook": "Months in space can cost your shinbone a decade.",
- "hook_text": "A DECADE OF BONE",
- "pattern": "why_question",
- "hook_visual": "astronaut floating inside space station",
- "claim": "A year after missions of 4 to 7 months, astronauts' shinbones can still show loss comparable to a decade or more of age-related bone loss",
- "lines": [
-  {
-   "text": "In weightlessness, the cells that build new bone slow down, but the cells that break it down keep going.",
-   "visual": "astronaut floating inside space station",
-   "visual2": "bone cells microscope",
-   "label": "BREAKDOWN WINS"
+  "id": "296",
+  "topic": "the human body",
+  "title": "Why Are Some Astronauts' Bones Still Weaker a Year Later?",
+  "hook": "Months in space can cost your shinbone a decade.",
+  "hook_text": "A DECADE OF BONE",
+  "pattern": "why_question",
+  "hook_visual": "astronaut floating inside space station",
+  "claim": "A year after missions of 4 to 7 months, astronauts' shinbones can still show loss comparable to a decade or more of age-related bone loss",
+  "lines": [
+    {
+      "text": "In weightlessness, the cells that build new bone slow down, but the cells that break it down keep going.",
+      "visual": "astronaut floating inside space station",
+      "visual2": "bone cells microscope",
+      "label": "BREAKDOWN WINS",
+      "clips": [
+        "pb:126662",
+        "pb:262188"
+      ]
+    },
+    {
+      "text": "Researchers scanned 17 astronauts a year after they came home. Nine of them still had not fully recovered the bone in their shins.",
+      "visual": "leg x-ray",
+      "visual2": "mri scanner",
+      "label": "9 OF 17",
+      "clips": [
+        "pb:52094"
+      ]
+    },
+    {
+      "text": "The average mission was 170 days. Losing a decade of bone in that time is more than 21 times the normal speed.",
+      "visual": "space station orbiting earth",
+      "visual2": "bone x-ray close up",
+      "label": "21X FASTER",
+      "clips": [
+        "nasa:s134e010593"
+      ]
+    },
+    {
+      "text": "The other astronauts got it back. So what did they do differently?",
+      "visual": "astronaut returning to earth capsule",
+      "visual2": "person walking legs close up",
+      "clips": [
+        "pb:170275",
+        "pb:213648"
+      ]
+    },
+    {
+      "text": "In their training, one thing stood out: deadlifts. In space, the ones who recovered had typically ramped them up. The others had typically cut back.",
+      "visual": "deadlift",
+      "visual2": "weightlifting",
+      "label": "DEADLIFTS",
+      "clips": [
+        "pb:30416"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "10 years x 365.25 days = 3,652.5 days of normal age-related bone loss; / 170 days average mission = 21.5 times",
+    "calc": [
+      {
+        "sum": "10 * 365.25",
+        "gives": 3652.5,
+        "unit": "days"
+      },
+      {
+        "sum": "3652.5 / 170",
+        "gives": 21.5,
+        "unit": "times"
+      }
+    ]
   },
-  {
-   "text": "Researchers scanned 17 astronauts a year after they came home. Nine of them still had not fully recovered the bone in their shins.",
-   "visual": "leg x-ray tibia",
-   "visual2": "medical scanner leg",
-   "label": "9 OF 17"
+  "sources": [
+    {
+      "name": "Gabel et al. 2022, Scientific Reports, bone recovery 1 year after spaceflight",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247070",
+      "lines": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA, Counteracting Bone and Muscle Loss in Microgravity",
+      "url": "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/",
+      "lines": [
+        1
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "title said bones 'never' come back; the study only followed them for 12 months",
+      "hook and line 3 said the bone ages; the study compares the amount lost and says the way it is lost differs from aging",
+      "line 5: 'one thing stood out' is now limited to training, mission length and bone turnover differed too",
+      "line 4: 'the others' pointed at nothing after line 3, now 'the other astronauts'"
+    ]
   },
-  {
-   "text": "The average mission was 170 days. Losing a decade of bone in that time is more than 21 times the normal speed.",
-   "visual": "space station orbiting earth",
-   "visual2": "bone x-ray close up",
-   "label": "21X FASTER"
+  "proof": {
+    "0": [
+      "Study findings suggest incomplete recovery of bone strength, density, and trabecular microarchitecture at the weight-bearing tibia, commensurate with a decade or more of terrestrial age-related bone loss.",
+      "Missions ranged from 4-to-7-months duration (mean 170 days), with eight astronauts on missions longer than 6-months duration (mean 6.5) and nine astronauts on missions less than 6-months duration (mean 4.9)."
+    ],
+    "1": [
+      "Bone cells readjust their behaviors—the cells that build new bone slow down, while the cells that break down old or damaged bone tissue keep operating at their normal pace so that breakdown outpaces growth, producing weaker and more brittle bones."
+    ],
+    "2": [
+      "Altogether, nine of 17 astronauts did not fully recover tibia total BMD after 12-months.",
+      "We imaged the tibia and radius before spaceflight, at return to Earth, and after 6- and 12-months recovery and assessed biomarkers of bone turnover and exercise."
+    ],
+    "3": [
+      "Missions ranged from 4-to-7-months duration (mean 170 days), with eight astronauts on missions longer than 6-months duration (mean 6.5) and nine astronauts on missions less than 6-months duration (mean 4.9).",
+      "While bone partially recovers after spaceflight, sustained losses represent at least a decade of normal age-related bone loss, potentially advancing onset of osteoporosis."
+    ],
+    "4": [
+      "Altogether, nine of 17 astronauts did not fully recover tibia total BMD after 12-months."
+    ],
+    "5": [
+      "Astronauts whose tibia Tt.BMD recovered after spaceflight demonstrated significantly greater increases in in-flight deadlift volume (in-flight repetitions vs.",
+      "In astronauts who recovered Tt.BMD, median deadlift volume increased from pre- to in-flight by 63 repetitions per week (25 reps/wk pre-flight to 88 reps/wk in-flight), while median deadlift volume decreased by 22 repetitions per week (80 to 58 reps/wk) in astronauts who did not recover Tt.BMD."
+    ]
   },
-  {
-   "text": "The other astronauts got it back. So what did they do differently?",
-   "visual": "astronaut returning to earth capsule",
-   "visual2": "person walking legs close up"
-  },
-  {
-   "text": "In their training, one thing stood out: deadlifts. In space, the ones who recovered had typically ramped them up. The others had typically cut back.",
-   "visual": "astronaut exercising space station",
-   "visual2": "barbell deadlift close up",
-   "label": "DEADLIFTS"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "10 years x 365.25 days = 3,652.5 days of normal age-related bone loss; / 170 days average mission = 21.5 times",
-  "calc": [
-   {
-    "sum": "10 * 365.25",
-    "gives": 3652.5,
-    "unit": "days"
-   },
-   {
-    "sum": "3652.5 / 170",
-    "gives": 21.5,
-    "unit": "times"
-   }
+  "hook_clips": [
+    "nasa:s84-27017"
   ]
- },
- "sources": [
-  {
-   "name": "Gabel et al. 2022, Scientific Reports, bone recovery 1 year after spaceflight",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9247070",
-   "lines": [
-    0,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA, Counteracting Bone and Muscle Loss in Microgravity",
-   "url": "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/",
-   "lines": [
-    1
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "title said bones 'never' come back; the study only followed them for 12 months",
-   "hook and line 3 said the bone ages; the study compares the amount lost and says the way it is lost differs from aging",
-   "line 5: 'one thing stood out' is now limited to training, mission length and bone turnover differed too",
-   "line 4: 'the others' pointed at nothing after line 3, now 'the other astronauts'"
-  ]
- },
- "proof": {
-  "0": [
-   "Study findings suggest incomplete recovery of bone strength, density, and trabecular microarchitecture at the weight-bearing tibia, commensurate with a decade or more of terrestrial age-related bone loss.",
-   "Missions ranged from 4-to-7-months duration (mean 170 days), with eight astronauts on missions longer than 6-months duration (mean 6.5) and nine astronauts on missions less than 6-months duration (mean 4.9)."
-  ],
-  "1": [
-   "Bone cells readjust their behaviors—the cells that build new bone slow down, while the cells that break down old or damaged bone tissue keep operating at their normal pace so that breakdown outpaces growth, producing weaker and more brittle bones."
-  ],
-  "2": [
-   "Altogether, nine of 17 astronauts did not fully recover tibia total BMD after 12-months.",
-   "We imaged the tibia and radius before spaceflight, at return to Earth, and after 6- and 12-months recovery and assessed biomarkers of bone turnover and exercise."
-  ],
-  "3": [
-   "Missions ranged from 4-to-7-months duration (mean 170 days), with eight astronauts on missions longer than 6-months duration (mean 6.5) and nine astronauts on missions less than 6-months duration (mean 4.9).",
-   "While bone partially recovers after spaceflight, sustained losses represent at least a decade of normal age-related bone loss, potentially advancing onset of osteoporosis."
-  ],
-  "4": [
-   "Altogether, nine of 17 astronauts did not fully recover tibia total BMD after 12-months."
-  ],
-  "5": [
-   "Astronauts whose tibia Tt.BMD recovered after spaceflight demonstrated significantly greater increases in in-flight deadlift volume (in-flight repetitions vs.",
-   "In astronauts who recovered Tt.BMD, median deadlift volume increased from pre- to in-flight by 63 repetitions per week (25 reps/wk pre-flight to 88 reps/wk in-flight), while median deadlift volume decreased by 22 repetitions per week (80 to 58 reps/wk) in astronauts who did not recover Tt.BMD."
-  ]
- }
 }

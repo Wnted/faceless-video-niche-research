@@ -1,96 +1,102 @@
 {
- "id": "113",
- "topic": "the human body",
- "title": "Why Does Hair Break if It's So Strong?",
- "hook": "Pull a hair, and the root gives up first.",
- "hook_text": "THE ROOT GOES FIRST",
- "pattern": "why_question",
- "hook_visual": "single strand of hair close up",
- "claim": "A hair pulled straight comes out by the root before it snaps, but a tangle bends it sharply, and looped hair breaks at lower stress",
- "lines": [
-  {
-   "text": "To snap one in a straight pull, you'd need about one newton of force. It leaves your head before that.",
-   "visual": "hand pulling a strand of hair",
-   "visual2": "hair roots scalp macro",
-   "label": "1 NEWTON"
+  "id": "113",
+  "topic": "the human body",
+  "title": "Why Does Hair Break if It's So Strong?",
+  "hook": "Pull a hair, and the root gives up first.",
+  "hook_text": "THE ROOT GOES FIRST",
+  "pattern": "why_question",
+  "hook_visual": "hair strands",
+  "claim": "A hair pulled straight comes out by the root before it snaps, but a tangle bends it sharply, and looped hair breaks at lower stress",
+  "lines": [
+    {
+      "text": "To snap one in a straight pull, you'd need about one newton of force. It leaves your head before that.",
+      "visual": "hand pulling a strand of hair",
+      "visual2": "hair roots scalp macro",
+      "label": "1 NEWTON"
+    },
+    {
+      "text": "One newton is the weight of about 102 grams, hanging from a single hair.",
+      "visual": "apple hanging tree",
+      "visual2": "balance scale",
+      "label": "102 GRAMS"
+    },
+    {
+      "text": "So why does something that strong break in a hairbrush? Look inside a tangle.",
+      "visual": "hairbrush",
+      "visual2": "brushing hair",
+      "label": "THE TANGLE",
+      "clips": [
+        "pb:21147"
+      ]
+    },
+    {
+      "text": "There, one hair bends hard over another. In a lab, strands looped like that broke at lower stress than strands pulled straight.",
+      "visual": "two threads looped tension",
+      "visual2": "hair under microscope",
+      "label": "SHARP BEND"
+    },
+    {
+      "text": "Drag the comb on, and that stress travels down the hair until the knot is gone. So your hair isn't weak. It just hates knots.",
+      "visual": "comb pulling through knot in hair",
+      "visual2": "woman combing long hair",
+      "label": "IT HATES KNOTS",
+      "clips": [
+        "pb:231147"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 2,
+    "math": "1 newton / 9.81 newtons per kilogram x 1000 = 102 grams",
+    "calc": [
+      {
+        "sum": "1 / 9.81 * 1000",
+        "gives": 102,
+        "unit": "grams"
+      }
+    ]
   },
-  {
-   "text": "One newton is the weight of about 102 grams, hanging from a single hair.",
-   "visual": "weight hanging from thread",
-   "visual2": "kitchen scale close up",
-   "label": "102 GRAMS"
+  "sources": [
+    {
+      "name": "PMC, The biomechanics of splitting hairs",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11285785/",
+      "lines": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "claim: 'breaks much more easily' said more than the test (looped strands broke at lower stress)"
+    ]
   },
-  {
-   "text": "So why does something that strong break in a hairbrush? Look inside a tangle.",
-   "visual": "brushing tangled hair",
-   "visual2": "tangled hair close up",
-   "label": "THE TANGLE"
-  },
-  {
-   "text": "There, one hair bends hard over another. In a lab, strands looped like that broke at lower stress than strands pulled straight.",
-   "visual": "two threads looped tension",
-   "visual2": "hair under microscope",
-   "label": "SHARP BEND"
-  },
-  {
-   "text": "Drag the comb on, and that stress travels down the hair until the knot is gone. So your hair isn't weak. It just hates knots.",
-   "visual": "comb pulling through knot in hair",
-   "visual2": "woman combing long hair",
-   "label": "IT HATES KNOTS"
+  "proof": {
+    "0": [
+      "The force needed is high (about 1 N), so high that the hair will be pulled out by the root before tensile failure occurs"
+    ],
+    "1": [
+      "pulling the hair in axial tension is very unlikely to cause it to fail",
+      "The force needed is high (about 1 N), so high that the hair will be pulled out by the root before tensile failure occurs"
+    ],
+    "2": [],
+    "3": [
+      "Attention has focused on the combing/brushing of tangled hair."
+    ],
+    "4": [
+      "In a tangle, one hair bends over another with very high curvature, as shown in figure 5.",
+      "strand tensile control 47.1 (23.0) 153.0 (59.4)",
+      "loop tensile control n/a 95.2 (34.5)"
+    ],
+    "5": [
+      "If one attempts to comb out a tangle, the tangle will move with the comb, causing the high local stresses to pass down the length of the hair until the tangle is resolved."
+    ]
   }
- ],
- "insight": {
-  "line": 2,
-  "math": "1 newton / 9.81 newtons per kilogram x 1000 = 102 grams",
-  "calc": [
-   {
-    "sum": "1 / 9.81 * 1000",
-    "gives": 102,
-    "unit": "grams"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "PMC, The biomechanics of splitting hairs",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11285785/",
-   "lines": [
-    0,
-    1,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "claim: 'breaks much more easily' said more than the test (looped strands broke at lower stress)"
-  ]
- },
- "proof": {
-  "0": [
-   "The force needed is high (about 1 N), so high that the hair will be pulled out by the root before tensile failure occurs"
-  ],
-  "1": [
-   "pulling the hair in axial tension is very unlikely to cause it to fail",
-   "The force needed is high (about 1 N), so high that the hair will be pulled out by the root before tensile failure occurs"
-  ],
-  "2": [],
-  "3": [
-   "Attention has focused on the combing/brushing of tangled hair."
-  ],
-  "4": [
-   "In a tangle, one hair bends over another with very high curvature, as shown in figure 5.",
-   "strand tensile control 47.1 (23.0) 153.0 (59.4)",
-   "loop tensile control n/a 95.2 (34.5)"
-  ],
-  "5": [
-   "If one attempts to comb out a tangle, the tangle will move with the comb, causing the high local stresses to pass down the length of the hair until the tangle is resolved."
-  ]
- }
 }

@@ -1,105 +1,124 @@
 {
- "id": "297",
- "topic": "space, Earth and extreme nature",
- "title": "Why Did Astronauts Leave 96 Bags of Waste on the Moon?",
- "hook": "96 bags of human waste sit on the Moon.",
- "hook_text": "96 BAGS",
- "pattern": "why_question",
- "hook_visual": "apollo lunar module on moon surface",
- "claim": "Apollo astronauts left 96 bags of human waste on the Moon to make room for Moon rocks",
- "lines": [
-  {
-   "text": "One of them, likely with poop inside, is in the first picture Neil Armstrong took after landing.",
-   "visual": "astronaut on the moon apollo",
-   "visual2": "moon surface close up",
-   "label": "FIRST PHOTO"
+  "id": "297",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Did Astronauts Leave 96 Bags of Waste on the Moon?",
+  "hook": "96 bags of human waste sit on the Moon.",
+  "hook_text": "96 BAGS",
+  "pattern": "why_question",
+  "hook_visual": "apollo lunar module on moon surface",
+  "claim": "Apollo astronauts left 96 bags of human waste on the Moon to make room for Moon rocks",
+  "lines": [
+    {
+      "text": "One of them, likely with poop inside, is in the first picture Neil Armstrong took after landing.",
+      "visual": "astronaut moon",
+      "visual2": "garbage bag",
+      "label": "FIRST PHOTO"
+    },
+    {
+      "text": "Why leave them? The crews had to lighten their spacecraft to make room for Moon rocks.",
+      "visual": "apollo lunar module on moon surface",
+      "visual2": "moon rock sample",
+      "label": "MOON ROCKS",
+      "clips": [
+        "nasa:as17-145-22162",
+        "nasa:as17-140-21494"
+      ]
+    },
+    {
+      "text": "Six landings brought home 842 pounds of the Moon. That is about 8.8 pounds for every bag they left behind.",
+      "visual": "moon rock sample",
+      "visual2": "scientist holding rock sample lab",
+      "label": "8.8 LB EACH",
+      "clips": [
+        "nasa:6901000",
+        "pb:209140"
+      ]
+    },
+    {
+      "text": "Now, more than 50 years later, the bags themselves interest scientists. Human poop is home to microbes.",
+      "visual": "bacteria under microscope",
+      "visual2": "moon surface craters",
+      "label": "50+ YEARS",
+      "clips": [
+        "pb:262187",
+        "pb:143598"
+      ]
+    },
+    {
+      "text": "Could any of them have survived up there, dormant, all this time? If so, it would be a clue to whether life can spread across space.",
+      "visual": "petri dish bacteria lab",
+      "visual2": "moon and earth in space",
+      "label": "STILL ALIVE?",
+      "clips": [
+        "pb:197486",
+        "nasa:as11-44-6553"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "842 pounds of lunar material / 96 bags = 8.8 pounds per bag",
+    "calc": [
+      {
+        "sum": "842 / 96",
+        "gives": 8.77,
+        "unit": "pounds per bag"
+      }
+    ]
   },
-  {
-   "text": "Why leave them? The crews had to lighten their spacecraft to make room for Moon rocks.",
-   "visual": "apollo lunar module on moon surface",
-   "visual2": "moon rock sample",
-   "label": "MOON ROCKS"
+  "sources": [
+    {
+      "name": "HISTORY, things Apollo astronauts left on the Moon",
+      "url": "https://www.history.com/articles/things-moon-astronauts-apollo",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Apollo Samples Yield New Information about the Moon",
+      "url": "https://science.nasa.gov/science-research/planetary-science/astrobiology/nasas-apollo-samples-yield-new-information-about-the-moon/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 1: the source only says 'likely with poop inside'; the line gave it as certain"
+    ]
   },
-  {
-   "text": "Six landings brought home 842 pounds of the Moon. That is about 8.8 pounds for every bag they left behind.",
-   "visual": "moon rock sample",
-   "visual2": "scientist holding rock sample lab",
-   "label": "8.8 LB EACH"
+  "proof": {
+    "0": [
+      "Because astronauts had to lighten their spacecraft to make room for moon rocks, they ended up discarding 96 bags filled with urine, feces and vomit onto the moon’s surface."
+    ],
+    "1": [
+      "The first picture Neil Armstrong took after landing on the moon shows a jettisoned waste bag—likely with poop inside—one among 96 such bags that Apollo astronauts discarded on the moon across six missions."
+    ],
+    "2": [
+      "Because astronauts had to lighten their spacecraft to make room for moon rocks, they ended up discarding 96 bags filled with urine, feces and vomit onto the moon’s surface."
+    ],
+    "3": [
+      "NASA's Apollo missions brought astronauts to the surface of the Moon on six occasions where they collected 2,196 samples and brought back a total of 842 pounds (382 kilograms) of material."
+    ],
+    "4": [
+      "More than 50 years later, that human waste has sparked the interest of astrobiologists.",
+      "Scientists are eager to investigate whether microbes that flourish in human feces have mutated or survived in a dormant state, which could provide valuable insights into how resilient microbial life can be in the harsh lunar environment—and whether it might be capable of seeding life across the universe."
+    ],
+    "5": [
+      "Scientists are eager to investigate whether microbes that flourish in human feces have mutated or survived in a dormant state, which could provide valuable insights into how resilient microbial life can be in the harsh lunar environment—and whether it might be capable of seeding life across the universe."
+    ]
   },
-  {
-   "text": "Now, more than 50 years later, the bags themselves interest scientists. Human poop is home to microbes.",
-   "visual": "bacteria under microscope",
-   "visual2": "moon surface craters",
-   "label": "50+ YEARS"
-  },
-  {
-   "text": "Could any of them have survived up there, dormant, all this time? If so, it would be a clue to whether life can spread across space.",
-   "visual": "petri dish bacteria lab",
-   "visual2": "moon and earth in space",
-   "label": "STILL ALIVE?"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "842 pounds of lunar material / 96 bags = 8.8 pounds per bag",
-  "calc": [
-   {
-    "sum": "842 / 96",
-    "gives": 8.77,
-    "unit": "pounds per bag"
-   }
+  "hook_clips": [
+    "pb:140728"
   ]
- },
- "sources": [
-  {
-   "name": "HISTORY, things Apollo astronauts left on the Moon",
-   "url": "https://www.history.com/articles/things-moon-astronauts-apollo",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Apollo Samples Yield New Information about the Moon",
-   "url": "https://science.nasa.gov/science-research/planetary-science/astrobiology/nasas-apollo-samples-yield-new-information-about-the-moon/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 1: the source only says 'likely with poop inside'; the line gave it as certain"
-  ]
- },
- "proof": {
-  "0": [
-   "Because astronauts had to lighten their spacecraft to make room for moon rocks, they ended up discarding 96 bags filled with urine, feces and vomit onto the moon’s surface."
-  ],
-  "1": [
-   "The first picture Neil Armstrong took after landing on the moon shows a jettisoned waste bag—likely with poop inside—one among 96 such bags that Apollo astronauts discarded on the moon across six missions."
-  ],
-  "2": [
-   "Because astronauts had to lighten their spacecraft to make room for moon rocks, they ended up discarding 96 bags filled with urine, feces and vomit onto the moon’s surface."
-  ],
-  "3": [
-   "NASA's Apollo missions brought astronauts to the surface of the Moon on six occasions where they collected 2,196 samples and brought back a total of 842 pounds (382 kilograms) of material."
-  ],
-  "4": [
-   "More than 50 years later, that human waste has sparked the interest of astrobiologists.",
-   "Scientists are eager to investigate whether microbes that flourish in human feces have mutated or survived in a dormant state, which could provide valuable insights into how resilient microbial life can be in the harsh lunar environment—and whether it might be capable of seeding life across the universe."
-  ],
-  "5": [
-   "Scientists are eager to investigate whether microbes that flourish in human feces have mutated or survived in a dormant state, which could provide valuable insights into how resilient microbial life can be in the harsh lunar environment—and whether it might be capable of seeding life across the universe."
-  ]
- }
 }

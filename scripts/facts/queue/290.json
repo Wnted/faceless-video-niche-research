@@ -1,108 +1,123 @@
 {
- "id": "290",
- "topic": "space, Earth and extreme nature",
- "title": "How Do You Find Something Completely Invisible?",
- "hook": "Whole stars are racing around nothing you can see.",
- "hook_text": "AROUND NOTHING?",
- "pattern": "why_question",
- "hook_visual": "stars orbiting black hole",
- "claim": "Stars whipping around an invisible point at the center of the Milky Way gave away a black hole of about four million Suns",
- "lines": [
-  {
-   "text": "They're at the center of our own galaxy, nearly 26,000 light-years away.",
-   "visual": "milky way center",
-   "visual2": "milky way galaxy spiral",
-   "label": "26,000 LIGHT-YEARS"
+  "id": "290",
+  "topic": "space, Earth and extreme nature",
+  "title": "How Do You Find Something Completely Invisible?",
+  "hook": "Whole stars are racing around nothing you can see.",
+  "hook_text": "AROUND NOTHING?",
+  "pattern": "why_question",
+  "hook_visual": "stars orbiting black hole",
+  "claim": "Stars whipping around an invisible point at the center of the Milky Way gave away a black hole of about four million Suns",
+  "lines": [
+    {
+      "text": "They're at the center of our own galaxy, nearly 26,000 light-years away.",
+      "visual": "milky way center",
+      "visual2": "milky way galaxy spiral",
+      "label": "26,000 LIGHT-YEARS",
+      "clips": [
+        "nasa:PIA13932",
+        "pb:134308",
+        "pb:67383"
+      ]
+    },
+    {
+      "text": "Astronomers tracked one of them, called S0-2, for more than two decades. It keeps looping around the same spot, once every 16 years.",
+      "visual": "observatory",
+      "visual2": "telescope dome",
+      "label": "EVERY 16 YEARS"
+    },
+    {
+      "text": "In 2018 it swung in close, at around 18 million miles per hour. At that speed, you'd reach the Moon in 48 seconds.",
+      "visual": "light speed stars",
+      "visual2": "full moon close up",
+      "label": "48 SECONDS",
+      "clips": [
+        "pb:209892"
+      ]
+    },
+    {
+      "text": "So what can throw a star around like that and stay invisible? A black hole, about four million times heavier than the Sun. The stars gave it away.",
+      "visual": "black hole",
+      "visual2": "black hole accretion disk",
+      "label": "4 MILLION SUNS",
+      "clips": [
+        "pb:200708",
+        "pb:175323"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "18,000,000 miles per hour / 3,600 = 5,000 miles per second; 238,855 miles to the Moon / 5,000 = 47.8 seconds, about 48",
+    "calc": [
+      {
+        "sum": "18 * 1000000 / 3600",
+        "gives": 5000,
+        "unit": "miles per second"
+      },
+      {
+        "sum": "238855 / 5000",
+        "gives": 47.8,
+        "unit": "seconds"
+      }
+    ]
   },
-  {
-   "text": "Astronomers tracked one of them, called S0-2, for more than two decades. It keeps looping around the same spot, once every 16 years.",
-   "visual": "observatory telescope night",
-   "visual2": "star orbit animation",
-   "label": "EVERY 16 YEARS"
+  "sources": [
+    {
+      "name": "NASA Science, Black Holes: Seeing the Invisible",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/black-holes-seeing-the-invisible/",
+      "lines": [
+        0,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Smithsonian Magazine, a star orbiting a black hole",
+      "url": "https://www.smithsonianmag.com/science-nature/star-orbiting-extreme-gravity-black-hole-validates-general-relativity-180972729/",
+      "lines": [
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Moon: Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": []
   },
-  {
-   "text": "In 2018 it swung in close, at around 18 million miles per hour. At that speed, you'd reach the Moon in 48 seconds.",
-   "visual": "light speed stars",
-   "visual2": "full moon close up",
-   "label": "48 SECONDS"
+  "proof": {
+    "0": [
+      "Astronomers noticed stars zipping superfast around something we can’t see at the center of the galaxy, about 10 million miles per hour!"
+    ],
+    "1": [
+      "At the center of the Milky Way galaxy, nearly 26,000 light-years away, a cluster of stars circles close to the supermassive black hole known as Sagittarius A*."
+    ],
+    "2": [
+      "For more than two decades, astrophysicists have been tracking the movements of S0-2 to better understand the workings of gravity and put Einstein’s theory to the test.",
+      "S0-2 orbits Sagittarius A* every 16 years."
+    ],
+    "3": [
+      "In May 2018, it reached its closest point to the black hole, coming within 120 astronomical units (just over 11 billion miles) and traveling at just under three percent of the speed of light (around 18 million miles per hour).",
+      "The Moon is an average of 238,855 miles (384,400 kilometers) away."
+    ],
+    "4": [
+      "Astronomers want to study lots of them, but there’s one big problem – black holes are invisible!",
+      "The stars must be circling a supermassive black hole.",
+      "The black hole is truly monstrous, weighing about four million times as much as our Sun!"
+    ]
   },
-  {
-   "text": "So what can throw a star around like that and stay invisible? A black hole, about four million times heavier than the Sun. The stars gave it away.",
-   "visual": "black hole",
-   "visual2": "black hole accretion disk",
-   "label": "4 MILLION SUNS"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "18,000,000 miles per hour / 3,600 = 5,000 miles per second; 238,855 miles to the Moon / 5,000 = 47.8 seconds, about 48",
-  "calc": [
-   {
-    "sum": "18 * 1000000 / 3600",
-    "gives": 5000,
-    "unit": "miles per second"
-   },
-   {
-    "sum": "238855 / 5000",
-    "gives": 47.8,
-    "unit": "seconds"
-   }
+  "hook_clips": [
+    "pb:314066"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, Black Holes: Seeing the Invisible",
-   "url": "https://science.nasa.gov/universe/stories/quick-reads/black-holes-seeing-the-invisible/",
-   "lines": [
-    0,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Smithsonian Magazine, a star orbiting a black hole",
-   "url": "https://www.smithsonianmag.com/science-nature/star-orbiting-extreme-gravity-black-hole-validates-general-relativity-180972729/",
-   "lines": [
-    1,
-    2,
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Moon: Facts",
-   "url": "https://science.nasa.gov/moon/facts/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": []
- },
- "proof": {
-  "0": [
-   "Astronomers noticed stars zipping superfast around something we can’t see at the center of the galaxy, about 10 million miles per hour!"
-  ],
-  "1": [
-   "At the center of the Milky Way galaxy, nearly 26,000 light-years away, a cluster of stars circles close to the supermassive black hole known as Sagittarius A*."
-  ],
-  "2": [
-   "For more than two decades, astrophysicists have been tracking the movements of S0-2 to better understand the workings of gravity and put Einstein’s theory to the test.",
-   "S0-2 orbits Sagittarius A* every 16 years."
-  ],
-  "3": [
-   "In May 2018, it reached its closest point to the black hole, coming within 120 astronomical units (just over 11 billion miles) and traveling at just under three percent of the speed of light (around 18 million miles per hour).",
-   "The Moon is an average of 238,855 miles (384,400 kilometers) away."
-  ],
-  "4": [
-   "Astronomers want to study lots of them, but there’s one big problem – black holes are invisible!",
-   "The stars must be circling a supermassive black hole.",
-   "The black hole is truly monstrous, weighing about four million times as much as our Sun!"
-  ]
- }
 }

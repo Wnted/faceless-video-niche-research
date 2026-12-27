@@ -1,120 +1,139 @@
 {
- "id": "115",
- "topic": "the human body",
- "title": "Why Do Your Bones Make 2 Million Cells a Second?",
- "hook": "Your bones make two million blood cells every second.",
- "hook_text": "2 MILLION A SECOND",
- "pattern": "why_question",
- "hook_visual": "red blood cells flowing",
- "claim": "Bone marrow makes about two million red blood cells every second because red cells cannot repair themselves",
- "lines": [
-  {
-   "text": "By this time tomorrow, that adds up to about 173 billion new cells. Why the rush?",
-   "visual": "red blood cells flowing",
-   "visual2": "bone marrow microscope",
-   "label": "173 BILLION"
+  "id": "115",
+  "topic": "the human body",
+  "title": "Why Do Your Bones Make 2 Million Cells a Second?",
+  "hook": "Your bones make two million blood cells every second.",
+  "hook_text": "2 MILLION A SECOND",
+  "pattern": "why_question",
+  "hook_visual": "red blood cells flowing",
+  "claim": "Bone marrow makes about two million red blood cells every second because red cells cannot repair themselves",
+  "lines": [
+    {
+      "text": "By this time tomorrow, that adds up to about 173 billion new cells. Why the rush?",
+      "visual": "red blood cells flowing",
+      "visual2": "bone marrow microscope",
+      "label": "173 BILLION",
+      "clips": [
+        "pb:189681"
+      ]
+    },
+    {
+      "text": "A young red blood cell throws out its own nucleus. Its genetic information goes with it.",
+      "visual": "red blood cell close up",
+      "visual2": "cell nucleus animation",
+      "clips": [
+        "pb:178597"
+      ]
+    },
+    {
+      "text": "Then the trip begins. In about 120 days, the cell travels hundreds of kilometers through your blood vessels.",
+      "visual": "blood vessel animation",
+      "visual2": "red blood cells in artery",
+      "label": "120 DAYS",
+      "clips": [
+        "pb:26799"
+      ]
+    },
+    {
+      "text": "Squeezing through the narrow ones wears it down. And without that information, it can't make a single repair protein.",
+      "visual": "capillary red blood cells",
+      "visual2": "red blood cells microscope",
+      "clips": [
+        "pb:6583",
+        "pb:40781"
+      ]
+    },
+    {
+      "text": "So your body doesn't fix old red cells. It just replaces them, about two million every second.",
+      "visual": "red blood cells flowing",
+      "visual2": "human skeleton 3d animation",
+      "label": "2 MILLION",
+      "clips": [
+        "pb:35461"
+      ]
+    }
+  ],
+  "insight": {
+    "line": 1,
+    "math": "2 million cells per second x 86,400 seconds in a day = 172.8 billion, about 173 billion a day",
+    "calc": [
+      {
+        "sum": "2000000 * 86400",
+        "gives": 172800000000,
+        "unit": "cells a day"
+      }
+    ]
   },
-  {
-   "text": "A young red blood cell throws out its own nucleus. Its genetic information goes with it.",
-   "visual": "red blood cell close up",
-   "visual2": "cell nucleus animation"
+  "sources": [
+    {
+      "name": "Physiology of Red Cell Lineage (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253988/",
+      "lines": [
+        0,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Main events and mechanism of human erythrocyte ageing (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12935475/",
+      "lines": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "The Shape Shifting Story of Reticulocyte Maturation (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6050374/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Erythropoiesis, EPO, Macrophages, and Bone (journal review)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6139082/",
+      "lines": [
+        0,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 3 and label: 240 km is one estimate, others say about 480 km (Harvard's BioNumbers, seen as a search excerpt only); now 'hundreds of kilometers', which both support",
+      "line 5: 'about' added, both pages and others (2 to 2.5 million) give a rounded rate"
+    ]
   },
-  {
-   "text": "Then the trip begins. In about 120 days, the cell travels hundreds of kilometers through your blood vessels.",
-   "visual": "blood vessel animation",
-   "visual2": "red blood cells in artery",
-   "label": "120 DAYS"
+  "proof": {
+    "0": [
+      "Every second, an adult human bone marrow produces around two million reticulocytes, released to the circulation to become mature RBC."
+    ],
+    "1": [],
+    "2": [
+      "Actin-myosin ring contracts and the condensed nucleus is expelled out of the cell together with the thin rim of cytoplasm and plasma membrane to form the pyrenocyte",
+      "After losing its nucleus, the RBC also loses its genetic information."
+    ],
+    "3": [
+      "During their 120-day lifespan, erythrocytes travel approximately 240 km, experiencing constant mechanical stresses."
+    ],
+    "4": [
+      "As erythrocytes squeeze through narrow capillaries, some of their surface sialic acids and other carbohydrates are sheared off.",
+      "Therefore, the cells cannot produce new structure or repair proteins or enzymes and their lifespan is limited to an average of 120 days."
+    ],
+    "5": [
+      "In order to maintain RBC numbers in the blood, the bone marrow produces two million erythrocytes per second.",
+      "Therefore, the cells cannot produce new structure or repair proteins or enzymes and their lifespan is limited to an average of 120 days."
+    ]
   },
-  {
-   "text": "Squeezing through the narrow ones wears it down. And without that information, it can't make a single repair protein.",
-   "visual": "capillary red blood cells",
-   "visual2": "red blood cells microscope"
-  },
-  {
-   "text": "So your body doesn't fix old red cells. It just replaces them, about two million every second.",
-   "visual": "red blood cells flowing",
-   "visual2": "human skeleton 3d animation",
-   "label": "2 MILLION"
-  }
- ],
- "insight": {
-  "line": 1,
-  "math": "2 million cells per second x 86,400 seconds in a day = 172.8 billion, about 173 billion a day",
-  "calc": [
-   {
-    "sum": "2000000 * 86400",
-    "gives": 172800000000,
-    "unit": "cells a day"
-   }
+  "hook_clips": [
+    "pb:34662"
   ]
- },
- "sources": [
-  {
-   "name": "Physiology of Red Cell Lineage (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10253988/",
-   "lines": [
-    0,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Main events and mechanism of human erythrocyte ageing (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12935475/",
-   "lines": [
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "The Shape Shifting Story of Reticulocyte Maturation (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6050374/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Erythropoiesis, EPO, Macrophages, and Bone (journal review)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6139082/",
-   "lines": [
-    0,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 3 and label: 240 km is one estimate, others say about 480 km (Harvard's BioNumbers, seen as a search excerpt only); now 'hundreds of kilometers', which both support",
-   "line 5: 'about' added, both pages and others (2 to 2.5 million) give a rounded rate"
-  ]
- },
- "proof": {
-  "0": [
-   "Every second, an adult human bone marrow produces around two million reticulocytes, released to the circulation to become mature RBC."
-  ],
-  "1": [],
-  "2": [
-   "Actin-myosin ring contracts and the condensed nucleus is expelled out of the cell together with the thin rim of cytoplasm and plasma membrane to form the pyrenocyte",
-   "After losing its nucleus, the RBC also loses its genetic information."
-  ],
-  "3": [
-   "During their 120-day lifespan, erythrocytes travel approximately 240 km, experiencing constant mechanical stresses."
-  ],
-  "4": [
-   "As erythrocytes squeeze through narrow capillaries, some of their surface sialic acids and other carbohydrates are sheared off.",
-   "Therefore, the cells cannot produce new structure or repair proteins or enzymes and their lifespan is limited to an average of 120 days."
-  ],
-  "5": [
-   "In order to maintain RBC numbers in the blood, the bone marrow produces two million erythrocytes per second.",
-   "Therefore, the cells cannot produce new structure or repair proteins or enzymes and their lifespan is limited to an average of 120 days."
-  ]
- }
 }

@@ -1,129 +1,147 @@
 {
- "id": "295",
- "topic": "space, Earth and extreme nature",
- "title": "Why Does the Sun Look Yellow?",
- "hook": "The Sun isn't yellow. It's white.",
- "hook_text": "THE SUN IS WHITE",
- "pattern": "why_question",
- "hook_visual": "white sun in black space",
- "claim": "The Sun is white; it looks yellow from the ground because Earth's air removes more of its blue light",
- "lines": [
-  {
-   "text": "Split its light with a prism, and nearly every color comes out. Together, they look white.",
-   "visual": "prism splitting light rainbow",
-   "visual2": "white sun in black space",
-   "label": "NEARLY EVERY COLOR"
-  },
-  {
-   "text": "So somewhere between the Sun and your eyes, the color changes. But where?",
-   "visual": "person looking at sunset",
-   "visual2": "sunlight rays from space"
-  },
-  {
-   "text": "Shrink the 93 million mile trip to a 1,000 mile drive. Nearly all of our air sits in the last three and a half feet.",
-   "visual": "highway drive long road",
-   "visual2": "earth atmosphere thin blue line",
-   "label": "LAST 3.5 FEET"
-  },
-  {
-   "text": "That thin layer scatters blue light more than red. So when the Sun sits low, the light that gets through looks yellow.",
-   "visual": "low yellow sun over horizon",
-   "visual2": "blue sky clouds",
-   "label": "BLUE SCATTERS"
-  },
-  {
-   "text": "So the Sun itself was never yellow. It's Earth's air that makes it look that way.",
-   "visual": "yellow sun in sky",
-   "visual2": "earth atmosphere from space"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "62 miles of air / 93,000,000 miles x 1,000 miles = 0.000667 miles; x 5,280 feet = 3.5 feet",
-  "also": [
-   2,
-   5
+  "id": "295",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Does the Sun Look Yellow?",
+  "hook": "The Sun isn't yellow. It's white.",
+  "hook_text": "THE SUN IS WHITE",
+  "pattern": "why_question",
+  "hook_visual": "bright sun",
+  "claim": "The Sun is white; it looks yellow from the ground because Earth's air removes more of its blue light",
+  "lines": [
+    {
+      "text": "Split its light with a prism, and nearly every color comes out. Together, they look white.",
+      "visual": "prism",
+      "visual2": "rainbow",
+      "label": "NEARLY EVERY COLOR"
+    },
+    {
+      "text": "So somewhere between the Sun and your eyes, the color changes. But where?",
+      "visual": "person looking at sunset",
+      "visual2": "sunlight rays from space",
+      "clips": [
+        "pb:172942"
+      ]
+    },
+    {
+      "text": "Shrink the 93 million mile trip to a 1,000 mile drive. Nearly all of our air sits in the last three and a half feet.",
+      "visual": "highway drive long road",
+      "visual2": "earth atmosphere thin blue line",
+      "label": "LAST 3.5 FEET",
+      "clips": [
+        "pb:8358",
+        "pb:5194"
+      ]
+    },
+    {
+      "text": "That thin layer scatters blue light more than red. So when the Sun sits low, the light that gets through looks yellow.",
+      "visual": "low yellow sun over horizon",
+      "visual2": "blue sky clouds",
+      "label": "BLUE SCATTERS",
+      "clips": [
+        "pb:158384",
+        "pb:241922"
+      ]
+    },
+    {
+      "text": "So the Sun itself was never yellow. It's Earth's air that makes it look that way.",
+      "visual": "yellow sun in sky",
+      "visual2": "earth atmosphere from space",
+      "clips": [
+        "pb:22441",
+        "nasa:iss074e0779393"
+      ]
+    }
   ],
-  "calc": [
-   {
-    "sum": "62 / (93 * 1000000) * 1000 * 5280",
-    "gives": 3.52,
-    "unit": "feet"
-   }
+  "insight": {
+    "line": 3,
+    "math": "62 miles of air / 93,000,000 miles x 1,000 miles = 0.000667 miles; x 5,280 feet = 3.5 feet",
+    "also": [
+      2,
+      5
+    ],
+    "calc": [
+      {
+        "sum": "62 / (93 * 1000000) * 1000 * 5280",
+        "gives": 3.52,
+        "unit": "feet"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA Science, The Sun and Its Missing Colors",
+      "url": "https://science.nasa.gov/image-article/apod-2025-december-7-the-sun-and-its-missing-colors/",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "arXiv 1109.3822, A better presentation of Planck radiation law",
+      "url": "https://arxiv.org/html/1109.3822",
+      "lines": [
+        0,
+        4
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Portrayals of the Sun in Art",
+      "url": "https://science.nasa.gov/learn/heat/resource/hby-math-7-portrayals-of-the-sun-in-art/",
+      "lines": [
+        2,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Sun: Facts",
+      "url": "https://science.nasa.gov/sun/facts/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Science, Earth's Atmosphere: A Multi-layered Cake",
+      "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": []
+  },
+  "proof": {
+    "0": [
+      "The perception of these colors, though, does not conflict with our discussion here that the Sun is white.",
+      "although our white -appearing Sun emits light of nearly every color"
+    ],
+    "1": [
+      "Here are all the visible colors of the Sun , produced by passing the Sun's light through a prism -like device.",
+      "although our white -appearing Sun emits light of nearly every color"
+    ],
+    "2": [],
+    "3": [
+      "The Sun is about 93 million miles (150 million kilometers) from Earth.",
+      "located 100 kilometers (62 miles) above Earth’s surface, to denote the transition point, since 99.99997 percent of Earth’s atmosphere lies beneath this point."
+    ],
+    "4": [
+      "many texts correctly explain that the Sun is white but appears yellow when at lower elevations because of the greater scattering of shorter wavelengths by the atmosphere",
+      "from red (longer) to blue (shorter)."
+    ],
+    "5": [
+      "The reason the Sun looks yellow to us is that Earth's atmosphere extinguishes some of the light that passes from space to the ground"
+    ]
+  },
+  "hook_clips": [
+    "pb:2172"
   ]
- },
- "sources": [
-  {
-   "name": "NASA Science, The Sun and Its Missing Colors",
-   "url": "https://science.nasa.gov/image-article/apod-2025-december-7-the-sun-and-its-missing-colors/",
-   "lines": [
-    0,
-    1
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "arXiv 1109.3822, A better presentation of Planck radiation law",
-   "url": "https://arxiv.org/html/1109.3822",
-   "lines": [
-    0,
-    4
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Portrayals of the Sun in Art",
-   "url": "https://science.nasa.gov/learn/heat/resource/hby-math-7-portrayals-of-the-sun-in-art/",
-   "lines": [
-    2,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Sun: Facts",
-   "url": "https://science.nasa.gov/sun/facts/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Science, Earth's Atmosphere: A Multi-layered Cake",
-   "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/",
-   "lines": [
-    3
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": []
- },
- "proof": {
-  "0": [
-   "The perception of these colors, though, does not conflict with our discussion here that the Sun is white.",
-   "although our white -appearing Sun emits light of nearly every color"
-  ],
-  "1": [
-   "Here are all the visible colors of the Sun , produced by passing the Sun's light through a prism -like device.",
-   "although our white -appearing Sun emits light of nearly every color"
-  ],
-  "2": [],
-  "3": [
-   "The Sun is about 93 million miles (150 million kilometers) from Earth.",
-   "located 100 kilometers (62 miles) above Earth’s surface, to denote the transition point, since 99.99997 percent of Earth’s atmosphere lies beneath this point."
-  ],
-  "4": [
-   "many texts correctly explain that the Sun is white but appears yellow when at lower elevations because of the greater scattering of shorter wavelengths by the atmosphere",
-   "from red (longer) to blue (shorter)."
-  ],
-  "5": [
-   "The reason the Sun looks yellow to us is that Earth's atmosphere extinguishes some of the light that passes from space to the ground"
-  ]
- }
 }

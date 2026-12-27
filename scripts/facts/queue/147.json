@@ -1,105 +1,118 @@
 {
- "id": "147",
- "topic": "space, Earth and extreme nature",
- "title": "How Did a Desert Get So Much Ice?",
- "hook": "The South Pole is in a desert.",
- "hook_text": "SOUTH POLE = DESERT",
- "pattern": "why_question",
- "hook_visual": "south pole snow flat landscape",
- "claim": "Antarctica is a desert, but the little snow that falls does not melt, so ice 2,870 meters thick has built up at the South Pole",
- "lines": [
-  {
-   "text": "Antarctica counts as one because it gets very little rain or snow.",
-   "visual": "antarctica empty ice plain",
-   "visual2": "blowing snow antarctica",
-   "label": "A DESERT"
+  "id": "147",
+  "topic": "space, Earth and extreme nature",
+  "title": "How Did a Desert Get So Much Ice?",
+  "hook": "The South Pole is in a desert.",
+  "hook_text": "SOUTH POLE = DESERT",
+  "pattern": "why_question",
+  "hook_visual": "south pole snow flat landscape",
+  "claim": "Antarctica is a desert, but the little snow that falls does not melt, so ice 2,870 meters thick has built up at the South Pole",
+  "lines": [
+    {
+      "text": "Antarctica counts as one because it gets very little rain or snow.",
+      "visual": "antarctica empty ice plain",
+      "visual2": "blowing snow antarctica",
+      "label": "A DESERT",
+      "clips": [
+        "pb:185273",
+        "pb:53906"
+      ]
+    },
+    {
+      "text": "Yet the ice sheet at the pole is 2,870 meters thick. And the pole itself stands about 2,900 meters above the sea.",
+      "visual": "antarctic ice sheet aerial",
+      "visual2": "ice cliff antarctica",
+      "label": "2,870 METERS",
+      "clips": [
+        "pb:173689"
+      ]
+    },
+    {
+      "text": "So about 99 percent of the South Pole's height is just ice.",
+      "visual": "flat antarctic ice sheet aerial",
+      "visual2": "deep blue ice crevasse",
+      "label": "99 PERCENT ICE",
+      "clips": [
+        "pb:234081"
+      ]
+    },
+    {
+      "text": "How does a place with hardly any snow end up with that? The little snow that falls doesn't melt.",
+      "visual": "snowfall",
+      "visual2": "snowflake",
+      "label": "IT DOESN'T MELT"
+    },
+    {
+      "text": "It just piles up. The ice under the pole is as much as 140,000 years old. A desert built that, a little snow at a time.",
+      "visual": "snowdrift",
+      "visual2": "deep snow",
+      "label": "140,000 YEARS"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "2,870 m of ice / 2,900 m height above the sea x 100 = 99 percent",
+    "calc": [
+      {
+        "sum": "2870 / 2900 * 100",
+        "gives": 99,
+        "unit": "percent"
+      }
+    ]
   },
-  {
-   "text": "Yet the ice sheet at the pole is 2,870 meters thick. And the pole itself stands about 2,900 meters above the sea.",
-   "visual": "antarctic ice sheet aerial",
-   "visual2": "ice cliff antarctica",
-   "label": "2,870 METERS"
+  "sources": [
+    {
+      "name": "NASA, What Is Antarctica?",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-antarctica-grades-5-8/",
+      "lines": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NASA Earth Observatory, The South Pole and the Ross Sea",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-south-pole-and-the-ross-sea-2066/",
+      "lines": [
+        2,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "label 4: 'IT NEVER MELTS' said more than the page (does not melt)",
+      "line 3 visual: mountains sticking out of ice are the wrong picture for the flat South Pole"
+    ]
   },
-  {
-   "text": "So about 99 percent of the South Pole's height is just ice.",
-   "visual": "flat antarctic ice sheet aerial",
-   "visual2": "deep blue ice crevasse",
-   "label": "99 PERCENT ICE"
+  "proof": {
+    "0": [
+      "Antarctica covers Earth’s South Pole.",
+      "Antarctica is considered a desert because it receives very little rain or snowfall."
+    ],
+    "1": [
+      "Antarctica is considered a desert because it receives very little rain or snowfall."
+    ],
+    "2": [
+      "The geographic South Pole is located in the center of Antarctica, at an altitude of 2,900 meters (9,300 feet).",
+      "It rests on a continent-wide ice sheet that is 2,870 m thick"
+    ],
+    "3": [],
+    "4": [
+      "The small amount of snow that does fall does not melt but builds up over hundreds and thousands of years to form large, thick ice sheets."
+    ],
+    "5": [
+      "The small amount of snow that does fall does not melt but builds up over hundreds and thousands of years to form large, thick ice sheets.",
+      "The ice underlying the South Pole is as much as 140,000 years old"
+    ]
   },
-  {
-   "text": "How does a place with hardly any snow end up with that? The little snow that falls doesn't melt.",
-   "visual": "snowflakes falling close up",
-   "visual2": "snow surface macro",
-   "label": "IT DOESN'T MELT"
-  },
-  {
-   "text": "It just piles up. The ice under the pole is as much as 140,000 years old. A desert built that, a little snow at a time.",
-   "visual": "ice core drilling",
-   "visual2": "ancient ice bubbles close up",
-   "label": "140,000 YEARS"
-  }
- ],
- "insight": {
-  "line": 3,
-  "math": "2,870 m of ice / 2,900 m height above the sea x 100 = 99 percent",
-  "calc": [
-   {
-    "sum": "2870 / 2900 * 100",
-    "gives": 99,
-    "unit": "percent"
-   }
+  "hook_clips": [
+    "pb:74821"
   ]
- },
- "sources": [
-  {
-   "name": "NASA, What Is Antarctica?",
-   "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-antarctica-grades-5-8/",
-   "lines": [
-    0,
-    1,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "NASA Earth Observatory, The South Pole and the Ross Sea",
-   "url": "https://science.nasa.gov/earth/earth-observatory/the-south-pole-and-the-ross-sea-2066/",
-   "lines": [
-    2,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "label 4: 'IT NEVER MELTS' said more than the page (does not melt)",
-   "line 3 visual: mountains sticking out of ice are the wrong picture for the flat South Pole"
-  ]
- },
- "proof": {
-  "0": [
-   "Antarctica covers Earth’s South Pole.",
-   "Antarctica is considered a desert because it receives very little rain or snowfall."
-  ],
-  "1": [
-   "Antarctica is considered a desert because it receives very little rain or snowfall."
-  ],
-  "2": [
-   "The geographic South Pole is located in the center of Antarctica, at an altitude of 2,900 meters (9,300 feet).",
-   "It rests on a continent-wide ice sheet that is 2,870 m thick"
-  ],
-  "3": [],
-  "4": [
-   "The small amount of snow that does fall does not melt but builds up over hundreds and thousands of years to form large, thick ice sheets."
-  ],
-  "5": [
-   "The small amount of snow that does fall does not melt but builds up over hundreds and thousands of years to form large, thick ice sheets.",
-   "The ice underlying the South Pole is as much as 140,000 years old"
-  ]
- }
 }

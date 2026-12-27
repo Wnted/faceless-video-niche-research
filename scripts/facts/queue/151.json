@@ -1,129 +1,136 @@
 {
- "id": "151",
- "topic": "space, Earth and extreme nature",
- "title": "Why Are There No Fish at the Bottom of the Deepest Trenches?",
- "hook": "The deepest quarter of the ocean has no known fish.",
- "hook_text": "NO FISH DOWN HERE",
- "pattern": "why_question",
- "hook_visual": "deep sea dark ocean floor",
- "claim": "No fish have been found below about 8,400 meters, and the molecule that protects fish from pressure may be what stops them",
- "lines": [
-  {
-   "text": "From 8,400 to 11,000 meters down, none has ever been found. That zone is 1.6 miles tall.",
-   "visual": "deep sea submersible lights",
-   "visual2": "dark deep ocean descent",
-   "label": "1.6 MILES TALL"
+  "id": "151",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Are There No Fish at the Bottom of the Deepest Trenches?",
+  "hook": "The deepest quarter of the ocean has no known fish.",
+  "hook_text": "NO FISH DOWN HERE",
+  "pattern": "why_question",
+  "hook_visual": "deep sea dark ocean floor",
+  "claim": "No fish have been found below about 8,400 meters, and the molecule that protects fish from pressure may be what stops them",
+  "lines": [
+    {
+      "text": "From 8,400 to 11,000 meters down, none has ever been found. That zone is 1.6 miles tall.",
+      "visual": "deep sea submersible lights",
+      "visual2": "dark deep ocean descent",
+      "label": "1.6 MILES TALL"
+    },
+    {
+      "text": "Yet scientists caught 185 shrimp-like animals at the deepest point of the Mariana Trench. So what stops fish?",
+      "visual": "shrimp",
+      "visual2": "krill",
+      "label": "185 CAUGHT"
+    },
+    {
+      "text": "Fish carry a molecule that protects their proteins from the pressure. The deeper they live, the more they have.",
+      "visual": "snailfish deep sea",
+      "visual2": "deep sea fish swimming",
+      "clips": [
+        "pb:338122",
+        "pb:368698"
+      ]
+    },
+    {
+      "text": "But it also makes their body fluids more concentrated. In snailfish from 7,000 meters, they nearly matched seawater.",
+      "visual": "snailfish close up",
+      "visual2": "deep sea trench rov camera",
+      "label": "7,000 METERS",
+      "clips": [
+        "pb:304019"
+      ]
+    },
+    {
+      "text": "Scientists predicted a full match near 8,200 meters. The deepest fish ever recorded was just past that, at 8,336. What lets fish go deep may also stop them.",
+      "visual": "fish underwater",
+      "visual2": "deep sea",
+      "label": "8,336 METERS"
+    }
+  ],
+  "insight": {
+    "line": 1,
+    "math": "11,000 m - 8,400 m = 2,600 m; 2,600 / 1,609 m in a mile = 1.6 miles",
+    "also": [],
+    "calc": [
+      {
+        "sum": "11000 - 8400",
+        "gives": 2600,
+        "unit": "m"
+      },
+      {
+        "sum": "2600 / 1609.344",
+        "gives": 1.6,
+        "unit": "miles"
+      }
+    ]
   },
-  {
-   "text": "Yet scientists caught 185 shrimp-like animals at the deepest point of the Mariana Trench. So what stops fish?",
-   "visual": "amphipod deep sea",
-   "visual2": "deep sea sediment floor",
-   "label": "185 CAUGHT"
+  "sources": [
+    {
+      "name": "PNAS 2014, Yancey et al. (PubMed)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24591588/",
+      "lines": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "PLOS ONE 2012, amphipods of the Challenger Deep",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3419748/",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "HISTORY, The 1875 Expedition That Found the Deepest Part of the Ocean",
+      "url": "https://www.history.com/articles/mariana-trench-hms-challenger",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Hadal fauna of the Japan, Ryukyu and Izu-Ogasawara trenches (PMC)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12976738/",
+      "lines": [
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 5 used a 2014 prediction as a hard limit at 8,200 m, but a fish has since been recorded at 8,336 m: now both numbers, label 'THE LIMIT' changed to '8,336 METERS', new source added"
+    ]
   },
-  {
-   "text": "Fish carry a molecule that protects their proteins from the pressure. The deeper they live, the more they have.",
-   "visual": "snailfish deep sea",
-   "visual2": "deep sea fish swimming"
-  },
-  {
-   "text": "But it also makes their body fluids more concentrated. In snailfish from 7,000 meters, they nearly matched seawater.",
-   "visual": "snailfish close up",
-   "visual2": "deep sea trench rov camera",
-   "label": "7,000 METERS"
-  },
-  {
-   "text": "Scientists predicted a full match near 8,200 meters. The deepest fish ever recorded was just past that, at 8,336. What lets fish go deep may also stop them.",
-   "visual": "deep ocean trench animation",
-   "visual2": "light fading underwater deep",
-   "label": "8,336 METERS"
+  "proof": {
+    "0": [
+      "No fish have been found in the deepest 25% of the ocean (8,400-11,000 m)."
+    ],
+    "1": [
+      "No fish have been found in the deepest 25% of the ocean (8,400-11,000 m)."
+    ],
+    "2": [
+      "On September 10, 2009 we attached four baited traps containing a slice of mackerel to an 11,000 m-class camera system (ASHURA) and lowered it into the deepest point of the Mariana trench (11°22.11′N, 142°25.86′E, depth: 10,897 m) for 2.5 h and captured 185 amphipods, all of which were H.",
+      "Shrimp-like amphipods can be “really abundant,” says Gerringer."
+    ],
+    "3": [
+      "The common osmolyte trimethylamine N-oxide (TMAO) stabilizes proteins against pressure and increases with depth, going from 40 to 261 mmol/kg in teleost fishes from 0 to 4,850 m."
+    ],
+    "4": [
+      "TMAO accumulation with depth results in increasing internal osmolality (typically 350 mOsmol/kg in shallow species compared with seawater's 1,100 mOsmol/kg).",
+      "We tested this prediction by capturing five of the second-deepest known fish, the hadal snailfish (Notoliparis kermadecensis; Liparidae), from 7,000 m in the Kermadec Trench.",
+      "We found their muscles to have a TMAO content of 386 ± 18 mmol/kg and osmolality of 991 ± 22 mOsmol/kg."
+    ],
+    "5": [
+      "These data fit previous extrapolations and, combined with new osmolalities from bathyal and abyssal fishes, predict isosmotic state at 8,200 m.",
+      "Preliminary extrapolation of osmolalities of predicted isosmotic state at 8,000-8,500 m may indicate a possible physiological limit, as greater depths would require reversal of osmotic gradients and, thus, osmoregulatory systems.",
+      "1 at 8336 m in the Izu-Ogasawara Trench is the deepest recorded fish"
+    ]
   }
- ],
- "insight": {
-  "line": 1,
-  "math": "11,000 m - 8,400 m = 2,600 m; 2,600 / 1,609 m in a mile = 1.6 miles",
-  "also": [],
-  "calc": [
-   {
-    "sum": "11000 - 8400",
-    "gives": 2600,
-    "unit": "m"
-   },
-   {
-    "sum": "2600 / 1609.344",
-    "gives": 1.6,
-    "unit": "miles"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "PNAS 2014, Yancey et al. (PubMed)",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/24591588/",
-   "lines": [
-    0,
-    1,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "PLOS ONE 2012, amphipods of the Challenger Deep",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3419748/",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "HISTORY, The 1875 Expedition That Found the Deepest Part of the Ocean",
-   "url": "https://www.history.com/articles/mariana-trench-hms-challenger",
-   "lines": [
-    2
-   ],
-   "checked": "opened"
-  },
-  {
-   "name": "Hadal fauna of the Japan, Ryukyu and Izu-Ogasawara trenches (PMC)",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12976738/",
-   "lines": [
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 5 used a 2014 prediction as a hard limit at 8,200 m, but a fish has since been recorded at 8,336 m: now both numbers, label 'THE LIMIT' changed to '8,336 METERS', new source added"
-  ]
- },
- "proof": {
-  "0": [
-   "No fish have been found in the deepest 25% of the ocean (8,400-11,000 m)."
-  ],
-  "1": [
-   "No fish have been found in the deepest 25% of the ocean (8,400-11,000 m)."
-  ],
-  "2": [
-   "On September 10, 2009 we attached four baited traps containing a slice of mackerel to an 11,000 m-class camera system (ASHURA) and lowered it into the deepest point of the Mariana trench (11°22.11′N, 142°25.86′E, depth: 10,897 m) for 2.5 h and captured 185 amphipods, all of which were H.",
-   "Shrimp-like amphipods can be “really abundant,” says Gerringer."
-  ],
-  "3": [
-   "The common osmolyte trimethylamine N-oxide (TMAO) stabilizes proteins against pressure and increases with depth, going from 40 to 261 mmol/kg in teleost fishes from 0 to 4,850 m."
-  ],
-  "4": [
-   "TMAO accumulation with depth results in increasing internal osmolality (typically 350 mOsmol/kg in shallow species compared with seawater's 1,100 mOsmol/kg).",
-   "We tested this prediction by capturing five of the second-deepest known fish, the hadal snailfish (Notoliparis kermadecensis; Liparidae), from 7,000 m in the Kermadec Trench.",
-   "We found their muscles to have a TMAO content of 386 ± 18 mmol/kg and osmolality of 991 ± 22 mOsmol/kg."
-  ],
-  "5": [
-   "These data fit previous extrapolations and, combined with new osmolalities from bathyal and abyssal fishes, predict isosmotic state at 8,200 m.",
-   "Preliminary extrapolation of osmolalities of predicted isosmotic state at 8,000-8,500 m may indicate a possible physiological limit, as greater depths would require reversal of osmotic gradients and, thus, osmoregulatory systems.",
-   "1 at 8336 m in the Izu-Ogasawara Trench is the deepest recorded fish"
-  ]
- }
 }

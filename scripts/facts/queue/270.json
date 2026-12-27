@@ -1,105 +1,112 @@
 {
- "id": "270",
- "topic": "space, Earth and extreme nature",
- "title": "Why Did They Stop Drilling the Deepest Hole on Earth?",
- "hook": "The deepest hole on Earth is nine inches wide.",
- "hook_text": "9 INCHES WIDE",
- "pattern": "why_question",
- "hook_visual": "borehole drill pipe close up",
- "claim": "The Kola Superdeep Borehole, 40,230 feet deep and 9 inches wide, was abandoned in 1992 because the rock was far hotter than expected",
- "lines": [
-  {
-   "text": "In 1970, Soviet geologists joined a race to drill deeper than anyone, on the Kola Peninsula.",
-   "visual": "drilling rig tower snow",
-   "visual2": "drill bit rotating rock",
-   "label": "1970"
+  "id": "270",
+  "topic": "space, Earth and extreme nature",
+  "title": "Why Did They Stop Drilling the Deepest Hole on Earth?",
+  "hook": "The deepest hole on Earth is nine inches wide.",
+  "hook_text": "9 INCHES WIDE",
+  "pattern": "why_question",
+  "hook_visual": "drilling rig",
+  "claim": "The Kola Superdeep Borehole, 40,230 feet deep and 9 inches wide, was abandoned in 1992 because the rock was far hotter than expected",
+  "lines": [
+    {
+      "text": "In 1970, Soviet geologists joined a race to drill deeper than anyone, on the Kola Peninsula.",
+      "visual": "oil derrick",
+      "visual2": "snow tundra",
+      "label": "1970"
+    },
+    {
+      "text": "Four miles down, they made one of their most interesting finds: fossils of microscopic plankton.",
+      "visual": "plankton under microscope",
+      "visual2": "rock core samples drilling",
+      "label": "4 MILES DOWN",
+      "clips": [
+        "pb:262188",
+        "pb:262187"
+      ]
+    },
+    {
+      "text": "They kept going to 40,230 feet. But that is only about 0.2 percent of the way to Earth's center.",
+      "visual": "earth cross section core mantle",
+      "visual2": "drill pipe going into ground",
+      "label": "ONLY 0.2%",
+      "clips": [
+        "pb:8947"
+      ]
+    },
+    {
+      "text": "Then the planet pushed back. The drillers had expected 212 degrees Fahrenheit. They hit 356.",
+      "visual": "glowing hot rock close up",
+      "visual2": "thermometer rising heat",
+      "label": "356°F, NOT 212°F"
+    },
+    {
+      "text": "In 1992 they gave up. But that nine-inch hole still reigns as the deepest one ever drilled.",
+      "visual": "abandoned factory",
+      "visual2": "rusty pipe",
+      "label": "1992"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "40,230 feet / 5,280 feet per mile = 7.62 miles; 7.62 miles / 4,000 miles to the centre x 100 = 0.19 percent, about 0.2 percent",
+    "also": [],
+    "calc": [
+      {
+        "sum": "40230 / 5280",
+        "gives": 7.62,
+        "unit": "miles"
+      },
+      {
+        "sum": "7.62 / 4000 * 100",
+        "gives": 0.19,
+        "unit": "percent"
+      }
+    ]
   },
-  {
-   "text": "Four miles down, they made one of their most interesting finds: fossils of microscopic plankton.",
-   "visual": "plankton under microscope",
-   "visual2": "rock core samples drilling",
-   "label": "4 MILES DOWN"
+  "sources": [
+    {
+      "name": "Smithsonian Magazine, What's the Deepest Hole Ever Dug?",
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-whats-deepest-hole-ever-dug-180954349/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-27",
+    "pass": 2,
+    "by": "second agent, every source page opened again",
+    "changed": [
+      "line 5: \"The race ended in the heat\" was wrong, the same page describes a German deep hole begun in 1990 and later projects; now only says that this hole was given up and is still the deepest"
+    ]
   },
-  {
-   "text": "They kept going to 40,230 feet. But that is only about 0.2 percent of the way to Earth's center.",
-   "visual": "earth cross section core mantle",
-   "visual2": "drill pipe going into ground",
-   "label": "ONLY 0.2%"
-  },
-  {
-   "text": "Then the planet pushed back. The drillers had expected 212 degrees Fahrenheit. They hit 356.",
-   "visual": "glowing hot rock close up",
-   "visual2": "thermometer rising heat",
-   "label": "356°F, NOT 212°F"
-  },
-  {
-   "text": "In 1992 they gave up. But that nine-inch hole still reigns as the deepest one ever drilled.",
-   "visual": "abandoned drilling site rusty",
-   "visual2": "rusty metal cap on ground",
-   "label": "1992"
+  "proof": {
+    "0": [
+      "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole."
+    ],
+    "1": [
+      "The quest to drill deeper created a global scientific contest akin to the Space Race.",
+      "In 1970, Soviet geologists took on the challenge, setting their drills over the Kola Peninsula, which juts eastward out of the Scandinavian landmass."
+    ],
+    "2": [
+      "Among the more interesting discoveries: microscopic plankton fossils found at four miles down."
+    ],
+    "3": [
+      "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole.",
+      "The mantle makes up 40 percent or more of the planet, which has a radius of 4,000 miles."
+    ],
+    "4": [
+      "The Kola hole was abandoned in 1992 when drillers encountered higher-than-expected temperatures—356 degrees Fahrenheit, not the 212 degrees that had been mapped."
+    ],
+    "5": [
+      "The Kola hole was abandoned in 1992 when drillers encountered higher-than-expected temperatures—356 degrees Fahrenheit, not the 212 degrees that had been mapped.",
+      "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole."
+    ]
   }
- ],
- "insight": {
-  "line": 3,
-  "math": "40,230 feet / 5,280 feet per mile = 7.62 miles; 7.62 miles / 4,000 miles to the centre x 100 = 0.19 percent, about 0.2 percent",
-  "also": [],
-  "calc": [
-   {
-    "sum": "40230 / 5280",
-    "gives": 7.62,
-    "unit": "miles"
-   },
-   {
-    "sum": "7.62 / 4000 * 100",
-    "gives": 0.19,
-    "unit": "percent"
-   }
-  ]
- },
- "sources": [
-  {
-   "name": "Smithsonian Magazine, What's the Deepest Hole Ever Dug?",
-   "url": "https://www.smithsonianmag.com/smithsonian-institution/ask-smithsonian-whats-deepest-hole-ever-dug-180954349/",
-   "lines": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "checked": "opened"
-  }
- ],
- "fact_check": {
-  "date": "2026-12-27",
-  "pass": 2,
-  "by": "second agent, every source page opened again",
-  "changed": [
-   "line 5: \"The race ended in the heat\" was wrong, the same page describes a German deep hole begun in 1990 and later projects; now only says that this hole was given up and is still the deepest"
-  ]
- },
- "proof": {
-  "0": [
-   "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole."
-  ],
-  "1": [
-   "The quest to drill deeper created a global scientific contest akin to the Space Race.",
-   "In 1970, Soviet geologists took on the challenge, setting their drills over the Kola Peninsula, which juts eastward out of the Scandinavian landmass."
-  ],
-  "2": [
-   "Among the more interesting discoveries: microscopic plankton fossils found at four miles down."
-  ],
-  "3": [
-   "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole.",
-   "The mantle makes up 40 percent or more of the planet, which has a radius of 4,000 miles."
-  ],
-  "4": [
-   "The Kola hole was abandoned in 1992 when drillers encountered higher-than-expected temperatures—356 degrees Fahrenheit, not the 212 degrees that had been mapped."
-  ],
-  "5": [
-   "The Kola hole was abandoned in 1992 when drillers encountered higher-than-expected temperatures—356 degrees Fahrenheit, not the 212 degrees that had been mapped.",
-   "The Kola Superdeep Borehole was just 9 inches in diameter, but at 40,230 feet (12,262 meters) reigns as the deepest hole."
-  ]
- }
 }
