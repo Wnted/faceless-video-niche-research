@@ -9,7 +9,7 @@
    "format": "flags"
   },
   "views": 1141,
-  "reward": 5.552,
+  "reward": 5.513,
   "avg_s": 39.0,
   "avg_pct": 57.1,
   "engaged": 236,
@@ -25,7 +25,7 @@
    "format": "flags"
   },
   "views": 789,
-  "reward": 5.013,
+  "reward": 4.978,
   "avg_s": 35.0,
   "avg_pct": 54.0,
   "engaged": 168,
@@ -42,7 +42,7 @@
    "format": "trivia"
   },
   "views": 491,
-  "reward": 5.319,
+  "reward": 5.302,
   "avg_s": 41.0,
   "avg_pct": 57.9,
   "engaged": 176,
@@ -59,7 +59,7 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.765,
+  "reward": 2.745,
   "avg_s": 20.0,
   "avg_pct": 26.2,
   "engaged": 47,
@@ -77,7 +77,7 @@
    "format": "trivia"
   },
   "views": 519,
-  "reward": 5.378,
+  "reward": 5.45,
   "avg_s": 22.0,
   "avg_pct": 70.6,
   "engaged": 231,
@@ -95,7 +95,7 @@
    "format": "trivia"
   },
   "views": 442,
-  "reward": 4.64,
+  "reward": 4.644,
   "avg_s": 20.0,
   "avg_pct": 57.3,
   "engaged": 173,
@@ -111,7 +111,7 @@
    "format": "emoji"
   },
   "views": 1077,
-  "reward": 6.627,
+  "reward": 6.619,
   "avg_s": 22.0,
   "avg_pct": 76.7,
   "engaged": 533,
@@ -135,14 +135,14 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf",
-  "views": 1391,
+  "views": 1392,
   "views_24h": 1106,
   "eng_24h": [
    13,
    2
   ],
   "age_24h": 43.1,
-  "reward": 6.796,
+  "reward": 6.801,
   "avg_s": 26.0,
   "avg_pct": 79.2,
   "engaged": 672,
@@ -173,7 +173,7 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.51,
+  "reward": 5.472,
   "avg_s": 39.0,
   "avg_pct": 55.0,
   "engaged": 330,
@@ -204,7 +204,7 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.727,
+  "reward": 5.687,
   "avg_s": 29.0,
   "avg_pct": 47.8,
   "engaged": 518,
@@ -239,11 +239,11 @@
    0
   ],
   "age_24h": 31.1,
-  "reward": 4.93,
+  "reward": 4.926,
   "avg_s": 21.0,
   "avg_pct": 49.7,
   "engaged": 371,
-  "eng_share": 0.432
+  "eng_share": 0.431
  },
  {
   "id": "XBEu9Z4FaJs",
@@ -271,11 +271,11 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.613,
+  "reward": 6.608,
   "avg_s": 25.0,
   "avg_pct": 78.4,
-  "engaged": 477,
-  "eng_share": 0.458
+  "engaged": 478,
+  "eng_share": 0.457
  },
  {
   "id": "3SVl8zCNFC4",
@@ -305,7 +305,7 @@
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.476,
+  "reward": 6.455,
   "avg_s": 37.0,
   "avg_pct": 60.4,
   "engaged": 513,
@@ -338,10 +338,10 @@
    0
   ],
   "age_24h": 38.1,
-  "reward": 7.983,
+  "reward": 7.968,
   "avg_s": 31.0,
-  "avg_pct": 105.2,
-  "engaged": 486,
+  "avg_pct": 105.1,
+  "engaged": 487,
   "eng_share": 0.435
  },
  {
@@ -372,10 +372,10 @@
    0
   ],
   "age_24h": 31.8,
-  "reward": 6.409,
+  "reward": 6.393,
   "avg_s": 22.0,
   "avg_pct": 69.8,
-  "engaged": 629,
+  "engaged": 631,
   "eng_share": 0.547
  },
  {
@@ -401,7 +401,7 @@
    "first_clip": null
   },
   "title": "Can You Get 10/10 On This Animal Quiz? \ud83d\udcdd",
-  "views": 1163,
+  "views": 1165,
   "views_24h": 1103,
   "eng_24h": [
    15,
@@ -409,10 +409,10 @@
   ],
   "age_24h": 36.2,
   "avg_s": 36.0,
-  "avg_pct": 58.4,
-  "engaged": 617,
-  "eng_share": 0.54,
-  "reward": 6.582
+  "avg_pct": 58.7,
+  "engaged": 630,
+  "eng_share": 0.541,
+  "reward": 6.58
  },
  {
   "id": "8xUlvgCdrvc",
@@ -443,10 +443,10 @@
   ],
   "age_24h": 31.1,
   "avg_s": 20.0,
-  "avg_pct": 70.3,
-  "engaged": 590,
-  "eng_share": 0.513,
-  "reward": 6.088
+  "avg_pct": 70.1,
+  "engaged": 595,
+  "eng_share": 0.512,
+  "reward": 6.286
  },
  {
   "id": "CG4O57TAc_E",
@@ -469,7 +469,7 @@
    "first_clip": null
   },
   "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
-  "views": 809,
+  "views": 812,
   "views_24h": 680,
   "eng_24h": [
    1,
@@ -477,10 +477,10 @@
   ],
   "age_24h": 36.8,
   "avg_s": 20.0,
-  "avg_pct": 52.0,
-  "engaged": 375,
-  "eng_share": 0.543,
-  "reward": 5.005
+  "avg_pct": 52.6,
+  "engaged": 457,
+  "eng_share": 0.559,
+  "reward": 5.07
  },
  {
   "id": "a3JV0XbkyW4",
@@ -505,18 +505,18 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 926,
+  "views": 925,
   "views_24h": 876,
   "eng_24h": [
    4,
    1
   ],
   "age_24h": 30.6,
-  "avg_s": 36.0,
-  "avg_pct": 56.4,
-  "engaged": 446,
-  "eng_share": 0.498,
-  "reward": 6.117
+  "avg_s": 41.0,
+  "avg_pct": 63.5,
+  "engaged": 459,
+  "eng_share": 0.492,
+  "reward": 6.511
  },
  {
   "id": "JAHMTIKSFdU",
@@ -539,7 +539,7 @@
    "first_clip": null
   },
   "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25",
-  "views": 796,
+  "views": 800,
   "views_24h": 788,
   "eng_24h": [
    4,
@@ -547,10 +547,10 @@
   ],
   "age_24h": 42.1,
   "avg_s": 21.0,
-  "avg_pct": 63.7,
-  "engaged": 390,
-  "eng_share": 0.519,
-  "reward": 5.689
+  "avg_pct": 63.8,
+  "engaged": 408,
+  "eng_share": 0.516,
+  "reward": 5.693
  },
  {
   "id": "sS20OLvo9Fg",
@@ -574,7 +574,7 @@
    "first_clip": null
   },
   "title": "Spot the odd flag out! \ud83d\udea9",
-  "views": 1064,
+  "views": 1065,
   "views_24h": 1064,
   "eng_24h": [
    6,
@@ -582,10 +582,10 @@
   ],
   "age_24h": 33.3,
   "avg_s": 18.0,
-  "avg_pct": 75.4,
-  "engaged": 515,
-  "eng_share": 0.524,
-  "reward": 6.432
+  "avg_pct": 74.2,
+  "engaged": 564,
+  "eng_share": 0.527,
+  "reward": 6.361
  },
  {
   "id": "gXLZCKEHntg",
@@ -609,13 +609,18 @@
    "first_clip": null
   },
   "title": "Guess it from the emojis \u2705",
-  "views": 1018,
+  "views": 1021,
   "views_24h": 1018,
   "eng_24h": [
    4,
    0
   ],
-  "age_24h": 39.7
+  "age_24h": 39.7,
+  "avg_s": 18.0,
+  "avg_pct": 85.4,
+  "engaged": 433,
+  "eng_share": 0.447,
+  "reward": 6.13
  },
  {
   "id": "9NMNHeEbfLc",
@@ -639,13 +644,18 @@
    "first_clip": null
   },
   "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9",
-  "views": 1326,
+  "views": 1476,
   "views_24h": 1322,
   "eng_24h": [
    5,
    0
   ],
-  "age_24h": 30.4
+  "age_24h": 30.4,
+  "avg_s": 17.0,
+  "avg_pct": 71.2,
+  "engaged": 526,
+  "eng_share": 0.473,
+  "reward": 6.229
  },
  {
   "id": "5mU0_W060-g",
@@ -671,7 +681,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Life of Jesus Quiz: Can You Get 7/7? \ud83d\udcdd"
+  "title": "Life of Jesus Quiz: Can You Get 7/7? \ud83d\udcdd",
+  "views": 975,
+  "views_24h": 975,
+  "eng_24h": [
+   6,
+   0
+  ],
+  "age_24h": 42.2
  },
  {
   "id": "SR59p_GOm00",
@@ -694,7 +711,14 @@
    "theme_format": "ocean",
    "first_clip": null
   },
-  "title": "Can you find the wrong flag? \ud83d\udea9"
+  "title": "Can you find the wrong flag? \ud83d\udea9",
+  "views": 1081,
+  "views_24h": 1081,
+  "eng_24h": [
+   8,
+   0
+  ],
+  "age_24h": 33.2
  },
  {
   "id": "Avb0_w6eWTk",

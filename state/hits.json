@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1055.5,
-  "ripe": 23,
+  "baseline": 1071.0,
+  "ripe": 25,
   "judged": true,
   "hits": [],
   "flops": [
@@ -33,6 +33,15 @@
     "published": "2026-12-17T14:35:40.526910+00:00"
    },
    {
+    "id": "Cco8qaiD3_s",
+    "title": "",
+    "script_id": null,
+    "views": 519,
+    "engaged": 231,
+    "x": 0.5,
+    "published": "2026-12-17T19:40:09.003674+00:00"
+   },
+   {
     "id": "7ll8h5_pm9A",
     "title": "",
     "script_id": null,
@@ -42,23 +51,23 @@
     "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
-  "idea_switch": false,
+  "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 461.5,
-  "last_updated": "2026-12-26T11:43:09.990180+00:00"
+  "baseline_engaged": 468.5,
+  "last_updated": "2026-12-27T11:49:47.599521+00:00"
  },
  "facts": {
-  "baseline": 572.5,
-  "ripe": 18,
+  "baseline": 581.0,
+  "ripe": 20,
   "judged": true,
   "hits": [
    {
     "id": "lSIYnTpoFvk",
     "title": "",
     "script_id": null,
-    "views": 1989,
+    "views": 1990,
     "engaged": 898,
-    "x": 6.2,
+    "x": 5.4,
     "published": "2026-12-17T22:49:24.801274+00:00"
    },
    {
@@ -67,17 +76,17 @@
     "script_id": "182",
     "views": 1109,
     "engaged": 564,
-    "x": 3.9,
+    "x": 3.4,
     "published": "2026-12-19T06:06:02.017954+00:00"
    },
    {
-    "id": "WpOcK3sbS44",
-    "title": "On This Planet It Rains Glass Sideways #spacefacts #shorts",
-    "script_id": "152",
-    "views": 969,
-    "engaged": 494,
-    "x": 3.4,
-    "published": "2026-12-22T07:32:28.967044+00:00"
+    "id": "BvOMJOJbpvk",
+    "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
+    "script_id": "map-australia-moon",
+    "views": 1066,
+    "engaged": 672,
+    "x": 4.0,
+    "published": "2026-12-24T21:14:44.888848+00:00"
    }
   ],
   "flops": [
@@ -114,14 +123,14 @@
     "script_id": "184",
     "views": 244,
     "engaged": 67,
-    "x": 0.5,
+    "x": 0.4,
     "published": "2026-12-19T22:06:54.890877+00:00"
    }
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 145.5,
-  "last_updated": "2026-12-26T11:43:10.445913+00:00"
+  "baseline_engaged": 167.5,
+  "last_updated": "2026-12-27T11:49:48.093982+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -130,15 +139,15 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-26T11:43:10.549466+00:00"
+  "last_updated": "2026-12-27T11:49:48.193325+00:00"
  },
  "facts_long": {
   "baseline": 0,
-  "ripe": 3,
+  "ripe": 4,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-26T11:43:10.682144+00:00"
+  "last_updated": "2026-12-27T11:49:48.280825+00:00"
  }
 }

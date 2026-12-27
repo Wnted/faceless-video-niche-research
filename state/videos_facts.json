@@ -23,8 +23,8 @@
    "style": "0",
    "topic": "space"
   },
-  "views": 1989,
-  "reward": 8.283,
+  "views": 1990,
+  "reward": 7.724,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.187,
+  "reward": 1.169,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 4.033,
+  "reward": 3.988,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 4.077,
+  "reward": 3.858,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.244,
+  "reward": 5.185,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,7 +193,7 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.999,
+  "reward": 3.97,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
@@ -228,7 +228,7 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.652,
+  "reward": 3.612,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
@@ -263,7 +263,7 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 5.025,
+  "reward": 4.635,
   "avg_s": 16.0,
   "avg_pct": 66.7,
   "engaged": 116,
@@ -297,7 +297,7 @@
    1
   ],
   "age_24h": 36.9,
-  "reward": 11.155,
+  "reward": 10.551,
   "avg_s": 51.0,
   "avg_pct": 171.3,
   "engaged": 418,
@@ -337,7 +337,7 @@
   "avg_pct": 53.7,
   "engaged": 365,
   "eng_share": 0.467,
-  "reward": 6.135
+  "reward": 5.83
  },
  {
   "id": "69IToXxRiC0",
@@ -372,7 +372,7 @@
   "avg_pct": 84.7,
   "engaged": 146,
   "eng_share": 0.312,
-  "reward": 6.251
+  "reward": 5.828
  },
  {
   "id": "WpOcK3sbS44",
@@ -407,7 +407,7 @@
   "avg_pct": 66.5,
   "engaged": 494,
   "eng_share": 0.508,
-  "reward": 7.069
+  "reward": 6.962
  },
  {
   "id": "sE_lIANWiEM",
@@ -431,7 +431,7 @@
   },
   "script": "153",
   "title": "Earth's Core Is as Hot as the Sun's Surface #spacefacts #shorts",
-  "views": 568,
+  "views": 569,
   "views_24h": 516,
   "eng_24h": [
    13,
@@ -439,10 +439,10 @@
   ],
   "age_24h": 33.7,
   "avg_s": 21.0,
-  "avg_pct": 85.8,
-  "engaged": 212,
-  "eng_share": 0.404,
-  "reward": 6.827
+  "avg_pct": 84.4,
+  "engaged": 232,
+  "eng_share": 0.407,
+  "reward": 6.382
  },
  {
   "id": "63g25EzAkUI",
@@ -476,11 +476,11 @@
    0
   ],
   "age_24h": 39.0,
-  "avg_s": 10.0,
-  "avg_pct": 44.8,
-  "engaged": 161,
-  "eng_share": 0.461,
-  "reward": 4.514
+  "avg_s": 15.0,
+  "avg_pct": 66.2,
+  "engaged": 176,
+  "eng_share": 0.44,
+  "reward": 5.481
  },
  {
   "id": "TRZi1jMmXSk",
@@ -506,18 +506,18 @@
   },
   "script": "338",
   "title": "Does Your Body Glow in the Dark? #humanbodyfacts #shorts",
-  "views": 455,
+  "views": 457,
   "views_24h": 453,
   "eng_24h": [
    1,
    0
   ],
   "age_24h": 28.9,
-  "avg_s": 15.0,
-  "avg_pct": 50.6,
-  "engaged": 29,
-  "eng_share": 0.46,
-  "reward": 4.677
+  "avg_s": 14.0,
+  "avg_pct": 48.8,
+  "engaged": 189,
+  "eng_share": 0.417,
+  "reward": 4.46
  },
  {
   "id": "BvOMJOJbpvk",
@@ -541,13 +541,18 @@
   },
   "script": "map-australia-moon",
   "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
-  "views": 1064,
+  "views": 1066,
   "views_24h": 1064,
   "eng_24h": [
    1,
    0
   ],
-  "age_24h": 35.9
+  "age_24h": 35.9,
+  "avg_s": 18.0,
+  "avg_pct": 55.3,
+  "engaged": 672,
+  "eng_share": 0.636,
+  "reward": 6.621
  },
  {
   "id": "HDV6_hthVn4",
@@ -574,13 +579,18 @@
   },
   "script": "343",
   "title": "Why Does One Nostril Always Feel Blocked? #humanbodyfacts #shorts",
-  "views": 959,
+  "views": 975,
   "views_24h": 841,
   "eng_24h": [
    3,
    0
   ],
-  "age_24h": 26.4
+  "age_24h": 26.4,
+  "avg_s": 27.0,
+  "avg_pct": 86.9,
+  "engaged": 230,
+  "eng_share": 0.444,
+  "reward": 7.711
  },
  {
   "id": "ZxRno6GfOhQ",
@@ -606,7 +616,14 @@
    "first_clip": "pb:209892"
   },
   "script": "332",
-  "title": "The Moon Is Rusting #spacefacts #shorts"
+  "title": "The Moon Is Rusting #spacefacts #shorts",
+  "views": 1144,
+  "views_24h": 1144,
+  "eng_24h": [
+   10,
+   1
+  ],
+  "age_24h": 38.6
  },
  {
   "id": "BtCBz1WWYgg",
@@ -631,7 +648,14 @@
    "first_clip": null
   },
   "script": "sky-2027-01-calendar",
-  "title": "January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts"
+  "title": "January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts",
+  "views": 1379,
+  "views_24h": 1379,
+  "eng_24h": [
+   28,
+   0
+  ],
+  "age_24h": 28.6
  },
  {
   "id": "-HoEjsKsqcs",
