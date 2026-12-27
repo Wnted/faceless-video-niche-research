@@ -437,6 +437,30 @@ def test_with_pins():
         with pytest.raises(SystemExit): CC.with_pins(script(), bad)
 
 
+LONG = {"id": "9", "chapters": [{"heading": "A", "lines": [{"text": "one"}, {"text": "two"}]}, {"heading": "B", "lines": [{"text": "three"}]}]}
+
+
+def test_pins_of_a_long_script(tmp_path, monkeypatch):
+    ok = {"chapters": [[["pb:1"], []], [["pb:2", "pb:3"]]], "text": [["one", "two"], ["three"]]}
+    p = tmp_path / "9.json"; p.write_text(json.dumps(LONG)); monkeypatch.setattr(CC, "find", lambda kind, *a: {"explained": p}[kind]); monkeypatch.setattr(CC, "ROOT", tmp_path)
+    (tmp_path / "pins.json").write_text(json.dumps({"9": ok})); CC.apply(argparse.Namespace(kind="explained", channel="facts", pins=str(tmp_path / "pins.json")))
+    l = [x for c in json.loads(p.read_text())["chapters"] for x in c["lines"]]
+    assert [x.get("clips") for x in l] == [["pb:1"], None, ["pb:2", "pb:3"]]
+    for bad in ({"chapters": [[["pb:1"]], [[]]]}, {"chapters": [[["moon"], []], [[]]]}, {}, {**ok, "text": [["one", "2"], ["three"]]}):
+        with pytest.raises(SystemExit): CC.with_pins(LONG, bad)
+
+
+def test_frames_of_picked_clips(tmp_path, monkeypatch):
+    v = tmp_path / "v.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=red:s=320x180:d=1", str(v)], check=True)
+    p = tmp_path / "9.json"; p.write_text(json.dumps(LONG)); monkeypatch.setattr(CC, "find", lambda *a: p)
+    (tmp_path / "pins.json").write_text(json.dumps({"9": {"chapters": [[["pb:1"], []], [["pb:2"]]]}}))
+    a = argparse.Namespace(kind="explained", channel="facts", ids=["9"], pins=str(tmp_path / "pins.json"), out=str(tmp_path / "o"))
+    r = CC.frames(a, lambda spec, *x: v if spec == "pb:1" else None)["9"]
+    assert r["dead"] == [["ch2 line 1", "pb:2"]] and r["empty"] == ["ch1 line 2"]
+    im = Image.open(tmp_path / "o" / r["sheets"][0]).convert("RGB")
+    assert all(im.getpixel((n * 324 + 160, 46 + 90))[0] > 200 for n in range(3))   # a 1 s clip is looped, so the third frame exists too
+
+
 def test_proof_pins_belong_to_their_words():
     p = json.loads((CS.ROOT / "tests/fixtures/clip_pins_space5.json").read_text(encoding="utf-8"))
     for id_, pins in p.items():  # the queue scripts may be reworded since, so check against the words the clips were picked for

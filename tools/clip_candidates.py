@@ -7,10 +7,14 @@
           A preview still can differ from the clip (pb:205 looks like Mars and shows Earth): after pinning, check a render's sheet.
   render  python tools/clip_candidates.py render --ids 153 [--pins pins.json] --out out
           Dry render of Shorts by id (no upload, no queue change): <id>.mp4, <id>-sheet.jpg and clips.json, the pick log.
-  apply   python tools/clip_candidates.py apply --pins pins.json [--channel facts]     writes the pins into the scripts
+  frames  python tools/clip_candidates.py frames --kind explained --ids 024 [--pins pins.json] --out out
+          The real pinned clips, three frames each, cropped as the viewer sees them, under the spoken line: the check for long scripts,
+          far cheaper than a render. frames.json lists pins that no longer download and lines without a clip.
+  apply   python tools/clip_candidates.py apply --pins pins.json [--kind explained]     writes the pins into the scripts
 
 kinds: shorts (scripts/<channel>), explained (scripts/longform_explained), sleep (scripts/sleep, one row per chapter visual).
 pins.json: {"153": {"hook": ["px:1"], "lines": [["px:2", "pb:3"], ["px:4"], ...]}}  (see src/clip_source.py for the fields)
+           explained: {"024": {"chapters": [[["pb:1"], [], ... one list per line], ... per chapter]}}, "text" in the same shape
            optional "text": [hook, line 1, ...] = the words the clips were picked for; pins are refused if the script changed since
 Pexels allows 200 searches an hour, shared with the live renders, so this stops at --per-hour (150), waits up to --max-wait
 minutes, then saves what it has. Searches are cached in --cache: run it again and only the missing ones are asked.
@@ -257,6 +261,15 @@ def with_pins(sc, pins):
     """Script with a pins.json entry applied. Refuses a wrong number of lines or a string that is not a spec."""
     import clip_source as CS
     sc = json.loads(json.dumps(sc)); ln = pins.get("lines", [])
+    if "chapters" in sc:  # long explained script: {"chapters": [[["pb:1"], ... lines], ... chapters]}, "text" the same shape
+        ch = pins.get("chapters", [])
+        if [len(c) for c in ch] != [len(c["lines"]) for c in sc["chapters"]]: raise SystemExit(f"{sc['id']}: the pins do not have the chapters and lines of the script")
+        if pins.get("text") and pins["text"] != [[l["text"] for l in c["lines"]] for c in sc["chapters"]]:
+            raise SystemExit(f"{sc['id']}: the script was reworded after these clips were picked, pick them again")
+        for l, x in ((l, x) for c, xs in zip(sc["chapters"], ch) for l, x in zip(c["lines"], xs)):
+            if CS.specs(x) != list(x): raise SystemExit(f"{sc['id']}: not a clip spec in {x}")
+            if x: l["clips"] = x
+        return sc
     if len(ln) > len(sc["lines"]): raise SystemExit(f"{sc['id']}: pins for {len(ln)} lines, the script has {len(sc['lines'])}")
     spoken = [sc["hook"]] + [l["text"] for l in sc["lines"]]
     if pins.get("text") and pins["text"] != spoken: raise SystemExit(f"{sc['id']}: the script was reworded after these clips were picked, pick them again")
@@ -270,9 +283,46 @@ def with_pins(sc, pins):
 
 def apply(a):
     for id_, p in json.loads(Path(a.pins).read_text()).items():
-        path = find("shorts", id_, a.channel)
+        path = find(a.kind, id_, a.channel)
         path.write_text(json.dumps(with_pins(json.loads(path.read_text(encoding="utf-8")), p), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print("pinned", path.relative_to(ROOT))
+
+
+def frames(a, resolve=None):
+    """Contact sheets of the clips that ARE pinned: what the viewer sees at 10, 50 and 90 % of the first seconds of each."""
+    import subprocess, tempfile
+    import clip_source as CS
+    resolve = resolve or CS.resolve; pins = json.loads(Path(a.pins).read_text()) if a.pins else {}; land = a.kind != "shorts"
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); res = {}; w, h = (320, 180) if land else (180, 320)
+    for id_ in a.ids:
+        sc = json.loads(find(a.kind, id_, a.channel).read_text(encoding="utf-8")); sc = with_pins(sc, pins[id_]) if pins.get(id_) else sc
+        lines = ([(f"ch{i} line {j}", l) for i, c in enumerate(sc["chapters"], 1) for j, l in enumerate(c["lines"], 1)] if "chapters" in sc
+                 else [("HOOK", {"text": sc["hook"], "clips": sc.get("hook_clips")})] + [(f"line {j}", l) for j, l in enumerate(sc["lines"], 1)])
+        pages, dead = [], []
+        CS.CONTEXT["script"] = sc
+        with tempfile.TemporaryDirectory() as tmp:
+            for where, l in lines:
+                row = Image.new("RGB", (9 * (w + 4), h + 48), (22, 22, 26)); d = ImageDraw.Draw(row); clips = l.get("clips") or []
+                d.text((8, 4), f"{where}: {l['text']}"[:170], font=font(17), fill=(255, 255, 255))
+                if not clips: d.text((8, 40), "NO CLIP PICKED", font=font(24, True), fill=(255, 90, 90))
+                for k, spec in enumerate(clips[:3]):
+                    x = k * 3 * (w + 4); v = resolve(spec, 4, Path(tmp), land); d.text((x + 8, 26), spec, font=font(14), fill=(255, 214, 0)); got = 0
+                    for n, t in enumerate((0.4, 2.0, 3.6) if v else ()):
+                        f = Path(tmp) / "f.jpg"; f.unlink(missing_ok=True)
+                        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-ss", str(t), "-i", str(v), "-frames:v", "1", "-vf",
+                                        f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", str(f)], check=False)
+                        if f.exists(): row.paste(Image.open(f), (x + n * (w + 4), 46)); got += 1
+                    if not got: dead.append([where, spec]); d.text((x + 8, 60), "DOES NOT LOAD", font=font(24, True), fill=(255, 90, 90))
+                    if v and Path(v).parent == Path(tmp): Path(v).unlink(missing_ok=True)
+                pages.append(row)
+        names, per = [], 9 if land else 5
+        for p in range(0, len(pages), per):
+            rs = pages[p:p + per]; im = Image.new("RGB", (rs[0].width, sum(r.height for r in rs))); y = 0
+            for r in rs: im.paste(r, (0, y)); y += r.height
+            n = out / f"{a.kind}-{id_}-frames{p // per + 1}.jpg"; im.save(n, quality=82); names.append(n.name)
+        res[id_] = {"sheets": names, "dead": dead, "empty": [wh for wh, l in lines if not l.get("clips")]}; print(a.kind, id_, res[id_], flush=True)
+        (out / "frames.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
 
 
 def render(a):
@@ -296,14 +346,14 @@ def render(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["sheets", "render", "apply"]); ap.add_argument("--kind", choices=["shorts", "explained", "sleep"], default="shorts")
+    ap.add_argument("mode", choices=["sheets", "frames", "render", "apply"]); ap.add_argument("--kind", choices=["shorts", "explained", "sleep"], default="shorts")
     ap.add_argument("--channel", default="facts"); ap.add_argument("--ids", default="", type=lambda s: [x.strip() for x in s.split(",") if x.strip()])
     ap.add_argument("--out", default="out"); ap.add_argument("--cache", default=".cache/clips/searches.json"); ap.add_argument("--pins", default="")
     ap.add_argument("--per-hour", type=int, default=150); ap.add_argument("--max-wait", type=float, default=70)
     ap.add_argument("--log", default="dryrun", help="render: log to state/clips_<this>.json, not to the live channel's log"); ap.add_argument("--src", default="")
     a = ap.parse_args(); _src(a.src)
     if a.mode != "apply" and not a.ids: raise SystemExit("--ids is empty")
-    {"sheets": sheets, "render": render, "apply": apply}[a.mode](a)
+    {"sheets": sheets, "frames": frames, "render": render, "apply": apply}[a.mode](a)
 
 
 if __name__ == "__main__":

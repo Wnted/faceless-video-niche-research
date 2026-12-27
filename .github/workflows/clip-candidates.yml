@@ -1,6 +1,7 @@
 name: clip-candidates
 # Look at stock clips before using them (tools/clip_candidates.py). Never uploads a video, never changes the queue.
 #   mode sheets: numbered sheets of preview stills per script + candidates.json, on a DRAFT release clip-candidates-<run id>
+#   mode frames: three real frames of every picked clip per line (the check for long scripts), same place
 #   mode render: dry render of Shorts by id (optionally with a pins file from the repo) + contact sheet + pick log, same place
 # Get the files: GET repos/{owner}/{repo}/releases, find tag_name clip-candidates-<run id>, then its assets with "Accept: application/octet-stream"
 #   (gh release download uses GraphQL, which is blocked in Claude cloud sessions). Delete the draft when done.
@@ -11,7 +12,7 @@ on:
       ids: {description: 'Script ids, comma separated (153,257 / 013 / 002)', required: true, type: string}
       kind: {description: 'Which scripts', default: shorts, type: choice, options: [shorts, explained, sleep]}
       channel: {description: 'Channel folder for shorts', default: facts, type: string}
-      mode: {description: 'sheets = candidate clips, render = dry render', default: sheets, type: choice, options: [sheets, render]}
+      mode: {description: 'sheets = candidate clips, frames = the picked clips, render = dry render', default: sheets, type: choice, options: [sheets, frames, render]}
       pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
@@ -40,6 +41,10 @@ jobs:
       - uses: actions/cache/save@v4
         if: always() && env.MODE == 'sheets'
         with: {path: .cache/clips, key: "clip-searches-${{ github.run_id }}-${{ github.run_attempt }}"}
+      - name: Frames of the picked clips
+        if: env.MODE == 'frames'
+        env: {PEXELS_API_KEY: "${{ secrets.PEXELS_API_KEY }}", PIXABAY_API_KEY: "${{ secrets.PIXABAY_API_KEY }}"}
+        run: python tools/clip_candidates.py frames --kind "$KIND" --channel "$CHANNEL" --ids "$IDS" --pins "$PINS" --out out
       - if: env.MODE == 'render'
         uses: actions/cache@v4
         with: {path: models, key: kokoro-v1.0-int8}
