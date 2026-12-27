@@ -720,5 +720,31 @@
    "first_clip": null
   },
   "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd"
+ },
+ {
+  "id": "I1aJK3LBbtM",
+  "published": "2026-12-27T01:54:33.530060+00:00",
+  "arms": {
+   "category": "Book of Genesis",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "How Well Do You Know Genesis?",
+   "ws_loop": "off",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "book of genesis|L2",
+   "hook_layout": "How Well Do You Know Genesis?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "How Well Do You Know Genesis? \ud83d\udcdd"
  }
 ]

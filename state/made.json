@@ -488,5 +488,30 @@
    "first_clip": null
   },
   "created": "2026-12-26T16:42:46.538872+00:00"
+ },
+ {
+  "ep": 27,
+  "title": "How Well Do You Know Genesis? \ud83d\udcdd",
+  "arms": {
+   "category": "Book of Genesis",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "How Well Do You Know Genesis?",
+   "ws_loop": "off",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme"
+  },
+  "fp": {
+   "title_pattern": "book of genesis|L2",
+   "hook_layout": "How Well Do You Know Genesis?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-27T01:54:31.110122+00:00"
  }
 ]
