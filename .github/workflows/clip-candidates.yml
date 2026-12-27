@@ -13,9 +13,9 @@ on:
       kind: {description: 'Which scripts', default: shorts, type: choice, options: [shorts, explained, sleep]}
       channel: {description: 'Channel folder for shorts', default: facts, type: string}
       mode: {description: 'sheets = candidate clips, frames = the picked clips, render = dry render', default: sheets, type: choice, options: [sheets, frames, render]}
-      pins: {description: 'render: pins file in the repo (empty = the clips already in the scripts)', default: '', type: string}
+      pins: {description: 'frames, render: pins file in the repo, or the pins.json text itself (empty = the clips already in the scripts)', default: '', type: string}
 permissions: {contents: write}
-concurrency: {group: clip-candidates}   # one at a time: they share the hourly Pexels allowance
+concurrency: {group: "${{ inputs.mode == 'frames' && format('clip-frames-{0}', github.run_id) || 'clip-candidates' }}"}   # searches one at a time: they share the hourly allowance
 env:
   IDS: ${{ inputs.ids }}
   KIND: ${{ inputs.kind }}
@@ -32,6 +32,9 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: bash scripts/apt_install.sh ffmpeg
       - run: pip install -q -r requirements.txt
+      - name: Pins given as text
+        run: |
+          case "$PINS" in "{"*) printf '%s' "$PINS" > "$RUNNER_TEMP/pins.json"; echo "PINS=$RUNNER_TEMP/pins.json" >> "$GITHUB_ENV";; esac
       - uses: actions/cache/restore@v4   # earlier searches: a run that hit the hourly limit is finished by running it again
         with: {path: .cache/clips, key: "clip-searches-${{ github.run_id }}", restore-keys: clip-searches-}
       - name: Candidate sheets
@@ -57,4 +60,4 @@ jobs:
       - name: Save to a draft release
         if: always() && hashFiles('out/*') != ''
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "clip-candidates-$GITHUB_RUN_ID" out/* --draft --title "Clip $MODE $KIND $IDS" --notes "$MODE $KIND $IDS ($CHANNEL). Draft for review, delete when done."
+        run: gh release create "clip-candidates-$GITHUB_RUN_ID" out/* --draft --title "Clip $MODE $KIND ${IDS:0:150}" --notes "$MODE $KIND $IDS ($CHANNEL). Draft for review, delete when done."
