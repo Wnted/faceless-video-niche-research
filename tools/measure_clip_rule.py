@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT / "tools"))
@@ -24,7 +25,15 @@ def embed(models, out):
     import clip_judge, clip_candidates as CC
     out.mkdir(parents=True, exist_ok=True)
     data = json.loads((ROOT / "data/clip_label_items.json").read_text(encoding="utf-8")); specs = sorted(data["items"])
-    with ThreadPoolExecutor(4) as ex: pics = list(ex.map(lambda s: CC.still(data["items"][s]["thumb"]), specs))
+    keep = ROOT / ".cache/stills"; keep.mkdir(parents=True, exist_ok=True)
+
+    def pic(s):
+        f = keep / (s.replace(":", "-") + ".png")
+        if f.exists(): return Image.open(f).convert("RGB")
+        im = CC.still(data["items"][s]["thumb"])
+        if im is None: return None
+        im.thumbnail((640, 640)); im.save(f); return im
+    with ThreadPoolExecutor(4) as ex: pics = list(ex.map(pic, specs))
     gone = [s for s, p in zip(specs, pics) if p is None]; print(len(specs), "stills,", len(gone), "missing", gone[:20])
     if len(gone) > len(specs) * .05: sys.exit("too many stills missing: a measurement on the rest would mislead")
     specs, pics = zip(*[(s, p) for s, p in zip(specs, pics) if p is not None])

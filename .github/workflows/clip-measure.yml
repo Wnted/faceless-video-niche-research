@@ -14,7 +14,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q numpy pillow requests onnxruntime tokenizers
+      - run: pip install -q numpy pillow requests onnxruntime "tokenizers<1"
+      - uses: actions/cache@v4   # stills take ten minutes to fetch
+        with: {path: .cache/stills, key: "label-stills-${{ hashFiles('data/clip_label_items.json') }}"}
       - run: python tools/measure_clip_rule.py embed --models "$MODELS" --out out
       - uses: actions/upload-artifact@v4
         if: always()
