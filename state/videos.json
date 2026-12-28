@@ -793,5 +793,28 @@
    "first_clip": null
   },
   "title": "Can you read these emojis? \ud83e\udde0"
+ },
+ {
+  "id": "3rxpspNZ_Gw",
+  "published": "2026-12-28T02:23:21.647552+00:00",
+  "arms": {
+   "hook": "Can you find all {n}?",
+   "voice": "af_heart",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "flags can you|L1",
+   "hook_layout": "Can you find all {n}?|challenge",
+   "caption_look": "flags",
+   "voice": "af_heart",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "title": "Can you find all 4? Odd Flag Quiz \ud83d\udea9"
  }
 ]

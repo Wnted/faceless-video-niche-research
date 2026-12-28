@@ -535,5 +535,27 @@
    "first_clip": null
   },
   "created": "2026-12-27T17:20:00.728990+00:00"
+ },
+ {
+  "ep": 29,
+  "title": "Can you find all 4? Odd Flag Quiz \ud83d\udea9",
+  "arms": {
+   "hook": "Can you find all {n}?",
+   "voice": "af_heart",
+   "music": "bed",
+   "hook_style": "challenge",
+   "end_cta": "off",
+   "flags_version": "v5",
+   "format": "flags"
+  },
+  "fp": {
+   "title_pattern": "flags can you|L1",
+   "hook_layout": "Can you find all {n}?|challenge",
+   "caption_look": "flags",
+   "voice": "af_heart",
+   "theme_format": "ocean",
+   "first_clip": null
+  },
+  "created": "2026-12-28T02:23:19.266540+00:00"
  }
 ]
