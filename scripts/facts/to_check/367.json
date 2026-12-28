@@ -1,0 +1,113 @@
+{
+  "id": "367",
+  "topic": "space, Earth and extreme nature",
+  "title": "What If You Fell Through Earth?",
+  "hook": "Falling through Earth takes about 38 minutes.",
+  "hook_text": "38 MINUTES",
+  "pattern": "what_if",
+  "hook_visual": "earth cross section",
+  "claim": "A person falling down a tunnel straight through Earth would reach the other side in about 38 minutes, after peaking near 8 kilometers a second at the center",
+  "lines": [
+    {
+      "text": "Imagine a tunnel drilled straight through Earth. Jump in, and you fall toward the other side.",
+      "visual": "underground tunnel",
+      "visual2": "glowing earth core"
+    },
+    {
+      "text": "Gravity pulls you toward the center, and it stays close to its surface strength until past halfway down.",
+      "visual": "earth from space",
+      "visual2": "glowing earth core"
+    },
+    {
+      "text": "At the center, you would be flying at nearly 8 kilometers a second, over thirty times faster than a typical jet crossing the Atlantic.",
+      "visual": "glowing earth core",
+      "visual2": "light trails night speed",
+      "label": "8 KM/S"
+    },
+    {
+      "text": "The old guess assumed a uniform Earth and got 42 minutes and 12 seconds. Using real seismic data, the fall is 38 minutes and 11 seconds.",
+      "visual": "earth cross section",
+      "visual2": "seismograph paper",
+      "label": "42 VS 38"
+    },
+    {
+      "text": "So the real trip is about 4 minutes faster than the old estimate.",
+      "visual": "clock ticking",
+      "visual2": "stopwatch close up",
+      "label": "4 MIN FASTER"
+    }
+  ],
+  "insight": {
+    "line": 5,
+    "math": "42 minutes 12 seconds minus 38 minutes 11 seconds = 4 minutes 1 second, about 4 minutes faster",
+    "also": [],
+    "calc": [
+      {
+        "sum": "42 + 12/60",
+        "gives": 42.2,
+        "unit": "minutes"
+      },
+      {
+        "sum": "38 + 11/60",
+        "gives": 38.1833,
+        "unit": "minutes"
+      },
+      {
+        "sum": "42 + 12/60 - (38 + 11/60)",
+        "gives": 4.0167,
+        "unit": "minutes"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Klotz Lab, California State University Long Beach, Popular Science: Falling Through the Earth",
+      "url": "https://csulb.edu/physics-astronomy/klotz-lab/popular-science-outreach-and-news",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "The Gravity Tunnel in a Non-Uniform Earth (McGill University, arXiv:1308.1342)",
+      "url": "https://arxiv.org/pdf/1308.1342",
+      "lines": [
+        0,
+        2,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "The time taken to fall along the diameter is found to be 38 rather than 42 minutes.",
+      "I analyzed the interior of the Earth as it's known from seismic data and concluded that it would take closer to 38 minutes, as predicted by high school physics."
+    ],
+    "1": [
+      "If a tunnel were drilled through the Earth and you jumped in, how long would it take to reach the other side?"
+    ],
+    "2": [
+      "Although the typical assumption is that the density of the Earth is uniform, an even simpler approximating assumption can be made: that the gravitational ﬁeld is constant in magnitude throughout the interior of the planet, always pointing towards the center at 9.8 N/kg.",
+      "Heuristically, the gravitational ﬁeld strength inside the Earth does not deviate far from its surface value until more than half-way towards the center."
+    ],
+    "3": [
+      "The peak velocity at the center of the Earth is near 8 km/s, over thirty times the speed of a typical transatlantic aircraft."
+    ],
+    "4": [
+      "The time taken to fall along the diameter is found to be 38 rather than 42 minutes.",
+      "This paper examines the gravity tunnel without this restriction, using the internal structure of the Earth as ascertained by seismic data, and the dynamics are solved numerically.",
+      "The internal structure of the Earth is described by the Preliminary Earth Reference Model (PREM), based on reconstructions from seismic data [10].",
+      "To the nearest second, the fall times are: PREM: 38 minutes 11 seconds; constant gravity: 38 minutes 0 seconds; uniform density: 42 minutes 12 seconds."
+    ],
+    "5": []
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}
