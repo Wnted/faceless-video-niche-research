@@ -10,7 +10,7 @@ Counts, pages and prices are not repeated here: docs/listings.md is generated fr
 | Trivia tests "How Many Can You Pass?" | `products/quiz_book.py` | KDP paperback | ready, low expectation |
 | Large Print Sudoku | `products/sudoku.py` | KDP paperback | ready, low expectation |
 | Large Print Word Search | `products/word_search.py` | KDP paperback | ready, low expectation |
-| Quiz night printables (adult, kids, film, sport) | `products/quiz_pack.py` | Payhip | ready |
+| Quiz night printables (adult, kids, film, sport, holiday family) | `products/quiz_pack.py` | Payhip | ready |
 | Picture round printable | `products/picture_pack.py` | Payhip | ready |
 | Complete quiz bundle (all five packs in one PDF + shared cover) | `products/quiz_bundle.py` | Payhip | ready |
 | Fact shirts | `products/designs.py 40` | Redbubble | ready |

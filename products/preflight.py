@@ -212,7 +212,8 @@ def run():
     import quiz_book, quiz_pack
     result["quiz-book/questions"] = [f"question asked twice: {q}" for q in repeats(q for _, qs in quiz_book.tests() for q, _, _ in qs)]
     for name, rs in [("quiz-night", quiz_pack.rounds()), ("quiz-night-kids", quiz_pack.kids_rounds()),
-                     ("quiz-night-movies-tv", quiz_pack.MOVIE_ROUNDS), ("quiz-night-sports", quiz_pack.SPORTS_ROUNDS)]:
+                     ("quiz-night-movies-tv", quiz_pack.MOVIE_ROUNDS), ("quiz-night-sports", quiz_pack.SPORTS_ROUNDS),
+                     ("quiz-night-holiday", quiz_pack.holiday_rounds())]:
         result[f"quiz-pack/{name} questions"] = [f"question asked twice: {q}" for q in repeats(q for _, qs in rs for q, _, _ in qs)]
     for i, a in enumerate(BOOKS):
         for b in BOOKS[i + 1:]:

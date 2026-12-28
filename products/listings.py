@@ -111,6 +111,12 @@ PACKS = [
     {"file": "quiz-night-sports.pdf", "usd": 4.99, "title": "Sports Quiz Night: Printable Trivia Pack ({questions} Questions)",
      "description": "{rounds} rounds on football, the Olympics, basketball, tennis, motor racing, legends and the rules "
                     "of the game. {questions} original questions, answer sheet and key. {pages}-page PDF."},
+    {"file": "quiz-night-holiday.pdf", "usd": 4.99,
+     "title": "Holiday & Family Quiz Night: Printable Trivia Pack ({questions} Questions)",
+     "description": "A family quiz for holidays and parties. {rounds} rounds ({questions} questions): Christmas "
+                    "traditions, holidays around the world, New Year, party food, birthdays, and holiday songs and "
+                    "films, plus a picture round. Host guide, answer sheet, team score sheet and answer key. "
+                    "{pages}-page US Letter PDF, print at home."},
     {"file": "../picture-pack/picture-round-quiz.pdf", "usd": 3.99,
      "title": "Picture Round Quiz Night: Printable Flag & Emoji Trivia ({questions} Questions)",
      "description": "{rounds} picture rounds: name the flag (warm-up to expert), spot the fake flag (mirrored, upside "

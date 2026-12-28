@@ -130,6 +130,11 @@ Upload day 2027-07-11, first read the owner's private launch checklist. Files: r
 - Price: $4.99 (net about $4.30 after 5% + card fee)
 - Description: 10 rounds on football, the Olympics, basketball, tennis, motor racing, legends and the rules of the game. 100 original questions, answer sheet and key. 17-page PDF.
 
+### Holiday & Family Quiz Night: Printable Trivia Pack (70 Questions)
+- File: quiz-night-holiday.pdf
+- Price: $4.99 (net about $4.30 after 5% + card fee)
+- Description: A family quiz for holidays and parties. 7 rounds (70 questions): Christmas traditions, holidays around the world, New Year, party food, birthdays, and holiday songs and films, plus a picture round. Host guide, answer sheet, team score sheet and answer key. 14-page US Letter PDF, print at home.
+
 ### Picture Round Quiz Night: Printable Flag & Emoji Trivia (90 Questions)
 - File: ../picture-pack/picture-round-quiz.pdf
 - Price: $3.99 (net about $3.37 after 5% + card fee)

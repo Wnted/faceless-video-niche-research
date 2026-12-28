@@ -103,19 +103,41 @@ def test_quiz_packs_have_no_opposites():
     assert not [q for _, qs in kids + quiz_pack.rounds() for q, _, _ in qs if q.lower().startswith("opposite of")]
 
 
+def test_holiday_pack_has_six_rounds_and_picture():
+    import quiz_pack
+    rs = quiz_pack.holiday_rounds()
+    assert len(rs) == 6 and all(len(qs) == 10 for _, qs in rs)
+    pic = quiz_pack.holiday_picture_round()
+    assert len(pic[2]) == 10
+    assert not [q for _, qs in rs for q, _, _ in qs if "1%" in q]
+
+
+@built
+def test_holiday_pack_info():
+    info = json.loads((OUT / "quiz-pack" / "info.json").read_text(encoding="utf-8"))
+    hol = [v for v in info["variants"] if v["file"] == "quiz-night-holiday.pdf"][0]
+    assert hol["rounds"] == 7 and hol["questions"] == 70
+    assert len(hol["round_names"]) == 7
+
+
 @built
 def test_quiz_bundle_page_counts_match():
     pypdf = pytest.importorskip("pypdf")
     info = json.loads((OUT / "quiz-bundle" / "info.json").read_text(encoding="utf-8"))
-    parts = json.loads((OUT / "quiz-pack" / "info.json").read_text(encoding="utf-8"))["variants"]
-    parts = [*parts, json.loads((OUT / "picture-pack" / "info.json").read_text(encoding="utf-8"))]
+    sources = {v["file"]: v for v in json.loads((OUT / "quiz-pack" / "info.json").read_text(encoding="utf-8"))["variants"]}
+    picture = json.loads((OUT / "picture-pack" / "info.json").read_text(encoding="utf-8"))
+    sources[picture["file"]] = picture
+    parts = info["parts"]
+    for p in parts:
+        assert p["pages"] == sources[p["file"]]["pages"]
+        assert p["questions"] == sources[p["file"]]["questions"]
+        assert p["rounds"] == sources[p["file"]]["rounds"]
     reader = pypdf.PdfReader(str(OUT / "quiz-bundle" / info["file"]))
     assert len(reader.pages) == info["pages"] == info["cover_pages"] + sum(p["pages"] for p in parts)
     assert info["questions"] == sum(p["questions"] for p in parts)
     assert info["rounds"] == sum(p["rounds"] for p in parts)
-    assert [p["pages"] for p in info["parts"]] == [p["pages"] for p in parts]
     start = info["cover_pages"] + 1
-    for p in info["parts"]:
+    for p in parts:
         assert p["start_page"] == start
         assert len(reader.pages) >= start - 1 + p["pages"]
         start += p["pages"]
