@@ -1,0 +1,129 @@
+{
+  "id": "369",
+  "topic": "the human body",
+  "title": "What If You Left a Car in the Sun for an Hour?",
+  "hook": "In one hour, a dashboard hits 157 degrees.",
+  "hook_text": "157°F DASHBOARD",
+  "pattern": "what_if",
+  "hook_visual": "car dashboard thermometer sun",
+  "claim": "On a hot summer day a car parked in the sun reaches an average cabin temperature of 116 degrees Fahrenheit and a dashboard of 157 degrees in one hour",
+  "lines": [
+    {
+      "text": "Researchers copied a one hour shopping trip on hot days. In cars parked in the sun, the air inside averaged 116 degrees Fahrenheit.",
+      "visual": "car parked in sun parking lot",
+      "visual2": "car interior thermometer",
+      "label": "116°F AIR"
+    },
+    {
+      "text": "Steering wheels averaged 127 degrees, and seats 123.",
+      "visual": "hand touching hot steering wheel",
+      "visual2": "car seat close up",
+      "label": "WHEEL 127°F"
+    },
+    {
+      "text": "Sunlight heats the dark dashboard and seats first. They warm the trapped air, and leaving the windows slightly open barely slows it down.",
+      "visual": "sunlight through car windshield",
+      "visual2": "car window slightly open",
+      "label": "WINDOWS DON'T HELP"
+    },
+    {
+      "text": "So after one hour, the dashboard sits 41 degrees hotter than the air you are breathing.",
+      "visual": "car dashboard sun glare",
+      "visual2": "heat haze car hood",
+      "label": "+41°F"
+    },
+    {
+      "text": "Even parked in the shade, the air inside got close to 100 degrees.",
+      "visual": "car parked under tree shade",
+      "visual2": "car interior thermometer",
+      "label": "SHADE 100°F"
+    },
+    {
+      "text": "A two year old in that sunny car could reach a body temperature of 104 degrees in about an hour. Never leave a child or pet in a parked car.",
+      "visual": "empty child car seat",
+      "visual2": "car dashboard sun glare",
+      "label": "104°F CHILD"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "157 degrees F dashboard - 116 degrees F cabin air = 41 degrees F hotter",
+    "also": [],
+    "calc": [
+      {
+        "sum": "157 - 116",
+        "gives": 41,
+        "unit": "degrees Fahrenheit"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Arizona State University News, Hot cars can hit deadly temperatures in as little as one hour",
+      "url": "https://news.asu.edu/20180516-discoveries-asu-study-hot-cars-can-hit-deadly-temperatures-within-one-hour",
+      "lines": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "UC San Diego Today, Hot cars can hit life-threatening levels in approximately one hour",
+      "url": "https://today.ucsd.edu/story/hot_cars_can_hit_life_threatening_levels_in_approximately_one_hour",
+      "lines": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "National Weather Service, Children, Pets and Vehicles",
+      "url": "https://www.weather.gov/safety/heat-children-pets",
+      "lines": [
+        3,
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "For vehicles parked in the sun during the simulated shopping trip, the average cabin temperature hit 116 degrees in one hour.",
+      "Dashboards averaged 157 degrees, steering wheels 127 degrees, and seats 123 degrees in one hour."
+    ],
+    "1": [
+      "These tests replicated what might happen during a shopping trip,” Selover said.",
+      "For vehicles parked in the sun during the simulated shopping trip, the average cabin temperature hit 116 degrees in one hour.",
+      "Researchers from University of California San Diego School of Medicine and Arizona State University found that if a car is parked in the sun on a summer day, the interior temperature can reach 116 degrees F. and the dashboard may exceed 165 degrees F. in approximately one hour"
+    ],
+    "2": [
+      "Dashboards averaged 157 degrees, steering wheels 127 degrees, and seats 123 degrees in one hour."
+    ],
+    "3": [
+      "For example, a dark dashboard or seat can easily reach temperatures in the range of 180 to over 200°F.",
+      "These objects (e.g., dashboard, steering wheel, child seat) heat the adjacent air by conduction and convection and also give off longwave radiation (red in figure below) which is very efficient at warming the air trapped inside a vehicle.",
+      "Leaving the windows slightly open does not significantly decrease the heating rate."
+    ],
+    "4": [],
+    "5": [
+      "For vehicles parked in the shade, interior temperatures were closer to 100 degrees after one hour."
+    ],
+    "6": [
+      "In the study, the researchers used data to model a hypothetical 2-year-old boy’s body temperature.",
+      "The team found that a child trapped in a car in the study’s conditions could reach that temperature in about an hour if a car is parked in the sun, and just under two hours if the car is parked in the shade.",
+      "We found that a child trapped in a car under the study’s conditions could reach a body temperature of 104 degrees F. in about an hour if a car is parked in the sun, and just under two hours if the car is parked in the shade,” said Vanos."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}

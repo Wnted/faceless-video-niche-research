@@ -1,0 +1,133 @@
+{
+  "id": "368",
+  "topic": "the human body",
+  "title": "What If You Were Struck by Lightning?",
+  "hook": "Most people struck by lightning survive.",
+  "hook_text": "9 IN 10 LIVE",
+  "pattern": "what_if",
+  "hook_visual": "lightning strike near person field",
+  "claim": "About 9 in 10 people struck by lightning survive, many with lasting injuries, because the current mostly harms the nerves and heart rather than burning the body",
+  "lines": [
+    {
+      "text": "Only about one in ten people struck is killed. The rest live, many with lasting disability.",
+      "visual": "lightning bolt hitting ground",
+      "visual2": "ambulance lights night",
+      "label": "10% KILLED"
+    },
+    {
+      "text": "In a direct strike, part of the current runs along and just over your skin. That is called flashover.",
+      "visual": "lightning bolt close up",
+      "visual2": "electric arc sparks",
+      "label": "FLASHOVER"
+    },
+    {
+      "text": "The rest goes through your body, usually through the heart and blood vessels, or the nerves. That inside current is the real danger, more than the burns.",
+      "visual": "human heart anatomy model",
+      "visual2": "nervous system anatomy",
+      "label": "HEART AND NERVES"
+    },
+    {
+      "text": "Direct hits are not the most common way to be struck. Current spreading out through the ground causes the most deaths and injuries.",
+      "visual": "lightning strike tree",
+      "visual2": "wet grass field storm",
+      "label": "GROUND CURRENT"
+    },
+    {
+      "text": "In the US, about 27 people a year are killed and about 243 are hurt. So of about 270 struck, 243 live. That is nine in ten.",
+      "visual": "thunderstorm over city",
+      "visual2": "hospital corridor",
+      "label": "243 OF 270"
+    },
+    {
+      "text": "The current enters where you are closest to the strike and leaves where you are farthest. The farther apart those points, the worse it gets.",
+      "visual": "lightning bolt hitting ground",
+      "visual2": "person walking in storm"
+    }
+  ],
+  "insight": {
+    "line": 5,
+    "math": "27 deaths + 243 injuries = 270 people struck a year; 243 / 270 = 0.9 = nine in ten survive",
+    "also": [],
+    "calc": [
+      {
+        "sum": "27 + 243",
+        "gives": 270,
+        "unit": "people struck a year"
+      },
+      {
+        "sum": "243 / 270",
+        "gives": 0.9,
+        "unit": "share that survive"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "National Weather Service, How Dangerous is Lightning?",
+      "url": "https://www.weather.gov/safety/lightning-odds",
+      "lines": [
+        0,
+        1,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "CDC, About Lightning",
+      "url": "https://www.cdc.gov/lightning/about/index.html",
+      "lines": [
+        0
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "National Weather Service, Five Ways Lightning Strikes People",
+      "url": "https://www.weather.gov/safety/lightning-struck",
+      "lines": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "National Weather Service, Medical Aspects of Lightning",
+      "url": "https://www.weather.gov/safety/lightning-medical",
+      "lines": [
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "Only about 10% of people who are struck by lightning are killed, leaving 90% with various degrees of disability."
+    ],
+    "1": [
+      "Only about 10% of people who are struck by lightning are killed, leaving 90% with various degrees of disability."
+    ],
+    "2": [
+      "In most direct strikes, a portion of the current moves along and just over the skin surface (called flashover) and a portion of the current moves through the body--usually through the cardiovascular and/or nervous systems."
+    ],
+    "3": [
+      "In most direct strikes, a portion of the current moves along and just over the skin surface (called flashover) and a portion of the current moves through the body--usually through the cardiovascular and/or nervous systems.",
+      "The heat produced when lightning moves over the skin can produce burns, but the current moving through the body is of greatest concern.",
+      "Lightning is primarily an injury to the nervous system, often with brain injury and nerve injury."
+    ],
+    "4": [
+      "Direct strikes are not as common as the other ways people are struck by lightning, but they are potentially the most deadly.",
+      "Because the ground current affects a much larger area than the other causes of lightning casualties, the ground current causes the most lightning deaths and injuries."
+    ],
+    "5": [],
+    "6": [
+      "Typically, the lightning enters the body at the contact point closest to the lightning strike, travels through the cardiovascular and/or nervous systems, and exits the body at the contact point farthest from the lightning.",
+      "The greater the distance between contact points, the greater the potential for death or serious injury."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}
