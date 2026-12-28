@@ -24,7 +24,7 @@
    "topic": "space"
   },
   "views": 1990,
-  "reward": 7.724,
+  "reward": 7.589,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.169,
+  "reward": 1.125,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.985,
+  "reward": 3.961,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 3.858,
+  "reward": 3.928,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.181,
+  "reward": 5.15,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,11 +193,11 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.967,
+  "reward": 3.782,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
-  "eng_share": 0.316
+  "eng_share": 0.315
  },
  {
   "id": "B0ApEDx5-Ts",
@@ -228,11 +228,11 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.609,
+  "reward": 3.585,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
-  "eng_share": 0.276
+  "eng_share": 0.275
  },
  {
   "id": "JJqHo7KHKxQ",
@@ -263,11 +263,11 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 4.635,
+  "reward": 4.548,
   "avg_s": 16.0,
-  "avg_pct": 66.7,
-  "engaged": 116,
-  "eng_share": 0.201
+  "avg_pct": 66.4,
+  "engaged": 117,
+  "eng_share": 0.203
  },
  {
   "id": "ZUzYZ5g9kM0",
@@ -297,10 +297,10 @@
    1
   ],
   "age_24h": 36.9,
-  "reward": 10.551,
+  "reward": 10.397,
   "avg_s": 51.0,
-  "avg_pct": 171.3,
-  "engaged": 418,
+  "avg_pct": 170.9,
+  "engaged": 419,
   "eng_share": 0.417
  },
  {
@@ -336,8 +336,8 @@
   "avg_s": 18.0,
   "avg_pct": 53.7,
   "engaged": 365,
-  "eng_share": 0.467,
-  "reward": 5.83
+  "eng_share": 0.466,
+  "reward": 5.527
  },
  {
   "id": "69IToXxRiC0",
@@ -371,8 +371,8 @@
   "avg_s": 19.0,
   "avg_pct": 84.7,
   "engaged": 146,
-  "eng_share": 0.313,
-  "reward": 5.831
+  "eng_share": 0.312,
+  "reward": 5.726
  },
  {
   "id": "WpOcK3sbS44",
@@ -404,10 +404,10 @@
   ],
   "age_24h": 27.1,
   "avg_s": 23.0,
-  "avg_pct": 66.7,
-  "engaged": 492,
-  "eng_share": 0.508,
-  "reward": 6.973
+  "avg_pct": 66.8,
+  "engaged": 491,
+  "eng_share": 0.507,
+  "reward": 6.836
  },
  {
   "id": "sE_lIANWiEM",
@@ -439,10 +439,10 @@
   ],
   "age_24h": 33.7,
   "avg_s": 21.0,
-  "avg_pct": 84.4,
-  "engaged": 232,
-  "eng_share": 0.409,
-  "reward": 6.388
+  "avg_pct": 84.1,
+  "engaged": 233,
+  "eng_share": 0.41,
+  "reward": 6.225
  },
  {
   "id": "63g25EzAkUI",
@@ -477,10 +477,10 @@
   ],
   "age_24h": 39.0,
   "avg_s": 15.0,
-  "avg_pct": 66.2,
-  "engaged": 176,
-  "eng_share": 0.44,
-  "reward": 5.481
+  "avg_pct": 67.5,
+  "engaged": 229,
+  "eng_share": 0.431,
+  "reward": 5.292
  },
  {
   "id": "TRZi1jMmXSk",
@@ -514,9 +514,9 @@
   ],
   "age_24h": 28.9,
   "avg_s": 14.0,
-  "avg_pct": 48.8,
-  "engaged": 189,
-  "eng_share": 0.417,
+  "avg_pct": 49.3,
+  "engaged": 191,
+  "eng_share": 0.419,
   "reward": 4.456
  },
  {
@@ -550,9 +550,9 @@
   "age_24h": 35.9,
   "avg_s": 18.0,
   "avg_pct": 55.3,
-  "engaged": 672,
-  "eng_share": 0.636,
-  "reward": 6.621
+  "engaged": 680,
+  "eng_share": 0.634,
+  "reward": 6.225
  },
  {
   "id": "HDV6_hthVn4",
@@ -586,11 +586,11 @@
    0
   ],
   "age_24h": 26.4,
-  "avg_s": 27.0,
-  "avg_pct": 86.9,
-  "engaged": 230,
-  "eng_share": 0.444,
-  "reward": 7.711
+  "avg_s": 21.0,
+  "avg_pct": 68.4,
+  "engaged": 452,
+  "eng_share": 0.468,
+  "reward": 6.238
  },
  {
   "id": "ZxRno6GfOhQ",
@@ -623,7 +623,12 @@
    10,
    1
   ],
-  "age_24h": 38.6
+  "age_24h": 38.6,
+  "avg_s": 24.0,
+  "avg_pct": 105.0,
+  "engaged": 638,
+  "eng_share": 0.563,
+  "reward": 8.557
  },
  {
   "id": "BtCBz1WWYgg",
@@ -655,7 +660,12 @@
    28,
    0
   ],
-  "age_24h": 28.6
+  "age_24h": 28.6,
+  "avg_s": 22.0,
+  "avg_pct": 73.9,
+  "engaged": 190,
+  "eng_share": 0.431,
+  "reward": 6.83
  },
  {
   "id": "-HoEjsKsqcs",
@@ -712,7 +722,7 @@
   },
   "script": "340",
   "title": "Do You Have This Muscle in Your Arm? #humanbodyfacts #shorts",
-  "views": 1006,
+  "views": 1007,
   "views_24h": 1006,
   "eng_24h": [
    7,
