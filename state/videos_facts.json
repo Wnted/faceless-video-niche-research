@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.988,
+  "reward": 3.985,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.185,
+  "reward": 5.181,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,7 +193,7 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.97,
+  "reward": 3.967,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
@@ -228,7 +228,7 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.612,
+  "reward": 3.609,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
@@ -371,8 +371,8 @@
   "avg_s": 19.0,
   "avg_pct": 84.7,
   "engaged": 146,
-  "eng_share": 0.312,
-  "reward": 5.828
+  "eng_share": 0.313,
+  "reward": 5.831
  },
  {
   "id": "WpOcK3sbS44",
@@ -404,10 +404,10 @@
   ],
   "age_24h": 27.1,
   "avg_s": 23.0,
-  "avg_pct": 66.5,
-  "engaged": 494,
+  "avg_pct": 66.7,
+  "engaged": 492,
   "eng_share": 0.508,
-  "reward": 6.962
+  "reward": 6.973
  },
  {
   "id": "sE_lIANWiEM",
@@ -441,8 +441,8 @@
   "avg_s": 21.0,
   "avg_pct": 84.4,
   "engaged": 232,
-  "eng_share": 0.407,
-  "reward": 6.382
+  "eng_share": 0.409,
+  "reward": 6.388
  },
  {
   "id": "63g25EzAkUI",
@@ -517,7 +517,7 @@
   "avg_pct": 48.8,
   "engaged": 189,
   "eng_share": 0.417,
-  "reward": 4.46
+  "reward": 4.456
  },
  {
   "id": "BvOMJOJbpvk",
@@ -541,7 +541,7 @@
   },
   "script": "map-australia-moon",
   "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
-  "views": 1066,
+  "views": 1067,
   "views_24h": 1064,
   "eng_24h": [
    1,
@@ -579,7 +579,7 @@
   },
   "script": "343",
   "title": "Why Does One Nostril Always Feel Blocked? #humanbodyfacts #shorts",
-  "views": 975,
+  "views": 972,
   "views_24h": 841,
   "eng_24h": [
    3,
@@ -617,7 +617,7 @@
   },
   "script": "332",
   "title": "The Moon Is Rusting #spacefacts #shorts",
-  "views": 1144,
+  "views": 1146,
   "views_24h": 1144,
   "eng_24h": [
    10,
@@ -649,7 +649,7 @@
   },
   "script": "sky-2027-01-calendar",
   "title": "January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts",
-  "views": 1379,
+  "views": 1450,
   "views_24h": 1379,
   "eng_24h": [
    28,
@@ -678,7 +678,14 @@
    "first_clip": "map:lake-island-hook"
   },
   "script": "map-lake-island-lake",
-  "title": "An Island in a Lake on an Island in a Lake on an Island #mapsfacts #shorts"
+  "title": "An Island in a Lake on an Island in a Lake on an Island #mapsfacts #shorts",
+  "views": 1072,
+  "views_24h": 1072,
+  "eng_24h": [
+   12,
+   0
+  ],
+  "age_24h": 40.0
  },
  {
   "id": "8FdYpqS_oP0",
@@ -704,7 +711,14 @@
    "first_clip": "pb:38079"
   },
   "script": "340",
-  "title": "Do You Have This Muscle in Your Arm? #humanbodyfacts #shorts"
+  "title": "Do You Have This Muscle in Your Arm? #humanbodyfacts #shorts",
+  "views": 1006,
+  "views_24h": 1006,
+  "eng_24h": [
+   7,
+   1
+  ],
+  "age_24h": 29.8
  },
  {
   "id": "UCgKk1pFIl4",

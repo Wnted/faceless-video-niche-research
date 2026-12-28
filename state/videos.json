@@ -8,8 +8,8 @@
    "theme": "3",
    "format": "flags"
   },
-  "views": 1141,
-  "reward": 5.513,
+  "views": 1142,
+  "reward": 5.514,
   "avg_s": 39.0,
   "avg_pct": 57.1,
   "engaged": 236,
@@ -24,8 +24,8 @@
    "theme": "0",
    "format": "flags"
   },
-  "views": 789,
-  "reward": 4.978,
+  "views": 790,
+  "reward": 4.98,
   "avg_s": 35.0,
   "avg_pct": 54.0,
   "engaged": 168,
@@ -41,8 +41,8 @@
    "theme": "3",
    "format": "trivia"
   },
-  "views": 491,
-  "reward": 5.302,
+  "views": 492,
+  "reward": 5.304,
   "avg_s": 41.0,
   "avg_pct": 57.9,
   "engaged": 176,
@@ -76,8 +76,8 @@
    "theme": "3",
    "format": "trivia"
   },
-  "views": 519,
-  "reward": 5.45,
+  "views": 521,
+  "reward": 5.454,
   "avg_s": 22.0,
   "avg_pct": 70.6,
   "engaged": 231,
@@ -94,8 +94,8 @@
    "theme": "0",
    "format": "trivia"
   },
-  "views": 442,
-  "reward": 4.644,
+  "views": 444,
+  "reward": 4.648,
   "avg_s": 20.0,
   "avg_pct": 57.3,
   "engaged": 173,
@@ -110,8 +110,8 @@
    "theme": "5",
    "format": "emoji"
   },
-  "views": 1077,
-  "reward": 6.619,
+  "views": 1079,
+  "reward": 6.621,
   "avg_s": 22.0,
   "avg_pct": 76.7,
   "engaged": 533,
@@ -135,7 +135,7 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Guess it from the emojis \ud83c\udfaf",
-  "views": 1392,
+  "views": 1394,
   "views_24h": 1106,
   "eng_24h": [
    13,
@@ -197,7 +197,7 @@
    "first_clip": null
   },
   "title": "Guess the 10 Baby Animals: Number 8 is the real test \u2705",
-  "views": 984,
+  "views": 985,
   "views_24h": 973,
   "eng_24h": [
    5,
@@ -232,7 +232,7 @@
    "first_clip": null
   },
   "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
-  "views": 860,
+  "views": 861,
   "views_24h": 718,
   "eng_24h": [
    10,
@@ -264,7 +264,7 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: Can you get all 5 from emojis? \ud83d\udd25",
-  "views": 1047,
+  "views": 1049,
   "views_24h": 1031,
   "eng_24h": [
    11,
@@ -331,18 +331,18 @@
    "first_clip": null
   },
   "title": "Your eyes will hate round 4. Find the odd flag \ud83d\udea9",
-  "views": 1115,
+  "views": 1117,
   "views_24h": 1108,
   "eng_24h": [
    11,
    0
   ],
   "age_24h": 38.1,
-  "reward": 7.968,
+  "reward": 7.974,
   "avg_s": 31.0,
   "avg_pct": 105.1,
   "engaged": 487,
-  "eng_share": 0.435
+  "eng_share": 0.437
  },
  {
   "id": "4OeKxOHX0Kw",
@@ -365,7 +365,7 @@
    "first_clip": null
   },
   "title": "Emoji Quiz: The last one is the hardest \ud83e\udd14",
-  "views": 1154,
+  "views": 1156,
   "views_24h": 1143,
   "eng_24h": [
    7,
@@ -409,10 +409,10 @@
   ],
   "age_24h": 36.2,
   "avg_s": 36.0,
-  "avg_pct": 58.7,
-  "engaged": 630,
+  "avg_pct": 58.6,
+  "engaged": 629,
   "eng_share": 0.541,
-  "reward": 6.58
+  "reward": 6.574
  },
  {
   "id": "8xUlvgCdrvc",
@@ -435,7 +435,7 @@
    "first_clip": null
   },
   "title": "Find the odd flag! Find the odd flag \ud83d\udea9",
-  "views": 1160,
+  "views": 1161,
   "views_24h": 1101,
   "eng_24h": [
    4,
@@ -469,7 +469,7 @@
    "first_clip": null
   },
   "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
-  "views": 812,
+  "views": 813,
   "views_24h": 680,
   "eng_24h": [
    1,
@@ -477,10 +477,10 @@
   ],
   "age_24h": 36.8,
   "avg_s": 20.0,
-  "avg_pct": 52.6,
-  "engaged": 457,
-  "eng_share": 0.559,
-  "reward": 5.07
+  "avg_pct": 52.5,
+  "engaged": 455,
+  "eng_share": 0.561,
+  "reward": 5.068
  },
  {
   "id": "a3JV0XbkyW4",
@@ -505,7 +505,7 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 925,
+  "views": 926,
   "views_24h": 876,
   "eng_24h": [
    4,
@@ -513,9 +513,9 @@
   ],
   "age_24h": 30.6,
   "avg_s": 41.0,
-  "avg_pct": 63.5,
-  "engaged": 459,
-  "eng_share": 0.492,
+  "avg_pct": 63.4,
+  "engaged": 458,
+  "eng_share": 0.495,
   "reward": 6.511
  },
  {
@@ -539,7 +539,7 @@
    "first_clip": null
   },
   "title": "Guess the Opposites: Number 6 is the hardest \ud83d\udd25",
-  "views": 800,
+  "views": 801,
   "views_24h": 788,
   "eng_24h": [
    4,
@@ -574,7 +574,7 @@
    "first_clip": null
   },
   "title": "Spot the odd flag out! \ud83d\udea9",
-  "views": 1065,
+  "views": 1068,
   "views_24h": 1064,
   "eng_24h": [
    6,
@@ -609,7 +609,7 @@
    "first_clip": null
   },
   "title": "Guess it from the emojis \u2705",
-  "views": 1021,
+  "views": 1025,
   "views_24h": 1018,
   "eng_24h": [
    4,
@@ -644,7 +644,7 @@
    "first_clip": null
   },
   "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9",
-  "views": 1476,
+  "views": 1523,
   "views_24h": 1322,
   "eng_24h": [
    5,
@@ -682,7 +682,7 @@
    "first_clip": null
   },
   "title": "Life of Jesus Quiz: Can You Get 7/7? \ud83d\udcdd",
-  "views": 975,
+  "views": 1006,
   "views_24h": 975,
   "eng_24h": [
    6,
@@ -712,7 +712,7 @@
    "first_clip": null
   },
   "title": "Can you find the wrong flag? \ud83d\udea9",
-  "views": 1081,
+  "views": 1134,
   "views_24h": 1081,
   "eng_24h": [
    8,
@@ -743,7 +743,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd"
+  "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd",
+  "views": 813,
+  "views_24h": 813,
+  "eng_24h": [
+   11,
+   0
+  ],
+  "age_24h": 43.4
  },
  {
   "id": "I1aJK3LBbtM",
@@ -769,7 +776,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "How Well Do You Know Genesis? \ud83d\udcdd"
+  "title": "How Well Do You Know Genesis? \ud83d\udcdd",
+  "views": 657,
+  "views_24h": 657,
+  "eng_24h": [
+   5,
+   0
+  ],
+  "age_24h": 34.2
  },
  {
   "id": "eI9U3s_mBnY",

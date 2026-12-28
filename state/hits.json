@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1071.0,
-  "ripe": 25,
+  "baseline": 1058.5,
+  "ripe": 27,
   "judged": true,
   "hits": [],
   "flops": [
@@ -9,7 +9,7 @@
     "id": "Fz84t1vnk9E",
     "title": "",
     "script_id": null,
-    "views": 789,
+    "views": 790,
     "engaged": 168,
     "x": 0.4,
     "published": "2026-12-16T22:35:39.381543+00:00"
@@ -18,7 +18,7 @@
     "id": "EsW7CZozwt0",
     "title": "",
     "script_id": null,
-    "views": 491,
+    "views": 492,
     "engaged": 176,
     "x": 0.4,
     "published": "2026-12-17T02:48:24.474716+00:00"
@@ -36,7 +36,7 @@
     "id": "Cco8qaiD3_s",
     "title": "",
     "script_id": null,
-    "views": 519,
+    "views": 521,
     "engaged": 231,
     "x": 0.5,
     "published": "2026-12-17T19:40:09.003674+00:00"
@@ -45,7 +45,7 @@
     "id": "7ll8h5_pm9A",
     "title": "",
     "script_id": null,
-    "views": 442,
+    "views": 444,
     "engaged": 173,
     "x": 0.4,
     "published": "2026-12-17T22:29:24.451134+00:00"
@@ -53,12 +53,12 @@
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 468.5,
-  "last_updated": "2026-12-27T11:49:47.599521+00:00"
+  "baseline_engaged": 468.0,
+  "last_updated": "2026-12-28T12:04:15.168982+00:00"
  },
  "facts": {
-  "baseline": 581.0,
-  "ripe": 20,
+  "baseline": 684.0,
+  "ripe": 22,
   "judged": true,
   "hits": [
    {
@@ -83,7 +83,7 @@
     "id": "BvOMJOJbpvk",
     "title": "Australia Is Wider Than the Moon #mapsfacts #shorts",
     "script_id": "map-australia-moon",
-    "views": 1066,
+    "views": 1067,
     "engaged": 672,
     "x": 4.0,
     "published": "2026-12-24T21:14:44.888848+00:00"
@@ -130,7 +130,7 @@
   "idea_switch": false,
   "judged_on": "engaged",
   "baseline_engaged": 167.5,
-  "last_updated": "2026-12-27T11:49:48.093982+00:00"
+  "last_updated": "2026-12-28T12:04:15.681876+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -139,15 +139,15 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-27T11:49:48.193325+00:00"
+  "last_updated": "2026-12-28T12:04:15.772928+00:00"
  },
  "facts_long": {
   "baseline": 0,
-  "ripe": 4,
+  "ripe": 5,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-27T11:49:48.280825+00:00"
+  "last_updated": "2026-12-28T12:04:15.845607+00:00"
  }
 }
