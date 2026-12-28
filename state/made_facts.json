@@ -518,5 +518,28 @@
   },
   "script": "map-africa-1960",
   "created": "2026-12-28T07:34:52.208131+00:00"
+ },
+ {
+  "ep": 25,
+  "title": "Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "1",
+   "topic": "the human body",
+   "title_bar": "hook_card",
+   "labels": "on",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "why do waves|L2",
+   "hook_layout": "0",
+   "caption_look": "0+labels",
+   "voice": "am_michael",
+   "theme_format": "1",
+   "first_clip": "pb:6840"
+  },
+  "script": "102",
+  "created": "2026-12-28T22:53:19.125718+00:00"
  }
 ]
