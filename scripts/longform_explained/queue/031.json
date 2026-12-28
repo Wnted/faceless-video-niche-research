@@ -29,9 +29,13 @@
  },
  "hook": "Climb to the very top of Mount Everest, and you will walk over sea shells. Not shells that someone left there. Fossils, inside the rock itself. The highest point on Earth was once the floor of a warm, shallow sea. Here is how it got up there.",
  "fact_check": {
-  "date": "2026-12-27",
-  "pass": 1,
-  "note": "Written by writer run 52122725012. Lines from the IUGS, USGS and Eos pages, read with src/fact_pages.py on 2026-12-27. USGS dates the collision 40 to 50 million years ago, IUGS about 55 million; 4/1 says both and 4/9 uses 55 (IUGS). 3/7 converts 9 m a century to 9 cm a year. Own sums: 4/9, 5/4 (insight), 6/8, 7/3. Needs a second session."
+  "date": "2026-12-28",
+  "pass": 2,
+  "by": "opencode, second session, not the writer",
+  "changed": [
+   "5/2: more than 9 kilometers -> almost 9 kilometers, because Eos gives the summit as 8,848 meters"
+  ],
+  "note": "OpenCode opened the IUGS, USGS and Eos pages again on 2026-12-28 and checked every line and own sum. The USGS page says peaks such as Everest rose to more than 9 km, but Eos gives the summit as 8,848 m, so 5/2 now says almost 9 km. Collision dates (USGS 40 to 50 million years, IUGS and Eos about 55 million), 3/7 conversion and the own sums all match."
  },
  "chapters": [
   {
@@ -268,7 +272,7 @@
      "visual2": "himalaya mountains aerial"
     },
     {
-     "text": "In just 50 million years, peaks such as Everest have risen to heights of more than 9 kilometers.",
+     "text": "In just 50 million years, peaks such as Everest have risen to heights of almost 9 kilometers.",
      "visual": "mount everest peak snow",
      "visual2": "himalaya range panorama"
     },
@@ -487,7 +491,7 @@
    "access": "opened"
   },
   {
-   "at": "1/1, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 6/8, 6/9, 6/10, 6/11, 6/12, 7/1, 7/2, 7/4, 7/5, 8/1, 8/2, 8/3",
+   "at": "1/1, 5/2, 6/1, 6/2, 6/3, 6/4, 6/5, 6/6, 6/7, 6/8, 6/9, 6/10, 6/11, 6/12, 7/1, 7/2, 7/4, 7/5, 8/1, 8/2, 8/3",
    "url": "https://eos.org/articles/mount-everest-can-sometimes-feel-lower-than-k2",
    "access": "opened"
   }

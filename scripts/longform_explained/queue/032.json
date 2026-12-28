@@ -29,9 +29,16 @@
  },
  "hook": "Scoop up a glass of seawater and taste it, and you will spit it out. Rivers are fresh. Rain is fresh. So where does all that salt come from? The answer starts on land, high up in the mountains, with rain that slowly eats away at rock.",
  "fact_check": {
-  "date": "2026-12-27",
-  "pass": 1,
-  "note": "Written by writer run 52122725012. Lines from two NOAA and three USGS pages, read with src/fact_pages.py on 2026-12-27. NOAA puts chloride plus sodium at around 85 percent of dissolved ions, USGS at over 90: 4/2 gives both. 3/3: NOAA says the water is heated by magma; the line says hot rock. Own sums: 4/5 (insight), 4/10, 5/5, 7/10. The kidney lines follow NOAA's wording. Needs a second session."
+  "date": "2026-12-28",
+  "pass": 2,
+  "by": "opencode, second session, not the writer",
+  "changed": [
+   "6/10: removed and machines; the saline page ties equipment damage to some industries, covered in 6/11",
+   "7/2: The simplest way -> One simple way",
+   "7/4: big plants to be useful -> large plants to supply many people",
+   "7/9: a few US states -> some US states"
+  ],
+  "note": "OpenCode opened the two NOAA and three USGS pages again on 2026-12-28 and checked every line, number and own sum. 4/2 keeps both the NOAA 85 percent and USGS over 90 percent figures. All own sums match. The other lines follow the pages."
  },
  "chapters": [
   {
@@ -373,7 +380,7 @@
      "visual2": "dry cracked earth"
     },
     {
-     "text": "Farmers face a similar problem. Salty water can harm crops and machines, and even cows will not drink it.",
+     "text": "Farmers face a similar problem. Salty water can harm crops, and even cows will not drink it.",
      "visual": "cows drinking water",
      "visual2": "farm irrigation"
     },
@@ -393,7 +400,7 @@
      "visual2": "water treatment plant"
     },
     {
-     "text": "The simplest way is to boil seawater, catch the steam and let it cool back into water.",
+     "text": "One simple way is to boil seawater, catch the steam and let it cool back into water.",
      "visual": "boiling water steam",
      "visual2": "water condensation"
     },
@@ -403,7 +410,7 @@
      "visual2": "desalination plant"
     },
     {
-     "text": "Both cost a lot of energy and need big plants to be useful.",
+     "text": "Both cost a lot of energy and need large plants to supply many people.",
      "visual": "desalination plant aerial",
      "visual2": "power plant"
     },
@@ -428,7 +435,7 @@
      "visual2": "water bill"
     },
     {
-     "text": "In 2015, a few US states already supplied some public drinking water from treated seawater or salty groundwater.",
+     "text": "In 2015, some US states already supplied some public drinking water from treated seawater or salty groundwater.",
      "visual": "tap water glass",
      "visual2": "water treatment plant"
     },
@@ -479,7 +486,7 @@
    "access": "opened"
   },
   {
-   "at": "7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 7/7, 7/8, 7/9, 7/10, 7/11",
+   "at": "2/10, 7/1, 7/2, 7/3, 7/4, 7/5, 7/6, 7/7, 7/8, 7/9, 7/10, 7/11",
    "url": "https://www.usgs.gov/special-topics/water-science-school/science/desalination",
    "access": "opened"
   }

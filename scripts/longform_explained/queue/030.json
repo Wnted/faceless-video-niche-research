@@ -29,9 +29,11 @@
  },
  "hook": "Step outside on a sunny day and feel the warmth on your face. That light left the Sun about eight minutes ago. But its energy set off long before that. It spent about 170,000 years just getting out of the Sun. This is the story of that trip.",
  "fact_check": {
-  "date": "2026-12-27",
-  "pass": 1,
-  "note": "Written by writer run 52122725012. Every line is from the three NASA pages, read with src/fact_pages.py on 2026-12-27. Own sums: 3/5 (0.47 m per hour over the radius, a simplification: the path from core to the top of the convection zone is a bit shorter than the radius) and 3/7 (11 billion times, insight). Needs a second session."
+  "date": "2026-12-28",
+  "pass": 2,
+  "by": "opencode, second session, not the writer",
+  "changed": [],
+  "note": "OpenCode opened the three NASA pages again on 2026-12-28 and checked every line, number, quote and own sum. All match the pages; no lines changed. 3/5 remains an average over the full radius, a simplification noted by the writer."
  },
  "chapters": [
   {
