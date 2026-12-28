@@ -1,0 +1,97 @@
+{
+  "id": "366",
+  "topic": "the human body",
+  "title": "How Do Your Kidneys Filter 150 Quarts of Blood a Day?",
+  "hook": "Your kidneys filter about 150 quarts of blood a day.",
+  "hook_text": "150 QUARTS A DAY",
+  "pattern": "why_question",
+  "hook_visual": "kidney anatomy model",
+  "claim": "Healthy kidneys filter about 150 quarts of blood a day, return most of the water to the body, and leave only 1 to 2 quarts as urine",
+  "lines": [
+    {
+      "text": "That is about half a cup every minute. The kidneys pull out wastes and extra water to make urine.",
+      "visual": "kidney anatomy model",
+      "visual2": "blood cells microscope",
+      "label": "HALF CUP"
+    },
+    {
+      "text": "Each kidney holds about a million tiny filters called nephrons. In each one, a cluster of tiny blood vessels filters the blood, and a tubule takes most of the water back.",
+      "visual": "microscope kidney tissue",
+      "visual2": "kidney cross section",
+      "label": "1 MILLION FILTERS"
+    },
+    {
+      "text": "Almost all the water is returned to your blood. Only 1 to 2 quarts a day become urine.",
+      "visual": "urine sample tube",
+      "visual2": "kidney anatomy model",
+      "label": "2 QUARTS MAX"
+    },
+    {
+      "text": "So every quart of urine means at least 75 quarts of blood were filtered first.",
+      "visual": "blood cells microscope",
+      "visual2": "blood vessel close up",
+      "label": "AT LEAST 75"
+    },
+    {
+      "text": "The same blood keeps coming back through the kidneys, many times a day.",
+      "visual": "blood vessel close up",
+      "visual2": "kidney anatomy model"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "about 150 quarts of blood filtered a day / 2 quarts of urine a day = at least 75 quarts of blood filtered for every quart of urine",
+    "also": [],
+    "calc": [
+      {
+        "sum": "150 / 2",
+        "gives": 75,
+        "unit": "quarts of blood per quart of urine"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "NIDDK (NIH), Your Kidneys & How They Work",
+      "url": "https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "In a single day, your kidneys filter about 150 quarts of blood."
+    ],
+    "1": [
+      "Healthy kidneys filter about a half cup of blood every minute, removing wastes and extra water to make urine.",
+      "You have two kidneys that filter your blood, removing wastes and extra water to make urine."
+    ],
+    "2": [
+      "Each of your kidneys is made up of about a million filtering units called nephrons.",
+      "As blood flows into each nephron, it enters a cluster of tiny blood vessels—the glomerulus.",
+      "The nephrons work through a two-step process: the glomerulus filters your blood, and the tubule returns needed substances to your blood and removes wastes.",
+      "As the filtered fluid moves along the tubule, the blood vessel reabsorbs almost all of the water, along with minerals and nutrients your body needs."
+    ],
+    "3": [
+      "As the filtered fluid moves along the tubule, the blood vessel reabsorbs almost all of the water, along with minerals and nutrients your body needs.",
+      "Most of the water and other substances that filter through your glomeruli are returned to your blood by the tubules.",
+      "In a single day, your kidneys filter about 150 quarts of blood.",
+      "Only 1 to 2 quarts become urine."
+    ],
+    "4": [],
+    "5": [
+      "Your blood circulates through your kidneys many times a day."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}
