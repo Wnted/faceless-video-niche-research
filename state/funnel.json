@@ -28,9 +28,9 @@
    "trailer": "_s57BpzHYS0",
    "section": "exists",
    "desc_changed": false,
-   "ok": true,
-   "error": null,
-   "at": "2026-12-21T13:21:30.400026+00:00"
+   "ok": false,
+   "error": "branding: read-back differs",
+   "at": "2026-12-28T14:41:09.951995+00:00"
   }
  }
 }
