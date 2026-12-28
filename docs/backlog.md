@@ -7,7 +7,7 @@ The usage pacer (a scheduled task on Jacob's PC, every 2 h) works through this l
 - Add new valuable ideas at the right priority. Delete ideas that turned out useless.
 
 ## Products (money-research 2026-12-27; nothing goes live before 2027-07-11)
-- [ ] **Payhip quiz bundle:** `products/` builds one bundle PDF set (the four quiz packs + picture pack, shared cover, one listing text in docs/listings.md, test that the page counts match). Research: bundles list at ~$23 vs single packs ~A$14.50; we have no bundle. Kill rule: no sale 60 days after launch = no more work.
+- [x] 2026-12-28 (opencode; products/quiz_bundle.py merges the four quiz packs + picture pack after a shared cover: 82 pages, 48 rounds, 480 questions, $12.99; in build_all + preflight + listings, page-count test in test_products.py) **Payhip quiz bundle:** `products/` builds one bundle PDF set (the four quiz packs + picture pack, shared cover, one listing text in docs/listings.md, test that the page counts match). Research: bundles list at ~$23 vs single packs ~A$14.50; we have no bundle. Kill rule: no sale 60 days after launch = no more work.
 - [ ] **Payhip holiday family quiz pack:** new builder entry in `products/quiz_pack.py` (6 rounds x 10 original questions, picture round, host guide, answer sheet, team score sheet), written from our own facts, no Open Trivia DB, no "1%" wording. Research: occasion themes (Christmas, Thanksgiving, milestone birthdays) are the common Etsy/Payhip pattern; ready as stockpile for the first holiday after launch.
 
 ## Usage sprint 2026-12-22 to 24 (claim usage-sprint-1222)

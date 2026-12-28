@@ -117,6 +117,11 @@ PACKS = [
                     "down or recoloured) and guess the movie from emojis. {questions} full-colour picture questions, "
                     "answer sheet and an answer key that says why each fake is fake. {pages}-page US Letter PDF, print "
                     "at home or show on a TV."},
+    {"file": "../quiz-bundle/quiz-bundle.pdf", "usd": 12.99,
+     "title": "Big Brain Quiz Bundle: 5 Printable Quiz Packs ({questions} Questions)",
+     "description": "All five packs in one PDF: adult, kids and family, movie and TV, sports, and picture rounds. "
+                    "{rounds} rounds and {questions} questions, each with an answer sheet and answer key. {pages}-page "
+                    "US Letter PDF, print at home or show the picture rounds on a TV."},
 ]
 
 
@@ -144,6 +149,7 @@ def books():
 def packs():
     built = {v["file"]: v for v in info("quiz-pack")["variants"]}
     built["../picture-pack/picture-round-quiz.pdf"] = info("picture-pack")
+    built["../quiz-bundle/quiz-bundle.pdf"] = info("quiz-bundle")
     return [{**p, "title": p["title"].format(**built[p["file"]]), "description": p["description"].format(**built[p["file"]]),
              "usd": built[p["file"]]["price_usd"], "pages": built[p["file"]]["pages"],
              "net_usd": round(built[p["file"]]["price_usd"] * (1 - 0.05 - 0.029) - 0.30, 2)} for p in PACKS]
@@ -180,7 +186,7 @@ def render(data):
                "- Keywords (one per box):"] + [f"  {i}. {k}" for i, k in enumerate(b["keywords"], 1)] + \
               ["- Categories:"] + [f"  - {c}" for c in b["categories"]] + \
               ["- Description (paste in the HTML field):", "", "```html", b["description"], "```", ""]
-    md += ["## Payhip (printable PDFs, products/out/quiz-pack/)", ""]
+    md += ["## Payhip (printable PDFs, products/out/quiz-pack/, picture-pack/ and quiz-bundle/)", ""]
     for p in data["payhip"]:
         md += [f"### {p['title']}", f"- File: {p['file']}", f"- Price: ${p['usd']} (net about ${p['net_usd']:.2f} after 5% + card fee)",
                f"- Description: {p['description']}", ""]

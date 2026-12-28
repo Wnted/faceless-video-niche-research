@@ -218,7 +218,8 @@ def run():
         for b in BOOKS[i + 1:]:
             s = shared(texts[a], texts[b])
             result[f"text in both {a} and {b}"] = [f"{len(s)} runs of 10 words, first: {s[0]}"] if s else []
-    for f in sorted([*(OUT / "quiz-pack").glob("*.pdf"), *(OUT / "picture-pack").glob("*.pdf")]):     # printed at home
+    for f in sorted([*(OUT / "quiz-pack").glob("*.pdf"), *(OUT / "picture-pack").glob("*.pdf"),
+                     *(OUT / "quiz-bundle").glob("*.pdf")]):     # printed at home
         bad = [f"font not embedded: {x}" for x in fonts_missing(PdfReader(str(f)))]
         more, _, text = check_pages(f, 0.5, 0.5, False)
         bad += more + [f"banned claim: {w}" for w in banned(text)]

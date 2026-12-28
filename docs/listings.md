@@ -108,7 +108,7 @@ Upload day 2027-07-11, first read the owner's private launch checklist. Files: r
 <p><b>100 word search puzzles in big, clear letters, one full page each.</b></p><ul><li>100 themes: ocean animals, space, baking day, Ancient Egypt, Greek myths, gardening and more</li><li>1,500 words to find</li><li>The first 50 puzzles are gentle, the rest hide words backwards too</li><li>Large print on 8.5 x 11 inch pages, solutions from page 105</li></ul>
 ```
 
-## Payhip (printable PDFs, products/out/quiz-pack/)
+## Payhip (printable PDFs, products/out/quiz-pack/, picture-pack/ and quiz-bundle/)
 
 ### Big Brain Quiz Night: Printable Trivia Pack (110 Questions)
 - File: quiz-night.pdf
@@ -134,6 +134,11 @@ Upload day 2027-07-11, first read the owner's private launch checklist. Files: r
 - File: ../picture-pack/picture-round-quiz.pdf
 - Price: $3.99 (net about $3.37 after 5% + card fee)
 - Description: 9 picture rounds: name the flag (warm-up to expert), spot the fake flag (mirrored, upside down or recoloured) and guess the movie from emojis. 90 full-colour picture questions, answer sheet and an answer key that says why each fake is fake. 15-page US Letter PDF, print at home or show on a TV.
+
+### Big Brain Quiz Bundle: 5 Printable Quiz Packs (480 Questions)
+- File: ../quiz-bundle/quiz-bundle.pdf
+- Price: $12.99 (net about $11.66 after 5% + card fee)
+- Description: All five packs in one PDF: adult, kids and family, movie and TV, sports, and picture rounds. 48 rounds and 480 questions, each with an answer sheet and answer key. 82-page US Letter PDF, print at home or show the picture rounds on a TV.
 
 ## Redbubble
 

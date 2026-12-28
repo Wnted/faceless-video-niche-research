@@ -16,7 +16,7 @@ from common import OUT  # noqa: E402
 PARTS = fb2.load()
 STORIES = [s for p in PARTS for s in p["stories"]]
 built = pytest.mark.skipif(not all((OUT / k / f).exists() for k, f in
-                                   [(b, "interior.pdf") for b in preflight.BOOKS] + [("quiz-pack", "info.json"), ("picture-pack", "info.json"), ("designs", "listings.json")]),
+                                   [(b, "interior.pdf") for b in preflight.BOOKS] + [("quiz-pack", "info.json"), ("picture-pack", "info.json"), ("quiz-bundle", "info.json"), ("designs", "listings.json")]),
                            reason="run python products/build_all.py first")
 
 
@@ -101,6 +101,24 @@ def test_quiz_packs_have_no_opposites():
     kids = quiz_pack.kids_rounds()
     assert len(kids) == 8 and all(len(qs) == 10 for _, qs in kids + quiz_pack.rounds())
     assert not [q for _, qs in kids + quiz_pack.rounds() for q, _, _ in qs if q.lower().startswith("opposite of")]
+
+
+@built
+def test_quiz_bundle_page_counts_match():
+    pypdf = pytest.importorskip("pypdf")
+    info = json.loads((OUT / "quiz-bundle" / "info.json").read_text(encoding="utf-8"))
+    parts = json.loads((OUT / "quiz-pack" / "info.json").read_text(encoding="utf-8"))["variants"]
+    parts = [*parts, json.loads((OUT / "picture-pack" / "info.json").read_text(encoding="utf-8"))]
+    reader = pypdf.PdfReader(str(OUT / "quiz-bundle" / info["file"]))
+    assert len(reader.pages) == info["pages"] == info["cover_pages"] + sum(p["pages"] for p in parts)
+    assert info["questions"] == sum(p["questions"] for p in parts)
+    assert info["rounds"] == sum(p["rounds"] for p in parts)
+    assert [p["pages"] for p in info["parts"]] == [p["pages"] for p in parts]
+    start = info["cover_pages"] + 1
+    for p in info["parts"]:
+        assert p["start_page"] == start
+        assert len(reader.pages) >= start - 1 + p["pages"]
+        start += p["pages"]
 
 
 # ---- listings

@@ -12,6 +12,7 @@ Counts, pages and prices are not repeated here: docs/listings.md is generated fr
 | Large Print Word Search | `products/word_search.py` | KDP paperback | ready, low expectation |
 | Quiz night printables (adult, kids, film, sport) | `products/quiz_pack.py` | Payhip | ready |
 | Picture round printable | `products/picture_pack.py` | Payhip | ready |
+| Complete quiz bundle (all five packs in one PDF + shared cover) | `products/quiz_bundle.py` | Payhip | ready |
 | Fact shirts | `products/designs.py 40` | Redbubble | ready |
 
 "Ready, low expectation" = finished and worth one upload, no more work until it sells: these shelves are full of near-identical books.
