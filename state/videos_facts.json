@@ -731,5 +731,28 @@
   },
   "script": "333",
   "title": "On Venus the Rain Never Reaches the Ground #spacefacts #shorts"
+ },
+ {
+  "id": "ckmcqBkAEeg",
+  "published": "2026-12-28T07:34:54.998226+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes",
+   "slot": "06-11"
+  },
+  "fp": {
+   "title_pattern": "the year #|L2",
+   "hook_layout": "2",
+   "caption_look": "2",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "map:africa1960-hook"
+  },
+  "script": "map-africa-1960",
+  "title": "The Year 17 African Countries Became Independent #mapsfacts #shorts"
  }
 ]

@@ -3,97 +3,17 @@
   "id": "facts-20261223-2112",
   "script": "331",
   "created": "2026-12-23T21:14:31+00:00",
-  "clips": [
-   {
-    "part": "facts-20261223-2112",
-    "spec": "3d:planet_spin:jupiter",
-    "how": "3d",
-    "line": "Jupiter doesn't orbit the center of the Sun.",
-    "t": 0.0,
-    "creator": "",
-    "url": ""
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:108295",
-    "how": "pinned",
-    "line": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
-    "t": 2.5,
-    "creator": "u_lt20l8pg77",
-    "url": "https://pixabay.com/videos/id-108295/",
-    "shows": "Sun, Star, Solar surface, Solar flare, Solar prominence, Plasma, Corona, Magnetic field, S"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:225937",
-    "how": "pinned",
-    "line": "They both circle a shared point, on average about 29,000 miles above the Sun's surface.",
-    "t": 5.24,
-    "creator": "AndreyС",
-    "url": "https://pixabay.com/videos/id-225937/",
-    "shows": "outer space, planet, star, sun, solar system, eclipse, planetary transit, orbit, celestial"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:55982",
-    "how": "pinned",
-    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
-    "t": 7.98,
-    "creator": "Sachingh",
-    "url": "https://pixabay.com/videos/id-55982/",
-    "shows": "Jupiter, planet, gas giant, solar system, astronomy, space, universe, science, celestial b"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:39332",
-    "how": "pinned",
-    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
-    "t": 10.0,
-    "creator": "TuJardínDesdeCero",
-    "url": "https://pixabay.com/videos/id-39332/",
-    "shows": "hail, hailstone, hailstorm, rain, rainfall, storm, weather, downpour, wet, tile, terracott"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:11579",
-    "how": "pinned",
-    "line": "Its hail is slush. Scientists think storms there drop balls of ammonia and water, wrapped in a shell of ice.",
-    "t": 12.01,
-    "creator": "5598375",
-    "url": "https://pixabay.com/videos/id-11579/",
-    "shows": "hail, hailstone, hailstorm, ice, precipitation, storm, rain, weather, severe weather, wet "
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:101792",
-    "how": "pinned",
-    "line": "At its north pole, eight giant cyclones circle a ninth.",
-    "t": 14.03,
-    "creator": "Ceos_Stock",
-    "url": "https://pixabay.com/videos/id-101792/",
-    "shows": "Jupiter, spacecraft, space probe, planet, gas giant, solar system, space, astronomy, space"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "pb:161333",
-    "how": "pinned",
-    "line": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
-    "t": 17.35,
-    "creator": "UniverseUnique",
-    "url": "https://pixabay.com/videos/id-161333/",
-    "shows": "Saturn, ring, planet, solar system, space, universe, astronomy, gas giant, celestial body,"
-   },
-   {
-    "part": "facts-20261223-2112",
-    "spec": "3d:planet_spin:jupiter",
-    "how": "loop",
-    "line": "And Jupiter's magnetic tail is so long that it reaches all the way out to the orbit of Saturn.",
-    "t": 20.3,
-    "creator": "",
-    "url": ""
-   }
-  ],
-  "first": "3d:planet_spin:jupiter"
+  "first": "3d:planet_spin:jupiter",
+  "ids": [
+   "3d:planet_spin:jupiter",
+   "pb:108295",
+   "pb:225937",
+   "pb:55982",
+   "pb:39332",
+   "pb:11579",
+   "pb:101792",
+   "pb:161333"
+  ]
  },
  {
   "id": "facts-20261224-0720",
@@ -11656,5 +11576,176 @@
    }
   ],
   "first": "pb:353193"
+ },
+ {
+  "id": "facts-20261228-0732",
+  "script": "map-africa-1960",
+  "created": "2026-12-28T07:34:49+00:00",
+  "clips": [
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-hook",
+    "how": "pinned",
+    "line": "In one single year, 17 new countries appeared.",
+    "t": 0.0,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-first",
+    "how": "pinned",
+    "line": "It began with Cameroon, on New Year's Day 1960.",
+    "t": 3.58,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-fill",
+    "how": "pinned",
+    "line": "Then, one by one, the others lit up on the map, sixteen more before the year was over.",
+    "t": 7.75,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-fill@2",
+    "how": "pinned",
+    "line": "Then, one by one, the others lit up on the map, sixteen more before the year was over.",
+    "t": 10.52,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-french",
+    "how": "pinned",
+    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
+    "t": 13.28,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-french@2",
+    "how": "pinned",
+    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
+    "t": 15.28,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-french@3",
+    "how": "pinned",
+    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
+    "t": 17.28,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-congo",
+    "how": "pinned",
+    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
+    "t": 19.28,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-congo@2",
+    "how": "pinned",
+    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
+    "t": 21.4,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-congo@3",
+    "how": "pinned",
+    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
+    "t": 23.52,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-nigeria",
+    "how": "pinned",
+    "line": "And on the first of October came Nigeria, which had been British until then.",
+    "t": 25.64,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-nigeria@2",
+    "how": "pinned",
+    "line": "And on the first of October came Nigeria, which had been British until then.",
+    "t": 27.98,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-year",
+    "how": "pinned",
+    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
+    "t": 30.31,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-year@2",
+    "how": "pinned",
+    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
+    "t": 33.05,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-year@3",
+    "how": "pinned",
+    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
+    "t": 35.78,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, zoom",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20261228-0732",
+    "spec": "map:africa1960-hook",
+    "how": "loop",
+    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
+    "t": 38.51,
+    "creator": "own drawing",
+    "url": "",
+    "shows": "map, fill"
+   }
+  ],
+  "first": "map:africa1960-hook"
  }
 ]

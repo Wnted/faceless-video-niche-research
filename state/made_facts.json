@@ -496,5 +496,27 @@
   },
   "script": "333",
   "created": "2026-12-27T20:31:17.092625+00:00"
+ },
+ {
+  "ep": 24,
+  "title": "The Year 17 African Countries Became Independent #mapsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "the year #|L2",
+   "hook_layout": "2",
+   "caption_look": "2",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "map:africa1960-hook"
+  },
+  "script": "map-africa-1960",
+  "created": "2026-12-28T07:34:52.208131+00:00"
  }
 ]
