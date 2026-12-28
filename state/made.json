@@ -557,5 +557,29 @@
    "first_clip": null
   },
   "created": "2026-12-28T02:23:19.266540+00:00"
+ },
+ {
+  "ep": 30,
+  "title": "Name the Capital: How Many Can You Get? \ud83d\udcdd",
+  "arms": {
+   "category": "Capitals",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Name the Capital: How Many Can You Get?",
+   "ws_loop": "real_test",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet"
+  },
+  "fp": {
+   "title_pattern": "capitals name the|L2",
+   "hook_layout": "Name the Capital: How Many Can You Get?|question_first|real_test",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-28T19:31:16.863233+00:00"
  }
 ]
