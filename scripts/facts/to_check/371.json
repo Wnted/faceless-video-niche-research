@@ -1,0 +1,136 @@
+{
+  "id": "371",
+  "topic": "the human body",
+  "title": "What If You Held In a Sneeze?",
+  "hook": "Holding in a sneeze tore a man's windpipe.",
+  "hook_text": "2 MM HOLE",
+  "pattern": "what_if",
+  "hook_visual": "man pinching nose sneezing",
+  "claim": "A man who stifled a sneeze by pinching his nose and closing his mouth tore a 2 millimeter hole in his windpipe, the first known case of its kind",
+  "lines": [
+    {
+      "text": "He was driving with hay fever. To stop a sneeze, he pinched his nose and closed his mouth.",
+      "visual": "man driving car sneezing",
+      "visual2": "man pinching nose sneezing",
+      "label": "HAY FEVER"
+    },
+    {
+      "text": "With the nose and mouth both shut, the pressure in your upper airways can climb to more than 20 times that of a normal sneeze.",
+      "visual": "trachea anatomy model",
+      "visual2": "person sneezing slow motion",
+      "label": "20X PRESSURE"
+    },
+    {
+      "text": "It tore a 2 millimeter hole in his windpipe, the first known case of its kind. He went home after 48 hours.",
+      "visual": "chest ct scan",
+      "visual2": "hospital bed patient",
+      "label": "2 MM HOLE"
+    },
+    {
+      "text": "In another case, a 34 year old man ruptured the back of his throat the same way. He was fed by tube and stayed seven days.",
+      "visual": "throat anatomy model",
+      "visual2": "hospital feeding tube",
+      "label": "7 DAYS"
+    },
+    {
+      "text": "Seven days is 168 hours. That is three and a half times longer in hospital, for one held sneeze.",
+      "visual": "hospital corridor",
+      "visual2": "clock ticking",
+      "label": "3.5X LONGER"
+    },
+    {
+      "text": "The doctors' advice: never block your nose and mouth at the same time. Let the sneeze out.",
+      "visual": "person sneezing into elbow",
+      "visual2": "tissue box"
+    }
+  ],
+  "insight": {
+    "line": 5,
+    "math": "7 days x 24 = 168 hours; 168 hours / 48 hours = 3.5 times longer in hospital",
+    "also": [],
+    "calc": [
+      {
+        "sum": "7 * 24",
+        "gives": 168,
+        "unit": "hours"
+      },
+      {
+        "sum": "168 / 48",
+        "gives": 3.5,
+        "unit": "times longer"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Live Science, Man tears windpipe from holding sneeze (BMJ Case Reports 2023)",
+      "url": "https://www.livescience.com/health/in-worlds-1st-known-case-man-tears-windpipe-from-holding-sneeze",
+      "lines": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "STV News, Man tore hole in throat trying to stop sneeze in Dundee",
+      "url": "https://news.stv.tv/north/man-taken-to-hospital-after-tearing-hole-in-throat-trying-to-stop-sneeze-in-dundee",
+      "lines": [
+        1,
+        3
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "EurekAlert (BMJ), Don't hold your nose and close your mouth when you sneeze",
+      "url": "https://www.eurekalert.org/news-releases/702031",
+      "lines": [
+        4,
+        6
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "ScienceDaily (BMJ Case Reports 2018), Don't hold your nose and close your mouth when you sneeze",
+      "url": "https://www.sciencedaily.com/releases/2018/01/180115184339.htm",
+      "lines": [
+        4,
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "In the first known case of its kind, a man tore a small hole in his windpipe after attempting to hold in a sneeze."
+    ],
+    "1": [
+      "The odd event occurred while the man was driving his car and experiencing a bout of hay fever.",
+      "He suddenly felt the overwhelming urge to sneeze, but instead of letting the sneeze loose, he stifled it by pinching his nose and closing his mouth."
+    ],
+    "2": [
+      "If during a sneeze, the mouth and nose are both closed, the pressure generated in the upper airways can exceed more than 20 times that which would normally build up during a sneeze."
+    ],
+    "3": [
+      "In the man's case, the pressure was so great that he tore a 0.08 inch by 0.08 inch (2 by 2 millimeter) hole in his windpipe.",
+      "In the first known case of its kind, a man tore a small hole in his windpipe after attempting to hold in a sneeze.",
+      "The patient was discharged home after 48 hours under observation with painkillers and hayfever medication."
+    ],
+    "4": [
+      "Spontaneous rupture of the back of the throat is rare, and usually caused by trauma, or sometimes by vomiting, retching or heavy coughing, so the 34 year old's symptoms initially surprised the emergency care doctors.",
+      "The young man explained that he had developed a popping sensation in his neck which immediately swelled up after he tried to contain a forceful sneeze by pinching his nose and keeping his mouth clamped shut at the same time.",
+      "Because of the risk of serious complications, the man was admitted to hospital, where he was fed by tube and given intravenous antibiotics until the swelling and pain had subsided.",
+      "After seven days he was well enough to be discharged with the advice not to block both nostrils when sneezing in future."
+    ],
+    "5": [],
+    "6": [
+      "\"Halting sneezing via blocking [the] nostrils and mouth is a dangerous manoeuvre, and should be avoided,\" caution the authors."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}

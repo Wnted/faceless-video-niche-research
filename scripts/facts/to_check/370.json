@@ -1,0 +1,110 @@
+{
+  "id": "370",
+  "topic": "the human body",
+  "title": "How Can a Tick Bite Make You Allergic to Meat?",
+  "hook": "A tick bite can make you allergic to meat.",
+  "hook_text": "TICK = NO MEAT",
+  "pattern": "why_question",
+  "hook_visual": "tick on human skin close up",
+  "claim": "The bite of the lone star tick can cause alpha-gal syndrome, an allergy to red meat whose symptoms usually start 3 to 6 hours after eating it",
+  "lines": [
+    {
+      "text": "In the US, the culprit is the lone star tick. Its saliva puts a sugar called alpha gal into your blood.",
+      "visual": "lone star tick close up",
+      "visual2": "tick on human skin close up",
+      "label": "LONE STAR TICK"
+    },
+    {
+      "text": "Your body reacts to it. But beef, pork and lamb contain the same sugar.",
+      "visual": "raw beef steak",
+      "visual2": "pork chops lamb meat",
+      "label": "BEEF, PORK, LAMB"
+    },
+    {
+      "text": "So eating meat later can bring hives, vomiting, even swelling of the airways.",
+      "visual": "hives rash on skin",
+      "visual2": "person holding stomach pain",
+      "label": "HIVES"
+    },
+    {
+      "text": "Most food allergies start within the first hour. This one usually starts 3 to 6 hours later. Eat a burger at 7 pm, and the hives can show up at 1 am.",
+      "visual": "burger on plate",
+      "visual2": "alarm clock at night",
+      "label": "6 HOURS LATER"
+    },
+    {
+      "text": "More tick bites can push the allergy up. Staying bite free can ease it over time.",
+      "visual": "hiker checking legs for ticks",
+      "visual2": "tick on human skin close up"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "7 pm = 19:00; 19 + 6 hours = 25:00 = 1 am the next morning",
+    "also": [],
+    "calc": [
+      {
+        "sum": "19 + 6 - 24",
+        "gives": 1,
+        "unit": "o'clock at night"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "American Society for Microbiology, Alpha-gal Syndrome: When a Tick-Bite Turns to a Meat Allergy",
+      "url": "https://asm.org/articles/2023/december/alpha-gal-syndrome-when-a-tick-bite-turns-to-a-mea",
+      "lines": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "Asthma and Allergy Foundation of America, Alpha-Gal Syndrome",
+      "url": "https://aafa.org/allergies/types-of-allergies/insect-allergy/alpha-gal-syndrome/",
+      "lines": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "It is widely known that tick bites can lead to a variety of infectious diseases, but did you know that tick bites can also trigger allergic reactions to red meat?",
+      "A bite from a tick can cause people to develop an allergy to mammalian meat."
+    ],
+    "1": [
+      "In the U.S., AGS is triggered by the bite of Ambylomma americanum (a.k.a. the lone star tick), which also carries Ehrlichia rickettsia the causitive agent of ehrlichiosis and Rickettsia spp. the causitive agent of Rocky Mountain spotted fever.",
+      "These ticks carry alpha-gal (a sugar).",
+      "When a Lone Star tick, or other identified ticks bite a person, it transfers alpha-gal through its saliva into the person’s bloodstream."
+    ],
+    "2": [
+      "The person’s immune system then reacts to it.",
+      "Red meat, such as beef, pork, and lamb, also contains alpha-gal."
+    ],
+    "3": [
+      "Clinical signs of red meat allergy may range from skin manifestations, such as hives, and abdominal symptoms, like nausea, vomiting, cramps and diarrhea.",
+      "More severe symptoms may include shortness of breath, swelling of the airways and death."
+    ],
+    "4": [
+      "Symptoms commonly start 3-6 hours after the consumption of red meat, such as pork, beef, lamb and other types of mammalian meats.",
+      "This late onset is different from other food allergies, where symptoms usually start within the first hour of consumption.",
+      "Symptoms usually start 3 to 6 hours after eating red meat and may vary from person to person."
+    ],
+    "5": [
+      "A vital part of AGS management is educating patients on the importance of avoiding additional tick bites because continuous exposure may increase IgE titers to alpha-gal, whereas avoiding being bitten may decrease them over time."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "changed": []
+  }
+}

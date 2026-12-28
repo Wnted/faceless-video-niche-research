@@ -1,0 +1,443 @@
+{
+  "id": "033",
+  "order": 1000,
+  "title": "What Your Heart Is Doing Right Now",
+  "topic": "the human body",
+  "style": "scene",
+  "pattern": "journey",
+  "hook_text": "FEEL THAT TAP",
+  "thumb_text": "1% A YEAR",
+  "thumb_subject": "quiz/anatomical_heart",
+  "alt_title": "Most of Your Heart Cells Are Almost as Old as You",
+  "description": "Put two fingers on your wrist and follow one heartbeat: your pulse and what a normal rate is, the lub and dub of the valves, the electrical spark from the sinoatrial node, the two pumps for lungs and body, blood pressure, and why carbon from Cold War bomb tests showed that your heart muscle cells barely renew. Numbers from the NIH (NHLBI, MedlinePlus) and Bergmann et al. in Science.",
+  "tags": [
+    "heart",
+    "how the heart works",
+    "heartbeat",
+    "pulse",
+    "heart rate",
+    "blood pressure",
+    "heart valves",
+    "human body",
+    "anatomy",
+    "heart cells"
+  ],
+  "hook": "Press two fingers on the inside of your wrist, just below your thumb. Hold still. Feel that soft tapping? That is your heart, a muscle about the size of your fist, pumping blood through your body. Here is what it is doing, right now, with every beat.",
+  "insight": {
+    "chapter": 1,
+    "line": 10,
+    "math": "70 beats per minute x 60 minutes x 24 hours = 100,800 beats a day = about one hundred thousand"
+  },
+  "sources": [
+    "NIH NHLBI, How the Heart Beats: https://www.nhlbi.nih.gov/health/heart/heart-beats",
+    "NIH NHLBI, How Blood Flows Through the Heart: https://www.nhlbi.nih.gov/health/heart/blood-flow",
+    "NIH NHLBI, Heart Anatomy: https://www.nhlbi.nih.gov/health/heart/anatomy",
+    "NIH NHLBI, What Is the Heart?: https://www.nhlbi.nih.gov/health/heart",
+    "NIH MedlinePlus, Pulse: https://medlineplus.gov/ency/article/003399.htm",
+    "NIH NHLBI, How the Lungs Work: https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+    "Bergmann et al. 2009, Science: Evidence for cardiomyocyte renewal in humans (PMC): https://pmc.ncbi.nlm.nih.gov/articles/PMC2991140/"
+  ],
+  "evidence": [
+    {
+      "at": "hook, 1/1, 1/3, 1/9, 2/1, 2/2, 2/11, 2/12, 2/13, 3/1, 3/2, 3/3, 3/4, 3/5, 3/6, 3/7, 3/8, 3/9, 3/10, 3/11, 3/12, 3/13, 4/13, 4/14, 4/15, 5/12",
+      "url": "https://www.nhlbi.nih.gov/health/heart/heart-beats",
+      "access": "opened"
+    },
+    {
+      "at": "1/2, 2/3, 2/4, 2/5, 2/6, 2/7, 2/8, 4/16",
+      "url": "https://www.nhlbi.nih.gov/health/heart/anatomy",
+      "access": "opened"
+    },
+    {
+      "at": "1/2, 4/5, 4/6",
+      "url": "https://www.nhlbi.nih.gov/health/lungs/respiratory-system",
+      "access": "opened"
+    },
+    {
+      "at": "1/3, 1/4, 1/5, 1/6, 1/7, 1/8",
+      "url": "https://medlineplus.gov/ency/article/003399.htm",
+      "access": "opened"
+    },
+    {
+      "at": "2/9, 2/10, 2/13, 2/14, 4/1, 4/2, 4/3, 4/4, 4/7, 4/8, 4/9, 4/10, 4/11, 4/12",
+      "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+      "access": "opened"
+    },
+    {
+      "at": "hook, 3/11, 4/1, 4/4",
+      "url": "https://www.nhlbi.nih.gov/health/heart",
+      "access": "opened"
+    },
+    {
+      "at": "5/1, 5/2, 5/3, 5/4, 5/5, 5/6, 5/7, 5/8, 5/9, 5/10, 5/11, 5/12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2991140/",
+      "access": "opened"
+    },
+    {
+      "at": "1/10, 5/13",
+      "calc": "70 x 60 x 24 = 100,800 beats a day, about one hundred thousand"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-28",
+    "pass": 1,
+    "note": "Written by writer run 52376017119. Every page was opened with src/fact_pages.py. 2/2 and 3/1 are plain summaries of the NHLBI heartbeat page; 5/9 combines 'no increase in the number of cardiomyocytes after the postnatal period' with 'less than 50% exchanged'."
+  },
+  "chapters": [
+    {
+      "heading": "The tap under your fingers",
+      "lines": [
+        {
+          "text": "That tap is your pulse. It is the rate your heart beats, also called your heart rate.",
+          "visual": "fingers on wrist pulse",
+          "visual2": "heart rate monitor screen"
+        },
+        {
+          "text": "Your heart sits in the center of your chest, near your lungs. It takes up some space on the left, which is why your left lung is slightly smaller than your right.",
+          "visual": "chest anatomy model",
+          "visual2": "human lungs animation"
+        },
+        {
+          "text": "To measure it, count the taps for thirty seconds, then double the number.",
+          "visual": "stopwatch close up",
+          "visual2": "fingers on wrist pulse"
+        },
+        {
+          "text": "Short on time? Count for fifteen seconds and multiply by four. That is usually accurate too.",
+          "visual": "stopwatch close up",
+          "visual2": "fingers on wrist pulse"
+        },
+        {
+          "text": "For adults, and for children from ten years old, a normal resting rate is sixty to one hundred beats per minute.",
+          "visual": "person resting on sofa",
+          "visual2": "heart rate monitor screen"
+        },
+        {
+          "text": "Well trained athletes often sit lower, at forty to sixty.",
+          "visual": "marathon runner",
+          "visual2": "athlete resting after run"
+        },
+        {
+          "text": "Newborn babies run much faster. Theirs can beat anywhere from seventy to one hundred ninety times a minute.",
+          "visual": "newborn baby sleeping",
+          "visual2": "baby heartbeat monitor"
+        },
+        {
+          "text": "Toddlers between one and two years old sit at eighty to one hundred thirty.",
+          "visual": "toddler playing",
+          "visual2": "child heartbeat monitor"
+        },
+        {
+          "text": "When you climb stairs or run, the rate speeds up, because your muscles need more oxygen.",
+          "visual": "person running up stairs",
+          "visual2": "jogger in park"
+        },
+        {
+          "text": "Take a calm seventy beats a minute. Sixty minutes in an hour, twenty four hours in a day. That is about one hundred thousand beats every day, and you felt almost none of them.",
+          "visual": "anatomical heart model",
+          "visual2": "clock ticking"
+        }
+      ]
+    },
+    {
+      "heading": "Lub, then dub",
+      "lines": [
+        {
+          "text": "Now listen instead of feel. With an ear on someone's chest, you hear two sounds. Lub, dub.",
+          "visual": "doctor stethoscope chest",
+          "visual2": "stethoscope close up"
+        },
+        {
+          "text": "Each heartbeat is a squeeze of the heart's chambers, and those two sounds are valves snapping shut.",
+          "visual": "anatomical heart model",
+          "visual2": "heart valve animation"
+        },
+        {
+          "text": "Your heart has four hollow chambers, wrapped in muscle.",
+          "visual": "heart cross section",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "Those chambers are lined on the inside by a thin layer called the endocardium. It also forms the surface of the valves.",
+          "visual": "heart cross section",
+          "visual2": "heart valve close up"
+        },
+        {
+          "text": "The thick middle layer is the myocardium. It is the muscle that lets the chambers contract and relax.",
+          "visual": "heart muscle cells microscope",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "The two upper chambers are the atria. They collect blood as it flows in.",
+          "visual": "heart atria animation",
+          "visual2": "blood flow animation"
+        },
+        {
+          "text": "The two lower chambers are the ventricles. They pump blood out of the heart.",
+          "visual": "heart ventricles animation",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "A wall of tissue called the septum divides the right side from the left.",
+          "visual": "heart cross section",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "Between the chambers sit valves, made of flaps called cusps or leaflets.",
+          "visual": "heart valve animation",
+          "visual2": "heart valve close up"
+        },
+        {
+          "text": "The flaps open to let blood out of a chamber, and close so the chamber can refill.",
+          "visual": "heart valve animation",
+          "visual2": "blood flow animation"
+        },
+        {
+          "text": "After the atria push blood down into the ventricles, the valves between them close. That is the lub.",
+          "visual": "heart atria animation",
+          "visual2": "stethoscope close up"
+        },
+        {
+          "text": "Then the ventricles squeeze blood out of the heart, and the aortic and pulmonary valves close behind it. That is the dub.",
+          "visual": "heart ventricles animation",
+          "visual2": "doctor stethoscope chest"
+        },
+        {
+          "text": "So the sound of your heart is not the muscle itself. It is valves stopping blood from flowing backward.",
+          "visual": "heart valve close up",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "When valves fail, blood can leak backward, or flow too slowly through the heart. That is heart valve disease.",
+          "visual": "doctor stethoscope chest",
+          "visual2": "heart valve animation"
+        }
+      ]
+    },
+    {
+      "heading": "The spark that starts every beat",
+      "lines": [
+        {
+          "text": "But what tells the muscle to squeeze? The command does not come from your thoughts. It starts inside the heart.",
+          "visual": "anatomical heart model",
+          "visual2": "electric spark close up"
+        },
+        {
+          "text": "Electrical signals are what make muscles contract. Your heart simply makes its own.",
+          "visual": "electric spark close up",
+          "visual2": "ecg heartbeat line"
+        },
+        {
+          "text": "Your heart has its own electrical system, called the cardiac conduction system. It controls the rate and the rhythm.",
+          "visual": "ecg heartbeat line",
+          "visual2": "heart electrical animation"
+        },
+        {
+          "text": "Every beat begins in a small group of pacemaker cells, in a spot called the sinoatrial node, in the right atrium.",
+          "visual": "heart electrical animation",
+          "visual2": "heart atria animation"
+        },
+        {
+          "text": "The signal travels through the upper chambers, and they pump blood down into the lower ones.",
+          "visual": "heart atria animation",
+          "visual2": "blood flow animation"
+        },
+        {
+          "text": "Then it reaches a second group of pacemaker cells, the atrioventricular node, between the upper and lower chambers.",
+          "visual": "heart electrical animation",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "Here the signal slows down slightly. That short pause gives the ventricles time to finish filling with blood.",
+          "visual": "heart ventricles animation",
+          "visual2": "hourglass sand"
+        },
+        {
+          "text": "Then the signal travels along the walls of the ventricles, and they contract, pumping blood out of your heart.",
+          "visual": "heart ventricles animation",
+          "visual2": "ecg heartbeat line"
+        },
+        {
+          "text": "The ventricles relax, and the whole process starts again at the sinoatrial node.",
+          "visual": "ecg monitor hospital",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "With every beat, the signal runs from the top of the heart to the bottom.",
+          "visual": "heart electrical animation",
+          "visual2": "ecg heartbeat line"
+        },
+        {
+          "text": "Your heart keeps its own time, but it still listens. Signals from your nervous system and hormones from your endocrine system change how fast and how hard it beats. That is how it adapts when your body needs more oxygen.",
+          "visual": "nervous system anatomy",
+          "visual2": "person running up stairs"
+        },
+        {
+          "text": "When this wiring misfires, the rhythm can turn irregular. One of the most common kinds is called atrial fibrillation.",
+          "visual": "ecg monitor hospital",
+          "visual2": "doctor reading ecg"
+        },
+        {
+          "text": "Other problems, called conduction disorders, happen when the signals do not start properly, or do not travel properly through the heart.",
+          "visual": "doctor reading ecg",
+          "visual2": "heart electrical animation"
+        }
+      ]
+    },
+    {
+      "heading": "Two pumps in one fist",
+      "lines": [
+        {
+          "text": "Your heart is about the size of your fist, but it is really two pumps, side by side.",
+          "visual": "clenched fist",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "The right side handles used blood. Oxygen poor blood from your body arrives through two large veins, the superior and inferior vena cava.",
+          "visual": "blood vessels animation",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "It enters the right atrium, goes to the right ventricle, and is pumped to your lungs.",
+          "visual": "heart atria animation",
+          "visual2": "human lungs animation"
+        },
+        {
+          "text": "Your lungs add oxygen to your blood. Your blood also carries carbon dioxide to your lungs, so you can breathe it out.",
+          "visual": "human lungs animation",
+          "visual2": "person breathing out cold air"
+        },
+        {
+          "text": "Inside the lungs, the air reaches tiny sacs called alveoli. Your lungs have about one hundred fifty million of them.",
+          "visual": "lung alveoli animation",
+          "visual2": "human lungs animation"
+        },
+        {
+          "text": "Each sac is wrapped in a mesh of tiny blood vessels called capillaries. There, oxygen moves from the air into your blood.",
+          "visual": "capillaries animation",
+          "visual2": "lung alveoli animation"
+        },
+        {
+          "text": "The oxygen rich blood returns to the left side of your heart, through the pulmonary veins.",
+          "visual": "blood flow animation",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "The left ventricle makes the high pressure needed to pump blood to your whole body.",
+          "visual": "heart ventricles animation",
+          "visual2": "blood vessels animation"
+        },
+        {
+          "text": "The blood leaves through a large artery called the aorta.",
+          "visual": "aorta anatomy model",
+          "visual2": "blood flow animation"
+        },
+        {
+          "text": "And the heart feeds itself too. Its coronary arteries branch off the aorta, so its own muscle gets oxygen rich blood.",
+          "visual": "coronary arteries animation",
+          "visual2": "anatomical heart model"
+        },
+        {
+          "text": "The right coronary artery supplies the right atrium and parts of both ventricles. The left one feeds the left side, and the septum.",
+          "visual": "coronary arteries animation",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "Then the coronary veins carry the used blood from the heart muscle back to the right atrium, ready for the lungs.",
+          "visual": "blood vessels animation",
+          "visual2": "heart atria animation"
+        },
+        {
+          "text": "When the ventricles pump, the pressure on your arteries is highest. That is the systolic number.",
+          "visual": "blood pressure cuff",
+          "visual2": "blood pressure monitor"
+        },
+        {
+          "text": "Between beats, while the heart refills, the pressure is lowest. That is the diastolic number.",
+          "visual": "blood pressure monitor",
+          "visual2": "heart valve animation"
+        },
+        {
+          "text": "For most adults, healthy blood pressure is usually less than one hundred twenty over eighty.",
+          "visual": "blood pressure cuff",
+          "visual2": "doctor with patient"
+        },
+        {
+          "text": "Around it all is a sac called the pericardium. A little fluid between its layers reduces the friction of every beat.",
+          "visual": "heart cross section",
+          "visual2": "anatomical heart model"
+        }
+      ]
+    },
+    {
+      "heading": "A muscle almost as old as you",
+      "lines": [
+        {
+          "text": "Here is the strangest part. For a long time, scientists could not tell if we keep the heart muscle cells we are born with, or make new ones later.",
+          "visual": "microscope lab scientist",
+          "visual2": "heart muscle cells microscope"
+        },
+        {
+          "text": "The answer came from the Cold War. Nuclear bomb tests made extra carbon fourteen, and it ended up in the DNA of cells made at that time.",
+          "visual": "nuclear test mushroom cloud",
+          "visual2": "dna strand animation"
+        },
+        {
+          "text": "So that carbon works like a date stamp. Researchers used it to work out the age of heart muscle cells in people.",
+          "visual": "dna strand animation",
+          "visual2": "lab test tubes"
+        },
+        {
+          "text": "They found that heart muscle cells do renew, but slowly.",
+          "visual": "heart muscle cells microscope",
+          "visual2": "microscope lab scientist"
+        },
+        {
+          "text": "At age twenty, about one percent of them turn over each year. By age seventy five, it is only about zero point three percent.",
+          "visual": "elderly person walking",
+          "visual2": "young adult jogging"
+        },
+        {
+          "text": "Less than half of your heart muscle cells are exchanged during a normal lifespan.",
+          "visual": "anatomical heart model",
+          "visual2": "old photo album"
+        },
+        {
+          "text": "And after the first months of life, the number of these cells does not go up. It slowly goes down with age.",
+          "visual": "newborn baby sleeping",
+          "visual2": "elderly person walking"
+        },
+        {
+          "text": "About a quarter of these cells even carry two nuclei at birth, and that share stays the same for the rest of your life.",
+          "visual": "heart muscle cells microscope",
+          "visual2": "cell nucleus microscope"
+        },
+        {
+          "text": "Heart muscle cells make up only about a fifth of all the cells in the heart muscle. The rest are other kinds of cells.",
+          "visual": "heart muscle cells microscope",
+          "visual2": "heart cross section"
+        },
+        {
+          "text": "That slow pace matters. When the heart muscle is damaged, it often leads to heart failure, because the lost cells are not replaced fast enough.",
+          "visual": "hospital cardiac ward",
+          "visual2": "ecg monitor hospital"
+        },
+        {
+          "text": "But if the adult heart can make some new muscle cells at all, researchers hope to find ways to boost that process one day.",
+          "visual": "microscope lab scientist",
+          "visual2": "heart muscle cells microscope"
+        },
+        {
+          "text": "So put your fingers back on your wrist. Many of the cells making that tap have been working for you since you were a baby.",
+          "visual": "fingers on wrist pulse",
+          "visual2": "newborn baby sleeping"
+        },
+        {
+          "text": "They will keep going tonight, while you sleep, about a hundred thousand times a day.",
+          "visual": "person sleeping in bed",
+          "visual2": "anatomical heart model"
+        }
+      ]
+    }
+  ]
+}
