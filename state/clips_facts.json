@@ -95,162 +95,23 @@
   "id": "facts-20261224-2112",
   "script": "map-australia-moon",
   "created": "2026-12-24T21:14:39+00:00",
-  "clips": [
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-hook",
-    "how": "pinned",
-    "line": "Australia is wider than the Moon.",
-    "t": 0.0,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-slide",
-    "how": "pinned",
-    "line": "Put the Moon on the map at the same scale. The coast sticks out on both sides.",
-    "t": 2.08,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-width",
-    "how": "pinned",
-    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
-    "t": 6.22,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, route"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-width@2",
-    "how": "pinned",
-    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
-    "t": 8.15,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, route"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-width@3",
-    "how": "pinned",
-    "line": "Coast to coast, Australia is almost 2,500 miles wide. Let's draw that line.",
-    "t": 10.08,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, route"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-gap",
-    "how": "pinned",
-    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
-    "t": 12.01,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-gap@2",
-    "how": "pinned",
-    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
-    "t": 14.57,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-gap@3",
-    "how": "pinned",
-    "line": "The Moon is 2,160 miles across. That is more than 300 miles less, and less than a third of the width of Earth.",
-    "t": 17.14,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-area",
-    "how": "pinned",
-    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
-    "t": 19.71,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-area@2",
-    "how": "pinned",
-    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
-    "t": 21.42,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-area@3",
-    "how": "pinned",
-    "line": "But the Moon is a ball. Peel off its surface, and it would cover Australia almost five times.",
-    "t": 23.13,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-far",
-    "how": "pinned",
-    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
-    "t": 24.84,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-far@2",
-    "how": "pinned",
-    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
-    "t": 26.89,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-far@3",
-    "how": "pinned",
-    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
-    "t": 28.94,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261224-2112",
-    "spec": "map:moon-hook",
-    "how": "loop",
-    "line": "And it only looks small because it is 238,855 miles away on average. Thirty Earths would fit in the gap.",
-    "t": 31.0,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, size"
-   }
-  ],
-  "first": "map:moon-hook"
+  "first": "map:moon-hook",
+  "ids": [
+   "map:moon-hook",
+   "map:moon-slide",
+   "map:moon-width",
+   "map:moon-width@2",
+   "map:moon-width@3",
+   "map:moon-gap",
+   "map:moon-gap@2",
+   "map:moon-gap@3",
+   "map:moon-area",
+   "map:moon-area@2",
+   "map:moon-area@3",
+   "map:moon-far",
+   "map:moon-far@2",
+   "map:moon-far@3"
+  ]
  },
  {
   "id": "facts-20261225-0642",
@@ -11498,5 +11359,153 @@
    }
   ],
   "first": "map:california-island-hook"
+ },
+ {
+  "id": "facts-20261229-2126",
+  "script": "334",
+  "created": "2026-12-29T21:27:51+00:00",
+  "clips": [
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:211787",
+    "how": "pinned",
+    "line": "A neutron star can show you its far side.",
+    "t": 0.0,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-211787/",
+    "shows": "space, neutron star, pulsar, star, universe, cosmos, astronomy, astrophysics, magnetic fie"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:379155",
+    "how": "pinned",
+    "line": "It's a dead star the size of a city. Its gravity is so strong that light from the back bends around to the front.",
+    "t": 2.62,
+    "creator": "CosmicVoyage",
+    "url": "https://pixabay.com/videos/id-379155/",
+    "shows": "neutron star, star, space, astronomy, universe, cosmos, celestial body, sphere, rotation, "
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:192906",
+    "how": "pinned",
+    "line": "It's a dead star the size of a city. Its gravity is so strong that light from the back bends around to the front.",
+    "t": 4.89,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-192906/",
+    "shows": "pulsar, neutron star, space, universe, cosmos, nebula, star, starfield, beam, radiation, l"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:208281",
+    "how": "pinned",
+    "line": "It's a dead star the size of a city. Its gravity is so strong that light from the back bends around to the front.",
+    "t": 7.16,
+    "creator": "36784583",
+    "url": "https://pixabay.com/videos/id-208281/",
+    "shows": "neutron star, pulsar, star, accretion disk, space, cosmos, universe, astrophysics, astrono"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:174453",
+    "how": "pinned",
+    "line": "When two of these stars crash, the blast is thought to make gold, and platinum too.",
+    "t": 9.43,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-174453/",
+    "shows": "space, universe, star, explosion, flash, starburst, nebula, galaxy, cosmic, particle, ligh"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:69279",
+    "how": "pinned",
+    "line": "When two of these stars crash, the blast is thought to make gold, and platinum too.",
+    "t": 11.13,
+    "creator": "motionstock",
+    "url": "https://pixabay.com/videos/id-69279/",
+    "shows": "gold, gold bar, bullion, ingot, precious metal, fine gold, gold reserve, stack, close-up, "
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:277099",
+    "how": "pinned",
+    "line": "When two of these stars crash, the blast is thought to make gold, and platinum too.",
+    "t": 12.82,
+    "creator": "fspik",
+    "url": "https://pixabay.com/videos/id-277099/",
+    "shows": "gold bar, bullion, gold, precious metal, ingot, wealth, investment, finance, savings, asse"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:4974",
+    "how": "pinned",
+    "line": "A neutron star's atmosphere is usually just a few inches thick, or less.",
+    "t": 14.51,
+    "creator": "klimkin",
+    "url": "https://pixabay.com/videos/id-4974/",
+    "shows": "wood, drilling, drill bit, spade bit, measuring, ruler, pencil, marking, hole, woodworking"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:131327",
+    "how": "pinned",
+    "line": "A neutron star's atmosphere is usually just a few inches thick, or less.",
+    "t": 16.13,
+    "creator": "7844028",
+    "url": "https://pixabay.com/videos/id-131327/",
+    "shows": "pulsar, neutron-star, star, space, astronomy, cosmic, celestial, radiation, beam, jet, glo"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:4973",
+    "how": "pinned",
+    "line": "A neutron star's atmosphere is usually just a few inches thick, or less.",
+    "t": 17.76,
+    "creator": "klimkin",
+    "url": "https://pixabay.com/videos/id-4973/",
+    "shows": "woodworking, carpenter, wood, wooden plank, jigsaw, power saw, cutting, sawing, pencil, ma"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:179780",
+    "how": "pinned",
+    "line": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+    "t": 19.38,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-179780/",
+    "shows": "radio telescope, radio telescope array, radio astronomy, antenna, dish antenna, observator"
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:348708",
+    "how": "pinned",
+    "line": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+    "t": 21.31,
+    "creator": "AdisResic",
+    "url": "https://pixabay.com/videos/id-348708/",
+    "shows": "neutron star, pulsar, space, astronomy, astrophysics, cosmos, celestial body, blue light, "
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:179775",
+    "how": "pinned",
+    "line": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+    "t": 23.23,
+    "creator": "Matthias_Groeneveld",
+    "url": "https://pixabay.com/videos/id-179775/",
+    "shows": "radio telescope, radio astronomy, antenna, dish antenna, observatory, astronomy, science, "
+   },
+   {
+    "part": "facts-20261229-2126",
+    "spec": "pb:211787",
+    "how": "loop",
+    "line": "And the first one we found beeped so steadily, about 65,000 times a day, that it got the nickname Little Green Men.",
+    "t": 25.16,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-211787/",
+    "shows": "space, neutron star, pulsar, star, universe, cosmos, astronomy, astrophysics, magnetic fie"
+   }
+  ],
+  "first": "pb:211787"
  }
 ]

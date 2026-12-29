@@ -563,5 +563,30 @@
   },
   "script": "map-california-island",
   "created": "2026-12-29T08:11:18.293899+00:00"
+ },
+ {
+  "ep": 27,
+  "title": "Why You Can See the Back of a Neutron Star #spacefacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "on",
+   "cap_size": "big",
+   "visual_3d": "off",
+   "pinned": "yes",
+   "opening": "std"
+  },
+  "fp": {
+   "title_pattern": "why you can|L2",
+   "hook_layout": "1",
+   "caption_look": "2+labels",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "pb:211787"
+  },
+  "script": "334",
+  "created": "2026-12-29T21:27:53.877300+00:00"
  }
 ]
