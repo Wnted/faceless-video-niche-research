@@ -56,8 +56,9 @@ def test_recency_respected_and_fallback():
 
 def test_new_year_in_season_only():
     for day in (dt.date(2026, 12, 26), dt.date(2026, 12, 31), dt.date(2027, 1, 2)):
-        c = _draws(day)
-        assert c.most_common(1)[0][0] in ("new_year", "christmas") and c["new_year"] > 60, (day, c.most_common(3))
+        c = _draws(day, n=6000)   # same limit of 6 %, more draws: the true share on 26 December is 6.9 %, and 1000 draws miss by 0.8 points either way
+        assert c.most_common(1)[0][0] in ("new_year", "christmas") and c["new_year"] > 360, (day, c.most_common(3))
+        assert _expected(day)["new_year"] > .068, day   # exact, no chance in it: new packs may not push the season out
     for day in (DEC20, dt.date(2026, 12, 25), dt.date(2027, 1, 3), dt.date(2027, 6, 1)):
         assert _draws(day)["new_year"] == 0, day
 

@@ -6,7 +6,7 @@ Cheap to render: the page (paper, questions, highlight version) is drawn once; t
 n + 1 cached base pages; per frame only the current row's highlight, the writing, the ring, the score and the pen are
 pasted. Audio reuses render.master_audio (voice chain, sidechain-ducked bed, 2-pass loudnorm).
 """
-import contextlib, json, math, random, re, subprocess, tempfile, time
+import contextlib, functools, json, math, random, re, subprocess, tempfile, time
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
@@ -860,9 +860,8 @@ PACK_PRIOR = {"bible": 0.8, "only_true_2000s_kids": 0.8, "only_true_90s_kids": 0
               "emoji_food": 0.5, "emoji_sports": 0.5, "emoji_jobs": 0.5, "emoji_books": 0.5, "emoji_sayings": 0.5, "emoji_animals": 0.5}
 # The six emoji packs of 2026-12-26 are not in the list: no views of their own yet, so they get PRIOR_OTHER and take little from the season packs.
 PRIOR_OTHER = 0.2
-CHRISTMAS_W = 1.65   # Dec 1-26 only; 0 (never picked) the rest of the year
-NEW_YEAR_W = 1.65    # Dec 26-Jan 2 only ("new years eve trivia" search peak); never picked the rest of the year
-SEASONAL_W = {"christmas": CHRISTMAS_W, "new_year": NEW_YEAR_W}
+SEASON_SHARE = 1.65 / 16.1   # each season pack weighs this part of all other packs together (1.65 when they weighed 16.1), so that new packs do not push the season out: four new ones did on 2026-12-29
+SEASONAL = ("christmas", "new_year")   # Christmas Dec 1-26, New Year Dec 26-Jan 2 ("new years eve trivia" search peak); never picked the rest of the year
 UNIFORM_P = 0.25    # share of picks that ignore the prior (still in-season + not recent)
 
 
@@ -885,7 +884,13 @@ def _in_season(pack, today):
 
 
 def _weight(pack):
-    return SEASONAL_W.get(pack.get("id")) or PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
+    if pack.get("id") in SEASONAL: return _season_weight()
+    return PACK_PRIOR.get(pack.get("id"), PRIOR_OTHER)
+
+
+@functools.lru_cache(maxsize=1)
+def _season_weight():
+    return SEASON_SHARE * sum(PACK_PRIOR.get(p["id"], PRIOR_OTHER) for p in load_packs() if p["id"] not in SEASONAL)
 
 
 def find_pack(pid):
