@@ -80,8 +80,8 @@ def sleep(now):
 
 def quizzes(now):
     """(themes, pub): the long quiz calendar walked once, with the real choice of questions on a copy of what was used (a pub quiz and a themed quiz
-    share one bank). Long quizzes never stop: without a theme of our own they take questions from a free website, so
-    "empty" is the first day a quiz needs that website: no theme is left, or it is the turn of a "long" episode, which always asks there."""
+    share one bank). The long arm draws from our own bank too; when 8 x 12 questions are not left it falls back to a
+    standard themed episode, and only when no theme is left does the quiz need questions from a free website."""
     import long_uploads, longform_quiz as LQ, pub_quiz as P, questions as Q, quiz_theme as QT
     made = list(_json("state/made_quiz_native.json", [])); long_ok = long_uploads.allowed("quiz"); used, bank = P.load_used(), Q.used_original()
     keys = lambda rounds: {Q._key(r["q"]) for rd in rounds for r in rd["rows"] if rd["key"] in ("quick", "truth", "final")}
@@ -96,9 +96,18 @@ def quizzes(now):
             used |= {r["key"] for rd in rounds for r in rd["rows"]}; bank |= keys(rounds); pub[0] += 1; arm = P.KIND
         elif season: made.append({"created": t.isoformat(), "arms": {"lq_len": season}, "special": LQ.SEASON_SPECS[season]["tag"](t)}); continue
         elif not (ep % 3 == 0 or ep % 6 == 4 or ep % 12 == 7) and not themes[1]:   # else a worksheet or picture episode: made from pictures, never empty
-            ready = [] if long_ok and ep % 2 == 0 else QT.next_themes(bank)
-            if not ready: themes[1] = t
-            else: bank |= {Q._key(q["q"]) for r in QT.pick_rounds(ready[0], random.Random(ep), used=bank) for q in r["qs"]}; themes[0] += 1
+            own = None
+            if long_ok and ep % 2 == 0:
+                try:
+                    own = LQ.own_mixed_rounds(random.Random(f"long:{ep}"), LQ.LENGTHS["long"]["rounds"], LQ.LENGTHS["long"]["per_round"], used=bank)
+                except RuntimeError:
+                    own = None
+            if own is not None:
+                bank |= {Q._key(q["q"]) for _, qs in own for q in qs}; themes[0] += 1; arm = "long"
+            else:
+                ready = QT.next_themes(bank)
+                if not ready: themes[1] = t
+                else: bank |= {Q._key(q["q"]) for r in QT.pick_rounds(ready[0], random.Random(ep), used=bank) for q in r["qs"]}; themes[0] += 1
         made.append({"created": t.isoformat(), "arms": {"lq_len": arm}})
         if themes[1] and pub[1]: break
     return tuple(themes), tuple(pub)

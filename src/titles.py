@@ -7,8 +7,7 @@ import learn
 QUIZ = {"easyhard": "{theme} Quiz: {n} Questions and Answers{span}",  # default. {span} = EASY_HARD: true, the rounds follow quiz_theme.CURVE
         "canyou": "{theme} Quiz: Can You Score {g} of {p} Points?",
         "howmuch": "How Much Do You Know About {about}? {n} Question Quiz"}
-# The old mixed episode (the bank has no unused theme left, or the long arm). It keeps the questions' source difficulty, so it
-# never says "easy to hard".
+# The mixed episode (no whole theme is left, or the own-question long arm). Its titles never claim "easy to hard".
 QUIZ_MIX = {"mix": "Mixed Trivia Quiz: {n} Questions With Answers",
             "mixcan": "Mixed Trivia Quiz: Can You Get {g} of {n} Right?"}
 # Facts (2026-12-20, docs/winners.md): curiosity question about one concrete thing / topic titles, no "sound fake" or

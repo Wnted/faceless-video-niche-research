@@ -255,10 +255,10 @@ def test_a_bank_with_three_themes_uses_those(monkeypatch, tmp_path):
     assert QT.next_themes() == ["Animals", "World Geography", "The Human Body"]  # Food has one question: not yet
 
 
-def _main(monkeypatch, tmp_path, *args):
+def _main(monkeypatch, tmp_path, *args, length="std"):
     import learn, make_video
     monkeypatch.setattr(make_video, "tts_factory", lambda sp: voice); monkeypatch.setattr(learn, "sp", lambda *a: tmp_path / "made.json")
-    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", "std", "--special", "none", *args])
+    monkeypatch.setattr(sys, "argv", ["x", "--out", str(tmp_path), "--seed", "5", "--len", length, "--special", "none", *args])
     L.main()
     return [json.loads(p.read_text(encoding="utf-8")) for p in tmp_path.glob("longquiz-*.json")]
 
@@ -281,6 +281,39 @@ def test_main_makes_the_themed_episode(monkeypatch, tmp_path, style):
     assert meta["arms"]["quiz_theme"] == "bible" and meta["arms"]["thumb_style"] == style
     assert Image.open(tmp_path / meta["thumbnail"]).size == (1280, 720)
     assert len(Q.used_original()) == 50 and Q.load_used() == set() and QT.next_themes()[0] == "Animals" and len(built) == 1
+
+
+def test_own_long_mixed_rounds_use_the_own_bank_and_keep_themes():
+    rounds = L.own_mixed_rounds(random.Random("long:1"), 8, 12, used=set())
+    qs = [q for _, r in rounds for q in r]
+    assert len(rounds) == 8 and all(len(r) == 12 for _, r in rounds) and len({q["id"] for q in qs}) == 96
+    assert all(sum(q["difficulty"] == d for q in r) == n for _, r in rounds for d, n in (("easy", 5), ("medium", 5), ("hard", 2)))
+    assert all([q["difficulty"] for q in r] == sorted((q["difficulty"] for q in r), key=RANK.get) for _, r in rounds)
+    assert len({q["theme"] for q in qs}) <= 3  # only as many themes as the 96 questions need are touched
+
+
+def test_main_long_arm_uses_own_questions(monkeypatch, tmp_path):
+    built = []
+    monkeypatch.setattr(QT, "build", lambda *a, **k: pytest.fail("built the themed quiz"))
+    monkeypatch.setattr(L, "build", lambda rounds, *a, **k: built.append(rounds) or (1200, [(0, "Round 1: Warm-Up")]))
+    monkeypatch.setattr(Q, "pick", lambda *a: pytest.fail("asked OpenTDB"))
+    monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
+    meta, = _main(monkeypatch, tmp_path, length="long")
+    assert meta["arms"]["lq_len"] == "long" and meta["title"].startswith("Mixed Trivia Quiz")
+    assert "Open Trivia" not in meta["description"] and "own quiz bank" in meta["description"]
+    assert len(meta["rounds"]) == 8 and len(meta["question_ids"]) == 96
+    assert len(Q.used_original()) == 96 and Q.load_used() == set()
+    assert len(built[0]) == 8 and all(len(r) == 12 for _, r in built[0])
+
+
+def test_long_arm_falls_back_to_a_theme_when_the_bank_is_short(monkeypatch, tmp_path):
+    def short(*a, **k): raise RuntimeError("own bank short")
+    monkeypatch.setattr(L, "own_mixed_rounds", short)
+    monkeypatch.setattr(QT, "build", lambda rounds, theme, *a, **k: (700, [(0, "Round 1: Warm-Up")]))
+    monkeypatch.setattr(Q, "pick", lambda *a: pytest.fail("asked OpenTDB"))
+    monkeypatch.setattr(titles.learn, "choose", lambda o, rng, channel=None: {k: v[0] for k, v in o.items()})
+    meta, = _main(monkeypatch, tmp_path, length="long")
+    assert meta["arms"]["lq_len"] == "std" and meta["arms"]["quiz_theme"] == "bible"
 
 
 def test_asking_for_a_theme_wins_over_the_picture_turn(monkeypatch, tmp_path):

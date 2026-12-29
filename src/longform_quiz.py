@@ -1,5 +1,7 @@
 """Native weekly long-form 16:9 trivia quiz. The standard English episode is one theme from our own bank (src/quiz_theme.py, ~13 min);
 when no theme has enough unused questions it is the old mixed one: 50 questions in 5 category rounds (~10-12 min).
+The "long" arm (8 rounds x 12, 19-25 min) also uses our own bank (own_mixed_rounds) and keeps whole themes for standard episodes;
+when the own bank cannot fill it, it falls back to a standard episode.
 Seasons (SEASONS, UTC, once each): Christmas Nov 15-Dec 24 (data/christmas_trivia.json), New Year's Eve Dec 21-Jan 1
 after Christmas is made (data/newyear_trivia.json), Super Bowl Jan 10-Feb 14 (data/superbowl_trivia.json), then
 Valentine's Jan 10-Feb 14 (data/valentines_trivia.json), St. Patrick's Feb 15-Mar 17 (data/stpatricks_trivia.json),
@@ -209,6 +211,52 @@ def scale_tiers(tiers, n):
 # lq_len arm (watch hours): "std" = 50 questions 8:30-12:00; "long" = ~100 questions, 19-25 min.
 LENGTHS = {"std": dict(rounds=5, per_round=10, min_sec=510, max_sec=720),
            "long": dict(rounds=8, per_round=12, min_sec=1140, max_sec=1500)}
+OWN_MIX_NAMES = ["Warm-Up", "Mixed Bag", "Quick Fire", "Grab Bag", "Brain Stretch", "Pot Luck", "Quiz Mix", "Final Round"]
+
+
+def own_mixed_rounds(rng, n_rounds=8, per_round=12, used=None):
+    """[(round name, [questions])] for the long/mixed episode from data/original_trivia.json.
+    Takes unused questions from themes that cannot make a full themed episode first, then one full theme at a time,
+    so as many whole themes as possible stay for the standard episodes. Every round runs easy -> medium -> hard.
+    Raises RuntimeError when the bank cannot fill the run (the caller falls back to a standard episode)."""
+    import quiz_theme as QT
+    pool = Q.theme_pool(used)
+    ready = QT.next_themes(used)  # themes that can still make a full 5 x 10 themed episode
+    plan = [("easy", round(per_round * 0.4)), ("medium", round(per_round * 0.4)),
+            ("hard", per_round - 2 * round(per_round * 0.4))]
+    need = {d: n * n_rounds for d, n in plan}
+    if any(c < 0 for _, c in plan) or sum(need.values()) <= 0:
+        raise RuntimeError("bad long quiz size")
+    by = {d: [] for d, _ in plan}
+    for qs in pool.values():
+        for q in qs:
+            if q["difficulty"] in by: by[q["difficulty"]].append(dict(q, options=list(q["options"])))
+    short = [f"{len(by[d])} {d} (need {need[d]})" for d in by if len(by[d]) < need[d]]
+    if short:
+        raise RuntimeError("own bank short for the long quiz: " + ", ".join(short))
+    picked = {}
+    whole = set(ready)
+    for d, _ in plan:
+        rng.shuffle(by[d])
+        loose = [q for q in by[d] if q["theme"] not in whole]
+        keep = [q for q in by[d] if q["theme"] in whole]
+        got = loose[:need[d]]
+        if len(got) < need[d]:
+            # use whole themes in publishing order, filling one before touching the next
+            for theme in ready:
+                if len(got) == need[d]: break
+                extra = [q for q in keep if q["theme"] == theme]
+                rng.shuffle(extra)
+                got += extra[:need[d] - len(got)]
+        picked[d] = got
+    out = []
+    for i in range(n_rounds):
+        qs = []
+        for d, n in plan:
+            qs += picked[d][i * n:(i + 1) * n]
+        for q in qs: rng.shuffle(q["options"])
+        out.append((OWN_MIX_NAMES[i] if i < len(OWN_MIX_NAMES) else f"Round {i + 1}", qs))
+    return out
 
 
 def build(rounds, hook, voice, out_path, tts, seed, theme_i, timing_only=False, es=None):
@@ -1220,6 +1268,15 @@ def main():
                 print(f"lq_len {length} -> std:", str(e)[:300])
                 for f in out.glob("longquiz-*"): f.unlink()
         length = "std"
+    own_rounds = None
+    if length == "long" and lang == "en":
+        try:
+            own_rounds = own_mixed_rounds(random.Random(f"long:{ep}"), a.rounds or LENGTHS["long"]["rounds"],
+                                          a.per_round or LENGTHS["long"]["per_round"])
+            print(f"lq_len: long own bank ({len(own_rounds)} rounds x {a.per_round or LENGTHS['long']['per_round']})")
+        except RuntimeError as e:
+            print("lq_len long -> std:", e)
+            length = "std"
     if length == "std" and lang == "en" and a.theme != "none":
         try:
             import quiz_theme as QT
@@ -1239,7 +1296,18 @@ def main():
     print(f"lq_len: {length}")
     k = a.per_round
     plan = [("easy", round(k * 0.4)), ("medium", round(k * 0.4)), ("hard", k - 2 * round(k * 0.4))]
-    if es:  # local verified bank; pick_file skips questions the quiz_es Shorts / earlier long-forms already used
+    own_long = own_rounds is not None
+    if own_long:
+        rounds = own_rounds
+        names = [nm for nm, _ in rounds]
+        def pick_extra(nm):
+            have = {Q._key(q["q"]) for _, qq in rounds for q in qq}
+            pool = Q.theme_pool()
+            cand = [dict(q, options=list(q["options"])) for qs in pool.values() for q in qs
+                    if q["difficulty"] == "hard" and Q._key(q["q"]) not in have]
+            if not cand: return []
+            q = rng.choice(cand); rng.shuffle(q["options"]); return [q]
+    elif es:  # local verified bank; pick_file skips questions the quiz_es Shorts / earlier long-forms already used
         names = ["Cultura general"] + rng.sample(["Geografía", "Historia", "Ciencia", "Animales"], min(a.rounds - 1, 4))
         rounds = [(nm, Q.pick_file("es", nm, k, rng, plan)) for nm in names]
         pick_extra = lambda nm: Q.pick_file("es", nm, 1, rng, [("hard", 1)])
@@ -1296,6 +1364,8 @@ def main():
     tn = titles.clean_count(n)  # clean number, never above the real count (96 -> "90+")
     if es: title = f"{tn} Preguntas de Cultura General - {hook} | Quiz #{ep}"[:100]
     else: lt, title = titles.pick(titles.QUIZ_MIX, rng, "quiz_long", n=n, g=round(n * 0.8))
+    source = ("\n\nQuestions from our own quiz bank." if own_long else
+              "\n\nQuestions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
     desc = (f"{n} preguntas de cultura general en {len(rounds)} rondas: {', '.join(names)}. Cada pregunta tiene "
             f"{int(CD)} segundos. ¡Lleva la cuenta y comenta tu puntaje!\n\nCapítulos:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
@@ -1304,8 +1374,7 @@ def main():
             f"{CD_TEXT} seconds. Keep score and comment your total!\n\nChapters:\n"
             + "\n".join(f"{ts(s)} {lbl}" for s, lbl in chapters)
             + "\n\nNew quiz every week. Subscribe so you don't miss it.\n\n"
-            "#quiz #trivia #generalknowledge #triviaquiz #brainteaser\n\n"
-            "Questions from the Open Trivia Database (opentdb.com) / OpenTriviaQA, licensed CC BY-SA 4.0.")
+            "#quiz #trivia #generalknowledge #triviaquiz #brainteaser" + source)
     arms = {"hook": hook, "voice": voice, "theme": str(theme), "format": "longform_native", "thumb_style": thumb_style, "lq_len": length}
     if lt: arms["lt_title"] = lt
     tags = (["quiz de cultura general", "preguntas de cultura general", f"{n} preguntas", "quiz", "trivia",
@@ -1316,7 +1385,11 @@ def main():
             "tags": tags or ["trivia quiz", "general knowledge quiz", f"{n} trivia questions", "quiz", "trivia",
                      "pub quiz", "brain test", "quiz with answers"] + [f"{nm.lower()} quiz" for nm in names[1:]],
             "tiktok_caption": f"{hook} #quiz #trivia #fyp"}
+    if own_long:
+        meta["question_ids"] = [q["id"] for _, qq in rounds for q in qq if q.get("id")]
     (out / f"longquiz-{stamp}.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+    if own_long:
+        Q.mark_used([q for _, qq in rounds for q in qq])
     made.append({"ep": ep, "title": title, "arms": arms, "created": dt.datetime.now(dt.timezone.utc).isoformat()})
     made_p.write_text(json.dumps(made, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"video": str(mp4), "duration": meta["duration"], "title": title}, ensure_ascii=False))
