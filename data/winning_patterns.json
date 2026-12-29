@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "updated": "2026-12-19",
+    "updated": "2026-12-29",
     "source": "state/winners/2026-12-18.json + docs/winners.md + docs/winners.md \"2026-12-18 watched pass\" (frames + transcripts of 25 YT Shorts, 4 long-form, 6 TikToks)",
     "rule": "Patterns, never someone's script, title or footage. New scripts set \"pattern\" to one of the channel's pattern keys; check_scripts.py rejects titles/hooks matching avoid."
   },
@@ -8,9 +8,9 @@
     "patterns": {
       "why_question": "Title = one curiosity question about ONE thing (Why/How/What) in space, the body or on the map. Hook = the surprising answer as a concrete claim, first 1.5 s. Lines explain how/why, last line loops back to the object.",
       "what_if": "Title = 'What If You ...' physical scenario about the body, Earth or space. Hook = the most extreme consequence as a concrete claim. One number per line as a label pill (depth, time, record). 30-60 s, 3-7 lines, 60-150 words. Real science only; end on the body part or place again. 2026-12-19: deer 6.9M (92 s), lizard 5.2M (71 s), dig-hole 1.3M on 2k subs (30 s, depth label '22 MI' + arrow), cookie-magnets 0.94M on 776 subs (33 s, persistent top title box).",
-      "map_story": "Title = one oddity you can see on a map (why a place looks, lies or is named as it is). Hook = the oddity as a plain claim, first 1.5 s, on the map. 4-7 lines, 30-65 s (60-75 s as a test), each line one map action: zoom, countries filling, a route, a true-size move, something fading in or out. Physical and historical only. Our own test (2026-12-23), not a proven winner: ten stories exist, write NO new ones before the keep rule in docs/backlog.md has its verdict.",
+      "map_story": "Title = one oddity you can see on a map (why a place looks, lies or is named as it is). Hook = the oddity as a plain claim, first 1.5 s, on the map. 4-7 lines, 30-65 s (60-75 s as a test), each line one map action: zoom, countries filling, a route, a true-size move, something fading in or out. Physical and historical only. Our own test (2026-12-23), not a proven winner: ten stories exist, write NO new ones before the keep rule in docs/backlog.md has its verdict. 2026-12-29 cohort: ordinary map Shorts median 11,585 (n=34) vs space 250 (n=35); 'true size' (how many X fit in Y) at 16 s twice in the top 4. Posting the scored map stories first is the fastest way to the keep-rule verdict.",
       "hidden_story": "Title = what a place, planet, body part or thing secretly is or was made for. Hook = the reveal.",
-      "fix_chain": "Title = 'Why/How {workers/object} {odd thing}?'. Hook = an instruction or condition that shows the problem ('Bend an empty pipe and it caves in'). Each line = one fix and the new problem it causes (so... but... so...). Last line = the finished object (loop). 45-90 s."
+      "fix_chain": "Title = 'Why/How {workers/object} {odd thing}?'. Hook = an instruction or condition that shows the problem ('Bend an empty pipe and it caves in'). Each line = one fix and the new problem it causes (so... but... so...). Last line = the finished object (loop). 45-90 s. Topic also: how ancient people built or ran something (Roman water pipes, aqueducts) - 2026-12-29 one channel, 4 Shorts median 3.8M (n=1 channel)."
     },
     "hooks": [
       "Answer-first: 'Pipe fitters pour sand into pipes on purpose.'",
@@ -355,7 +355,8 @@
       "opposites": "Guess the opposite of these 10 words",
       "listfill": "All 10 slots on one screen, numbered and blank; each answer fills in green; hook 'Number {k} is the real test'. 65-75 s.",
       "participation": "Do-it-now test (hold your breath, find it in 4 seconds) with a visible timer; ask which step they reached in the comments.",
-      "bible_paper": "Bible quiz with all questions on one paper sheet, a pen ticks answers (2.0M on 5k subs 2026-12-19, #1 quiz Short 2 days). We run it as listfill 'bible answers' (quiz_bank.LISTFILL)."
+      "bible_paper": "Bible quiz with all questions on one paper sheet, a pen ticks answers (2.0M on 5k subs 2026-12-19, #1 quiz Short 2 days). We run it as listfill 'bible answers' (quiz_bank.LISTFILL).",
+      "rules_quiz": "'{Topic} Quiz: How Well Do You Know {everyday rules}?' themed quiz on knowledge adults use daily (driving rules, mental math, family relationship words, hello in other languages, sports rules, units). Same layout and length as ten_q/worksheet, 70-85 s. 2026-12-29: one 7.6k-sub channel had 7 Shorts over 100k in 10 days (median 226k, n=7, one channel). Our 29 uploads on flags/emoji/Bible/animals sit at ~1k, 0 hits."
     },
     "hooks": [
       "Can you find all 3?",
@@ -364,6 +365,7 @@
       "Find it in 4 seconds"
     ],
     "topics": [
+      "everyday rules (driving, math, family words, greetings)",
       "flags",
       "countries",
       "words",
@@ -374,6 +376,7 @@
       100
     ],
     "title_templates": [
+      "{Topic} Quiz: How Well Do You Know {X}?",
       "Can You Spot the Wrong {thing}?",
       "Can You Guess These 10 {things}?",
       "{Topic} Quiz: Can You Get 10/10?",
