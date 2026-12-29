@@ -1,0 +1,33 @@
+name: story-upload
+# A finished 3D story (private draft release) to the YouTube channel Worse Than Planned. By hand only, no AI, private unless asked otherwise.
+# Before the first time: youtube-auth for the channel "stories". Text and file name: scripts/stories/<story>.json
+on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "Name of the file in scripts/stories, without .json", required: true, type: string}
+      privacy: {description: "public only works after the owner's yes (public_ok in the file)", type: choice, options: [private, unlisted, public], default: private}
+permissions: {contents: write}   # GitHub shows draft releases only to who may write
+concurrency: {group: story-upload}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -q -r requirements.txt
+      - run: command -v ffprobe || bash scripts/apt_install.sh ffmpeg
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          STORY: ${{ inputs.story }}
+          PRIVACY: ${{ inputs.privacy }}
+          CHANNEL: stories
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_FACTS || secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_FACTS || secrets.YT_CLIENT_SECRET }}
+        run: |
+          [[ "$STORY" =~ ^[a-z0-9-]+$ ]] || { echo "::error::strange name"; exit 1; }
+          [ -f state/yt_stories.enc ] || { echo "::error::the channel is not connected yet: run youtube-auth for stories"; exit 1; }
+          J="scripts/stories/$STORY.json"; TAG=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['tag'])" "$J"); FILE=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['file'])" "$J")
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$FILE" -D film
+          python src/upload_story.py "$J" "film/$FILE" --privacy "$PRIVACY"

@@ -3,7 +3,7 @@ name: youtube-auth
 on:
   workflow_dispatch:
     inputs:
-      channel: {description: 'Which channel: facts, facts_es, facts_pt, facts_fr, facts_de, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es or quiz_pt', required: true, default: 'facts', type: choice, options: [facts, facts_es, facts_pt, facts_fr, facts_de, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es, quiz_pt]}
+      channel: {description: 'Which channel: facts, facts_es, facts_pt, facts_fr, facts_de, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es, quiz_pt or stories (= Worse Than Planned)', required: true, default: 'facts', type: choice, options: [facts, facts_es, facts_pt, facts_fr, facts_de, facts_hi, facts_ja, facts_psych, motivation, motivation_es, motivation_pt, quiz, quiz_es, quiz_pt, stories]}
       code: {description: 'Leave EMPTY the first time. Second time: paste the http://localhost/... address', required: false, default: '', type: string}
 permissions: {contents: write}
 concurrency: {group: state-youtube-auth}
