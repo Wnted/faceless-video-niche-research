@@ -1,6 +1,6 @@
 # Faceless video system â€” instructions for Claude
 
-Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-29-1435-castle-third-draft.md (read it first).
+Latest handoff: Wnted/second-brain: Claude Handoffs/2026-12-29-1530-castle-out-shark-next.md (read it first).
 
 - Everything heavy runs in GitHub Actions (no Claude tokens). Keep Claude usage low; prefer Python + workflows.
 - Never ask Jacob to paste secrets in chat; give step-by-step instructions with direct links.
