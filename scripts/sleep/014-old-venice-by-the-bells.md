@@ -236,7 +236,7 @@ visuals: the empty lagoon
 Out beyond the last houses, it is the emptiest hour. The tide has almost drained away from the shallows. And now, slowly, a second country rises out of the first. The Venetians call these places velme, from an old word for mud. They are flats that lie beneath the water for part of every day, and then come up, dark and gleaming, with no footprints on them.
 
 visuals: a small island and its tower
-It looks like nothing. It is full of life. There are worms under the surface, and small clams, and shrimps no longer than a fingernail. When the water leaves, the wading birds walk out to find them, curlews and redshanks and oystercatchers. Their thin beaks go down into the mud, and come up with breakfast. They hardly make a sound.
+It looks like nothing. It is full of life. There are worms under the surface, and small clams, and shrimps. When the water leaves, the wading birds walk out to find them, curlews and redshanks and oystercatchers. Their thin beaks go down into the mud, and come up with breakfast. They hardly make a sound.
 
 visuals: channels winding through the shallows
 Between the flats run the channels, and only the people of the lagoon know them well. It is a kind of city wall, but made of mud and moonlight. A stranger with a deep ship could sit on the bottom before he ever saw a gate. The government knew the value of this. When important foreigners wished to climb the bell tower and admire the view, permission had to be given, and it was best given at high tide, when the channels could not be seen.
@@ -279,7 +279,7 @@ visuals: courtyard with a well
 Look at the pavement of almost any small square, and at the round stone in the middle, carved like the top of a column. That is a wellhead. The paving was laid so that the rain would run where it was wanted. It sank down beneath the stones, and through a bed of sand, which cleaned it. Then it gathered at the bottom, in the dark, cool and clear.
 
 visuals: a water carrier of Venice
-The whole square is really a cup, then, and the houses are standing round its rim. An iron lid is kept over the opening, so that nothing falls in, neither a cat nor a child. In a dry spell the wells run low, and boats bring fresh water across from the rivers of the mainland. Today there is no need. It rained last week, or so we shall suppose.
+The whole square is really a cup, then, and the houses are standing round its rim. An iron lid is kept over the opening, so that nothing falls in, neither a cat nor a child. Boats also bring fresh water across from the rivers of the mainland. Today there is no need. It rained last week, or so we shall suppose.
 
 visuals: people meeting in a small square
 Not every house has a well of its own. In one print of this time, a young woman has come from the wellhead with a yoke on her shoulder and a bucket at each end of it, and she has stopped to let a boy drink. The verse beneath her says that the water is sweet, and as clear as a mirror. All morning the rope runs over the stone, in the same groove it has always run in, and another bucket comes up, trembling, with a piece of the sky in it.
@@ -356,7 +356,7 @@ visuals: the stairs and courtyards of the palace
 Her name goes back to the days when there were still horses in the streets. She meant that it was time to go at a trot. The horses are long gone, except for four of bronze above the door of Saint Mark, who are in no hurry. But after midday she rings once more, for half an hour, and the noblemen still quicken their steps on the stairs.
 
 visuals: the hall of the Great Council
-When the bell stops, the doors are shut. Nobody who is late gets in. Behind them is one of the great rooms of Europe, fifty-three meters long and twenty-five meters wide, with hardly a column in it. Every man of the noble families over the age of twenty-five has a right to sit here. They have voted in this fashion for so many centuries that even the coughing has rules.
+When the bell stops, the doors are shut. Nobody who is late gets in. Behind them is one of the great rooms of Europe, fifty-three meters long and twenty-five meters wide. Every man of the noble families over the age of twenty-five has a right to sit here. They have voted in this fashion for so many centuries that even the coughing has rules.
 
 visuals: a procurator in his robes
 At the head of it all is the doge. He is elected for life, and he lives in a palace, and wears a cap of gold cloth in the shape of a horn. He also has very little say in anything. The law keeps him mostly inside the palace and the church next door. He may open his window and look at the sea, and people suppose that he must be the freest man in Venice.
@@ -379,7 +379,7 @@ visuals: fishermen and their food
 Beside it there may be a dish of sardines. They are fried, and then laid in a clay pot, in layers, with onions that have been cooked soft in vinegar. Fishermen thought of it, because it kept for days on a boat. It is better on the second day than on the day it is made, and better still on the third. It is called sarde in saor, and saor simply means flavor.
 
 visuals: glasses and wine
-There is wine too, in small glasses. In the wine shops such a glass will come to be called an ombra, a shadow, and people still argue about the reason. Some of the men have gone to one now, with a plate of little things to eat, standing up, elbow to elbow. There are few chairs, and nobody misses them.
+There is wine too, in small glasses. In the wine shops such a glass will come to be called an ombra, a shadow. Some of the men have gone to one now, with a plate of little things to eat, standing up, elbow to elbow. There are few chairs, and nobody misses them.
 
 visuals: a doctor's visit and a jar of medicine
 If the meal sits badly, there is always the chemist. He sells theriac, which the English call Venice treacle. It is a dark, sticky paste of sixty-four ingredients. There is honey in it, and cinnamon, and opium, and also the flesh of vipers. Old doctors held that it was at its strongest when it had been left alone for six years. Many people felt better as soon as they had been told about the vipers.
