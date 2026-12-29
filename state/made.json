@@ -603,5 +603,26 @@
    "first_clip": null
   },
   "created": "2026-12-29T04:25:25.920302+00:00"
+ },
+ {
+  "ep": 32,
+  "title": "Find the odd owl \ud83d\udc40",
+  "arms": {
+   "hook": "Find the odd owl",
+   "puzzle": "odd",
+   "voice": "af_bella",
+   "music": "bed",
+   "format": "findit",
+   "test": "find_it"
+  },
+  "fp": {
+   "title_pattern": "findit find the|L1",
+   "hook_layout": "Find the odd owl|challenge",
+   "caption_look": "findit",
+   "voice": "af_bella",
+   "theme_format": "findit",
+   "first_clip": null
+  },
+  "created": "2026-12-29T18:43:54.578771+00:00"
  }
 ]

@@ -912,5 +912,27 @@
    "first_clip": null
   },
   "title": "Can you get all 6 from emojis? \ud83c\udfaf"
+ },
+ {
+  "id": "cKbDBv99aYg",
+  "published": "2026-12-29T18:43:57.202882+00:00",
+  "arms": {
+   "hook": "Find the odd owl",
+   "puzzle": "odd",
+   "voice": "af_bella",
+   "music": "bed",
+   "format": "findit",
+   "test": "find_it",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "findit find the|L1",
+   "hook_layout": "Find the odd owl|challenge",
+   "caption_look": "findit",
+   "voice": "af_bella",
+   "theme_format": "findit",
+   "first_clip": null
+  },
+  "title": "Find the odd owl \ud83d\udc40"
  }
 ]
