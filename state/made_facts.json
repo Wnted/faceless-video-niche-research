@@ -541,5 +541,27 @@
   },
   "script": "102",
   "created": "2026-12-28T22:53:19.125718+00:00"
+ },
+ {
+  "ep": 26,
+  "title": "Why Old Maps Drew California as an Island #mapsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "why old maps|L2",
+   "hook_layout": "0",
+   "caption_look": "2",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "map:california-island-hook"
+  },
+  "script": "map-california-island",
+  "created": "2026-12-29T08:11:18.293899+00:00"
  }
 ]

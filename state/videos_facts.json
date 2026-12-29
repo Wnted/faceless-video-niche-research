@@ -802,5 +802,28 @@
   },
   "script": "102",
   "title": "Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts"
+ },
+ {
+  "id": "juo3-ukMUw0",
+  "published": "2026-12-29T08:11:20.777273+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes",
+   "slot": "06-11"
+  },
+  "fp": {
+   "title_pattern": "why old maps|L2",
+   "hook_layout": "0",
+   "caption_look": "2",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "map:california-island-hook"
+  },
+  "script": "map-california-island",
+  "title": "Why Old Maps Drew California as an Island #mapsfacts #shorts"
  }
 ]
