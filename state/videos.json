@@ -865,5 +865,28 @@
    "first_clip": null
   },
   "title": "Name the Capital: How Many Can You Get? \ud83d\udcdd"
+ },
+ {
+  "id": "BoaFoQvqeVg",
+  "published": "2026-12-29T04:25:27.998730+00:00",
+  "arms": {
+   "hook": "Can you get all {n} from emojis?",
+   "voice": "af_bella",
+   "count": "6",
+   "music": "bed",
+   "hook_style": "question_first",
+   "end_cta": "off",
+   "format": "emoji",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "emoji can you|L1",
+   "hook_layout": "Can you get all {n} from emojis?|question_first",
+   "caption_look": "emoji",
+   "voice": "af_bella",
+   "theme_format": "grape",
+   "first_clip": null
+  },
+  "title": "Can you get all 6 from emojis? \ud83c\udfaf"
  }
 ]
