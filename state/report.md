@@ -1,6 +1,6 @@
 # Channel report 2026-12-29
 
-Generated 2026-12-29 13:10 UTC
+Generated 2026-12-29 14:12 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
@@ -11,7 +11,7 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 31 | 29,553 | 13,979 |
+| quiz | 31 | 29,706 | 14,132 |
 | facts | 26 | 20,526 | 12,331 |
 | quiz_long | 4 | 70 | 52 |
 | facts_long | 6 | 17 | 15 |
@@ -66,24 +66,24 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,058 views / 482 engaged, 27 ripe, 0 hits, 6 flops
+- **quiz**: baseline 1,058 views / 500 engaged, 29 ripe, 0 hits, 6 flops
   - flop 0.1x (354, 47 engaged): 
   - flop 0.5x (521, 231 engaged): 
-  - flop 0.4x (444, 173 engaged): 
-  - IDEA SWITCH: 27 ripe Shorts and zero hits. Change the idea, not the posting time.
-- **facts**: baseline 684 views / 229 engaged, 22 ripe, 1 hits, 4 flops
-  - HIT 3.9x (1,990, 898 engaged): 
-  - flop 0.0x (5, 2 engaged): Foods you've been eating wrong your whole life #foodfacts #shorts
-  - flop 0.3x (237, 65 engaged): Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts
-  - flop 0.3x (244, 67 engaged): Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts
-- **quiz_long**: baseline 0 views, 3 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+  - flop 0.3x (444, 173 engaged): 
+  - IDEA SWITCH: 29 ripe Shorts and zero hits. Change the idea, not the posting time.
+- **facts**: baseline 958 views / 299 engaged, 24 ripe, 1 hits, 8 flops
+  - HIT 3.0x (1,990, 898 engaged): 
+  - flop 0.2x (244, 67 engaged): Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts
+  - flop 0.4x (577, 117 engaged): Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts
+  - flop 0.5x (468, 146 engaged): The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts
+- **quiz_long**: baseline 0 views, 4 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 - **facts_long**: baseline 0 views, 5 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
 **YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 194 days left)
 
-- Subscribers: 23 of 1,000, needs 5.0/day; pace +2.0/day over 10 d, projected not reached by launch
+- Subscribers: 24 of 1,000, needs 5.0/day; pace +2.1/day over 10 d, projected not reached by launch
 - Long-form watch hours: last 365 d 2.2 of 8,000 · last 28 d 2.2 (0.08 h/day)
 - Required: 41.23 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: not reached by launch (2305-09-09)
@@ -94,9 +94,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: std 1.3 h (2 videos), newyear 0.6 h (1 videos), christmas 0.3 h (1 videos)
 
 - Videos: 31
-- Total views: 29,553 · likes 229 · comments 12
-- Avg views per video: 953
-- Views last 7 days: 13,979 (since snapshot 2026-12-22)
+- Total views: 29,706 · likes 231 · comments 12
+- Avg views per video: 958
+- Views last 7 days: 14,132 (since snapshot 2026-12-22)
 - Variety (last 24 with fingerprint): 18 title patterns, 24 hook layouts, 5 looks, 5 voices
 - Watch time: 100.2 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 27 (1.0 per 1k views)
@@ -109,7 +109,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 1,530 | 7 | 73% | 17 | 47% | [Round 4 is the hardest: Odd Flag Quiz 🚩](https://youtube.com/shorts/9NMNHeEbfLc) | hook=Round {n} is the hardest, music=bed, hook_style=question_first, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
 | 1,394 | 12 | 79% | 26 | 48% | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
 | 1,219 | 2 | - | - | - | [Can you read these emojis? 🧠](https://youtube.com/shorts/eI9U3s_mBnY) | hook=Can you read these emojis?, count=4, music=bed, hook_style=question_first, end_cta=off, format=emoji, slot=12-17 |
-| 1,208 | 10 | - | - | - | [Can you find all 4? Odd Flag Quiz 🚩](https://youtube.com/shorts/3rxpspNZ_Gw) | hook=Can you find all {n}?, music=bed, hook_style=challenge, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
+| 1,213 | 10 | - | - | - | [Can you find all 4? Odd Flag Quiz 🚩](https://youtube.com/shorts/3rxpspNZ_Gw) | hook=Can you find all {n}?, music=bed, hook_style=challenge, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
 | 1,172 | 14 | 60% | 37 | 44% | [Can You Get 10/10 On This Bible Quiz? 📝](https://youtube.com/shorts/3SVl8zCNFC4) | category=Bible, music=bed, hook_style=question_first, hook=Only True Bible Readers Pass This, format=worksheet, slot=00-05 |
 
 **Worst 5**
@@ -119,8 +119,8 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 354 | 0 | 26% | 20 | 13% | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
 | 444 | 10 | 57% | 20 | 39% | [Geography Quiz: Prove you're a genius 🧠](https://youtube.com/shorts/7ll8h5_pm9A) | category=Geography, hook=Prove you're a genius, count=5, theme=0, format=trivia |
 | 492 | 9 | 58% | 41 | 36% | [Geography Quiz: Can you beat it? (Ep 3) 🧠 #geographyquiz #shorts](https://youtube.com/shorts/EsW7CZozwt0) | category=Geography, hook=Are you smarter than average?, theme=3, format=trivia |
-| 513 | 3 | - | - | - | [Name the Capital: How Many Can You Get? 📝](https://youtube.com/shorts/22fBa1XiU9g) | category=Capitals, music=bed, hook_style=question_first, hook=Name the Capital: How Many Can You Get?, ws_loop=real_test, rows=10, end_cta=off, format=worksheet, slot=18-23 |
 | 521 | 8 | 71% | 22 | 44% | [Geography Quiz: Prove you're a genius 🔥](https://youtube.com/shorts/Cco8qaiD3_s) | category=Geography, hook=Prove you're a genius, count=5, theme=3, format=trivia |
+| 550 | 3 | - | - | - | [Name the Capital: How Many Can You Get? 📝](https://youtube.com/shorts/22fBa1XiU9g) | category=Capitals, music=bed, hook_style=question_first, hook=Name the Capital: How Many Can You Get?, ws_loop=real_test, rows=10, end_cta=off, format=worksheet, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 27)**
 
@@ -383,7 +383,8 @@ No missed uploads: every Short of the last 60 h and every long-form of the last 
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
 Links checked on YouTube: 11 playlists, 67 videos, chapters of 8 long-forms, 1 faults.
 
-83 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
+90 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
+- FAILED tests (push) 2026-12-29T13:33:33Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/52531676493
 
 | Series | Usable | First empty day | Days left |
 |---|---:|---|---:|
