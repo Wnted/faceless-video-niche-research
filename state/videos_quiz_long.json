@@ -60,16 +60,16 @@
   "title": "60 Christmas Trivia Questions | Family Christmas Quiz 2026",
   "alt_title": "Christmas Quiz 2026: 60 Christmas Trivia Questions and Answers",
   "thumb_set": "2026-12-21",
-  "avg_s": 87.0,
-  "avg_pct": 11.2,
+  "avg_s": 91.0,
+  "avg_pct": 11.8,
   "src": {
-   "NO_LINK_OTHER": 0,
+   "NO_LINK_OTHER": 1,
    "YT_SEARCH": 12,
-   "RELATED_VIDEO": 5
+   "RELATED_VIDEO": 6
   },
   "views": 19,
-  "watch_min": 17.0,
-  "reward": 2.89
+  "watch_min": 20.0,
+  "reward": 3.045
  },
  {
   "id": "PrT51RfKpaQ",
@@ -87,16 +87,16 @@
   "title": "60 New Year's Eve Trivia Questions | Family New Year Quiz 2027",
   "alt_title": "New Year's Quiz 2027: 60 New Year's Eve Trivia Questions and Answers",
   "views": 31,
-  "avg_s": 89.0,
-  "avg_pct": 12.2,
+  "avg_s": 111.0,
+  "avg_pct": 15.2,
   "src": {
    "NO_LINK_OTHER": 0,
    "SUBSCRIBER": 6,
-   "YT_SEARCH": 9,
-   "RELATED_VIDEO": 4
+   "YT_SEARCH": 16,
+   "RELATED_VIDEO": 5
   },
-  "watch_min": 18.0,
-  "reward": 2.944
+  "watch_min": 33.0,
+  "reward": 3.526
  },
  {
   "id": "PMoLcxO605w",
@@ -115,6 +115,15 @@
   "fp": null,
   "title": "Bible Quiz: 50 Questions and Answers, Easy to Hard",
   "alt_title": "How Many of These 50 Bible Questions Can You Answer?",
-  "views": 5
+  "views": 5,
+  "avg_s": 80.0,
+  "avg_pct": 12.7,
+  "src": {
+   "NO_LINK_OTHER": 0,
+   "YT_SEARCH": 1,
+   "RELATED_VIDEO": 4
+  },
+  "watch_min": 9.0,
+  "reward": 2.303
  }
 ]

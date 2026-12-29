@@ -56,17 +56,17 @@
     "script_id": null,
     "views": 444,
     "engaged": 173,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 482.5,
-  "last_updated": "2026-12-29T13:10:07.032889+00:00"
+  "baseline_engaged": 500.0,
+  "last_updated": "2026-12-29T13:34:43.512712+00:00"
  },
  "facts": {
-  "baseline": 947.0,
+  "baseline": 958.5,
   "ripe": 24,
   "judged": true,
   "hits": [
@@ -76,7 +76,7 @@
     "script_id": null,
     "views": 1990,
     "engaged": 898,
-    "x": 3.9,
+    "x": 3.0,
     "published": "2026-12-17T22:49:24.801274+00:00"
    }
   ],
@@ -100,13 +100,31 @@
     "published": "2026-12-18T13:48:27.856597+00:00"
    },
    {
+    "id": "uH-rK_eFiC4",
+    "title": "Foods that aren't what you think #foodfacts #shorts",
+    "script_id": "011",
+    "views": 585,
+    "engaged": 127,
+    "x": 0.4,
+    "published": "2026-12-18T18:25:40.524376+00:00"
+   },
+   {
     "id": "turWI9JCyeM",
     "title": "Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shorts",
     "script_id": "181",
     "views": 237,
     "engaged": 65,
-    "x": 0.3,
+    "x": 0.2,
     "published": "2026-12-18T20:27:03.371609+00:00"
+   },
+   {
+    "id": "dekamDzoWmk",
+    "title": "What Is the Tiny Pocket on Your Jeans For? #everydayobjectsfacts #shorts",
+    "script_id": "183",
+    "views": 460,
+    "engaged": 145,
+    "x": 0.5,
+    "published": "2026-12-19T19:40:09.173247+00:00"
    },
    {
     "id": "B0ApEDx5-Ts",
@@ -114,14 +132,32 @@
     "script_id": "184",
     "views": 244,
     "engaged": 67,
-    "x": 0.3,
+    "x": 0.2,
     "published": "2026-12-19T22:06:54.890877+00:00"
+   },
+   {
+    "id": "JJqHo7KHKxQ",
+    "title": "Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts",
+    "script_id": "185",
+    "views": 577,
+    "engaged": 117,
+    "x": 0.4,
+    "published": "2026-12-20T06:07:16.248994+00:00"
+   },
+   {
+    "id": "69IToXxRiC0",
+    "title": "The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts",
+    "script_id": "150",
+    "views": 468,
+    "engaged": 146,
+    "x": 0.5,
+    "published": "2026-12-22T01:24:05.344523+00:00"
    }
   ],
   "idea_switch": false,
   "judged_on": "engaged",
-  "baseline_engaged": 229,
-  "last_updated": "2026-12-29T13:10:07.620232+00:00"
+  "baseline_engaged": 299.0,
+  "last_updated": "2026-12-29T13:34:44.066728+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -130,7 +166,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-29T13:10:07.737672+00:00"
+  "last_updated": "2026-12-29T13:34:44.167367+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -139,6 +175,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-29T13:10:07.833850+00:00"
+  "last_updated": "2026-12-29T13:34:44.266476+00:00"
  }
 }

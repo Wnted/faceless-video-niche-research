@@ -24,7 +24,7 @@
    "topic": "space"
   },
   "views": 1990,
-  "reward": 7.589,
+  "reward": 7.605,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.125,
+  "reward": 1.127,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.961,
+  "reward": 3.973,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 3.928,
+  "reward": 4.06,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.15,
+  "reward": 5.174,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,7 +193,7 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.782,
+  "reward": 3.919,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
@@ -228,7 +228,7 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.585,
+  "reward": 3.595,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
@@ -263,7 +263,7 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 4.548,
+  "reward": 4.598,
   "avg_s": 16.0,
   "avg_pct": 66.4,
   "engaged": 117,
@@ -297,7 +297,7 @@
    1
   ],
   "age_24h": 36.9,
-  "reward": 10.397,
+  "reward": 10.541,
   "avg_s": 51.0,
   "avg_pct": 170.9,
   "engaged": 419,
@@ -337,7 +337,7 @@
   "avg_pct": 53.7,
   "engaged": 365,
   "eng_share": 0.466,
-  "reward": 5.527
+  "reward": 5.618
  },
  {
   "id": "69IToXxRiC0",
@@ -372,7 +372,7 @@
   "avg_pct": 84.7,
   "engaged": 146,
   "eng_share": 0.312,
-  "reward": 5.726
+  "reward": 5.738
  },
  {
   "id": "WpOcK3sbS44",
@@ -407,7 +407,7 @@
   "avg_pct": 66.8,
   "engaged": 491,
   "eng_share": 0.507,
-  "reward": 6.836
+  "reward": 6.739
  },
  {
   "id": "sE_lIANWiEM",
@@ -441,8 +441,8 @@
   "avg_s": 21.0,
   "avg_pct": 84.1,
   "engaged": 233,
-  "eng_share": 0.41,
-  "reward": 6.225
+  "eng_share": 0.409,
+  "reward": 6.297
  },
  {
   "id": "63g25EzAkUI",
@@ -477,10 +477,10 @@
   ],
   "age_24h": 39.0,
   "avg_s": 15.0,
-  "avg_pct": 67.5,
+  "avg_pct": 67.2,
   "engaged": 229,
-  "eng_share": 0.431,
-  "reward": 5.292
+  "eng_share": 0.432,
+  "reward": 5.437
  },
  {
   "id": "TRZi1jMmXSk",
@@ -514,10 +514,10 @@
   ],
   "age_24h": 28.9,
   "avg_s": 14.0,
-  "avg_pct": 49.3,
+  "avg_pct": 49.5,
   "engaged": 191,
-  "eng_share": 0.419,
-  "reward": 4.456
+  "eng_share": 0.418,
+  "reward": 4.484
  },
  {
   "id": "BvOMJOJbpvk",
@@ -549,10 +549,10 @@
   ],
   "age_24h": 35.9,
   "avg_s": 18.0,
-  "avg_pct": 55.3,
+  "avg_pct": 55.2,
   "engaged": 680,
-  "eng_share": 0.634,
-  "reward": 6.225
+  "eng_share": 0.638,
+  "reward": 6.282
  },
  {
   "id": "HDV6_hthVn4",
@@ -587,10 +587,10 @@
   ],
   "age_24h": 26.4,
   "avg_s": 21.0,
-  "avg_pct": 68.4,
-  "engaged": 452,
-  "eng_share": 0.468,
-  "reward": 6.238
+  "avg_pct": 68.1,
+  "engaged": 462,
+  "eng_share": 0.473,
+  "reward": 6.305
  },
  {
   "id": "ZxRno6GfOhQ",
@@ -625,10 +625,10 @@
   ],
   "age_24h": 38.6,
   "avg_s": 24.0,
-  "avg_pct": 105.0,
-  "engaged": 638,
-  "eng_share": 0.563,
-  "reward": 8.557
+  "avg_pct": 104.4,
+  "engaged": 645,
+  "eng_share": 0.564,
+  "reward": 8.584
  },
  {
   "id": "BtCBz1WWYgg",
@@ -661,11 +661,11 @@
    0
   ],
   "age_24h": 28.6,
-  "avg_s": 22.0,
-  "avg_pct": 73.9,
-  "engaged": 190,
-  "eng_share": 0.431,
-  "reward": 6.83
+  "avg_s": 20.0,
+  "avg_pct": 67.0,
+  "engaged": 649,
+  "eng_share": 0.466,
+  "reward": 6.62
  },
  {
   "id": "-HoEjsKsqcs",
@@ -695,7 +695,12 @@
    12,
    0
   ],
-  "age_24h": 40.0
+  "age_24h": 40.0,
+  "avg_s": 21.0,
+  "avg_pct": 56.2,
+  "engaged": 631,
+  "eng_share": 0.586,
+  "reward": 6.117
  },
  {
   "id": "8FdYpqS_oP0",
@@ -728,7 +733,12 @@
    7,
    1
   ],
-  "age_24h": 29.8
+  "age_24h": 29.8,
+  "avg_s": 19.0,
+  "avg_pct": 62.3,
+  "engaged": 461,
+  "eng_share": 0.505,
+  "reward": 6.181
  },
  {
   "id": "UCgKk1pFIl4",
@@ -755,7 +765,7 @@
   },
   "script": "333",
   "title": "On Venus the Rain Never Reaches the Ground #spacefacts #shorts",
-  "views": 925,
+  "views": 948,
   "views_24h": 925,
   "eng_24h": [
    14,
