@@ -42,48 +42,23 @@ def lane_side(): countryside(((-17, 11), (-9, 7.5), (-1, 6.8)), 1.25, ((-8.2, 14
 
 
 # ================================================================ 12b
-class Reel:
-    """Her labels as a flat, wide reel of tape: a thick ring of brown cardboard, round it many turns of white label tape with a red line along both edges. Origin: its middle, axis up (z). Radius .165, tape .15 wide.
-    pull(end, up): the tape runs from the front of the reel to the world point end. tear(): a short tongue is left. .off is the piece she has torn off: .off.along(points, up)."""
-    R, H = .165, .150
-    def __init__(s):
-        s.root = empty(); H, R, r = s.H, s.R, .100; N = Nodes("reel"); v = attr(N, "rest"); x, y, z = N.n("SeparateXYZ", {0: v}).outputs; d = N.math("SQRT", N.math("ADD", N.math("POWER", x, 2.0), N.math("POWER", y, 2.0))); w = N.math("ADD", N.math("MULTIPLY", N.math("SINE", N.math("MULTIPLY", d, 900.0)), .5), .5)
-        side = N.n("MapRange", {0: N.math("ABSOLUTE", z), 1: H / 2 - .006, 2: H / 2 - .003}, clamp=True).outputs[0]; k = mix(N, N.math("MULTIPLY", side, N.math("MULTIPLY", w, .55)), rgb("#f3f0e8"), rgb("#a7a190")); red = N.math("MULTIPLY", N.n("MapRange", {0: N.math("ABSOLUTE", z), 1: .050, 2: .0505}, clamp=True).outputs[0], N.n("MapRange", {0: N.math("ABSOLUTE", z), 1: .0615, 2: .061}, clamp=True).outputs[0]); k = mix(N, red, k, rgb("#c3271d"))
-        m = N.done(N.n("BsdfPrincipled", {"Base Color": k, "Roughness": .38, "Specular IOR Level": .45, "Normal": bump(N, w, .3, .002)})); lathe([(r, -H / 2 + .002), (R - .004, -H / 2), (R, -H / 2 + .004), (R, H / 2 - .004), (R - .004, H / 2), (r, H / 2 - .002)], m, parent=s.root, n=96)
-        C = Nodes("cardboard"); v = attr(C, "rest"); q = tint(C, rgb("#a9743e"), noise(C, v, 1, 5, (60, 60, 200)), .75, 1.2); card = C.done(C.n("BsdfPrincipled", {"Base Color": q, "Roughness": .9, "Specular IOR Level": .15})); lathe([(.066, -H / 2 - .004), (r + .001, -H / 2 - .004), (r + .001, H / 2 + .004), (.066, H / 2 + .004), (.066, -H / 2 - .004)], card, parent=s.root, n=72)
-        s.strip, s.off, s.tongue = Q.Label(None, 1.0, words=False), Q.Label(None, .60, words=False), Q.Label(s.root, .12, words=False); paper = s._paper()
-        for l in (s.strip, s.off, s.tongue): l.v = l.v * H / Q.Label.H; l.o.data.materials[0] = paper; [f.__setattr__("use_smooth", True) for f in l.o.data.polygons]
-        for l, sg in ((s.strip, 0), (s.off, 1), (s.tongue, 1)):   # where it was torn: a row of teeth, as from a tape cutter
-            if sg: e = np.clip((sg * l.u - l.len / 2 + .020) / .020, 0, 1); l.u = l.u + sg * e * np.where(np.arange(len(l.u)) % l.nv % 2, .011, -.011)
-        s.tongue.along([(.075, -R - .050, -.012), (.035, -R - .016, 0), (-.045, -R + .010, 0)])
-    def _paper(s):   # both sides white, a red line near both edges, thick enough that nothing shines through
-        N = Nodes("tape paper"); z = N.math("ABSOLUTE", N.n("SeparateXYZ", {0: attr(N, "rest")}).outputs[2]); a, b = [q / s.H * Q.Label.H for q in (.050, .061)]; red = N.math("MULTIPLY", N.n("MapRange", {0: z, 1: a, 2: a + .001}, clamp=True).outputs[0], N.n("MapRange", {0: z, 1: b + .001, 2: b}, clamp=True).outputs[0]); return N.done(N.n("BsdfPrincipled", {"Base Color": mix(N, red, rgb("#f6f3ea"), rgb("#c3271d")), "Roughness": .40, "Specular IOR Level": .45}))
-    def pull(s, end, up=(0, 0, 1), sag=0.0):
-        s.strip.show(True); s.off.show(False); s.tongue.show(False); bpy.context.view_layer.update(); M = np.array(s.root.matrix_world.to_3x3()); c = V(s.root.matrix_world.translation); ax = M[:, 2]; e = V(end); d = e - c; d = unit(d - ax * (d @ ax)); o = np.cross(d, ax); a = c + o * (s.R + .002); u = np.linspace(0, 1, 9)[:, None]; P = a + (e - a) * u; P[:, 2] -= sag * 4 * (u * (1 - u))[:, 0]; w = [c + (o * math.cos(q) - d * math.sin(q)) * (s.R + .002) for q in (.75, .5, .25)]; P = np.r_[w, P]; u = np.r_[np.zeros((3, 1)), u]   # it leaves the reel along its round side
-        n = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); s.strip.u *= n / s.strip.len; s.strip.len = n; s.strip.along(P, [tuple(ax + (V(up) - ax) * min(1, k * 1.6)) for k in u[:, 0] ** 1.3])
-    def tear(s, pts, up): s.strip.show(False); s.off.show(True); s.tongue.show(True); s.off.along(pts, up)
-
-
 def picture_12b():
-    """Two faces, close, seen from the right so that the tower slides out of the picture. She tears a long white label off a flat reel, right through under his nose; the smile goes."""
+    """Two faces, close, seen from the right so that the tower slides out of the picture. She snaps her label up tight under his nose, print to us: WHEN IT'S FINISHED. He reads it along the line, and the smile goes."""
     c, a = V(-.02, -2.62, 0), math.radians(ANGLE); r, away = V(math.cos(a), math.sin(a), 0), V(-math.sin(a), math.cos(a), 0); W = lambda x, y, z=0.0: c + r * x + away * y + [0, 0, z]; D = lambda x, y, z=0.0: tuple(r * x + away * y + [0, 0, z])
     yard("open"); cam, aim = tuple(W(.030, -3.3, 1.60)), tuple(W(.030, 0, 1.335)); grass(cam[:2], aim=PI / 2 + a, angle=24, holes=((-6, 6, -.6, 4),), flowers=20)
     tw = Q.YearTower((.10, -1.95), short=True); tw.set(4, 4, 0, 1)
-    w = P.Council(front=True); f = Q.grips(Farmer(), l="hang", r="hang"); reel = Reel(); PULL, TEAR = 16.60, 16.89
-    camera(cam, aim, 45.5, focus=tuple(W(0, -.25, 1.7)), fstop=2.0); glow(W(.75, -1.9, 1.75), W(.33, 0, 1.62), 26, .7)
+    w = P.Council(front=True); f = Q.grips(Farmer(), l="hang", r="hang"); lab = Q.Label(); BIG = 1.16; lab.u, lab.v, lab.pq, lab.len = lab.u * BIG, lab.v * BIG, lab.pq * BIG, lab.len * BIG; SNAP, READ, FALL = 16.20, 16.30, 16.80
+    camera(cam, aim, 45.5, focus=tuple(W(0, -.30, 1.5)), fstop=2.4); glow(W(.75, -1.9, 1.75), W(.33, 0, 1.62), 26, .7)
 
     def frame(t):
-        k = keys(t, (15.94, .06), (PULL, .90, "io"), (TEAR - .06, .90), (TEAR, 1.0, "out")); torn = t >= TEAR; x = max(0, t - TEAR); swing = math.exp(-x * 5) * math.sin(x * 16); jerk = keys(t, (TEAR - .001, 0), (TEAR + .04, 1, "out"), (TEAR + .22, .35))
-        tip = W(-.18 + .30 * k + .02 * jerk, -.46, 1.30 + .035 * k + .055 * jerk); at = W(-.50, -.03); mid = W(-.37, -.41, .975 - .01 * jerk); ax = unit(V(D(.10, -.62, .78))); hz = V(D(-1, 0, .05)); hz = unit(hz - ax * (hz @ ax)); reel.root.matrix_world = Matrix.Translation(Vector(tuple(mid))) @ Matrix(np.stack([np.cross(np.cross(ax, -hz), ax), np.cross(ax, -hz), ax], 1).tolist()).to_4x4() @ Matrix.Rotation(-2.2 * k, 4, "Z")
-        if torn: reel.root.matrix_world = reel.root.matrix_world @ Matrix.Rotation(2.2 * k + .15, 4, "Z")
-        # her right hand carries the reel from below and behind, the fingers come round its lower edge
-        under = mid - ax * (reel.H / 2 + .004) + hz * .045; w.pose(at=tuple(at[:2]), yaw=ANGLE + 14, lean=3, side=-2 * jerk, head=(16, 6, 3 + 3 * jerk), hand_l=(tuple(tip), D(-.40, .12, -.92), D(.92, -.05, -.40)), grip_l="pinch", elbow_l=D(.1, -.2, -1), hand_r=(tuple(under), tuple(ax), D(.80, -.45, -.10)), grip_r="open", elbow_r=D(-1, .1, -.4))
-        bpy.context.view_layer.update(); e = w.tip("l"); face_up = tuple(unit(V(D(0, -.10, 1))))
-        if not torn: reel.pull(e, face_up, .010)
-        else: q = lambda x_, y, z: e + D(x_, y, z); h = ease(t, TEAR, TEAR + .17); swing *= .16; pull_ = [q(.020, -.02, -.070), q(-.10, -.035, -.100), q(-.22, -.05, -.150), q(-.36, -.05, -.21), q(-.50, -.04, -.27)]; hang = [q(.010, -.02, -.020), q(-.005 + swing * .2, -.035, -.16), q(-.03 + swing * .6, -.05, -.31), q(-.045 + swing, -.045, -.46), q(-.03 + swing * 1.3, -.03, -.60)]; reel.tear([p + (z - p) * h for p, z in zip(pull_, hang)], tuple(unit(V(face_up) * (1 - h) + V(D(1, -.25, 0)) * h)))   # torn off it drops and swings from her fingers
-        g = ease(t, TEAR - .02, TEAR + .06, "out"); w.face(look=(.80, .02), lid=.34, low=.15, brow=(-.1, -.1), mouth="flat"); one_brow(w, 0, .026 * ease(t, TEAR, TEAR + .1) + .010)
-        f.pose(at=tuple(W(.35, .10)[:2]), yaw=ANGLE - 12, lean=2 - 5 * g, head=(-16 + 6 * g, 5 + 3 * g, -4 * g)); follow = keys(t, (15.94, -.75), (PULL, -.15)); f.face(look=blend((follow, -.55), (-.35, -.80), g), wide=.92 + .14 * g, pupil=.78 - .14 * g, lid=.34 * (1 - g), brow=blend((.5, -.35), (1.5, .55), g), mouth="oh" if t >= TEAR + .02 else "smirk")
-        print("12b reach", {q: round(reach(w, q), 2) for q in "lr"}, "label end", np.round(e, 2))
+        up = ease(t, 15.94, SNAP, "out"); x = max(0, t - SNAP); shiver = math.exp(-x * 9) * math.sin(x * 55); near = ease(t, 16.45, 16.75)   # up from her hip, tight with a snap, then a little nearer to him
+        mid = W(-.13 + .02 * near, -.36 - .02 * near, .93 + .270 * up + .006 * shiver); half = .285 + .035 * ease(t, 16.08, SNAP, "in"); ends = [mid + V(D(sg * half, 0, .010 * sg)) for sg in (-1, 1)]; sag = .045 * (1 - ease(t, 16.08, SNAP, "in"))
+        lab.along([ends[0], mid + V(D(0, -.02, -sag * 1.6 + .012 * shiver)), ends[1]], tuple(unit(V(D(0, .10, 1)))))
+        w.pose(at=tuple(W(-.47, -.03)[:2]), yaw=ANGLE + 10, lean=4, side=-2 * near, head=(16, 4, 3), hand_l=(tuple(ends[1] + V(D(-.012, -.012, .166))), D(-.35, .25, -.90), D(-.10, -.95, -.25)), grip_l="pinch", elbow_l=D(.3, -.1, -1), hand_r=(tuple(ends[0] + V(D(.012, -.012, .166))), D(.35, .25, -.90), D(.10, -.95, -.25)), grip_r="pinch", elbow_r=D(-1, .1, -.6))
+        g = ease(t, FALL, FALL + .10, "out"); w.face(look=(.80, .02), lid=.34, low=.15, brow=(-.1, -.1), mouth="flat"); one_brow(w, 0, .026 * ease(t, FALL, FALL + .1) + .010)
+        f.pose(at=tuple(W(.35, .10)[:2]), yaw=ANGLE - 12, lean=2 - 4 * g, head=(-16 + 5 * g, 9 - 4 * g, -4 * g)); read = keys(t, (15.94, (-.75, -.20)), (SNAP, (-.75, -.70)), (READ, (-.80, -.70)), (FALL - .06, (-.05, -.85), "lin"), (FALL + .10, (-.05, -.85)), (FALL + .16, (-.85, -.10)))   # along the line, then up at her
+        f.face(look=read, wide=.92 + .16 * g, pupil=.78 - .16 * g, lid=.30 * (1 - g), brow=blend((.5, -.35), (1.5, .7), g), mouth="oh" if t >= FALL + .02 else "smirk")
+        print("12b reach", {q: round(reach(w, q), 2) for q in "lr"})
     return frame
 
 
@@ -387,10 +362,7 @@ def _wood(f, d=.12, k=60, seed=80): t = _t(d); return np.sin(2 * PI * f * t) * n
 @sound
 def whoomp(): t = _t(.42); f = 70 + 90 * np.exp(-t * 9); return (np.sin(2 * PI * np.cumsum(f) / SR) + .5 * _band(np.random.default_rng(71).normal(size=len(t)), 120, 900)) * np.sin(PI * np.clip(t / .42, 0, 1)) ** 1.4   # a soft cloud opens
 @sound
-def tape_rip():   # sticky tape comes off the reel: hundreds of tiny releases, faster and faster
-    d = .66; t = _t(d); rate = 130 + 190 * t / d; saw = np.cumsum(rate) / SR % 1; return _band(_n(72, d), 900, 9000) * (.35 + np.exp(-saw * 7)) * np.interp(t, [0, .05, .5, d - .02, d], [0, .5, .8, 1, 0])
-@sound
-def tape_tear(): t = _t(.16); return _band(_n(73, .16), 1200, 11000) * np.exp(-t * 26) * (1 + .8 * np.sign(np.sin(2 * PI * 260 * t))) + .5 * _band(_n(74, .16), 300, 1500) * np.exp(-t * 60)
+def paper_snap(): t = _t(.14); return _band(_n(73, .14), 900, 9000) * np.exp(-t * 70) + .7 * np.sin(2 * PI * np.cumsum(260 - 900 * t) / SR) * np.exp(-t * 48)   # a sheet pulled tight between two hands
 @sound
 def paper_slap(): t = _t(.26); return _band(_n(75, .26), 700, 7000) * np.exp(-t * 60) + .8 * np.sin(2 * PI * 150 * t) * np.exp(-t * 34) + .35 * _band(_n(76, .26), 200, 1200) * np.exp(-t * 22)
 @sound
@@ -445,7 +417,7 @@ from castle_film import SOUND as SOUND_   # stone_crack lives in castle_shots_op
 
 SHORT = {"12b": picture_12b, "12c": picture_12c, "17": picture_17, "18": picture_18, "19": picture_19, "19b": picture_19b, "20": picture_20, "21": picture_21}
 HOLD_SHORT = {"18": dict(push=0, boxes=((0, .10, 1, 1),)), "20": dict(push=0, boxes=((0, .40, 1, .84),))}
-CUES_SHORT = {"3": [(2.89, "whoomp", .45)], "12b": [(15.96, "tape_rip", .42), (16.89, "tape_tear", .75)], "12c": [(17.72, "paper_slap", .85), (17.80, "palm_squeak", .22), (18.12, "eye_pop", .20)],
+CUES_SHORT = {"3": [(2.89, "whoomp", .45)], "12b": [(16.18, "paper_snap", .70)], "12c": [(17.72, "paper_slap", .85), (17.80, "palm_squeak", .22), (18.12, "eye_pop", .20)],
               "17": [(25.38, "straw_rustle", .30), (25.62, "straw_rustle", .45), (25.90, "straw_rustle", .32), (26.19, "crow", .22)], "18": [(27.42, "blink_tik", .12), (27.62, "blink_tik", .22), (27.74, "straw_rustle", .10)],
               "19": [(28.55, "wood_grunt", .38), (28.99, "swing", .55), (29.15, "mallet_hit", 1.0), (29.22, "stone_crunch", .55), (29.73, "stone_knock", .60), (29.86, "tower_boom", 1.0)], "19b": [(30.14, "wind", .28), (30.86, "lens_squeak", .16)],
               "20": [(31.39, "wind", .30), (31.50, "cluck", .30), (32.08, "cluck", .42)], "21": [(32.98, "pluck", .45), (33.70, "nod_tok", .40), (34.06, "straw_rustle", .35), (34.40, "straw_push", .75), (34.92, "straw_burst", .40), (35.00, "bale_thud", .45)]}

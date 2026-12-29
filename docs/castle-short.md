@@ -3,7 +3,7 @@
 Cut "b" (29.6 s) won a test with fresh readers (all four understood that he loses and why). "c" adds what they missed as spoken words: the rule is real, the clock starts at the finish, years later he has to knock it down. That gave three new pictures: 12b, 12c and 19b; 19 is longer. **Nothing from picture 5 on has been drawn or shown to anybody yet.**
 
 ## The story with the sound off
-A farmer hides a castle in a haystack. He is afraid: in a thought cloud a council woman finds it, grows into a giant with a red cross on a sign and pushes it over. He swats the cloud away with a law book. The rule is on a fairground tower: red cross at the bottom, 4 YEARS up it STAYS. His letter box for OBJECTIONS is empty. The years climb, the box grows a cobweb, the bell rings, he chokes it. Down comes the straw. Much later the council woman slaps DEMOLISH on his door; he shows her the four years; she shakes her head, tears a label off a roll under his nose and sticks it on the tower at START: WHEN IT'S FINISHED. A judge sweeps toy straw off a toy castle, drops a builder's helmet on the farmer for the BUILDING WORK, and takes the last bale away: JUST FINISHED. Then the little castle falls back to START, beside her label, and the farmer watches it with his mouth open. A flat stare. Years later he has to knock it down. The council woman looks for it with binoculars. Empty field. He nods: nobody can see it.
+A farmer hides a castle in a haystack. He is afraid: in a thought cloud a council woman finds it, grows into a giant with a red cross on a sign and pushes it over. He swats the cloud away with a law book. The rule is on a fairground tower: red cross at the bottom, 4 YEARS up it STAYS. His letter box for OBJECTIONS is empty. The years climb, the box grows a cobweb, the bell rings, he chokes it. Down comes the straw. Much later the council woman slaps DEMOLISH on his door; he shows her the four years; she shakes her head, holds a label under his nose, WHEN IT'S FINISHED, and sticks it on the tower at START. A judge sweeps toy straw off a toy castle, drops a builder's helmet on the farmer for the BUILDING WORK, and takes the last bale away: JUST FINISHED. Then the little castle falls back to START, beside her label, and the farmer watches it with his mouth open. A flat stare. Years later he has to knock it down. The council woman looks for it with binoculars. Empty field. He nods: nobody can see it.
 
 ## Truth: what this cut may never say
 The film tells a true story, so a cut or a picture may leave things out but may not turn them round. What happened: the first June deadline passed, he then argued bats and newts, got a suspended sentence with a new deadline a year later, and only then took it down.
@@ -177,15 +177,15 @@ As in `castle-shots.md`, but easier to read: START, then only the numbers 1, 2, 
 
 ## Line 5b: when the clock starts
 ### 12b. 15.94 to 17.19 (38 frames, move ends at 17.19) "But the four years only"
-- **From:** new, changed after the test of cut c (26 December): the first version showed the tower for the third time, and three of four readers named a moment around it as the place to swipe away
-- **In it:** Two faces, close: the council woman left, COUNCIL on her jacket, the farmer right, still smug. Between them she holds a flat, wide reel of label tape: thick brown core, white tape with a red line along both edges. Of the tower only the lit STAYS corner shows behind them.
-- **Camera:** 3.3 m away, 1.60 m high, 38 degrees to the right, looking down 5 degrees. `cam W(.030, -3.3, 1.60) aim W(.030, 0, 1.335) lens 45.5 fstop 2` (W = the turned axes in the code). She (-0.40, -2.95), he 0.35 right of the middle, tower as in 12. A soft lamp beside the camera lights his face
-- **Move:** On "But" she already pulls. The tape comes off the round side of the reel, right through under his nose (to 16.60), and she tears it off (16.89, on "only"): the hand jerks up, the piece with its toothed end drops and swings from her two fingers, a short tongue stays on the reel. Its print is on her side: we do not read it yet. His eyes follow it, and the smile goes.
-- **Face:** she: flat, one brow up. He: smug, then "oh" at 16.89
-- **Sound:** long sticky rip, sharp tear 16.89
-- **On screen:** nothing to read
-- **Needs:** **Built** (26 December, `src/castle_short_end.py`).
-- **Why:** An action with a question in it (what does it say?) instead of the board again; 12c answers
+- **From:** new; changed on 29 December: viewers could not tell what the blank tape of the second draft was
+- **In it:** Two faces, close: the council woman left, the farmer right, still smug. She holds her label tight between both hands under his nose, print to us: WHEN IT'S FINISHED, 1.16 times its size on the board. Of the tower only the lit STAYS corner shows behind them.
+- **Camera:** 3.3 m away, 1.60 m high, 38 degrees to the right, looking down 5 degrees. `cam W(.030, -3.3, 1.60) aim W(.030, 0, 1.335) lens 45.5 fstop 2.4` (W = the turned axes in the code). She (-0.47, -0.03), he (0.35, 0.10) in those axes, tower as in 12. A soft lamp beside the camera lights his face
+- **Move:** On "But" the label comes up from her hip and is pulled tight with a snap (16.20). He reads it from left to right (16.30 to 16.74), looks up at her, and the smile goes (16.80).
+- **Face:** she: flat, one brow up at 16.80. He: smug, then "oh"
+- **Sound:** paper snap 16.18
+- **On screen:** WHEN IT'S FINISHED on the label
+- **Weak:** the label covers part of COUNCIL on her jacket.
+- **Why:** the paper answers "the four years only ..." and in 12c the same paper goes on the board under START
 
 ### 12c. 17.19 to 18.78 (47 frames, move ends at 18.62) "start when the building's finished."
 - **From:** new, changed after the first draft (half a face, a huge pale hand and the reel in front)
