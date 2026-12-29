@@ -78,7 +78,14 @@
 "si:shade",
 "es:mirror",
 "sg:mirror",
-"kr:mirror"
+"kr:mirror",
+"gb:swap",
+"fi:mirror",
+"gr:turn",
+"ch:wide-x2",
+"jo:wide-x2",
+"gn:shade:red",
+"sn:shade:red"
 ],
 "fakeflag": [
 "us:missing",
