@@ -96,7 +96,7 @@ def get(path, **params):
 
 
 _INDIC = re.compile(r"[\u0900-\u0DFF]")  # Devanagari .. Sinhala (Hindi, Bengali, Telugu, Tamil, ...)
-_HINGLISH = re.compile(r"(?i)\b(hindi|hindishorts|kya|hai|nahi|kaise|kyun|aap|jaante|dekhiye|haathi|samundar|neet|upsc|india|indian|rbi|khan sir|divyakirti|bollywood|duniya|sabse|wale|jaanwar|bhai|kaise|pehle|nikalne)\b")
+_HINGLISH = re.compile(r"(?i)\b(hindi|hindishorts|kya|hai|nahi|kaise|kyun|aap|jaante|dekhiye|haathi|samundar|neet|upsc|india|indian|rbi|khan sir|divyakirti|bollywood|duniya|sabse|wale|jaanwar|bhai|kaise|pehle|nikalne|nhi|nahin|sirf|hota|hoti|ladki|ladka|chakkar|insaano|zindagi|bhajan|jayakishori\w*)\b")
 
 
 def guess_lang(title, desc, lang):

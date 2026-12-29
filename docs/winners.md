@@ -1,5 +1,34 @@
 # Winners (weekly write-up)
 
+## 2026-12-29
+Data: state/winners_digest.md (23-29 Dec, English, channels under 20k subs) + the ordinary-upload cohort in state/winners/2026-12-23.json. Lists = most viewed results (ceilings). Nothing downloaded (0/27, no transcripts): thumbnails + titles only.
+- **New since 22 Dec, biggest money signal: map Shorts are the only facts topic where an ordinary upload gets views.** Cohort median 11,585 (p75 54,093, n=34, every one over 1k, top titles on topic) against space 250 (p75 998, n=35). Our maps 1,072/1,067 (n=2) vs our space median ~876 (n=8). The facts queue is 97 space and 6 maps. The keep rule (10 map posts, at least 1.5x space) stays; what's blocking it is the 6 map stories still waiting for visual scores. Two of the cohort's top 4 maps are 16 s "true size" comparisons.
+- **Quiz needs a different idea:** 29 uploads, 0 hits (hits.json, 27 ripe). Every format sits at ~1k: flags 1,134 (n=8), emoji 1,079 (n=5), worksheet 966 (n=6), listfill 813 (n=3), trivia 492 (n=5). The emoji/flag cohort median is 1,233 (n=10, but 25 of 50 were off-topic and the top 2 are hashtag-only). That's ordinary, so it's not a format problem.
+- **Quiz change: "rules you use every day" topic quizzes.** quizZWizZ (7.6k subs, 138 uploads) had 7 Shorts over 100k in 10 days (median 226k, 71-83 s). All use one frame, "{Topic} Quiz: How Well Do You Know {X}?", on driving rules, mental math, family words, saying hello in 7 languages, NFL rules, Bible and general knowledge. Same length and layout as our worksheet; the topic is what differs. Added as quiz pattern `rules_quiz`.
+- **Quiz, also untested:** Soul Signals' "intuition test, comment your results" (62 s, numbered parts) has 3 videos, 340k-2.1M (one channel = n=1). Our `participation` pattern has no renderer yet.
+- **Holds:** body "how does your body X" (21.1M on 19.9k, body list median 106k, n=26), big what-if premises, label pills, small captions, bright literal renders, words_portrait long-form thumbs. Bible: 2nd channel (quizZWizZ 2.3M), but ours got 661-1,172 (n=3).
+- **Facts, ours:** maps 1,070 (n=2), body 972 (n=3), space 876 (n=8), everyday objects 460 (n=5). The only hit (1,990) is a space list. Keep everyday objects parked.
+- **History = ancient engineering:** Wild Clippings (7.2k subs), 4 Roman/ancient Shorts, median 3.8M. That's one channel, so n=1. One photoreal 3D object, small lowercase captions. This fits `fix_chain` ("how Romans welded water pipes"), so I added it as a fix_chain topic.
+- **Stop:** nothing new to stop. Generic "facts" titles stay banned: the "facts" list has the lowest median of the factual searches, 52k (n=14).
+- **Long-form:** no change. Ordinary uploads: sleep/space median 42 (n=44), quiz long 47 (n=27). Our 17 views on 6 facts long-forms and 70 on 4 quiz long-forms are normal, not broken. The facts-long winners (Netherlands travel 606k, movie facts 419k) are off our topics.
+- **Fixed:** two Hindi/Hinglish videos (ranked #3 and #4 by money_score) got through the English filter. I extended `winners._HINGLISH` (nhi, sirf, hota, ladki, jayakishori...; left out "mein" because it's German too).
+- **Pivot verdict: no new channel.** 9 niche flags at 2x, but every one is measured against our "facts" list, which is the weakest. The motivation flag is Hindi-polluted, and the what-if #1 is a stick-figure parable. Animals (785k, n=22, 21 channels) and ancient engineering are parked in docs/backlog.md as facts tests.
+- **Don't know:** why every quiz format stops at ~1k (distribution test or topic?), whether "true size" maps at 16 s pass check_scripts (93-word minimum), and what anything earns per 1k for us (no YPP).
+
+### Watched today (thumbnail only; f01+ frames and transcripts missing)
+- zCFZ7-oi-Us 21.1M/19.9k body: two-line question title at the top (white + huge yellow word, heavy outline), white arrow to a cut fingertip, bright cyan background. One literal macro object.
+- WH3ogPbPT4E 11.8M/7.8k "what if": flat 2D stick figures in grey, one red phone is the only colour, only a SUBSCRIBE pill. A moral parable (#motivation), not science.
+- nC2SpH5RykY 5.0M/7.2k history: photoreal 3D bronze pipe on a wood slab, small lowercase white caption low-centre, no title text.
+- HtYm6eiij-0 3.2M/5.4k space: meme edit, white top band with red + black caps, 3D sun bowl filled with Jupiters (size shown as an object).
+- BD1OX3cnqg0 3.1M/4.2k space: clean 3D ISS/Soyuz with an air jet from a hole, 2-3-word condensed white caps at ~75 % height.
+- DpqFtrCFZMw 2.5M/6.2k maps: satellite map, glowing red country outline with a cartoon face, name label with "US" in yellow. Our map engine can do this minus the face.
+- 3rU6CD3a8bw 419k/884 long (movie facts): portrait left, yellow-framed inset with red arrow, giant yellow quote line. Same as our words_portrait arm.
+- zQYUs52c2q4 606k/4.6k long (travel): sexualised street photo + "I CAN'T BELIEVE!" label. Clickbait; we won't use it.
+- Skipped: ByHb9Mr5Cic (Hindi news card), Piw67oWH4RI (Hinglish), both filter leaks. Overall: 6 of 8 show one literal object/scene, bright renders; none shows a hook card.
+
+### Strategy claims (titles only, no transcripts; claims, not facts)
+- Q6p-c0qISW4: "1 MILLION Views… But YouTube Paid Me Just $8.29" = $0.008 per 1k Shorts views (unverified, audience country unknown). 3RzFqIZNV0Y: an "8-step roadmap" with free AI tools, no numbers.
+
 ## 2026-12-22
 Full report with n and caveats: research/report-2026-12-22.md. Data: 18-22 Dec, titles and counts only, nothing watched. Lists are the most viewed results: ceilings, not what we should expect.
 - **Pivot rule: cannot be judged yet, no new channel.** The 7 niches at 2x quiz are mostly skits, music clips and Indian-language videos. Judge again from 28 Dec on the cleaned lists in state/winners_digest.md.
