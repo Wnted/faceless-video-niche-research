@@ -1,5 +1,5 @@
 {
- "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form. Packs with a \"cat\" (emoji_food to emoji_animals, 2026-12-23) are also rounds of the emoji Shorts: \"choices\" = the three wrong options there. 2026-12-26: six more (emoji_films to emoji_places), solved blind by two models that saw only category, emojis and hint letters.",
+ "_note": "Worksheet quiz packs (src/worksheet.py). Original questions, written + adversarially fact-checked 2026-12-19. q <= 40 chars, a <= 16. Titles, replaced openers and the unscramble / bible_* packs: 2026-12-23. \"ref\" = Bible verse the answer was checked against (ASV). shorts_only packs are not used in the worksheet long-form. Packs with a \"cat\" (emoji_food to emoji_animals, 2026-12-23) are also rounds of the emoji Shorts: \"choices\" = the three wrong options there. 2026-12-26: six more (emoji_films to emoji_places), solved blind by two models that saw only category, emojis and hint letters. 2026-12-29: four rules-style packs (family_words, world_hello, us_measures, sports_rules) from the rules_quiz pattern.",
  "packs": [
   {
    "id": "usa",
@@ -10094,6 +10094,384 @@
       "Carnac",
       "Giza"
      ]
+    }
+   ]
+  },
+  {
+   "id": "family_words",
+   "name": "Family Words",
+   "titles": [
+    "Family Words Quiz: How Well Do You Know Your Relatives?",
+    "Can You Name These Family Relations?",
+    "10 Family Word Questions: 8+ Is a Great Score",
+    "Family Tree Quiz: Who Is Who at Your Table?"
+   ],
+   "questions": [
+    {
+     "q": "Your mother's brother is your?",
+     "a": "Uncle",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your father's sister is your?",
+     "a": "Aunt",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your parents' parents are your?",
+     "a": "Grandparents",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your brother's son is your?",
+     "a": "Nephew",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your sister's daughter is your?",
+     "a": "Niece",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your mum's mum is your?",
+     "a": "Grandmother",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Your mother's sister's child is your?",
+     "a": "Cousin",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your spouse's brother is your?",
+     "a": "Brother-in-law",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your child's child is your?",
+     "a": "Grandchild",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your mother's new husband is your?",
+     "a": "Stepfather",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your husband's mother is your?",
+     "a": "Mother-in-law",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your wife's father is your?",
+     "a": "Father-in-law",
+     "difficulty": "medium"
+    },
+    {
+     "q": "Your daughter's husband is your?",
+     "a": "Son-in-law",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Your son's wife is your?",
+     "a": "Daughter-in-law",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Your sibling born at the same time?",
+     "a": "Twin",
+     "difficulty": "hard"
+    },
+    {
+     "q": "The sister of your spouse is your?",
+     "a": "Sister-in-law",
+     "difficulty": "hard"
+    },
+    {
+     "q": "A person sharing your ancestors is?",
+     "a": "Relative",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Your female godparent is your?",
+     "a": "Godmother",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "world_hello",
+   "name": "World Greetings",
+   "titles": [
+    "World Greetings Quiz: How Well Do You Know Hello?",
+    "Can You Say Hello in 10 Languages?",
+    "10 Greeting Questions: 8+ Is a Great Score",
+    "Say Hello Quiz: Do You Know These Greetings?"
+   ],
+   "questions": [
+    {
+     "q": "How do you say hello in Spanish?",
+     "a": "Hola",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How do you say hello in French?",
+     "a": "Bonjour",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How do you say hello in Italian?",
+     "a": "Ciao",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How do you say hello in German?",
+     "a": "Hallo",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How do you say hello in Hawaiian?",
+     "a": "Aloha",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How do you say hello in Portuguese?",
+     "a": "Oi",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How do you say hello in Russian?",
+     "a": "Privet",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How do you say hello in Swahili?",
+     "a": "Jambo",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How do you say hello in Dutch?",
+     "a": "Hoi",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How do you say hello in Finnish?",
+     "a": "Moi",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How do you say hello in Indonesian?",
+     "a": "Halo",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How do you say hello in Latin?",
+     "a": "Salve",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "us_measures",
+   "name": "Everyday Measures",
+   "titles": [
+    "Everyday Measures Quiz: Do You Know Your Units?",
+    "Can You Pass This Measures Quiz?",
+    "Can You Get 10/10 on These Measures?",
+    "US Units Quiz: How Well Do You Know Your Measures?"
+   ],
+   "questions": [
+    {
+     "q": "How many teaspoons in a tablespoon?",
+     "a": "3",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many fluid ounces in a cup?",
+     "a": "8",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many cups in a pint?",
+     "a": "2",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many ounces in a pound?",
+     "a": "16",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many grams in a kilogram?",
+     "a": "1,000",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many inches in a foot?",
+     "a": "12",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many sticks of butter in a pound?",
+     "a": "4",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many fluid ounces in a gallon?",
+     "a": "128",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many centimeters in a meter?",
+     "a": "100",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many fluid ounces in a quart?",
+     "a": "32",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many pounds in a stone?",
+     "a": "14",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many teaspoons in 2 tablespoons?",
+     "a": "6",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many teaspoons in a cup?",
+     "a": "48",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many pounds in a US ton?",
+     "a": "2,000",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many feet in a mile?",
+     "a": "5,280",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many yards in a mile?",
+     "a": "1,760",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many cups in a gallon?",
+     "a": "16",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Tablespoons in a stick of butter?",
+     "a": "8",
+     "difficulty": "hard"
+    }
+   ]
+  },
+  {
+   "id": "sports_rules",
+   "name": "Sports Rules",
+   "titles": [
+    "Sports Rules Quiz: How Well Do You Know the Game?",
+    "Can You Get All 10 Sports Rule Answers?",
+    "10 Sports Rule Questions: 8+ Is a Great Score",
+    "Game Rules Quiz: Do You Know How These Sports Work?"
+   ],
+   "questions": [
+    {
+     "q": "Which card sends a soccer player off?",
+     "a": "Red",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Sets to win a best-of-5 tennis match?",
+     "a": "3",
+     "difficulty": "easy"
+    },
+    {
+     "q": "Indoor volleyball players per team?",
+     "a": "6",
+     "difficulty": "easy"
+    },
+    {
+     "q": "What sport is played at the Masters?",
+     "a": "Golf",
+     "difficulty": "easy"
+    },
+    {
+     "q": "What flag ends a Formula 1 race?",
+     "a": "Checkered flag",
+     "difficulty": "easy"
+    },
+    {
+     "q": "How many points is a basketball dunk?",
+     "a": "2",
+     "difficulty": "easy"
+    },
+    {
+     "q": "NFL field goal is worth how many points?",
+     "a": "3",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many players in a rugby league team?",
+     "a": "13",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many balls are in a cricket over?",
+     "a": "6",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How many minutes in a rugby union half?",
+     "a": "40",
+     "difficulty": "medium"
+    },
+    {
+     "q": "In golf, what is one under par called?",
+     "a": "Birdie",
+     "difficulty": "medium"
+    },
+    {
+     "q": "In tennis, what word means zero?",
+     "a": "Love",
+     "difficulty": "medium"
+    },
+    {
+     "q": "How long is the basketball shot clock?",
+     "a": "24 seconds",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Untouched tennis serve is called what?",
+     "a": "Ace",
+     "difficulty": "hard"
+    },
+    {
+     "q": "Frames in a standard bowling game?",
+     "a": "10",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many players in rugby sevens?",
+     "a": "7",
+     "difficulty": "hard"
+    },
+    {
+     "q": "How many balls make a walk in baseball?",
+     "a": "4",
+     "difficulty": "hard"
+    },
+    {
+     "q": "What score comes after deuce in tennis?",
+     "a": "Advantage",
+     "difficulty": "hard"
     }
    ]
   }
