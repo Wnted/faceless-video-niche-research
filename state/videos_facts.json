@@ -875,5 +875,30 @@
   },
   "script": "334",
   "title": "Why You Can See the Back of a Neutron Star #spacefacts #shorts"
+ },
+ {
+  "id": "8gLWBV_Tm58",
+  "published": "2026-12-30T07:51:00.769735+00:00",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "space, Earth and extreme nature",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "cap_size": "big",
+   "visual_3d": "off",
+   "pinned": "yes",
+   "slot": "06-11"
+  },
+  "fp": {
+   "title_pattern": "the quadrantids peak|L2",
+   "hook_layout": "2",
+   "caption_look": "0",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "blender:meteors"
+  },
+  "script": "sky-2027-01-quadrantids",
+  "title": "The Quadrantids Peak on January 3 to 4: When to Look #spacefacts #shorts"
  }
 ]
