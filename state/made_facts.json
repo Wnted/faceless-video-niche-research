@@ -612,5 +612,27 @@
   },
   "script": "sky-2027-01-quadrantids",
   "created": "2026-12-30T07:50:57.596796+00:00"
+ },
+ {
+  "ep": 29,
+  "title": "The Two Islands Where One Step Changes the Date #mapsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "the two islands|L2",
+   "hook_layout": "0",
+   "caption_look": "1",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "map:date-line-hook"
+  },
+  "script": "map-date-line",
+  "created": "2026-12-30T22:00:04.404065+00:00"
  }
 ]
