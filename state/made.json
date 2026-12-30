@@ -624,5 +624,30 @@
    "first_clip": null
   },
   "created": "2026-12-29T18:43:54.578771+00:00"
+ },
+ {
+  "ep": 33,
+  "title": "Can You Name These 7 Women of the Bible? \ud83d\udcdd",
+  "arms": {
+   "category": "Women of the Bible",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Name These 10 Women of the Bible?",
+   "ws_loop": "real_test",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme"
+  },
+  "fp": {
+   "title_pattern": "women of the|L3",
+   "hook_layout": "Can You Name These 10 Women of the Bible?|question_first|real_test",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-30T02:59:56.045143+00:00"
  }
 ]
