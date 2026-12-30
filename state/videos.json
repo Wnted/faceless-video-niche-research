@@ -984,5 +984,31 @@
    "first_clip": null
   },
   "title": "Can You Name These 7 Women of the Bible? \ud83d\udcdd"
+ },
+ {
+  "id": "lE7XrbWXlD8",
+  "published": "2026-12-30T17:54:04.024821+00:00",
+  "arms": {
+   "category": "Bible Kings and Prophets",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Bible Kings and Prophets: Can You Get 10/10?",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme",
+   "slot": "12-17"
+  },
+  "fp": {
+   "title_pattern": "bible kings and|L3",
+   "hook_layout": "Bible Kings and Prophets: Can You Get 10/10?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "Bible Kings and Prophets: Can You Get 7/7? \ud83d\udcdd"
  }
 ]
