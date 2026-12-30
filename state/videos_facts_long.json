@@ -89,16 +89,16 @@
   "fp": null,
   "title": "Why You Can't Sleep, and Why You Wake Up at 3 AM",
   "alt_title": "What Your Brain Does When You Can't Sleep",
-  "avg_s": 438.0,
-  "avg_pct": 71.6,
+  "avg_s": 415.0,
+  "avg_pct": 68.0,
   "src": {
    "NO_LINK_OTHER": 0,
    "YT_CHANNEL": 2,
-   "RELATED_VIDEO": 2
+   "RELATED_VIDEO": 4
   },
   "views": 6,
-  "watch_min": 14.0,
-  "reward": 2.708
+  "watch_min": 28.0,
+  "reward": 3.367
  },
  {
   "id": "_2NPFumofRs",
@@ -115,14 +115,14 @@
   "title": "How Stars Are Born, Live and Die | 1 Hour Space Documentary for Sleep",
   "alt_title": "What Happens When a Star Dies | 1 Hour Space Documentary for Sleep",
   "views": 6,
-  "avg_s": 582.0,
-  "avg_pct": 16.2,
+  "avg_s": 1202.0,
+  "avg_pct": 33.4,
   "src": {
    "NO_LINK_OTHER": 0,
-   "RELATED_VIDEO": 1
+   "RELATED_VIDEO": 3
   },
-  "watch_min": 9.0,
-  "reward": 2.303
+  "watch_min": 60.0,
+  "reward": 4.111
  },
  {
   "id": "DyN9y9UIcdI",
@@ -138,7 +138,14 @@
   "fp": null,
   "title": "How Long Would You Survive on Every Planet, and What Gets You First?",
   "alt_title": "You'd Pass Out Within 20 Seconds on Most Planets. Here's Why",
-  "views": 0
+  "views": 0,
+  "avg_s": 0.0,
+  "avg_pct": 0.0,
+  "src": {
+   "NO_LINK_OTHER": 0
+  },
+  "watch_min": 0.0,
+  "reward": 0.0
  },
  {
   "id": "1F_COmgIKKc",

@@ -24,7 +24,7 @@
    "topic": "space"
   },
   "views": 1990,
-  "reward": 7.605,
+  "reward": 7.598,
   "avg_s": 18.0,
   "avg_pct": 80.0,
   "engaged": 898,
@@ -55,7 +55,7 @@
    0
   ],
   "age_24h": 43.0,
-  "reward": 1.127,
+  "reward": 1.075,
   "dud": true,
   "avg_s": 33.0,
   "avg_pct": 106.1,
@@ -90,7 +90,7 @@
    0
   ],
   "age_24h": 38.4,
-  "reward": 3.973,
+  "reward": 3.98,
   "avg_s": 13.0,
   "avg_pct": 47.9,
   "engaged": 127,
@@ -124,7 +124,7 @@
    0
   ],
   "age_24h": 36.3,
-  "reward": 4.06,
+  "reward": 4.041,
   "avg_s": 15.0,
   "avg_pct": 63.6,
   "engaged": 65,
@@ -158,7 +158,7 @@
    0
   ],
   "age_24h": 26.7,
-  "reward": 5.174,
+  "reward": 5.183,
   "avg_s": 14.0,
   "avg_pct": 48.9,
   "engaged": 564,
@@ -193,7 +193,7 @@
    0
   ],
   "age_24h": 37.8,
-  "reward": 3.919,
+  "reward": 3.801,
   "avg_s": 13.0,
   "avg_pct": 40.3,
   "engaged": 145,
@@ -228,7 +228,7 @@
    0
   ],
   "age_24h": 35.3,
-  "reward": 3.595,
+  "reward": 3.602,
   "avg_s": 13.0,
   "avg_pct": 49.5,
   "engaged": 67,
@@ -263,7 +263,7 @@
    0
   ],
   "age_24h": 27.3,
-  "reward": 4.598,
+  "reward": 4.594,
   "avg_s": 16.0,
   "avg_pct": 66.4,
   "engaged": 117,
@@ -297,7 +297,7 @@
    1
   ],
   "age_24h": 36.9,
-  "reward": 10.541,
+  "reward": 10.469,
   "avg_s": 51.0,
   "avg_pct": 170.9,
   "engaged": 419,
@@ -337,7 +337,7 @@
   "avg_pct": 53.7,
   "engaged": 365,
   "eng_share": 0.466,
-  "reward": 5.618
+  "reward": 5.313
  },
  {
   "id": "69IToXxRiC0",
@@ -372,7 +372,7 @@
   "avg_pct": 84.7,
   "engaged": 146,
   "eng_share": 0.312,
-  "reward": 5.738
+  "reward": 5.733
  },
  {
   "id": "WpOcK3sbS44",
@@ -407,7 +407,7 @@
   "avg_pct": 66.8,
   "engaged": 491,
   "eng_share": 0.507,
-  "reward": 6.739
+  "reward": 6.71
  },
  {
   "id": "sE_lIANWiEM",
@@ -442,7 +442,7 @@
   "avg_pct": 84.1,
   "engaged": 233,
   "eng_share": 0.409,
-  "reward": 6.297
+  "reward": 6.254
  },
  {
   "id": "63g25EzAkUI",
@@ -480,7 +480,7 @@
   "avg_pct": 67.2,
   "engaged": 229,
   "eng_share": 0.432,
-  "reward": 5.437
+  "reward": 5.151
  },
  {
   "id": "TRZi1jMmXSk",
@@ -517,7 +517,7 @@
   "avg_pct": 49.5,
   "engaged": 191,
   "eng_share": 0.418,
-  "reward": 4.484
+  "reward": 4.491
  },
  {
   "id": "BvOMJOJbpvk",
@@ -551,8 +551,8 @@
   "avg_s": 18.0,
   "avg_pct": 55.2,
   "engaged": 680,
-  "eng_share": 0.638,
-  "reward": 6.282
+  "eng_share": 0.637,
+  "reward": 5.938
  },
  {
   "id": "HDV6_hthVn4",
@@ -587,10 +587,10 @@
   ],
   "age_24h": 26.4,
   "avg_s": 21.0,
-  "avg_pct": 68.1,
-  "engaged": 462,
+  "avg_pct": 68.3,
+  "engaged": 460,
   "eng_share": 0.473,
-  "reward": 6.305
+  "reward": 6.151
  },
  {
   "id": "ZxRno6GfOhQ",
@@ -627,8 +627,8 @@
   "avg_s": 24.0,
   "avg_pct": 104.4,
   "engaged": 645,
-  "eng_share": 0.564,
-  "reward": 8.584
+  "eng_share": 0.563,
+  "reward": 8.604
  },
  {
   "id": "BtCBz1WWYgg",
@@ -662,10 +662,10 @@
   ],
   "age_24h": 28.6,
   "avg_s": 20.0,
-  "avg_pct": 67.0,
-  "engaged": 649,
-  "eng_share": 0.466,
-  "reward": 6.62
+  "avg_pct": 65.8,
+  "engaged": 688,
+  "eng_share": 0.474,
+  "reward": 6.553
  },
  {
   "id": "-HoEjsKsqcs",
@@ -689,7 +689,7 @@
   },
   "script": "map-lake-island-lake",
   "title": "An Island in a Lake on an Island in a Lake on an Island #mapsfacts #shorts",
-  "views": 1076,
+  "views": 1075,
   "views_24h": 1072,
   "eng_24h": [
    12,
@@ -697,10 +697,10 @@
   ],
   "age_24h": 40.0,
   "avg_s": 21.0,
-  "avg_pct": 56.2,
-  "engaged": 631,
-  "eng_share": 0.586,
-  "reward": 6.117
+  "avg_pct": 56.1,
+  "engaged": 634,
+  "eng_share": 0.588,
+  "reward": 5.943
  },
  {
   "id": "8FdYpqS_oP0",
@@ -734,11 +734,11 @@
    1
   ],
   "age_24h": 29.8,
-  "avg_s": 19.0,
-  "avg_pct": 62.3,
-  "engaged": 461,
+  "avg_s": 20.0,
+  "avg_pct": 65.3,
+  "engaged": 512,
   "eng_share": 0.505,
-  "reward": 6.181
+  "reward": 6.225
  },
  {
   "id": "UCgKk1pFIl4",
@@ -771,7 +771,12 @@
    14,
    0
   ],
-  "age_24h": 40.6
+  "age_24h": 40.6,
+  "avg_s": 25.0,
+  "avg_pct": 99.2,
+  "engaged": 406,
+  "eng_share": 0.477,
+  "reward": 7.879
  },
  {
   "id": "ckmcqBkAEeg",
@@ -795,13 +800,18 @@
   },
   "script": "map-africa-1960",
   "title": "The Year 17 African Countries Became Independent #mapsfacts #shorts",
-  "views": 1289,
+  "views": 1290,
   "views_24h": 1270,
   "eng_24h": [
    9,
    0
   ],
-  "age_24h": 29.6
+  "age_24h": 29.6,
+  "avg_s": 27.0,
+  "avg_pct": 66.3,
+  "engaged": 17,
+  "eng_share": 0.586,
+  "reward": 6.685
  },
  {
   "id": "B_zUrpIBDL8",
@@ -856,7 +866,7 @@
   },
   "script": "map-california-island",
   "title": "Why Old Maps Drew California as an Island #mapsfacts #shorts",
-  "views": 1263,
+  "views": 1271,
   "views_24h": 1263,
   "eng_24h": [
    9,

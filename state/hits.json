@@ -1,6 +1,6 @@
 {
  "quiz": {
-  "baseline": 1074.5,
+  "baseline": 1076.0,
   "ripe": 31,
   "judged": true,
   "hits": [],
@@ -10,7 +10,7 @@
     "title": "",
     "script_id": null,
     "views": 1142,
-    "engaged": 236,
+    "engaged": 237,
     "x": 0.5,
     "published": "2026-12-16T19:26:30.705584+00:00"
    },
@@ -19,7 +19,7 @@
     "title": "",
     "script_id": null,
     "views": 790,
-    "engaged": 168,
+    "engaged": 169,
     "x": 0.3,
     "published": "2026-12-16T22:35:39.381543+00:00"
    },
@@ -28,7 +28,7 @@
     "title": "",
     "script_id": null,
     "views": 492,
-    "engaged": 176,
+    "engaged": 177,
     "x": 0.4,
     "published": "2026-12-17T02:48:24.474716+00:00"
    },
@@ -46,7 +46,7 @@
     "title": "",
     "script_id": null,
     "views": 521,
-    "engaged": 231,
+    "engaged": 232,
     "x": 0.5,
     "published": "2026-12-17T19:40:09.003674+00:00"
    },
@@ -55,31 +55,21 @@
     "title": "",
     "script_id": null,
     "views": 444,
-    "engaged": 173,
+    "engaged": 174,
     "x": 0.3,
     "published": "2026-12-17T22:29:24.451134+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 500.0,
-  "last_updated": "2026-12-30T09:41:34.894399+00:00"
+  "baseline_engaged": 501.0,
+  "last_updated": "2026-12-30T12:52:30.879820+00:00"
  },
  "facts": {
   "baseline": 964.0,
   "ripe": 26,
   "judged": true,
-  "hits": [
-   {
-    "id": "lSIYnTpoFvk",
-    "title": "",
-    "script_id": null,
-    "views": 1990,
-    "engaged": 898,
-    "x": 3.0,
-    "published": "2026-12-17T22:49:24.801274+00:00"
-   }
-  ],
+  "hits": [],
   "flops": [
    {
     "id": "j9si4cJnF1s",
@@ -105,7 +95,7 @@
     "script_id": "011",
     "views": 585,
     "engaged": 127,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-18T18:25:40.524376+00:00"
    },
    {
@@ -123,7 +113,7 @@
     "script_id": "183",
     "views": 460,
     "engaged": 145,
-    "x": 0.5,
+    "x": 0.4,
     "published": "2026-12-19T19:40:09.173247+00:00"
    },
    {
@@ -141,7 +131,7 @@
     "script_id": "185",
     "views": 577,
     "engaged": 117,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-20T06:07:16.248994+00:00"
    },
    {
@@ -150,14 +140,23 @@
     "script_id": "150",
     "views": 468,
     "engaged": 146,
-    "x": 0.5,
+    "x": 0.4,
     "published": "2026-12-22T01:24:05.344523+00:00"
+   },
+   {
+    "id": "TRZi1jMmXSk",
+    "title": "Does Your Body Glow in the Dark? #humanbodyfacts #shorts",
+    "script_id": "338",
+    "views": 459,
+    "engaged": 191,
+    "x": 0.5,
+    "published": "2026-12-24T07:21:10.727393+00:00"
    }
   ],
-  "idea_switch": false,
+  "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 299.0,
-  "last_updated": "2026-12-30T09:41:35.419277+00:00"
+  "baseline_engaged": 385.5,
+  "last_updated": "2026-12-30T12:52:31.354909+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -166,7 +165,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-30T09:41:35.511714+00:00"
+  "last_updated": "2026-12-30T12:52:31.438875+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -175,6 +174,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-30T09:41:35.661173+00:00"
+  "last_updated": "2026-12-30T12:52:31.545520+00:00"
  }
 }
