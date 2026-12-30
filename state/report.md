@@ -1,19 +1,19 @@
 # Channel report 2026-12-30
 
-Generated 2026-12-30 09:41 UTC
+Generated 2026-12-30 13:22 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- Research: data 2026-12-29, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
+- Research: data 2026-12-30, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** 
 - **OFF TRACK: quiz at 0.08 h/day, needs 41.44 h/day**
 - **OFF TRACK: facts at 0.05 h/day, needs 41.44 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 33 | 32,357 | 15,399 |
-| facts | 28 | 21,523 | 12,830 |
-| quiz_long | 4 | 74 | 55 |
+| quiz | 33 | 32,588 | 15,630 |
+| facts | 28 | 21,837 | 13,144 |
+| quiz_long | 4 | 75 | 56 |
 | facts_long | 7 | 20 | 17 |
 
 ## Long-form cadence (last 7 days)
@@ -66,18 +66,18 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,058 views / 500 engaged, 29 ripe, 0 hits, 6 flops
+- **quiz**: baseline 1,076 views / 501 engaged, 31 ripe, 0 hits, 6 flops
   - flop 0.1x (354, 47 engaged): 
-  - flop 0.5x (521, 231 engaged): 
-  - flop 0.3x (444, 173 engaged): 
-  - IDEA SWITCH: 29 ripe Shorts and zero hits. Change the idea, not the posting time.
-- **facts**: baseline 958 views / 299 engaged, 24 ripe, 1 hits, 8 flops
-  - HIT 3.0x (1,990, 898 engaged): 
-  - flop 0.2x (244, 67 engaged): Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts
-  - flop 0.4x (577, 117 engaged): Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts
-  - flop 0.5x (468, 146 engaged): The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts
+  - flop 0.5x (521, 232 engaged): 
+  - flop 0.3x (444, 174 engaged): 
+  - IDEA SWITCH: 31 ripe Shorts and zero hits. Change the idea, not the posting time.
+- **facts**: baseline 964 views / 386 engaged, 26 ripe, 0 hits, 9 flops
+  - flop 0.3x (577, 117 engaged): Why Does Honey Never Go Bad? #everydayobjectsfacts #shorts
+  - flop 0.4x (468, 146 engaged): The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts
+  - flop 0.5x (459, 191 engaged): Does Your Body Glow in the Dark? #humanbodyfacts #shorts
+  - IDEA SWITCH: 26 ripe Shorts and zero hits. Change the idea, not the posting time.
 - **quiz_long**: baseline 0 views, 4 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
-- **facts_long**: baseline 0 views, 5 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+- **facts_long**: baseline 0 views, 6 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
@@ -94,9 +94,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: std 1.3 h (2 videos), newyear 0.6 h (1 videos), christmas 0.3 h (1 videos)
 
 - Videos: 33
-- Total views: 32,357 · likes 249 · comments 13
-- Avg views per video: 981
-- Views last 7 days: 15,399 (since snapshot 2026-12-23)
+- Total views: 32,588 · likes 249 · comments 13
+- Avg views per video: 988
+- Views last 7 days: 15,630 (since snapshot 2026-12-23)
 - Variety (last 26 with fingerprint): 20 title patterns, 26 hook layouts, 6 looks, 5 voices
 - Watch time: 108.5 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 28 (1.0 per 1k views)
@@ -106,7 +106,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 1,930 | 14 | - | - | - | [Find the odd owl 👀](https://youtube.com/shorts/cKbDBv99aYg) | hook=Find the odd owl, puzzle=odd, music=bed, format=findit, test=find_it, slot=18-23 |
+| 2,069 | 14 | - | - | - | [Find the odd owl 👀](https://youtube.com/shorts/cKbDBv99aYg) | hook=Find the odd owl, puzzle=odd, music=bed, format=findit, test=find_it, slot=18-23 |
 | 1,532 | 7 | 73% | 17 | 47% | [Round 4 is the hardest: Odd Flag Quiz 🚩](https://youtube.com/shorts/9NMNHeEbfLc) | hook=Round {n} is the hardest, music=bed, hook_style=question_first, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
 | 1,394 | 12 | 79% | 26 | 48% | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
 | 1,242 | 11 | 83% | 20 | 50% | [Can you find all 4? Odd Flag Quiz 🚩](https://youtube.com/shorts/3rxpspNZ_Gw) | hook=Can you find all {n}?, music=bed, hook_style=challenge, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
@@ -116,7 +116,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 170 | 2 | - | - | - | [Can You Name These 7 Women of the Bible? 📝](https://youtube.com/shorts/vGwJK0njPQs) | category=Women of the Bible, music=bed, hook_style=question_first, hook=Can You Name These 10 Women of the Bible?, ws_loop=real_test, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
+| 246 | 2 | - | - | - | [Can You Name These 7 Women of the Bible? 📝](https://youtube.com/shorts/vGwJK0njPQs) | category=Women of the Bible, music=bed, hook_style=question_first, hook=Can You Name These 10 Women of the Bible?, ws_loop=real_test, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
 | 354 | 0 | 26% | 20 | 13% | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
 | 444 | 10 | 57% | 20 | 39% | [Geography Quiz: Prove you're a genius 🧠](https://youtube.com/shorts/7ll8h5_pm9A) | category=Geography, hook=Prove you're a genius, count=5, theme=0, format=trivia |
 | 492 | 9 | 58% | 41 | 36% | [Geography Quiz: Can you beat it? (Ep 3) 🧠 #geographyquiz #shorts](https://youtube.com/shorts/EsW7CZozwt0) | category=Geography, hook=Are you smarter than average?, theme=3, format=trivia |
@@ -130,7 +130,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | format | flags | 9 | 1,148 | 226 | 1.0 | 73% | 27 | 41% |
 | hook_style | question_first | 8 | 1,115 | 284 | 1.2 | 68% | 30 | 49% |
 | hook_style | challenge | 9 | 1,033 | 237 | 1.1 | 76% | 23 | 50% |
-| music | bed | 17 | 1,071 | 259 | 1.2 | 72% | 27 | 49% |
+| music | bed | 17 | 1,072 | 259 | 1.2 | 72% | 27 | 49% |
 | slot | 00-05 | 9 | 1,125 | 265 | 1.1 | 73% | 27 | 49% |
 | voice | af_bella | 12 | 1,064 | 240 | 1.4 | 70% | 26 | 49% |
 
@@ -151,9 +151,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lf_len: sleep 1.0 h (1 videos), std 0.0 h (2 videos)
 
 - Videos: 28
-- Total views: 21,523 · likes 247 · comments 3
-- Avg views per video: 769
-- Views last 7 days: 12,830 (since snapshot 2026-12-23)
+- Total views: 21,837 · likes 246 · comments 3
+- Avg views per video: 780
+- Views last 7 days: 13,144 (since snapshot 2026-12-23)
 - Variety (last 26 with fingerprint): 26 title patterns, 11 hook layouts, 8 looks, 3 voices
 - Watch time: 54.9 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 11 (0.6 per 1k views)
@@ -165,8 +165,8 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 |---:|---:|---:|---:|---:|---|---|
 | 1,990 | 29 | 80% | 18 | 45% | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
 | 1,568 | 35 | 66% | 20 | 47% | [January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts](https://youtube.com/shorts/BtCBz1WWYgg) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=on, pinned=no, slot=06-11 |
-| 1,289 | 9 | 66% | 27 | 59% | [The Year 17 African Countries Became Independent #mapsfacts #shorts](https://youtube.com/shorts/ckmcqBkAEeg) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
-| 1,263 | 9 | - | - | - | [Why Old Maps Drew California as an Island #mapsfacts #shorts](https://youtube.com/shorts/juo3-ukMUw0) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
+| 1,292 | 9 | 66% | 27 | 59% | [The Year 17 African Countries Became Independent #mapsfacts #shorts](https://youtube.com/shorts/ckmcqBkAEeg) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
+| 1,280 | 9 | - | - | - | [Why Old Maps Drew California as an Island #mapsfacts #shorts](https://youtube.com/shorts/juo3-ukMUw0) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
 | 1,150 | 10 | 104% | 24 | 56% | [The Moon Is Rusting #spacefacts #shorts](https://youtube.com/shorts/ZxRno6GfOhQ) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=off, pinned=yes, opening=guess, slot=18-23 |
 
 **Worst 5**
@@ -176,8 +176,8 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 5 | 0 | 106% | 33 | 40% | [Foods you've been eating wrong your whole life #foodfacts #shorts](https://youtube.com/shorts/RR4PVyz_5YA) | style=2, topic=food |
 | 5 | 0 | 54% | 35 | 60% | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
 | 237 | 0 | 64% | 15 | 27% | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
-| 240 | 6 | - | - | - | [The Quadrantids Peak on January 3 to 4: When to Look #spacefacts #shor](https://youtube.com/shorts/8gLWBV_Tm58) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=off, pinned=yes, slot=06-11 |
 | 244 | 9 | 50% | 13 | 28% | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
+| 332 | 5 | - | - | - | [Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts ](https://youtube.com/shorts/B_zUrpIBDL8) | style=1, topic=the human body, title_bar=hook_card, labels=on, cap_size=big, pinned=yes, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 24)**
 
@@ -186,7 +186,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | cap_size | big | 15 | 874 | 147 | 0.3 | 64% | 19 | 47% |
 | labels | off | 8 | 919 | 166 | 0.4 | 71% | 19 | 46% |
 | pattern | - | 9 | 693 | 150 | 0.6 | 92% | 25 | 41% |
-| pinned | yes | 8 | 998 | 177 | 0.3 | 71% | 21 | 53% |
+| pinned | yes | 8 | 999 | 177 | 0.3 | 71% | 21 | 53% |
 | slot | 18-23 | 10 | 784 | 170 | 0.5 | 78% | 22 | 46% |
 | style | 0 | 11 | 974 | 177 | 0.7 | 78% | 24 | 48% |
 | title_bar | hook_card | 13 | 974 | 179 | 0.4 | 74% | 22 | 49% |
@@ -199,9 +199,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 ## quiz_long
 
 - Videos: 4 (1 not found: deleted or private)
-- Total views: 74 · likes 0 · comments 4
-- Avg views per video: 18
-- Views last 7 days: 55 (since snapshot 2026-12-23)
+- Total views: 75 · likes 0 · comments 4
+- Avg views per video: 19
+- Views last 7 days: 56 (since snapshot 2026-12-23)
 - Variety (last 30): no fingerprints recorded yet
 - Watch time: 2.2 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 0 (0.0 per 1k views)
@@ -211,7 +211,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
 | 5 | - | - | 1.3 | 13% | 3 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) |
-| 34 | - | - | 1.7 | 14% | 6 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
+| 35 | - | - | 1.7 | 14% | 6 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
 | 20 | - | - | 1.5 | 12% | 9 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) |
 | 15 | - | - | 4.4 | 37% | 10 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) |
 
@@ -229,7 +229,7 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
-| 34 | 0 | 14% | 103 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
+| 35 | 0 | 14% | 103 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
 | 20 | 0 | 12% | 91 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) | special=christmas-2026, lq_len=christmas, format=longform_native, theme=christmas, slot=12-17, thumb_style=christmas |
 | 15 | 0 | 37% | 262 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) | hook=Can You Beat the Average Score?, theme=2, format=longform_native, thumb_style=quiz_grid, lq_len=std, slot=12-17 |
 | 5 | 0 | 13% | 80 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) | hook=How many of these {n} {adj} questions can you get?, theme=3, format=longform_native, thumb_style=quiz_grid, lq_len=std, lt_title=easyhard, quiz_theme=bible, slot=18-23 |
@@ -392,7 +392,7 @@ No missed uploads: every Short of the last 60 h and every long-form of the last 
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
 Links checked on YouTube: 11 playlists, 72 videos, chapters of 9 long-forms, 1 faults.
 
-96 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
+94 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
 - FAILED tests (push) 2026-12-29T13:33:33Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/52531676493
 
 | Series | Usable | First empty day | Days left |
