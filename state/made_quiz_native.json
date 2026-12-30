@@ -68,5 +68,17 @@
    "quiz_theme": "bible"
   },
   "created": "2026-12-26T18:39:33.062586+00:00"
+ },
+ {
+  "ep": 6,
+  "title": "Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More",
+  "arms": {
+   "lq_len": "pub",
+   "format": "longform_native",
+   "theme": "pub",
+   "voice": "af_heart",
+   "thumb_style": "pub"
+  },
+  "created": "2026-12-30T20:30:42.405452+00:00"
  }
 ]
