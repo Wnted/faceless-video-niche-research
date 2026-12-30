@@ -50,5 +50,18 @@
    "Wrong shade!"
   ],
   "refused": []
+ },
+ "2026-12-30": {
+  "format": "emoji",
+  "answers": [
+   "Snowman",
+   "Australia",
+   "Rocky Mountains",
+   "The Notebook",
+   "War and Peace",
+   "Reindeer",
+   "Achilles"
+  ],
+  "refused": []
  }
 }
