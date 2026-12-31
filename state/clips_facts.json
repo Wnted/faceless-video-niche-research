@@ -447,173 +447,24 @@
   "id": "facts-20261226-2000",
   "script": "map-lake-island-lake",
   "created": "2026-12-26T20:02:55+00:00",
-  "clips": [
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-hook",
-    "how": "pinned",
-    "line": "This island hides four more layers.",
-    "t": 0.0,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-luzon",
-    "how": "pinned",
-    "line": "Layer one is Luzon, in the Philippines, an ordinary island in the ordinary sea.",
-    "t": 2.32,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-luzon@2",
-    "how": "pinned",
-    "line": "Layer one is Luzon, in the Philippines, an ordinary island in the ordinary sea.",
-    "t": 5.14,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-taal",
-    "how": "pinned",
-    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
-    "t": 7.96,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-taal@2",
-    "how": "pinned",
-    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
-    "t": 10.01,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-taal@3",
-    "how": "pinned",
-    "line": "Now zoom in on its south. Layer two is Taal Lake, which fills part of an old volcano.",
-    "t": 12.05,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-volcano",
-    "how": "pinned",
-    "line": "Layer three is Volcano Island, three miles wide, in the middle of that lake.",
-    "t": 14.1,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, borders"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-volcano@2",
-    "how": "pinned",
-    "line": "Layer three is Volcano Island, three miles wide, in the middle of that lake.",
-    "t": 16.59,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, borders",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-crater",
-    "how": "pinned",
-    "line": "Layer four: its old crater is filled by a lake of its own, Main Crater Lake.",
-    "t": 19.07,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-crater@2",
-    "how": "pinned",
-    "line": "Layer four: its old crater is filled by a lake of its own, Main Crater Lake.",
-    "t": 21.76,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-vulcan",
-    "how": "pinned",
-    "line": "And layer five is a rock that NASA pictured in that lake, called Vulcan Point.",
-    "t": 24.45,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-vulcan@2",
-    "how": "pinned",
-    "line": "And layer five is a rock that NASA pictured in that lake, called Vulcan Point.",
-    "t": 26.88,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-victoria",
-    "how": "pinned",
-    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
-    "t": 29.32,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-victoria@2",
-    "how": "pinned",
-    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
-    "t": 31.86,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-victoria@3",
-    "how": "pinned",
-    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
-    "t": 34.4,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261226-2000",
-    "spec": "map:lake-island-hook",
-    "how": "loop",
-    "line": "So that is three islands and two lakes, one inside the other. The largest one known is a nameless speck in Arctic Canada, a thousand feet wide.",
-    "t": 36.94,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   }
-  ],
-  "first": "map:lake-island-hook"
+  "first": "map:lake-island-hook",
+  "ids": [
+   "map:lake-island-hook",
+   "map:lake-island-luzon",
+   "map:lake-island-luzon@2",
+   "map:lake-island-taal",
+   "map:lake-island-taal@2",
+   "map:lake-island-taal@3",
+   "map:lake-island-volcano",
+   "map:lake-island-volcano@2",
+   "map:lake-island-crater",
+   "map:lake-island-crater@2",
+   "map:lake-island-vulcan",
+   "map:lake-island-vulcan@2",
+   "map:lake-island-victoria",
+   "map:lake-island-victoria@2",
+   "map:lake-island-victoria@3"
+  ]
  },
  {
   "id": "facts-20261227-0616",
@@ -17430,5 +17281,663 @@
    }
   ],
   "first": "pb:86347"
+ },
+ {
+  "id": "longform_explained-20261231-205844",
+  "script": null,
+  "created": "2026-12-31T20:58:44+00:00",
+  "clips": [
+   {
+    "part": "p0",
+    "spec": "pb:8897",
+    "how": "pinned",
+    "line": "About a day after your last bite, your body does something you never notice.",
+    "t": 0.0,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-8897/",
+    "shows": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, f"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:47452",
+    "how": "pinned",
+    "line": "Its store of ready sugar runs low, and it switches to another fuel.",
+    "t": 5.44,
+    "creator": "JuliusH",
+    "url": "https://pixabay.com/videos/id-47452/",
+    "shows": "molecule, molecular model, atom, chemistry, science, biology, research, education, 3D anim"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:168342",
+    "how": "pinned",
+    "line": "On the way there you get hungry, and then, strangely, less hungry again.",
+    "t": 10.73,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-168342/",
+    "shows": "abdominal pain, stomachache, abdomen, stomach, belly, pain, cramp, discomfort, illness, sy"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:98036",
+    "how": "pinned",
+    "line": "Here is the whole fast, hour by hour, from the moment you put down your fork.",
+    "t": 15.83,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-98036/",
+    "shows": "Bible, tea, cup, steam, prayer, Christianity, religion, wooden-table, saucer, spoon, hot-d"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:233024",
+    "how": "pinned",
+    "line": "Hour zero.",
+    "t": 21.41,
+    "creator": "xBriantcx",
+    "url": "https://pixabay.com/videos/id-233024/",
+    "shows": "apple pie, pie, dessert, fruit pie, coffee, coffee cup, serving, slice, pastry, apple, cin"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:57691",
+    "how": "pinned",
+    "line": "Your blood sugar rises, and your pancreas answers by releasing insulin, a hormone that tells your cells to take that sugar in.",
+    "t": 29.2,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-57691/",
+    "shows": "blood vessel, circulatory system, vascular system, human body, anatomy, artery, vein, capi"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:120507",
+    "how": "pinned",
+    "line": "Insulin is a storage signal.",
+    "t": 38.93,
+    "creator": "killy555",
+    "url": "https://pixabay.com/videos/id-120507/",
+    "shows": "liver, organ, human-anatomy, human-body, anatomy, biology, medicine, medical-education, di"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:197209",
+    "how": "pinned",
+    "line": "Whatever is left over can be turned into fat.",
+    "t": 49.86,
+    "creator": "ListosParaRodar",
+    "url": "https://pixabay.com/videos/id-197209/",
+    "shows": "warehouse, aisle, storage, inventory, box, cardboard, pallet, shelving, rack, logistics, d"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:21222",
+    "how": "pinned",
+    "line": "Somewhere between hour three and hour five, the meal is mostly absorbed.",
+    "t": 56.93,
+    "creator": "ha11ok",
+    "url": "https://pixabay.com/videos/id-21222/",
+    "shows": "alarm clock, clock, time, time passing, ticking, analog, clock hand, hour, minute, alarm, "
+   },
+   {
+    "part": "p0",
+    "spec": "pb:197489",
+    "how": "pinned",
+    "line": "A second hormone steps forward.",
+    "t": 70.22,
+    "creator": "Roque_dg",
+    "url": "https://pixabay.com/videos/id-197489/",
+    "shows": "woman, scientist, chemist, laboratory, chemistry, experiment, research, flask, red liquid,"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:189681",
+    "how": "pinned",
+    "line": "Glucagon tells your liver to open its pantry.",
+    "t": 77.75,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-189681/",
+    "shows": "red blood cell, erythrocyte, blood, bloodstream, blood flow, circulation, blood cell, hemo"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:106703",
+    "how": "pinned",
+    "line": "Your body works hard to keep your blood sugar in a narrow range, even when you are not eating.",
+    "t": 86.66,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-106703/",
+    "shows": "school, classroom, teacher, woman, science, chemistry, physics, laboratory, experiment, de"
+   },
+   {
+    "part": "p0",
+    "spec": "pb:159049",
+    "how": "pinned",
+    "line": "Your brain is the reason.",
+    "t": 93.25,
+    "creator": "UniverseUnique",
+    "url": "https://pixabay.com/videos/id-159049/",
+    "shows": "brain, neuron, neural network, synapse, neural activity, neuroscience, cognition, intellig"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:122368",
+    "how": "pinned",
+    "line": "The hunger wave.",
+    "t": 0.0,
+    "creator": "Eaktas06",
+    "url": "https://pixabay.com/videos/id-122368/",
+    "shows": "abdominal pain, stomachache, abdomen, pain, discomfort, person, torso, hand, clutching, be"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:168342",
+    "how": "pinned",
+    "line": "Then you feel it.",
+    "t": 1.95,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-168342/",
+    "shows": "abdominal pain, stomachache, abdomen, stomach, belly, pain, cramp, discomfort, illness, sy"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:70796",
+    "how": "pinned",
+    "line": "Most people assume hunger keeps growing until you eat.",
+    "t": 7.42,
+    "creator": "daniloriba",
+    "url": "https://pixabay.com/videos/id-70796/",
+    "shows": "ocean, wave, beach, coastline, aerial-view, drone, Australia, Byron Bay, turquoise, surf, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "A hormone made in your stomach, called ghrelin, is a big part of the story.",
+    "t": 15.44,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:262188",
+    "how": "pinned",
+    "line": "In a well known study from 2001, researchers measured ghrelin in volunteers and found it climbed before meals and dropped after eating.",
+    "t": 26.25,
+    "creator": "Kost9n4",
+    "url": "https://pixabay.com/videos/id-262188/",
+    "shows": "microscope, laboratory, scientist, biology, research, experiment, petri-dish, glass-dish, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:21222",
+    "how": "pinned",
+    "line": "Even more interesting, ghrelin follows your habits.",
+    "t": 37.03,
+    "creator": "ha11ok",
+    "url": "https://pixabay.com/videos/id-21222/",
+    "shows": "alarm clock, clock, time, time passing, ticking, analog, clock hand, hour, minute, alarm, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:2339",
+    "how": "pinned",
+    "line": "That is why you can feel starving at noon, and then feel fine an hour later, even though you have eaten nothing.",
+    "t": 47.09,
+    "creator": "Life-Of-Vids",
+    "url": "https://pixabay.com/videos/id-2339/",
+    "shows": "lunch, dining, restaurant, cafe, meal, people, diner, sharing, salad, bread, tea, teacup, "
+   },
+   {
+    "part": "p1",
+    "spec": "pb:171841",
+    "how": "pinned",
+    "line": "Ghrelin rises, peaks, and then falls again, whether or not food arrives.",
+    "t": 54.75,
+    "creator": "paulbr75",
+    "url": "https://pixabay.com/videos/id-171841/",
+    "shows": "ocean, wave, sea, water, seascape, saltwater, foam, breaking-wave, surf, swell, crest, blu"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:80138",
+    "how": "pinned",
+    "line": "Hunger is also shaped by what you see and smell, by stress, and by how tired you are.",
+    "t": 62.36,
+    "creator": "TPMotion",
+    "url": "https://pixabay.com/videos/id-80138/",
+    "shows": "coffee, coffee bean, roasted, aroma, smoke, steam, pile, macro, close-up, dark background,"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:209665",
+    "how": "pinned",
+    "line": "So when a hunger wave hits, try waiting a little.",
+    "t": 71.43,
+    "creator": "Afzaal0001",
+    "url": "https://pixabay.com/videos/id-209665/",
+    "shows": "water, drinking water, pouring, glass, tumbler, ice, ice cube, cold, refreshment, beverage"
+   },
+   {
+    "part": "p1",
+    "spec": "pb:197209",
+    "how": "pinned",
+    "line": "Your body is still not in danger.",
+    "t": 79.93,
+    "creator": "ListosParaRodar",
+    "url": "https://pixabay.com/videos/id-197209/",
+    "shows": "warehouse, aisle, storage, inventory, box, cardboard, pallet, shelving, rack, logistics, d"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:8897",
+    "how": "pinned",
+    "line": "Hours twelve to twenty four.",
+    "t": 0.0,
+    "creator": "PIRO4D",
+    "url": "https://pixabay.com/videos/id-8897/",
+    "shows": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, f"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:126920",
+    "how": "pinned",
+    "line": "Hour twelve to eighteen.",
+    "t": 2.7,
+    "creator": "Mabelle-Elise",
+    "url": "https://pixabay.com/videos/id-126920/",
+    "shows": "open window, window, curtain, brick wall, sun, sunrise, sunset, cloud, sky, horizon, sunli"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:120507",
+    "how": "pinned",
+    "line": "Your liver holds only about a hundred grams of glycogen, roughly enough to last around a day, though this depends on the person and how active they are.",
+    "t": 10.37,
+    "creator": "killy555",
+    "url": "https://pixabay.com/videos/id-120507/",
+    "shows": "liver, organ, human-anatomy, human-body, anatomy, biology, medicine, medical-education, di"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:135162",
+    "how": "pinned",
+    "line": "Your muscles store far more glycogen, but they keep it for themselves.",
+    "t": 21.23,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-135162/",
+    "shows": "gym, fitness, workout, strength training, lat pulldown, cable machine, weight training, ex"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:219200",
+    "how": "pinned",
+    "line": "Meanwhile, your body starts to lean more on fat.",
+    "t": 29.44,
+    "creator": "19168820",
+    "url": "https://pixabay.com/videos/id-219200/",
+    "shows": "bacon, pork belly, pork, frying, cooking, skillet, frying pan, sizzling, grease, fat, oil,"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:286933",
+    "how": "pinned",
+    "line": "Most of your tissues, including your heart and muscles, happily burn these fatty acids as fuel.",
+    "t": 38.61,
+    "creator": "seyhmuskino",
+    "url": "https://pixabay.com/videos/id-286933/",
+    "shows": "human, anatomy, heart, lung, cardiovascular system, circulatory system, skeleton, rib cage"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:16530",
+    "how": "pinned",
+    "line": "Your brain, however, cannot use fatty acids directly.",
+    "t": 45.72,
+    "creator": "Nico_NCO",
+    "url": "https://pixabay.com/videos/id-16530/",
+    "shows": "brain, head, human, anatomy, neuroscience, cerebral-cortex, medical, science, healthcare, "
+   },
+   {
+    "part": "p2",
+    "spec": "pb:216233",
+    "how": "pinned",
+    "line": "So your liver starts making new sugar from scratch, using building blocks such as amino acids and glycerol.",
+    "t": 53.12,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-216233/",
+    "shows": "chemistry, laboratory, experiment, Erlenmeyer flask, glassware, amber liquid, solution, gl"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:28975",
+    "how": "pinned",
+    "line": "Around hour twenty four, the liver's glycogen is largely used up.",
+    "t": 64.74,
+    "creator": "adege",
+    "url": "https://pixabay.com/videos/id-28975/",
+    "shows": "sunrise, fog, sea of clouds, cloud inversion, timelapse, landscape, dawn, autumn, Switzerl"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:83870",
+    "how": "pinned",
+    "line": "You might feel a bit tired or foggy.",
+    "t": 74.08,
+    "creator": "SYG_Anime",
+    "url": "https://pixabay.com/videos/id-83870/",
+    "shows": "woman, businesswoman, professional, smartphone, mobile phone, staircase, sitting, browsing"
+   },
+   {
+    "part": "p2",
+    "spec": "pb:262215",
+    "how": "pinned",
+    "line": "But nothing has gone wrong.",
+    "t": 84.9,
+    "creator": "Spacemonkii",
+    "url": "https://pixabay.com/videos/id-262215/",
+    "shows": "coast, coastal-dune, beach, shoreline, ocean, sea, lagoon, wetland, dune-grass, marram-gra"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:47452",
+    "how": "pinned",
+    "line": "Day two and after.",
+    "t": 0.0,
+    "creator": "JuliusH",
+    "url": "https://pixabay.com/videos/id-47452/",
+    "shows": "molecule, molecular model, atom, chemistry, science, biology, research, education, 3D anim"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:120507",
+    "how": "pinned",
+    "line": "Day two.",
+    "t": 2.23,
+    "creator": "killy555",
+    "url": "https://pixabay.com/videos/id-120507/",
+    "shows": "liver, organ, human-anatomy, human-body, anatomy, biology, medicine, medical-education, di"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:362487",
+    "how": "pinned",
+    "line": "Ketones are made from fat, and your brain can burn them.",
+    "t": 11.66,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-362487/",
+    "shows": "neuron, neural-network, nerve-cell, axon, dendrite, synapse, nerve-impulse, brain, neurosc"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:197976",
+    "how": "pinned",
+    "line": "Ketone levels climb slowly over the next day or two.",
+    "t": 21.41,
+    "creator": "EnchantedStudios",
+    "url": "https://pixabay.com/videos/id-197976/",
+    "shows": "calendar, date, day, schedule, planner, countdown, time, time-passing, crossed-off, markin"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:54040",
+    "how": "pinned",
+    "line": "In a classic study from 1967, researchers followed three patients who fasted for five to six weeks under medical care.",
+    "t": 31.45,
+    "creator": "padrinan",
+    "url": "https://pixabay.com/videos/id-54040/",
+    "shows": "pharmacy, apothecary, medicine, tablet, pill, capsule, glass-jar, bottle, pharmaceutical, "
+   },
+   {
+    "part": "p3",
+    "spec": "pb:148208",
+    "how": "pinned",
+    "line": "That shift means your brain needs much less sugar, so your body breaks down far less of its own protein.",
+    "t": 46.12,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-148208/",
+    "shows": "woman, leg press, gym, fitness, workout, exercise, strength training, lower body, weight t"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:192649",
+    "how": "pinned",
+    "line": "This is what helped humans get through famines and long winters.",
+    "t": 53.62,
+    "creator": "agentluca",
+    "url": "https://pixabay.com/videos/id-192649/",
+    "shows": "winter, snowy forest, forest, aerial, landscape, hill, tree, conifer, snow, hoarfrost, win"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:98036",
+    "how": "pinned",
+    "line": "You may also notice something odd.",
+    "t": 58.24,
+    "creator": "Joe_hackney",
+    "url": "https://pixabay.com/videos/id-98036/",
+    "shows": "Bible, tea, cup, steam, prayer, Christianity, religion, wooden-table, saucer, spoon, hot-d"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:94744",
+    "how": "pinned",
+    "line": "Ketones may be part of the reason.",
+    "t": 76.71,
+    "creator": "NickiAnimations",
+    "url": "https://pixabay.com/videos/id-94744/",
+    "shows": "brain, human-brain, brainstem, cerebral-cortex, anatomy, nervous-system, organ, neuroscien"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "Your breath can change too.",
+    "t": 88.62,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:209665",
+    "how": "pinned",
+    "line": "Early on, you may also lose water and salts, and headaches or tiredness are common complaints.",
+    "t": 98.28,
+    "creator": "Afzaal0001",
+    "url": "https://pixabay.com/videos/id-209665/",
+    "shows": "water, drinking water, pouring, glass, tumbler, ice, ice cube, cold, refreshment, beverage"
+   },
+   {
+    "part": "p3",
+    "spec": "pb:77916",
+    "how": "pinned",
+    "line": "And here is a myth worth dropping.",
+    "t": 105.25,
+    "creator": "patw64",
+    "url": "https://pixabay.com/videos/id-77916/",
+    "shows": "treadmill, running, jogging, man, shirtless, fitness, exercise, cardio, workout, gym, trai"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:159030",
+    "how": "pinned",
+    "line": "What fasting can and cannot do.",
+    "t": 0.0,
+    "creator": "eloguers",
+    "url": "https://pixabay.com/videos/id-159030/",
+    "shows": "student, study, teamwork, collaboration, laptop, typing, keyboard, writing, pen, paper, no"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:143379",
+    "how": "pinned",
+    "line": "Researchers have studied fasting for decades, mostly in the form of eating within a shorter window or skipping some meals each week.",
+    "t": 2.93,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-143379/",
+    "shows": "medical, laboratory, laboratory-technician, healthcare, healthcare-worker, test-tube, bloo"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:11638",
+    "how": "pinned",
+    "line": "Some studies find benefits, such as weight loss and better blood sugar control.",
+    "t": 12.2,
+    "creator": "XiaosKitchen",
+    "url": "https://pixabay.com/videos/id-11638/",
+    "shows": "vegetable, carrot, red cabbage, herb, spring onion, garlic, tofu, knife, chopping, cutting"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:262187",
+    "how": "pinned",
+    "line": "Your cells are always clearing out their worn parts, a process called autophagy.",
+    "t": 24.27,
+    "creator": "Kost9n4",
+    "url": "https://pixabay.com/videos/id-262187/",
+    "shows": "microscope, scientist, laboratory, biology, research, glass slide, specimen, analysis, exa"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:35590",
+    "how": "pinned",
+    "line": "So be wary of anyone who promises miracles.",
+    "t": 37.88,
+    "creator": "pnepalensis",
+    "url": "https://pixabay.com/videos/id-35590/",
+    "shows": "man, person, thoughtful, thinking, contemplation, sitting, rock, boulder, outdoors, nature"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:49816",
+    "how": "pinned",
+    "line": "It is also not for everyone.",
+    "t": 44.36,
+    "creator": "Hassas_Arts",
+    "url": "https://pixabay.com/videos/id-49816/",
+    "shows": "pregnancy, pregnant-woman, doctor, gynecologist, consultation, prenatal-care, clinic, heal"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:94427",
+    "how": "pinned",
+    "line": "If you take medication, or you have any medical condition, please talk to a doctor before you try a fast.",
+    "t": 56.92,
+    "creator": "faizanhanif1414",
+    "url": "https://pixabay.com/videos/id-94427/",
+    "shows": "doctor, patient, medical consultation, healthcare, clinic, hospital, physician, woman, con"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:66598",
+    "how": "pinned",
+    "line": "Long fasts, a few days or more, should only ever happen under medical supervision.",
+    "t": 64.69,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-66598/",
+    "shows": "nurse, newborn, infant, neonatal-care, incubator, neonatal-intensive-care, hospital, healt"
+   },
+   {
+    "part": "p4",
+    "spec": "pb:163383",
+    "how": "pinned",
+    "line": "If you ever feel faint, confused, or truly unwell, stop and eat.",
+    "t": 78.68,
+    "creator": "livesmart",
+    "url": "https://pixabay.com/videos/id-163383/",
+    "shows": "soup, stew, Chinese cuisine, Asian cuisine, restaurant, dining, clay pot, bowl, ladle, ser"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:233024",
+    "how": "pinned",
+    "line": "The first bite.",
+    "t": 0.0,
+    "creator": "xBriantcx",
+    "url": "https://pixabay.com/videos/id-233024/",
+    "shows": "apple pie, pie, dessert, fruit pie, coffee, coffee cup, serving, slice, pastry, apple, cin"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:33256",
+    "how": "pinned",
+    "line": "Now the end of the fast.",
+    "t": 1.88,
+    "creator": "fabriciosena2020",
+    "url": "https://pixabay.com/videos/id-33256/",
+    "shows": "spaghetti, pasta, cooking, cook, kitchen, pot, steam, saucepan, lid, plate, Italian cuisin"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:21617",
+    "how": "pinned",
+    "line": "Soon, your digestive system starts to move, and your blood sugar begins to rise again.",
+    "t": 6.43,
+    "creator": "allinonemovie",
+    "url": "https://pixabay.com/videos/id-21617/",
+    "shows": "red blood cell, bloodstream, artery, blood vessel, circulation, flow, human body, anatomy,"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:6583",
+    "how": "pinned",
+    "line": "Insulin returns, and your body flips from burning stored fuel back to building and storing, just like at the start.",
+    "t": 13.36,
+    "creator": "sbtlneet",
+    "url": "https://pixabay.com/videos/id-6583/",
+    "shows": "red blood cell, erythrocyte, blood, cell, red, biconcave, microscopic, microscopy, 3D anim"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:234416",
+    "how": "pinned",
+    "line": "Ghrelin falls, and other hormones released by your gut tell your brain that food has arrived.",
+    "t": 21.8,
+    "creator": "Animateon",
+    "url": "https://pixabay.com/videos/id-234416/",
+    "shows": "molecule, atom, molecular-structure, chemical-bond, chemistry, science, biochemistry, biol"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:204006",
+    "how": "pinned",
+    "line": "Feast, fast, feast.",
+    "t": 28.78,
+    "creator": "D-GM",
+    "url": "https://pixabay.com/videos/id-204006/",
+    "shows": "cloud, sky, sunset, golden-hour, cloudscape, aerial-view, sunlight, horizon, cumulus, dram"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:2119",
+    "how": "pinned",
+    "line": "And every hour of it was a handoff.",
+    "t": 35.71,
+    "creator": "bellergy",
+    "url": "https://pixabay.com/videos/id-2119/",
+    "shows": "island, ocean, sunrise, landscape, forest, sunlight, morning, aerial-view, drone, wooded-h"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:122368",
+    "how": "pinned",
+    "line": "So the next time your stomach growls, remember the wave.",
+    "t": 44.15,
+    "creator": "Eaktas06",
+    "url": "https://pixabay.com/videos/id-122368/",
+    "shows": "abdominal pain, stomachache, abdomen, pain, discomfort, person, torso, hand, clutching, be"
+   },
+   {
+    "part": "p5",
+    "spec": "pb:22183",
+    "how": "pinned",
+    "line": "When does your hunger wave come?",
+    "t": 52.93,
+    "creator": "Artvan93",
+    "url": "https://pixabay.com/videos/id-22183/",
+    "shows": "ocean, sea, wave, shoreline, beach, sunset, seascape, coast, water, seafoam, sand, horizon"
+   }
+  ],
+  "first": "pb:8897"
  }
 ]
