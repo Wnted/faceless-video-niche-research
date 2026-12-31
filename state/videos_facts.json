@@ -991,5 +991,28 @@
   },
   "script": "214",
   "title": "Why the Brooklyn Bridge's Builder Needed a Telescope #everydayobjectsfacts #shorts"
+ },
+ {
+  "id": "S2Vb8AsbFjY",
+  "published": "2026-12-31T21:50:09.088186+00:00",
+  "arms": {
+   "voice": "am_adam",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes",
+   "slot": "18-23"
+  },
+  "fp": {
+   "title_pattern": "is greenland really|L1",
+   "hook_layout": "1",
+   "caption_look": "2",
+   "voice": "am_adam",
+   "theme_format": "0",
+   "first_clip": "map:greenland-hook"
+  },
+  "script": "map-greenland-africa",
+  "title": "Is Greenland Really as Big as Africa? #mapsfacts #shorts"
  }
 ]

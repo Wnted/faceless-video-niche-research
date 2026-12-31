@@ -658,5 +658,27 @@
   },
   "script": "214",
   "created": "2026-12-31T07:02:03.006892+00:00"
+ },
+ {
+  "ep": 31,
+  "title": "Is Greenland Really as Big as Africa? #mapsfacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "0",
+   "topic": "maps and places",
+   "title_bar": "hook_card",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "is greenland really|L1",
+   "hook_layout": "1",
+   "caption_look": "2",
+   "voice": "am_adam",
+   "theme_format": "0",
+   "first_clip": "map:greenland-hook"
+  },
+  "script": "map-greenland-africa",
+  "created": "2026-12-31T21:50:06.472549+00:00"
  }
 ]
