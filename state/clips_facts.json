@@ -429,134 +429,19 @@
   "id": "facts-20261226-0710",
   "script": "sky-2027-01-calendar",
   "created": "2026-12-26T07:13:52+00:00",
-  "clips": [
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:301757",
-    "how": "searched",
-    "line": "Three sky dates to save this January.",
-    "t": 0.0,
-    "creator": "flutie8211",
-    "url": "https://pixabay.com/videos/id-301757/",
-    "shows": "meteor, shooting star, night sky, starfield, Milky Way, galaxy, space, astronomy, meteor s",
-    "query": "shooting star night sky"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:145038",
-    "how": "searched",
-    "line": "One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.",
-    "t": 2.38,
-    "creator": "20833293",
-    "url": "https://pixabay.com/videos/id-145038/",
-    "shows": "sky, clouds, orange, night view, beautiful wallpaper, starlight, shooting star, background",
-    "query": "shooting star night sky"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:227584",
-    "how": "searched",
-    "line": "One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.",
-    "t": 4.69,
-    "creator": "olenchic",
-    "url": "https://pixabay.com/videos/id-227584/",
-    "shows": "Venus, planet, meteor, meteor shower, star, starfield, space, outer space, universe, galax",
-    "query": "meteor shower"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:116318",
-    "how": "searched",
-    "line": "One. In the night of January third to fourth, the Quadrantid meteors peak. The north sees them best, in the hours before dawn.",
-    "t": 7.0,
-    "creator": "martinezyoe089",
-    "url": "https://pixabay.com/videos/id-116318/",
-    "shows": "shooting star, meteor, light trail, blue light, glow, spark, particle, animation, motion, ",
-    "query": "shooting star night sky"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "3d:planet_spin:venus",
-    "how": "3d",
-    "line": "Two. Around January third, Venus is at its widest angle from the Sun in our sky. Look for the brightest point before sunrise.",
-    "t": 9.32,
-    "creator": "",
-    "url": ""
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:93834",
-    "how": "searched",
-    "line": "Two. Around January third, Venus is at its widest angle from the Sun in our sky. Look for the brightest point before sunrise.",
-    "t": 11.78,
-    "creator": "Joe_hackney",
-    "url": "https://pixabay.com/videos/id-93834/",
-    "shows": "trees, forest, snow, sunrays, nature, landscape, winter, cold, sunrise, sunset, light, sha",
-    "query": "sunrise bright star"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:289855",
-    "how": "searched",
-    "line": "Two. Around January third, Venus is at its widest angle from the Sun in our sky. Look for the brightest point before sunrise.",
-    "t": 14.25,
-    "creator": "Kanenori",
-    "url": "https://pixabay.com/videos/id-289855/",
-    "shows": "landscape, mountain, sunrise, clouds, seaofclouds, sun, sky, morning, scenic, horizon, daw",
-    "query": "venus morning sky"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "3d:planet_spin:moon",
-    "how": "3d",
-    "line": "Three. On January twenty second, the closest full Moon of 2027 rises. You can see it from almost everywhere on Earth.",
-    "t": 16.72,
-    "creator": "",
-    "url": ""
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:209140",
-    "how": "searched",
-    "line": "Three. On January twenty second, the closest full Moon of 2027 rises. You can see it from almost everywhere on Earth.",
-    "t": 19.41,
-    "creator": "43413641",
-    "url": "https://pixabay.com/videos/id-209140/",
-    "shows": "Moon, Full moon, Lunar surface, Lunar crater, Night sky, Outer space, Astronomy, Celestial",
-    "query": "full moon close up"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:46260",
-    "how": "searched",
-    "line": "Three. On January twenty second, the closest full Moon of 2027 rises. You can see it from almost everywhere on Earth.",
-    "t": 22.09,
-    "creator": "Elynde",
-    "url": "https://pixabay.com/videos/id-46260/",
-    "shows": "moon, luna, night, sky, space, scenery, nightscape, orange moon, full moon, full, astronom",
-    "query": "full moon rising"
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "3d:planet_spin:moon",
-    "how": "3d",
-    "line": "It will be about 17,000 miles nearer than an average Moon. That gap is as wide as two Earths.",
-    "t": 24.77,
-    "creator": "",
-    "url": ""
-   },
-   {
-    "part": "facts-20261226-0710",
-    "spec": "pb:301757",
-    "how": "loop",
-    "line": "It will be about 17,000 miles nearer than an average Moon. That gap is as wide as two Earths.",
-    "t": 28.29,
-    "creator": "flutie8211",
-    "url": "https://pixabay.com/videos/id-301757/",
-    "shows": "meteor, shooting star, night sky, starfield, Milky Way, galaxy, space, astronomy, meteor s"
-   }
-  ],
-  "first": "pb:301757"
+  "first": "pb:301757",
+  "ids": [
+   "pb:301757",
+   "pb:145038",
+   "pb:227584",
+   "pb:116318",
+   "3d:planet_spin:venus",
+   "pb:93834",
+   "pb:289855",
+   "3d:planet_spin:moon",
+   "pb:209140",
+   "pb:46260"
+  ]
  },
  {
   "id": "facts-20261226-2000",
@@ -17377,5 +17262,173 @@
    }
   ],
   "first": "map:date-line-hook"
+ },
+ {
+  "id": "facts-20261231-0701",
+  "script": "214",
+  "created": "2026-12-31T07:02:01+00:00",
+  "clips": [
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:86347",
+    "how": "pinned",
+    "line": "The man who built the Brooklyn Bridge watched it rise through a telescope.",
+    "t": 0.0,
+    "creator": "skyscrappers",
+    "url": "https://pixabay.com/videos/id-86347/",
+    "shows": "Brooklyn Bridge, New York, cityscape, skyline, bridge, suspension bridge, river, Manhattan"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:145599",
+    "how": "pinned",
+    "line": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
+    "t": 3.68,
+    "creator": "u_stx2v3nlqd",
+    "url": "https://pixabay.com/videos/id-145599/",
+    "shows": "technical drawing, blueprint, geometry, drafting, drawing compass, set square, ruler, circ"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:42701",
+    "how": "pinned",
+    "line": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
+    "t": 5.95,
+    "creator": "AlexKopeykin",
+    "url": "https://pixabay.com/videos/id-42701/",
+    "shows": "architectural plan, site plan, blueprint, building design, construction, architecture, eng"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:131965",
+    "how": "pinned",
+    "line": "Washington Roebling took over in 1869, when his father, the designer, died just before the work began.",
+    "t": 8.22,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-131965/",
+    "shows": "bridge, construction, steel bridge, arch bridge, construction site, crane, river, construc"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:49883",
+    "how": "pinned",
+    "line": "To dig under the river, his workers climbed into giant boxes full of compressed air.",
+    "t": 10.49,
+    "creator": "srevill",
+    "url": "https://pixabay.com/videos/id-49883/",
+    "shows": "bubble, air bubble, underwater, water, rising, ascent, blue, deep water, light ray, sunlig"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:120729",
+    "how": "pinned",
+    "line": "To dig under the river, his workers climbed into giant boxes full of compressed air.",
+    "t": 12.88,
+    "creator": "BlenderTimer",
+    "url": "https://pixabay.com/videos/id-120729/",
+    "shows": "water, bubble, boiling, underwater, effervescence, rising, blue, liquid, flowing, close-up"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:383141",
+    "how": "pinned",
+    "line": "Seventy-eight feet down, the air was squeezed to more than three times normal pressure.",
+    "t": 15.26,
+    "creator": "New1one",
+    "url": "https://pixabay.com/videos/id-383141/",
+    "shows": "water, ocean surface, wave, underwater, sunbeam, light ray, bubble, blue, glow, shimmer, p"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:219423",
+    "how": "pinned",
+    "line": "Seventy-eight feet down, the air was squeezed to more than three times normal pressure.",
+    "t": 17.56,
+    "creator": "u_ua730z1q1s",
+    "url": "https://pixabay.com/videos/id-219423/",
+    "shows": "woman, silhouette, underwater, ocean, sea, whale, fish, fish school, diver, swimming, sunl"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:130239",
+    "how": "pinned",
+    "line": "Men who came back up too fast got crippling pain, and some died. Now we call it the bends.",
+    "t": 19.86,
+    "creator": "RizqiPandu",
+    "url": "https://pixabay.com/videos/id-130239/",
+    "shows": "scuba diver, scuba diving, underwater, ocean, sea, coral reef, coral, reef, bubble, scuba "
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:229071",
+    "how": "pinned",
+    "line": "Men who came back up too fast got crippling pain, and some died. Now we call it the bends.",
+    "t": 22.4,
+    "creator": "Amorn_mimi",
+    "url": "https://pixabay.com/videos/id-229071/",
+    "shows": "older adult, caregiver, healthcare worker, wheelchair, knee examination, leg support, phys"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:143990",
+    "how": "pinned",
+    "line": "Roebling got it too, and stayed partly paralyzed. So he watched from his bedroom, through a telescope.",
+    "t": 24.95,
+    "creator": "blackmarketmusic",
+    "url": "https://pixabay.com/videos/id-143990/",
+    "shows": "doctor, patient, knee, knee-examination, orthopedics, clinic, medical, healthcare, physici"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:19799",
+    "how": "pinned",
+    "line": "Roebling got it too, and stayed partly paralyzed. So he watched from his bedroom, through a telescope.",
+    "t": 27.8,
+    "creator": "Prettysleepy",
+    "url": "https://pixabay.com/videos/id-19799/",
+    "shows": "Brooklyn Bridge, Manhattan, New York City, skyline, cityscape, river, water, night, city l"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:43459",
+    "how": "pinned",
+    "line": "His wife Emily carried his orders to the builders, until the bridge opened in 1883.",
+    "t": 30.65,
+    "creator": "Nicolas_Garay",
+    "url": "https://pixabay.com/videos/id-43459/",
+    "shows": "woman, student, study, writing, notebook, book, pen, reading, bedroom, bed, window, curtai"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:107240",
+    "how": "pinned",
+    "line": "His wife Emily carried his orders to the builders, until the bridge opened in 1883.",
+    "t": 33.18,
+    "creator": "mootlak",
+    "url": "https://pixabay.com/videos/id-107240/",
+    "shows": "writing, hand, dip pen, ink, inkwell, paper, candle, flame, calligraphy, handwriting, lett"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:190144",
+    "how": "pinned",
+    "line": "And she got the first ride across it, with a rooster in her lap.",
+    "t": 35.71,
+    "creator": "Danganhfoto",
+    "url": "https://pixabay.com/videos/id-190144/",
+    "shows": "rooster, Serama chicken, bird, poultry, perch, tree branch, wing-flapping, feather, red co"
+   },
+   {
+    "part": "facts-20261231-0701",
+    "spec": "pb:86347",
+    "how": "loop",
+    "line": "And she got the first ride across it, with a rooster in her lap.",
+    "t": 36.98,
+    "creator": "skyscrappers",
+    "url": "https://pixabay.com/videos/id-86347/",
+    "shows": "Brooklyn Bridge, New York, cityscape, skyline, bridge, suspension bridge, river, Manhattan"
+   }
+  ],
+  "first": "pb:86347"
  }
 ]

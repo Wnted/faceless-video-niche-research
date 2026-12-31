@@ -634,5 +634,29 @@
   },
   "script": "map-date-line",
   "created": "2026-12-30T22:00:04.404065+00:00"
+ },
+ {
+  "ep": 30,
+  "title": "Why the Brooklyn Bridge's Builder Needed a Telescope #everydayobjectsfacts #shorts",
+  "arms": {
+   "voice": "am_adam",
+   "style": "1",
+   "topic": "everyday objects and technology",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "ending": "loop",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "why the brooklyn|L2",
+   "hook_layout": "2",
+   "caption_look": "0",
+   "voice": "am_adam",
+   "theme_format": "1",
+   "first_clip": "pb:86347"
+  },
+  "script": "214",
+  "created": "2026-12-31T07:02:03.006892+00:00"
  }
 ]
