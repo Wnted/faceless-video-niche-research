@@ -674,5 +674,30 @@
    "first_clip": null
   },
   "created": "2026-12-30T17:54:01.826959+00:00"
+ },
+ {
+  "ep": 35,
+  "title": "7 Questions About the Life of Jesus \ud83d\udcdd",
+  "arms": {
+   "category": "Life of Jesus",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "10 Questions About the Life of Jesus",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme"
+  },
+  "fp": {
+   "title_pattern": "life of jesus|L2",
+   "hook_layout": "10 Questions About the Life of Jesus|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2026-12-31T03:03:38.628484+00:00"
  }
 ]
