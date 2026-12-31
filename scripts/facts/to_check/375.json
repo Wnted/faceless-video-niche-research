@@ -1,0 +1,131 @@
+{
+  "id": "375",
+  "topic": "the human body",
+  "title": "What If You Swam Up Too Fast From a Deep Dive?",
+  "hook": "Surface too fast and your blood can fizz.",
+  "hook_text": "BLOOD BUBBLES",
+  "pattern": "what_if",
+  "hook_visual": "scuba diver ascending bubbles",
+  "claim": "A diver who rises too fast from a deep dive gets decompression sickness, the bends, because nitrogen dissolved in the blood comes out as bubbles like gas in an opened soda",
+  "lines": [
+    {
+      "text": "Diving on compressed air, you breathe in extra nitrogen. Your body uses the oxygen. The nitrogen dissolves into your blood.",
+      "visual": "scuba diver breathing underwater",
+      "visual2": "scuba air tank close up",
+      "label": "NITROGEN"
+    },
+    {
+      "text": "Down there, the water squeezes you. Every 33 feet you go down adds one more atmosphere of pressure.",
+      "visual": "deep ocean diver descending",
+      "visual2": "dive depth gauge close up",
+      "label": "+1 ATM"
+    },
+    {
+      "text": "At sea level, air presses on you with 14.7 pounds per square inch. At 99 feet, the water adds 3 atmospheres more, an extra 44 pounds.",
+      "visual": "diver deep underwater blue",
+      "visual2": "pressure gauge needle",
+      "label": "+44 PSI"
+    },
+    {
+      "text": "Swim up too fast, and the nitrogen has no time to clear from your blood. It forms bubbles, like a soda when you open the bottle.",
+      "visual": "soda bottle opening bubbles",
+      "visual2": "diver swimming up fast to surface",
+      "label": "LIKE A SODA"
+    },
+    {
+      "text": "Those bubbles can damage blood vessels and block normal blood flow.",
+      "visual": "blood vessels animation",
+      "visual2": "red blood cells flowing"
+    },
+    {
+      "text": "It is called the bends, because the joint and bone pain can double you over.",
+      "visual": "man doubled over in pain",
+      "visual2": "knee joint anatomy",
+      "label": "THE BENDS"
+    },
+    {
+      "text": "The fix is a high pressure chamber with 100 percent oxygen. It drives the nitrogen back into liquid, so it leaves slowly over hours.",
+      "visual": "hyperbaric oxygen chamber",
+      "visual2": "patient in hyperbaric chamber",
+      "label": "100% OXYGEN"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "99 ft / 33 ft per atmosphere = 3 atmospheres; 3 x 14.7 psi = 44.1 psi extra",
+    "also": [],
+    "calc": [
+      {
+        "sum": "99 / 33",
+        "gives": 3,
+        "unit": "extra atmospheres"
+      },
+      {
+        "sum": "3 * 14.7",
+        "gives": 44.1,
+        "unit": "extra pounds per square inch"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Harvard Health Publishing (Harvard Medical School), Decompression sickness",
+      "url": "https://www.health.harvard.edu/a-to-z/decompression-sickness-a-to-z",
+      "lines": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NOAA National Ocean Service, How does pressure change with ocean depth?",
+      "url": "https://oceanservice.noaa.gov/facts/pressure.html",
+      "lines": [
+        2,
+        3
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "What happens inside your body during decompression sickness is similar to what happens when you open a carbonated drink.",
+      "Instead, it separates out of your blood and forms bubbles in your tissues or blood."
+    ],
+    "1": [
+      "When you scuba dive with compressed air, you take in extra oxygen and nitrogen.",
+      "Your body uses the oxygen, but the nitrogen is dissolved into your blood, where it remains during your dive."
+    ],
+    "2": [
+      "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
+    ],
+    "3": [
+      "At sea level, the air that surrounds us presses down on our bodies at 14.7 pounds per square inch.",
+      "For every 33 feet (10.06 meters) you go down, the pressure increases by one atmosphere."
+    ],
+    "4": [
+      "If this transition occurs too quickly, the nitrogen does not have time to clear from your blood.",
+      "Instead, it separates out of your blood and forms bubbles in your tissues or blood.",
+      "When you open the can or bottle, you decrease the pressure surrounding the beverage in the container, which causes the gas to come out of the liquid in the form of bubbles."
+    ],
+    "5": [
+      "If nitrogen bubbles form in your blood, they can damage blood vessels and block normal blood flow."
+    ],
+    "6": [
+      "The condition is called the bends because the joint and bone pains can be so severe they double you over."
+    ],
+    "7": [
+      "The optimal treatment is the use of a hyperbaric oxygen chamber, which is a high-pressure chamber in which the patient receives 100% oxygen.",
+      "The treatment drives nitrogen back into its liquid form so that it can be cleared more gradually from the body over a period of hours."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "changed": []
+  }
+}

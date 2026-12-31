@@ -1,0 +1,107 @@
+{
+  "id": "376",
+  "topic": "the human body",
+  "title": "Why Do You Hiccup?",
+  "hook": "You hiccuped before you were born.",
+  "hook_text": "BEFORE BIRTH",
+  "pattern": "why_question",
+  "hook_visual": "ultrasound baby in womb",
+  "claim": "Hiccups begin in the womb at nine weeks, and a UCL study suggests each newborn hiccup sends a wave of brain signals that could help babies learn to control their breathing",
+  "lines": [
+    {
+      "text": "Hiccups start in the womb at just nine weeks, one of the first patterns your body sets up.",
+      "visual": "ultrasound baby in womb",
+      "visual2": "pregnant belly close up",
+      "label": "9 WEEKS"
+    },
+    {
+      "text": "A hiccup is a spasm of your diaphragm, the muscle under your lungs. Then your vocal cords quickly close.",
+      "visual": "diaphragm lungs anatomy animation",
+      "visual2": "vocal cords larynx animation",
+      "label": "DIAPHRAGM"
+    },
+    {
+      "text": "Babies born early hiccup about 1 percent of the time, roughly 15 minutes a day. In one month, that is seven and a half hours.",
+      "visual": "premature baby in incubator",
+      "visual2": "newborn baby hiccups",
+      "label": "15 MIN DAILY"
+    },
+    {
+      "text": "In a London study of 13 newborns, each hiccup set off a big wave of brain signals. It could help babies learn to control their breathing.",
+      "visual": "baby wearing eeg cap",
+      "visual2": "brain waves on monitor",
+      "label": "13 BABIES"
+    },
+    {
+      "text": "So your adult hiccups may be a leftover reflex from when you were a baby.",
+      "visual": "adult man hiccuping",
+      "visual2": "newborn baby sleeping"
+    }
+  ],
+  "insight": {
+    "line": 3,
+    "math": "15 minutes a day x 30 days = 450 minutes; 450 / 60 = 7.5 hours a month",
+    "also": [],
+    "calc": [
+      {
+        "sum": "15 * 30",
+        "gives": 450,
+        "unit": "minutes a month"
+      },
+      {
+        "sum": "450 / 60",
+        "gives": 7.5,
+        "unit": "hours a month"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "University College London via EurekAlert (AAAS), Newborn baby hiccups could be key to brain development",
+      "url": "https://www.eurekalert.org/news-releases/563888",
+      "lines": [
+        0,
+        1,
+        3,
+        4,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "MedlinePlus (US National Library of Medicine), Hiccups",
+      "url": "https://medlineplus.gov/ency/article/003068.htm",
+      "lines": [
+        2
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "Hiccups begin in the womb at just nine weeks gestational age, making them one of the earliest established patterns of activity."
+    ],
+    "1": [
+      "Hiccups begin in the womb at just nine weeks gestational age, making them one of the earliest established patterns of activity."
+    ],
+    "2": [
+      "A hiccup is an unintentional movement (spasm) of the diaphragm, the muscle at the base of the lungs.",
+      "The spasm is followed by quick closing of the vocal cords."
+    ],
+    "3": [
+      "Pre-term infants are particularly prone to hiccups, as they spend an estimated 1% of their time hiccupping - roughly 15 minutes a day."
+    ],
+    "4": [
+      "Each time a newborn baby hiccups, it triggers a large wave of brain signals which could help the baby learn how to regulate their breathing, finds a new UCL-led study.",
+      "The present study involved 13 newborn infants in a neonatal ward who had a bout of hiccups."
+    ],
+    "5": [
+      "Kimberley Whitehead said: “Our findings have prompted us to wonder whether hiccups in adults, which appear to be mainly a nuisance, may in fact by a vestigial reflex, left over from infancy when it had an important function.”"
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "changed": []
+  }
+}

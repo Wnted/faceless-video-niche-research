@@ -1,0 +1,125 @@
+{
+  "id": "372",
+  "topic": "the human body",
+  "title": "What If You Fell Into Icy Water?",
+  "hook": "Cold water can drown even strong swimmers.",
+  "hook_text": "COLD SHOCK",
+  "pattern": "what_if",
+  "hook_visual": "person falling into icy lake",
+  "claim": "Sudden cold water triggers a gasp and rapid breathing for the first few minutes that can drown even confident swimmers, long before hypothermia sets in",
+  "lines": [
+    {
+      "text": "The moment you hit cold water, your body gasps on its own. Breathe in water, and you can drown fast.",
+      "visual": "man plunging into cold water",
+      "visual2": "air bubbles underwater",
+      "label": "GASP REFLEX"
+    },
+    {
+      "text": "That gasping and fast breathing can last for the first 2 to 3 minutes.",
+      "visual": "swimmer gasping in cold water",
+      "visual2": "stopwatch close up",
+      "label": "2-3 MINUTES"
+    },
+    {
+      "text": "At the same time, your heart rate and blood pressure spike. In vulnerable people, that can cause heart failure or stroke.",
+      "visual": "heart rate monitor screen",
+      "visual2": "human heart anatomy model",
+      "label": "HEART SPIKE"
+    },
+    {
+      "text": "And it does not have to be ice water. Water at 50 to 60 degrees Fahrenheit hits as hard as water at 35.",
+      "visual": "cold lake water surface",
+      "visual2": "thermometer in water",
+      "label": "50°F = 35°F"
+    },
+    {
+      "text": "The gasp can even start in water as warm as 77 degrees.",
+      "visual": "swimming pool water close up",
+      "visual2": "thermometer reading 77",
+      "label": "77°F"
+    },
+    {
+      "text": "Hypothermia starts when your core drops to 95 degrees. Normal is 98.6, so losing just 3.6 degrees is enough.",
+      "visual": "body thermometer close up",
+      "visual2": "person shivering wrapped in blanket",
+      "label": "-3.6°F"
+    },
+    {
+      "text": "If you cannot swim to safety, stay calm. Save your energy and heat, and wait for rescue.",
+      "visual": "person floating in life jacket",
+      "visual2": "rescue boat on lake"
+    }
+  ],
+  "insight": {
+    "line": 6,
+    "math": "98.6 degrees F normal - 95 degrees F hypothermia = 3.6 degrees F",
+    "also": [],
+    "calc": [
+      {
+        "sum": "98.6 - 95",
+        "gives": 3.6,
+        "unit": "degrees Fahrenheit"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "National Weather Service, Cold Water Hazards and Safety",
+      "url": "https://www.weather.gov/safety/coldwater",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "MedlinePlus (US National Library of Medicine), Body temperature norms",
+      "url": "https://medlineplus.gov/ency/article/001982.htm",
+      "lines": [
+        6
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "The sudden gasp and rapid breathing alone creates a greater risk of drowning, even for confident swimmers in calm waters."
+    ],
+    "1": [
+      "Cold Water Immersion can trigger involuntary gasping, rapid breathing or hyperventilating due to the “shock” of sudden immersion.",
+      "This uncontrolled rapid breathing can quickly create a drowning emergency if you inhale water and cannot stay afloat."
+    ],
+    "2": [
+      "Gasping for Breath & Rapid Breathing (occurs during the first 2-3 minutes or more)"
+    ],
+    "3": [
+      "Cold water can cause a sudden spike in heart rate and blood pressure.",
+      "This increase can cause heart failure and stroke for vulnerable people."
+    ],
+    "4": [
+      "Cold shock can be just as severe and dangerous from water temperatures of 50-60°F (10-15°C) as it is from water at 35°F (2°C)."
+    ],
+    "5": [
+      "Gasping for a breath or rapid breathing from sudden immersion can be triggered by water as warm as 77°F (25°C)."
+    ],
+    "6": [
+      "The onset of hypothermia begins when core body temperature drops to 95°F (35°C).",
+      "The average normal body temperature is generally accepted as 98.6°F (37°C)."
+    ],
+    "7": [
+      "If you can swim to safety, stay calm and do so.",
+      "If you cannot swim to safety, conserve energy and heat and await rescue."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "changed": []
+  }
+}
