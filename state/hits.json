@@ -62,8 +62,8 @@
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 501.0,
-  "last_updated": "2026-12-31T09:54:16.421031+00:00"
+  "baseline_engaged": 500.5,
+  "last_updated": "2026-12-31T13:09:30.646320+00:00"
  },
  "facts": {
   "baseline": 964.0,
@@ -113,7 +113,7 @@
     "script_id": "183",
     "views": 460,
     "engaged": 145,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-19T19:40:09.173247+00:00"
    },
    {
@@ -140,7 +140,7 @@
     "script_id": "150",
     "views": 468,
     "engaged": 146,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-22T01:24:05.344523+00:00"
    },
    {
@@ -148,15 +148,24 @@
     "title": "Does Your Body Glow in the Dark? #humanbodyfacts #shorts",
     "script_id": "338",
     "views": 459,
-    "engaged": 191,
-    "x": 0.5,
+    "engaged": 192,
+    "x": 0.4,
     "published": "2026-12-24T07:21:10.727393+00:00"
+   },
+   {
+    "id": "B_zUrpIBDL8",
+    "title": "Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts",
+    "script_id": "102",
+    "views": 349,
+    "engaged": 130,
+    "x": 0.3,
+    "published": "2026-12-28T22:53:21.537780+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 385.5,
-  "last_updated": "2026-12-31T09:54:16.816494+00:00"
+  "baseline_engaged": 428.0,
+  "last_updated": "2026-12-31T13:09:31.939176+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -165,7 +174,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-31T09:54:16.973317+00:00"
+  "last_updated": "2026-12-31T13:09:32.115158+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -174,6 +183,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-31T09:54:17.030637+00:00"
+  "last_updated": "2026-12-31T13:09:32.180325+00:00"
  }
 }

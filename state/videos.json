@@ -9,7 +9,7 @@
    "format": "flags"
   },
   "views": 1142,
-  "reward": 5.524,
+  "reward": 5.605,
   "avg_s": 40.0,
   "avg_pct": 57.3,
   "engaged": 237,
@@ -25,7 +25,7 @@
    "format": "flags"
   },
   "views": 790,
-  "reward": 4.98,
+  "reward": 4.998,
   "avg_s": 35.0,
   "avg_pct": 54.1,
   "engaged": 169,
@@ -42,7 +42,7 @@
    "format": "trivia"
   },
   "views": 492,
-  "reward": 5.314,
+  "reward": 5.372,
   "avg_s": 41.0,
   "avg_pct": 58.1,
   "engaged": 177,
@@ -59,7 +59,7 @@
    "format": "trivia"
   },
   "views": 354,
-  "reward": 2.74,
+  "reward": 2.75,
   "avg_s": 20.0,
   "avg_pct": 26.2,
   "engaged": 47,
@@ -95,7 +95,7 @@
    "format": "trivia"
   },
   "views": 444,
-  "reward": 4.641,
+  "reward": 4.657,
   "avg_s": 20.0,
   "avg_pct": 57.5,
   "engaged": 174,
@@ -111,7 +111,7 @@
    "format": "emoji"
   },
   "views": 1079,
-  "reward": 6.508,
+  "reward": 6.558,
   "avg_s": 23.0,
   "avg_pct": 76.7,
   "engaged": 534,
@@ -173,7 +173,7 @@
    4
   ],
   "age_24h": 37.4,
-  "reward": 5.462,
+  "reward": 5.482,
   "avg_s": 39.0,
   "avg_pct": 55.0,
   "engaged": 330,
@@ -204,7 +204,7 @@
    0
   ],
   "age_24h": 34.3,
-  "reward": 5.684,
+  "reward": 5.705,
   "avg_s": 29.0,
   "avg_pct": 47.9,
   "engaged": 519,
@@ -271,7 +271,7 @@
    3
   ],
   "age_24h": 38.4,
-  "reward": 6.5,
+  "reward": 6.589,
   "avg_s": 25.0,
   "avg_pct": 78.5,
   "engaged": 479,
@@ -305,7 +305,7 @@
    0
   ],
   "age_24h": 32.0,
-  "reward": 6.449,
+  "reward": 6.519,
   "avg_s": 37.0,
   "avg_pct": 60.4,
   "engaged": 513,
@@ -338,7 +338,7 @@
    0
   ],
   "age_24h": 38.1,
-  "reward": 7.837,
+  "reward": 7.898,
   "avg_s": 31.0,
   "avg_pct": 105.1,
   "engaged": 488,
@@ -372,7 +372,7 @@
    0
   ],
   "age_24h": 31.8,
-  "reward": 6.229,
+  "reward": 6.262,
   "avg_s": 22.0,
   "avg_pct": 69.8,
   "engaged": 632,
@@ -409,10 +409,10 @@
   ],
   "age_24h": 36.2,
   "avg_s": 37.0,
-  "avg_pct": 58.7,
-  "engaged": 631,
-  "eng_share": 0.542,
-  "reward": 6.576
+  "avg_pct": 59.1,
+  "engaged": 632,
+  "eng_share": 0.541,
+  "reward": 6.67
  },
  {
   "id": "8xUlvgCdrvc",
@@ -446,7 +446,7 @@
   "avg_pct": 70.0,
   "engaged": 596,
   "eng_share": 0.513,
-  "reward": 6.126
+  "reward": 6.166
  },
  {
   "id": "CG4O57TAc_E",
@@ -480,7 +480,7 @@
   "avg_pct": 52.6,
   "engaged": 457,
   "eng_share": 0.562,
-  "reward": 5.055
+  "reward": 5.072
  },
  {
   "id": "a3JV0XbkyW4",
@@ -513,10 +513,10 @@
   ],
   "age_24h": 30.6,
   "avg_s": 41.0,
-  "avg_pct": 63.6,
-  "engaged": 458,
+  "avg_pct": 63.5,
+  "engaged": 459,
   "eng_share": 0.495,
-  "reward": 6.517
+  "reward": 6.582
  },
  {
   "id": "JAHMTIKSFdU",
@@ -585,7 +585,7 @@
   "avg_pct": 74.3,
   "engaged": 568,
   "eng_share": 0.532,
-  "reward": 6.237
+  "reward": 6.193
  },
  {
   "id": "gXLZCKEHntg",
@@ -609,7 +609,7 @@
    "first_clip": null
   },
   "title": "Guess it from the emojis \u2705",
-  "views": 1024,
+  "views": 1025,
   "views_24h": 1018,
   "eng_24h": [
    4,
@@ -620,7 +620,7 @@
   "avg_pct": 85.3,
   "engaged": 459,
   "eng_share": 0.448,
-  "reward": 6.675
+  "reward": 6.407
  },
  {
   "id": "9NMNHeEbfLc",
@@ -653,9 +653,9 @@
   "age_24h": 30.4,
   "avg_s": 17.0,
   "avg_pct": 72.7,
-  "engaged": 722,
-  "eng_share": 0.474,
-  "reward": 6.306
+  "engaged": 726,
+  "eng_share": 0.475,
+  "reward": 6.248
  },
  {
   "id": "5mU0_W060-g",
@@ -690,10 +690,10 @@
   ],
   "age_24h": 42.2,
   "avg_s": 31.0,
-  "avg_pct": 74.1,
-  "engaged": 489,
-  "eng_share": 0.485,
-  "reward": 6.553
+  "avg_pct": 74.2,
+  "engaged": 488,
+  "eng_share": 0.483,
+  "reward": 6.554
  },
  {
   "id": "SR59p_GOm00",
@@ -726,9 +726,9 @@
   "age_24h": 33.2,
   "avg_s": 20.0,
   "avg_pct": 82.3,
-  "engaged": 543,
-  "eng_share": 0.48,
-  "reward": 6.671
+  "engaged": 546,
+  "eng_share": 0.479,
+  "reward": 6.605
  },
  {
   "id": "Avb0_w6eWTk",
@@ -761,11 +761,11 @@
    0
   ],
   "age_24h": 43.4,
-  "avg_s": 34.0,
-  "avg_pct": 54.2,
-  "engaged": 428,
-  "eng_share": 0.516,
-  "reward": 5.872
+  "avg_s": 33.0,
+  "avg_pct": 52.8,
+  "engaged": 482,
+  "eng_share": 0.522,
+  "reward": 5.826
  },
  {
   "id": "I1aJK3LBbtM",
@@ -799,11 +799,11 @@
    0
   ],
   "age_24h": 34.2,
-  "avg_s": 49.0,
-  "avg_pct": 79.5,
-  "engaged": 300,
-  "eng_share": 0.455,
-  "reward": 6.973
+  "avg_s": 48.0,
+  "avg_pct": 77.9,
+  "engaged": 332,
+  "eng_share": 0.464,
+  "reward": 6.986
  },
  {
   "id": "eI9U3s_mBnY",
@@ -834,11 +834,11 @@
    0
   ],
   "age_24h": 43.8,
-  "avg_s": 15.0,
-  "avg_pct": 72.6,
-  "engaged": 516,
-  "eng_share": 0.469,
-  "reward": 5.888
+  "avg_s": 16.0,
+  "avg_pct": 79.5,
+  "engaged": 569,
+  "eng_share": 0.463,
+  "reward": 6.211
  },
  {
   "id": "3rxpspNZ_Gw",
@@ -870,10 +870,10 @@
   ],
   "age_24h": 34.8,
   "avg_s": 20.0,
-  "avg_pct": 82.5,
-  "engaged": 542,
-  "eng_share": 0.5,
-  "reward": 6.846
+  "avg_pct": 82.2,
+  "engaged": 609,
+  "eng_share": 0.498,
+  "reward": 6.761
  },
  {
   "id": "22fBa1XiU9g",
@@ -899,13 +899,18 @@
    "first_clip": null
   },
   "title": "Name the Capital: How Many Can You Get? \ud83d\udcdd",
-  "views": 760,
+  "views": 761,
   "views_24h": 716,
   "eng_24h": [
    3,
    1
   ],
-  "age_24h": 38.2
+  "age_24h": 38.2,
+  "avg_s": 28.0,
+  "avg_pct": 45.5,
+  "engaged": 237,
+  "eng_share": 0.452,
+  "reward": 5.164
  },
  {
   "id": "BoaFoQvqeVg",
@@ -935,7 +940,12 @@
    7,
    0
   ],
-  "age_24h": 29.3
+  "age_24h": 29.3,
+  "avg_s": 20.0,
+  "avg_pct": 64.8,
+  "engaged": 256,
+  "eng_share": 0.493,
+  "reward": 5.851
  },
  {
   "id": "cKbDBv99aYg",
@@ -958,7 +968,7 @@
    "first_clip": null
   },
   "title": "Find the odd owl \ud83d\udc40",
-  "views": 2245,
+  "views": 2246,
   "views_24h": 2245,
   "eng_24h": [
    14,
@@ -991,7 +1001,7 @@
    "first_clip": null
   },
   "title": "Can You Name These 7 Women of the Bible? \ud83d\udcdd",
-  "views": 322,
+  "views": 325,
   "views_24h": 322,
   "eng_24h": [
    2,
