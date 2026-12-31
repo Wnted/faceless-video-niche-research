@@ -108,6 +108,13 @@
 "cl:vflip",
 "gh:swap",
 "bd:mirror",
-"ma:vflip"
+"ma:vflip",
+"de:swap",
+"nz:mirror",
+"fi:mirror",
+"cz:vflip",
+"rs:vflip",
+"au:swap",
+"mx:vflip"
 ]
 }

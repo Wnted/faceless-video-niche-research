@@ -63,5 +63,18 @@
    "Achilles"
   ],
   "refused": []
+ },
+ "2026-12-31": {
+  "format": "fakeflag",
+  "answers": [
+   "Germany",
+   "New Zealand",
+   "Finland",
+   "Czechia",
+   "Serbia",
+   "Australia",
+   "Mexico"
+  ],
+  "refused": []
  }
 }
