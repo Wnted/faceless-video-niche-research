@@ -1,0 +1,139 @@
+{
+  "id": "377",
+  "topic": "history and ancient engineering",
+  "title": "How Did Roman Concrete Heal Its Own Cracks?",
+  "hook": "Roman concrete could heal its own cracks.",
+  "hook_text": "SELF HEALING",
+  "pattern": "fix_chain",
+  "hook_visual": "ancient roman concrete wall close up",
+  "claim": "Roman concrete healed its own cracks because hot mixing with quicklime left lime lumps that dissolve in seeping water and refill cracks with calcium carbonate",
+  "lines": [
+    {
+      "text": "Rome's Pantheon has the world's largest unreinforced concrete dome. It was dedicated in 128 AD, and it still stands.",
+      "visual": "pantheon rome dome interior",
+      "visual2": "pantheon rome exterior",
+      "label": "128 AD"
+    },
+    {
+      "text": "Inside old Roman concrete sit tiny white lumps of lime, millimeters wide. For years, experts thought they were just a sign of sloppy mixing.",
+      "visual": "white lime lumps in concrete close up",
+      "visual2": "ancient roman wall texture",
+      "label": "LIME LUMPS"
+    },
+    {
+      "text": "The old idea was that Romans first mixed their lime with water into a paste. But MIT researchers found the lumps had formed at extreme heat, as you would expect from hot quicklime.",
+      "visual": "quicklime powder close up",
+      "visual2": "steam rising from lime mix",
+      "label": "HOT QUICKLIME"
+    },
+    {
+      "text": "Hot mixing sped up all the reactions, so the concrete set much faster and building went quicker.",
+      "visual": "roman construction workers illustration",
+      "visual2": "concrete pouring close up"
+    },
+    {
+      "text": "Now the clever part. When a tiny crack forms, it runs through the lime lumps. Water seeps in and dissolves the calcium.",
+      "visual": "crack forming in concrete close up",
+      "visual2": "water seeping into crack"
+    },
+    {
+      "text": "That calcium becomes solid calcium carbonate, new rock that fills the crack.",
+      "visual": "calcite crystals close up",
+      "visual2": "sealed crack in stone"
+    },
+    {
+      "text": "To test it, the team cracked hot mixed samples and ran water through them. Within two weeks the cracks had healed, and the water stopped. A chunk made without quicklime never healed.",
+      "visual": "water flowing through cracked concrete",
+      "visual2": "laboratory concrete sample",
+      "label": "2 WEEKS"
+    },
+    {
+      "text": "Roman sea piers are 2,000 years old, while modern marine concrete crumbles within decades. Even a modern pier that lasted 100 years would be beaten 20 times over.",
+      "visual": "ancient roman harbor ruins sea",
+      "visual2": "crumbling modern concrete pier",
+      "label": "20X LONGER"
+    }
+  ],
+  "question": {
+    "text": "Which mix would you build with?",
+    "a": "Slaked lime",
+    "b": "Hot quicklime"
+  },
+  "insight": {
+    "line": 8,
+    "math": "2,000 years Roman piers / 100 years (a generous life for modern marine concrete that crumbles within decades) = 20 times",
+    "also": [],
+    "calc": [
+      {
+        "sum": "2000 / 100",
+        "gives": 20,
+        "unit": "times longer"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "MIT News, Riddle solved: Why was Roman concrete so durable?",
+      "url": "https://news.mit.edu/2023/roman-concrete-durability-lime-casts-0106",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "University of Utah News, Roman concrete (seawater study)",
+      "url": "https://unews.utah.edu/articles/roman-concrete/",
+      "lines": [
+        8
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "Previously disregarded as merely evidence of sloppy mixing practices, or poor-quality raw materials, the new study suggests that these tiny lime clasts gave the concrete a previously unrecognized self-healing capability."
+    ],
+    "1": [
+      "Many of these structures were built with concrete: Rome’s famed Pantheon, which has the world’s largest unreinforced concrete dome and was dedicated in 128 C.E., is still intact, and some ancient Roman aqueducts still deliver water to Rome today."
+    ],
+    "2": [
+      "Under closer examination, these ancient samples also contain small, distinctive, millimeter-scale bright white mineral features, which have been long recognized as a ubiquitous component of Roman concretes.",
+      "These white chunks, often referred to as “lime clasts,” originate from lime, another key component of the ancient concrete mix.",
+      "Previously disregarded as merely evidence of sloppy mixing practices, or poor-quality raw materials, the new study suggests that these tiny lime clasts gave the concrete a previously unrecognized self-healing capability."
+    ],
+    "3": [
+      "Historically, it had been assumed that when lime was incorporated into Roman concrete, it was first combined with water to form a highly reactive paste-like material, in a process known as slaking.",
+      "And spectroscopic examination provided clues that these had been formed at extreme temperatures, as would be expected from the exothermic reaction produced by using quicklime instead of, or in addition to, the slaked lime in the mixture."
+    ],
+    "4": [
+      "Second, this increased temperature significantly reduces curing and setting times since all the reactions are accelerated, allowing for much faster construction.”"
+    ],
+    "5": [
+      "As soon as tiny cracks start to form within the concrete, they can preferentially travel through the high-surface-area lime clasts.",
+      "“As cracks formed, water would seep in and dissolve the calcium in the lime, which then formed solid calcium carbonate, essentially creating new rock that filled in the crack.”"
+    ],
+    "6": [
+      "“As cracks formed, water would seep in and dissolve the calcium in the lime, which then formed solid calcium carbonate, essentially creating new rock that filled in the crack.”"
+    ],
+    "7": [
+      "To prove that this was indeed the mechanism responsible for the durability of the Roman concrete, the team produced samples of hot-mixed concrete that incorporated both ancient and modern formulations, deliberately cracked them, and then ran water through the cracks.",
+      "Sure enough: Within two weeks the cracks had completely healed and the water could no longer flow.",
+      "An identical chunk of concrete made without quicklime never healed, and the water just kept flowing through the sample."
+    ],
+    "8": [
+      "While modern marine concrete structures crumble within decades, 2,000-year-old Roman piers and breakwaters endure to this day and are stronger now than when they were first constructed."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "changed": []
+  }
+}

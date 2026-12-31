@@ -1,0 +1,608 @@
+{
+  "id": "035",
+  "order": 1000,
+  "title": "Where Do Comets Come From?",
+  "topic": "space",
+  "style": "explained",
+  "pattern": "why_question",
+  "hook_text": "DIRTY SNOWBALLS",
+  "thumb_text": "30 MILLION YEARS",
+  "thumb_subject": "quiz/comet",
+  "alt_title": "The Dirty Snowballs From the Edge of the Solar System",
+  "description": "Why people once feared comets, how Edmond Halley proved one keeps coming back, what a comet nucleus is made of, how it grows a glowing head and two tails, the two places comets come from (the Kuiper Belt and the far Oort Cloud), and what Giotto, Stardust, Deep Impact and Rosetta found up close. Facts from NASA and ESA.",
+  "tags": [
+    "comets",
+    "where do comets come from",
+    "halleys comet",
+    "oort cloud",
+    "kuiper belt",
+    "comet tail",
+    "rosetta",
+    "solar system",
+    "space",
+    "astronomy"
+  ],
+  "hook": "A comet can grow a glowing head bigger than most planets, and a tail millions of miles long. Then it vanishes for years, or for millions of years. So what is it made of, and where does it come from? The answer lies at the cold edge of our solar system.",
+  "insight": {
+    "chapter": 4,
+    "line": 13,
+    "math": "76 years x 8,766 hours = 666,216 hours; 7,600,000,000 miles / 666,216 hours = 11,408 = about 11,400 miles an hour. Also 2/14: Borrelly 5 miles vs Halley 9.3 miles long"
+  },
+  "sources": [
+    "NASA Science, Comets: https://science.nasa.gov/solar-system/comets/",
+    "NASA Science, Comets: Facts: https://science.nasa.gov/solar-system/comets/facts/",
+    "NASA Science, 1P/Halley: https://science.nasa.gov/solar-system/comets/1p-halley/",
+    "NASA Science, Kuiper Belt: Facts: https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+    "NASA Science, Oort Cloud: Facts: https://science.nasa.gov/solar-system/oort-cloud/facts/",
+    "ESA, Rosetta frequently asked questions: https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Frequently_asked_questions",
+    "ESA, Rosetta's comet contains ingredients for life: https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_s_comet_contains_ingredients_for_life"
+  ],
+  "evidence": [
+    {
+      "at": "1/1, 1/2, 1/3, 1/4, 1/5, 1/15, 1/16, 2/3, 2/5, 2/6, 2/7, 2/8, 2/12, 2/13, 2/14, 3/2, 3/3, 3/4, 3/5, 3/8, 3/9, 3/11, 3/12, 3/13, 3/14, 4/2, 4/6, 4/9, 4/10, 4/11, 5/14, 5/15, 6/3, 6/4, 6/5, 6/6, 6/7, 6/8, 6/14, 6/17",
+      "url": "https://science.nasa.gov/solar-system/comets/facts/",
+      "access": "opened"
+    },
+    {
+      "at": "hook, 2/2, 2/4, 3/6, 3/10, 6/17",
+      "url": "https://science.nasa.gov/solar-system/comets/",
+      "access": "opened"
+    },
+    {
+      "at": "1/6, 1/7, 1/8, 1/9, 1/10, 1/11, 1/12, 1/13, 1/14, 2/9, 2/10, 2/11, 3/13, 3/15, 3/16, 4/12, 4/14, 4/15, 4/16, 6/2",
+      "url": "https://science.nasa.gov/solar-system/comets/1p-halley/",
+      "access": "opened"
+    },
+    {
+      "at": "4/2, 4/3, 4/4, 4/5, 4/6, 4/7, 4/8",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "access": "opened"
+    },
+    {
+      "at": "5/2, 5/3, 5/5, 5/6, 5/7, 5/8, 5/10, 5/11, 5/12, 5/13, 5/16, 5/17",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/facts/",
+      "access": "opened"
+    },
+    {
+      "at": "5/4, 5/9",
+      "url": "https://science.nasa.gov/solar-system/oort-cloud/",
+      "access": "opened"
+    },
+    {
+      "at": "2/15, 6/9, 6/10, 6/11, 6/12, 6/14",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Frequently_asked_questions",
+      "access": "opened"
+    },
+    {
+      "at": "6/13, 6/15",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_s_comet_contains_ingredients_for_life",
+      "access": "opened"
+    },
+    {
+      "at": "4/13",
+      "calc": "76 x 8,766 = 666,216 hours; 7.6 billion / 666,216 = 11,408 miles an hour"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "note": "Written by writer run 53007481609. Every page was opened with src/fact_pages.py. 3/1, 3/7 and 6/1 are plain links between lines. 4/9 and 4/10 follow 'occasionally pushed by gravity into orbits bringing them closer to the Sun' and 'less than 200 years'. 5/15 'some of them' = 'Oort Cloud comets can take as long as 30 million years'."
+  },
+  "chapters": [
+    {
+      "heading": "Long haired stars",
+      "lines": [
+        {
+          "text": "For most of history, comets were a frightening surprise.",
+          "visual": "comet over night sky",
+          "visual2": "ancient painting of comet"
+        },
+        {
+          "text": "People were both awed and alarmed by them. They saw them as long haired stars that showed up in the sky without warning.",
+          "visual": "comet with long tail night sky",
+          "visual2": "people looking at night sky"
+        },
+        {
+          "text": "Chinese astronomers kept detailed records for centuries.",
+          "visual": "ancient chinese astronomy chart",
+          "visual2": "old astronomy manuscript"
+        },
+        {
+          "text": "They drew the shapes of comet tails, and noted when each comet appeared, when it vanished, and where it stood in the sky.",
+          "visual": "old drawing of comet tails",
+          "visual2": "ancient star map"
+        },
+        {
+          "text": "Those records later became a valuable resource for astronomers.",
+          "visual": "old astronomy manuscript",
+          "visual2": "telescope observatory night"
+        },
+        {
+          "text": "In Europe, comets were thought to make only one pass through the solar system.",
+          "visual": "comet passing sun animation",
+          "visual2": "old european star map"
+        },
+        {
+          "text": "Then, in 1705, the English astronomer Edmond Halley used Isaac Newton's ideas about gravity to work out the orbits of several comets.",
+          "visual": "edmond halley portrait",
+          "visual2": "isaac newton portrait"
+        },
+        {
+          "text": "He noticed that bright comets seen in 1531, 1607 and 1682 had very similar orbits.",
+          "visual": "orbit diagram animation",
+          "visual2": "old astronomy book pages"
+        },
+        {
+          "text": "So he suggested they were one single comet, coming back again and again.",
+          "visual": "comet orbit around sun animation",
+          "visual2": "comet tail close up"
+        },
+        {
+          "text": "Halley predicted it would return in 1758. It did, and it was named after him.",
+          "visual": "halleys comet photo",
+          "visual2": "night sky with comet"
+        },
+        {
+          "text": "That same comet has since been linked to sightings going back more than 2,000 years.",
+          "visual": "halleys comet 1986 photo",
+          "visual2": "ancient sky observation drawing"
+        },
+        {
+          "text": "It even appears in the Bayeux tapestry, which tells the story of the Battle of Hastings in 1066.",
+          "visual": "bayeux tapestry comet panel",
+          "visual2": "bayeux tapestry close up"
+        },
+        {
+          "text": "Its closest pass to Earth came even earlier, on April 10 in the year 837.",
+          "visual": "halleys comet photo",
+          "visual2": "medieval night sky"
+        },
+        {
+          "text": "It came within about 3.07 million miles of us, and shone nearly as bright as Venus at its brightest.",
+          "visual": "venus bright in night sky",
+          "visual2": "comet over night sky"
+        },
+        {
+          "text": "Today, comets are usually named after whoever finds them, a person or a spacecraft.",
+          "visual": "astronomer at telescope",
+          "visual2": "space telescope in orbit"
+        },
+        {
+          "text": "Comet Shoemaker Levy 9 got its name because it was the ninth short period comet found by Eugene and Carolyn Shoemaker and David Levy.",
+          "visual": "comet shoemaker levy 9 hubble",
+          "visual2": "jupiter planet"
+        }
+      ]
+    },
+    {
+      "heading": "A dirty snowball",
+      "lines": [
+        {
+          "text": "So what is a comet, really?",
+          "visual": "comet nucleus close up",
+          "visual2": "comet in space animation"
+        },
+        {
+          "text": "There are likely billions of them going around our Sun.",
+          "visual": "many comets in space animation",
+          "visual2": "starry night sky"
+        },
+        {
+          "text": "Each comet has a frozen part, called the nucleus. It is often a few miles across.",
+          "visual": "comet nucleus close up",
+          "visual2": "comet 67p surface"
+        },
+        {
+          "text": "When it is frozen, a comet is about the size of a small town.",
+          "visual": "small town aerial view",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "The nucleus holds icy chunks and frozen gases, with bits of dust stuck inside.",
+          "visual": "ice chunks close up",
+          "visual2": "dust particles in light"
+        },
+        {
+          "text": "Most of it is ice, coated with dark organic material.",
+          "visual": "dark rocky ice surface",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "That is why comets are often called dirty snowballs.",
+          "visual": "dirty snowball close up",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "They are leftovers from the dawn of our solar system, about 4.6 billion years ago.",
+          "visual": "solar system formation animation",
+          "visual2": "protoplanetary disk animation"
+        },
+        {
+          "text": "Halley's nucleus is about 9.3 miles long and 5 miles wide.",
+          "visual": "halley comet nucleus giotto image",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "And it is one of the darkest objects in the solar system.",
+          "visual": "dark comet nucleus",
+          "visual2": "black rock close up"
+        },
+        {
+          "text": "It reflects only 3 percent of the light that falls on it.",
+          "visual": "flashlight beam in darkness",
+          "visual2": "coal close up"
+        },
+        {
+          "text": "And for years, scientists only had a few 1986 images of that nucleus to go on.",
+          "visual": "halley comet nucleus giotto image",
+          "visual2": "scientist looking at photos"
+        },
+        {
+          "text": "Being so old, comets may hold important clues about how our solar system formed.",
+          "visual": "solar system formation animation",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "Others are smaller still. Comet Borrelly's is about 5 miles long.",
+          "visual": "comet borrelly nucleus",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "A comet's makeup reflects the cloud of gas and dust that the Sun and the planets formed from, more than 4.6 billion years ago.",
+          "visual": "protoplanetary disk animation",
+          "visual2": "nebula in space"
+        }
+      ]
+    },
+    {
+      "heading": "The head and the two tails",
+      "lines": [
+        {
+          "text": "Far from the Sun, a comet is just a cold, dark lump.",
+          "visual": "comet nucleus in dark space",
+          "visual2": "dark space stars"
+        },
+        {
+          "text": "But as it comes closer to the Sun, it warms up.",
+          "visual": "sun close up",
+          "visual2": "comet approaching sun animation"
+        },
+        {
+          "text": "The Sun's heat turns its ices into gas, and the comet grows an atmosphere, called a coma.",
+          "visual": "comet coma glowing",
+          "visual2": "ice turning to vapor"
+        },
+        {
+          "text": "The more ice turns to gas, the larger the coma gets.",
+          "visual": "comet coma glowing",
+          "visual2": "comet in night sky"
+        },
+        {
+          "text": "The coma can stretch for hundreds of thousands of kilometers.",
+          "visual": "comet coma glowing",
+          "visual2": "comet in night sky"
+        },
+        {
+          "text": "That glowing head can grow larger than most planets.",
+          "visual": "comet head glowing",
+          "visual2": "planets size comparison"
+        },
+        {
+          "text": "Then the Sun pushes back.",
+          "visual": "solar wind animation",
+          "visual2": "sun flare close up"
+        },
+        {
+          "text": "The pressure of sunlight and fast particles from the Sun, called the solar wind, blows the dust and gas away.",
+          "visual": "solar wind animation",
+          "visual2": "comet tail in space"
+        },
+        {
+          "text": "That forms a long, bright tail that points away from the Sun.",
+          "visual": "comet tail pointing away from sun diagram",
+          "visual2": "comet with long tail night sky"
+        },
+        {
+          "text": "A comet's tail can stretch for millions of miles.",
+          "visual": "comet with long tail night sky",
+          "visual2": "comet neowise photo"
+        },
+        {
+          "text": "And comets actually have two tails, one made of dust and one made of gas.",
+          "visual": "comet two tails photo",
+          "visual2": "comet hale bopp two tails"
+        },
+        {
+          "text": "Most comets keep a safe distance from the Sun.",
+          "visual": "comet passing sun animation",
+          "visual2": "sun close up"
+        },
+        {
+          "text": "Halley's comet never comes closer than 55 million miles.",
+          "visual": "halleys comet photo",
+          "visual2": "orbit diagram animation"
+        },
+        {
+          "text": "But some comets, called sungrazers, dive into the Sun, or get so close that they break up and evaporate.",
+          "visual": "comet diving into sun",
+          "visual2": "sun corona close up"
+        },
+        {
+          "text": "And comets leave crumbs behind. Each time Halley returns, its nucleus sprays ice and rock into space.",
+          "visual": "comet dust trail animation",
+          "visual2": "halleys comet photo"
+        },
+        {
+          "text": "That stream of debris gives us two weak meteor showers every year, the Eta Aquarids in May and the Orionids in October.",
+          "visual": "meteor shower night sky",
+          "visual2": "shooting star over mountains"
+        }
+      ]
+    },
+    {
+      "heading": "The nearby nest",
+      "lines": [
+        {
+          "text": "So where do comets come from? There are two places.",
+          "visual": "solar system map animation",
+          "visual2": "kuiper belt animation"
+        },
+        {
+          "text": "The first is the Kuiper Belt, a huge, doughnut shaped region of icy bodies beyond the orbit of Neptune.",
+          "visual": "kuiper belt animation",
+          "visual2": "neptune planet"
+        },
+        {
+          "text": "Its inner edge begins at Neptune's orbit, about 30 astronomical units from the Sun.",
+          "visual": "neptune planet",
+          "visual2": "solar system orbits diagram"
+        },
+        {
+          "text": "One astronomical unit is the distance from Earth to the Sun.",
+          "visual": "earth and sun animation",
+          "visual2": "earth orbit diagram"
+        },
+        {
+          "text": "The main part of the belt ends around 50 astronomical units out.",
+          "visual": "kuiper belt animation",
+          "visual2": "pluto new horizons"
+        },
+        {
+          "text": "It is named after the astronomer Gerard Kuiper, who wrote about objects beyond Pluto in 1951.",
+          "visual": "gerard kuiper portrait",
+          "visual2": "pluto new horizons"
+        },
+        {
+          "text": "Astronomers think there are millions of small, icy objects there, and hundreds of thousands of them are wider than 60 miles.",
+          "visual": "icy objects in space animation",
+          "visual2": "kuiper belt animation"
+        },
+        {
+          "text": "Besides rock and water ice, they hold other frozen compounds, like ammonia and methane.",
+          "visual": "frozen methane ice",
+          "visual2": "icy surface close up"
+        },
+        {
+          "text": "Now and then, gravity nudges one of them onto a path closer to the Sun.",
+          "visual": "comet orbit around sun animation",
+          "visual2": "neptune planet"
+        },
+        {
+          "text": "It becomes a short period comet, one that takes less than 200 years to go around the Sun.",
+          "visual": "comet orbit around sun animation",
+          "visual2": "comet in night sky"
+        },
+        {
+          "text": "Because they have passed by before, many of them show up right on schedule.",
+          "visual": "night sky time lapse",
+          "visual2": "comet in night sky"
+        },
+        {
+          "text": "Halley is one of them. On average, it takes 76 years to go around the Sun, on a loop about 7.6 billion miles long.",
+          "visual": "halleys comet photo",
+          "visual2": "orbit diagram animation"
+        },
+        {
+          "text": "Divide that loop by the hours in 76 years, and Halley averages about 11,400 miles every hour.",
+          "visual": "comet streaking through space",
+          "visual2": "speedometer close up"
+        },
+        {
+          "text": "Its trip is not always the same length. The planets pull on it, so it has taken as little as 74.42 years and as long as 79.25.",
+          "visual": "jupiter planet",
+          "visual2": "orbit diagram animation"
+        },
+        {
+          "text": "Strangely, Halley goes around backward, opposite to the way Earth moves, on a path tilted 18 degrees to ours.",
+          "visual": "retrograde orbit diagram",
+          "visual2": "earth orbit diagram"
+        },
+        {
+          "text": "Halley was last seen from Earth in 1986. It will be back in 2061.",
+          "visual": "halleys comet 1986 photo",
+          "visual2": "night sky with comet"
+        }
+      ]
+    },
+    {
+      "heading": "The far shell",
+      "lines": [
+        {
+          "text": "The second place is much farther away.",
+          "visual": "deep space stars",
+          "visual2": "oort cloud animation"
+        },
+        {
+          "text": "In 1950, the astronomer Jan Oort proposed that some comets come from a vast, distant shell of icy bodies around the solar system.",
+          "visual": "jan oort portrait",
+          "visual2": "oort cloud animation"
+        },
+        {
+          "text": "It is now called the Oort Cloud.",
+          "visual": "oort cloud animation",
+          "visual2": "solar system from far away"
+        },
+        {
+          "text": "Think of it as a big, thick bubble around the Sun, the planets and the Kuiper Belt, made of icy, comet like objects.",
+          "visual": "oort cloud animation",
+          "visual2": "soap bubble close up"
+        },
+        {
+          "text": "Its inner edge is thought to lie between 2,000 and 5,000 astronomical units from the Sun.",
+          "visual": "oort cloud animation",
+          "visual2": "solar system orbits diagram"
+        },
+        {
+          "text": "Its outer edge may be somewhere between 10,000 and 100,000 astronomical units away.",
+          "visual": "deep space stars",
+          "visual2": "oort cloud animation"
+        },
+        {
+          "text": "Pluto, for comparison, swings between about 30 and 50.",
+          "visual": "pluto new horizons",
+          "visual2": "pluto orbit diagram"
+        },
+        {
+          "text": "The Oort Cloud may reach a quarter to halfway from our Sun to the next star.",
+          "visual": "stars in milky way",
+          "visual2": "sun and nearest star diagram"
+        },
+        {
+          "text": "NASA has no direct images of it, because it is so far away.",
+          "visual": "telescope observatory night",
+          "visual2": "dark space stars"
+        },
+        {
+          "text": "Use light as a ruler. Sunlight reaches Earth in a little over eight minutes, and Neptune's orbit in about 4.5 hours.",
+          "visual": "sunlight rays in space",
+          "visual2": "neptune planet"
+        },
+        {
+          "text": "But it takes another 10 to 28 days to reach the inner edge of the Oort Cloud.",
+          "visual": "light beam through space animation",
+          "visual2": "oort cloud animation"
+        },
+        {
+          "text": "And perhaps a year and a half to pass its outer edge.",
+          "visual": "deep space stars",
+          "visual2": "calendar pages flipping"
+        },
+        {
+          "text": "That is light, at about 671 million miles an hour. Anything slower needs to pack for a very long trip.",
+          "visual": "light beam through space animation",
+          "visual2": "spaceship in deep space"
+        },
+        {
+          "text": "Comets from out there are much less predictable. They are long period comets.",
+          "visual": "comet in night sky",
+          "visual2": "comet neowise photo"
+        },
+        {
+          "text": "Some of them take as long as 30 million years to go around the Sun just once.",
+          "visual": "comet orbit around sun animation",
+          "visual2": "hourglass sand falling"
+        },
+        {
+          "text": "Voyager 1 travels about a million miles a day, and it still will not reach the Oort Cloud for about 300 years.",
+          "visual": "voyager spacecraft animation",
+          "visual2": "voyager 1 in deep space"
+        },
+        {
+          "text": "And it may not get out the other side for about 30,000 years.",
+          "visual": "voyager 1 in deep space",
+          "visual2": "deep space stars"
+        }
+      ]
+    },
+    {
+      "heading": "Visiting a comet",
+      "lines": [
+        {
+          "text": "For a long time, all we had were distant views.",
+          "visual": "comet through telescope",
+          "visual2": "telescope observatory night"
+        },
+        {
+          "text": "In 1986, the European spacecraft Giotto became one of the first to photograph the nucleus of a comet, flying past Halley.",
+          "visual": "giotto spacecraft halley",
+          "visual2": "halley comet nucleus giotto image"
+        },
+        {
+          "text": "In 2004, NASA's Stardust mission flew within 147 miles of the nucleus of Comet Wild 2.",
+          "visual": "stardust spacecraft comet wild 2",
+          "visual2": "comet nucleus close up"
+        },
+        {
+          "text": "It caught comet dust and brought it back to Earth in 2006.",
+          "visual": "stardust sample capsule",
+          "visual2": "dust particles in light"
+        },
+        {
+          "text": "Inside that dust were minerals that formed near the Sun, so material from the inner solar system had traveled out to where comets formed.",
+          "visual": "mineral grains under microscope",
+          "visual2": "solar system formation animation"
+        },
+        {
+          "text": "In 2005, NASA's Deep Impact sent an impactor into the path of Comet Tempel 1, on purpose.",
+          "visual": "deep impact tempel 1 collision",
+          "visual2": "comet tempel 1"
+        },
+        {
+          "text": "The impactor was vaporized, and it blasted out huge amounts of fine, powdery material from under the surface.",
+          "visual": "deep impact tempel 1 collision",
+          "visual2": "dust cloud explosion"
+        },
+        {
+          "text": "One famous photo of Tempel 1 was taken just 67 seconds after the hit.",
+          "visual": "deep impact tempel 1 collision",
+          "visual2": "comet tempel 1"
+        },
+        {
+          "text": "Then Europe's Rosetta became the first mission to orbit a comet and to land on one.",
+          "visual": "rosetta spacecraft comet 67p",
+          "visual2": "philae lander comet"
+        },
+        {
+          "text": "It was named after the Rosetta Stone, the carved slab that helped historians read Egyptian hieroglyphics.",
+          "visual": "rosetta stone british museum",
+          "visual2": "egyptian hieroglyphics close up"
+        },
+        {
+          "text": "Getting there took a ten year trip through the solar system.",
+          "visual": "rosetta spacecraft animation",
+          "visual2": "solar system orbits diagram"
+        },
+        {
+          "text": "Its comet, 67P, is only about 4 kilometers across, yet it moves at up to 135,000 kilometers an hour.",
+          "visual": "comet 67p surface",
+          "visual2": "comet 67p rosetta image"
+        },
+        {
+          "text": "Around it, Rosetta made the first clear detection of glycine at a comet. It is an amino acid common in proteins. It also found phosphorus, a key part of DNA.",
+          "visual": "glycine molecule model",
+          "visual2": "dna double helix animation"
+        },
+        {
+          "text": "Comets may have brought water and the building blocks of life to the early Earth.",
+          "visual": "early earth animation",
+          "visual2": "ocean waves"
+        },
+        {
+          "text": "But the water on Rosetta's comet turned out to be different from the water in our oceans, so that debate goes on.",
+          "visual": "water molecule model",
+          "visual2": "ocean waves"
+        },
+        {
+          "text": "So the next time a comet lights up the sky, remember where it has been.",
+          "visual": "comet over mountains night",
+          "visual2": "comet neowise photo"
+        },
+        {
+          "text": "It is a dirty snowball from the dawn of the solar system, sent in from the cold edge of the Sun's reach.",
+          "visual": "comet nucleus close up",
+          "visual2": "comet with long tail night sky"
+        }
+      ]
+    }
+  ]
+}

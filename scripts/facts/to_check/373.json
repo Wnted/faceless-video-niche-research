@@ -1,0 +1,107 @@
+{
+  "id": "373",
+  "topic": "the human body",
+  "title": "Why Can't Most Adults Digest Milk?",
+  "hook": "Most adults can't fully digest milk.",
+  "hook_text": "65% OF PEOPLE",
+  "pattern": "why_question",
+  "hook_visual": "glass of milk pouring",
+  "claim": "About 65 percent of people lose some of their ability to digest lactose after infancy, because the lactase gene winds down, though only about 5 percent of Northern Europeans do",
+  "lines": [
+    {
+      "text": "About 65 percent of people lose part of their power to digest milk sugar after they stop being babies.",
+      "visual": "baby drinking milk bottle",
+      "visual2": "adult drinking milk",
+      "label": "65%"
+    },
+    {
+      "text": "That sugar, lactose, is split by an enzyme called lactase. In most humans, the gene for lactase slowly winds down after infancy.",
+      "visual": "small intestine anatomy model",
+      "visual2": "dna double helix animation",
+      "label": "LACTASE"
+    },
+    {
+      "text": "Your roots matter. With East Asian roots, 70 to 100 percent are affected. Northern Europeans, only about 5 percent.",
+      "visual": "world map asia europe",
+      "visual2": "family dinner table",
+      "label": "70-100% VS 5%"
+    },
+    {
+      "text": "So in a group of 20 Northern Europeans, about 1 has it. In a group of 20 people worldwide, about 13 do.",
+      "visual": "crowd of people walking",
+      "visual2": "group of friends",
+      "label": "13 IN 20"
+    },
+    {
+      "text": "But most still keep some lactase, so many can have a little dairy with no symptoms at all.",
+      "visual": "cheese on board",
+      "visual2": "glass of milk on table"
+    }
+  ],
+  "insight": {
+    "line": 4,
+    "math": "20 x 5% = 1 Northern European in 20; 20 x 65% = 13 people in 20 worldwide",
+    "also": [],
+    "calc": [
+      {
+        "sum": "20 * 5 / 100",
+        "gives": 1,
+        "unit": "Northern Europeans in 20"
+      },
+      {
+        "sum": "20 * 65 / 100",
+        "gives": 13,
+        "unit": "people in 20 worldwide"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "MedlinePlus Genetics (US National Library of Medicine), Lactose intolerance",
+      "url": "https://medlineplus.gov/genetics/condition/lactose-intolerance/",
+      "lines": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "checked": "opened"
+    },
+    {
+      "name": "NIDDK (US National Institutes of Health), Definition and Facts for Lactose Intolerance",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/definition-facts",
+      "lines": [
+        0,
+        1
+      ],
+      "checked": "opened"
+    }
+  ],
+  "proof": {
+    "0": [
+      "Approximately 65 percent of the human population has a reduced ability to digest lactose after infancy.",
+      "Experts estimate that about 68 percent of the world’s population has lactose malabsorption."
+    ],
+    "1": [
+      "Approximately 65 percent of the human population has a reduced ability to digest lactose after infancy."
+    ],
+    "2": [
+      "Lactose is normally broken down by an enzyme called lactase, which is produced by cells in the lining of the small intestine.",
+      "Lactase nonpersistence in adulthood is caused by the gradually decreasing activity (expression) of the LCT gene after infancy, which occurs in most humans.",
+      "The LCT gene provides instructions for making the lactase enzyme."
+    ],
+    "3": [
+      "Lactase nonpersistence is most prevalent in people of East Asian descent, with 70 to 100 percent of people affected in these communities.",
+      "For example, only about 5 percent of people of Northern European descent are lactase nonpersistent."
+    ],
+    "5": [
+      "Most people with lactase nonpersistence retain some lactase activity and can include varying amounts of lactose in their diets without experiencing symptoms."
+    ]
+  },
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "changed": []
+  }
+}

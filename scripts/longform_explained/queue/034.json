@@ -1,0 +1,592 @@
+{
+  "id": "034",
+  "order": 1000,
+  "title": "What Your Teeth Go Through When You Eat Candy",
+  "topic": "the human body",
+  "style": "scene",
+  "pattern": "journey",
+  "hook_text": "ACID ATTACK",
+  "thumb_text": "ACID ATTACK",
+  "thumb_subject": "quiz/tooth",
+  "alt_title": "How a Piece of Candy Turns Into a Cavity",
+  "description": "Follow one piece of candy through your mouth: the bacteria in dental plaque, the acid attack on your enamel (the hardest substance in your body), the all-day tug of war with saliva and fluoride, why how often you snack matters, and how a white spot turns into a cavity. Facts from the NIH (NIDCR, MedlinePlus) and Cleveland Clinic.",
+  "tags": [
+    "teeth",
+    "tooth decay",
+    "cavities",
+    "tooth enamel",
+    "plaque",
+    "saliva",
+    "fluoride",
+    "sugar and teeth",
+    "human body",
+    "dental health"
+  ],
+  "hook": "You unwrap a piece of candy and put it in your mouth. It tastes sweet. But you are not the only one eating it. Right now, on your teeth, a tiny tug of war is starting. Here is what happens, from the first bite to a cavity.",
+  "insight": {
+    "chapter": 4,
+    "line": 6,
+    "math": "3 meals + 4 snacks = 7 acid attacks a day; 7 x 7 days = 49 a week; 3 meals x 7 days = 21 a week; 21 / 49 = 0.43, fewer than half. Also 5/14: 30 adults x 90% = 27"
+  },
+  "sources": [
+    "NIH NIDCR, Tooth Decay: https://www.nidcr.nih.gov/health-info/tooth-decay",
+    "NIH NIDCR, The Tooth Decay Process: How to Reverse It and Avoid a Cavity: https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+    "NIH NIDCR, Fluoride and Dental Health: https://www.nidcr.nih.gov/health-info/fluoride",
+    "NIH NIDCR, Dental Caries in Adults (Ages 20 to 64): https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults",
+    "NIH MedlinePlus, Dental cavities: https://medlineplus.gov/ency/article/001055.htm",
+    "NIH MedlinePlus, Tooth anatomy: https://medlineplus.gov/ency/article/002214.htm",
+    "Cleveland Clinic, Tooth Enamel: https://my.clevelandclinic.org/health/body/24798-tooth-enamel"
+  ],
+  "evidence": [
+    {
+      "at": "7/8, 7/9",
+      "url": "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+      "access": "opened"
+    },
+    {
+      "at": "hook, 1/1, 1/2, 1/3, 1/4, 1/7, 1/12, 2/1, 2/2, 2/3, 2/5, 3/1, 3/2, 3/3, 3/4, 3/6, 3/7, 3/8, 3/10, 3/11, 3/12, 4/9, 4/10, 4/11, 5/1, 5/2, 5/3, 5/6, 5/9",
+      "url": "https://www.nidcr.nih.gov/health-info/tooth-decay/more-info/tooth-decay-process",
+      "access": "opened"
+    },
+    {
+      "at": "1/6, 4/12, 4/13, 2/1, 2/4, 5/2, 5/3, 5/4, 5/5, 5/6, 5/7, 5/8, 5/12, 6/2, 6/3, 7/2, 7/3",
+      "url": "https://www.nidcr.nih.gov/health-info/tooth-decay",
+      "access": "opened"
+    },
+    {
+      "at": "3/8, 3/9",
+      "url": "https://www.nidcr.nih.gov/health-info/fluoride",
+      "access": "opened"
+    },
+    {
+      "at": "5/13, 6/14",
+      "url": "https://www.nidcr.nih.gov/research/data-statistics/dental-caries/adults",
+      "access": "opened"
+    },
+    {
+      "at": "1/5, 1/8, 1/9, 1/10, 1/11, 4/2, 4/3, 6/1, 6/4, 6/5, 6/6, 6/7, 6/8, 6/9, 6/10, 6/11, 6/12, 6/13, 7/2, 7/3, 7/4, 7/5, 7/6, 7/7, 7/10, 7/11, 7/12",
+      "url": "https://medlineplus.gov/ency/article/001055.htm",
+      "access": "opened"
+    },
+    {
+      "at": "5/11",
+      "url": "https://medlineplus.gov/ency/article/002214.htm",
+      "access": "opened"
+    },
+    {
+      "at": "2/6, 2/7, 2/8, 2/9, 2/10, 2/11, 2/12, 2/13, 3/5, 5/10",
+      "url": "https://my.clevelandclinic.org/health/body/24798-tooth-enamel",
+      "access": "opened"
+    },
+    {
+      "at": "4/4, 4/5, 4/6, 4/7, 4/8",
+      "calc": "3 + 4 = 7 a day; 7 x 7 = 49 a week; 3 x 7 = 21 a week; 21 / 49 = 0.43"
+    },
+    {
+      "at": "5/14",
+      "calc": "30 x 0.9 = 27"
+    }
+  ],
+  "fact_check": {
+    "date": "2026-12-31",
+    "pass": 1,
+    "note": "Written by writer run 53007481609. Every page was opened with src/fact_pages.py. 1/11 and 3/11, 3/12 are plain summaries of the NIDCR tug of war page. 4/8 is our own sum (21 of 49). 2/12 joins 'bacteria make acids' with 'acids can break down your enamel'."
+  },
+  "chapters": [
+    {
+      "heading": "The guests on your teeth",
+      "lines": [
+        {
+          "text": "Your mouth is full of bacteria.",
+          "visual": "bacteria in mouth microscope",
+          "visual2": "open mouth teeth close up"
+        },
+        {
+          "text": "Hundreds of different types live on your teeth, your gums, your tongue, and other places in your mouth.",
+          "visual": "oral bacteria microscope",
+          "visual2": "tongue close up"
+        },
+        {
+          "text": "Some of them are helpful.",
+          "visual": "bacteria colony petri dish",
+          "visual2": "smiling teeth close up"
+        },
+        {
+          "text": "But some of them play a role in tooth decay.",
+          "visual": "decayed tooth close up",
+          "visual2": "streptococcus bacteria microscope"
+        },
+        {
+          "text": "Tooth decay is very common. It most often happens in children and young adults, but it can affect anyone.",
+          "visual": "child brushing teeth",
+          "visual2": "young adult at dentist"
+        },
+        {
+          "text": "Anyone with teeth can get it, from childhood through the senior years.",
+          "visual": "grandparent and child smiling",
+          "visual2": "old man smiling teeth"
+        },
+        {
+          "text": "They live in dental plaque, a sticky, colorless film that coats your teeth.",
+          "visual": "dental plaque on teeth close up",
+          "visual2": "plaque disclosing tablet stained teeth"
+        },
+        {
+          "text": "Plaque is a mix of bacteria, acid, bits of food, and saliva.",
+          "visual": "food crumbs on teeth",
+          "visual2": "saliva in mouth close up"
+        },
+        {
+          "text": "It sticks to your teeth most of all on the back molars, just above the gum line, and at the edges of fillings.",
+          "visual": "back molars close up",
+          "visual2": "tooth filling close up"
+        },
+        {
+          "text": "And it begins to build up on your teeth within 20 minutes after you eat.",
+          "visual": "person eating meal",
+          "visual2": "clock ticking close up"
+        },
+        {
+          "text": "So every time you finish a meal, that film is already coming back.",
+          "visual": "empty plate after meal",
+          "visual2": "dental plaque on teeth close up"
+        },
+        {
+          "text": "Now the candy arrives. And to some of those bacteria, sugar is food.",
+          "visual": "candy unwrapping close up",
+          "visual2": "sugar cubes close up"
+        }
+      ]
+    },
+    {
+      "heading": "The acid attack",
+      "lines": [
+        {
+          "text": "When those bacteria meet sugar or starch from your food and drinks, they turn it into acid.",
+          "visual": "sugar dissolving in water",
+          "visual2": "bacteria animation"
+        },
+        {
+          "text": "It is not only candy. Milk, bread, cookies, soda and juice can feed them too.",
+          "visual": "glass of milk and cookies",
+          "visual2": "soda being poured into glass"
+        },
+        {
+          "text": "That acid begins to eat away at the hard outer surface of your tooth, the enamel.",
+          "visual": "tooth enamel close up",
+          "visual2": "acid eroding surface macro"
+        },
+        {
+          "text": "It pulls minerals out of the enamel.",
+          "visual": "tooth enamel microscope",
+          "visual2": "mineral crystals dissolving"
+        },
+        {
+          "text": "Dentists call this an acid attack.",
+          "visual": "dentist examining teeth",
+          "visual2": "tooth decay animation"
+        },
+        {
+          "text": "And enamel is a strange thing to attack, because it is the hardest substance in your body.",
+          "visual": "tooth enamel close up",
+          "visual2": "white teeth close up"
+        },
+        {
+          "text": "It is even harder than your bones.",
+          "visual": "human bone close up",
+          "visual2": "skeleton model"
+        },
+        {
+          "text": "Enamel is mostly calcium and phosphorus. Those minerals make up 95 percent of it.",
+          "visual": "calcium mineral crystals",
+          "visual2": "tooth cross section model"
+        },
+        {
+          "text": "They bond together to form tiny, ultra strong crystals.",
+          "visual": "crystal structure animation",
+          "visual2": "crystals under microscope"
+        },
+        {
+          "text": "The rest is water, about 4 percent, and proteins, about 1 percent.",
+          "visual": "water drop close up",
+          "visual2": "tooth cross section model"
+        },
+        {
+          "text": "That armor shields the softer inner layers of your tooth, the dentin and the pulp.",
+          "visual": "tooth anatomy model",
+          "visual2": "tooth cross section dentin pulp"
+        },
+        {
+          "text": "Yet acid, made by living things too small to see, can still break it down.",
+          "visual": "bacteria microscope",
+          "visual2": "decayed tooth close up"
+        },
+        {
+          "text": "And damaged enamel leaves the inner tissue exposed, so your teeth feel more sensitive to hot and cold foods.",
+          "visual": "person wincing eating ice cream",
+          "visual2": "hot coffee cup steam"
+        }
+      ]
+    },
+    {
+      "heading": "The tug of war",
+      "lines": [
+        {
+          "text": "Luckily, your mouth fights back.",
+          "visual": "person smiling teeth",
+          "visual2": "saliva in mouth close up"
+        },
+        {
+          "text": "All day long, a tug of war takes place inside it.",
+          "visual": "tug of war rope",
+          "visual2": "open mouth teeth close up"
+        },
+        {
+          "text": "On one team are plaque and the foods and drinks with sugar or starch that feed it.",
+          "visual": "dental plaque on teeth close up",
+          "visual2": "candy and soda on table"
+        },
+        {
+          "text": "On the other team is your saliva.",
+          "visual": "saliva in mouth close up",
+          "visual2": "person drinking water"
+        },
+        {
+          "text": "Saliva helps wash away bacteria and acid, and it helps neutralize the acid.",
+          "visual": "water rinsing surface",
+          "visual2": "mouth rinse close up"
+        },
+        {
+          "text": "It also carries minerals, such as calcium and phosphate.",
+          "visual": "calcium mineral crystals",
+          "visual2": "saliva droplet close up"
+        },
+        {
+          "text": "Those minerals help your enamel repair itself, by replacing the minerals lost during an acid attack.",
+          "visual": "tooth enamel close up",
+          "visual2": "crystals growing time lapse"
+        },
+        {
+          "text": "Fluoride is on that team too, from toothpaste, from water, and from other sources.",
+          "visual": "fluoride toothpaste on brush",
+          "visual2": "tap water into glass"
+        },
+        {
+          "text": "Fluoride strengthens your enamel and helps reverse early decay by replacing lost minerals.",
+          "visual": "tooth enamel close up",
+          "visual2": "brushing teeth close up"
+        },
+        {
+          "text": "It also makes it harder for the bacteria to make acid.",
+          "visual": "bacteria microscope",
+          "visual2": "toothpaste squeezed on toothbrush"
+        },
+        {
+          "text": "So your teeth lose minerals and win them back, over and over, all day long.",
+          "visual": "tug of war rope",
+          "visual2": "sunrise to sunset time lapse"
+        },
+        {
+          "text": "Each time you eat sugar, the bacteria get a turn. Then your saliva gets its turn.",
+          "visual": "person eating candy",
+          "visual2": "person drinking water"
+        }
+      ]
+    },
+    {
+      "heading": "How often you eat matters",
+      "lines": [
+        {
+          "text": "So it is not only what you eat. It is also how often you eat it.",
+          "visual": "person snacking at desk",
+          "visual2": "calendar close up"
+        },
+        {
+          "text": "Frequent snacking keeps acid against the surface of your teeth for longer.",
+          "visual": "bowl of snacks",
+          "visual2": "chips in hand"
+        },
+        {
+          "text": "And sticky foods do more harm than foods that are not sticky, because they stay on your teeth.",
+          "visual": "caramel candy sticky",
+          "visual2": "gummy bears close up"
+        },
+        {
+          "text": "Picture a day with three meals and four snacks.",
+          "visual": "breakfast lunch dinner plates",
+          "visual2": "snacks on table"
+        },
+        {
+          "text": "That is seven times the bacteria get sugar. Seven acid attacks in one day.",
+          "visual": "person eating cookie",
+          "visual2": "number seven on clock"
+        },
+        {
+          "text": "Over a week, that is 49 acid attacks.",
+          "visual": "weekly calendar",
+          "visual2": "pile of candy wrappers"
+        },
+        {
+          "text": "With the same three meals and no snacks, it is 21.",
+          "visual": "three meals on table",
+          "visual2": "empty snack bowl"
+        },
+        {
+          "text": "That is fewer than half as many turns for the bacteria, and more time for your saliva to repair.",
+          "visual": "tug of war rope",
+          "visual2": "smiling teeth close up"
+        },
+        {
+          "text": "Night matters too. Saliva flow drops while you sleep.",
+          "visual": "person sleeping in bed",
+          "visual2": "bedroom at night"
+        },
+        {
+          "text": "With less saliva, your teeth are less able to repair themselves after an acid attack.",
+          "visual": "tooth enamel close up",
+          "visual2": "alarm clock at night"
+        },
+        {
+          "text": "That is why dentists advise nothing with sugar in it after you brush your teeth at bedtime.",
+          "visual": "brushing teeth at night",
+          "visual2": "glass of juice on nightstand"
+        },
+        {
+          "text": "Age matters as well. Many older adults have receding gums, which lets decay causing bacteria reach the root of the tooth.",
+          "visual": "receding gums close up",
+          "visual2": "older woman smiling"
+        },
+        {
+          "text": "So they can get decay on the exposed root surfaces of their teeth.",
+          "visual": "tooth root close up",
+          "visual2": "dental x ray"
+        }
+      ]
+    },
+    {
+      "heading": "From white spot to hole",
+      "lines": [
+        {
+          "text": "If the acid keeps winning, your enamel keeps losing minerals.",
+          "visual": "decayed tooth close up",
+          "visual2": "tooth enamel close up"
+        },
+        {
+          "text": "A white spot may appear where minerals have been lost.",
+          "visual": "white spot on tooth close up",
+          "visual2": "dentist mirror examining tooth"
+        },
+        {
+          "text": "That white spot is a sign of early decay.",
+          "visual": "white spot on tooth close up",
+          "visual2": "dental exam light"
+        },
+        {
+          "text": "In early tooth decay, there are usually no symptoms. You might not notice anything at all.",
+          "visual": "person smiling in mirror",
+          "visual2": "teeth close up"
+        },
+        {
+          "text": "And here is the good news. At this point, tooth decay can be stopped or even reversed.",
+          "visual": "dentist applying fluoride varnish",
+          "visual2": "smiling patient dentist chair"
+        },
+        {
+          "text": "Enamel can repair itself with minerals from saliva and fluoride, and a dentist can apply more fluoride.",
+          "visual": "dentist applying fluoride varnish",
+          "visual2": "fluoride toothpaste on brush"
+        },
+        {
+          "text": "But if more minerals are lost than can be restored, the enamel weakens and breaks down.",
+          "visual": "cracked tooth enamel close up",
+          "visual2": "decayed tooth close up"
+        },
+        {
+          "text": "That forms a cavity, a small hole in your tooth.",
+          "visual": "tooth cavity close up",
+          "visual2": "dental x ray cavity"
+        },
+        {
+          "text": "A cavity is permanent damage that a dentist has to repair with a filling.",
+          "visual": "dentist filling a cavity",
+          "visual2": "dental drill close up"
+        },
+        {
+          "text": "Because once enamel is gone, it does not grow back.",
+          "visual": "tooth enamel close up",
+          "visual2": "tooth model"
+        },
+        {
+          "text": "Under the enamel sits dentin, and deeper still, the pulp, with blood vessels and nerves.",
+          "visual": "tooth cross section dentin pulp",
+          "visual2": "tooth nerve anatomy"
+        },
+        {
+          "text": "If tooth decay is not treated, it can cause pain, infection, and even tooth loss.",
+          "visual": "person with toothache",
+          "visual2": "missing tooth gap"
+        },
+        {
+          "text": "Nearly 90 percent of adults aged 20 to 64 have had decay in their teeth.",
+          "visual": "group of adults smiling",
+          "visual2": "dental x ray"
+        },
+        {
+          "text": "In a room of 30 adults, that is about 27 people.",
+          "visual": "room full of people",
+          "visual2": "crowd of adults"
+        },
+        {
+          "text": "And most of the time, it can be fixed.",
+          "visual": "dentist and patient smiling",
+          "visual2": "dental clinic chair"
+        }
+      ]
+    },
+    {
+      "heading": "When the dentist steps in",
+      "lines": [
+        {
+          "text": "Most cavities are found in the early stages, during a routine dental checkup.",
+          "visual": "dentist examining teeth",
+          "visual2": "dental mirror close up"
+        },
+        {
+          "text": "Your dentist looks for white, brown, or black staining on your teeth.",
+          "visual": "dentist mirror examining tooth",
+          "visual2": "stained tooth close up"
+        },
+        {
+          "text": "They can also check your teeth for soft or sticky areas.",
+          "visual": "dental probe on tooth",
+          "visual2": "dentist examining teeth"
+        },
+        {
+          "text": "Dental x rays can show some cavities before anyone can see them just by looking.",
+          "visual": "dental x ray on screen",
+          "visual2": "dental x ray machine"
+        },
+        {
+          "text": "To fix a cavity, the dentist removes the decayed part of the tooth with a drill.",
+          "visual": "dental drill close up",
+          "visual2": "dentist working on patient"
+        },
+        {
+          "text": "Then they fill the space with a material such as composite resin or amalgam.",
+          "visual": "dentist filling a cavity",
+          "visual2": "tooth filling close up"
+        },
+        {
+          "text": "Composite resin is the preferred choice today, because it looks more like a natural tooth.",
+          "visual": "white tooth filling close up",
+          "visual2": "smiling teeth close up"
+        },
+        {
+          "text": "It is also strong enough for your back teeth, where most of your chewing takes place.",
+          "visual": "back molars close up",
+          "visual2": "person chewing food"
+        },
+        {
+          "text": "If the decay is extensive and little of the tooth is left, you may need a crown.",
+          "visual": "dental crown model",
+          "visual2": "cracked tooth close up"
+        },
+        {
+          "text": "The weak part is removed, and a cap of gold, porcelain, or porcelain fused to metal is fitted over the rest.",
+          "visual": "gold dental crown",
+          "visual2": "porcelain crown close up"
+        },
+        {
+          "text": "If the pulp is exposed to bacteria, or the nerve in the tooth dies, a root canal may be recommended.",
+          "visual": "root canal animation",
+          "visual2": "tooth nerve anatomy"
+        },
+        {
+          "text": "The center of the tooth, with its nerve and blood vessels, is removed, and the roots are filled with a sealing material.",
+          "visual": "root canal animation",
+          "visual2": "dentist working on patient"
+        },
+        {
+          "text": "Treatment often saves the tooth. It is less painful and less expensive if it is done early.",
+          "visual": "dentist and patient smiling",
+          "visual2": "dental clinic chair"
+        },
+        {
+          "text": "On average, adults aged 20 to 64 have 6 filled teeth.",
+          "visual": "tooth fillings x ray",
+          "visual2": "group of adults smiling"
+        }
+      ]
+    },
+    {
+      "heading": "Keeping your side strong",
+      "lines": [
+        {
+          "text": "So how do you help your saliva win the tug of war?",
+          "visual": "tug of war rope",
+          "visual2": "person smiling teeth"
+        },
+        {
+          "text": "Brush your teeth at least twice a day with a fluoride toothpaste.",
+          "visual": "brushing teeth close up",
+          "visual2": "fluoride toothpaste on brush"
+        },
+        {
+          "text": "Clean between your teeth with floss, at least once a day.",
+          "visual": "flossing teeth close up",
+          "visual2": "dental floss"
+        },
+        {
+          "text": "Limit snacking, because it creates a constant supply of sugar in your mouth.",
+          "visual": "bowl of snacks",
+          "visual2": "candy jar"
+        },
+        {
+          "text": "Try not to sip sugary drinks all day, or keep sucking on candy and mints.",
+          "visual": "sipping soda through straw",
+          "visual2": "mints in hand"
+        },
+        {
+          "text": "If you eat chewy, sticky foods like dried fruit or candy, eat them as part of a meal, not alone as a snack.",
+          "visual": "dried fruit close up",
+          "visual2": "family dinner table"
+        },
+        {
+          "text": "Afterward, brush your teeth or rinse your mouth with water if you can.",
+          "visual": "rinsing mouth with water",
+          "visual2": "brushing teeth close up"
+        },
+        {
+          "text": "Tap water with fluoride helps too. Most bottled water does not contain enough fluoride to prevent tooth decay.",
+          "visual": "tap water into glass",
+          "visual2": "bottled water"
+        },
+        {
+          "text": "About 63 percent of Americans have access to fluoridated water.",
+          "visual": "kitchen faucet running water",
+          "visual2": "water treatment plant"
+        },
+        {
+          "text": "For children, a dentist can add sealants to the chewing surfaces of the back teeth.",
+          "visual": "dental sealant on molar",
+          "visual2": "child at dentist"
+        },
+        {
+          "text": "These thin, plastic like coatings stop plaque from building up in the deep grooves.",
+          "visual": "molar grooves close up",
+          "visual2": "dental sealant on molar"
+        },
+        {
+          "text": "And see your dentist for a cleaning and exam about every 6 months.",
+          "visual": "dental cleaning",
+          "visual2": "calendar close up"
+        },
+        {
+          "text": "So the next time you unwrap a candy, remember the tug of war. Your saliva is on your side. Give it time to win.",
+          "visual": "candy unwrapping close up",
+          "visual2": "smiling teeth close up"
+        }
+      ]
+    }
+  ]
+}
