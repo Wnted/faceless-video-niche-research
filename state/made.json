@@ -748,5 +748,29 @@
    "first_clip": null
   },
   "created": "2027-01-01T03:13:34.595448+00:00"
+ },
+ {
+  "ep": 38,
+  "title": "Guess the Animal From 2 Emojis \ud83d\udcdd",
+  "arms": {
+   "category": "Emoji Animals",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "challenge",
+   "hook": "Guess the Animal From 2 Emojis",
+   "ws_loop": "off",
+   "rows": "10",
+   "end_cta": "off",
+   "format": "worksheet"
+  },
+  "fp": {
+   "title_pattern": "emoji animals guess|L2",
+   "hook_layout": "Guess the Animal From 2 Emojis|challenge",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2027-01-01T16:58:46.440728+00:00"
  }
 ]
