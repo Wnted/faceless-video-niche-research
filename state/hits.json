@@ -29,7 +29,7 @@
     "script_id": null,
     "views": 492,
     "engaged": 177,
-    "x": 0.4,
+    "x": 0.3,
     "published": "2026-12-17T02:48:24.474716+00:00"
    },
    {
@@ -47,7 +47,7 @@
     "script_id": null,
     "views": 521,
     "engaged": 232,
-    "x": 0.5,
+    "x": 0.4,
     "published": "2026-12-17T19:40:09.003674+00:00"
    },
    {
@@ -63,7 +63,7 @@
     "id": "B9KRWUBr0Y8",
     "title": "7 Questions About the Life of Jesus \ud83d\udcdd",
     "script_id": null,
-    "views": 218,
+    "views": 225,
     "engaged": null,
     "x": 0.4,
     "published": "2026-12-31T03:03:40.991125+00:00"
@@ -71,11 +71,11 @@
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 500.5,
-  "last_updated": "2027-01-01T11:37:02.958186+00:00"
+  "baseline_engaged": 524.0,
+  "last_updated": "2027-01-01T13:42:18.258210+00:00"
  },
  "facts": {
-  "baseline": 903.0,
+  "baseline": 914.0,
   "ripe": 30,
   "judged": true,
   "hits": [],
@@ -113,7 +113,7 @@
     "script_id": "181",
     "views": 237,
     "engaged": 65,
-    "x": 0.2,
+    "x": 0.1,
     "published": "2026-12-18T20:27:03.371609+00:00"
    },
    {
@@ -166,15 +166,15 @@
     "title": "Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts",
     "script_id": "102",
     "views": 349,
-    "engaged": 130,
+    "engaged": 150,
     "x": 0.3,
     "published": "2026-12-28T22:53:21.537780+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 428.0,
-  "last_updated": "2027-01-01T11:37:03.516408+00:00"
+  "baseline_engaged": 436.0,
+  "last_updated": "2027-01-01T13:42:18.773227+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -183,7 +183,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2027-01-01T11:37:03.622661+00:00"
+  "last_updated": "2027-01-01T13:42:18.912924+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -192,6 +192,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2027-01-01T11:37:03.696946+00:00"
+  "last_updated": "2027-01-01T13:42:19.075188+00:00"
  }
 }
