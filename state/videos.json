@@ -58,8 +58,8 @@
    "theme": "4",
    "format": "trivia"
   },
-  "views": 354,
-  "reward": 2.75,
+  "views": 355,
+  "reward": 2.752,
   "avg_s": 20.0,
   "avg_pct": 26.2,
   "engaged": 47,
@@ -232,7 +232,7 @@
    "first_clip": null
   },
   "title": "General Knowledge Quiz: Only geniuses get all 5 \ud83d\udd25",
-  "views": 861,
+  "views": 862,
   "views_24h": 718,
   "eng_24h": [
    10,
@@ -469,7 +469,7 @@
    "first_clip": null
   },
   "title": "Guess the 6 Baby Animals: Most people stop at number 6 \ud83d\udd25",
-  "views": 813,
+  "views": 815,
   "views_24h": 680,
   "eng_24h": [
    1,
@@ -505,7 +505,7 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 927,
+  "views": 929,
   "views_24h": 876,
   "eng_24h": [
    4,
@@ -644,7 +644,7 @@
    "first_clip": null
   },
   "title": "Round 4 is the hardest: Odd Flag Quiz \ud83d\udea9",
-  "views": 1535,
+  "views": 1536,
   "views_24h": 1322,
   "eng_24h": [
    5,
@@ -754,7 +754,7 @@
    "first_clip": null
   },
   "title": "Can You Pass This Christmas Quiz? \ud83d\udcdd",
-  "views": 926,
+  "views": 928,
   "views_24h": 813,
   "eng_24h": [
    11,
@@ -827,7 +827,7 @@
    "first_clip": null
   },
   "title": "Can you read these emojis? \ud83e\udde0",
-  "views": 1228,
+  "views": 1230,
   "views_24h": 1219,
   "eng_24h": [
    2,
@@ -862,7 +862,7 @@
    "first_clip": null
   },
   "title": "Can you find all 4? Odd Flag Quiz \ud83d\udea9",
-  "views": 1245,
+  "views": 1246,
   "views_24h": 1210,
   "eng_24h": [
    10,
@@ -899,7 +899,7 @@
    "first_clip": null
   },
   "title": "Name the Capital: How Many Can You Get? \ud83d\udcdd",
-  "views": 761,
+  "views": 768,
   "views_24h": 716,
   "eng_24h": [
    3,
@@ -968,7 +968,7 @@
    "first_clip": null
   },
   "title": "Find the odd owl \ud83d\udc40",
-  "views": 2246,
+  "views": 2262,
   "views_24h": 2245,
   "eng_24h": [
    14,
@@ -1001,7 +1001,7 @@
    "first_clip": null
   },
   "title": "Can You Name These 7 Women of the Bible? \ud83d\udcdd",
-  "views": 325,
+  "views": 373,
   "views_24h": 322,
   "eng_24h": [
    2,
@@ -1033,7 +1033,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Bible Kings and Prophets: Can You Get 7/7? \ud83d\udcdd"
+  "title": "Bible Kings and Prophets: Can You Get 7/7? \ud83d\udcdd",
+  "views": 267,
+  "views_24h": 267,
+  "eng_24h": [
+   4,
+   0
+  ],
+  "age_24h": 41.7
  },
  {
   "id": "B9KRWUBr0Y8",
@@ -1059,7 +1066,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "7 Questions About the Life of Jesus \ud83d\udcdd"
+  "title": "7 Questions About the Life of Jesus \ud83d\udcdd",
+  "views": 218,
+  "views_24h": 218,
+  "eng_24h": [
+   1,
+   0
+  ],
+  "age_24h": 32.6
  },
  {
   "id": "ZGPVDEyhilo",

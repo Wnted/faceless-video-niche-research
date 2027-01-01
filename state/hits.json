@@ -1,7 +1,7 @@
 {
  "quiz": {
-  "baseline": 1092.5,
-  "ripe": 33,
+  "baseline": 1019.0,
+  "ripe": 35,
   "judged": true,
   "hits": [],
   "flops": [
@@ -36,7 +36,7 @@
     "id": "tdbiuF8O4LA",
     "title": "",
     "script_id": null,
-    "views": 354,
+    "views": 355,
     "engaged": 47,
     "x": 0.1,
     "published": "2026-12-17T14:35:40.526910+00:00"
@@ -58,16 +58,25 @@
     "engaged": 174,
     "x": 0.3,
     "published": "2026-12-17T22:29:24.451134+00:00"
+   },
+   {
+    "id": "B9KRWUBr0Y8",
+    "title": "7 Questions About the Life of Jesus \ud83d\udcdd",
+    "script_id": null,
+    "views": 218,
+    "engaged": null,
+    "x": 0.4,
+    "published": "2026-12-31T03:03:40.991125+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
   "baseline_engaged": 500.5,
-  "last_updated": "2026-12-31T13:09:30.646320+00:00"
+  "last_updated": "2027-01-01T11:37:02.958186+00:00"
  },
  "facts": {
-  "baseline": 964.0,
-  "ripe": 28,
+  "baseline": 903.0,
+  "ripe": 30,
   "judged": true,
   "hits": [],
   "flops": [
@@ -165,7 +174,7 @@
   "idea_switch": true,
   "judged_on": "engaged",
   "baseline_engaged": 428.0,
-  "last_updated": "2026-12-31T13:09:31.939176+00:00"
+  "last_updated": "2027-01-01T11:37:03.516408+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -174,15 +183,15 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-31T13:09:32.115158+00:00"
+  "last_updated": "2027-01-01T11:37:03.622661+00:00"
  },
  "facts_long": {
   "baseline": 0,
-  "ripe": 6,
+  "ripe": 7,
   "judged": false,
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2026-12-31T13:09:32.180325+00:00"
+  "last_updated": "2027-01-01T11:37:03.696946+00:00"
  }
 }
