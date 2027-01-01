@@ -1,20 +1,20 @@
 # Channel report 2027-01-01
 
-Generated 2027-01-01 11:37 UTC
+Generated 2027-01-01 14:09 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- Research: data 2026-12-31, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
+- Research: data 2027-01-01, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** 
 - **OFF TRACK: quiz at 0.09 h/day, needs 41.87 h/day**
 - **OFF TRACK: facts at 0.18 h/day, needs 41.86 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 37 | 34,557 | 12,849 |
-| facts | 32 | 24,872 | 13,452 |
+| quiz | 37 | 34,749 | 13,041 |
+| facts | 32 | 25,188 | 13,768 |
 | quiz_long | 5 | 122 | 79 |
-| facts_long | 8 | 45 | 42 |
+| facts_long | 8 | 47 | 44 |
 
 ## Long-form cadence (last 7 days)
 
@@ -37,9 +37,9 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 
 A dud is a distribution failure (not shown to anyone), not a format verdict: check upload time, title, first frame, audio.
 
-**quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/16 (0%)
+**quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/15 (0%)
 
-**facts**: 2 duds · dud rate this week 0/13 (0%) vs last week 1/16 (6%)
+**facts**: 2 duds · dud rate this week 0/13 (0%) vs last week 0/15 (0%)
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
@@ -66,18 +66,18 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,092 views / 500 engaged, 33 ripe, 0 hits, 6 flops
-  - flop 0.1x (354, 47 engaged): 
-  - flop 0.5x (521, 232 engaged): 
+- **quiz**: baseline 1,019 views / 524 engaged, 35 ripe, 0 hits, 7 flops
+  - flop 0.4x (521, 232 engaged): 
   - flop 0.3x (444, 174 engaged): 
-  - IDEA SWITCH: 33 ripe Shorts and zero hits. Change the idea, not the posting time.
-- **facts**: baseline 964 views / 428 engaged, 28 ripe, 0 hits, 10 flops
+  - flop 0.4x (225): 7 Questions About the Life of Jesus 📝
+  - IDEA SWITCH: 35 ripe Shorts and zero hits. Change the idea, not the posting time.
+- **facts**: baseline 914 views / 436 engaged, 30 ripe, 0 hits, 10 flops
   - flop 0.3x (468, 146 engaged): The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts
   - flop 0.4x (459, 192 engaged): Does Your Body Glow in the Dark? #humanbodyfacts #shorts
-  - flop 0.3x (349, 130 engaged): Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts
-  - IDEA SWITCH: 28 ripe Shorts and zero hits. Change the idea, not the posting time.
+  - flop 0.3x (349, 150 engaged): Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts
+  - IDEA SWITCH: 30 ripe Shorts and zero hits. Change the idea, not the posting time.
 - **quiz_long**: baseline 0 views, 4 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
-- **facts_long**: baseline 0 views, 6 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+- **facts_long**: baseline 0 views, 7 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
@@ -94,9 +94,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: std 1.3 h (2 videos), newyear 1.0 h (1 videos), christmas 0.3 h (1 videos)
 
 - Videos: 37
-- Total views: 34,557 · likes 265 · comments 13
-- Avg views per video: 934
-- Views last 7 days: 12,849 (since snapshot 2026-12-25)
+- Total views: 34,749 · likes 265 · comments 13
+- Avg views per video: 939
+- Views last 7 days: 13,041 (since snapshot 2026-12-25)
 - Variety (last 30 with fingerprint): 22 title patterns, 30 hook layouts, 6 looks, 5 voices
 - Watch time: 122.0 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 32 (1.0 per 1k views)
@@ -116,11 +116,11 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 210 | 1 | - | - | - | [7 Questions About the Life of Jesus 📝](https://youtube.com/shorts/B9KRWUBr0Y8) | category=Life of Jesus, music=bed, hook_style=question_first, hook=10 Questions About the Life of Jesus, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
-| 267 | 4 | - | - | - | [Bible Kings and Prophets: Can You Get 7/7? 📝](https://youtube.com/shorts/lE7XrbWXlD8) | category=Bible Kings and Prophets, music=bed, hook_style=question_first, hook=Bible Kings and Prophets: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
+| 225 | 1 | - | - | - | [7 Questions About the Life of Jesus 📝](https://youtube.com/shorts/B9KRWUBr0Y8) | category=Life of Jesus, music=bed, hook_style=question_first, hook=10 Questions About the Life of Jesus, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
+| 273 | 4 | - | - | - | [Bible Kings and Prophets: Can You Get 7/7? 📝](https://youtube.com/shorts/lE7XrbWXlD8) | category=Bible Kings and Prophets, music=bed, hook_style=question_first, hook=Bible Kings and Prophets: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
 | 355 | 0 | 26% | 20 | 13% | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
 | 373 | 2 | 75% | 33 | 41% | [Can You Name These 7 Women of the Bible? 📝](https://youtube.com/shorts/vGwJK0njPQs) | category=Women of the Bible, music=bed, hook_style=question_first, hook=Can You Name These 10 Women of the Bible?, ws_loop=real_test, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
-| 403 | 3 | - | - | - | [7 Questions From the Book of Genesis 📝](https://youtube.com/shorts/ZGPVDEyhilo) | category=Book of Genesis, music=bed, hook_style=question_first, hook=10 Questions From the Book of Genesis, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=18-23 |
+| 441 | 3 | - | - | - | [7 Questions From the Book of Genesis 📝](https://youtube.com/shorts/ZGPVDEyhilo) | category=Book of Genesis, music=bed, hook_style=question_first, hook=10 Questions From the Book of Genesis, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 33)**
 
@@ -152,9 +152,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lf_len: sleep 4.6 h (2 videos), std 0.0 h (2 videos)
 
 - Videos: 32
-- Total views: 24,872 · likes 277 · comments 4
-- Avg views per video: 777
-- Views last 7 days: 13,452 (since snapshot 2026-12-25)
+- Total views: 25,188 · likes 277 · comments 4
+- Avg views per video: 787
+- Views last 7 days: 13,768 (since snapshot 2026-12-25)
 - Variety (last 30 with fingerprint): 30 title patterns, 12 hook layouts, 8 looks, 3 voices
 - Watch time: 69.4 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 13 (0.6 per 1k views)
@@ -178,7 +178,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 5 | 0 | 54% | 35 | 60% | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
 | 237 | 0 | 64% | 15 | 27% | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
 | 244 | 9 | 50% | 13 | 28% | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
-| 319 | 4 | - | - | - | [Why the Brooklyn Bridge's Builder Needed a Telescope #everydayobjectsf](https://youtube.com/shorts/WQeOuZkS8Rs) | style=1, topic=everyday objects and technology, title_bar=hook_card, labels=off, ending=loop, cap_size=big, pinned=yes, slot=06-11 |
+| 341 | 4 | - | - | - | [Why the Brooklyn Bridge's Builder Needed a Telescope #everydayobjectsf](https://youtube.com/shorts/WQeOuZkS8Rs) | style=1, topic=everyday objects and technology, title_bar=hook_card, labels=off, ending=loop, cap_size=big, pinned=yes, slot=06-11 |
 
 **Per arm (avg views, videos older than 48 h: 28)**
 
@@ -194,7 +194,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | style | 0 | 14 | 952 | 197 | 0.6 | 75% | 23 | 48% |
 | style | 1 | 8 | 588 | 92 | 0.9 | 65% | 18 | 40% |
 | title_bar | hook_card | 17 | 920 | 188 | 0.4 | 71% | 21 | 49% |
-| topic | space, Earth and extreme nature | 11 | 846 | 169 | 0.6 | 85% | 23 | 45% |
+| topic | space, Earth and extreme nature | 11 | 847 | 169 | 0.6 | 85% | 23 | 45% |
 | voice | bf_emma | 9 | 972 | 170 | 0.7 | 68% | 18 | 45% |
 | voice | am_michael | 13 | 769 | 162 | 0.5 | 74% | 23 | 46% |
 
@@ -296,9 +296,9 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 ## facts_long
 
 - Videos: 8
-- Total views: 45 · likes 1 · comments 8
+- Total views: 47 · likes 1 · comments 8
 - Avg views per video: 6
-- Views last 7 days: 42 (since snapshot 2026-12-25)
+- Views last 7 days: 44 (since snapshot 2026-12-25)
 - Variety (last 30): no fingerprints recorded yet
 - Watch time: 5.0 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 0 (0.0 per 1k views)
@@ -308,7 +308,7 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
 | 0 | - | - | - | - | 0 | [What Happens to Your Body When You Fast, Hour by Hour](https://youtube.com/watch?v=WlLLf40q_dI) |
-| 27 | - | - | 51.1 | 45% | 2 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) |
+| 29 | - | - | 51.1 | 45% | 2 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) |
 | 1 | - | - | 0.0 | 0% | 4 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) |
 | 6 | - | - | 24.1 | 40% | 6 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) |
 | 6 | - | - | 6.9 | 68% | 7 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) |
@@ -332,7 +332,7 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
-| 27 | 1 | 45% | 3068 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=010-a-slow-tour-of-the-planets, slot=18-23 |
+| 29 | 1 | 45% | 3068 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=010-a-slow-tour-of-the-planets, slot=18-23 |
 | 6 | 0 | 68% | 415 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) | format=longform_scene, script=013, pinned=no, thumb_style=subject, slot=18-23 |
 | 6 | 0 | 40% | 1447 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=002-how-stars-live-and-die, slot=18-23 |
 | 4 | 0 | 3% | 16 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) | format=longform_explained, script=001, slot=18-23, thumb_style=subject |
