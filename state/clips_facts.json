@@ -815,109 +815,18 @@
   "id": "facts-20261227-2030",
   "script": "333",
   "created": "2026-12-27T20:31:15+00:00",
-  "clips": [
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:353193",
-    "how": "pinned",
-    "line": "On Venus, the rain never reaches the ground.",
-    "t": 0.0,
-    "creator": "nactivi",
-    "url": "https://pixabay.com/videos/id-353193/",
-    "shows": "Venus, planet, rocky-planet, terrestrial-planet, atmosphere, cloud, sulfuric-acid, yellow,"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:223788",
-    "how": "pinned",
-    "line": "The drops are sulfuric acid, and the air below is so hot that they evaporate on the way down.",
-    "t": 2.62,
-    "creator": "DancingSky",
-    "url": "https://pixabay.com/videos/id-223788/",
-    "shows": "storm, heavy rain, rain, thunderstorm, storm cloud, rain curtain, dark cloud, overcast, sk"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:211721",
-    "how": "pinned",
-    "line": "The drops are sulfuric acid, and the air below is so hot that they evaporate on the way down.",
-    "t": 4.38,
-    "creator": "DancingSky",
-    "url": "https://pixabay.com/videos/id-211721/",
-    "shows": "storm cloud, thunderstorm, rain, heavy rain, rain shaft, cloudscape, dark cloud, cumulonim"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:254323",
-    "how": "pinned",
-    "line": "The drops are sulfuric acid, and the air below is so hot that they evaporate on the way down.",
-    "t": 6.14,
-    "creator": "olenchic",
-    "url": "https://pixabay.com/videos/id-254323/",
-    "shows": "Venus, planet, solar system, outer space, astronomy, celestial body, star, Sun, sunlight, "
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:364463",
-    "how": "pinned",
-    "line": "That air presses as hard as the ocean does 3,000 feet down. That's about 1,350 pounds on every square inch.",
-    "t": 7.9,
-    "creator": "xavier_dev",
-    "url": "https://pixabay.com/videos/id-364463/",
-    "shows": "diver, freediving, underwater, sea, dive, swimming, descent, sunbeam, blue, silhouette, de"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:37712",
-    "how": "pinned",
-    "line": "That air presses as hard as the ocean does 3,000 feet down. That's about 1,350 pounds on every square inch.",
-    "t": 10.55,
-    "creator": "Relaxing_Guru",
-    "url": "https://pixabay.com/videos/id-37712/",
-    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:227584",
-    "how": "pinned",
-    "line": "That air presses as hard as the ocean does 3,000 feet down. That's about 1,350 pounds on every square inch.",
-    "t": 13.2,
-    "creator": "olenchic",
-    "url": "https://pixabay.com/videos/id-227584/",
-    "shows": "Venus, planet, meteor, meteor shower, star, starfield, space, outer space, universe, galax"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:385259",
-    "how": "pinned",
-    "line": "The clouds race around the whole planet in just four days.",
-    "t": 15.85,
-    "creator": "Hanna_Pankrat",
-    "url": "https://pixabay.com/videos/id-385259/",
-    "shows": "Venus, planet, astronomy, space, cosmos, solar-system, celestial-body, cloudy-atmosphere, "
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:165041",
-    "how": "pinned",
-    "line": "And the lander that survived longest on the surface, Venera 13, lasted 127 minutes.",
-    "t": 18.96,
-    "creator": "Gylfi",
-    "url": "https://pixabay.com/videos/id-165041/",
-    "shows": "volcano, lava, lava-field, volcanic-rock, basalt, landscape, Iceland, geology, nature, sol"
-   },
-   {
-    "part": "facts-20261227-2030",
-    "spec": "pb:353193",
-    "how": "loop",
-    "line": "And the lander that survived longest on the surface, Venera 13, lasted 127 minutes.",
-    "t": 23.01,
-    "creator": "nactivi",
-    "url": "https://pixabay.com/videos/id-353193/",
-    "shows": "Venus, planet, rocky-planet, terrestrial-planet, atmosphere, cloud, sulfuric-acid, yellow,"
-   }
-  ],
-  "first": "pb:353193"
+  "first": "pb:353193",
+  "ids": [
+   "pb:353193",
+   "pb:223788",
+   "pb:211721",
+   "pb:254323",
+   "pb:364463",
+   "pb:37712",
+   "pb:227584",
+   "pb:385259",
+   "pb:165041"
+  ]
  },
  {
   "id": "facts-20261228-0732",
@@ -14156,5 +14065,143 @@
    }
   ],
   "first": "pb:252250"
+ },
+ {
+  "id": "facts-20270101-2202",
+  "script": "104",
+  "created": "2027-01-01T22:03:58+00:00",
+  "clips": [
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:199039",
+    "how": "pinned",
+    "line": "The picture inside your eye is upside down.",
+    "t": 0.0,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-199039/",
+    "shows": "eye, iris, pupil, eyeball, human eye, close-up, macro, vision, sight, anatomy, ophthalmolo"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:115005",
+    "how": "pinned",
+    "line": "So what if goggles flipped the whole world on top of that? Would your brain turn it back?",
+    "t": 2.55,
+    "creator": "julientromeur",
+    "url": "https://pixabay.com/videos/id-115005/",
+    "shows": "brain, human brain, 3D animation, abstract, digital art, surreal, floating, bubble, colorf"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:115005",
+    "how": "held",
+    "line": "So what if goggles flipped the whole world on top of that? Would your brain turn it back?",
+    "t": 4.83,
+    "creator": "julientromeur",
+    "url": "https://pixabay.com/videos/id-115005/",
+    "shows": "brain, human brain, 3D animation, abstract, digital art, surreal, floating, bubble, colorf"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:192281",
+    "how": "held",
+    "line": "A scientist named Stratton tried it on himself for 8 days, even on his walks indoors and outdoors.",
+    "t": 7.12,
+    "creator": "SciQuestYT",
+    "url": "https://pixabay.com/videos/id-192281/",
+    "shows": "scientist, laboratory, research, science, technology, discussion, collaboration, tablet, s"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:115005",
+    "how": "held",
+    "line": "A scientist named Stratton tried it on himself for 8 days, even on his walks indoors and outdoors.",
+    "t": 10.09,
+    "creator": "julientromeur",
+    "url": "https://pixabay.com/videos/id-115005/",
+    "shows": "brain, human brain, 3D animation, abstract, digital art, surreal, floating, bubble, colorf"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:192281",
+    "how": "pinned",
+    "line": "One retelling says the world ended up looking normal to him. So researchers tested it again, on four people, for up to 10 days.",
+    "t": 13.06,
+    "creator": "SciQuestYT",
+    "url": "https://pixabay.com/videos/id-192281/",
+    "shows": "scientist, laboratory, research, science, technology, discussion, collaboration, tablet, s"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:192281",
+    "how": "held",
+    "line": "One retelling says the world ended up looking normal to him. So researchers tested it again, on four people, for up to 10 days.",
+    "t": 15.57,
+    "creator": "SciQuestYT",
+    "url": "https://pixabay.com/videos/id-192281/",
+    "shows": "scientist, laboratory, research, science, technology, discussion, collaboration, tablet, s"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:192281",
+    "how": "held",
+    "line": "One retelling says the world ended up looking normal to him. So researchers tested it again, on four people, for up to 10 days.",
+    "t": 18.08,
+    "creator": "SciQuestYT",
+    "url": "https://pixabay.com/videos/id-192281/",
+    "shows": "scientist, laboratory, research, science, technology, discussion, collaboration, tablet, s"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:202770",
+    "how": "pinned",
+    "line": "Ten days is 240 hours of waiting for the world to flip back.",
+    "t": 20.59,
+    "creator": "JACLOU-DL",
+    "url": "https://pixabay.com/videos/id-202770/",
+    "shows": "clock, wall clock, analog clock, time, hour, hand, hour hand, minute hand, second hand, cl"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:254",
+    "how": "pinned",
+    "line": "Their movements adapted fast. But not one of them reported seeing the world upright again.",
+    "t": 24.66,
+    "creator": "Life-Of-Vids",
+    "url": "https://pixabay.com/videos/id-254/",
+    "shows": "staircase, step, pedestrian, foot, leg, walking, ascending, shoe, sneaker, denim, concrete"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:254",
+    "how": "held",
+    "line": "Their movements adapted fast. But not one of them reported seeing the world upright again.",
+    "t": 27.11,
+    "creator": "Life-Of-Vids",
+    "url": "https://pixabay.com/videos/id-254/",
+    "shows": "staircase, step, pedestrian, foot, leg, walking, ascending, shoe, sneaker, denim, concrete"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:188595",
+    "how": "pinned",
+    "line": "So in that test, no brain turned the picture back. It just learned to live in an upside-down world.",
+    "t": 29.56,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-188595/",
+    "shows": "mountain, lake, autumn, autumn foliage, reflection, calm water, morning light, mist, lands"
+   },
+   {
+    "part": "facts-20270101-2202",
+    "spec": "pb:199039",
+    "how": "loop",
+    "line": "So in that test, no brain turned the picture back. It just learned to live in an upside-down world.",
+    "t": 32.94,
+    "creator": "olenchic",
+    "url": "https://pixabay.com/videos/id-199039/",
+    "shows": "eye, iris, pupil, eyeball, human eye, close-up, macro, vision, sight, anatomy, ophthalmolo"
+   }
+  ],
+  "first": "pb:199039"
  }
 ]
