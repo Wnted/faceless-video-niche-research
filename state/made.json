@@ -724,5 +724,29 @@
    "first_clip": null
   },
   "created": "2026-12-31T18:18:12.839362+00:00"
+ },
+ {
+  "ep": 37,
+  "title": "Can You Name These Family Relations? \ud83d\udcdd",
+  "arms": {
+   "category": "Family Words",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Name These Family Relations?",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet"
+  },
+  "fp": {
+   "title_pattern": "family words can|L2",
+   "hook_layout": "Can You Name These Family Relations?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2027-01-01T03:13:34.595448+00:00"
  }
 ]

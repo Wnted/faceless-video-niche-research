@@ -1086,5 +1086,30 @@
    "first_clip": null
   },
   "title": "7 Questions From the Book of Genesis \ud83d\udcdd"
+ },
+ {
+  "id": "bpx2XcHjsxs",
+  "published": "2027-01-01T03:13:36.523363+00:00",
+  "arms": {
+   "category": "Family Words",
+   "voice": "af_bella",
+   "music": "bed",
+   "hook_style": "question_first",
+   "hook": "Can You Name These Family Relations?",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "slot": "00-05"
+  },
+  "fp": {
+   "title_pattern": "family words can|L2",
+   "hook_layout": "Can You Name These Family Relations?|question_first",
+   "caption_look": "worksheet",
+   "voice": "af_bella",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "title": "Can You Name These Family Relations? \ud83d\udcdd"
  }
 ]
