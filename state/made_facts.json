@@ -680,5 +680,29 @@
   },
   "script": "map-greenland-africa",
   "created": "2026-12-31T21:50:06.472549+00:00"
+ },
+ {
+  "ep": 32,
+  "title": "Why Are Cars Built to Crumple? #everydayobjectsfacts #shorts",
+  "arms": {
+   "voice": "am_michael",
+   "style": "0",
+   "topic": "everyday objects and technology",
+   "title_bar": "hook_card",
+   "labels": "off",
+   "ending": "comment_q",
+   "cap_size": "big",
+   "pinned": "yes"
+  },
+  "fp": {
+   "title_pattern": "why are cars|L1",
+   "hook_layout": "1|cq",
+   "caption_look": "1",
+   "voice": "am_michael",
+   "theme_format": "0",
+   "first_clip": "pb:252250"
+  },
+  "script": "229",
+  "created": "2027-01-01T07:46:10.316837+00:00"
  }
 ]
