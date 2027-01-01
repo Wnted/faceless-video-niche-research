@@ -76,5 +76,18 @@
    "Mexico"
   ],
   "refused": []
+ },
+ "2027-01-01": {
+  "format": "emoji",
+  "answers": [
+   "Football",
+   "North Pole",
+   "Fortune cookie",
+   "Judge",
+   "Rainforest",
+   "Blind date",
+   "Hannibal Lecter"
+  ],
+  "refused": []
  }
 }
