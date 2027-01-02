@@ -8,8 +8,8 @@
    "theme": "3",
    "format": "flags"
   },
-  "views": 1142,
-  "reward": 5.605,
+  "views": 1143,
+  "reward": 5.606,
   "avg_s": 40.0,
   "avg_pct": 57.3,
   "engaged": 237,
@@ -24,8 +24,8 @@
    "theme": "0",
    "format": "flags"
   },
-  "views": 790,
-  "reward": 4.998,
+  "views": 791,
+  "reward": 4.999,
   "avg_s": 35.0,
   "avg_pct": 54.1,
   "engaged": 169,
@@ -505,7 +505,7 @@
    "first_clip": null
   },
   "title": "Only 1% Can Pass This Planets Quiz \ud83d\udcdd",
-  "views": 929,
+  "views": 932,
   "views_24h": 876,
   "eng_24h": [
    4,
@@ -862,7 +862,7 @@
    "first_clip": null
   },
   "title": "Can you find all 4? Odd Flag Quiz \ud83d\udea9",
-  "views": 1246,
+  "views": 1247,
   "views_24h": 1210,
   "eng_24h": [
    10,
@@ -899,7 +899,7 @@
    "first_clip": null
   },
   "title": "Name the Capital: How Many Can You Get? \ud83d\udcdd",
-  "views": 768,
+  "views": 772,
   "views_24h": 716,
   "eng_24h": [
    3,
@@ -968,7 +968,7 @@
    "first_clip": null
   },
   "title": "Find the odd owl \ud83d\udc40",
-  "views": 2262,
+  "views": 2266,
   "views_24h": 2245,
   "eng_24h": [
    14,
@@ -1044,7 +1044,7 @@
    "first_clip": null
   },
   "title": "Bible Kings and Prophets: Can You Get 7/7? \ud83d\udcdd",
-  "views": 273,
+  "views": 293,
   "views_24h": 267,
   "eng_24h": [
    4,
@@ -1077,7 +1077,7 @@
    "first_clip": null
   },
   "title": "7 Questions About the Life of Jesus \ud83d\udcdd",
-  "views": 225,
+  "views": 294,
   "views_24h": 218,
   "eng_24h": [
    1,
@@ -1109,7 +1109,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "7 Questions From the Book of Genesis \ud83d\udcdd"
+  "title": "7 Questions From the Book of Genesis \ud83d\udcdd",
+  "views": 603,
+  "views_24h": 603,
+  "eng_24h": [
+   5,
+   0
+  ],
+  "age_24h": 37.8
  },
  {
   "id": "bpx2XcHjsxs",
@@ -1134,7 +1141,14 @@
    "theme_format": "worksheet",
    "first_clip": null
   },
-  "title": "Can You Name These Family Relations? \ud83d\udcdd"
+  "title": "Can You Name These Family Relations? \ud83d\udcdd",
+  "views": 979,
+  "views_24h": 979,
+  "eng_24h": [
+   10,
+   0
+  ],
+  "age_24h": 28.9
  },
  {
   "id": "yU585CF5OjY",
