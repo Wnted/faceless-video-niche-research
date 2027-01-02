@@ -120,7 +120,14 @@
 "jm:wide-x2",
 "bh:wide-y",
 "gh:shade:red",
-"ma:shade:green"
+"ma:shade:green",
+"fr:swap",
+"eg:vflip",
+"us:mirror",
+"jp:wide-x",
+"cn:mirror",
+"de:shade:yellow",
+"in:shade:green"
 ],
 "fakeflag": [
 "us:missing",
