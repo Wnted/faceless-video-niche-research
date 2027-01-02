@@ -1,20 +1,20 @@
-# Channel report 2027-01-01
+# Channel report 2027-01-02
 
-Generated 2027-01-01 14:09 UTC
+Generated 2027-01-02 08:07 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
 - Research: data 2027-01-01, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** 
-- **OFF TRACK: quiz at 0.09 h/day, needs 41.87 h/day**
-- **OFF TRACK: facts at 0.18 h/day, needs 41.86 h/day**
+- **OFF TRACK: quiz at 0.15 h/day, needs 42.08 h/day**
+- **OFF TRACK: facts at 0.21 h/day, needs 42.07 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 37 | 34,749 | 13,041 |
-| facts | 32 | 25,188 | 13,768 |
-| quiz_long | 5 | 122 | 79 |
-| facts_long | 8 | 47 | 44 |
+| quiz | 39 | 36,259 | 11,493 |
+| facts | 34 | 26,688 | 11,605 |
+| quiz_long | 5 | 129 | 70 |
+| facts_long | 9 | 55 | 51 |
 
 ## Long-form cadence (last 7 days)
 
@@ -24,27 +24,27 @@ Views from the YouTube Data API for every video in state/videos*.json. Written d
 | longform.yml | quiz | 0 | 0 | success 2026-12-20 | - |
 | longform-facts.yml | facts | 0 | 0 | success 2026-12-19 | 2026-12-19 |
 | longform-explained.yml | facts | 2 | 2 | success 2026-12-31 | 2026-12-31 |
-| longform-sleep.yml | facts | 2 | 2 | success 2026-12-29 | 2026-12-29 |
+| longform-sleep.yml | facts | 2 | 2 | success 2027-01-01 | 2027-01-01 |
 
 - Plan quiz: 2/week · scheduled 2 · uploaded 2
 - Plan facts: 4/week · scheduled 4 · uploaded 4
 
 ## Queue runway
 
-- Queue runway: Facts Shorts 133 (to 2027-03-09, 67 days), Facts long videos 15 (to 2027-02-25, 55 days), Facts sleep videos 7 (to 2027-01-26, 25 days), Long quiz, own questions 9 (to 2027-05-01, 120 days), Pub quiz 5 (to 2027-03-24, 82 days)
+- Queue runway: Facts Shorts 131 (to 2027-03-09, 66 days), Facts long videos 15 (to 2027-02-25, 54 days), Facts sleep videos 6 (to 2027-01-26, 24 days), Long quiz, own questions 9 (to 2027-05-01, 119 days), Pub quiz 5 (to 2027-03-24, 81 days)
 
 ## Duds (Shorts at least 12 h old with fewer than 20 views)
 
 A dud is a distribution failure (not shown to anyone), not a format verdict: check upload time, title, first frame, audio.
 
-**quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/15 (0%)
+**quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/14 (0%)
 
-**facts**: 2 duds · dud rate this week 0/13 (0%) vs last week 0/15 (0%)
+**facts**: 2 duds · dud rate this week 0/12 (0%) vs last week 0/14 (0%)
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
-| [RR4PVyz_5YA](https://youtube.com/shorts/RR4PVyz_5YA) | 3 | 14 d | Foods you've been eating wrong your whole life #foodfacts #s | foods you've been/L2 | 1 | am_michael | - | - |
-| [j9si4cJnF1s](https://youtube.com/shorts/j9si4cJnF1s) | 5 | 15 d | Octopuses are basically aliens (Ep 1) #animalsfacts #facts # | - | - | am_adam | - | - |
+| [RR4PVyz_5YA](https://youtube.com/shorts/RR4PVyz_5YA) | 3 | 15 d | Foods you've been eating wrong your whole life #foodfacts #s | foods you've been/L2 | 1 | am_michael | - | - |
+| [j9si4cJnF1s](https://youtube.com/shorts/j9si4cJnF1s) | 5 | 16 d | Octopuses are basically aliens (Ep 1) #animalsfacts #facts # | - | - | am_adam | - | - |
 
 ## Upload problems
 
@@ -57,9 +57,9 @@ A dud is a distribution failure (not shown to anyone), not a format verdict: che
 Engaged share = views that were not swiped away. One test at a time, docs/retention-2026-12-23.md.
 
 - **opening** (facts, running): made std 4 of 12, guess 3 of 12
-  - std: engaged share 45%, 10.5 s watched per view (n=4)
+  - std: engaged share 45%, 10.6 s watched per view (n=4)
   - guess: engaged share 50%, 11.4 s watched per view (n=3)
-  - verdict: waiting (difference +5% for guess, p=0.35)
+  - verdict: waiting (difference +5% for guess, p=0.38)
 - **row1** (quiz, queued): made std 0 of 12, fast 0 of 12
 
 ## Hit streak
@@ -81,93 +81,93 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 ## quiz
 
-**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 191 days left)
+**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 190 days left)
 
-- Subscribers: 28 of 1,000, needs 5.1/day; pace +1.9/day over 13 d, projected not reached by launch
-- Long-form watch hours: last 365 d 2.6 of 8,000 · last 28 d 2.6 (0.09 h/day)
-- Required: 41.87 h/day from today to reach 8,000 h by launch
-- Projected YPP date at the 28-day rate: not reached by launch (2262-10-22)
-- Status: OFF TRACK (0.09 h/day, needs 41.87 h/day)
+- Subscribers: 29 of 1,000, needs 5.1/day; pace +1.9/day over 14 d, projected not reached by launch
+- Long-form watch hours: last 365 d 4.2 of 8,000 · last 28 d 4.2 (0.15 h/day)
+- Required: 42.08 h/day from today to reach 8,000 h by launch
+- Projected YPP date at the 28-day rate: not reached by launch (2172-12-13)
+- Status: OFF TRACK (0.15 h/day, needs 42.08 h/day)
 - Watch hours by long-form arm:
-  - kind: native 2.6 h (4 videos)
-  - format: longform_native 2.6 h (4 videos)
-  - lq_len: std 1.3 h (2 videos), newyear 1.0 h (1 videos), christmas 0.3 h (1 videos)
+  - kind: native 4.2 h (5 videos)
+  - format: longform_native 4.2 h (5 videos)
+  - lq_len: pub 1.3 h (1 videos), std 1.3 h (2 videos), newyear 1.1 h (1 videos), christmas 0.4 h (1 videos)
 
-- Videos: 37
-- Total views: 34,749 · likes 265 · comments 13
-- Avg views per video: 939
-- Views last 7 days: 13,041 (since snapshot 2026-12-25)
-- Variety (last 30 with fingerprint): 22 title patterns, 30 hook layouts, 6 looks, 5 voices
-- Watch time: 122.0 h across these videos (YouTube Analytics, ~2 days behind)
-- Subscribers gained from these videos: 32 (1.0 per 1k views)
-- Engaged share: 45% of views (33 videos). The rest is roughly people who swiped away.
+- Videos: 39
+- Total views: 36,259 · likes 282 · comments 13
+- Avg views per video: 930
+- Views last 7 days: 11,493 (since snapshot 2026-12-26)
+- Variety (last 30 with fingerprint): 23 title patterns, 30 hook layouts, 6 looks, 4 voices
+- Watch time: 124.7 h across these videos (YouTube Analytics, ~2 days behind)
+- Subscribers gained from these videos: 34 (1.0 per 1k views)
+- Engaged share: 45% of views (35 videos). The rest is roughly people who swiped away.
 
 **Best 5**
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 2,262 | 14 | 100% | 14 | 42% | [Find the odd owl 👀](https://youtube.com/shorts/cKbDBv99aYg) | hook=Find the odd owl, puzzle=odd, music=bed, format=findit, test=find_it, slot=18-23 |
-| 1,536 | 7 | 73% | 17 | 48% | [Round 4 is the hardest: Odd Flag Quiz 🚩](https://youtube.com/shorts/9NMNHeEbfLc) | hook=Round {n} is the hardest, music=bed, hook_style=question_first, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
+| 2,266 | 14 | 100% | 13 | 42% | [Find the odd owl 👀](https://youtube.com/shorts/cKbDBv99aYg) | hook=Find the odd owl, puzzle=odd, music=bed, format=findit, test=find_it, slot=18-23 |
+| 1,536 | 7 | 72% | 17 | 48% | [Round 4 is the hardest: Odd Flag Quiz 🚩](https://youtube.com/shorts/9NMNHeEbfLc) | hook=Round {n} is the hardest, music=bed, hook_style=question_first, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
 | 1,394 | 12 | 79% | 26 | 48% | [Emoji Quiz: Guess it from the emojis 🎯](https://youtube.com/shorts/5pOYhs0fPl8) | hook=Guess it from the emojis, theme=2, format=emoji |
-| 1,246 | 11 | 83% | 20 | 50% | [Can you find all 4? Odd Flag Quiz 🚩](https://youtube.com/shorts/3rxpspNZ_Gw) | hook=Can you find all {n}?, music=bed, hook_style=challenge, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
-| 1,230 | 2 | 80% | 16 | 46% | [Can you read these emojis? 🧠](https://youtube.com/shorts/eI9U3s_mBnY) | hook=Can you read these emojis?, count=4, music=bed, hook_style=question_first, end_cta=off, format=emoji, slot=12-17 |
+| 1,247 | 11 | 83% | 20 | 50% | [Can you find all 4? Odd Flag Quiz 🚩](https://youtube.com/shorts/3rxpspNZ_Gw) | hook=Can you find all {n}?, music=bed, hook_style=challenge, end_cta=off, flags_version=v5, format=flags, slot=00-05 |
+| 1,230 | 2 | 80% | 16 | 47% | [Can you read these emojis? 🧠](https://youtube.com/shorts/eI9U3s_mBnY) | hook=Can you read these emojis?, count=4, music=bed, hook_style=question_first, end_cta=off, format=emoji, slot=12-17 |
 
 **Worst 5**
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 225 | 1 | - | - | - | [7 Questions About the Life of Jesus 📝](https://youtube.com/shorts/B9KRWUBr0Y8) | category=Life of Jesus, music=bed, hook_style=question_first, hook=10 Questions About the Life of Jesus, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
-| 273 | 4 | - | - | - | [Bible Kings and Prophets: Can You Get 7/7? 📝](https://youtube.com/shorts/lE7XrbWXlD8) | category=Bible Kings and Prophets, music=bed, hook_style=question_first, hook=Bible Kings and Prophets: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
+| 77 | 1 | - | - | - | [How Well Do You Know the Women of the Bible? 📝](https://youtube.com/shorts/HG2SYkgJtjA) | category=Women of the Bible, music=bed, hook_style=challenge, hook=How Well Do You Know the Women of the Bible?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
+| 293 | 5 | 77% | 33 | 44% | [Bible Kings and Prophets: Can You Get 7/7? 📝](https://youtube.com/shorts/lE7XrbWXlD8) | category=Bible Kings and Prophets, music=bed, hook_style=question_first, hook=Bible Kings and Prophets: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
+| 294 | 3 | 58% | 25 | 32% | [7 Questions About the Life of Jesus 📝](https://youtube.com/shorts/B9KRWUBr0Y8) | category=Life of Jesus, music=bed, hook_style=question_first, hook=10 Questions About the Life of Jesus, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
 | 355 | 0 | 26% | 20 | 13% | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
-| 373 | 2 | 75% | 33 | 41% | [Can You Name These 7 Women of the Bible? 📝](https://youtube.com/shorts/vGwJK0njPQs) | category=Women of the Bible, music=bed, hook_style=question_first, hook=Can You Name These 10 Women of the Bible?, ws_loop=real_test, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
-| 441 | 3 | - | - | - | [7 Questions From the Book of Genesis 📝](https://youtube.com/shorts/ZGPVDEyhilo) | category=Book of Genesis, music=bed, hook_style=question_first, hook=10 Questions From the Book of Genesis, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=18-23 |
+| 373 | 2 | 68% | 29 | 45% | [Can You Name These 7 Women of the Bible? 📝](https://youtube.com/shorts/vGwJK0njPQs) | category=Women of the Bible, music=bed, hook_style=question_first, hook=Can You Name These 10 Women of the Bible?, ws_loop=real_test, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
 
-**Per arm (avg views, videos older than 48 h: 33)**
+**Per arm (avg views, videos older than 48 h: 35)**
 
 | Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s | Engaged |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| end_cta | off | 16 | 1,017 | 239 | 1.1 | 71% | 27 | 49% |
+| end_cta | off | 18 | 937 | 220 | 1.2 | 70% | 27 | 48% |
 | format | flags | 9 | 1,149 | 229 | 1.0 | 73% | 27 | 41% |
-| format | worksheet | 8 | 886 | 287 | 1.6 | 64% | 36 | 48% |
+| format | worksheet | 10 | 768 | 242 | 1.6 | 64% | 34 | 46% |
 | hook_style | challenge | 9 | 1,034 | 240 | 1.1 | 76% | 23 | 50% |
-| hook_style | question_first | 11 | 1,021 | 257 | 1.2 | 67% | 30 | 48% |
-| music | bed | 21 | 1,086 | 248 | 1.1 | 72% | 26 | 49% |
-| slot | 00-05 | 11 | 1,061 | 247 | 1.0 | 72% | 27 | 49% |
-| voice | af_bella | 16 | 1,084 | 228 | 1.3 | 71% | 26 | 48% |
+| hook_style | question_first | 13 | 910 | 228 | 1.3 | 67% | 29 | 47% |
+| music | bed | 23 | 1,017 | 234 | 1.2 | 72% | 26 | 48% |
+| slot | 00-05 | 12 | 997 | 232 | 1.1 | 71% | 26 | 48% |
+| voice | af_bella | 18 | 997 | 211 | 1.3 | 70% | 26 | 47% |
 
-72 rows with fewer than 8 videos hidden (too few to compare).
+75 rows with fewer than 8 videos hidden (too few to compare).
 
 ## facts
 
-**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 191 days left)
+**YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 190 days left)
 
-- Subscribers: 14 of 1,000, needs 5.2/day; pace +0.8/day over 13 d, projected not reached by launch
-- Long-form watch hours: last 365 d 5.0 of 8,000 · last 28 d 5.0 (0.18 h/day)
-- Required: 41.86 h/day from today to reach 8,000 h by launch
-- Projected YPP date at the 28-day rate: not reached by launch (2149-08-01)
-- Status: OFF TRACK (0.18 h/day, needs 41.86 h/day)
+- Subscribers: 15 of 1,000, needs 5.2/day; pace +0.9/day over 14 d, projected not reached by launch
+- Long-form watch hours: last 365 d 6.0 of 8,000 · last 28 d 6.0 (0.21 h/day)
+- Required: 42.07 h/day from today to reach 8,000 h by launch
+- Projected YPP date at the 28-day rate: not reached by launch (2129-02-22)
+- Status: OFF TRACK (0.21 h/day, needs 42.07 h/day)
 - Watch hours by long-form arm:
-  - kind: native 5.0 h (7 videos)
-  - format: longform_sleep 4.6 h (2 videos), longform_scene 0.5 h (1 videos), longform_facts 0.0 h (2 videos), longform_explained 0.0 h (2 videos)
-  - lf_len: sleep 4.6 h (2 videos), std 0.0 h (2 videos)
+  - kind: native 6.0 h (7 videos)
+  - format: longform_sleep 5.5 h (2 videos), longform_scene 0.5 h (1 videos), longform_facts 0.0 h (2 videos), longform_explained 0.0 h (2 videos)
+  - lf_len: sleep 5.5 h (2 videos), std 0.0 h (2 videos)
 
-- Videos: 32
-- Total views: 25,188 · likes 277 · comments 4
-- Avg views per video: 787
-- Views last 7 days: 13,768 (since snapshot 2026-12-25)
+- Videos: 34
+- Total views: 26,688 · likes 297 · comments 5
+- Avg views per video: 785
+- Views last 7 days: 11,605 (since snapshot 2026-12-26)
 - Variety (last 30 with fingerprint): 30 title patterns, 12 hook layouts, 8 looks, 3 voices
-- Watch time: 69.4 h across these videos (YouTube Analytics, ~2 days behind)
+- Watch time: 72.8 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 13 (0.6 per 1k views)
-- Engaged share: 47% of views (28 videos). The rest is roughly people who swiped away.
+- Engaged share: 47% of views (30 videos). The rest is roughly people who swiped away.
 
 **Best 5**
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
 | 1,990 | 29 | 80% | 18 | 45% | [Space facts that sound fake #spacefacts #shorts](https://youtube.com/shorts/lSIYnTpoFvk) | style=0, topic=space |
-| 1,569 | 35 | 67% | 20 | 48% | [January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts](https://youtube.com/shorts/BtCBz1WWYgg) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=on, pinned=no, slot=06-11 |
+| 1,571 | 35 | 67% | 20 | 48% | [January 2027 Sky Calendar: 3 Dates to Save #spacefacts #shorts](https://youtube.com/shorts/BtCBz1WWYgg) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=on, pinned=no, slot=06-11 |
 | 1,319 | 9 | 56% | 23 | 58% | [The Year 17 African Countries Became Independent #mapsfacts #shorts](https://youtube.com/shorts/ckmcqBkAEeg) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
-| 1,278 | 9 | 75% | 26 | 59% | [Why Old Maps Drew California as an Island #mapsfacts #shorts](https://youtube.com/shorts/juo3-ukMUw0) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
+| 1,277 | 9 | 75% | 26 | 58% | [Why Old Maps Drew California as an Island #mapsfacts #shorts](https://youtube.com/shorts/juo3-ukMUw0) | style=0, topic=maps and places, title_bar=hook_card, cap_size=big, pinned=yes, slot=06-11 |
 | 1,150 | 10 | 104% | 24 | 56% | [The Moon Is Rusting #spacefacts #shorts](https://youtube.com/shorts/ZxRno6GfOhQ) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, visual_3d=off, pinned=yes, opening=guess, slot=18-23 |
 
 **Worst 5**
@@ -178,47 +178,47 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 5 | 0 | 54% | 35 | 60% | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
 | 237 | 0 | 64% | 15 | 27% | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
 | 244 | 9 | 50% | 13 | 28% | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
-| 341 | 4 | - | - | - | [Why the Brooklyn Bridge's Builder Needed a Telescope #everydayobjectsf](https://youtube.com/shorts/WQeOuZkS8Rs) | style=1, topic=everyday objects and technology, title_bar=hook_card, labels=off, ending=loop, cap_size=big, pinned=yes, slot=06-11 |
+| 284 | 4 | - | - | - | [How Was the Deepest Trench on Earth Found With a Rope? #spacefacts #sh](https://youtube.com/shorts/1W37rd8HNoc) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, pinned=no, slot=06-11 |
 
-**Per arm (avg views, videos older than 48 h: 28)**
+**Per arm (avg views, videos older than 48 h: 30)**
 
 | Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s | Engaged |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| cap_size | big | 19 | 846 | 162 | 0.4 | 64% | 19 | 47% |
-| labels | off | 9 | 884 | 153 | 0.4 | 70% | 19 | 46% |
-| labels | on | 8 | 545 | 68 | 0.5 | 56% | 16 | 35% |
-| pattern | - | 10 | 695 | 147 | 0.6 | 91% | 24 | 41% |
-| pinned | yes | 12 | 914 | 188 | 0.4 | 68% | 21 | 51% |
-| slot | 06-11 | 9 | 974 | 186 | 0.5 | 64% | 20 | 47% |
-| slot | 18-23 | 12 | 742 | 157 | 0.6 | 75% | 22 | 45% |
-| style | 0 | 14 | 952 | 197 | 0.6 | 75% | 23 | 48% |
-| style | 1 | 8 | 588 | 92 | 0.9 | 65% | 18 | 40% |
-| title_bar | hook_card | 17 | 920 | 188 | 0.4 | 71% | 21 | 49% |
-| topic | space, Earth and extreme nature | 11 | 847 | 169 | 0.6 | 85% | 23 | 45% |
+| cap_size | big | 21 | 827 | 156 | 0.3 | 63% | 19 | 48% |
+| labels | off | 10 | 832 | 149 | 0.4 | 68% | 19 | 47% |
+| labels | on | 8 | 545 | 70 | 0.5 | 56% | 16 | 35% |
+| pattern | - | 10 | 695 | 148 | 0.6 | 91% | 24 | 42% |
+| pinned | yes | 14 | 875 | 176 | 0.3 | 66% | 21 | 52% |
+| slot | 06-11 | 10 | 913 | 179 | 0.4 | 63% | 20 | 47% |
+| slot | 18-23 | 13 | 756 | 151 | 0.5 | 74% | 22 | 46% |
+| style | 0 | 15 | 950 | 196 | 0.6 | 75% | 23 | 48% |
+| style | 1 | 9 | 563 | 84 | 0.8 | 63% | 18 | 42% |
+| title_bar | hook_card | 19 | 891 | 179 | 0.4 | 69% | 21 | 49% |
+| topic | space, Earth and extreme nature | 11 | 847 | 180 | 0.6 | 86% | 23 | 44% |
 | voice | bf_emma | 9 | 972 | 170 | 0.7 | 68% | 18 | 45% |
-| voice | am_michael | 13 | 769 | 162 | 0.5 | 74% | 23 | 46% |
+| voice | am_michael | 14 | 780 | 164 | 0.5 | 74% | 24 | 46% |
 
-23 rows with fewer than 8 videos hidden (too few to compare).
+24 rows with fewer than 8 videos hidden (too few to compare).
 
 ## quiz_long
 
 - Videos: 5 (1 not found: deleted or private)
-- Total views: 122 · likes 0 · comments 5
-- Avg views per video: 24
-- Views last 7 days: 79 (since snapshot 2026-12-25)
+- Total views: 129 · likes 0 · comments 5
+- Avg views per video: 26
+- Views last 7 days: 70 (since snapshot 2026-12-26)
 - Variety (last 30): no fingerprints recorded yet
-- Watch time: 2.6 h across these videos (YouTube Analytics, ~2 days behind)
+- Watch time: 4.2 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 0 (0.0 per 1k views)
 
 **Long-form reach**
 
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
-| 29 | - | - | - | - | 1 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) |
-| 5 | - | - | 1.3 | 13% | 5 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) |
-| 52 | - | - | 2.6 | 22% | 8 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
-| 21 | - | - | 1.5 | 11% | 11 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) |
-| 15 | - | - | 4.4 | 37% | 12 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) |
+| 33 | - | - | 3.6 | 29% | 2 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) |
+| 5 | - | - | 1.3 | 13% | 6 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) |
+| 54 | - | - | 2.5 | 20% | 9 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
+| 22 | - | - | 1.7 | 13% | 12 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) |
+| 15 | - | - | 4.4 | 37% | 13 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) |
 
 Impressions source: none yet. A + means some days are missing; impressions run a few days behind views, so a day 7 verdict shows up around day 10.
 
@@ -235,35 +235,37 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
-| 52 | 0 | 22% | 158 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
-| 29 | 0 | - | - | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) | lq_len=pub, format=longform_native, theme=pub, thumb_style=pub, slot=18-23 |
-| 21 | 0 | 11% | 88 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) | special=christmas-2026, lq_len=christmas, format=longform_native, theme=christmas, slot=12-17, thumb_style=christmas |
+| 54 | 0 | 20% | 147 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
+| 33 | 0 | 29% | 217 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) | lq_len=pub, format=longform_native, theme=pub, thumb_style=pub, slot=18-23 |
+| 22 | 0 | 13% | 101 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) | special=christmas-2026, lq_len=christmas, format=longform_native, theme=christmas, slot=12-17, thumb_style=christmas |
 | 15 | 0 | 37% | 262 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) | hook=Can You Beat the Average Score?, theme=2, format=longform_native, thumb_style=quiz_grid, lq_len=std, slot=12-17 |
 | 5 | 0 | 13% | 80 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) | hook=How many of these {n} {adj} questions can you get?, theme=3, format=longform_native, thumb_style=quiz_grid, lq_len=std, lt_title=easyhard, quiz_theme=bible, slot=18-23 |
 
-**Per arm (avg views, videos older than 48 h: 4)**
+**Per arm (avg views, videos older than 48 h: 5)**
 
-23 rows with fewer than 8 videos hidden (too few to compare).
+26 rows with fewer than 8 videos hidden (too few to compare).
 
 **Compilation vs native (7+ days old)**
 
 - compilation (longform.yml, recut Shorts): 0 videos
-- native (longform-quiz.yml): 3 videos, avg 29 views, avg 49 watch min
+- native (longform-quiz.yml): 3 videos, avg 30 views, avg 54 watch min
 - Verdict: waiting (4 of each needed)
 
 **Long-form traffic (28 d)** (summed over the last 10 long-forms)
 
 | Source | Views | Watch min | Share |
 |---|---:|---:|---:|
-| YouTube search | 35 | 31 | 47% |
-| Suggested videos | 31 | 121 | 42% |
-| Subscribers/home | 6 | 2 | 8% |
-| Direct/unknown | 2 | 1 | 3% |
+| Suggested videos | 54 | 203 | 50% |
+| YouTube search | 46 | 41 | 43% |
+| Subscribers/home | 6 | 2 | 6% |
+| Direct/unknown | 2 | 1 | 2% |
 
 **Top YouTube search terms**
 
+- new year's eve quiz: 2 views
 - trivia: 1 views
 - new year quiz: 1 views
+- new years eve trivia: 1 views
 
 **Videos that sent viewers**
 
@@ -273,10 +275,10 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 - [A1OMhSySZrc](https://youtube.com/watch?v=A1OMhSySZrc): 2 views
 - [iOEjFbetYDY](https://youtube.com/watch?v=iOEjFbetYDY): 2 views
 - [-BwwOZwpUng](https://youtube.com/watch?v=-BwwOZwpUng): 2 views
-- [4ny14qIyU4g](https://youtube.com/watch?v=4ny14qIyU4g): 1 views
-- [6Vi0pFSQtGI](https://youtube.com/watch?v=6Vi0pFSQtGI): 1 views
-- [Gh863yYiScI](https://youtube.com/watch?v=Gh863yYiScI): 1 views
-- [YVWDmneHQuw](https://youtube.com/watch?v=YVWDmneHQuw): 1 views
+- [R9Wni47xg_c](https://youtube.com/watch?v=R9Wni47xg_c): 2 views
+- [X8KRlnQ74Qg](https://youtube.com/watch?v=X8KRlnQ74Qg): 2 views
+- [do_FXT-A7Go](https://youtube.com/watch?v=do_FXT-A7Go): 2 views
+- [qq1nEhG05Eg](https://youtube.com/watch?v=qq1nEhG05Eg): 2 views
 
 Shorts -> long-form: 0 views; external (site/Pinterest): 0 views
 
@@ -295,32 +297,34 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 
 ## facts_long
 
-- Videos: 8
-- Total views: 47 · likes 1 · comments 8
+- Videos: 9
+- Total views: 55 · likes 1 · comments 9
 - Avg views per video: 6
-- Views last 7 days: 44 (since snapshot 2026-12-25)
+- Views last 7 days: 51 (since snapshot 2026-12-26)
 - Variety (last 30): no fingerprints recorded yet
-- Watch time: 5.0 h across these videos (YouTube Analytics, ~2 days behind)
-- Subscribers gained from these videos: 0 (0.0 per 1k views)
+- Watch time: 6.0 h across these videos (YouTube Analytics, ~2 days behind)
+- Subscribers gained from these videos: 1 (19.2 per 1k views)
 
 **Long-form reach**
 
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
-| 0 | - | - | - | - | 0 | [What Happens to Your Body When You Fast, Hour by Hour](https://youtube.com/watch?v=WlLLf40q_dI) |
-| 29 | - | - | 51.1 | 45% | 2 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) |
-| 1 | - | - | 0.0 | 0% | 4 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) |
-| 6 | - | - | 24.1 | 40% | 6 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) |
-| 6 | - | - | 6.9 | 68% | 7 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) |
-| 4 | - | - | 0.3 | 3% | 11 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) |
-| 0 | - | - | 0.0 | 0% | 12 | [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/watch?v=ZEbYhM6pZ-0) |
-| 1 | - | - | 0.1 | 1% | 12 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/watch?v=TazmYvCIlg4) |
+| 3 | - | - | - | - | 0 | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) |
+| 0 | - | - | - | - | 1 | [What Happens to Your Body When You Fast, Hour by Hour](https://youtube.com/watch?v=WlLLf40q_dI) |
+| 35 | - | - | 34.5 | 30% | 3 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) |
+| 0 | - | - | 0.0 | 0% | 5 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) |
+| 6 | - | - | 24.1 | 40% | 7 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) |
+| 6 | - | - | 6.9 | 68% | 8 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) |
+| 4 | - | - | 0.3 | 3% | 12 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) |
+| 0 | - | - | 0.0 | 0% | 13 | [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/watch?v=ZEbYhM6pZ-0) |
+| 1 | - | - | 0.1 | 1% | 13 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/watch?v=TazmYvCIlg4) |
 
 Impressions source: none yet. A + means some days are missing; impressions run a few days behind views, so a day 7 verdict shows up around day 10.
 
 - Analytics API: refused, not_supported (HTTP 400): The query is not supported. Check the documentation at https://developers.google.com/youtube/analytics/v2/available_reports for a list of supported queries.
 - Reporting API: refused, API not enabled (HTTP 403), enable it here: https://console.developers.google.com/apis/api/youtubereporting.googleapis.com/overview?project=354998244978
 
+- [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs), day 7: no impressions data, so no verdict.
 - [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4), day 7: no impressions data, so no verdict.
 - [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0), day 7: no impressions data, so no verdict.
 - [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/watch?v=ZEbYhM6pZ-0), day 7: no impressions data, so no verdict.
@@ -332,21 +336,21 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
-| 29 | 1 | 45% | 3068 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=010-a-slow-tour-of-the-planets, slot=18-23 |
+| 35 | 1 | 30% | 2067 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=010-a-slow-tour-of-the-planets, slot=18-23 |
 | 6 | 0 | 68% | 415 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) | format=longform_scene, script=013, pinned=no, thumb_style=subject, slot=18-23 |
 | 6 | 0 | 40% | 1447 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=002-how-stars-live-and-die, slot=18-23 |
 | 4 | 0 | 3% | 16 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) | format=longform_explained, script=001, slot=18-23, thumb_style=subject |
-| 1 | 0 | 1% | 4 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/watch?v=TazmYvCIlg4) | hook=Facts That Sound Fake But Are True, format=longform_facts, lf_len=std, lt_title=std, slot=12-17, thumb_style=frame |
+| 3 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
 
 **Worst 5**
 
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
 | 0 | 0 | - | - | [What Happens to Your Body When You Fast, Hour by Hour](https://youtube.com/watch?v=WlLLf40q_dI) | format=longform_scene, script=015, pinned=yes, thumb_style=subject, slot=18-23 |
+| 0 | 0 | 0% | 0 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) | format=longform_explained, script=019, pinned=yes, thumb_style=subject, slot=18-23 |
 | 0 | 0 | 0% | 0 | [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/watch?v=ZEbYhM6pZ-0) | hook=Facts That Will Change How You See the World, format=longform_facts, thumb_style=split, lf_len=std, lt_title=std, slot=18-23 |
-| 1 | 0 | 0% | 0 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) | format=longform_explained, script=019, pinned=yes, thumb_style=subject, slot=18-23 |
 | 1 | 0 | 1% | 4 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/watch?v=TazmYvCIlg4) | hook=Facts That Sound Fake But Are True, format=longform_facts, lf_len=std, lt_title=std, slot=12-17, thumb_style=frame |
-| 4 | 0 | 3% | 16 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) | format=longform_explained, script=001, slot=18-23, thumb_style=subject |
+| 3 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 7)**
 
@@ -356,9 +360,11 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 | Source | Views | Watch min | Share |
 |---|---:|---:|---:|
-| Suggested videos | 15 | 302 | 75% |
-| Channel pages | 4 | 0 | 20% |
-| YouTube search | 1 | 0 | 5% |
+| Suggested videos | 19 | 357 | 66% |
+| Channel pages | 4 | 0 | 14% |
+| Subscribers/home | 3 | 0 | 10% |
+| Playlists | 2 | 0 | 7% |
+| YouTube search | 1 | 0 | 3% |
 | Direct/unknown | 0 | 0 | 0% |
 
 **Top YouTube search terms**
@@ -367,16 +373,16 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 
 **Videos that sent viewers**
 
-- [MIi8Fu01zAA](https://youtube.com/watch?v=MIi8Fu01zAA): 3 views
+- [MIi8Fu01zAA](https://youtube.com/watch?v=MIi8Fu01zAA): 5 views
 - [ahZUoMLcMmw](https://youtube.com/watch?v=ahZUoMLcMmw): 2 views
 - [zFsqQq-NbSM](https://youtube.com/watch?v=zFsqQq-NbSM): 2 views
+- [Uk9BksOB8a4](https://youtube.com/watch?v=Uk9BksOB8a4): 2 views
 - [_jnSN4iDjIs](https://youtube.com/watch?v=_jnSN4iDjIs): 1 views
 - [XTtEE3AuU48](https://youtube.com/watch?v=XTtEE3AuU48): 1 views
 - [C0xznQoBo1M](https://youtube.com/watch?v=C0xznQoBo1M): 1 views
 - [qAZeVTVWIXQ](https://youtube.com/watch?v=qAZeVTVWIXQ): 1 views
 - [O3lur_HBlVg](https://youtube.com/watch?v=O3lur_HBlVg): 1 views
 - [XNumXxuqFg0](https://youtube.com/watch?v=XNumXxuqFg0): 1 views
-- [yGRpjiyL-P8](https://youtube.com/watch?v=yGRpjiyL-P8): 1 views
 
 Shorts -> long-form: 0 views; external (site/Pinterest): 0 views
 
@@ -386,6 +392,7 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 
 | Video | hqdefault | 1 | 2 | 3 |
 |---|---|---|---|---|
+| [What Lives at the Bottom of the Ocean / 1 Hour Oce](https://youtube.com/watch?v=86okS617XfY) | ![hq](https://i.ytimg.com/vi/86okS617XfY/hqdefault.jpg) | ![1](https://i.ytimg.com/vi/86okS617XfY/1.jpg) | ![2](https://i.ytimg.com/vi/86okS617XfY/2.jpg) | ![3](https://i.ytimg.com/vi/86okS617XfY/3.jpg) |
 | [What Happens to Your Body When You Fast, Hour by H](https://youtube.com/watch?v=WlLLf40q_dI) | ![hq](https://i.ytimg.com/vi/WlLLf40q_dI/hqdefault.jpg) | ![1](https://i.ytimg.com/vi/WlLLf40q_dI/1.jpg) | ![2](https://i.ytimg.com/vi/WlLLf40q_dI/2.jpg) | ![3](https://i.ytimg.com/vi/WlLLf40q_dI/3.jpg) |
 | [A Slow Tour of Every Planet, Mercury to Neptune / ](https://youtube.com/watch?v=1F_COmgIKKc) | ![hq](https://i.ytimg.com/vi/1F_COmgIKKc/hqdefault.jpg) | ![1](https://i.ytimg.com/vi/1F_COmgIKKc/1.jpg) | ![2](https://i.ytimg.com/vi/1F_COmgIKKc/2.jpg) | ![3](https://i.ytimg.com/vi/1F_COmgIKKc/3.jpg) |
 | [How Long Would You Survive on Every Planet, and Wh](https://youtube.com/watch?v=DyN9y9UIcdI) | ![hq](https://i.ytimg.com/vi/DyN9y9UIcdI/hqdefault.jpg) | ![1](https://i.ytimg.com/vi/DyN9y9UIcdI/1.jpg) | ![2](https://i.ytimg.com/vi/DyN9y9UIcdI/2.jpg) | ![3](https://i.ytimg.com/vi/DyN9y9UIcdI/3.jpg) |
@@ -404,15 +411,16 @@ No missed uploads: every Short of the last 60 h and every long-form of the last 
 - YouTube login of facts: works, Google reports no end date
 
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
-Links checked on YouTube: 11 playlists, 82 videos, chapters of 11 long-forms, 1 faults.
+Links checked on YouTube: 11 playlists, 87 videos, chapters of 12 long-forms, 1 faults.
 
-81 runs on main in the last 24 h, **0 failed**, 0 scheduled runs cancelled.
+81 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
+- FAILED catchup (schedule) 2027-01-02T00:17:16Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/53221769164
 
 | Series | Usable | First empty day | Days left |
 |---|---:|---|---:|
-| Facts Shorts | 133 | 2027-03-09 | 67 |
-| Facts long videos | 15 | 2027-02-25 | 55 |
-| Facts sleep videos | 7 | 2027-01-26 | 25 |
-| Long quiz, own questions | 9 | 2027-05-01 | 120 |
-| Pub quiz | 5 | 2027-03-24 | 82 |
+| Facts Shorts | 131 | 2027-03-09 | 66 |
+| Facts long videos | 15 | 2027-02-25 | 54 |
+| Facts sleep videos | 6 | 2027-01-26 | 24 |
+| Long quiz, own questions | 9 | 2027-05-01 | 119 |
+| Pub quiz | 5 | 2027-03-24 | 81 |
 
