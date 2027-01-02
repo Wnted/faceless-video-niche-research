@@ -165,10 +165,11 @@ WIDE = [i / 100 for i in range(8, 21)]  # under 8% of the flag the shift is a fe
 SIDE = 0.15
 
 
-def lone_emblem(img):
-    """One plain colour all along the edge (Vietnam, Japan, Turkey): no stripe or cross reaches it, so a stretch moves only the emblem."""
-    a = np.asarray(img.convert("RGB"), np.int16)[4:-4, 4:-4]; e = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
-    return bool((np.abs(e - np.median(e, 0)).max(1) < 40).mean() > 0.99)
+def changed(a, b, edge=False):
+    """Share of the flag (or only of its edge) whose colour is clearly another in b."""
+    d = np.linalg.norm(F._lab(a) - F._lab(b), axis=-1)
+    if edge: d = np.concatenate([d[4], d[-5], d[:, 4], d[:, -5]])
+    return float((d > 5).mean())
 
 
 def wide_pool():
@@ -179,7 +180,8 @@ def wide_pool():
         if c in F.SACRED: continue
         img = F.load(c, (F.TW * 2, F.TH * 2)).convert("RGB")
         for ax in axes:
-            if ax[0] == "y" and lone_emblem(img): continue  # up or down the emblem moves a few pixels: Vietnam scored 25.8 on 2 Jan 2027 and nobody could find it
+            # no stripe or cross moves, only the emblem slides up or down by a few pixels: Vietnam scored 25.8 on 2 Jan 2027 and nobody could find it
+            if ax[0] == "y" and changed(img, stretched(img, ax, WIDE[-1]), edge=True) < 0.01: continue
             if (c, ax) in {("us", "y2"), ("gr", "x"), ("gr", "x2"), ("si", "x2"), ("ae", "x2")}: continue  # a second viewer did not see these in time
             fit = {}
             for d in WIDE:
@@ -205,7 +207,9 @@ def shade_pool():
         for pick in range(6):
             v = F._vis(c, "shade", pick)
             if v is None or not F.MIN_VIS <= v <= F.MAX_VIS: continue
-            odd, why = F.alter(c, "shade", random.Random(pick)); seen.setdefault(why, (pick, odd, v))
+            odd, why = F.alter(c, "shade", random.Random(pick))
+            if changed(F.load(c, odd.size), odd) < 0.05: continue  # only the thin star of Morocco or the small ones of China: not to be seen on a phone
+            seen.setdefault(why, (pick, odd, v))
         for why, (pick, odd, v) in seen.items():
             out.append({"code": c, "name": F.NAMES[c], "kind": "shade", "odd": odd, "other": why, "vis": round(v, 1), "key": f"{c}:shade:{why.split()[1]}"})
     return out

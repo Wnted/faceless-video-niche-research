@@ -53,11 +53,12 @@ class TikTokQuiz(unittest.TestCase):
                 self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
                 self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
 
-    def test_no_plain_flag_is_stretched_up_or_down(self):
-        """Vietnam's star a few pixels flatter went out as level 5 on 2 January 2027: nobody can see that on a phone."""
-        self.assertEqual({c for c in ("vn", "jp", "tr", "ch", "cn", "ma", "bd", "kr", "au", "us", "at", "se") if TQ.lone_emblem(F.load(c, (300, 200)))}, {"vn", "jp", "tr", "ch", "cn", "ma", "bd", "kr"})
-        bad = [r["key"] for r in TQ.flag_pool() if ":wide-y" in r["key"] and TQ.lone_emblem(F.load(r["code"], (300, 200)))]; self.assertEqual(bad, [])
-        self.assertIn("vn:wide-x", {r["key"] for r in TQ.flag_pool()})  # sideways it is plain to see
+    def test_nothing_invisible(self):
+        """Vietnam's star a few pixels flatter went out as level 5 on 2 January 2027, and Morocco's thin star in another green as level 7: nobody sees that on a phone."""
+        keys = {r["key"] for r in TQ.flag_pool()}
+        for c in ("vn", "jp", "tr", "ch", "cn", "ma", "bd", "kr", "ca", "mx", "pe", "pt", "pk", "md", "sn"): self.assertFalse({f"{c}:wide-y", f"{c}:wide-y2"} & keys, c)
+        self.assertFalse({"ma:shade:green", "cn:shade:yellow"} & keys)
+        self.assertTrue({"vn:wide-x", "fi:wide-y", "cn:shade:red", "tr:shade:red"} <= keys)  # these are plain to see
 
     def test_easy_flags_are_fakes(self):
         for code, kind in TQ.EASY[0] + TQ.EASY[1]:
