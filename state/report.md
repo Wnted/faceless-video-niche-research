@@ -1,20 +1,20 @@
 # Channel report 2027-01-02
 
-Generated 2027-01-02 08:07 UTC
+Generated 2027-01-02 12:46 UTC
 
 Views from the YouTube Data API for every video in state/videos*.json. Written daily by report.yml.
 
-- Research: data 2027-01-01, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
+- Research: data 2027-01-02, written up 2026-12-29 (docs/winners.md, numbers in state/winners_digest.md)
 - **YPP:** 
 - **OFF TRACK: quiz at 0.15 h/day, needs 42.08 h/day**
 - **OFF TRACK: facts at 0.21 h/day, needs 42.07 h/day**
 
 | Channel | Videos | Total views | Views 7 d |
 |---|---:|---:|---:|
-| quiz | 39 | 36,259 | 11,493 |
-| facts | 34 | 26,688 | 11,605 |
-| quiz_long | 5 | 129 | 70 |
-| facts_long | 9 | 55 | 51 |
+| quiz | 39 | 36,357 | 11,591 |
+| facts | 34 | 27,364 | 12,281 |
+| quiz_long | 5 | 130 | 71 |
+| facts_long | 9 | 56 | 52 |
 
 ## Long-form cadence (last 7 days)
 
@@ -39,7 +39,7 @@ A dud is a distribution failure (not shown to anyone), not a format verdict: che
 
 **quiz**: 0 duds · dud rate this week 0/13 (0%) vs last week 0/14 (0%)
 
-**facts**: 2 duds · dud rate this week 0/12 (0%) vs last week 0/14 (0%)
+**facts**: 2 duds · dud rate this week 0/13 (0%) vs last week 0/14 (0%)
 
 | Id | Views | Age | Title | title_pattern | hook_layout | voice | format | length |
 |---|---:|---:|---|---|---|---|---|---|
@@ -66,24 +66,24 @@ Engaged share = views that were not swiped away. One test at a time, docs/retent
 
 Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe; plain views while under 8 Shorts have engaged data). x = times that median. After a hit, the next 5 Shorts follow its format.
 
-- **quiz**: baseline 1,019 views / 524 engaged, 35 ripe, 0 hits, 7 flops
+- **quiz**: baseline 966 views / 518 engaged, 37 ripe, 0 hits, 7 flops
   - flop 0.4x (521, 232 engaged): 
   - flop 0.3x (444, 174 engaged): 
-  - flop 0.4x (225): 7 Questions About the Life of Jesus 📝
-  - IDEA SWITCH: 35 ripe Shorts and zero hits. Change the idea, not the posting time.
-- **facts**: baseline 914 views / 436 engaged, 30 ripe, 0 hits, 10 flops
+  - flop 0.3x (373, 146 engaged): Can You Name These 7 Women of the Bible? 📝
+  - IDEA SWITCH: 37 ripe Shorts and zero hits. Change the idea, not the posting time.
+- **facts**: baseline 971 views / 436 engaged, 32 ripe, 0 hits, 10 flops
   - flop 0.3x (468, 146 engaged): The Sunlight on Your Face Is 8 Minutes Old #spacefacts #shorts
   - flop 0.4x (459, 192 engaged): Does Your Body Glow in the Dark? #humanbodyfacts #shorts
-  - flop 0.3x (349, 150 engaged): Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts
-  - IDEA SWITCH: 30 ripe Shorts and zero hits. Change the idea, not the posting time.
-- **quiz_long**: baseline 0 views, 4 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
+  - flop 0.4x (350, 160 engaged): Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts
+  - IDEA SWITCH: 32 ripe Shorts and zero hits. Change the idea, not the posting time.
+- **quiz_long**: baseline 0 views, 5 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 - **facts_long**: baseline 0 views, 7 ripe, 0 hits, 0 flops (needs 8 ripe Shorts before judging)
 
 ## quiz
 
 **YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 190 days left)
 
-- Subscribers: 29 of 1,000, needs 5.1/day; pace +1.9/day over 14 d, projected not reached by launch
+- Subscribers: 28 of 1,000, needs 5.1/day; pace +1.8/day over 14 d, projected not reached by launch
 - Long-form watch hours: last 365 d 4.2 of 8,000 · last 28 d 4.2 (0.15 h/day)
 - Required: 42.08 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: not reached by launch (2172-12-13)
@@ -94,9 +94,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lq_len: pub 1.3 h (1 videos), std 1.3 h (2 videos), newyear 1.1 h (1 videos), christmas 0.4 h (1 videos)
 
 - Videos: 39
-- Total views: 36,259 · likes 282 · comments 13
-- Avg views per video: 930
-- Views last 7 days: 11,493 (since snapshot 2026-12-26)
+- Total views: 36,357 · likes 282 · comments 13
+- Avg views per video: 932
+- Views last 7 days: 11,591 (since snapshot 2026-12-26)
 - Variety (last 30 with fingerprint): 23 title patterns, 30 hook layouts, 6 looks, 4 voices
 - Watch time: 124.7 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 34 (1.0 per 1k views)
@@ -116,7 +116,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Likes | Avg % viewed | Avg s | Engaged | Title | Arms |
 |---:|---:|---:|---:|---:|---|---|
-| 77 | 1 | - | - | - | [How Well Do You Know the Women of the Bible? 📝](https://youtube.com/shorts/HG2SYkgJtjA) | category=Women of the Bible, music=bed, hook_style=challenge, hook=How Well Do You Know the Women of the Bible?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
+| 112 | 1 | - | - | - | [How Well Do You Know the Women of the Bible? 📝](https://youtube.com/shorts/HG2SYkgJtjA) | category=Women of the Bible, music=bed, hook_style=challenge, hook=How Well Do You Know the Women of the Bible?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
 | 293 | 5 | 77% | 33 | 44% | [Bible Kings and Prophets: Can You Get 7/7? 📝](https://youtube.com/shorts/lE7XrbWXlD8) | category=Bible Kings and Prophets, music=bed, hook_style=question_first, hook=Bible Kings and Prophets: Can You Get 10/10?, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=12-17 |
 | 294 | 3 | 58% | 25 | 32% | [7 Questions About the Life of Jesus 📝](https://youtube.com/shorts/B9KRWUBr0Y8) | category=Life of Jesus, music=bed, hook_style=question_first, hook=10 Questions About the Life of Jesus, ws_loop=off, rows=7, end_cta=off, format=worksheet, test=bible_theme, slot=00-05 |
 | 355 | 0 | 26% | 20 | 13% | [Can you beat this quiz? / Music Quiz (Ep 4) 🧠 #musicquiz #shorts](https://youtube.com/shorts/tdbiuF8O4LA) | category=Music, hook=Can you beat this quiz?, theme=4, format=trivia |
@@ -141,7 +141,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 **YPP pace** (1,000 subs + 8,000 long-form watch hours in 12 months; launch 2027-07-11, 190 days left)
 
-- Subscribers: 15 of 1,000, needs 5.2/day; pace +0.9/day over 14 d, projected not reached by launch
+- Subscribers: 16 of 1,000, needs 5.2/day; pace +0.9/day over 14 d, projected not reached by launch
 - Long-form watch hours: last 365 d 6.0 of 8,000 · last 28 d 6.0 (0.21 h/day)
 - Required: 42.07 h/day from today to reach 8,000 h by launch
 - Projected YPP date at the 28-day rate: not reached by launch (2129-02-22)
@@ -152,9 +152,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
   - lf_len: sleep 5.5 h (2 videos), std 0.0 h (2 videos)
 
 - Videos: 34
-- Total views: 26,688 · likes 297 · comments 5
-- Avg views per video: 785
-- Views last 7 days: 11,605 (since snapshot 2026-12-26)
+- Total views: 27,364 · likes 305 · comments 5
+- Avg views per video: 805
+- Views last 7 days: 12,281 (since snapshot 2026-12-26)
 - Variety (last 30 with fingerprint): 30 title patterns, 12 hook layouts, 8 looks, 3 voices
 - Watch time: 72.8 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 13 (0.6 per 1k views)
@@ -178,21 +178,21 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 | 5 | 0 | 54% | 35 | 60% | [Octopuses are basically aliens (Ep 1) #animalsfacts #facts #shorts](https://youtube.com/shorts/j9si4cJnF1s) | style=0, topic=animals |
 | 237 | 0 | 64% | 15 | 27% | [Why Are Manhole Covers Round? #everydayobjectsandtechnologyfacts #shor](https://youtube.com/shorts/turWI9JCyeM) | style=2, topic=everyday objects and technology, title_bar=none, labels=off, cap_size=big |
 | 244 | 9 | 50% | 13 | 28% | [Why Do Post-it Notes Peel Off So Easily? #everydayobjectsfacts #shorts](https://youtube.com/shorts/B0ApEDx5-Ts) | style=0, topic=everyday objects and technology, title_bar=none, labels=on, cap_size=big, slot=18-23 |
-| 284 | 4 | - | - | - | [How Was the Deepest Trench on Earth Found With a Rope? #spacefacts #sh](https://youtube.com/shorts/1W37rd8HNoc) | style=0, topic=space, Earth and extreme nature, title_bar=hook_card, labels=off, cap_size=big, pinned=no, slot=06-11 |
+| 350 | 5 | 51% | 19 | 46% | [Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts ](https://youtube.com/shorts/B_zUrpIBDL8) | style=1, topic=the human body, title_bar=hook_card, labels=on, cap_size=big, pinned=yes, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 30)**
 
 | Dimension | Option | Videos | Avg views | Avg watch min | Subs per 1k views | Avg % viewed | Avg s | Engaged |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| cap_size | big | 21 | 827 | 156 | 0.3 | 63% | 19 | 48% |
-| labels | off | 10 | 832 | 149 | 0.4 | 68% | 19 | 47% |
+| cap_size | big | 21 | 828 | 156 | 0.3 | 63% | 19 | 48% |
+| labels | off | 10 | 833 | 149 | 0.4 | 68% | 19 | 47% |
 | labels | on | 8 | 545 | 70 | 0.5 | 56% | 16 | 35% |
 | pattern | - | 10 | 695 | 148 | 0.6 | 91% | 24 | 42% |
-| pinned | yes | 14 | 875 | 176 | 0.3 | 66% | 21 | 52% |
+| pinned | yes | 14 | 876 | 176 | 0.3 | 66% | 21 | 52% |
 | slot | 06-11 | 10 | 913 | 179 | 0.4 | 63% | 20 | 47% |
 | slot | 18-23 | 13 | 756 | 151 | 0.5 | 74% | 22 | 46% |
 | style | 0 | 15 | 950 | 196 | 0.6 | 75% | 23 | 48% |
-| style | 1 | 9 | 563 | 84 | 0.8 | 63% | 18 | 42% |
+| style | 1 | 9 | 564 | 84 | 0.8 | 63% | 18 | 42% |
 | title_bar | hook_card | 19 | 891 | 179 | 0.4 | 69% | 21 | 49% |
 | topic | space, Earth and extreme nature | 11 | 847 | 180 | 0.6 | 86% | 23 | 44% |
 | voice | bf_emma | 9 | 972 | 170 | 0.7 | 68% | 18 | 45% |
@@ -203,9 +203,9 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 ## quiz_long
 
 - Videos: 5 (1 not found: deleted or private)
-- Total views: 129 · likes 0 · comments 5
+- Total views: 130 · likes 0 · comments 5
 - Avg views per video: 26
-- Views last 7 days: 70 (since snapshot 2026-12-26)
+- Views last 7 days: 71 (since snapshot 2026-12-26)
 - Variety (last 30): no fingerprints recorded yet
 - Watch time: 4.2 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 0 (0.0 per 1k views)
@@ -214,7 +214,7 @@ Hit = a Short with at least 3x its channel's median engaged views (last 20 ripe;
 
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
-| 33 | - | - | 3.6 | 29% | 2 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) |
+| 34 | - | - | 3.6 | 29% | 2 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) |
 | 5 | - | - | 1.3 | 13% | 6 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) |
 | 54 | - | - | 2.5 | 20% | 9 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) |
 | 22 | - | - | 1.7 | 13% | 12 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) |
@@ -236,7 +236,7 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 | Views | Likes | Avg % viewed | Avg s | Title | Arms |
 |---:|---:|---:|---:|---|---|
 | 54 | 0 | 20% | 147 | [60 New Year's Eve Trivia Questions / Family New Year Quiz 2027](https://youtube.com/watch?v=PrT51RfKpaQ) | special=newyear-2027, lq_len=newyear, format=longform_native, theme=newyear, thumb_style=newyear, slot=12-17 |
-| 33 | 0 | 29% | 217 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) | lq_len=pub, format=longform_native, theme=pub, thumb_style=pub, slot=18-23 |
+| 34 | 0 | 29% | 217 | [Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More](https://youtube.com/watch?v=iKOUGP6ShbY) | lq_len=pub, format=longform_native, theme=pub, thumb_style=pub, slot=18-23 |
 | 22 | 0 | 13% | 101 | [60 Christmas Trivia Questions / Family Christmas Quiz 2026](https://youtube.com/watch?v=alTppdOlvhk) | special=christmas-2026, lq_len=christmas, format=longform_native, theme=christmas, slot=12-17, thumb_style=christmas |
 | 15 | 0 | 37% | 262 | [How Many of These 49 Questions Can You Answer? / General Knowledge Qui](https://youtube.com/watch?v=bQq_ktoKkbQ) | hook=Can You Beat the Average Score?, theme=2, format=longform_native, thumb_style=quiz_grid, lq_len=std, slot=12-17 |
 | 5 | 0 | 13% | 80 | [Bible Quiz: 50 Questions and Answers, Easy to Hard](https://youtube.com/watch?v=PMoLcxO605w) | hook=How many of these {n} {adj} questions can you get?, theme=3, format=longform_native, thumb_style=quiz_grid, lq_len=std, lt_title=easyhard, quiz_theme=bible, slot=18-23 |
@@ -298,9 +298,9 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 ## facts_long
 
 - Videos: 9
-- Total views: 55 · likes 1 · comments 9
+- Total views: 56 · likes 1 · comments 9
 - Avg views per video: 6
-- Views last 7 days: 51 (since snapshot 2026-12-26)
+- Views last 7 days: 52 (since snapshot 2026-12-26)
 - Variety (last 30): no fingerprints recorded yet
 - Watch time: 6.0 h across these videos (YouTube Analytics, ~2 days behind)
 - Subscribers gained from these videos: 1 (19.2 per 1k views)
@@ -309,7 +309,7 @@ hqdefault is the live thumbnail, 1/2/3 are YouTube's auto frames. Local copies i
 
 | Views | Impressions | Click rate | Avg min | % watched | Age (d) | Title |
 |---:|---:|---:|---:|---:|---:|---|
-| 3 | - | - | - | - | 0 | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) |
+| 4 | - | - | - | - | 0 | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) |
 | 0 | - | - | - | - | 1 | [What Happens to Your Body When You Fast, Hour by Hour](https://youtube.com/watch?v=WlLLf40q_dI) |
 | 35 | - | - | 34.5 | 30% | 3 | [A Slow Tour of Every Planet, Mercury to Neptune / 2 Hour Space Documen](https://youtube.com/watch?v=1F_COmgIKKc) |
 | 0 | - | - | 0.0 | 0% | 5 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) |
@@ -340,7 +340,7 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 | 6 | 0 | 68% | 415 | [Why You Can't Sleep, and Why You Wake Up at 3 AM](https://youtube.com/watch?v=95xIexpWbw4) | format=longform_scene, script=013, pinned=no, thumb_style=subject, slot=18-23 |
 | 6 | 0 | 40% | 1447 | [How Stars Are Born, Live and Die / 1 Hour Space Documentary for Sleep](https://youtube.com/watch?v=_2NPFumofRs) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=002-how-stars-live-and-die, slot=18-23 |
 | 4 | 0 | 3% | 16 | [The Hidden History of the Zipper, Explained](https://youtube.com/watch?v=_s57BpzHYS0) | format=longform_explained, script=001, slot=18-23, thumb_style=subject |
-| 3 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
+| 4 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
 
 **Worst 5**
 
@@ -350,7 +350,7 @@ Impressions source: none yet. A + means some days are missing; impressions run a
 | 0 | 0 | 0% | 0 | [How Long Would You Survive on Every Planet, and What Gets You First?](https://youtube.com/watch?v=DyN9y9UIcdI) | format=longform_explained, script=019, pinned=yes, thumb_style=subject, slot=18-23 |
 | 0 | 0 | 0% | 0 | [78 Facts That Will Change How You See the World / Compilation #2](https://youtube.com/watch?v=ZEbYhM6pZ-0) | hook=Facts That Will Change How You See the World, format=longform_facts, thumb_style=split, lf_len=std, lt_title=std, slot=18-23 |
 | 1 | 0 | 1% | 4 | [97 Facts That Sound Fake But Are True / Compilation #1](https://youtube.com/watch?v=TazmYvCIlg4) | hook=Facts That Sound Fake But Are True, format=longform_facts, lf_len=std, lt_title=std, slot=12-17, thumb_style=frame |
-| 3 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
+| 4 | 0 | - | - | [What Lives at the Bottom of the Ocean / 1 Hour Ocean Documentary for S](https://youtube.com/watch?v=86okS617XfY) | format=longform_sleep, lf_len=sleep, thumb_style=subject, episode=001-deep-ocean, slot=18-23 |
 
 **Per arm (avg views, videos older than 48 h: 7)**
 
@@ -413,7 +413,7 @@ No missed uploads: every Short of the last 60 h and every long-form of the last 
 - **Dead video ZEbYhM6pZ-0** (facts) in the description of https://youtu.be/_s57BpzHYS0: unlisted, processed
 Links checked on YouTube: 11 playlists, 87 videos, chapters of 12 long-forms, 1 faults.
 
-81 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
+79 runs on main in the last 24 h, **1 failed**, 0 scheduled runs cancelled.
 - FAILED catchup (schedule) 2027-01-02T00:17:16Z https://github.com/Wnted/faceless-video-niche-research/actions/runs/53221769164
 
 | Series | Usable | First empty day | Days left |

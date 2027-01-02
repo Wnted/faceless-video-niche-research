@@ -8927,10 +8927,10 @@
    "vGwJK0njPQs": 373,
    "lE7XrbWXlD8": 293,
    "B9KRWUBr0Y8": 294,
-   "ZGPVDEyhilo": 603,
-   "bpx2XcHjsxs": 991,
-   "yU585CF5OjY": 937,
-   "HG2SYkgJtjA": 77
+   "ZGPVDEyhilo": 654,
+   "bpx2XcHjsxs": 1001,
+   "yU585CF5OjY": 939,
+   "HG2SYkgJtjA": 112
   },
   "_watch_quiz": {
    "1-Y3vxkx9_0": 246.0,
@@ -9318,11 +9318,11 @@
    "8l0uRd1DKx0": 712,
    "8gLWBV_Tm58": 598,
    "wLwSU092VNs": 926,
-   "WQeOuZkS8Rs": 361,
+   "WQeOuZkS8Rs": 368,
    "S2Vb8AsbFjY": 1011,
-   "ay-G9ORl2FY": 1002,
-   "FcpHzUk5_co": 1034,
-   "1W37rd8HNoc": 284
+   "ay-G9ORl2FY": 1006,
+   "FcpHzUk5_co": 1040,
+   "1W37rd8HNoc": 943
   },
   "_watch_facts": {
    "-HoEjsKsqcs": 252.0,
@@ -9635,7 +9635,7 @@
    "alTppdOlvhk": 22,
    "PrT51RfKpaQ": 54,
    "PMoLcxO605w": 5,
-   "iKOUGP6ShbY": 33
+   "iKOUGP6ShbY": 34
   },
   "_watch_quiz_long": {
    "PMoLcxO605w": 9.0,
@@ -9944,7 +9944,7 @@
    "DyN9y9UIcdI": 0,
    "1F_COmgIKKc": 35,
    "WlLLf40q_dI": 0,
-   "86okS617XfY": 3
+   "86okS617XfY": 4
   },
   "_watch_facts_long": {
    "1F_COmgIKKc": 208.0,
@@ -10183,13 +10183,13 @@
    }
   },
   "_ypp_quiz": {
-   "subs": 29,
+   "subs": 28,
    "h365": 4.2,
    "h28": 4.2,
    "req_per_day": 42.08
   },
   "_ypp_facts": {
-   "subs": 15,
+   "subs": 16,
    "h365": 6.0,
    "h28": 6.0,
    "req_per_day": 42.07
