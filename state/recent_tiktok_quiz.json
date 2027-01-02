@@ -113,7 +113,14 @@
 "nz:wide-y",
 "kr:wide-y",
 "ml:shade:red",
-"jp:shade:red"
+"jp:shade:red",
+"be:swap",
+"au:mirror",
+"rs:mirror",
+"jm:wide-x2",
+"bh:wide-y",
+"gh:shade:red",
+"ma:shade:green"
 ],
 "fakeflag": [
 "us:missing",
