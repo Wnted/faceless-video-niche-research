@@ -165,6 +165,12 @@ WIDE = [i / 100 for i in range(8, 21)]  # under 8% of the flag the shift is a fe
 SIDE = 0.15
 
 
+def lone_emblem(img):
+    """One plain colour all along the edge (Vietnam, Japan, Turkey): no stripe or cross reaches it, so a stretch moves only the emblem."""
+    a = np.asarray(img.convert("RGB"), np.int16)[4:-4, 4:-4]; e = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    return bool((np.abs(e - np.median(e, 0)).max(1) < 40).mean() > 0.99)
+
+
 def wide_pool():
     """Stretched flags, one for each direction a flag allows, spread over the four hard levels. The flags with sacred text stay as they are."""
     out = []; full = [0, 0, 0, 0]; bands = [(27, 32), (22, 27), (18, 22), (14, 18)]
@@ -173,6 +179,7 @@ def wide_pool():
         if c in F.SACRED: continue
         img = F.load(c, (F.TW * 2, F.TH * 2)).convert("RGB")
         for ax in axes:
+            if ax[0] == "y" and lone_emblem(img): continue  # up or down the emblem moves a few pixels: Vietnam scored 25.8 on 2 Jan 2027 and nobody could find it
             if (c, ax) in {("us", "y2"), ("gr", "x"), ("gr", "x2"), ("si", "x2"), ("ae", "x2")}: continue  # a second viewer did not see these in time
             fit = {}
             for d in WIDE:

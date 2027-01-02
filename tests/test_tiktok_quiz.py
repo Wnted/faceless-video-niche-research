@@ -53,6 +53,12 @@ class TikTokQuiz(unittest.TestCase):
                 self.assertEqual(set(r["tiles"]), {r["tiles"][0]}); self.assertTrue(0 <= r["pos"] < r["grid"] ** 2 == len(r["tiles"]))
                 self.assertGreaterEqual(F.visibility(F.load(r["tiles"][0], r["img"].size), r["img"]), F.MIN_VIS, r["q"])
 
+    def test_no_plain_flag_is_stretched_up_or_down(self):
+        """Vietnam's star a few pixels flatter went out as level 5 on 2 January 2027: nobody can see that on a phone."""
+        self.assertEqual({c for c in ("vn", "jp", "tr", "ch", "cn", "ma", "bd", "kr", "au", "us", "at", "se") if TQ.lone_emblem(F.load(c, (300, 200)))}, {"vn", "jp", "tr", "ch", "cn", "ma", "bd", "kr"})
+        bad = [r["key"] for r in TQ.flag_pool() if ":wide-y" in r["key"] and TQ.lone_emblem(F.load(r["code"], (300, 200)))]; self.assertEqual(bad, [])
+        self.assertIn("vn:wide-x", {r["key"] for r in TQ.flag_pool()})  # sideways it is plain to see
+
     def test_easy_flags_are_fakes(self):
         for code, kind in TQ.EASY[0] + TQ.EASY[1]:
             r = TQ.easy_flag(code, kind); self.assertIsNone(F.real_match(r["odd"], code)); self.assertGreater(r["vis"], 38, r["key"])
