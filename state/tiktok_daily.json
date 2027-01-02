@@ -89,5 +89,18 @@
    "Hannibal Lecter"
   ],
   "refused": []
+ },
+ "2027-01-02": {
+  "format": "flags",
+  "answers": [
+   "Upside down!",
+   "Colors swapped!",
+   "Mirrored!",
+   "Wrong shape!",
+   "Wrong shape!",
+   "Wrong shade!",
+   "Wrong shade!"
+  ],
+  "refused": []
  }
 }

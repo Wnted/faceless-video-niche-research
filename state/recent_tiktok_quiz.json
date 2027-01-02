@@ -99,7 +99,14 @@
 "ch:wide-x2",
 "jo:wide-x2",
 "gn:shade:red",
-"sn:shade:red"
+"sn:shade:red",
+"de:vflip",
+"pt:swap",
+"tr:mirror",
+"au:wide-x2",
+"vn:wide-y2",
+"at:shade:red",
+"ir:shade:red"
 ],
 "fakeflag": [
 "us:missing",
