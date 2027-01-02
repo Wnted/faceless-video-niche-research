@@ -1,6 +1,6 @@
 {
  "quiz": {
-  "baseline": 955.5,
+  "baseline": 966.5,
   "ripe": 37,
   "judged": true,
   "hits": [],
@@ -58,12 +58,21 @@
     "engaged": 174,
     "x": 0.3,
     "published": "2026-12-17T22:29:24.451134+00:00"
+   },
+   {
+    "id": "vGwJK0njPQs",
+    "title": "Can You Name These 7 Women of the Bible? \ud83d\udcdd",
+    "script_id": null,
+    "views": 373,
+    "engaged": 146,
+    "x": 0.3,
+    "published": "2026-12-30T02:59:58.307587+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
-  "baseline_engaged": 524.0,
-  "last_updated": "2027-01-02T08:06:55.894350+00:00"
+  "baseline_engaged": 517.5,
+  "last_updated": "2027-01-02T12:17:34.529734+00:00"
  },
  "facts": {
   "baseline": 971.0,
@@ -157,15 +166,15 @@
     "title": "Why Do Waves Wash Through Your Brain While You Sleep? #humanbodyfacts #shorts",
     "script_id": "102",
     "views": 350,
-    "engaged": 150,
-    "x": 0.3,
+    "engaged": 160,
+    "x": 0.4,
     "published": "2026-12-28T22:53:21.537780+00:00"
    }
   ],
   "idea_switch": true,
   "judged_on": "engaged",
   "baseline_engaged": 436.0,
-  "last_updated": "2027-01-02T08:06:56.348834+00:00"
+  "last_updated": "2027-01-02T12:17:35.019559+00:00"
  },
  "quiz_long": {
   "baseline": 0,
@@ -174,7 +183,7 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2027-01-02T08:06:56.509590+00:00"
+  "last_updated": "2027-01-02T12:17:35.102025+00:00"
  },
  "facts_long": {
   "baseline": 0,
@@ -183,6 +192,6 @@
   "hits": [],
   "flops": [],
   "idea_switch": false,
-  "last_updated": "2027-01-02T08:06:56.585118+00:00"
+  "last_updated": "2027-01-02T12:17:35.175552+00:00"
  }
 }

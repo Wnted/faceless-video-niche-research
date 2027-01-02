@@ -60,16 +60,16 @@
   "title": "60 Christmas Trivia Questions | Family Christmas Quiz 2026",
   "alt_title": "Christmas Quiz 2026: 60 Christmas Trivia Questions and Answers",
   "thumb_set": "2026-12-21",
-  "avg_s": 88.0,
-  "avg_pct": 11.4,
+  "avg_s": 101.0,
+  "avg_pct": 13.1,
   "src": {
    "NO_LINK_OTHER": 0,
    "YT_SEARCH": 12,
-   "RELATED_VIDEO": 8
+   "RELATED_VIDEO": 9
   },
   "views": 22,
-  "watch_min": 21.0,
-  "reward": 3.091
+  "watch_min": 26.0,
+  "reward": 3.296
  },
  {
   "id": "PrT51RfKpaQ",
@@ -87,16 +87,16 @@
   "title": "60 New Year's Eve Trivia Questions | Family New Year Quiz 2027",
   "alt_title": "New Year's Quiz 2027: 60 New Year's Eve Trivia Questions and Answers",
   "views": 54,
-  "avg_s": 158.0,
-  "avg_pct": 21.6,
+  "avg_s": 147.0,
+  "avg_pct": 20.0,
   "src": {
    "NO_LINK_OTHER": 0,
    "SUBSCRIBER": 6,
-   "YT_SEARCH": 22,
+   "YT_SEARCH": 33,
    "RELATED_VIDEO": 6
   },
-  "watch_min": 60.0,
-  "reward": 4.111
+  "watch_min": 69.0,
+  "reward": 4.248
  },
  {
   "id": "PMoLcxO605w",
@@ -140,6 +140,14 @@
   "fp": null,
   "title": "Pub Quiz in 5 Rounds: Emoji Codes, Odd One Out, True or False + More",
   "alt_title": "5 Round Quiz Night: 55 Questions With Answers",
-  "views": 33
+  "views": 34,
+  "avg_s": 217.0,
+  "avg_pct": 28.9,
+  "src": {
+   "NO_LINK_OTHER": 0,
+   "RELATED_VIDEO": 22
+  },
+  "watch_min": 78.0,
+  "reward": 4.369
  }
 ]

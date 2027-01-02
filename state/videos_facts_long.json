@@ -162,14 +162,16 @@
   "title": "A Slow Tour of Every Planet, Mercury to Neptune | 2 Hour Space Documentary for Sleep",
   "alt_title": "Eight Planets, One Long Trip Outward From the Sun | 2 Hour Space Documentary for Sleep",
   "views": 35,
-  "avg_s": 3068.0,
-  "avg_pct": 45.1,
+  "avg_s": 2067.0,
+  "avg_pct": 30.4,
   "src": {
    "NO_LINK_OTHER": 0,
-   "RELATED_VIDEO": 3
+   "SUBSCRIBER": 3,
+   "RELATED_VIDEO": 7,
+   "PLAYLIST": 2
   },
-  "watch_min": 153.0,
-  "reward": 5.037
+  "watch_min": 208.0,
+  "reward": 5.342
  },
  {
   "id": "WlLLf40q_dI",
