@@ -832,310 +832,41 @@
   "id": "facts-20261228-0732",
   "script": "map-africa-1960",
   "created": "2026-12-28T07:34:49+00:00",
-  "clips": [
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-hook",
-    "how": "pinned",
-    "line": "In one single year, 17 new countries appeared.",
-    "t": 0.0,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-first",
-    "how": "pinned",
-    "line": "It began with Cameroon, on New Year's Day 1960.",
-    "t": 3.58,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-fill",
-    "how": "pinned",
-    "line": "Then, one by one, the others lit up on the map, sixteen more before the year was over.",
-    "t": 7.75,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-fill@2",
-    "how": "pinned",
-    "line": "Then, one by one, the others lit up on the map, sixteen more before the year was over.",
-    "t": 10.52,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-french",
-    "how": "pinned",
-    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
-    "t": 13.28,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-french@2",
-    "how": "pinned",
-    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
-    "t": 15.28,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-french@3",
-    "how": "pinned",
-    "line": "Most of them had been French colonies, like Senegal, Mali, Niger, Chad and Madagascar.",
-    "t": 17.28,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-congo",
-    "how": "pinned",
-    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
-    "t": 19.28,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-congo@2",
-    "how": "pinned",
-    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
-    "t": 21.4,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-congo@3",
-    "how": "pinned",
-    "line": "This one is huge. The former Belgian Congo is today's Democratic Republic of the Congo.",
-    "t": 23.52,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-nigeria",
-    "how": "pinned",
-    "line": "And on the first of October came Nigeria, which had been British until then.",
-    "t": 25.64,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-nigeria@2",
-    "how": "pinned",
-    "line": "And on the first of October came Nigeria, which had been British until then.",
-    "t": 27.98,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-year",
-    "how": "pinned",
-    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
-    "t": 30.31,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-year@2",
-    "how": "pinned",
-    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
-    "t": 33.05,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-year@3",
-    "how": "pinned",
-    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
-    "t": 35.78,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, zoom",
-    "warn": "same"
-   },
-   {
-    "part": "facts-20261228-0732",
-    "spec": "map:africa1960-hook",
-    "how": "loop",
-    "line": "The year had 366 days, so that is a new country about every three weeks. That is why 1960 is known as the Year of Africa.",
-    "t": 38.51,
-    "creator": "own drawing",
-    "url": "",
-    "shows": "map, fill"
-   }
-  ],
-  "first": "map:africa1960-hook"
+  "first": "map:africa1960-hook",
+  "ids": [
+   "map:africa1960-hook",
+   "map:africa1960-first",
+   "map:africa1960-fill",
+   "map:africa1960-fill@2",
+   "map:africa1960-french",
+   "map:africa1960-french@2",
+   "map:africa1960-french@3",
+   "map:africa1960-congo",
+   "map:africa1960-congo@2",
+   "map:africa1960-congo@3",
+   "map:africa1960-nigeria",
+   "map:africa1960-nigeria@2",
+   "map:africa1960-year",
+   "map:africa1960-year@2",
+   "map:africa1960-year@3"
+  ]
  },
  {
   "id": "facts-20261228-2251",
   "script": "102",
   "created": "2026-12-28T22:53:15+00:00",
-  "clips": [
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:6840",
-    "how": "pinned",
-    "line": "Waves wash through your brain while you sleep.",
-    "t": 0.0,
-    "creator": "sbtlneet",
-    "url": "https://pixabay.com/videos/id-6840/",
-    "shows": "human brain, brain, cerebrum, cerebellum, brainstem, anatomy, nervous system, neuroscience"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:380493",
-    "how": "pinned",
-    "line": "The waves are cerebrospinal fluid, the liquid that clears waste out of your brain. So what makes it surge in sleep?",
-    "t": 2.51,
-    "creator": "AmbientStillnessSounds",
-    "url": "https://pixabay.com/videos/id-380493/",
-    "shows": "brain, human brain, glowing, cyan, turquoise, pulse, pulsating, animation, three-dimension"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:94745",
-    "how": "pinned",
-    "line": "The waves are cerebrospinal fluid, the liquid that clears waste out of your brain. So what makes it surge in sleep?",
-    "t": 5.11,
-    "creator": "NickiAnimations",
-    "url": "https://pixabay.com/videos/id-94745/",
-    "shows": "brain, 3D, animation, rotation, anatomy, neuroscience, nervous-system, organ, cerebrum, br"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:380493",
-    "how": "held",
-    "line": "The waves are cerebrospinal fluid, the liquid that clears waste out of your brain. So what makes it surge in sleep?",
-    "t": 7.72,
-    "creator": "AmbientStillnessSounds",
-    "url": "https://pixabay.com/videos/id-380493/",
-    "shows": "brain, human brain, glowing, cyan, turquoise, pulse, pulsating, animation, three-dimension"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:49809",
-    "how": "pinned",
-    "line": "Scientists scanned 13 sleeping people and saw a big wave of it about every 20 seconds.",
-    "t": 10.32,
-    "creator": "Hassas_Arts",
-    "url": "https://pixabay.com/videos/id-49809/",
-    "shows": "doctor, radiologist, brain, MRI, brain scan, medical imaging, diagnosis, healthcare, hospi"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:49809",
-    "how": "held",
-    "line": "Scientists scanned 13 sleeping people and saw a big wave of it about every 20 seconds.",
-    "t": 13.36,
-    "creator": "Hassas_Arts",
-    "url": "https://pixabay.com/videos/id-49809/",
-    "shows": "doctor, radiologist, brain, MRI, brain scan, medical imaging, diagnosis, healthcare, hospi"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:8897",
-    "how": "pinned",
-    "line": "That's three waves a minute, about 180 for every hour of non-REM sleep, the kind they measured.",
-    "t": 16.39,
-    "creator": "PIRO4D",
-    "url": "https://pixabay.com/videos/id-8897/",
-    "shows": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, f"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:8897",
-    "how": "held",
-    "line": "That's three waves a minute, about 180 for every hour of non-REM sleep, the kind they measured.",
-    "t": 19.88,
-    "creator": "PIRO4D",
-    "url": "https://pixabay.com/videos/id-8897/",
-    "shows": "clock, moon, night, cloud, midnight, time, hot-air-balloon, balloon, flight, sky, dream, f"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:206173",
-    "how": "pinned",
-    "line": "But the fluid came second. A slow wave of brain activity rose about six seconds before it.",
-    "t": 23.37,
-    "creator": "TiagoLevi351",
-    "url": "https://pixabay.com/videos/id-206173/",
-    "shows": "brain, human brain, brain anatomy, neuroscience, cognition, thought, mind, memory, intelli"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:143567",
-    "how": "pinned",
-    "line": "But the fluid came second. A slow wave of brain activity rose about six seconds before it.",
-    "t": 26.53,
-    "creator": "Ahsan-Ashraf",
-    "url": "https://pixabay.com/videos/id-143567/",
-    "shows": "brain, neuron, synapse, neural-network, nerve-cell, neuroscience, nervous-system, brain-ac"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:6583",
-    "how": "pinned",
-    "line": "Their explanation: after that wave, the blood in your brain drops. Your skull stays the same size, so fluid flows into the free room.",
-    "t": 29.68,
-    "creator": "sbtlneet",
-    "url": "https://pixabay.com/videos/id-6583/",
-    "shows": "red blood cell, erythrocyte, blood, cell, red, biconcave, microscopic, microscopy, 3D anim"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:34753",
-    "how": "pinned",
-    "line": "Their explanation: after that wave, the blood in your brain drops. Your skull stays the same size, so fluid flows into the free room.",
-    "t": 33.14,
-    "creator": "Erkut2",
-    "url": "https://pixabay.com/videos/id-34753/",
-    "shows": "skeleton, human skeleton, skeletal system, anatomy, bone, skull, rib cage, spine, vertebra"
-   },
-   {
-    "part": "facts-20261228-2251",
-    "spec": "pb:6840",
-    "how": "loop",
-    "line": "Their explanation: after that wave, the blood in your brain drops. Your skull stays the same size, so fluid flows into the free room.",
-    "t": 36.6,
-    "creator": "sbtlneet",
-    "url": "https://pixabay.com/videos/id-6840/",
-    "shows": "human brain, brain, cerebrum, cerebellum, brainstem, anatomy, nervous system, neuroscience"
-   }
-  ],
-  "first": "pb:6840"
+  "first": "pb:6840",
+  "ids": [
+   "pb:6840",
+   "pb:380493",
+   "pb:94745",
+   "pb:49809",
+   "pb:8897",
+   "pb:206173",
+   "pb:143567",
+   "pb:6583",
+   "pb:34753"
+  ]
  },
  {
   "id": "facts-20261229-0808",
@@ -20455,5 +20186,164 @@
    }
   ],
   "first": "pb:63427"
+ },
+ {
+  "id": "facts-20270102-0716",
+  "script": "132",
+  "created": "2027-01-02T07:17:52+00:00",
+  "clips": [
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:374656",
+    "how": "pinned",
+    "line": "Sailors found the deepest trench with a rope.",
+    "t": 0.0,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-374656/",
+    "shows": "ship, sailing ship, training ship, Nippon Maru, harbor, Kobe, Japan, moored, dock, mast, r"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:119945",
+    "how": "pinned",
+    "line": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
+    "t": 2.31,
+    "creator": "AndersonCampos",
+    "url": "https://pixabay.com/videos/id-119945/",
+    "shows": "sailing ship, tall ship, harbor, ship, water, reflection, sail, mast, maritime, historic, "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:119945",
+    "how": "held",
+    "line": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
+    "t": 5.39,
+    "creator": "AndersonCampos",
+    "url": "https://pixabay.com/videos/id-119945/",
+    "shows": "sailing ship, tall ship, harbor, ship, water, reflection, sail, mast, maritime, historic, "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:119945",
+    "how": "held",
+    "line": "In 1875, the ship HMS Challenger stopped in the Pacific for a routine depth check. Its crew lowered a weighted rope. And the rope kept falling.",
+    "t": 8.46,
+    "creator": "AndersonCampos",
+    "url": "https://pixabay.com/videos/id-119945/",
+    "shows": "sailing ship, tall ship, harbor, ship, water, reflection, sail, mast, maritime, historic, "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:374656",
+    "how": "held",
+    "line": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
+    "t": 11.54,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-374656/",
+    "shows": "ship, sailing ship, training ship, Nippon Maru, harbor, Kobe, Japan, moored, dock, mast, r"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:374656",
+    "how": "held",
+    "line": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
+    "t": 14.02,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-374656/",
+    "shows": "ship, sailing ship, training ship, Nippon Maru, harbor, Kobe, Japan, moored, dock, mast, r"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:37712",
+    "how": "held",
+    "line": "It hit bottom after nearly 27,000 feet. Astonished, they did it again. Same result. They did not know it was a trench.",
+    "t": 16.51,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:37712",
+    "how": "held",
+    "line": "Both times, the pressure crushed their thermometers.",
+    "t": 18.99,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:37712",
+    "how": "pinned",
+    "line": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
+    "t": 21.65,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light ",
+    "warn": "same"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:37712",
+    "how": "held",
+    "line": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
+    "t": 24.02,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:37712",
+    "how": "held",
+    "line": "The deepest point is some 36,000 feet down. Mount Everest's top would still be 1.3 miles underwater there.",
+    "t": 26.39,
+    "creator": "Relaxing_Guru",
+    "url": "https://pixabay.com/videos/id-37712/",
+    "shows": "underwater, bubble, air bubble, water, ocean, sea, blue, aquatic, rising, buoyancy, light "
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:198073",
+    "how": "pinned",
+    "line": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
+    "t": 28.76,
+    "creator": "LaDoncella",
+    "url": "https://pixabay.com/videos/id-198073/",
+    "shows": "fire, ember, flame, charcoal, wood, ash, coal, glowing, smoldering, burning, heat, firewoo"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:198073",
+    "how": "held",
+    "line": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
+    "t": 30.66,
+    "creator": "LaDoncella",
+    "url": "https://pixabay.com/videos/id-198073/",
+    "shows": "fire, ember, flame, charcoal, wood, ash, coal, glowing, smoldering, burning, heat, firewoo"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:198073",
+    "how": "held",
+    "line": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
+    "t": 32.56,
+    "creator": "LaDoncella",
+    "url": "https://pixabay.com/videos/id-198073/",
+    "shows": "fire, ember, flame, charcoal, wood, ash, coal, glowing, smoldering, burning, heat, firewoo"
+   },
+   {
+    "part": "facts-20270102-0716",
+    "spec": "pb:374656",
+    "how": "loop",
+    "line": "So how did they find it? By luck. Normally the engines held the ship steady. But the wind was light, so the captain saved coal and let it float.",
+    "t": 34.45,
+    "creator": "Kanenori",
+    "url": "https://pixabay.com/videos/id-374656/",
+    "shows": "ship, sailing ship, training ship, Nippon Maru, harbor, Kobe, Japan, moored, dock, mast, r"
+   }
+  ],
+  "first": "pb:374656"
  }
 ]
