@@ -772,5 +772,30 @@
    "first_clip": null
   },
   "created": "2027-01-01T16:58:46.440728+00:00"
+ },
+ {
+  "ep": 39,
+  "title": "How Well Do You Know the Women of the Bible? \ud83d\udcdd",
+  "arms": {
+   "category": "Women of the Bible",
+   "voice": "af_heart",
+   "music": "bed",
+   "hook_style": "challenge",
+   "hook": "How Well Do You Know the Women of the Bible?",
+   "ws_loop": "off",
+   "rows": "7",
+   "end_cta": "off",
+   "format": "worksheet",
+   "test": "bible_theme"
+  },
+  "fp": {
+   "title_pattern": "women of the|L3",
+   "hook_layout": "How Well Do You Know the Women of the Bible?|challenge",
+   "caption_look": "worksheet",
+   "voice": "af_heart",
+   "theme_format": "worksheet",
+   "first_clip": null
+  },
+  "created": "2027-01-02T02:55:23.821701+00:00"
  }
 ]
